@@ -1,0 +1,11 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{peabra}
+\begin{document}
+\begin{tikzpicture}[x=1mm,y=1mm, every node/.append style={font=\scriptsize}]
+  \foreach \i/\e/\sz in {0/1/{azonos fontosságú}, 1/3/{valamivel fontosabb}, 2/5/{erősen fontosabb}, 3/7/{nagyon erősen fontosabb}, 4/9/{rendkívül fontosabb}}{
+    \fill[peKek!\the\numexpr 15+\i*18\relax] (\i*26,0) rectangle (\i*26+24,10);
+    \node[font=\small\bfseries, text=\ifnum\i>2 white\else peSotet\fi] at (\i*26+12,5) {\e};
+    \node[text width=24mm, align=center, anchor=north] at (\i*26+12,-1.5) {\sz};}
+  \node[anchor=west, text=peSzurke, text width=128mm] at (0,-13) {A páros értékek (2, 4, 6, 8) a köztes fokozatok; a fordított összehasonlítás reciprok értéket kap ($a_{ji} = 1/a_{ij}$).};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,15 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{peabra}
+\begin{document}
+\begin{tikzpicture}[every node/.append style={font=\footnotesize}]
+  \node[doboz=36mm] (v) at (90:2.6) {\textbf{Vélekedés}\\„a projekt sikeres lesz”};
+  \node[sotetdoboz=36mm] (d) at (-30:2.9) {\textbf{Választás}\\folytatjuk, újabb erőforrást adunk};
+  \node[doboz=36mm] (u) at (210:2.9) {\textbf{Utólagos indoklás}\\a kedvező jelek felnagyítása, a kedvezőtlenek magyarázata};
+  \draw[nyil, bend left=25] (v) to (d); \draw[nyil, bend left=25] (d) to (u); \draw[nyil, bend left=25] (u) to (v);
+  \node[pirosdoboz=36mm] (c) at (0,-4.3) {\textbf{Cáfoló információ}\\romló kilátás, új adat};
+  \draw[nyil, draw=pePiros] (c) -- node[right, font=\scriptsize, text=pePiros, pos=0.4] {disszonancia} (0,-0.9);
+  \node[zolddoboz=42mm] (k) at (6.2,-4.3) {\textbf{Kilépési pont}\\előre rögzített változtatási feltétel, külső nézőpont};
+  \draw[nyil, draw=peZold] (c) -- (k);
+  \node[font=\cimbetu\small, text=peSotet] at (0,0) {önerősítő kör};
+\end{tikzpicture}
+\end{document}

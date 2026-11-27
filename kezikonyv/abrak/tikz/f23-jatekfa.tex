@@ -1,0 +1,20 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{peabra}
+\begin{document}
+\begin{tikzpicture}[every node/.append style={font=\scriptsize},
+  dont/.style={circle, draw=peSotet, fill=peKek, text=white, minimum size=8mm, inner sep=0, font=\scriptsize\bfseries},
+  veg/.style={draw=peSotet, fill=white, rounded corners=2pt, minimum width=18mm, minimum height=7mm}]
+  \node[dont] (b) at (0,0) {B};
+  \node[dont] (i) at (4,-1.4) {I};
+  \node[veg] (k) at (4,1.6) {(0; 10)};
+  \node[veg, fill=peZoldH, line width=1.1pt] (a) at (8.2,0) {(3; 5)};
+  \node[veg] (h) at (8.2,-2.8) {($-2$; 2)};
+  \draw[peSotet, line width=0.8pt] (b) -- node[above, sloped] {kimarad} (k);
+  \draw[peZold, line width=2pt] (b) -- node[below, sloped] {belép} (i);
+  \draw[peZold, line width=2pt] (i) -- node[above, sloped] {alkalmazkodik} (a);
+  \draw[peSotet, line width=0.8pt] (i) -- node[below, sloped] {árháborút indít} (h);
+  \node[kiemeltdoboz=40mm] at (8.2,2.1) {2. lépés: az inkumbens a $5 > 2$ miatt alkalmazkodik};
+  \node[kiemeltdoboz=40mm] at (0.4,-2.6) {1. lépés: a belépő ezt előre látja: $3 > 0$, tehát belép};
+  \node[anchor=north west, text=peSzurke, align=left] at (-0.8,-3.6) {B: belépő, I: inkumbens (piacon lévő szervezet). Kifizetés: (belépő; inkumbens), millió Ft.\\A zöld út a visszagöngyölítés eredménye: az árháborúval való fenyegetés nem hihető.};
+\end{tikzpicture}
+\end{document}

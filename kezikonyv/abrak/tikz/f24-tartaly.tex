@@ -1,0 +1,25 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{peabra}
+\begin{document}
+\begin{tikzpicture}
+\begin{axis}[name=bal, width=104mm, height=64mm, xmin=0, xmax=26, ymin=0, ymax=125, axis lines=left,
+  xlabel={hét}, ylabel={készlet a tartályban [m$^3$]},
+  every axis label/.style={font=\footnotesize}, ticklabel style={font=\scriptsize}, grid=major, grid style={peSzurkeH},
+  legend style={font=\scriptsize, draw=none, fill=white, fill opacity=0.85, text opacity=1, at={(0.5,-0.2)}, anchor=north, legend columns=2}, legend cell align=left]
+  \fill[peSargaH] (axis cs:8,0) rectangle (axis cs:18,125);
+  \node[font=\scriptsize, text=peSarga!70!black] at (axis cs:13,118) {száraz időszak};
+  \addplot[pePiros, line width=1.3pt, mark=none] coordinates {(0,80.0) (1,76.0) (2,72.0) (3,68.0) (4,64.0) (5,60.0) (6,56.0) (7,52.0) (8,48.0) (9,33.0) (10,18.0) (11,5.0) (12,5.0) (13,5.0) (14,5.0) (15,5.0) (16,5.0) (17,5.0) (18,5.0) (19,16.0) (20,16.0) (21,16.0) (22,16.0) (23,16.0) (24,16.0) (25,16.0) (26,16.0)}; \addlegendentry{szabad hozzáférés}
+  \addplot[peZold, line width=1.3pt, mark=none] coordinates {(0,80.0) (1,76.0) (2,72.0) (3,68.0) (4,74.0) (5,70.0) (6,66.0) (7,72.0) (8,68.0) (9,63.0) (10,58.0) (11,53.0) (12,48.0) (13,43.0) (14,38.0) (15,33.0) (16,28.0) (17,23.0) (18,18.0) (19,24.0) (20,30.0) (21,36.0) (22,42.0) (23,48.0) (24,54.0) (25,60.0) (26,66.0)}; \addlegendentry{állapotfüggő kvóta (70 alatt)}
+  \addplot[peKozep, line width=1.3pt, dashed, mark=none] coordinates {(0,80.0) (1,86.0) (2,92.0) (3,98.0) (4,104.0) (5,110.0) (6,116.0) (7,120.0) (8,120.0) (9,115.0) (10,110.0) (11,105.0) (12,100.0) (13,95.0) (14,90.0) (15,85.0) (16,80.0) (17,75.0) (18,70.0) (19,76.0) (20,82.0) (21,88.0) (22,94.0) (23,100.0) (24,106.0) (25,112.0) (26,118.0)}; \addlegendentry{állandó korlát}
+  \addplot[peSzurke, dotted, line width=1pt] coordinates {(0,70) (26,70)};
+  \node[font=\scriptsize, text=peSzurke, anchor=south east] at (axis cs:25.8,70) {kvótaküszöb};
+\end{axis}
+\begin{axis}[at={(bal.east)}, anchor=west, xshift=16mm, width=62mm, height=64mm, ybar, bar width=9pt, ymin=0, ymax=950,
+  xmin=-0.6, xmax=2.6, xtick={0,1,2}, xticklabels={szabad,kvóta,korlát}, enlarge x limits=0.3, axis lines=left, ylabel={összes haszon (pont)},
+  every axis label/.style={font=\footnotesize}, ticklabel style={font=\scriptsize},
+  nodes near coords, nodes near coords style={font=\scriptsize}]
+  \addplot[fill=peKek, draw=peSotet] coordinates {(0,650.0) (1,840.0) (2,780.0)};
+\end{axis}
+\node[font=\scriptsize, text=peSzurke, align=left, anchor=north west, text width=60mm] at ([xshift=16mm,yshift=-4mm]bal.south east) {hiány: 40 m$^3$ (8 hét) / 0 / 0\\túlfolyás: 0 / 0 / 8 m$^3$};
+\end{tikzpicture}
+\end{document}

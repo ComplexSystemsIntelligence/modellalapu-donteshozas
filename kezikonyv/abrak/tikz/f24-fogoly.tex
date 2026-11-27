@@ -1,0 +1,21 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{peabra}
+\begin{document}
+\begin{tikzpicture}[every node/.append style={font=\small},
+  cella/.style={draw=peSotet, minimum width=30mm, minimum height=14mm, fill=white},
+  egy/.style={draw=peSotet, minimum width=30mm, minimum height=14mm, fill=pePirosH, line width=1.1pt},
+  koz/.style={draw=peSotet, minimum width=30mm, minimum height=14mm, fill=peZoldH}]
+  \node[font=\small\bfseries, text=eset6] at (4.6,2.4) {B szereplő};
+  \node[font=\small\bfseries, text=peKek, rotate=90] at (-2.3,0) {A szereplő};
+  \node[font=\footnotesize] at (3.0,1.75) {együttműködik};
+  \node[font=\footnotesize] at (6.1,1.75) {elhajlik};
+  \node[font=\footnotesize, anchor=east] at (1.4,0.75) {együttműködik};
+  \node[font=\footnotesize, anchor=east] at (1.4,-0.75) {elhajlik};
+  \node[koz] at (3.0,0.75) {$R=2$ \,;\, $R=2$}; \node[cella] at (6.1,0.75) {$S=-1$ \,;\, $T=3$};
+  \node[cella] at (3.0,-0.75) {$T=3$ \,;\, $S=-1$}; \node[egy] at (6.1,-0.75) {$P=0$ \,;\, $P=0$};
+  % feltételek
+  \node[sotetdoboz=52mm, anchor=north west] at (8.6,1.6) {Fogolydilemma, ha\\$T > R > P > S$\quad és\quad $2R > T+S$\\[2pt] itt: $3 > 2 > 0 > -1$ és $4 > 2$};
+  \node[kiemeltdoboz=52mm, anchor=north west] at (8.6,-0.15) {Adományjáték: az együttműködő $c=1$ költséggel $b=3$ hasznot ad a másiknak: $T=b$, $R=b-c$, $P=0$, $S=-c$.};
+  \node[align=left, anchor=north west, text=peSzoveg, font=\footnotesize, text width=150mm] at (-2.2,-1.8) {Az elhajlás mindkét szereplőnek domináns stratégia ($3>2$ és $0>-1$), ezért az egyetlen Nash-egyensúly a piros cella. A zöld cellában mindketten jobban járnának – az egyéni és a közös érdek elválik.};
+\end{tikzpicture}
+\end{document}

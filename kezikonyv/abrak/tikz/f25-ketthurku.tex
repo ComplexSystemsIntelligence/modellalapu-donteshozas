@@ -1,0 +1,13 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{peabra}
+\begin{document}
+\begin{tikzpicture}[every node/.append style={font=\small}]
+  \node[sotetdoboz=34mm, minimum height=14mm] (f) at (0,0) {célok, feltevések,\\értékek};
+  \node[doboz=30mm, minimum height=14mm] (c) at (5,0) {cselekvés,\\döntés};
+  \node[doboz=30mm, minimum height=14mm] (e) at (10,0) {eredmény};
+  \node[kiemeltdoboz=30mm, minimum height=14mm] (o) at (10,-3.2) {összevetés\\a várttal};
+  \draw[nyil] (f) -- (c); \draw[nyil] (c) -- (e); \draw[nyil] (e) -- (o);
+  \draw[nyil, peKek, line width=1.3pt] (o.west) -| (c.south); \node[anchor=east, align=right, text=peKek] at (4.85,-2.1) {egyhurkú tanulás:\\a cselekvést módosítjuk};
+  \draw[nyil, peKiemel, line width=1.3pt] (o.south) -- ++(0,-1.0) -| node[pos=0.25, below, text=peKiemel] {kéthurkú tanulás: a célokat és a feltevéseket is felülvizsgáljuk} (f.south);
+\end{tikzpicture}
+\end{document}

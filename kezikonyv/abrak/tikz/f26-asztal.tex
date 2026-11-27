@@ -1,0 +1,15 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{peabra}
+\begin{document}
+\begin{tikzpicture}[every node/.append style={font=\small}, node distance=6mm]
+  \node[doboz=34mm, minimum height=15mm] (a) {1. független egyéni\\értékelés (súlyok\\és becslések külön)};
+  \node[doboz=34mm, minimum height=15mm, right=9mm of a] (b) {2. az eltérések\\feltérképezése};
+  \node[kiemeltdoboz=36mm, minimum height=13mm, above right=2mm and 9mm of b] (c) {3a. információs eltérés:\\adat, ellenőrzés,\\közös becslés};
+  \node[liladoboz=36mm, minimum height=13mm, below right=2mm and 9mm of b] (d) {3b. érdek- és értékeltérés:\\súlyok, tárgyalás,\\robusztusság};
+  \node[zolddoboz=36mm, minimum height=15mm, right=58mm of b] (e) {4. megállapodáslap:\\feladat – felelős –\\határidő – visszajelzés};
+  \node[szurkedoboz=36mm, minimum height=10mm, below=14mm of e] (f) {5. fennmaradó\\nézeteltérések listája};
+  \draw[nyil] (a) -- (b); \draw[nyil] (b) |- (c); \draw[nyil] (b) |- (d);
+  \draw[nyil] (c) -| (e); \draw[nyil] (d) -| (e); \draw[nyil] (e) -- (f);
+  \draw[nyil, szaggatott] (f.west) -| node[pos=0.25, below, font=\scriptsize, text=peSzurke] {következő megbeszélés} (a.south);
+\end{tikzpicture}
+\end{document}

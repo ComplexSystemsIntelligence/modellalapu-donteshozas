@@ -1,0 +1,164 @@
+# Bayes-frissítés és az információ értéke {#sec-informacio}
+
+![](../abrak/gen/terkep-15.svg){width=100%}
+
+::: {.kartya kartya="F15" title="Mennyit fizetnél azért, hogy előre tudd?" demo="h15-informacio#K13"}
+Egy új képzés indítása előtt felmérést ajánlanak. A vezető először azt kérdezi, mennyire pontos a felmérés; később azt is, változtatna-e bármit az eredménye a döntésen.
+
+**A lényeg:** Az információ értéke abból ered, hogy a birtokában jobban választhatunk.
+
+**Kérdés:** Milyen felmérési eredménynél változtatnál a tervezett bevezetésen, és mennyit érne ezt megtudni?
+:::
+
+A bizonytalanság egy részét információval csökkenteni lehet: piackutatással, pilottal, szakértői véleménnyel, egy próbával. Az információ azonban pénzbe és időbe kerül, és nem mindig éri meg. Mikor érdemes további adatot gyűjteni, és mennyit érdemes érte fizetni? Ez a fejezet két eszközt mutat be. A **Bayes-tétel** megmondja, hogyan módosítsuk a valószínűségi becsléseinket egy új jelzés hatására. Az **információ értékének** elmélete azt méri, mennyivel jobb döntést hozhatunk az információ birtokában, és ebből felső határt ad arra, mennyit érdemes fizetni érte [@howard1966; @raiffa1968].
+
+::: {.cel}
+A fejezet végére képes leszel
+
+- megkülönböztetni az előzetes (prior) és az utólagos (poszterior) valószínűséget;
+- megmagyarázni az alapráta és a jelzés megbízhatóságának szerepét;
+- természetes gyakoriságokkal és Bayes-táblával frissíteni egy valószínűséget;
+- újraoptimalizálni egy döntést az információ után;
+- kiszámítani a tökéletes (EVPI) és a részleges (EVSI) információ várható értékét, és az információ legnagyobb indokolható árát;
+- megindokolni, mikor érdemes további adatot gyűjteni.
+:::
+
+A fejezet a prior és a poszterior valószínűséggel, majd a jelzés és az alapráta viszonyával kezd. A harmadik szakasz a Bayes-frissítést természetes gyakoriságokkal és táblázattal mutatja be. Ezután a tökéletes és a részleges információ értékét számoljuk ki a CASE07-ben, végül megvizsgáljuk, mikor érdemes további adatot gyűjteni.
+
+## Előzetes és utólagos valószínűség {#sec-prior-poszterior}
+
+Az **előzetes valószínűség** (*prior*) az, amit egy eseményről a jelzés előtt gondolunk; az **utólagos valószínűség** (*poszterior*) az, amit a jelzés ismeretében gondolunk. A Bayes-tétel összekapcsolja a kettőt:
+
+$$
+P(H \mid E) = \frac{P(E \mid H)\,P(H)}{P(E)}, \qquad P(E) = P(E \mid H)\,P(H) + P(E \mid \neg H)\,P(\neg H) ,
+$$ {#eq-bayes}
+
+ahol $H$ a hipotézis (például „a piac sikeres”), $E$ a jelzés (például „a felmérés pozitív”). A $P(E \mid H)$ a jelzés **találati valószínűsége** (a jelzés megbízhatósága, ha a hipotézis igaz), a $P(E \mid \neg H)$ a **téves riasztás** valószínűsége.
+
+::: {.eset eset="7" title="CASE07 – Felmérés egy új szolgáltatás előtt"}
+Az egyetem a vállalati képzés bevezetését mérlegeli. A szakértők szerint 40% az esélye, hogy a piac sikeres lesz. Sikeres piac esetén a bevezetés öt év alatt 60 millió forint nettó hasznot hoz, sikertelen esetén 30 millió forint veszteséget; elállás esetén a nettó eredmény 0. Egy piackutató cég 2 millió forintért felmérést ajánl. A korábbi tapasztalatok szerint sikeres piac esetén a felmérés 80% eséllyel ad pozitív eredményt, sikertelen piac esetén 20% eséllyel. A számértékek szemléltetők.
+:::
+
+## Jelzés, alapráta és találati valószínűség {#sec-alaprata}
+
+A felmérés „80%-os megbízhatósága” sokakat arra csábít, hogy egy pozitív eredmény után 80%-os sikerre számítsanak. Ez az **alapráta elhanyagolása** (*base rate neglect*), a valószínűségi ítéletek egyik legismertebb hibája [@tversky1974]. A pozitív eredmény utáni sikervalószínűség a találati valószínűségtől *és* az alaprátától (a priortól) is függ. Ha a sikeres piac előzetesen ritka, sok pozitív jelzés téves riasztás lesz.
+
+::: {.hiba title="A megbízhatóság nem a pozitív jelzés utáni siker valószínűsége"}
+A $P(\text{pozitív} \mid \text{siker}) = 0{,}8$ és a $P(\text{siker} \mid \text{pozitív})$ két különböző mennyiség. Az első a felmérés tulajdonsága, a második a döntéshez szükséges valószínűség, és az alaprátától is függ. A CASE07-ben a második 0,727, nem 0,8; ha a prior 10% lenne, csak 0,31.
+:::
+
+## Természetes gyakoriságok és Bayes-tábla {#sec-termeszetes-gyakorisag}
+
+::: {.kartya kartya="K13" title="Mit jelent egy pozitív felmérés?" demo="h15-informacio#K13"}
+A felmérés 80% eséllyel jelez pozitívat, ha a piac jó, és 20% eséllyel, ha rossz. A piac 40% eséllyel jó. A felmérés pozitív lett. Mekkora most a siker esélye?
+
+**A lényeg:** Az új jelzés alapján a korábbi becslést kell frissíteni, és ehhez a jelzés megbízhatósága mellett az előzetes esély is kell.
+
+**Kérdés:** Tippeld meg előre: 80%, 73% vagy 50% a siker esélye a pozitív felmérés után?
+:::
+
+Gerd Gigerenzer és Ulrich Hoffrage kísérletei szerint a Bayes-feladatokat sokkal többen oldják meg helyesen, ha a valószínűségeket **természetes gyakoriságokként** fogalmazzuk meg [@gigerenzer1995]. Képzeljünk el 1000 hasonló helyzetet ([-@fig-gyakorisag]. ábra). Ebből 400-ban sikeres a piac, és a felmérés közülük 320-ban pozitív; 600-ban sikertelen, és a felmérés közülük 120-ban pozitív. Pozitív felmérés összesen 440 esetben van, ebből 320 sikeres. A pozitív felmérés utáni sikervalószínűség tehát $320/440 = 0{,}727$.
+
+![Természetes gyakoriságok a CASE07 felmérésére. Ezer hasonló helyzetből 440-ben pozitív a jelzés, és ebből 320-ban sikeres a piac.](../abrak/gen/f15-gyakorisag.svg){#fig-gyakorisag width=92%}
+
+Ugyanez a számítás **Bayes-táblában**:
+
+| Állapot | Prior | $P(\text{pozitív} \mid \cdot)$ | Együttes: prior × találat | Poszterior |
+|:--|--:|--:|--:|--:|
+| sikeres piac | 0,40 | 0,80 | 0,32 | $0{,}32/0{,}44 = 0{,}727$ |
+| sikertelen piac | 0,60 | 0,20 | 0,12 | $0{,}12/0{,}44 = 0{,}273$ |
+| összesen | 1,00 | | $P(\text{pozitív}) = 0{,}44$ | 1,00 |
+
+: Bayes-tábla a pozitív felmérésre {#tbl-bayes}
+
+Negatív felmérés után ugyanígy: $P(\text{siker} \mid \text{negatív}) = 0{,}4\cdot0{,}2/0{,}56 = 0{,}08/0{,}56 = 0{,}143$.
+
+::: {.demo app="h15-informacio" nezet="K13" magassag="1020" title="Próbáld ki: információérték"}
+Előbb tippelj a pozitív felmérés utáni sikervalószínűségre. Ezután változtasd a priort, a találati és a téves riasztási valószínűséget és a felmérés díját. Az alkalmazás kiszámítja a poszteriort, az információ nélküli és az információval hozott döntést, az EVPI-t, az EVSI-t és a nettó értéket, és a tökéletes jelzés nézetben megmutatja, hogy ekkor EVSI = EVPI.
+:::
+
+## Tökéletes és részleges információ {#sec-evpi-evsi}
+
+Az információ értékét a döntési fával számoljuk ki ([-@fig-informacio-fak]. ábra). Az alapötlet: összevetjük a döntés várható értékét információ nélkül és információval.
+
+**Információ nélkül.** A bevezetés várható értéke $0{,}4\cdot60 + 0{,}6\cdot(-30) = 6$ millió forint, az elállásé 0. A kockázatsemleges döntés: bevezetés, várható értéke **6**.
+
+**Tökéletes információval.** Ha egy „jós” előre megmondaná, sikeres lesz-e a piac, sikeres piac esetén bevezetnénk (+60), sikertelen esetén elállnánk (0). Mivel a jós válaszát még nem ismerjük, a várható érték $0{,}4\cdot60 + 0{,}6\cdot0 = 24$.
+
+::: {.fogalom title="A tökéletes információ várható értéke (EVPI)"}
+$$
+\text{EVPI} = E[\text{érték tökéletes információval}] - E[\text{érték információ nélkül}] .
+$$
+Az EVPI felső határ: semmilyen információért nem érdemes többet fizetni, mert egyetlen információ sem lehet jobb a tökéletesnél.
+:::
+
+A CASE07-ben $\text{EVPI} = 24 - 6 = 18$ millió forint. Az információ abból nyeri az értékét, hogy a sikertelen piac 60%-os esetében elkerülhetjük a 30 millió forintos veszteséget: $0{,}6\cdot30 = 18$.
+
+**Részleges információval (felméréssel).** A felmérés nem tökéletes, ezért a döntést a jelzés után újra kell optimalizálni. Pozitív jelzés után a bevezetés várható értéke $0{,}727\cdot60 + 0{,}273\cdot(-30) = 35{,}5$ millió forint, tehát bevezetünk. Negatív jelzés után $0{,}143\cdot60 + 0{,}857\cdot(-30) = -17{,}1$, tehát elállunk (0). A felméréssel a várható érték $0{,}44\cdot35{,}5 + 0{,}56\cdot0 = 15{,}6$.
+
+::: {.fogalom title="A részleges információ várható értéke (EVSI)"}
+$$
+\text{EVSI} = E[\text{érték a jelzés után újraoptimalizált döntéssel}] - E[\text{érték információ nélkül}] .
+$$
+Kockázatsemleges, pénzben értékelő modellben $0 \le \text{EVSI} \le \text{EVPI}$. A jelzés díját külön vonjuk le: a **nettó információérték** EVSI mínusz a díj.
+:::
+
+A CASE07-ben $\text{EVSI} = 15{,}6 - 6 = 9{,}6$ millió forint, a felmérés díja 2 millió, a nettó információérték **7,6 millió forint**. A felmérést érdemes megrendelni. A döntési stratégia: *rendeljük meg a felmérést; ha pozitív, vezessük be a képzést, ha negatív, álljunk el*.
+
+![A CASE07 döntési fája információ nélkül és a felmérés után. A felmérés után a döntés a jelzéstől függ: pozitív jelzésnél bevezetés, negatívnál elállás.](../abrak/gen/f15-fak.svg){#fig-informacio-fak width=100%}
+
+::: {.hiba title="Az EVPI-hez nem használható változatlan alapdöntés"}
+A leggyakoribb számítási hiba, hogy az információ után is ugyanazt a döntést tételezzük fel, mint előtte (mindig bevezetünk), és csak a valószínűségeket módosítjuk. Ilyenkor az információ értéke nulla jönne ki, mert a várható érték nem változik. Az információ azért ér valamit, mert *megváltoztatja a döntést* bizonyos jelzések esetén. Ezért a jelzés után minden ágon újra kell optimalizálni.
+:::
+
+## Mikor érdemes további adatot gyűjteni? {#sec-mikor-adat}
+
+Az információ értéke nem állandó; a priortól, a következményektől és a jelzés minőségétől függ ([-@fig-evpi]. ábra). Három általános tanulság adódik.
+
+**Az információ akkor ér a legtöbbet, ha a döntés a legbizonytalanabb.** A CASE07-ben az EVPI a $p = 1/3$ priornál a legnagyobb (20 millió forint): ott egyezik meg a bevezetés és az elállás várható értéke. Ha a siker szinte biztos vagy szinte kizárt, az információ alig változtatna a döntésen, ezért alig ér valamit.
+
+**Ha az információ nem változtatna a döntésen, nem ér semmit.** A felmérés EVSI-je $p < 0{,}11$ és $p > 0{,}67$ esetén nulla: ilyen priornál a felmérés eredményétől függetlenül ugyanaz lenne a döntés. Ez a nyitókártya második kérdésére adott válasz: a vezetőnek nem azt kell először megkérdeznie, mennyire pontos a felmérés, hanem azt, változtatna-e az eredménye a döntésen.
+
+**A gyenge jelzés kevesebbet ér.** Ha a felmérés találati valószínűsége csökken, az EVSI csökken, és egy ponton a díj alá esik. A tökéletes jelzésnél (100% találat, 0% téves riasztás) az EVSI egyenlő az EVPI-vel.
+
+![A tökéletes és a részleges információ értéke a sikeres piac előzetes valószínűségének függvényében. Az információ a döntés legbizonytalanabb pontján ér a legtöbbet; a szaggatott vonal a felmérés díja.](../abrak/gen/f15-evpi.svg){#fig-evpi width=86%}
+
+::: {.kitekintes title="Átviteli példa: egy akciós ajánlat és a változó prior"}
+Egy beszerző egy autóflotta-ajánlatról dönt, amelynek kedvező ára csak egy hétig él. Egy szakértő két nap alatt fel tudná mérni a márka szervizhálózatának megbízhatóságát. A döntési fát érdemes minden lehetséges priorra újraszámolni, mert a beszerző maga sem biztos a saját előzetes becslésében. Ha az információ értéke a szóba jöhető priorok egész tartományában meghaladja a szakértő díját és a két nap késedelem várható költségét, a vizsgálatot érdemes elvégezni; ha csak egy szűk tartományban, akkor a döntés valószínűleg az információ nélkül is helyes.
+:::
+
+::: {.osszefoglalo}
+- A Bayes-tétel a priort a jelzés találati és téves riasztási valószínűségével poszteriorrá frissíti; a poszterior a priortól (alaprátától) is függ.
+- A jelzés megbízhatósága nem azonos a pozitív jelzés utáni siker valószínűségével; a CASE07-ben ez 0,727, nem 0,8.
+- A természetes gyakoriságok és a Bayes-tábla átlátható, ellenőrizhető frissítést tesz lehetővé.
+- Az EVPI a tökéletes információ értéke, minden információ árának felső határa; a CASE07-ben 18 millió forint.
+- Az EVSI a jelzés utáni újraoptimalizálással számolt érték; $0 \le \text{EVSI} \le \text{EVPI}$, a CASE07-ben 9,6 millió, a díj után nettó 7,6 millió forint.
+- Az információ a döntés legbizonytalanabb pontján ér a legtöbbet, és nem ér semmit, ha nem változtatna a döntésen.
+:::
+
+::: {.onell}
+1. Mi a különbség $P(\text{pozitív} \mid \text{siker})$ és $P(\text{siker} \mid \text{pozitív})$ között?
+2. Számold ki a pozitív felmérés utáni sikervalószínűséget, ha a prior 0,2, a találati valószínűség 0,8, a téves riasztásé 0,2!
+3. Mekkora az EVPI a CASE07-ben, ha a sikeres piac priorja 0,5?
+4. Miért nem lehet az EVSI nagyobb az EVPI-nél?
+5. Egy kolléga az információ értékét úgy számolja, hogy a jelzés után is mindig bevezetést feltételez. Milyen eredményt kap, és miért hibás?
+
+::: {.megoldas}
+1. Az első a jelzés találati valószínűsége, a felmérés tulajdonsága; a második a döntéshez szükséges poszterior, amely a priortól is függ.
+2. $P(\text{pozitív}) = 0{,}2\cdot0{,}8 + 0{,}8\cdot0{,}2 = 0{,}32$; $P(\text{siker} \mid \text{pozitív}) = 0{,}16/0{,}32 = 0{,}5$.
+3. Információ nélkül a bevezetés várható értéke $0{,}5\cdot60 - 0{,}5\cdot30 = 15$; tökéletes információval $0{,}5\cdot60 = 30$; $\text{EVPI} = 15$ millió forint.
+4. Mert a tökéletes információval minden állapotban a legjobb döntést hozhatjuk; egy részleges jelzés után hozott döntés állapotonként legfeljebb ilyen jó lehet, ezért a várható értéke sem lehet nagyobb.
+5. Nulla információértéket kap, mert a várható érték nem változik, ha a döntés sem változik. A hiba az, hogy az információ értéke éppen abból ered, hogy bizonyos jelzések esetén megváltoztatjuk a döntést; ezért a jelzés után újra kell optimalizálni.
+:::
+:::
+
+::: {.forras}
+- Howard, R. A. (1966): Information value theory – az információ értékének alapcikke [@howard1966].
+- Raiffa, H. (1968): *Decision Analysis*, 3. fejezet [@raiffa1968].
+- Gigerenzer, G., Hoffrage, U. (1995) – a Bayes-feladatok természetes gyakoriságokkal [@gigerenzer1995].
+- Clemen, R. T., Reilly, T. (2014), 12. fejezet – az információ értéke [@clemen2014].
+:::
+
+::: {.labor}
+A Döntési műhely 15. műhelyében az információérték-alkalmazással (H15) a CASE07 felmérésének és a tökéletes információnak az értékét vizsgálhatod különböző priorok mellett. Az E15 munkafüzet és az N15 notebook ugyanazt a döntési táblát számolja; mindkettő ellenőrzi, hogy $0 \le \text{EVSI} \le \text{EVPI}$, és a tájékoztatás díját külön tételként kezeli.
+:::

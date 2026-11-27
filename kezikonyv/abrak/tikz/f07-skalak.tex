@@ -1,0 +1,15 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{peabra}
+\begin{document}
+\begin{tikzpicture}[every node/.append style={font=\scriptsize}]
+  \foreach \i/\nev/\pl/\muv/\szin in {
+     0/Névleges (kategória)/{hajtás: hibrid, elektromos}/{egyezik -- nem egyezik}/peSzurke,
+     1/Ordinális (sorrendi)/{komfort: gyenge, megfelelő, kiváló}/{sorrend; a különbségek nem összevethetők}/peLila,
+     2/Intervallum/{komfortpont lehorgonyzott 0--100 skálán}/{különbségek összevethetők; a nulla önkényes}/peKozep,
+     3/Arány/{költség, hatótáv, kiesési nap}/{különbség és arány is értelmes; valódi nulla}/peKek}{
+     \node[draw=\szin, fill=\szin!12, rounded corners=2pt, line width=0.8pt, text width=32mm, minimum height=10mm, align=center, font=\scriptsize\bfseries] (s\i) at (0,-\i*1.45) {\nev};
+     \node[text width=50mm, align=left, anchor=west] at (2.0,-\i*1.45) {\textit{példa:} \pl};
+     \node[text width=52mm, align=left, anchor=west] at (7.4,-\i*1.45) {\textit{megengedett:} \muv};}
+  \draw[nyil] (-2.2,0.4) -- node[left, font=\scriptsize, text=peSzurke, align=right, rotate=90, anchor=south] {egyre több megengedett művelet} (-2.2,-4.8);
+\end{tikzpicture}
+\end{document}

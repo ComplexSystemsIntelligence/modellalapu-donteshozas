@@ -1,0 +1,136 @@
+# Állapotváltások és szekvenciális döntések {#sec-allapotvaltasok}
+
+![](../abrak/gen/terkep-20.svg){width=100%}
+
+::: {.kartya kartya="F20" title="Ma működik. Holnap is számíthatsz rá?" demo="h20-markov#K17"}
+Két autó ma egyaránt működik. Az egyik gyakran áll le kisebb hibával, a másik ritkábban, de akkor sokáig javítják. A mai állapot kevés ahhoz, hogy megítéld, mennyire számíthatsz rájuk.
+
+**A lényeg:** A következő időszak rendelkezésre állását az állapotváltások és a javítási idő is befolyásolja.
+
+**Kérdés:** Melyik átmenet megváltoztatásával javítanád leginkább az autó használhatóságát a következő hónapban?
+:::
+
+Az előző fejezet folytonos mennyiségek (készletek) időbeli változását vizsgálta. Sok rendszert azonban néhány diszkrét **állapottal** lehet jól leírni: egy jármű működik, javítás alatt áll vagy cserére vár; egy ügyfél aktív, szünetelteti az előfizetését vagy lemondta; egy hallgató kezdő, haladó vagy befejezte a tanulmányait. A rendszer időszakról időszakra véletlenszerűen vált az állapotok között. A **Markov-lánc** ezt a viselkedést írja le, és lehetővé teszi, hogy kiszámítsuk, hol lesz a rendszer néhány időszak múlva, mennyi időt tölt az egyes állapotokban, és mennyibe kerül mindez [@kemeny1960; @norris1997].
+
+::: {.cel}
+A fejezet végére képes leszel
+
+- egy rendszert állapotokkal és átmeneti valószínűségekkel leírni, és megfogalmazni a Markov-feltevést;
+- felírni egy sorösszeg-egy átmeneti mátrixot, és kiszámítani két állapotátmeneti lépést;
+- megkülönböztetni a többlépéses eloszlást és a stacionárius eloszlást;
+- azonosítani az elnyelő állapotot, és értelmezni az irreducibilitást és a periodicitást;
+- kiszámítani az elnyelésig várható időt és a kumulált költséget;
+- két cselekvési politika eltérő átmeneteit összevetni, és felismerni, mikor elégtelen a Markov-feltevés.
+:::
+
+A fejezet az állapot és az átmenet fogalmával, valamint a Markov-feltevéssel kezd. Ezután az átmeneti mátrixot és a többlépéses eloszlást tárgyalja a CASE02 járművén, majd a stacionárius állapotot és a lánc szerkezeti tulajdonságait. A negyedik szakasz a várható időtartamot és a költséget, az ötödik a cselekvésfüggő átmeneteket és a Markov-döntési folyamatokat mutatja be.
+
+## Állapot és átmenet: a Markov-feltevés {#sec-markov-feltetel}
+
+::: {.fogalom title="Markov-feltevés"}
+Egy állapotváltó rendszer **Markov-tulajdonságú**, ha a következő állapot valószínűsége csak a jelenlegi állapottól függ, attól nem, hogyan jutott a rendszer ide: $P(X_{t+1} = j \mid X_t = i, X_{t-1}, \dots) = P(X_{t+1} = j \mid X_t = i) = p_{ij}$.
+:::
+
+A Markov-feltevés egyszerűsítés, és mindig meg kell vizsgálni, mennyire indokolt. Egy jármű meghibásodási esélye valószínűleg függ az életkorától és attól, hányszor javították már; egy egyszerű háromállapotú modell ezt elhanyagolja. Ha a múlt fontos, az állapotot bővíteni kell (például „működik, két évesnél fiatalabb” és „működik, idősebb”), és a lánc így ismét Markov-tulajdonságú lehet. Az állapot elnevezése azonban önmagában nem szünteti meg a múltfüggést: ha a „működik” állapotban a jövő a korábbi javításoktól is függ, a modell téves lesz, akárhogy nevezzük az állapotot.
+
+## A sorösszeg-egy átmeneti mátrix és a többlépéses eloszlás {#sec-atmeneti-matrix}
+
+::: {.kartya kartya="K17" title="Hol lesz a jármű két hónap múlva?" demo="h20-markov#K17"}
+Egy működő jármű a következő hónapban 85% eséllyel működik, 12% eséllyel javításra kerül, 3% eséllyel pedig véglegesen cserére szorul. A javításból 60% eséllyel tér vissza.
+
+**A lényeg:** Az átmeneti valószínűségekből a több lépés utáni állapoteloszlás egyszerű mátrixszorzással kiszámítható.
+
+**Kérdés:** Tippeld meg: mekkora az esélye, hogy a jármű két hónap múlva működik?
+:::
+
+Az átmeneti valószínűségeket egy $n\times n$-es **átmeneti mátrixba** gyűjtjük, amelynek $p_{ij}$ eleme annak esélye, hogy az $i$ állapotból egy lépésben a $j$ állapotba jut a rendszer. Minden sor összege 1, mert a rendszernek valahová el kell jutnia. A könyv a **sorvektor-konvenciót** használja: ha $p(t)$ az állapotvalószínűségek sorvektora a $t$ időpontban, akkor
+
+$$
+p(t+1) = p(t)\,P, \qquad p(t) = p(0)\,P^t .
+$$ {#eq-markov-lepes}
+
+::: {.eset eset="2" title="CASE02 – A jármű állapotai"}
+A szervezet járműve havonta három állapot valamelyikében van: működik, javítás alatt van, vagy cserére vár (javíthatatlan meghibásodás miatt). Ha a karbantartást halasztják, egy működő jármű a következő hónapban 0,85 eséllyel működik, 0,12 eséllyel javításra kerül, 0,03 eséllyel cserére szorul. A javítás alatt álló jármű 0,60 eséllyel visszatér a működéshez, 0,35 eséllyel a javítás folytatódik, 0,05 eséllyel cserére szorul. A cserére váró állapot elnyelő: a modell az aktuális jármű életét írja le. Rendszeres karbantartás mellett a működő jármű átmenetei 0,92, 0,07 és 0,01. A számértékek szemléltetők.
+:::
+
+![A jármű háromállapotú Markov-lánca halasztott karbantartás mellett. A cserére váró állapot elnyelő; az átmeneti mátrix minden sorának összege 1.](../abrak/gen/f20-graf.svg){#fig-markov-graf width=100%}
+
+Egy működő járműből indulva ($p(0) = (1, 0, 0)$) egy hónap után $p(1) = (0{,}85;\ 0{,}12;\ 0{,}03)$, vagyis az átmeneti mátrix első sora. Két hónap után
+
+$$
+p(2) = p(1)\,P = \bigl(0{,}85\cdot0{,}85 + 0{,}12\cdot0{,}60;\ 0{,}85\cdot0{,}12 + 0{,}12\cdot0{,}35;\ 0{,}85\cdot0{,}03 + 0{,}12\cdot0{,}05 + 0{,}03\bigr) = (0{,}7945;\ 0{,}144;\ 0{,}0615) .
+$$
+
+Két hónap múlva tehát 79,5% eséllyel működik a jármű. Tizenkét hónap után a halasztásos politikában már csak 56%, és 33% eséllyel cserére vár ([-@fig-markov-savok]. ábra).
+
+![Az állapotvalószínűségek alakulása tizenkét hónapon át, egy működő járműből indulva, halasztott és rendszeres karbantartás mellett.](../abrak/gen/f20-savok.svg){#fig-markov-savok width=100%}
+
+::: {.demo app="h20-markov" nezet="K17" magassag="1000" title="Próbáld ki: Markov-állapotok"}
+Előbb tippeld meg a két hónap utáni működési valószínűséget. Ezután változtasd az átmeneti valószínűségeket és a kezdőeloszlást, válts a halasztásos és a karbantartásos politika között, és kövesd az állapotok időbeli alakulását és a költséget. Az alkalmazás jelzi, ha egy sor összege nem 1.
+:::
+
+## Stacionárius állapot, irreducibilitás, periodicitás és elnyelés {#sec-stacionarius}
+
+Ha egy lánc minden állapotából minden más állapot elérhető (**irreducibilis**), és nem ciklikusan váltakozik (**aperiodikus**), akkor a $p(t)$ eloszlás egy **stacionárius eloszláshoz** $\pi$ tart, függetlenül a kezdőállapottól. A stacionárius eloszlás a $\pi = \pi P$, $\sum_i \pi_i = 1$ egyenletrendszer megoldása: azt mutatja, hosszú távon az idő mekkora hányadát tölti a rendszer az egyes állapotokban [@norris1997].
+
+A CASE02 lánca nem irreducibilis, mert a cserére váró állapotból nincs visszaút: ez egy **elnyelő állapot**, és hosszú távon minden jármű ide jut. Ha a modellt kiegészítjük azzal, hogy a csere után egy hónap alatt új, működő jármű érkezik (a cserére váró állapotból 1 valószínűséggel a működőbe lépünk), a lánc irreducibilissá válik. Ennek stacionárius eloszlása $\pi = (0{,}817;\ 0{,}151;\ 0{,}032)$: hosszú távon a szervezetnek az idő 81,7%-ában van működő járműve.
+
+A stacionárius eloszlás *létezése* és a hozzá való *konvergencia* két külön kérdés. A $P = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$ lánc irreducibilis, és stacionárius eloszlása $(0{,}5;\ 0{,}5)$, de az első állapotból indulva az eloszlás hónapról hónapra $(1, 0)$ és $(0, 1)$ között váltakozik, soha nem konvergál. Ez a **periodicitás**. A valóságban ritka a tiszta periodicitás, de egy erősen ciklikus folyamat (például félévente váltakozó terhelés) hasonló viselkedést mutathat.
+
+## Várható időtartam és kumulált költség {#sec-elnyelesi-ido}
+
+Elnyelő láncnál két kérdés különösen fontos: mennyi ideig marad a rendszer az átmeneti állapotokban, és mennyibe kerül ez? Ha $Q$ az átmeneti állapotokra szűkített mátrix, az $N = (I - Q)^{-1}$ **alapmátrix** $(i,j)$ eleme azt adja meg, hány időszakot tölt várhatóan a rendszer a $j$ állapotban, ha az $i$-ből indul. Az elnyelésig várható idő az alapmátrix sorösszege [@kemeny1960].
+
+A CASE02-ben egy működő járműből indulva a cserére szorulásig várható idő halasztott karbantartásnál 30,2 hónap, rendszeres karbantartásnál 72 hónap. A rendszeres karbantartás tehát a jármű várható élettartamát több mint kétszeresére növeli. Az első tizenkét hónapban a működési arány (rendelkezésre állás) 68,4%-ról 83,1%-ra nő.
+
+A költség az állapotokhoz és az átmenetekhez rendelhető. Ha a karbantartás havonta 40 ezer forintba kerül a működő hónapokban, egy javítási hónap 300 ezer, egy cserére várakozó hónap 500 ezer forintba (pótjármű és elmaradt munka), az első év várható költsége halasztásnál 1,39, karbantartásnál 1,11 millió forint. A karbantartás tehát nemcsak a rendelkezésre állást javítja, hanem olcsóbb is, mert a megelőzött javítások és cserék többet érnek a karbantartás díjánál.
+
+## Cselekvésfüggő átmenet és a Markov-döntési folyamat {#sec-mdp}
+
+A két politika összevetése egy általánosabb gondolat legegyszerűbb esete. Egy **Markov-döntési folyamatban** (*Markov decision process*, MDP) minden állapotban a döntéshozó választ egy cselekvést, és a cselekvés határozza meg az átmeneti valószínűségeket és a költséget [@puterman1994]. A cél egy **politika**: egy szabály, amely minden állapothoz megmondja, melyik cselekvést válasszuk, úgy, hogy a hosszú távú várható költség a legkisebb legyen.
+
+A CASE02-ben a politika lehetne állapotfüggő is: például csak akkor végezzünk karbantartást, ha a jármű egy javításból tér vissza. Az optimális politikát a dinamikus programozás eszközeivel (értékiteráció, politikaiteráció) lehet kiszámítani; ezek a könyv kereteit meghaladják, a Döntési műhely egy kis, kétállapotú példán mutatja be őket. A gondolat a [-@sec-dontesi-fak]. fejezet döntési fáinak ismétlődő változata: minden időszakban egy döntés és egy véletlen esemény követi egymást.
+
+::: {.hiba title="A Markov-feltevés és a konvergencia határai"}
+Két gyakori hiba van. Az egyik, hogy a múltfüggést elhanyagoljuk, mert az állapotok elnevezése ezt elfedi: ha a meghibásodás esélye az életkorral nő, egy állandó átmeneti mátrix alábecsüli a későbbi meghibásodásokat. A másik, hogy a stacionárius eloszlást a rövid távú viselkedésre alkalmazzuk: a stacionárius eloszlás csak hosszú távon érvényes, és egy elnyelő állapotos láncban nem is értelmezhető a megszokott módon.
+:::
+
+::: {.kitekintes title="Átviteli példa: tanulási állapotok (CASE05)"}
+Egy online kurzus résztvevői hetente három állapot egyikében vannak: aktívan tanulnak, szüneteltetnek, vagy befejezték (illetve feladták). Az átmenetek a heti aktivitásból becsülhetők. A lánc megmutatja, hány hét alatt fejezi be várhatóan egy résztvevő a kurzust, és melyik átmenet javítása (például a szüneteltetőkhöz küldött emlékeztető) segítene a legtöbbet. A Markov-feltevés itt is kérdéses: aki már kétszer szüneteltetett, valószínűleg nagyobb eséllyel adja fel, ezért az állapotot érdemes a szüneteltetések számával bővíteni.
+:::
+
+::: {.osszefoglalo}
+- A Markov-lánc állapotokkal és átmeneti valószínűségekkel írja le a rendszert; a Markov-feltevés szerint a jövő csak a jelen állapottól függ.
+- Az átmeneti mátrix minden sorának összege 1; sorvektor-konvencióval $p(t+1) = p(t)P$.
+- A CASE02 járműve két hónap után 79,5%, egy év után 56% eséllyel működik halasztott karbantartás mellett.
+- Irreducibilis, aperiodikus láncnál az eloszlás a stacionárius eloszláshoz tart; a létezés és a konvergencia külön kérdés, a periodikus lánc nem konvergál.
+- Az elnyelő láncban az alapmátrix adja az állapotokban töltött várható időt; a rendszeres karbantartás a cseréig várható időt 30-ról 72 hónapra növeli, és az első év költségét is csökkenti.
+- A Markov-döntési folyamatban a cselekvés határozza meg az átmeneteket; a cél egy hosszú távon optimális politika.
+:::
+
+::: {.onell}
+1. Mit jelent a Markov-feltevés, és mikor sérül egy járműmodellben?
+2. Számold ki a karbantartásos politikában a két hónap utáni eloszlást egy működő járműből indulva!
+3. Miért nem irreducibilis a CASE02 eredeti lánca, és hogyan lehet azzá tenni?
+4. Egy kétállapotú lánc: $P = \begin{pmatrix} 0{,}9 & 0{,}1 \\ 0{,}5 & 0{,}5 \end{pmatrix}$. Mekkora a stacionárius eloszlása?
+5. Egy elemző a stacionárius eloszlás alapján azt állítja, hogy az első hónapban a jármű 82%-ban működik. Mi a hiba?
+
+::: {.megoldas}
+1. Hogy a következő állapot csak a jelenlegitől függ, a múlttól nem. Sérül, ha például a meghibásodás esélye az életkortól vagy a korábbi javítások számától függ.
+2. $p(1) = (0{,}92;\ 0{,}07;\ 0{,}01)$; $p(2) = (0{,}92\cdot0{,}92 + 0{,}07\cdot0{,}60;\ 0{,}92\cdot0{,}07 + 0{,}07\cdot0{,}35;\ 0{,}92\cdot0{,}01 + 0{,}07\cdot0{,}05 + 0{,}01) = (0{,}8884;\ 0{,}0889;\ 0{,}0227)$.
+3. Mert a cserére váró állapotból nincs visszaút (elnyelő). Ha a csere után új, működő jármű érkezik, vagyis a cserére váró állapotból átmenet vezet a működőbe, minden állapot elérhetővé válik minden másikból.
+4. $\pi_1 = 0{,}9\pi_1 + 0{,}5\pi_2$, amiből $0{,}1\pi_1 = 0{,}5\pi_2$, $\pi_1 = 5\pi_2$; $\pi_1 + \pi_2 = 1$ miatt $\pi = (5/6;\ 1/6) \approx (0{,}833;\ 0{,}167)$.
+5. A stacionárius eloszlás hosszú távú arány; az első hónapban az eloszlást a kezdőállapot és az átmeneti mátrix első sora határozza meg (működő járműből indulva 85%). Ráadásul az eredeti elnyelő láncra a stacionárius eloszlás nem is ez.
+:::
+:::
+
+::: {.forras}
+- Kemeny, J. G., Snell, J. L. (1960): *Finite Markov Chains* – az alapmátrix és az elnyelő láncok [@kemeny1960].
+- Norris, J. R. (1997): *Markov Chains* – a stacionárius eloszlás, az irreducibilitás és a periodicitás [@norris1997].
+- Puterman, M. L. (1994): *Markov Decision Processes* [@puterman1994].
+- Page, S. E. (2018): *The Model Thinker* – a Markov-modellek szerepe a döntésekben [@page2018].
+:::
+
+::: {.labor}
+A Döntési műhely 20. műhelyében a Markov-alkalmazással (H20) állapottáblát, állapotpályát és két cselekvési politika összevetését készítheted el. Az E20 munkafüzet és az N20 notebook a sorvektor-konvenciót használja, ellenőrzi a sorösszegeket, és egy periodikus ellenpéldát is tartalmaz.
+:::

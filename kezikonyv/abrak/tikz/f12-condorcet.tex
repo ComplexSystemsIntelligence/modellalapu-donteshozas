@@ -1,0 +1,12 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{peabra}
+\begin{document}
+\begin{tikzpicture}[every node/.append style={font=\scriptsize}]
+  \node[anchor=west, align=left] at (-6.4,1.0) {\textbf{1. résztvevő:} X $\succ$ Y $\succ$ Z\\[1mm]\textbf{2. résztvevő:} Y $\succ$ Z $\succ$ X\\[1mm]\textbf{3. résztvevő:} Z $\succ$ X $\succ$ Y};
+  \node[circle, draw=peKek, fill=peHalvany, line width=1pt, minimum size=10mm, font=\small\bfseries] (X) at (90:1.6) {X};
+  \node[circle, draw=peZold, fill=peZoldH, line width=1pt, minimum size=10mm, font=\small\bfseries] (Y) at (330:1.6) {Y};
+  \node[circle, draw=peLila, fill=peLilaH, line width=1pt, minimum size=10mm, font=\small\bfseries] (Z) at (210:1.6) {Z};
+  \draw[nyil, bend left=20] (X) to node[right] {2:1} (Y); \draw[nyil, bend left=20] (Y) to node[below] {2:1} (Z); \draw[nyil, bend left=20] (Z) to node[left] {2:1} (X);
+  \node[pirosdoboz=52mm, anchor=west] at (2.4,0.2) {Páronkénti többségi szavazással X legyőzi Y-t, Y Z-t, Z pedig X-et: a közös preferencia körbe fut, nincs Condorcet-győztes.};
+\end{tikzpicture}
+\end{document}

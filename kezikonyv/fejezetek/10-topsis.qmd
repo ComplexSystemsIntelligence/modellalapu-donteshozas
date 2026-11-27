@@ -1,0 +1,158 @@
+# TOPSIS és az ideális megoldás közelsége {#sec-topsis}
+
+![](../abrak/gen/terkep-10.svg){width=100%}
+
+::: {.kartya kartya="F10" title="Milyen messze van az ideális?" demo="h10-topsis#K06"}
+A csapat olyan járművet szeretne, amely egyszerre a legolcsóbb, a legtisztább és a legnagyobb hatótávú. Egyik jelölt sem ilyen, ezért az a kérdés, mit jelent közel lenni hozzá.
+
+**A lényeg:** Az ideálhoz való közelség a választott skáláktól, a súlyoktól és a távolság fogalmától is függ.
+
+**Kérdés:** Melyik tulajdonságban fogadnál el nagyobb eltérést az ideálistól a saját helyzetedben?
+:::
+
+Az additív értékmodell azt kérdezi, *mennyi értéket* gyűjt össze egy jelölt a kritériumokon. Egy másik, szemléletes kérdés is feltehető: *milyen közel* van egy jelölt egy elképzelt ideális megoldáshoz, és milyen messze a legrosszabbtól? Erre épül a **TOPSIS** (*Technique for Order of Preference by Similarity to Ideal Solution*), amelyet Hwang és Yoon 1981-ben mutatott be [@hwang1981]. A módszer egyszerű, geometriailag jól elképzelhető, ezért széles körben használják [@behzadian2012]. Ugyanakkor a CASE02-n más rangsort ad, mint az additív modell, és ez a fejezet egyik fő tanulsága: a két eredmény eltérése nem hiba, hanem a módszerek eltérő feltevéseinek következménye.
+
+::: {.cel}
+A fejezet végére képes leszel
+
+- megmagyarázni az ideálpont és a negatív ideál gondolatát, és a távolság megválasztásának szerepét;
+- vektornormalizálással és súlyozással felírni a súlyozott normált mátrixot;
+- meghatározni a pozitív és a negatív ideált haszon- és költségkritériumra;
+- kiszámítani a távolságokat és a relatív közelséget egy kis, kézzel követhető példán;
+- bemutatni, hogyan változik az eredmény a normalizálással és az alternatívakészlettel;
+- értelmezni a TOPSIS és az additív értékmodell eltérő rangsorát.
+:::
+
+A fejezet először az ideálpont gondolatát mutatja be. Ezután a TOPSIS négy számítási lépését veszi sorra egy háromjelöltes, kétkritériumos kézi példán, majd a teljes CASE02-n. A negyedik szakasz a normalizálás és az alternatívakészlet változásának hatását vizsgálja, az ötödik az additív modellel veti össze az eredményt.
+
+## Az ideálpont és a távolság megválasztása {#sec-idealpont}
+
+::: {.kartya kartya="K06" title="Közel a legjobbhoz vagy távol a legrosszabbtól?" demo="h10-topsis#K06"}
+Két jelölt ugyanolyan messze van az ideális megoldástól, de az egyik sokkal közelebb áll a legrosszabbhoz. Egy harmadik mindenben középszerű, mégis jól szerepel.
+
+**A lényeg:** A TOPSIS egyszerre méri a közelséget az ideálhoz és a távolságot a legrosszabbtól; a kettő aránya adja a rangsort.
+
+**Kérdés:** Melyik számít neked többet: elkerülni a legrosszabbat, vagy megközelíteni a legjobbat?
+:::
+
+Ha minden kritériumban kiválasztjuk a jelöltek legjobb értékét, egy **pozitív ideált** kapunk: egy elképzelt jelöltet, amely mindenben a legjobb. A CASE02-ben ez 10 millió forintba kerülne, 30 g/km-t bocsátana ki, 600 km-t menne, évi 3 napot állna, 9 szervizpontja és 85 komfortpontja lenne. Ilyen jelölt nincs. Ugyanígy a legrosszabb értékekből egy **negatív ideál** állítható elő. A TOPSIS alapgondolata, hogy egy jó jelölt közel van a pozitív és távol a negatív ideáltól ([-@fig-topsis-ideal]. ábra).
+
+A „közel” és a „távol” egy **távolságfogalmat** feltételez, és a választásnak következménye van. A TOPSIS alapváltozata az euklideszi távolságot használja, amelyben a nagy eltérések négyzetesen számítanak: egy kritériumban elszenvedett nagy hátrány erősebben rontja a helyzetet, mint több kisebb. Ez éles különbség az additív modellhez képest, amelyben a hátrányok lineárisan összegződnek. A távolságot továbbá csak akkor lehet értelmezni, ha a kritériumok közös skálán vannak, ezért a TOPSIS normalizálással kezd.
+
+## A számítás lépései {#sec-topsis-lepesek}
+
+A TOPSIS négy lépésben számol [@hwang1981].
+
+**1. Vektornormalizálás.** Minden oszlopot elosztunk a hosszával:
+$$
+r_{ij} = \frac{x_{ij}}{\sqrt{\sum_{i} x_{ij}^2}} .
+$$ {#eq-topsis-norm}
+
+**2. Súlyozás.** A normált értékeket egyszer szorozzuk a súlyokkal: $z_{ij} = w_j\,r_{ij}$.
+
+**3. Ideálok.** A pozitív ideál haszonkritériumnál az oszlop maximuma, költségkritériumnál a minimuma; a negatív ideál fordítva:
+$$
+z_j^{+} = \begin{cases}\max_i z_{ij} & \text{haszonkritérium} \\ \min_i z_{ij} & \text{költségkritérium}\end{cases},\qquad
+z_j^{-} = \begin{cases}\min_i z_{ij} & \text{haszonkritérium} \\ \max_i z_{ij} & \text{költségkritérium}\end{cases}.
+$$
+
+**4. Távolságok és relatív közelség.** Euklideszi távolság mindkét ideáltól, majd ezek aránya:
+$$
+d_i^{+} = \sqrt{\sum_j (z_{ij} - z_j^{+})^2}, \qquad d_i^{-} = \sqrt{\sum_j (z_{ij} - z_j^{-})^2}, \qquad C_i = \frac{d_i^{-}}{d_i^{+} + d_i^{-}} .
+$$ {#eq-topsis-c}
+
+A $C_i$ 0 és 1 közé esik: 1, ha a jelölt egybeesik a pozitív ideállal, 0, ha a negatívval. A rangsor $C_i$ csökkenő sorrendje.
+
+::: {.pelda title="Kézi példa: három jelölt, két kritérium"}
+Vegyük a CASE02 három jelöltjét csak két kritériummal, a költséggel (C1, költségjellegű) és a hatótávval (C3, haszonjellegű), egyenlő, 0,5-ös súllyal: A (10; 600), C (14; 400), D (11; 450).
+
+*1. lépés.* Az oszlophosszak $\sqrt{10^2 + 14^2 + 11^2} = \sqrt{417} = 20{,}42$ és $\sqrt{600^2 + 400^2 + 450^2} = 850$. A normált értékek: A (0,4897; 0,7059), C (0,6856; 0,4706), D (0,5387; 0,5294).
+
+*2. lépés.* A súlyozott értékek a fenti számok fele: A (0,2449; 0,3529), C (0,3428; 0,2353), D (0,2693; 0,2647).
+
+*3. lépés.* A pozitív ideál (0,2449; 0,3529), mert a költségnél a kisebb, a hatótávnál a nagyobb a jobb; a negatív ideál (0,3428; 0,2353). Ebben a két kritériumban A mindkettőben a legjobb, ezért egybeesik a pozitív ideállal; C mindkettőben a legrosszabb.
+
+*4. lépés.* D-re $d^{+} = \sqrt{0{,}0244^2 + 0{,}0882^2} = 0{,}0916$, $d^{-} = \sqrt{0{,}0735^2 + 0{,}0294^2} = 0{,}0791$, így $C_\text{D} = 0{,}0791/(0{,}0916 + 0{,}0791) = 0{,}464$. A-ra $C = 1$, C-re $C = 0$.
+:::
+
+![A kézi példa súlyozott normált terében a pozitív és a negatív ideál, valamint D két távolsága. A vízszintes tengely fordított, hogy jobbra legyen a jobb.](../abrak/gen/f10-ideal.svg){#fig-topsis-ideal width=100%}
+
+## A CASE02 TOPSIS-rangsora {#sec-topsis-case02}
+
+A teljes CASE02-re, az előszűrt A–D jelöltekkel, a nyers adatokkal és a bázissúlyokkal (0,35; 0,15; 0,15; 0,15; 0,10; 0,10) az eredmény:
+
+| Jelölt | $d^{+}$ | $d^{-}$ | $C$ | TOPSIS-rang | Additív rang |
+|:--|--:|--:|--:|:-:|:-:|
+| A | 0,1071 | 0,0664 | 0,3828 | 4. | 2. |
+| B | 0,0654 | 0,0627 | 0,4895 | 3. | 3. |
+| C | 0,0692 | 0,1006 | 0,5924 | 2. | 4. |
+| D | 0,0414 | 0,0926 | 0,6913 | 1. | 1. |
+
+: A CASE02 TOPSIS-eredménye és az additív rangsor összevetése {#tbl-topsis-case02}
+
+A TOPSIS-rangsor **D > C > B > A**, az additív rangsor D > A > B > C. D mindkét módszer szerint első, de A és C helyet cserél: A az additív modellben a második, a TOPSIS-ban az utolsó. A magyarázat az euklideszi távolságban van. A kibocsátásban nagyon messze esik a legjobb értéktől (150 g/km a C 30 g/km-ével szemben), és ez a nagy eltérés a távolságban négyzetesen számít, így A $d^{+}$ értéke a legnagyobb. C viszont a kibocsátásban egybeesik az ideállal, a költségben pedig a negatív ideállal, de a többi kritériumban kiegyensúlyozottabb, mint A.
+
+::: {.demo app="h10-topsis" nezet="K06" magassag="1040" title="Próbáld ki: TOPSIS-geometria"}
+Előbb tippeld meg, melyik jelölt lesz az utolsó a TOPSIS szerint. Ezután változtasd a súlyokat és a kritériumok irányát; az alkalmazás megmutatja a normált és a súlyozott mátrixot, az ideálokat, a távolságokat és a relatív közelséget, valamint egy választott kritériumpár kétdimenziós képét.
+:::
+
+## A normalizálás és az alternatívakészlet szerepe {#sec-topsis-normalizalas}
+
+A TOPSIS egyik fontos tulajdonsága, hogy minden jelölt pontszáma a *többi jelölttől* is függ, mert a normalizálás és az ideálok a jelöltekből számolódnak. Ez két következménnyel jár.
+
+Az első, hogy egy új jelölt felvétele megváltoztatja a meglévők pontszámát, akkor is, ha az új jelölt rosszabb mindegyiknél. A CASE01 laptopjainál például (ár 0,4, a többi három kritérium 0,2 súllyal) L1 közelsége 0,634. Ha egy minden szempontból rosszabb hatodik gépet veszünk fel (480 ezer Ft, 2,6 kg, 4 óra, 58 pont), L1 közelsége 0,698-ra nő, mert a negatív ideál távolabb kerül. A sorrend ebben az esetben nem változik.
+
+A második következmény, hogy szoros helyzetben a sorrend is megváltozhat. A CASE02-ben B és C közelsége 0,49 és 0,59. Ha a jelöltek közé egy F jelöltet veszünk fel (12 millió Ft, 200 g/km, 250 km, 8 nap, 7 szervizpont, 60 komfortpont), amelyet B minden szempontból dominál, a négy eredeti jelölt sorrendje D > C > B > A-ról **D > B > C > A**-ra változik: B és C helyet cserél, pedig az új jelölt egyikükkel sem versenyképes. Ez a **rangsorfordulás**, amelyet a [-@sec-ahp-vs-mavt]. szakaszban a teljes AHP-nál is láttunk. Az additív értékmodellben, rögzített horgonyokkal, ilyen nem fordulhat elő.
+
+::: {.hiba title="Kétszeres súlyozás és a speciális esetek"}
+A súlyokat a TOPSIS-ban egyszer kell alkalmazni: vagy a normált mátrixra, vagy a távolság képletében, de nem mindkét helyen. A kétszeres súlyozás a súlyok négyzetét alkalmazná, ami a nagy súlyú kritériumokat észrevétlenül felerősíti. Két további speciális esetet is kezelni kell. Ha egy oszlop minden eleme nulla, a normalizálás nullával osztana; ilyenkor a kritérium nem különbözteti meg a jelölteket, és ki kell hagyni. Ha két jelölt minden kritériumban azonos, vagy egyetlen jelölt maradt, $d^{+} + d^{-} = 0$ lehet; ekkor a helyes eredmény az, hogy „nem különböztethető meg”, nem egy önkényesen választott rangsor. Az alapváltozat nemnegatív adatokat feltételez, más skálákhoz külön transzformációs szabály kell.
+:::
+
+## Összevetés az additív értékmodellel {#sec-topsis-vs-additiv}
+
+A [-@fig-rangsorok]. ábra a CASE02 három módszerrel kapott rangsorát mutatja: az additív értékmodellét, a TOPSIS-ét és a következő fejezet PROMETHEE II-módszeréét. D mindhárom módszer szerint első, ami erősíti a javaslatot. A második helyen azonban eltérés van.
+
+![A CASE02 rangsora három módszerrel, azonos adatokkal és azonos súlyszámokkal. D mindhárom módszerrel első; A és C helye a TOPSIS-ban felcserélődik.](../abrak/gen/f10-rangsorok.svg){#fig-rangsorok width=88%}
+
+A különbség három forrásból ered. Az első a **geometria**: az additív modell lineárisan összegzi az értékeket, a TOPSIS az euklideszi távolsággal a nagy egyedi eltéréseket bünteti. A második a **skálázás**: az additív modell rögzített, a döntéshozó által megadott horgonyokhoz mér, a TOPSIS a jelöltekből számolt vektornormalizálással. A harmadik a **súlyok jelentése**: a [-@sec-swing]. szakaszban a súly a horgonyok közötti tartományhoz kötött átváltás volt; a TOPSIS-ban ugyanaz a 0,35 a vektornormált skálához kötődik, így más átváltást fejez ki. Az azonos súlyszámok tehát nem jelentenek azonos preferenciát.
+
+Melyik eredmény a „helyes”? Egyik sem modellfüggetlen igazság. Ha a döntéshozó elfogadja, hogy a hátrányok kompenzálhatók, és a horgonyokhoz kötött átváltásokat tudatosan rögzítette, az additív modell a következetesebb. Ha fontos neki, hogy egyetlen kritériumban se legyen nagyon messze a legjobbtól, a TOPSIS geometriája jobban kifejezheti a preferenciáit. A választást a döntéshozóval együtt, a feltevések megbeszélése után kell meghozni, és a döntési feljegyzésben indokolni.
+
+::: {.kitekintes title="Átviteli példa: egy dominált alternatíva hatása (CASE01)"}
+A laptopválasztásban a hallgató egy hatodik, minden szempontból rosszabb gépet is felvesz a listára, mert egy ismerőse ajánlotta. A TOPSIS-pontszámok mind megváltoznak, bár a sorrend most nem. Ha a hallgató az eredményt két hét múlva újraszámolja egy bővebb listával, nem kell meglepődnie, hogy a számok mások lettek. Ezért a TOPSIS-eredmény mellé mindig oda kell írni, milyen jelöltkészleten számolták. Ha az összehasonlításnak a jelöltkészlettől függetlennek kell lennie, rögzített horgonyú értékfüggvényekre van szükség.
+:::
+
+::: {.osszefoglalo}
+- A TOPSIS a jelölteket a pozitív ideáltól és a negatív ideáltól mért távolságuk aránya, a relatív közelség szerint rangsorolja.
+- A számítás négy lépése: vektornormalizálás, egyszeri súlyozás, az ideálok meghatározása az irány szerint, a távolságok és a relatív közelség kiszámítása.
+- Az euklideszi távolság a nagy egyedi eltéréseket négyzetesen bünteti; ez a TOPSIS fő geometriai különbsége az additív modelltől.
+- A normalizálás és az ideálok a jelöltekből számolódnak, ezért egy új, akár dominált jelölt megváltoztathatja a pontszámokat és szoros helyzetben a sorrendet is.
+- A CASE02 TOPSIS-rangsora D > C > B > A, az additív modellé D > A > B > C; az eltérés a geometriából, a skálázásból és a súlyok eltérő jelentéséből ered, nem számolási hibából.
+- Az azonos súlyszámok különböző módszerekben nem azonos preferenciát jelentenek.
+:::
+
+::: {.onell}
+1. Mi a pozitív és a negatív ideál egy költségkritériumnál?
+2. Számold ki a kézi példában A $d^{+}$, $d^{-}$ és $C$ értékét!
+3. Miért kerül A a TOPSIS-rangsor végére, ha az additív modellben a második?
+4. Mit jelent, hogy a TOPSIS-ban rangsorfordulás léphet fel? Miért nem fordul elő ez a rögzített horgonyú additív modellben?
+5. Egy kolléga a súlyokat a normált mátrixra és a távolságképletben is alkalmazza. Milyen hatása van ennek?
+
+::: {.megoldas}
+1. Költségkritériumnál a pozitív ideál a súlyozott normált oszlop legkisebb, a negatív ideál a legnagyobb értéke.
+2. A egybeesik a pozitív ideállal: $d^{+} = 0$; $d^{-} = \sqrt{(0{,}2449-0{,}3428)^2 + (0{,}3529-0{,}2353)^2} = \sqrt{0{,}00958 + 0{,}01383} = 0{,}1530$; $C = 0{,}1530/(0 + 0{,}1530) = 1$.
+3. Mert a kibocsátásban (és a komfortban) nagyon messze esik a legjobb értéktől, és az euklideszi távolságban ez a nagy eltérés négyzetesen számít; az additív modellben ugyanezt a hátrányt a költségben és a hatótávban elért nagy előnye lineárisan kompenzálja.
+4. Egy új jelölt felvétele (akár egy dominált jelölté is) megváltoztathatja a meglévők sorrendjét, mert a normalizálás és az ideálok a jelöltekből számolódnak. A rögzített horgonyú additív modellben minden jelölt értéke csak a saját adataitól és a horgonyoktól függ, ezért egy új jelölt nem hat a meglévők értékére.
+5. A súlyok négyzete érvényesül, ami a nagy súlyú kritériumokat aránytalanul felerősíti; a súlyokat csak egyszer szabad alkalmazni.
+:::
+:::
+
+::: {.forras}
+- Hwang, C.-L., Yoon, K. (1981): *Multiple Attribute Decision Making: Methods and Applications.* Springer – a TOPSIS eredeti leírása [@hwang1981].
+- Behzadian, M. és mtsai (2012): A state-of-the-art survey of TOPSIS applications [@behzadian2012].
+- Greco, S., Ehrgott, M., Figueira, J. R. (szerk., 2016): *Multiple Criteria Decision Analysis: State of the Art Surveys* – a módszercsaládok összehasonlítása [@greco2016].
+:::
+
+::: {.labor}
+A Döntési műhely 10. műhelyében a TOPSIS-alkalmazással (H10) követheted a számítás minden lépését, és egy dominált jelölt felvételével kipróbálhatod a normalizálás hatását. Az E10 munkafüzet és az N10 notebook a CASE02 referenciaértékeit állítja elő, és kezeli a nulla normájú oszlop és az azonos jelöltek speciális esetét.
+:::

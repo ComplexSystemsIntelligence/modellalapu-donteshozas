@@ -1,0 +1,179 @@
+# AHP: páronkénti összehasonlítás {#sec-ahp}
+
+![](../abrak/gen/terkep-09.svg){width=100%}
+
+::: {.kartya kartya="F09" title="Mennyire illenek össze az ítéleteid?" demo="h09-ahp#K05"}
+Valaki kétszer fontosabbnak tartja A-t B-nél, B-t C-nél, aztán C-t is fontosabbnak mondja A-nál. Amikor az ítéleteket átbeszélik, új kérdések merülnek fel.
+
+**A lényeg:** Ha a páronkénti ítéleteket együtt vizsgáljuk, észrevehetjük a tisztázásra szoruló ellentmondásokat.
+
+**Kérdés:** Melyik összehasonlítást gondolnád újra, ha a három ítéletet egyszerre látnád?
+:::
+
+Sokan könnyebben mondják meg két dolog közül, melyik a fontosabb és mennyivel, mint hogy hat szempontnak egyszerre adjanak súlyt. Az **analitikus hierarchia eljárás** (*analytic hierarchy process*, AHP) erre a képességre épít. Thomas Saaty az 1970-es években dolgozta ki [@saaty1980; @saaty1990], és azóta a legszélesebb körben alkalmazott többkritériumos módszerek közé tartozik. Az AHP három dolgot tesz: hierarchiába rendezi a döntési problémát, páronkénti ítéletekből prioritásokat számol, és méri, mennyire következetesek ezek az ítéletek. Ez a fejezet mindhárom lépést bemutatja, és azt is, mire kell figyelni, ha az AHP-val kapott súlyokat egy additív értékmodellben használjuk.
+
+::: {.cel}
+A fejezet végére képes leszel
+
+- egy döntési problémát hierarchiába rendezni, és helyesen megfogalmazni az összehasonlítási kérdést;
+- felépíteni egy pozitív reciprok páros összehasonlítási mátrixot, és ellenőrizni a reciprok tulajdonságot;
+- kiszámítani a prioritásokat a fő sajátvektorral és a geometriai átlaggal, és megmagyarázni a kettő különbségét;
+- kiszámítani és értelmezni a konzisztenciaindexet és a konzisztenciaarányt;
+- elkülöníteni a teljes AHP-t és az AHP-val súlyozott értékmodellt;
+- csoportos ítéleteket összesíteni, és megnevezni az összesítés két módját.
+:::
+
+A fejezet a hierarchiával és az összehasonlítási kérdéssel kezd, mert a jó kérdés itt is a helyes eredmény előfeltétele. Ezután a páros összehasonlítási mátrixot, a prioritások számítását és a konzisztencia mérését tárgyalja. A negyedik szakasz a sajátvektoros és a geometriai átlagos eljárást veti össze, az ötödik az AHP-súlyok és a swing-súlyok kapcsolatát vizsgálja, az utolsó pedig a csoportos ítéleteket.
+
+## Hierarchia és összehasonlítási kérdés {#sec-ahp-hierarchia}
+
+Az AHP első lépése a döntési probléma **hierarchiába** rendezése: legfelül a fő cél, alatta a célcsoportok, alattuk a kritériumok, a legalsó szinten pedig az alternatívák. Ez lényegében a [-@sec-celfa]. szakasz célfája, kiegészítve az alternatívák szintjével. Minden szinten az azonos szülőhöz tartozó elemeket hasonlítjuk össze páronként a szülőre való tekintettel: a három célcsoportot a fő célra, a gazdaságosság két kritériumát a gazdaságosságra nézve, és így tovább.
+
+A kérdés megfogalmazása kulcsfontosságú. A „mennyivel fontosabb a gazdaságosság a környezeti hatásnál?” kérdés ugyanabban a csapdában van, mint a [-@sec-swing]. szakaszban a tartomány nélküli fontossági kérdés: nem mondja meg, *mekkora* gazdaságossági és környezeti különbségről van szó. A jól megfogalmazott kérdés a tartományokra hivatkozik: „a mi döntésünkben a jelöltek közötti költségkülönbség (8–18 millió Ft) mennyivel fontosabb, mint a kibocsátási különbség (0–200 g/km)?” Ezzel az AHP-ítélet közel kerül a swing-ítélethez.
+
+## A pozitív reciprok mátrix és az ítéleti skála {#sec-ahp-matrix}
+
+::: {.kartya kartya="K05" title="Mennyivel fontosabb?" demo="h09-ahp#K05"}
+Három célcsoport közül kell súlyt adni: gazdaságosság, környezet, használhatóság. Hármat egyszerre nehéz összevetni, de két-két szempontról könnyen megmondod, melyik a fontosabb, és nagyjából mennyivel.
+
+**A lényeg:** A páronkénti ítéletekből súlyok számolhatók, és az ítéletek következetessége is mérhető.
+
+**Kérdés:** Hányszor fontosabb neked a gazdaságosság a környezeti hatásnál ebben a döntésben?
+:::
+
+A páronkénti ítéleteket egy $n\times n$-es **páros összehasonlítási mátrixba** gyűjtjük. Az $a_{ij}$ elem azt fejezi ki, hányszor fontosabb az $i$-edik elem a $j$-ediknél. Saaty 1–9-es **ítéleti skálát** javasolt ([-@fig-ahp-skala]. ábra): az 1 azonos fontosságot, a 3 valamivel, az 5 erősen, a 7 nagyon erősen, a 9 rendkívül fontosabbat jelent, a páros számok a köztes fokozatok [@saaty1980].
+
+![Saaty ítéleti skálája. A páros értékek a köztes fokozatok, a fordított összehasonlítás reciprok értéket kap.](../abrak/gen/f09-skala.svg){#fig-ahp-skala width=92%}
+
+::: {.fogalom title="Pozitív reciprok mátrix"}
+Az $A = (a_{ij})$ mátrix **pozitív reciprok**, ha minden eleme pozitív, és $a_{ji} = 1/a_{ij}$, $a_{ii} = 1$. Egy $n\times n$-es mátrixhoz így elég $n(n-1)/2$ ítéletet megadni; három elemhez hármat, hat elemhez tizenötöt. A mátrix **konzisztens**, ha minden $i, j, k$-ra $a_{ik} = a_{ij}\,a_{jk}$: ha A kétszer fontosabb B-nél, B kétszer C-nél, akkor A négyszer fontosabb C-nél.
+:::
+
+::: {.pelda title="Egy konzisztens mátrix"}
+Az
+$$
+A = \begin{pmatrix} 1 & 2 & 4 \\ 1/2 & 1 & 2 \\ 1/4 & 1/2 & 1 \end{pmatrix}
+$$
+mátrix konzisztens: $a_{13} = 4 = a_{12}\,a_{23} = 2\cdot2$. Konzisztens mátrixnál minden oszlop arányos ugyanazzal a súlyvektorral; itt az első oszlop $(1;\ 1/2;\ 1/4)$, normálva $(4/7;\ 2/7;\ 1/7) \approx (0{,}571;\ 0{,}286;\ 0{,}143)$. Ez a prioritásvektor.
+:::
+
+## Prioritások a fő sajátvektorból {#sec-ahp-sajatvektor}
+
+A valódi ítéletek ritkán teljesen konzisztensek. Saaty ezért azt javasolta, hogy a prioritásokat a mátrix **fő jobb sajátvektorából** számoljuk:
+
+$$
+A\,w = \lambda_{\max}\,w, \qquad \sum_i w_i = 1 ,
+$$ {#eq-ahp-sajat}
+
+ahol $\lambda_{\max}$ a legnagyobb sajátérték. Pozitív mátrixnak a Perron–Frobenius-tétel szerint van egyértelmű legnagyobb pozitív sajátértéke és pozitív sajátvektora. Konzisztens mátrixnál $\lambda_{\max} = n$, és a sajátvektor a fenti súlyvektor; minél kevésbé konzisztens a mátrix, annál nagyobb $\lambda_{\max}$ az $n$-nél. A sajátvektor egyszerű közelítő számítása a **hatványiteráció**: egy tetszőleges pozitív kiinduló vektort ismételten megszorzunk $A$-val és normálunk, amíg a változás egy rögzített küszöb alá nem esik. Az E09 munkafüzet makró nélkül ezt az eljárást használja.
+
+::: {.eset eset="2" title="CASE02 – A célcsoportok súlyozása AHP-val"}
+A gazdasági igazgató a három célcsoportot hasonlítja össze. Ítélete szerint a gazdaságosság háromszor fontosabb a környezetnél, a használhatóság szintén háromszor, a gazdaságosság és a használhatóság pedig egyformán fontos. A mátrix
+$$
+\begin{pmatrix} 1 & 3 & 1 \\ 1/3 & 1 & 1/3 \\ 1 & 3 & 1 \end{pmatrix}
+$$
+konzisztens ($a_{13} = 1 = a_{12}\,a_{23} = 3\cdot\tfrac13$), a prioritásvektor $(3/7;\ 1/7;\ 3/7) \approx (0{,}429;\ 0{,}143;\ 0{,}429)$, $\lambda_{\max} = 3$ ([-@fig-ahp-paros]. ábra, bal oldal).
+:::
+
+## Konzisztenciaindex és konzisztenciaarány {#sec-ahp-konzisztencia}
+
+Az ítéletek következetességét Saaty két mutatóval méri:
+
+$$
+\text{CI} = \frac{\lambda_{\max} - n}{n - 1}, \qquad \text{CR} = \frac{\text{CI}}{\text{RI}_n} ,
+$$ {#eq-ahp-ci}
+
+ahol $\text{RI}_n$ a **véletlen index**: véletlenszerűen kitöltött $n\times n$-es reciprok mátrixok átlagos CI-értéke. Saaty eredeti táblázata szerint $\text{RI}_3 = 0{,}58$, $\text{RI}_4 = 0{,}90$, $\text{RI}_5 = 1{,}12$, $\text{RI}_6 = 1{,}24$ [@saaty1980]. Más szerzők kissé eltérő táblázatokat közöltek, ezért a használt táblázatot mindig meg kell nevezni. A gyakran idézett $\text{CR} \le 0{,}10$ határ *gyakorlati jelzőszám*, nem statisztikai próba. Egy- és kételemű mátrixnál a CR nem értelmezett: egyetlen ítélet nem lehet következetlen önmagával.
+
+::: {.pelda title="Körbe futó ítéletek"}
+Egy másik résztvevő szerint a gazdaságosság háromszor fontosabb a környezetnél, a környezet háromszor a használhatóságnál, de a használhatóság kétszer fontosabb a gazdaságosságnál. Az ítéletek körbe futnak ([-@fig-ahp-paros]. ábra, jobb oldal). A mátrix
+$$
+\begin{pmatrix} 1 & 3 & 1/2 \\ 1/3 & 1 & 3 \\ 2 & 1/3 & 1 \end{pmatrix},
+$$
+amelyre $\lambda_{\max} = 4{,}002$, $\text{CI} = (4{,}002 - 3)/2 = 0{,}501$ és $\text{CR} = 0{,}501/0{,}58 = 0{,}864$. A prioritásvektor $(0{,}379;\ 0{,}331;\ 0{,}289)$ szinte egyenletes: a körbe futó ítéletek kioltják egymást. A magas CR jelzi, hogy az ítéleteket újra kell gondolni.
+:::
+
+![Következetes és körbe futó páros ítéletek. A nyíl a fontosabb elem felé mutat, a szám az ítélet erőssége. A konzisztenciaarány jelzi az ellentmondást, de nem mondja meg, melyik ítéletet kell módosítani.](../abrak/gen/f09-paros.svg){#fig-ahp-paros width=100%}
+
+::: {.hiba title="Az alacsony CR nem bizonyítja a helyességet"}
+A konzisztenciaarány csak azt méri, hogy az ítéletek *egymással* összhangban vannak-e. Egy teljesen konzisztens mátrix is lehet téves, ha a döntéshozó következetesen rosszul ítél, vagy ha a kérdést tartomány nélkül tette fel. Fordítva, egy kissé magasabb CR nem feltétlenül baj: négy-öt elemnél a valódi ítéletek ritkán teljesen konzisztensek. A magas CR beszélgetésre hív: melyik ítéletben a legnagyobb az eltérés, és miért?
+:::
+
+::: {.demo app="h09-ahp" nezet="K05" magassag="1020" title="Próbáld ki: AHP-ítéletek"}
+Előbb tippeld meg, mekkora lesz a CR, ha a harmadik ítéletet megfordítod. Ezután állítsd be a három páros ítéletet a csúszkákkal. Az alkalmazás kiszámítja a sajátvektoros és a geometriai átlagos prioritásokat, a $\lambda_{\max}$-ot, a CI-t és a CR-t, és megmutatja, melyik ítélet tér el leginkább a többiből következő értéktől.
+:::
+
+## Sajátvektor és geometriai átlag {#sec-ahp-geom}
+
+A sajátvektor mellett a prioritások számításának másik elterjedt módja a **sorok geometriai átlaga**: minden sor elemeit összeszorozzuk, $n$-edik gyököt vonunk, majd normálunk [@crawford1985]:
+
+$$
+w_i = \frac{\left(\prod_{j=1}^n a_{ij}\right)^{1/n}}{\sum_k \left(\prod_{j=1}^n a_{kj}\right)^{1/n}} .
+$$ {#eq-ahp-geom}
+
+Konzisztens mátrixnál a két eljárás azonos eredményt ad. Inkonzisztens mátrixnál általában kissé eltérnek; $3\times 3$-as mátrixnál azonban a kettő mindig egybeesik, amit a fenti körbe futó példa is mutat. A geometriai átlagnak két előnye van: egyszerűen számolható (egy táblázatkezelőben egyetlen képlet), és a logaritmikus legkisebb négyzetek módszerének megoldása, így statisztikailag is értelmezhető. A sajátvektor Saaty eredeti javaslata, és a konzisztenciaindex is rá épül. A könyv alapeljárása a fő sajátvektor; a geometriai átlagot összehasonlító eljárásként mutatjuk be, és az N09 notebook mindkettőt kiszámolja.
+
+## Teljes AHP és AHP-val súlyozott értékmodell {#sec-ahp-vs-mavt}
+
+Az AHP-t kétféleképpen szokás alkalmazni, és fontos, hogy megnevezzük, melyiket használjuk.
+
+- A **teljes AHP** a hierarchia minden szintjén páronként hasonlít össze, az alternatívákat is: „a mobilitási döntésben A mennyivel jobb B-nél a költség szempontjából?” Az alternatívák prioritásait a kritériumok súlyaival összegezzük.
+- Az **AHP-val súlyozott értékmodell** csak a kritériumok súlyait határozza meg páros összehasonlítással, az alternatívákat pedig értékfüggvényekkel értékeli, ahogy a [-@sec-ertekfuggvenyek]. fejezetben.
+
+A teljes AHP egyik ismert, vitatott tulajdonsága, hogy egy új, akár irreleváns alternatíva felvétele megváltoztathatja a meglévők sorrendjét (*rangsorfordulás*, *rank reversal*). Belton és Gear mutatott rá elsőként, hogy ez a prioritások normálásának módjából ered [@belton1983]. Az AHP-val súlyozott értékmodellben, rögzített horgonyokkal, ez a jelenség nem fordul elő, mert az alternatívák értékei nem függnek egymástól.
+
+![A CASE02 hierarchiája AHP-val kapott helyi prioritásokkal és a belőlük számított globális súlyokkal. A globális súly a célcsoport prioritásának és a helyi prioritásnak a szorzata.](../abrak/gen/f09-hierarchia.svg){#fig-ahp-hierarchia width=100%}
+
+A CASE02-ben a célcsoportok súlya $(0{,}429;\ 0{,}143;\ 0{,}429)$. Ha a gazdasági igazgató a gazdaságosságon belül a költséget kétszer olyan fontosnak tartja, mint a kiesést, a használhatóságon belül pedig a hatótávot kétszer olyan fontosnak, mint a szervizpontokat és a komfortot, a globális súlyok: költség 0,286, kiesés 0,143, kibocsátás 0,143, hatótáv 0,214, szervizpont és komfort 0,107 ([-@fig-ahp-hierarchia]. ábra). Ezekkel a súlyokkal az additív értékek: A 73,39, D 73,04, B 71,07, C 62,32, vagyis **A kerül az élre**, alig megelőzve D-t.
+
+Az eltérés a bázissúlyoktól (költség 0,35, hatótáv 0,15) két forrásból ered. Az egyik, hogy a páros ítéletek a hatótávnak a bázisnál nagyobb súlyt adnak; a [-@sec-erzekenyseg-additiv]. szakaszban láttuk, hogy 0,1855 fölötti hatótávsúlynál A kerül előre. A másik, hogy az AHP-kérdések nem hivatkoztak a tartományokra, így nem világos, hogy az ítéletek ugyanazt az átváltást fejezik-e ki, mint a swing-súlyok. A tanulság nem az, hogy az egyik eljárás jó, a másik rossz, hanem az, hogy az eltérést a döntéshozóval tisztázni kell: melyik ítélet tükrözi jobban a valódi átváltásait?
+
+## Csoportos ítélet és érzékenység {#sec-ahp-csoport}
+
+Ha több résztvevő ad páros ítéleteket, kétféleképpen lehet összesíteni őket [@forman1998]. Az **ítéletek összesítésekor** (*aggregation of individual judgments*, AIJ) a résztvevők ítéleteinek elemenkénti geometriai átlagából egyetlen mátrixot képezünk, és abból számolunk prioritásokat. A geometriai átlag az egyetlen olyan átlag, amely megőrzi a reciprok tulajdonságot [@aczel1983]. A **prioritások összesítésekor** (*aggregation of individual priorities*, AIP) mindenki saját prioritásvektort kap, és ezeket átlagoljuk. Az AIJ akkor indokolt, ha a csoport egyetlen közös döntéshozóként működik; az AIP akkor, ha az egyének külön-külön döntéshozók, akiknek a nézeteit össze akarjuk vetni.
+
+::: {.pelda title="Két résztvevő összesítése"}
+A gazdasági igazgató prioritásai $(0{,}429;\ 0{,}143;\ 0{,}429)$. A fenntarthatósági felelős szerint a gazdaságosság és a környezet egyformán fontos, a használhatóság mindkettőnél kétszer fontosabb; prioritásai $(0{,}25;\ 0{,}25;\ 0{,}50)$. Az ítéletek geometriai átlagából (AIJ) $(0{,}334;\ 0{,}193;\ 0{,}473)$, a prioritások számtani átlagából (AIP) $(0{,}339;\ 0{,}196;\ 0{,}464)$ adódik. A különbség itt kicsi, de az összesítés módját mindig meg kell nevezni. A súlyok összevonása helyett gyakran informatívabb, ha az egyéni profilokat külön is megvizsgáljuk; a [-@sec-csoport]. fejezet ezt teszi.
+:::
+
+::: {.kitekintes title="Átviteli példa: projektprioritások két érintetti profillal (CASE03)"}
+A CASE03 nyolc projektjének értékelésekor a pénzügyi vezető és a fenntarthatósági felelős két célcsoportot, az eredményértéket és a fenntarthatósági hozzájárulást hasonlítja össze. A pénzügyi vezető szerint az eredmény háromszor fontosabb ($0{,}75$; $0{,}25$), a fenntarthatósági felelős szerint a kettő egyformán fontos ($0{,}5$; $0{,}5$). A két profil eltérő projektsorrendet ad. A [-@sec-portfolio]. fejezetben látni fogjuk, hogy a projektek sorrendje és a ténylegesen finanszírozható csomag eltérhet, ezért a végső döntéshez a csomagokat kell összevetni.
+:::
+
+::: {.osszefoglalo}
+- Az AHP a problémát hierarchiába rendezi, páronkénti ítéletekből prioritásokat számol, és méri az ítéletek következetességét.
+- A páros összehasonlítási mátrix pozitív reciprok; konzisztens, ha minden ítélet következik a többiből ($a_{ik} = a_{ij}a_{jk}$).
+- A prioritásokat a fő jobb sajátvektor adja; konzisztens mátrixnál $\lambda_{\max} = n$, és $\text{CI} = (\lambda_{\max}-n)/(n-1)$, $\text{CR} = \text{CI}/\text{RI}_n$; a 0,10-es határ gyakorlati jelzőszám, a használt RI-táblázatot meg kell nevezni.
+- Az alacsony CR nem bizonyítja az ítéletek helyességét, a magas CR beszélgetésre hív.
+- A geometriai átlagos eljárás egyszerűbb, $3\times3$-as mátrixnál egybeesik a sajátvektorral.
+- A teljes AHP és az AHP-val súlyozott értékmodell különböző eljárás; a teljes AHP-ban rangsorfordulás léphet fel.
+- A tartomány nélküli AHP-ítéletek más átváltást fejezhetnek ki, mint a swing-súlyok; a CASE02-ben az AHP-súlyokkal A kerül az élre.
+- A csoportos ítéletek összesíthetők az ítéletek geometriai átlagával (AIJ) vagy a prioritások átlagával (AIP); a módot meg kell nevezni.
+:::
+
+::: {.onell}
+1. Hány független ítéletet kell megadni egy 5×5-ös páros összehasonlítási mátrixhoz?
+2. Konzisztens-e a következő mátrix: $a_{12} = 2$, $a_{23} = 3$, $a_{13} = 5$? Ha nem, mekkora $a_{13}$ tenné azzá?
+3. Egy 4×4-es mátrix legnagyobb sajátértéke 4,24. Mekkora a CI és a CR Saaty táblázatával?
+4. Mi a különbség a teljes AHP és az AHP-val súlyozott értékmodell között, és melyikben fordulhat elő rangsorfordulás?
+5. Egy elemző szerint a CR = 0,03 bizonyítja, hogy a csoport súlyai helyesek. Mit vetnél ellen?
+
+::: {.megoldas}
+1. $n(n-1)/2 = 5\cdot4/2 = 10$ ítéletet.
+2. Nem, mert $a_{12}\,a_{23} = 6 \ne 5$. Konzisztens akkor lenne, ha $a_{13} = 6$.
+3. $\text{CI} = (4{,}24 - 4)/3 = 0{,}08$; $\text{CR} = 0{,}08/0{,}90 \approx 0{,}089$, a 0,10-es gyakorlati határ alatt.
+4. A teljes AHP az alternatívákat is páronként hasonlítja össze, és az alternatívák prioritásait normálja; az AHP-val súlyozott értékmodell csak a kritériumsúlyokat határozza meg páros összehasonlítással, az alternatívákat rögzített horgonyú értékfüggvényekkel értékeli. A rangsorfordulás a teljes AHP-ban fordulhat elő.
+5. A CR csak az ítéletek belső következetességét méri, a helyességüket nem. Egy következetesen téves vagy tartomány nélkül feltett kérdésre adott ítéletsor is lehet konzisztens. Az átváltásokat külön ellenőrizni kell a döntéshozóval.
+:::
+:::
+
+::: {.forras}
+- Saaty, T. L. (1980): *The Analytic Hierarchy Process*; Saaty, T. L. (1990): How to make a decision – az eljárás eredeti leírásai [@saaty1980; @saaty1990].
+- Crawford, G., Williams, C. (1985) – a geometriai átlagos eljárás [@crawford1985].
+- Aczél, J., Saaty, T. L. (1983); Forman, E., Peniwati, K. (1998) – a csoportos ítéletek összesítése [@aczel1983; @forman1998].
+- Belton, V., Gear, T. (1983) – a rangsorfordulás problémája [@belton1983].
+:::
+
+::: {.labor}
+A Döntési műhely 9. műhelyében az AHP-alkalmazással (H09) páros ítéleteket adhatsz meg, és vizsgálhatod a prioritásokat és a konzisztenciát. Az E09 munkafüzet hatványiterációval, makró nélkül számolja a sajátvektort, az N09 notebook pedig a sajátvektoros és a geometriai átlagos eljárást veti össze, és ellenőrzi a munkafüzet eredményét.
+:::

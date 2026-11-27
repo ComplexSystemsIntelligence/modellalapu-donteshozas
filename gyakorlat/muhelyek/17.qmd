@@ -1,0 +1,71 @@
+# Stresszteszt és megbánás {#sec-muhely-17}
+
+::: {.cel}
+A műhely végére képes leszel
+
+- forgatókönyvekre maximin és minimax megbánás szerint dönteni;
+- hiányzó stresszesetet azonosítani és hatását kimutatni;
+- a védelmi rétegek függetlenségének feltevését vizsgálni.
+:::
+
+**Háttér:** [17. fejezet – Mély bizonytalanság, ritka esemény és robusztus döntés](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/kezikonyv/fejezetek/17-mely-bizonytalansag.html). A műhely a fejezet kártyáihoz tartozó interaktív nézeteket, a munkafüzetet, a notebookot és a feladatokat fogja össze.
+
+## Az alkalmazás {.unnumbered}
+
+::: {.content-visible when-format="html"}
+```{=html}
+<iframe class="alkalmazas" src="../alkalmazasok/h17-stresszteszt.html" title="Stresszteszt és megbánás" loading="lazy" style="width:100%;height:1150px;border:1px solid #d8dee6;border-radius:4px"></iframe>
+```
+:::
+
+[Az alkalmazás megnyitása külön lapon](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h17-stresszteszt.html). A nézetek közvetlenül is elérhetők:
+
+- [K14 – Forgatókönyvek és megbánás](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h17-stresszteszt.html#K14)
+- [D39 – Hiányzó stresszeset](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h17-stresszteszt.html#D39)
+- [D30 – Védelmi rétegek](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h17-stresszteszt.html#D30)
+
+Minden nézet ugyanazt az ívet követi: előbb rögzíted a tippedet, aztán kísérletezel, végül egy mondatban leírod, melyik feltevésen múlik a következtetés. A bevitt adatok csak a saját böngésződben maradnak.
+
+## Feladatok {.unnumbered}
+
+1. Tippeld meg a minimax megbánás választását, majd ellenőrizd a **K14** nézetben (A).
+2. Kapcsolj ki egy forgatókönyvet: melyiken múlik a választás?
+3. A **D39** nézetben add hozzá a hiányzó stresszesetet, és mérd meg D megbánásának változását.
+4. A **D30** nézetben kapcsold össze közös okkal két réteget. Hányszorosára nő a kockázat?
+5. Az **E17** munkafüzetben és az **N17** notebookban számold újra a megbánási táblát, és fogalmazz meg egy adaptív jelzőszámot.
+
+## Munkafüzet és notebook {.unnumbered}
+
+- **E17.xlsx** – [letöltés](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/munkafuzetek/E17.xlsx). Makró nélküli Excel-munkafüzet látható képletekkel; az *Ellenőrzés* lap a kézikönyv referenciaértékeivel veti össze az eredményt.
+- **N17.ipynb** – [megnyitás Google Colabban](https://colab.research.google.com/github/ComplexSystemsIntelligence/modellalapu-donteshozas/blob/main/gyakorlat/notebookok/N17.ipynb). A notebook a tárolóból tölti be az adatokat, és az utolsó cellája ellenőrzi a kézikönyv számait.
+
+## Mintapromptok {.unnumbered}
+
+A mintapromptok általános nyelvi modellekkel használhatók. A válasz számait mindig vesd össze az alkalmazás, a munkafüzet vagy a notebook eredményével, és a ténybeli állításokat kösd forráshoz (lásd a kézikönyv 27. fejezetét).
+
+::: {.prompt title="1. mintaprompt"}
+Egy döntés öt forgatókönyvének eredménytáblája: [tábla]. Számold ki a maximin és a minimax megbánás választását, és mutasd meg a megbánási táblát. Javasolj egy hiányzó stresszesetet, de a hatását ne számszerűsítsd adat nélkül.
+:::
+
+::: {.prompt title="2. mintaprompt"}
+Az alábbi védelmi rétegek hibavalószínűségei [lista]. Ellenőrizd, hogy a rétegek függetlenek-e, és nevezz meg lehetséges közös okokat.
+:::
+
+## Ellenőrző szempontok {.unnumbered}
+
+- A megbánás forgatókönyvenként az abban legjobbhoz mért.
+- A választás érzékenysége a forgatókönyvkészletre vizsgált.
+- A hiányzó stresszeset indokolt.
+- A közös ok hatása számszerűsített.
+
+::: {.onell}
+1. Miért választhat a minimax megbánás más jelöltet, mint a forgatókönyvenkénti többség?
+2. Mi a mély bizonytalanság?
+3. Miért veszélyes a védelmi rétegek függetlenségét feltételezni?
+
+::: {.megoldas}
+1. Mert nem a nyert forgatókönyvek számát, hanem a legrosszabb esetben elszenvedett lemaradást nézi; D három forgatókönyvben nyer, de kettőben nagyot veszít.
+2. Amikor a lehetséges kimenetek valószínűségei sem ismertek, vagy nem egyeztethetők; ilyenkor robusztus szabályok és adaptív tervek kellenek.
+3. Mert a közös ok egyszerre több réteget gyengít, és a valódi kockázat sokszorosa lehet a független számításnak.
+:::
+:::

@@ -1,0 +1,22 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{peabra}
+\begin{document}
+\begin{tikzpicture}[x=0.16cm, every node/.append style={font=\scriptsize}]
+  % számtengely 470..570
+  \draw[peSzurke, -{Stealth}] (0,0) -- (104,0);
+  \foreach \v in {470,480,...,570}{\draw[peSzurke] ({\v-470},0.12) -- ({\v-470},-0.12) node[below, font=\tiny] {\v};}
+  \fill[peZold] (50,0) circle (3pt); \node[above=3pt, text=peZold, font=\scriptsize\bfseries] at (50,0.1) {tény: 520};
+  \foreach \v/\n in {480/1., 545/2., 560/3.}{\fill[peKek] ({\v-470},0) circle (2.6pt); \node[above=3pt, text=peKek] at ({\v-470},0.1) {\n: \v};}
+  \fill[peKiemel] (58.33,0) circle (3pt); \node[below=12pt, text=peKiemel, font=\scriptsize\bfseries] at (58.33,0) {csoportátlag: 528,3};
+  % hibák
+  \draw[pePiros, |-|] (10,1.2) -- node[above] {$-40$} (50,1.2);
+  \draw[pePiros, |-|] (50,1.2) -- node[above] {$+25$} (75,1.2);
+  \draw[pePiros, |-|] (50,1.9) -- node[above] {$+40$} (90,1.9);
+  % dobozok
+  \node[sotetdoboz=38mm, anchor=north] at (14,-1.6) {egyéni átlagos\\négyzetes hiba\\\textbf{1275,0}};
+  \node[font=\Large] at (34,-2.3) {$=$};
+  \node[zolddoboz=38mm, anchor=north] at (53,-1.6) {diverzitás (a becslések\\szórásnégyzete)\\\textbf{1205,6}};
+  \node[font=\Large] at (72,-2.3) {$+$};
+  \node[kiemeltdoboz=38mm, anchor=north] at (91,-1.6) {a csoportátlag\\négyzetes hibája\\\textbf{69,4}};
+\end{tikzpicture}
+\end{document}

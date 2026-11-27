@@ -1,0 +1,14 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{peabra}
+\begin{document}
+\begin{tikzpicture}
+\begin{axis}[xbar stacked, width=118mm, height=52mm, bar width=6mm, xmin=0, xmax=100, ytick=data, symbolic y coords={C,B,A,D},
+  axis lines=left, xlabel={a súlyminták aránya [\%]}, every axis label/.style={font=\footnotesize}, ticklabel style={font=\scriptsize}, enlarge y limits=0.2,
+  legend style={font=\scriptsize, draw=none, at={(0.5,1.03)}, anchor=south, legend columns=4}]
+  \addplot[fill=peZold, draw=white] coordinates {(83.2,D) (16.8,A) (0,B) (0,C)}; \addlegendentry{1. hely}
+  \addplot[fill=peKek!70, draw=white] coordinates {(16.8,D) (79.6,A) (3.6,B) (0,C)}; \addlegendentry{2. hely}
+  \addplot[fill=peSarga, draw=white] coordinates {(0,D) (3.6,A) (96.4,B) (0,C)}; \addlegendentry{3. hely}
+  \addplot[fill=pePiros!70, draw=white] coordinates {(0,D) (0,A) (0,B) (100,C)}; \addlegendentry{4. hely}
+\end{axis}
+\end{tikzpicture}
+\end{document}

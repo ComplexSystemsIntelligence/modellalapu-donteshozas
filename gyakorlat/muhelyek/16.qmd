@@ -1,0 +1,70 @@
+# Szimulációs eloszlás {#sec-muhely-16}
+
+::: {.cel}
+A műhely végére képes leszel
+
+- Monte Carlo-szimulációt bemeneti eloszlásokkal és függőséggel felépíteni;
+- kvantiliseket, túllépési esélyt és szimulációs hibát értelmezni;
+- a korreláció hatását a döntésre kimutatni.
+:::
+
+**Háttér:** [16. fejezet – Monte Carlo-szimuláció és bizonytalan következmények](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/kezikonyv/fejezetek/16-monte-carlo.html). A műhely a fejezet kártyáihoz tartozó interaktív nézeteket, a munkafüzetet, a notebookot és a feladatokat fogja össze.
+
+## Az alkalmazás {.unnumbered}
+
+::: {.content-visible when-format="html"}
+```{=html}
+<iframe class="alkalmazas" src="../alkalmazasok/h16-szimulacio.html" title="Szimulációs eloszlás" loading="lazy" style="width:100%;height:1350px;border:1px solid #d8dee6;border-radius:4px"></iframe>
+```
+:::
+
+[Az alkalmazás megnyitása külön lapon](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h16-szimulacio.html). A nézetek közvetlenül is elérhetők:
+
+- [D38 – Monte Carlo-költségmodell](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h16-szimulacio.html#D38)
+
+Minden nézet ugyanazt az ívet követi: előbb rögzíted a tippedet, aztán kísérletezel, végül egy mondatban leírod, melyik feltevésen múlik a következtetés. A bevitt adatok csak a saját böngésződben maradnak.
+
+## Feladatok {.unnumbered}
+
+1. Tippeld meg, melyik jelöltnél legnagyobb a keret túllépésének esélye, majd ellenőrizd a **D38** nézetben.
+2. Kapcsold be a rögzített mintatáblát: egyeznek-e a számok a munkafüzettel és a notebookkal?
+3. Állítsd a korrelációt 0-ra: hogyan változik a P(D olcsóbb, mint A)? (16,4% helyett 18,6%)
+4. Növeld a javítási esélyt: melyik jelölt kockázata nő a legjobban?
+5. Figyeld a konvergenciagörbét: hány minta kell ahhoz, hogy az A–D különbség becslése stabil legyen?
+6. Az **E16** munkafüzetben a rögzített mintatáblán, az **N16** notebookban 20 000 mintán számold újra az eredményeket.
+
+## Munkafüzet és notebook {.unnumbered}
+
+- **E16.xlsx** – [letöltés](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/munkafuzetek/E16.xlsx). Makró nélküli Excel-munkafüzet látható képletekkel; az *Ellenőrzés* lap a kézikönyv referenciaértékeivel veti össze az eredményt.
+- **N16.ipynb** – [megnyitás Google Colabban](https://colab.research.google.com/github/ComplexSystemsIntelligence/modellalapu-donteshozas/blob/main/gyakorlat/notebookok/N16.ipynb). A notebook a tárolóból tölti be az adatokat, és az utolsó cellája ellenőrzi a kézikönyv számait.
+
+## Mintapromptok {.unnumbered}
+
+A mintapromptok általános nyelvi modellekkel használhatók. A válasz számait mindig vesd össze az alkalmazás, a munkafüzet vagy a notebook eredményével, és a ténybeli állításokat kösd forráshoz (lásd a kézikönyv 27. fejezetét).
+
+::: {.prompt title="1. mintaprompt"}
+Egy költségmodell bizonytalan bemenetei: [lista]. Javasolj mindegyikhez eloszlástípust és paramétert indoklással, és jelezd, mely bemenetek lehetnek korreláltak. Adatot ne találj ki; ahol nincs alap, javasolj tartományt és jelöld bizonytalannak.
+:::
+
+::: {.prompt title="2. mintaprompt"}
+Ez egy szimuláció eredménye [táblázat]. Írj belőle legfeljebb 120 szavas összefoglalót egy vezetőnek, amely a kvantiliseket és a túllépési esélyt is közli, és nem állít a táblázatnál többet.
+:::
+
+## Ellenőrző szempontok {.unnumbered}
+
+- A bemeneti eloszlások indokoltak.
+- A függőség kezelése dokumentált.
+- A kvantilisek és a túllépési esély helyesen számoltak.
+- A szimulációs hiba (mintaszám) megítélt.
+
+::: {.onell}
+1. Miért változik a P(D < A) a korrelációval?
+2. Mi a szimulációs hiba, és hogyan csökkenthető?
+3. Miért nagyobb D túllépési esélye, mint B-é, bár D átlaga kisebb?
+
+::: {.megoldas}
+1. Mert az energiaár közös tényezője mindkét jelölt költségét együtt mozgatja; korrelált bemeneteknél a különbség szórása kisebb.
+2. A véges mintaszám miatti ingadozás; a standard hiba a minták számának négyzetgyökével arányosan csökken.
+3. Mert D-nél a ritka, nagy javítási tétel vastagabb jobb oldali farkat ad.
+:::
+:::

@@ -1,0 +1,30 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{peabra}
+\begin{document}
+\begin{tikzpicture}[every node/.append style={font=\scriptsize}]
+  % bal: körbeverés
+  \node[font=\footnotesize\bfseries, text=peSotet] at (2.6,3.3) {Nincs legjobb tiszta elosztás};
+  \foreach \n/\a/\b/\c/\x/\y/\col in {A/2/2/2/0.4/2.0/peKek, B/3/3/0/4.2/2.0/eset3, C/4/0/2/2.3/-0.6/peKiemel}{
+    \begin{scope}[shift={(\x,\y)}]
+      \node[font=\scriptsize\bfseries, text=\col] at (0.55,1.05) {\n: (\a; \b; \c)};
+      \fill[\col] (0,0) rectangle (0.3,\a*0.2); \fill[\col] (0.4,0) rectangle (0.7,\b*0.2); \fill[\col] (0.8,0) rectangle (1.1,\c*0.2);
+      \draw[peSzurke] (-0.1,0) -- (1.2,0);
+    \end{scope}}
+  \draw[nyil, eset3] (1.9,2.4) -- node[above] {B legyőzi A-t} (3.9,2.4);
+  \draw[nyil, peKiemel] (4.6,1.6) -- node[right, align=left] {C legyőzi B-t} (3.6,0.2);
+  \draw[nyil, peKek] (1.7,-0.4) -- node[left, align=right, xshift=-2mm] {(0; 1; 5) legyőzi C-t,\\de A legyőzi őt} (0.8,1.6);
+  \node[text width=58mm, align=left, text=peSzurke] at (2.6,-1.9) {Három front, 6–6 egység; az nyer, aki több fronton van fölényben. Minden kiszámítható elosztásra van legyőző válasz.};
+  % jobb: esélygörbe
+  \begin{axis}[at={(7.4cm,-1.3cm)}, width=78mm, height=58mm, xmin=5.6, xmax=10.4, ymin=0, ymax=0.55, axis lines=left,
+    xlabel={a gyengébb fél erőforrása (az erősebbé 10)}, ylabel={garantált várható eredmény},
+    every axis label/.style={font=\footnotesize}, ticklabel style={font=\scriptsize}, grid=major, grid style={peSzurkeH}, xtick={6,7,8,9,10}]
+    \addplot[peKiemel, line width=1.4pt, mark=*] coordinates {(6,0) (7,0.117) (8,0.267) (9,0.361) (10,0.5)};
+    \node[font=\scriptsize, anchor=west] at (axis cs:6.05,0.03) {0};
+    \node[font=\scriptsize, anchor=south east] at (axis cs:7,0.13) {0,117};
+    \node[font=\scriptsize, anchor=south east] at (axis cs:8,0.28) {0,267};
+    \node[font=\scriptsize, anchor=south east] at (axis cs:9,0.375) {0,361};
+    \node[font=\scriptsize, anchor=east] at (axis cs:9.9,0.5) {0,5};
+  \end{axis}
+  \node[text width=72mm, align=left, text=peSzurke] at (10.6,-2.75) {Nyerés 1, döntetlen 0,5. A 7 és 8 egységes fél optimális kevert stratégiája mindig felad egy frontot.};
+\end{tikzpicture}
+\end{document}

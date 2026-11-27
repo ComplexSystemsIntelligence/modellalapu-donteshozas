@@ -1,0 +1,69 @@
+# Érintettek és stabilitás {#sec-muhely-12}
+
+::: {.cel}
+A műhely végére képes leszel
+
+- érintetti profilok rangsorait szavazási szabályokkal összesíteni;
+- a Condorcet-paradoxont felismerni;
+- rangelfogadottsággal a súlybizonytalanság hatását mérni.
+:::
+
+**Háttér:** [12. fejezet – Csoportos döntés, érzékenység és robusztusság](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/kezikonyv/fejezetek/12-csoport-robusztussag.html). A műhely a fejezet kártyáihoz tartozó interaktív nézeteket, a munkafüzetet, a notebookot és a feladatokat fogja össze.
+
+## Az alkalmazás {.unnumbered}
+
+::: {.content-visible when-format="html"}
+```{=html}
+<iframe class="alkalmazas" src="../alkalmazasok/h12-stabilitas.html" title="Érintettek és stabilitás" loading="lazy" style="width:100%;height:1150px;border:1px solid #d8dee6;border-radius:4px"></iframe>
+```
+:::
+
+[Az alkalmazás megnyitása külön lapon](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h12-stabilitas.html). A nézetek közvetlenül is elérhetők:
+
+- [K09 – Szavazási szabályok](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h12-stabilitas.html#K09)
+- [K10 – Rangelfogadottság](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h12-stabilitas.html#K10)
+
+Minden nézet ugyanazt az ívet követi: előbb rögzíted a tippedet, aztán kísérletezel, végül egy mondatban leírod, melyik feltevésen múlik a következtetés. A bevitt adatok csak a saját böngésződben maradnak.
+
+## Feladatok {.unnumbered}
+
+1. Tippeld meg, ugyanazt adja-e a Borda és a Condorcet a három profilra, majd ellenőrizd a **K09** nézetben.
+2. Keress olyan rangsor-elrendezést, amelyben a páronkénti többség körbe fut.
+3. A **K10** nézetben futtasd a mintavételt ±30%-os és egyenletes súlyokkal. Mennyire robusztus D első helye?
+4. Az **E12** munkafüzetben és az **N12** notebookban számold újra a profilok rangsorát és a rangelfogadottságot (±30%: D első 83,2%).
+
+## Munkafüzet és notebook {.unnumbered}
+
+- **E12.xlsx** – [letöltés](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/munkafuzetek/E12.xlsx). Makró nélküli Excel-munkafüzet látható képletekkel; az *Ellenőrzés* lap a kézikönyv referenciaértékeivel veti össze az eredményt.
+- **N12.ipynb** – [megnyitás Google Colabban](https://colab.research.google.com/github/ComplexSystemsIntelligence/modellalapu-donteshozas/blob/main/gyakorlat/notebookok/N12.ipynb). A notebook a tárolóból tölti be az adatokat, és az utolsó cellája ellenőrzi a kézikönyv számait.
+
+## Mintapromptok {.unnumbered}
+
+A mintapromptok általános nyelvi modellekkel használhatók. A válasz számait mindig vesd össze az alkalmazás, a munkafüzet vagy a notebook eredményével, és a ténybeli állításokat kösd forráshoz (lásd a kézikönyv 27. fejezetét).
+
+::: {.prompt title="1. mintaprompt"}
+Három érintetti csoport rangsorai: [rangsorok]. Számold ki a Borda-pontszámot és a páronkénti többségeket, és mondd meg, van-e Condorcet-győztes. Ne javasolj végső döntést; mutasd meg, hol térnek el a szabályok.
+:::
+
+::: {.prompt title="2. mintaprompt"}
+Egy döntési elemzés rangelfogadottsági eredményét kaptuk [eredmény]. Fogalmazz meg belőle legfeljebb 80 szavas, feltételes ajánlást, amely a bizonytalanságot is kimondja.
+:::
+
+## Ellenőrző szempontok {.unnumbered}
+
+- A szavazási szabályok eredménye helyesen számolt.
+- A ciklus felismert és értelmezett.
+- A rangelfogadottság mintavételi beállításai dokumentáltak.
+- Az ajánlás feltételes, és a robusztusság mértékét is közli.
+
+::: {.onell}
+1. Miért adhat a Borda és a Condorcet eltérő győztest?
+2. Mi a Condorcet-paradoxon?
+3. Mit mér a rangelfogadottság?
+
+::: {.megoldas}
+1. Mert a Borda a teljes rangsor pozícióit pontozza, a Condorcet csak a páronkénti többséget nézi; a CASE02-ben D a Borda, A a Condorcet szerint nyer.
+2. A páronkénti többségek körbe futnak (A > B, B > C, C > A), így a csoport preferenciája nem tranzitív, és nincs Condorcet-győztes.
+3. Annak valószínűségét, hogy egy jelölt a súlyok bizonytalansága mellett egy adott helyre kerül.
+:::
+:::

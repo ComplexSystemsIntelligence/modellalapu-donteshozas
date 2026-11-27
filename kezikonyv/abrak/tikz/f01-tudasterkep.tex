@@ -1,0 +1,17 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{peabra}
+\begin{document}
+\begin{tikzpicture}[x=1mm,y=1mm, every node/.append style={font=\footnotesize}]
+  \fill[peZoldH] (0,35) rectangle (50,70); \fill[peHalvany] (50,35) rectangle (100,70);
+  \fill[peSzurkeH] (0,0) rectangle (50,35); \fill[peKiemelH] (50,0) rectangle (100,35);
+  \draw[peSotet, line width=0.8pt, -{Stealth[length=2.4mm]}] (0,0) -- (104,0) node[below left, font=\scriptsize] {az elsajátítás ráfordítása};
+  \draw[peSotet, line width=0.8pt, -{Stealth[length=2.4mm]}] (0,0) -- (0,74) node[above right, font=\scriptsize] {hasznosság a döntéseinkben};
+  \node[font=\scriptsize\bfseries, text=peZold] at (25,66) {gyors haszon};
+  \node[font=\scriptsize\bfseries, text=peKek] at (75,66) {tudatos befektetés};
+  \node[font=\scriptsize\bfseries, text=peSzurke] at (25,31) {elég felismerni};
+  \node[font=\scriptsize\bfseries, text=peKiemel] at (75,31) {csak indokolt esetben};
+  \foreach \x/\y/\t in {12/55/várható érték, 30/48/súlyozott összeg, 62/58/érzékenységvizsgálat, 84/52/Bayes-frissítés, 20/14/BCG-mátrix, 38/22/hype-görbe, 70/20/sejtautomata, 88/12/ELECTRE III}{
+    \fill[peKek] (\x,\y) circle (1.1); \node[font=\scriptsize, anchor=west] at (\x+1.5,\y) {\t};}
+  \node[felirat, text width=100mm] at (50,-9) {Szemléltető elhelyezés: a pozíció a saját döntési helyzetünktől és előismeretünktől függ, nem a módszer állandó tulajdonsága.};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,26 @@
+\documentclass[tikz,border=3pt]{standalone}
+\usepackage{peabra}
+\begin{document}
+\begin{tikzpicture}[
+  talap/.style={draw=peVilagos, fill=peHalvany, text=peSotet, rounded corners=2pt, line width=0.5pt,
+    align=center, font=\scriptsize, text width=25mm, minimum height=10mm, inner sep=2pt},
+  tkiemelt/.style={draw=peKiemel, fill=peKiemel, text=white, rounded corners=2pt, line width=0.8pt,
+    align=center, font=\scriptsize\bfseries, text width=25mm, minimum height=10mm, inner sep=2pt},
+  tnyil/.style={-{Stealth[length=1.8mm,width=1.4mm]}, line width=0.6pt, draw=peSzurke}]
+  \node[talap] (l1) at (0mm,0mm) {\textbf{1.} Helyzet};
+  \node[talap] (l2) at (31mm,0mm) {\textbf{2.} Döntési kérdés};
+  \node[talap] (l3) at (62mm,0mm) {\textbf{3.} Célok és érintettek};
+  \node[talap] (l4) at (93mm,0mm) {\textbf{4.} Alternatívák};
+  \node[tkiemelt] (l5) at (124mm,0mm) {\textbf{5.} Következmény-\\modell};
+  \node[talap] (l6) at (124mm,-15mm) {\textbf{6.} Preferenciák};
+  \node[talap] (l7) at (93mm,-15mm) {\textbf{7.} Összehasonlítás};
+  \node[tkiemelt] (l8) at (62mm,-15mm) {\textbf{8.} Bizonytalanság,\\érzékenység};
+  \node[talap] (l9) at (31mm,-15mm) {\textbf{9.} Döntési\\javaslat};
+  \node[talap] (l10) at (0mm,-15mm) {\textbf{10.} Követés és\\tanulás};
+  \draw[tnyil] (l1) -- (l2); \draw[tnyil] (l2) -- (l3); \draw[tnyil] (l3) -- (l4); \draw[tnyil] (l4) -- (l5);
+  \draw[tnyil] (l5.east) -- ++(3mm,0) |- (l6.east);
+  \draw[tnyil] (l6) -- (l7); \draw[tnyil] (l7) -- (l8); \draw[tnyil] (l8) -- (l9); \draw[tnyil] (l9) -- (l10);
+  \draw[tnyil, dash pattern=on 2pt off 1.5pt] (l10.west) -- ++(-3mm,0) |- (l1.west);
+  \node[anchor=south west, font=\cimbetu\footnotesize, text=peKek, inner sep=0] at ([yshift=2mm]l1.north west) {A döntési folyamat -- 15. fejezet};
+\end{tikzpicture}
+\end{document}

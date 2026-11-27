@@ -1,0 +1,200 @@
+# Stratégiai helyzetkép és portfóliógondolkodás {#sec-strategia}
+
+![](../abrak/gen/terkep-06.svg){width=100%}
+
+::: {.kartya kartya="F06" title="Minden jó ötlet belefér a keretbe?" demo="h06-portfolioterkep#D04"}
+Nyolc jó projekt kap zöld jelölést a stratégiai műhelyen. A pénzügyi terv készítésekor derül ki, hogy együtt a keret kétszeresébe kerülnének.
+
+**A lényeg:** A projektek egyenkénti vonzereje mellett az együtt megvalósítható csomagot is értékelni kell.
+
+**Kérdés:** Melyik projektkombinációt vizsgálnád meg először, és milyen korlátot ellenőriznél?
+:::
+
+A szervezeti döntések egy része nem egyetlen lehetőség kiválasztása, hanem egy helyzetkép megfogalmazása és abból irányok kijelölése. A stratégiai elemzés eszközei, a SWOT, a portfóliómátrixok és a technológiai görbék, a menedzsment legszélesebb körben használt keretei közé tartoznak. Népszerűségük nem véletlen: egyszerűek, vizuálisak, és jó beszélgetést indítanak. Ugyanakkor könnyű velük többet állítani, mint amit az adatok megengednek. Ez a fejezet azt mutatja meg, hogyan lehet a stratégiai kereteket bizonyítékokkal alátámasztani, a tengelyeiket pontosan definiálni, és a helyzetképből konkrét, a következő fejezetekben értékelhető döntési alternatívákat előállítani.
+
+::: {.cel}
+A fejezet végére képes leszel
+
+- bizonyítékot rendelni egy helyzetelemzés állításaihoz, és elkülöníteni a belső adottságot a külső körülménytől;
+- helyesen definiálni és értelmezni egy portfóliómátrix tengelyeit, és megnevezni, mit nem árul el az ábra;
+- egy projekt elhelyezkedését összevetni a tényleges erőforrásigényével;
+- elkülöníteni a várakozást a bizonyított használhatóságtól egy új technológia megítélésekor;
+- megvizsgálni egy piaci rés mögötti keresletet;
+- egy stratégiai dilemmát konkrét, összevethető döntési alternatívákká alakítani.
+:::
+
+A fejezet a SWOT-elemzéssel kezd, amely a stratégiai helyzetkép leggyakoribb kerete. Ezután a portfóliómátrixok következnek: a BCG-mátrix és a projektportfólió-mátrix, a CASE03 nyolc projektjével. A harmadik szakasz a pozicionálás kereteit (piaci rés, tengelyválasztás) tárgyalja, a negyedik a technológiai várakozások és a tényleges elterjedés különbségét. A fejezet azzal zárul, hogyan lesz a helyzetképből döntési alternatíva.
+
+## SWOT: a megállapítások bizonyítékai {#sec-swot}
+
+::: {.kartya kartya="D02" title="Mire alapozod az erősségeidet?" demo="h06-portfolioterkep#D02"}
+A stratégiai műhelyen húsz cetli kerül a falra: erősségek, gyengeségek, lehetőségek, veszélyek. Amikor valaki megkérdezi, melyik állítás mögött van adat, a lista a felére zsugorodik.
+
+**A lényeg:** Egy helyzetelemzés akkor ad alapot a döntésre, ha az állításai bizonyítékokon nyugszanak, és belőlük konkrét alternatívák következnek.
+
+**Kérdés:** Melyik erősségedet tudnád egy konkrét adattal alátámasztani?
+:::
+
+A **SWOT** (*strengths, weaknesses, opportunities, threats*) a belső erősségeket és gyengeségeket, valamint a külső lehetőségeket és veszélyeket rendezi négy mezőbe. Puyt, Lie és Wilderom levéltári kutatása szerint a módszer elődje a Stanford Research Institute-ban, Robert F. Stewart vezetésével kidolgozott SOFT-megközelítés volt, amelyben a vezetők a saját egységük tervezési kérdéseit bizonyítékokkal alátámasztva sorolták be, és az érintettek igényeit is figyelembe vették [@puyt2023]. Az eredeti eljárás tehát részvételi és bizonyítékalapú volt; a mai gyakorlatban ebből gyakran csak a négy mező maradt meg.
+
+Helms és Nixon szakirodalmi áttekintése szerint a SWOT legfőbb gyengeségei a túlzott általánosság, a súlyozás és a rangsorolás hiánya, valamint az, hogy a megállapításokból ritkán következnek konkrét lépések [@helms2010]. Ezeket három egyszerű szabállyal lehet kezelni:
+
+1. **Minden állításhoz bizonyíték tartozik** (adat, dokumentum, megfigyelés), forrással és dátummal; ami nem támasztható alá, az hipotézis, és annak jelöljük ([-@fig-swot]. ábra).
+2. **A belső és a külső szétválasztása**: a belső adottságokat a szervezet befolyásolhatja, a külső körülményeket nem, csak reagálhat rájuk. A „jó a földrajzi helyzetünk” belső adottság; a „a régióban nő az MI-képzés iránti kereslet” külső körülmény.
+3. **A mezők párosítása alternatívákká**: az erősség és a lehetőség párosítása támadó, a gyengeség és a veszély párosítása védekező stratégiát sugall. Ebből lesznek a döntési alternatívák.
+
+![SWOT-elemzés bizonyítékokkal és a belőle levezetett stratégiai alternatívával. Az erősség és a lehetőség párosítása egy konkrét, értékelhető javaslatot ad.](../abrak/gen/f06-swot.svg){#fig-swot width=96%}
+
+::: {.demo app="h06-portfolioterkep" nezet="D02" magassag="900" title="Próbáld ki: helyzetállítások besorolása"}
+Sorold be a megadott helyzetállításokat a négy mezőbe, és adj meg mindegyikhez bizonyítékot. Az alkalmazás jelzi a bizonyíték nélküli állításokat, és a párosításokból javaslatot tesz egy-egy stratégiai alternatívára.
+:::
+
+## Portfóliómátrixok {#sec-portfoliomatrixok}
+
+### A BCG-mátrix és a tengelyek értelmezése {#sec-bcg}
+
+::: {.kartya kartya="D03" title="Fejőstehén vagy döglött kutya?" demo="h06-portfolioterkep#D03"}
+Egy cég négy üzletágát egy színes ábrán helyezik el. Az egyik „döglött kutya” címkét kap, és felmerül, hogy meg kellene szüntetni. Valaki megkérdezi: mit mértek a két tengelyen pontosan?
+
+**A lényeg:** A portfóliómátrix ajánlása csak akkor érvényes, ha a tengelyek az eredeti definíciót követik, és az ábra mögötti feltevések teljesülnek.
+
+**Kérdés:** Milyen adat kellene ahhoz, hogy egy üzletágat valóban „fejőstehénnek” nevezz?
+:::
+
+A **BCG-mátrixot** a Boston Consulting Group alapítója, Bruce Henderson mutatta be az 1970-es évek elején [@henderson1970]. A két tengely pontosan definiált ([-@fig-bcg]. ábra): a vízszintes a **relatív piaci részesedés** (a saját részesedés és a legnagyobb versenytárs részesedésének aránya, jellemzően logaritmikus skálán), a függőleges a **piac éves növekedési üteme**. A tengelyek választása egy közgazdasági feltevésen alapul: a nagy relatív részesedés a tapasztalati görbén keresztül költségelőnyt és erős pénztermelő képességet jelez, a gyorsan növekvő piac pedig sok befektetést igényel. A négy mező elnevezése („sztár”, „kérdőjel”, „fejőstehén”, „döglött kutya”) ezekből a feltevésekből következik.
+
+![A BCG-mátrix a pontosan definiált tengelyekkel. A relatív piaci részesedés logaritmikus skálán, az 1-es érték a legnagyobb versenytárssal azonos részesedést jelenti. Szemléltető üzletágak (B1–B4).](../abrak/gen/f06-bcg.svg){#fig-bcg width=78%}
+
+A mátrix ezért csak akkor érvényes, ha a feltevései teljesülnek. Ahol a költségek nem csökkennek számottevően a volumennel, vagy ahol a piaci részesedés nem jár együtt a jövedelmezőséggel, ott a mezők elnevezése félrevezető lehet. Hambrick, MacMillan és Day a PIMS-adatbázis üzletágain azt találták, hogy a négy csoport valóban eltérő jellemzőket mutat, de a mátrixból levont egyszerű stratégiai előírások nem minden helyzetben teljesülnek [@hambrick1982]. Egy „döglött kutya” üzletág lehet nyereséges, stratégiailag fontos, vagy más üzletágak működésének feltétele.
+
+::: {.hiba title="A tengelyek tetszőleges cseréje"}
+Gyakori, hogy a BCG-mátrix tengelyeit más szempontokra cserélik (például „vonzerő” és „képesség”), de a mezők elnevezését és ajánlásait megtartják. Ilyenkor a négy mező értelmezése elveszíti az alapját, mert a „fejőstehén” elnevezés a relatív részesedés és a lassú piac közgazdasági következményeiből ered. Más tengelyekhez más értelmezés tartozik, és azt külön meg kell indokolni.
+:::
+
+::: {.demo app="h06-portfolioterkep" nezet="D03" magassag="840" title="Próbáld ki: BCG-besorolás"}
+Változtasd egy üzletág relatív piaci részesedését és a piac növekedését. Figyeld meg, hogyan változik a besorolás, és milyen feltételes stratégiai kérdést javasol az alkalmazás. A tengelycsere gombbal azt is megnézheted, mi történik, ha a tengelyeket más szempontokra cseréljük.
+:::
+
+### Projektportfólió: helyzet és erőforrás {#sec-projektportfolio}
+
+::: {.kartya kartya="D04" title="Jó helyen áll, de belefér-e?" demo="h06-portfolioterkep#D04"}
+A projektportfólió-ábrán egy projekt a kedvező sarokban áll: nagy hatás, jó megvalósíthatóság. Csak az nem látszik az ábrán, hogy a teljes éves fejlesztési kapacitás harmadát igényelné.
+
+**A lényeg:** Egy portfólióábra a projektek helyzetét mutatja meg, a finanszírozhatóságukat nem.
+
+**Kérdés:** Melyik projektet vizsgálnád meg újra, ha a költséget is látnád?
+:::
+
+A **projektportfólió-mátrix** két tengelyen, jellemzően a várható hatás és a megvalósíthatóság mentén helyezi el a projekteket [@krogerus2011]. A buborék mérete egy harmadik dimenziót, például a költséget jelölheti. Az ábra jól mutatja, mely projektek vonzóak egyenként, de két fontos dolgot elrejt: a **közös erőforráskorlátot** és a projektek közötti **függőségeket**.
+
+::: {.eset eset="3" title="CASE03 – Nyolc fejlesztési projekt"}
+Egy szervezet nyolc fejlesztési projektből (P1–P8) választ. Mindegyikhez ismert a költség (1–5 egység), a munkaóra-igény, a várható eredményérték és a fenntarthatósági hozzájárulás. A költségkeret 12, a munkaóra-keret 15 egység. P4 csak P2-vel együtt valósítható meg, P1 és P7 pedig kizárja egymást. A nyolc projekt együtt 24 egységbe kerülne, a keret kétszeresébe. Az adatok szintetikusak.
+:::
+
+![A CASE03 projektjei a megvalósíthatóság és a várható eredményérték terében; a buborék mérete a költség. Az ábra a projektek egyenkénti vonzerejét mutatja, a keret és a függőségek nem látszanak rajta.](../abrak/gen/f06-buborek.svg){#fig-buborek width=100%}
+
+A [-@fig-buborek]. ábrán a legnagyobb eredményt a P4 ígéri, de egymaga a keret 42%-át igényli, és csak P2-vel együtt valósítható meg; a kettő együtt a keret háromnegyede. A kedvező területen álló projektek egyenként vonzóak, de hogy melyik *csomag* fér bele a keretbe, és melyik adja a legtöbb eredményt, azt az ábráról nem lehet leolvasni. Ez optimalizálási kérdés, amelyet a [-@sec-portfolio]. fejezetben teljes felsorolással oldunk meg. Ott kiderül, hogy a legjobb csomag (P2 + P3 + P4 + P5) éppen kimeríti mindkét keretet, és egyik eleme, a P5, az ábrán a legkevésbé feltűnő projekt.
+
+::: {.demo app="h06-portfolioterkep" nezet="D04" magassag="900" title="Próbáld ki: portfóliótérkép és keret"}
+Mozgasd a projekteket a két tengelyen, és jelöld ki azokat, amelyeket megvalósítanál. Az alkalmazás összeadja a kijelölt projektek költségét és munkaóráját, és jelzi, ha a csomag túllépi a keretet vagy sért egy függőséget.
+:::
+
+## Pozicionálás: tengelyválasztás és piaci rés {#sec-pozicionalas}
+
+### Pozicionálási térképek {#sec-divatmodell}
+
+::: {.kartya kartya="D19" title="Ugyanazok a márkák, másik térkép" demo="h06-portfolioterkep#D19"}
+Egy marketingcsapat hat márkát helyez el az „ár” és a „minőség” tengelyén: két tömb rajzolódik ki. Ha a tengelyeket „klasszikus–divatos” és „egyéni–tömeges” párosra cserélik, egészen más csoportok jönnek létre.
+
+**A lényeg:** A pozicionálási térkép mintázatát a tengelyek választása határozza meg; a kép nem a piac tulajdonsága, hanem egy nézőpont.
+
+**Kérdés:** Melyik két tengelyt választanád, hogy a saját termékedet a legjobban elkülönítsd?
+:::
+
+A *The Decision Book* több pozicionálási keretet is bemutat, köztük a divatmodellt, amely a trendek időbeli megjelenését és a megjelenés jellegét vetíti két tengelyre [@krogerus2011]. Az ilyen térképek szemléltető eszközök: a tengelyek szubjektív szempontok, és a pontok elhelyezése legtöbbször értelmezés, nem mérés. Hasznuk abban rejlik, hogy egy vitát indítanak arról, mi különbözteti meg a szereplőket. A legfontosabb tanulságuk módszertani: ugyanazok a szereplők más tengelyeken más csoportokat alkotnak, ezért egy térképből levont következtetés mindig a tengelyválasztástól függ. Ugyanez a tanulság a többkritériumos értékelésre is érvényes: a kritériumok kiválasztása már befolyásolja az eredményt ([-@sec-kriteriumok]. fejezet).
+
+::: {.demo app="h06-portfolioterkep" nezet="D19" magassag="820" title="Próbáld ki: tengelycsere a pozicionálásban"}
+Hat szintetikus márka több tulajdonsággal rendelkezik. Válassz ki két tengelyt, és figyeld meg, hogyan rendeződnek a márkák. Válts tengelypárt, és nézd meg, mely csoportosítás marad stabil, és melyik tűnik el.
+:::
+
+### A piaci rés és az igazolandó kereslet {#sec-piaci-res}
+
+::: {.kartya kartya="D46" title="Üres a hely, vagy nincs rá igény?" demo="h06-portfolioterkep#D46"}
+A pozicionálási térképen egy sarok üresen áll: senki sem kínál olcsó, mentorált, esti képzést. A csapat lelkes, amíg valaki fel nem veti, hogy a sarok talán azért üres, mert senki sem keres ilyet.
+
+**A lényeg:** Egy üres pozíció csak akkor lehetőség, ha igazolható kereslet áll mögötte.
+
+**Kérdés:** Milyen egyszerű próbával ellenőriznéd, hogy valaki valóban fizetne-e érte?
+:::
+
+A **piaci rés** modellje szerint egy versenytérkép üres területei új lehetőségeket jelezhetnek [@krogerus2011]. A gondolat vonzó, de egy erős feltevésen nyugszik: hogy az üres területen van kereslet, amelyet eddig senki sem elégített ki. Egy terület azonban több okból is üres lehet: mert senki sem gondolt rá (valódi rés), mert valaki megpróbálta és megbukott, vagy mert a kombináció önellentmondásos (például „prémium és a legolcsóbb”). A döntési következmény egyértelmű: a piaci rés felfedezése *hipotézis*, amelyet kis próbával, például egy próbaregisztrációval vagy egy pilottal érdemes igazolni, mielőtt nagy befektetés követné. A [-@sec-informacio]. fejezet megmutatja, mennyit ér egy ilyen próba.
+
+::: {.demo app="h06-portfolioterkep" nezet="D46" magassag="820" title="Próbáld ki: üres tér és igazolt kereslet"}
+Helyezz el szintetikus versenytársakat egy térképen, és add meg a különböző területekre becsült keresletet. Az alkalmazás megkülönbözteti az üres, igazolt keresletű és az üres, igazolatlan területeket.
+:::
+
+## Technológiai várakozás és tényleges elterjedés {#sec-hype}
+
+::: {.kartya kartya="D26" title="Most kell beszállni, vagy várni?" demo="h21-terjedes#D26"}
+Egy új technológiáról minden konferencián beszélnek, és a versenytársak sajtóközleményekben jelentik be a bevezetését. Egy év múlva a lelkesedés lecseng, a valódi alkalmazások pedig csak lassan szaporodnak.
+
+**A lényeg:** A figyelem és a várakozás görbéje nem azonos a bizonyított, tényleges használat görbéjével.
+
+**Kérdés:** Milyen jelből ismernéd fel, hogy egy technológia túljutott a felfokozott várakozásokon?
+:::
+
+A **hype-görbe** (*hype cycle*) a Gartner elemzőcég modellje, amely egy új technológia körüli várakozások jellegzetes pályáját írja le: a felfokozott várakozások csúcsát a kiábrándulás völgye, majd fokozatos javulás és egy termelékenységi fennsík követi [@fenn2008]. A modell az üzleti gyakorlatban széles körben ismert. Dedehayir és Steinert szakirodalmi áttekintése szerint azonban az empirikus vizsgálatok vegyes képet mutatnak: a görbe alakja technológiánként eltér, és sok technológia nem követi a jellegzetes mintázatot [@dedehayir2016].
+
+A döntéshozó számára a legfontosabb a két görbe szétválasztása ([-@fig-hype]. ábra): a *várakozás és figyelem* görbéje (hírek, befektetések, konferencia-előadások) gyakran megelőzi és meghaladja a *bizonyított, tényleges használat* görbéjét. Egy bevezetési döntés a második görbére kell, hogy épüljön. A hype-görbe ezért *nem időpont-előrejelzés*: nem mondja meg, mikor ér egy technológia a fennsíkra, és azt sem, hogy egyáltalán eléri-e. A tényleges elterjedés mechanizmusait, a diffúziót és a küszöbhatásokat a [-@sec-diffuzio]. fejezet tárgyalja.
+
+![A várakozás és a bizonyított használat két görbéje szemléltető alakkal. A bevezetési döntéshez a tényleges használatot jelző adatok kellenek, nem a figyelem csúcsa.](../abrak/gen/f06-hype.svg){#fig-hype width=90%}
+
+::: {.demo app="h21-terjedes" nezet="D26" magassag="840" title="Próbáld ki: várakozás és tényleges használat"}
+Válassz egy várakozási narratívát, és tedd mellé a tényleges használatot jelző görbét. Az alkalmazás megmutatja, milyen adatok különböztetik meg a kettőt, és mikor félrevezető a figyelem alapján dönteni.
+:::
+
+## A helyzetképtől a döntési alternatíváig {#sec-helyzetkeptol}
+
+A stratégiai keretek a döntési folyamat elején állnak: helyzetképet adnak, és ebből alternatívákat lehet levezetni. Egy jól használt stratégiai elemzés kimenete ezért nem egy színes ábra, hanem **két-három konkrét, összevethető alternatíva**, mindegyik a saját feltevéseivel. A SWOT párosításaiból, a portfólióábra vonzó projektjeiből és a piaci résekből jelöltek lesznek, amelyeket a következő fejezetek többkritériumos módszereivel lehet értékelni, és amelyek csomagjait a [-@sec-portfolio]. fejezetben optimalizáljuk.
+
+Az átmenetnél két dologra kell figyelni. Az ábrákból levont állítások korlátait le kell írni: mit mutat az ábra, és mit nem. A tengelyek mérési szabályát és a mérés időpontját is rögzíteni kell, mert egy portfóliótérkép egy év múlva már mást mutathat. A [-@sec-hosszu-farok]. szakaszban a hosszú farok modelljénél látni fogjuk, hogy a sok kis hozzájárulás együtt is jelentős lehet, ezért a portfólió kis tételeit sem szabad automatikusan elhanyagolni.
+
+::: {.kitekintes title="Átviteli példa: új képzés bevezetése (CASE07)"}
+Az egyetem SWOT-elemzéséből a vállalati, projektalapú képzés alternatívája következik ([-@fig-swot]. ábra). A keresletről két feltevés van: egy optimista (a 38 vállalati megkeresésből 15 szerződés lesz) és egy visszafogott (5 szerződés). A két forgatókönyv két külön alternatívát indokol: egy teljes programindítást és egy kisebb, pilotként induló változatot. A kettő között a [-@sec-dontesi-fak]. és a [-@sec-informacio]. fejezet eszközeivel lehet választani, figyelembe véve, mennyit ér a pilot által szerzett információ.
+:::
+
+::: {.osszefoglalo}
+- A SWOT akkor ad döntési alapot, ha minden állítása bizonyítékon nyugszik, a belső adottságot elválasztja a külső körülménytől, és a mezők párosításából alternatívákat vezet le.
+- A BCG-mátrix tengelyei pontosan definiáltak (relatív piaci részesedés, piaci növekedés); a mezők elnevezése ezekből a közgazdasági feltevésekből következik, ezért a tengelyek tetszőleges cseréje érvényteleníti az értelmezést.
+- A projektportfólió-ábra a projektek egyenkénti vonzerejét mutatja; a közös erőforráskorlát és a függőségek miatt a csomag kiválasztása külön feladat.
+- A pozicionálási térkép mintázata a tengelyválasztástól függ; a piaci rés hipotézis, amelyet a kereslet igazolásával kell ellenőrizni.
+- A hype-görbe a várakozások pályáját írja le, nem időpont-előrejelzés; a bevezetési döntéshez a tényleges használat adataira kell támaszkodni.
+- A stratégiai elemzés kimenete két-három konkrét, összevethető alternatíva, a feltevéseivel és az ábrákból levont állítások korlátaival együtt.
+:::
+
+::: {.onell}
+1. Miért fontos a SWOT-elemzésben a belső adottság és a külső körülmény szétválasztása?
+2. Mit mér pontosan a BCG-mátrix vízszintes tengelye, és miért logaritmikus a skála?
+3. A CASE03-ban a P2 és a P4 együtt hány egység költséget és munkaórát igényel? Mennyi marad a keretből a többi projektre?
+4. Egy szolgáltatás a pozicionálási térkép üres sarkában állna. Sorolj fel két okot, amiért a sarok üres lehet, és egy próbát a kereslet igazolására!
+5. Egy kolléga szerint a hype-görbe alapján egy technológia két év múlva eléri a fennsíkot, ezért most kell beszállni. Mit vetnél ellen?
+
+::: {.megoldas}
+1. Mert a belső adottságokat a szervezet befolyásolhatja, a külső körülményekre csak reagálhat; a kettő más típusú intézkedést kíván, és a párosításukból adódnak a stratégiai alternatívák.
+2. A saját piaci részesedés és a legnagyobb versenytárs részesedésének arányát. A logaritmikus skála azért indokolt, mert az arány több nagyságrendet ölelhet fel, és a 0,5 és a 2 ugyanolyan távolságra van az 1-től.
+3. Költség $4 + 5 = 9$, munkaóra $4 + 6 = 10$; a keretből 3 költség- és 5 munkaóra-egység marad a többi projektre.
+4. Például: senki sem keres ilyen szolgáltatást; vagy valaki már megpróbálta, és nem volt jövedelmező; vagy a kombináció önellentmondásos. Próba: egy rövid, valós ajánlattal meghirdetett próbaregisztráció vagy egy kis pilotcsoport.
+5. A hype-görbe nem időpont-előrejelzés; sok technológia nem követi a jellegzetes mintázatot, és az empirikus alátámasztás vegyes. A beszállás időzítését a tényleges használat adataira, a saját alkalmazási esetünk igazolására és a várakozás értékére kell alapozni.
+:::
+:::
+
+::: {.forras}
+- Puyt, R. W., Lie, F. B., Wilderom, C. P. M. (2023): The origins of SWOT analysis – a módszer eredete és részvételi, bizonyítékalapú változata [@puyt2023].
+- Helms, M. M., Nixon, J. (2010) – a SWOT-kutatások áttekintése és a módszer korlátai [@helms2010].
+- Hambrick, D. C., MacMillan, I. C., Day, D. L. (1982) – a BCG-mátrix empirikus vizsgálata [@hambrick1982].
+- Dedehayir, O., Steinert, M. (2016) – a hype-görbe modelljének áttekintése [@dedehayir2016].
+:::
+
+::: {.labor}
+A Döntési műhely 6. műhelyében a portfóliótérkép-alkalmazással (H06) a SWOT-besorolást, a BCG- és a projektportfólió-mátrixot, a pozicionálási tengelycserét és a piaci rés vizsgálatát próbálhatod ki. Az E06 munkafüzet a projektportfólió adatait és a tengelyek mérési szabályát rögzíti, és összeadja a kiválasztott csomag erőforrásigényét.
+:::

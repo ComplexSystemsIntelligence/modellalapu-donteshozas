@@ -1,0 +1,15 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{peabra}
+\begin{document}
+\begin{tikzpicture}[x=1mm,y=1mm, every node/.append style={font=\scriptsize}]
+  \draw[peSotet, line width=1.2pt] plot[smooth, domain=0:40] (\x, {0.04*(\x-20)^2});
+  \fill[peKiemel] (20,2.2) circle (2.2); \node[anchor=north] at (20,-1) {stabil egyensúly};
+  \draw[nyilv] (10,8) to[bend right=20] (17,3.5); \draw[nyilv] (30,8) to[bend left=20] (23,3.5);
+  \begin{scope}[xshift=55mm]
+  \draw[peSotet, line width=1.2pt] plot[smooth, domain=0:40] (\x, {16-0.04*(\x-20)^2});
+  \fill[peKiemel] (20,18.2) circle (2.2); \node[anchor=north] at (20,-1) {instabil egyensúly};
+  \draw[nyilv] (17,20) to[bend right=20] (10,14); \draw[nyilv] (23,20) to[bend left=20] (30,14);
+  \end{scope}
+  \node[felirat, text width=120mm] at (47,-9) {Mindkét helyzetben van egyensúly: a golyó nyugalomban maradhat. Csak a bal oldaliban tér vissza egy kis kitérítés után. Az egyensúly létezése tehát nem jelent stabilitást.};
+\end{tikzpicture}
+\end{document}

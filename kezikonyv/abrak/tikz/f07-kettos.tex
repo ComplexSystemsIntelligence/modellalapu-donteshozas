@@ -1,0 +1,13 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{peabra}
+\begin{document}
+\begin{tikzpicture}[every node/.append style={font=\scriptsize}]
+  \node[sotetdoboz=34mm] (f) at (0,0) {Energiafogyasztás\\{\normalfont kWh vagy liter / 100 km}};
+  \node[doboz=34mm] (k) at (5.2,1.1) {C1 ötéves költség\\{\normalfont tartalmazza az energia árát}};
+  \node[doboz=34mm] (e) at (5.2,-1.1) {„Fogyasztás” mint\\külön kritérium};
+  \node[zolddoboz=30mm] (c2) at (5.2,-3.0) {C2 kibocsátás\\{\normalfont környezeti hatás}};
+  \draw[nyil] (f) -- (k); \draw[nyil, draw=pePiros] (f) -- (e); \draw[nyil] (f) -- (c2);
+  \node[pirosdoboz=38mm, anchor=west] at (7.3,0) {Kettős beszámítás: a fogyasztás pénzügyi hatása kétszer kerül a pontszámba};
+  \node[zolddoboz=38mm, anchor=west] at (7.3,-3.0) {Rendben: a környezeti hatás más érték, nem a költség megismétlése};
+\end{tikzpicture}
+\end{document}

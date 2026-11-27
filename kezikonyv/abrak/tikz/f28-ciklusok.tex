@@ -1,0 +1,17 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{peabra}
+\begin{document}
+\begin{tikzpicture}[every node/.append style={font=\scriptsize}, x=1.1cm]
+  \node[anchor=east, font=\footnotesize] at (-0.2,1.6) {egy hosszú kör};
+  \fill[peVilagos] (0,1.3) rectangle (9,1.9); \node at (4.5,1.6) {tervezés – kidolgozás – finomítás};
+  \fill[pePiros] (9,1.3) rectangle (9.15,1.9); \node[anchor=west, text=pePiros, align=left] at (9.3,1.6) {első teljes változat a végén:\\a hibák későn derülnek ki};
+  \node[anchor=east, font=\footnotesize] at (-0.2,0) {három teljes kör};
+  \foreach \s/\e/\n/\c in {0/3/1. kör: vázlat/peKozep, 3/6/2. kör: javítás/peKek, 6/9/3. kör: véglegesítés/peSotet}{
+    \fill[\c] (\s,-0.3) rectangle (\e-0.08,0.3); \node[text=white] at ({(\s+\e)/2},0) {\n};
+    \fill[peZold] (\e-0.08,-0.3) rectangle (\e,0.3);
+  }
+  \foreach \x in {3,6,9}{\node[below, text=peZold] at (\x,-0.35) {lezárt eredmény};}
+  \draw[nyil, peSzurke] (0,-1.2) -- (9.6,-1.2) node[right] {idő};
+  \node[anchor=north west, text width=120mm, text=peSzurke] at (-0.2,-1.5) {Mindhárom kör egy teljes, átadható eredménnyel zárul; a második kör a szakmai és használhatósági hibákat, a harmadik a megbízhatóságot és a szerkesztést javítja. Szemléltetés, nem ütemterv.};
+\end{tikzpicture}
+\end{document}

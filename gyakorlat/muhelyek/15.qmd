@@ -1,0 +1,69 @@
+# Az információ értéke {#sec-muhely-15}
+
+::: {.cel}
+A műhely végére képes leszel
+
+- Bayes-tétellel priorból poszteriort számítani;
+- a tökéletes és a mintainformáció várható értékét kiszámítani;
+- eldönteni, megéri-e egy információgyűjtés a díját.
+:::
+
+**Háttér:** [15. fejezet – Bayes-frissítés és az információ értéke](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/kezikonyv/fejezetek/15-bayes-informacio.html). A műhely a fejezet kártyáihoz tartozó interaktív nézeteket, a munkafüzetet, a notebookot és a feladatokat fogja össze.
+
+## Az alkalmazás {.unnumbered}
+
+::: {.content-visible when-format="html"}
+```{=html}
+<iframe class="alkalmazas" src="../alkalmazasok/h15-informacio.html" title="Az információ értéke" loading="lazy" style="width:100%;height:1150px;border:1px solid #d8dee6;border-radius:4px"></iframe>
+```
+:::
+
+[Az alkalmazás megnyitása külön lapon](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h15-informacio.html). A nézetek közvetlenül is elérhetők:
+
+- [K13 – Bayes, EVPI és EVSI](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h15-informacio.html#K13)
+
+Minden nézet ugyanazt az ívet követi: előbb rögzíted a tippedet, aztán kísérletezel, végül egy mondatban leírod, melyik feltevésen múlik a következtetés. A bevitt adatok csak a saját böngésződben maradnak.
+
+## Feladatok {.unnumbered}
+
+1. Tippeld meg a poszteriort pozitív felmérés után, majd ellenőrizd a **K13** nézetben (0,727).
+2. Keresd meg azt a felmérési díjat, amelynél a felmérés már nem éri meg (EVSI = 9,6).
+3. Állítsd tökéletes jelzésre: teljesül-e az EVSI = EVPI?
+4. Vizsgáld meg, milyen priornál a legnagyobb az információ értéke.
+5. Az **E15** munkafüzetben és az **N15** notebookban számold újra a CASE07 értékeit (EV 6; EVPI 18; EVSI 9,6).
+
+## Munkafüzet és notebook {.unnumbered}
+
+- **E15.xlsx** – [letöltés](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/munkafuzetek/E15.xlsx). Makró nélküli Excel-munkafüzet látható képletekkel; az *Ellenőrzés* lap a kézikönyv referenciaértékeivel veti össze az eredményt.
+- **N15.ipynb** – [megnyitás Google Colabban](https://colab.research.google.com/github/ComplexSystemsIntelligence/modellalapu-donteshozas/blob/main/gyakorlat/notebookok/N15.ipynb). A notebook a tárolóból tölti be az adatokat, és az utolsó cellája ellenőrzi a kézikönyv számait.
+
+## Mintapromptok {.unnumbered}
+
+A mintapromptok általános nyelvi modellekkel használhatók. A válasz számait mindig vesd össze az alkalmazás, a munkafüzet vagy a notebook eredményével, és a ténybeli állításokat kösd forráshoz (lásd a kézikönyv 27. fejezetét).
+
+::: {.prompt title="1. mintaprompt"}
+Egy döntéshez a következő adatokat ismerem: prior, kimenetek, egy teszt érzékenysége és specificitása [adatok]. Számold ki lépésenként a poszteriorokat, az EVPI-t és az EVSI-t, természetes gyakoriságokkal is (1000 esetre).
+:::
+
+::: {.prompt title="2. mintaprompt"}
+Fogalmazz meg legfeljebb 100 szóban egy indoklást arról, miért éri meg (vagy nem) egy piackutatás a díját, csak a megadott számokat használva [számok].
+:::
+
+## Ellenőrző szempontok {.unnumbered}
+
+- A poszteriorok számítása helyes, és természetes gyakoriságokkal is ellenőrzött.
+- Az EVPI és az EVSI definíciója helyesen alkalmazott.
+- A nettó érték döntési következtetést ad.
+- Az érzékenység (prior, díj) vizsgált.
+
+::: {.onell}
+1. Miért nem lehet az EVSI nagyobb az EVPI-nél?
+2. Mikor ér az információ a legtöbbet?
+3. Mi a P(+) a CASE07-ben?
+
+::: {.megoldas}
+1. Mert a tökéletes információ minden bizonytalanságot megszüntet; egy tökéletlen jelzés legfeljebb ennyit érhet.
+2. Amikor a döntés a prior mellett bizonytalan, vagyis a jelzés megváltoztathatja a választást; ha a döntés minden jelzés mellett ugyanaz, az információ értéke nulla.
+3. 0,8 · 0,4 + 0,2 · 0,6 = 0,44.
+:::
+:::

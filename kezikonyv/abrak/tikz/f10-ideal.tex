@@ -1,0 +1,25 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{peabra}
+\begin{document}
+\begin{tikzpicture}
+\begin{axis}[width=92mm, height=78mm, xmin=0.22, xmax=0.375, ymin=0.21, ymax=0.37, axis lines=left,
+  xlabel={súlyozott normált költség $z_1$ (kisebb a jobb)}, ylabel={súlyozott normált hatótáv $z_2$}, x dir=reverse,
+  every axis label/.style={font=\footnotesize}, ticklabel style={font=\scriptsize, /pgf/number format/precision=2}, grid=major, grid style={peSzurkeH}]
+  \addplot[only marks, mark=*, mark size=2.6pt, peKek] coordinates {(0.2449,0.3529) (0.3428,0.2353) (0.2693,0.2647)};
+  \node[font=\scriptsize, anchor=north east] at (axis cs:0.2449,0.3529) {A};
+  \node[font=\scriptsize, anchor=south west] at (axis cs:0.3428,0.2353) {C};
+  \node[font=\scriptsize, anchor=north west] at (axis cs:0.2693,0.2647) {D};
+  \addplot[only marks, mark=star, mark size=5pt, peZold, line width=1.2pt] coordinates {(0.2449,0.3529)};
+  \addplot[only marks, mark=x, mark size=5pt, pePiros, line width=1.6pt] coordinates {(0.3428,0.2353)};
+  \node[font=\scriptsize, text=peZold, anchor=south] at (axis cs:0.2449,0.358) {pozitív ideál $z^{+}$};
+  \node[font=\scriptsize, text=pePiros, anchor=north] at (axis cs:0.3428,0.229) {negatív ideál $z^{-}$};
+  \draw[peZold, line width=1pt] (axis cs:0.2693,0.2647) -- node[right, font=\scriptsize] {$d^{+}$} (axis cs:0.2449,0.3529);
+  \draw[pePiros, line width=1pt, dashed] (axis cs:0.2693,0.2647) -- node[below, font=\scriptsize] {$d^{-}$} (axis cs:0.3428,0.2353);
+\end{axis}
+\node[draw=peKek, fill=peHalvany, rounded corners=2pt, font=\scriptsize, text width=46mm, align=left, anchor=north west] at (94mm,64mm)
+  {Kézi példa: három jelölt, két kritérium, egyenlő súllyal.\\[1mm]
+   D: $d^{+} = 0{,}0916$, $d^{-} = 0{,}0791$\\[1mm]
+   $C_{\text{D}} = \dfrac{0{,}0791}{0{,}0916 + 0{,}0791} = 0{,}464$\\[1mm]
+   A mindkét kritériumban a legjobb, ezért egybeesik a pozitív ideállal ($C = 1$); C a negatívval ($C = 0$).};
+\end{tikzpicture}
+\end{document}

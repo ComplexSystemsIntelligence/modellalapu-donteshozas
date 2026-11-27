@@ -1,0 +1,17 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{peabra}
+\begin{document}
+\begin{tikzpicture}[every node/.append style={font=\scriptsize}]
+  \node[sotetdoboz=26mm] (o) at (0,0) {1000 hasonló helyzet};
+  \node[zolddoboz=24mm] (s) at (-3.0,-1.6) {400 sikeres piac};
+  \node[pirosdoboz=24mm] (n) at (3.0,-1.6) {600 sikertelen piac};
+  \node[kiemeltdoboz=20mm] (sp) at (-4.3,-3.3) {320 pozitív jelzés};
+  \node[szurkedoboz=20mm] (sn) at (-1.7,-3.3) {80 negatív};
+  \node[kiemeltdoboz=20mm] (np) at (1.7,-3.3) {120 pozitív jelzés};
+  \node[szurkedoboz=20mm] (nn) at (4.3,-3.3) {480 negatív};
+  \draw[nyilv] (o) -- node[left, pos=0.4] {40\%} (s); \draw[nyilv] (o) -- node[right, pos=0.4] {60\%} (n);
+  \draw[nyilv] (s) -- node[left] {80\%} (sp); \draw[nyilv] (s) -- node[right] {20\%} (sn);
+  \draw[nyilv] (n) -- node[left] {20\%} (np); \draw[nyilv] (n) -- node[right] {80\%} (nn);
+  \node[doboz=110mm] at (0,-4.8) {Pozitív jelzés összesen $320 + 120 = 440$ esetben; ebből 320 sikeres: $P(\text{siker} \mid \text{pozitív}) = 320/440 = 0{,}727$.\\A „80\%-os megbízhatóság” tehát nem jelent 80\%-os sikert a pozitív jelzés után.};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,215 @@
+# Kritériumok, mérési skálák és kizáró feltételek {#sec-kriteriumok}
+
+![](../abrak/gen/terkep-07.svg){width=100%}
+
+::: {.kartya kartya="F07" title="Az olcsó megoldás elég jó neked?" demo="h07-kriteriumok#K02"}
+Az olcsó megoldás magas összpontszámot kap, majd valaki megkérdezi: eléri-e egyáltalán a szükséges úti célt? A hiányzó minimumfeltétel átírja a listát.
+
+**A lényeg:** A kötelező feltételeket a pontozás előtt kell ellenőrizni, mert megsértésüket egy magas összpontszám sem teszi jóvá.
+
+**Kérdés:** Melyik elvárásod legyen kizáró feltétel ebben a helyzetben?
+:::
+
+A többkritériumos döntéstámogatás (*multiple criteria decision analysis*, MCDA) a könyv központi része. Hét fejezeten át azt vizsgáljuk, hogyan lehet sokféle, egymással gyakran ütköző szempontot átlátható és ellenőrizhető módon összevetni. Az első lépés nem a súlyozás és nem a képlet, hanem annak tisztázása, *mit mérünk* és *mit értékelünk*. Ez a fejezet a kritériumok meghatározását, a mérési skálákat, a kötelező korlátokat és az értékelési táblázat felépítését tárgyalja. A hibák jelentős része már itt keletkezik, és utána semmilyen kifinomult módszer nem javítja ki.
+
+::: {.cel}
+A fejezet végére képes leszel
+
+- a célfából kritériumszótárt készíteni: definíció, irány, mértékegység, tartomány, adatforrás és felelős;
+- megkülönböztetni a mennyiségi, az ordinális és a kategóriaskálákat, és tudni, milyen műveletek megengedettek rajtuk;
+- elkülöníteni a haszon-, a költség- és a célértékjellegű kritériumokat;
+- a kötelező korlátokat a pontozás előtt alkalmazni, és az előszűrést visszakereshetően dokumentálni;
+- felismerni a redundanciát, a kettős beszámítást és a preferenciális függést;
+- dominanciát vizsgálni, és a hiányzó adatot külön státuszként kezelni.
+:::
+
+A fejezet a célfától a kritériumszótárig vezető úttal kezd. Ezután a mérési skálák és a kritériumok irányának kérdését tárgyalja, majd a kötelező korlátokat és az elfogadhatósági küszöböket. A negyedik szakasz a kritériumok közötti átfedésekkel és függésekkel foglalkozik, az ötödik a teljes értékelési táblázattal, a dominanciával és a hiányzó adatokkal. A fejezet két rövid pozicionálási kerettel zárul, amelyek a szubjektív tengelyek használatának korlátait mutatják meg.
+
+## A célfától a kritériumszótárig {#sec-kriteriumszotar}
+
+A [-@sec-celfa]. szakaszban a CASE02 célfáját három részcélra és hat mérhető kritériumra bontottuk. Egy kritérium akkor használható, ha mindenki ugyanazt érti rajta, és a jelölteken egyértelműen mérhető. Ezt a **kritériumszótár** biztosítja, amely minden kritériumnál hat elemet rögzít:
+
+- **definíció:** pontosan mit mérünk (például „ötéves teljes birtoklási költség, állandó árszinten, beszerzés, energia, karbantartás és biztosítás, a maradványérték levonásával”);
+- **irány:** a nagyobb vagy a kisebb érték a jobb, vagy egy célérték;
+- **mértékegység:** millió Ft, g CO₂e/km, km, nap/év, darab, pont;
+- **tartomány és horgonyok:** milyen értékek közé esnek a jelöltek, és milyen rögzített referenciapontokhoz mérünk;
+- **adatforrás:** honnan származik az érték (ajánlat, mérés, becslés, szakértői ítélet);
+- **felelős:** ki gyűjti és ki ellenőrzi az adatot.
+
+::: {.eset eset="2" title="CASE02 – A kritériumszótár"}
+| Kritérium | Jel | Irány | Mértékegység | Alsó / felső horgony | Adatforrás |
+|:--|:--|:--|:--|:--|:--|
+| Ötéves teljes birtoklási költség | C1 | kisebb a jobb | millió Ft, állandó árszint | 8 / 18 | ajánlatok és saját számítás |
+| Becsült életciklus-kibocsátás | C2 | kisebb a jobb | g CO₂e/km | 0 / 200 | egységes rendszerhatárú becslés |
+| Hatótáv | C3 | nagyobb a jobb | km | 200 / 600 | gyártói adat, téli korrekcióval |
+| Éves kiesési idő | C4 | kisebb a jobb | nap/év | 0 / 20 | szervizstatisztika, becslés |
+| Elérhető szervizpontok | C5 | nagyobb a jobb | darab a régióban | 0 / 10 | partnerlisták |
+| Komfortérték | C6 | nagyobb a jobb | 0–100 pont | 0 / 100 | lehorgonyzott értékelés |
+
+Kötelező korlát: hatótáv legalább 250 km. A komfortskála horgonyai: 0 = a munkafeladatra elfogadhatatlan; 50 = az alapelvárást teljesíti; 100 = a vizsgált feladatra kívánt felső szint. Az adatok szintetikusak.
+:::
+
+A horgonyok a legkevésbé feltűnő, de az egyik legfontosabb elemek. A C1 horgonyai (8 és 18 millió Ft) nem a jelöltek minimuma és maximuma, hanem egy előre rögzített tartomány: azoknak az értékeknek a köre, amelyeket a döntéshozó egy ilyen döntésnél reálisnak tart. A [-@sec-ertekfuggvenyek]. fejezetben látni fogjuk, hogy a súlyok jelentése ezektől a horgonyoktól függ: ha a tartományt szűkítjük, ugyanannak a súlynak más lesz a jelentése.
+
+::: {.kartya kartya="K02" title="A legolcsóbb ajánlatot választanád?" demo="h07-kriteriumok#K02"}
+Öt mobilitási megoldás közül választotok a következő öt évre. A megbeszélésen a legolcsóbb ajánlatról esik a legtöbb szó. A végén derül ki, hogy ennek a járműnek a hatótávja a szokásos heti feladathoz sem elég.
+
+**A lényeg:** Először azt kell tisztázni, mely lehetőségek teljesítik a nélkülözhetetlen feltételeket.
+
+**Kérdés:** Melyik követelményt ellenőriznéd, mielőtt pontozni kezdenéd az ajánlatokat?
+:::
+
+## Mérési skálák és a kritériumok iránya {#sec-skalak}
+
+A mérés nem csak számok hozzárendelése: a számokkal végezhető műveletek a skála típusától függenek ([-@fig-skalak]. ábra). A **névleges** (kategória-) skálán csak az egyezés értelmes: a „hibrid” és az „elektromos” nem kisebb vagy nagyobb egymásnál. Az **ordinális** skálán a sorrend értelmes, a különbségek nagysága viszont nem: ha a komfortot „gyenge, megfelelő, kiváló” fokozatokkal mérjük, nem tudjuk, hogy a megfelelő és a kiváló közötti különbség ugyanakkora-e, mint a gyenge és a megfelelő közötti. Az **intervallumskálán** a különbségek összevethetők, de a nulla önkényes. Az **arányskálán** valódi nulla van, és az arányok is értelmesek: a 400 km kétszer annyi, mint a 200 km.
+
+![A négy mérési skála és a rajtuk megengedett műveletek. A súlyozott összegzéshez legalább intervallumskálán mért, közös skálára transzformált értékek kellenek.](../abrak/gen/f07-skalak.svg){#fig-skalak width=100%}
+
+A gyakorlati következmény: ordinális értékeket (1–5-ös osztályzatokat) nem szabad gondolkodás nélkül átlagolni vagy súlyozva összeadni, mert az eredmény attól függ, milyen számokat rendeltünk a fokozatokhoz. Ha mégis pontozni kell, a fokozatokat **lehorgonyozzuk**: minden fokozathoz megfigyelhető leírást rendelünk („3 = a jármű vezetőüléséből a napi 4 óra vezetés nem okoz panaszt a tesztvezetők felénél sem”), és a döntéshozóval megerősítjük, hogy a fokozatok közötti különbségek nagyjából egyenlők. Ezzel az ordinális skálát intervallumskálává alakítjuk, de ez *értékítélet*, amelyet dokumentálni kell.
+
+A kritérium **iránya** háromféle lehet. A **haszonjellegű** kritériumnál a nagyobb érték a jobb (hatótáv, szervizpontok), a **költségjellegű** kritériumnál a kisebb (költség, kibocsátás, kiesés). A **célértékjellegű** kritériumnál egy köztes érték a legjobb, és mindkét irányban romlik az érték: a CASE01-ben a laptop kijelzőmérete ilyen, mert a 14 colos képernyő a hordozhatóság és a kényelem legjobb egyensúlya, a 13 colos már kicsi, a 16 colos pedig nehéz. A célértékes kritérium nem monoton értékfüggvényt kap ([-@sec-ertekfuggvenyek]. fejezet).
+
+::: {.demo app="h07-kriteriumok" nezet="K02" magassag="1080" title="Próbáld ki: kritériumszerkesztő és előszűrés"}
+Előbb tippeld meg, hány jelölt marad 300 km-es minimum-hatótáv mellett. Ezután változtasd a kritériumok irányát, skáláját és a kötelező korlát értékét. Az alkalmazás megmutatja az előszűrt értékelési táblázatot és az adatminőségi listát, a dominancia nézetben pedig a dominált jelölteket.
+:::
+
+## Kötelező korlátok és elfogadhatósági küszöbök {#sec-kotelezo-korlat}
+
+::: {.fogalom title="Kötelező korlát és kompenzáció"}
+A **kötelező korlát** olyan feltétel, amelynek minden elfogadható alternatívának meg kell felelnie. A **kompenzáció** azt jelenti, hogy egy kritériumban elért rossz eredményt egy másikban elért jó eredmény ellensúlyozhat. A súlyozott összegzés *teljesen kompenzáló*: elég nagy előny bármely kritériumban bármely hátrányt ellensúlyoz. A kötelező korlát ezzel szemben *nem kompenzálható*.
+:::
+
+A CASE02-ben az E jelölt a legolcsóbb (9 millió Ft), a legtisztább (10 g/km), és a kiesése is kicsi. Hatótávja azonban csak 180 km, a heti hosszú út pedig 240 km. Ha a hatótávot csak egy kritériumként pontozzuk, E a kiváló költség- és kibocsátási eredménye miatt a rangsor élére kerülhet, pedig a feladatot nem tudja ellátni. Ezért a hatótáv minimuma **kötelező korlát**: az előszűrés a pontozás előtt kizárja E-t ([-@fig-szuro]. ábra).
+
+![Az előszűrés helye az értékelés folyamatában. A kötelező korlát a pontozás előtt szűr; a kizárt jelölt nem kap rangsorpozíciót, és a kizárás oka a lehetőségkészlet naplójába kerül.](../abrak/gen/f07-szuro.svg){#fig-szuro width=100%}
+
+A korlátokat gondosan kell megválasztani, mert minden korlát egy erős értékítélet: azt állítja, hogy a határ alatt semmilyen más előny nem számít. Egy jó korlátnak három tulajdonsága van. **Indokolt:** a határ mögött valódi követelmény áll (a 240 km-es heti út), nem csak megszokás. **Mérhető:** egyértelműen eldönthető, ki felel meg. **Minimális:** csak annyi korlátot vezetünk be, amennyi valóban nélkülözhetetlen; minden további szempont kritériumként, kompenzálható módon szerepel. A [-@sec-rejtett-korlatok]. szakaszban láttuk, hogy a felesleges korlát éppúgy kizárhat jó lehetőségeket, mint a hiányzó korlát rosszakat beengedhet.
+
+::: {.pelda title="Az előszűrés naplója a CASE02-ben"}
+| Jelölt | Hatótáv | Szűrés | Megjegyzés |
+|:--|--:|:--|:--|
+| A | 600 km | megfelel | |
+| B | 550 km | megfelel | |
+| C | 400 km | megfelel | |
+| D | 450 km | megfelel | |
+| E | 180 km | **nem felel meg** | a heti 240 km-es út nem teljesíthető; ha a beosztás átszervezhető, újra vizsgálandó |
+| jelenlegi állapot | 520 km | **nem felel meg** | a szerződéses futáskorlát öt év alatt túllépne |
+
+A napló azt is rögzíti, *milyen változás* esetén kell egy kizárt jelöltet újra vizsgálni.
+:::
+
+## Redundancia, kettős beszámítás és preferenciális függés {#sec-redundancia-kettos}
+
+A kritériumlista akkor jó, ha minden fontos szempont benne van, és egyik sem szerepel kétszer. A **kettős beszámítás** akkor fordul elő, ha ugyanaz a következmény két kritériumban is megjelenik ([-@fig-kettos]. ábra). A CASE02-ben az energiafogyasztás a C1 költségben már benne van (az energia ára része a teljes birtoklási költségnek). Ha a fogyasztást külön kritériumként is felvennénk, a pénzügyi hatása kétszer kerülne a pontszámba, és a fogyasztás aránytalanul nagy súlyt kapna. A C2 kibocsátás viszont nem kettős beszámítás, mert más értéket képvisel: a környezeti hatást, nem a költséget. Ha később a költségbe karbonárat építenénk, a két kritérium részben átfedné egymást, és ezt tárgyalni kellene.
+
+![A kettős beszámítás felismerése. Az energiafogyasztás pénzügyi hatása a költségben már szerepel; külön kritériumként kétszer kerülne a pontszámba. A környezeti hatás más érték, ezért önálló kritérium lehet.](../abrak/gen/f07-kettos.svg){#fig-kettos width=100%}
+
+A **redundancia** tágabb fogalom: két kritérium erősen együtt mozog a jelöltek között, mert ugyanannak a mögöttes tulajdonságnak a két megnyilvánulása (például a motorteljesítmény és a gyorsulás). A redundancia nem mindig hiba, de növeli a mögöttes tulajdonság tényleges súlyát. A gyakorlati próba: ha két kritériumot összevonnánk, változna-e, amit mérni akarunk?
+
+A **preferenciális függés** finomabb probléma. Az additív értékelés ([-@sec-ertekfuggvenyek]. fejezet) azt feltételezi, hogy egy kritérium értékelése nem függ attól, milyen szinten áll a többi. Ez nem mindig igaz: a nagyobb hatótáv értéke kisebb lehet, ha sok a szervizpont és a töltőállomás, mert ilyenkor a rövidebb hatótáv kevésbé zavaró. Ha ilyen függést észlelünk, három lehetőségünk van: a kritériumokat újradefiniáljuk (például „a heti útvonal teljesíthetősége” egyetlen kritériumként), kölcsönhatást is megengedő modellt választunk, vagy a függést érzékenységvizsgálattal kezeljük. A preferenciális függetlenség pontos feltételeit Keeney és Raiffa klasszikus műve tárgyalja [@keeney1976].
+
+## Az értékelési táblázat, a dominancia és a hiányzó adatok {#sec-ertekelesi-tablazat}
+
+Az előszűrés után az **értékelési táblázat** (teljesítménytáblázat) a jelöltek nyers teljesítményét mutatja kritériumonként, mértékegységgel. A CASE02 táblázata:
+
+| Jelölt | C1 [M Ft] | C2 [g/km] | C3 [km] | C4 [nap/év] | C5 [db] | C6 [pont] |
+|:--|--:|--:|--:|--:|--:|--:|
+| A hibrid, vásárlás | 10 | 150 | 600 | 6 | 8 | 65 |
+| B konnektoros hibrid, bérlet | 12 | 90 | 550 | 5 | 8 | 75 |
+| C elektromos, bérlet zöldárammal | 14 | 30 | 400 | 4 | 7 | 85 |
+| D elektromos, vásárlás | 11 | 70 | 450 | 3 | 9 | 80 |
+
+: A CASE02 értékelési táblázata az előszűrés után (szintetikus adatok) {#tbl-case02-nyers}
+
+A táblázatban minden jelöltnek van gyengesége: A a legolcsóbb és a legnagyobb hatótávú, de a legtöbbet bocsátja ki; C a legtisztább és a legkényelmesebb, de a legdrágább; D a legkevesebbet áll, és a legtöbb szervizponttal rendelkezik, de hatótávja közepes. Ez a tipikus többkritériumos helyzet: nincs olyan jelölt, amely mindenben a legjobb.
+
+::: {.fogalom title="Dominancia"}
+Az $a$ alternatíva **dominálja** a $b$ alternatívát, ha minden kritérium szerint legalább olyan jó, és legalább egy szerint szigorúan jobb nála. A dominált alternatíva bármilyen nemnegatív súlyozás mellett legfeljebb holtversenyben lehet első, ezért a rangsorolás előtt kizárható.
+:::
+
+A CASE02 négy jelöltje között **nincs dominancia**: bármely két jelöltet nézzük, mindegyik jobb a másiknál legalább egy kritériumban. Ez azért fontos, mert azt jelenti, hogy a végső sorrendet a preferenciák, vagyis a súlyok és az értékfüggvények döntik el. A [-@fig-dominancia]. ábra egy csapdára is figyelmeztet: ha csak két kritériumot nézünk (költség és kiesés), D dominálja B-t és C-t is. Mind a hat kritériumot figyelembe véve azonban ez a dominancia eltűnik, mert B és C kibocsátásban és komfortban jobb D-nél. A dominanciát tehát mindig a teljes kritériumkészleten kell vizsgálni.
+
+![Dominancia két kritérium alapján. A D által dominált területre eső X jelölt kizárható; ebben a két dimenzióban B és C is a dominált területre esik, de mind a hat kritériumot figyelembe véve nem dominált. A tengelyek úgy fordítottak, hogy jobbra és felfelé legyen a jobb.](../abrak/gen/f07-dominancia.svg){#fig-dominancia width=72%}
+
+A **hiányzó adat** különleges kezelést kíván. A leggyakoribb hiba, hogy a táblázatkezelő az üres cellát nullának veszi: egy hiányzó kiesési adat így a legjobb (0 nap), egy hiányzó hatótáv a legrosszabb (0 km) értéket kapná. A hiányzó adat ezért *külön státusz*. Három szabályos eljárás közül választhatunk: az adatot beszerezzük, mielőtt számolnánk; az érintett számítást leállítjuk, és jelezzük, hogy az eredmény nem értelmezhető; vagy egy dokumentált pótlási forgatókönyvet készítünk (például a legkedvezőbb és a legkedvezőtlenebb reális értékkel), és megnézzük, változik-e a rangsor.
+
+::: {.kitekintes title="Átviteli példa: szubjektív minősítés a laptopválasztásban (CASE01)"}
+A laptopok billentyűzetét a hallgató 1–5-ös skálán értékeli. Mielőtt a minősítéseket súlyozott összegbe tenné, minden fokozathoz leírást rendel: 1 = egy óránál hosszabb gépelésre alkalmatlan; 3 = egy jegyzetelős előadás végig kényelmes; 5 = egy egész napos írás is kényelmes. Azt is megkérdezi magától, hogy a 3 és a 4 közötti különbség ugyanannyit ér-e neki, mint az 1 és a 2 közötti. Mivel nem, az 1–5-ös értékekhez egy nem egyenletes értékskálát rendel (0, 40, 70, 90, 100), és ezt a választást a döntési naplóba is beírja.
+:::
+
+## Szubjektív tengelyek és kategorizálás {#sec-szubjektiv-tengelyek}
+
+Két, a *The Decision Book*-ban szereplő keret jól mutatja, milyen nehéz szubjektív szempontokat skálára tenni. Mindkettő *szemléltető pozicionálás*, nem mérőeszköz.
+
+### Zenei mátrix: két szubjektív tengely {#sec-zenei-matrix}
+
+::: {.kartya kartya="D16" title="Hova tennéd a kedvenc zenédet?" demo="h07-kriteriumok#D16"}
+Egy baráti társaság ugyanazt a tíz dalt helyezi el két tengelyen: mennyire ismert és mennyire tetszik. Mindenki térképe más, és a vita hamarosan arról szól, mit jelent egyáltalán az „ismert”.
+
+**A lényeg:** Szubjektív tengelyeken az elhelyezés a tengely értelmezésétől is függ; az eltérés gyakran a definícióról szól, nem a dalokról.
+
+**Kérdés:** Hogyan definiálnád úgy az egyik tengelyt, hogy mindenki ugyanazt értse rajta?
+:::
+
+A *The Decision Book* zenei mátrixa a zenei ízlést két tengelyen ábrázolja [@krogerus2011]. A keret haszna módszertani: jól szemlélteti, hogy egy szubjektív tengelyen az elhelyezés mögött eltérő definíciók húzódhatnak meg. Ugyanez a probléma jelenik meg a többkritériumos értékelésben is, amikor a „komfort” vagy a „felhasználói élmény” kritériumot lehorgonyzás nélkül pontozzák. A megoldás ugyanaz: a tengely minden fokozatához megfigyelhető leírást kell rendelni.
+
+::: {.demo app="h07-kriteriumok" nezet="D16" magassag="780" title="Próbáld ki: szubjektív tengelyek"}
+Helyezz el néhány zeneszámot két szubjektív tengelyen, majd cseréld le az egyik tengely definícióját. Figyeld meg, mennyire változik az elrendezés, és mely csoportosítások maradnak meg.
+:::
+
+### Kétdimenziós preferenciatér {#sec-politikai-iranytu}
+
+::: {.kartya kartya="D22" title="Közelebb állsz hozzám, vagy csak máshogy kérdeztünk?" demo="h07-kriteriumok#D22"}
+Egy online kérdőív két dimenzióban helyezi el a válaszadók nézeteit. Két kolléga meglepődik, milyen messze kerültek egymástól, pedig a legtöbb kérdésben egyetértettek. Kiderül, hogy néhány kérdést egészen másként értelmeztek.
+
+**A lényeg:** Egy preferenciatérben a távolság a dimenziók és a kérdések megválasztásától is függ.
+
+**Kérdés:** Melyik kérdés átfogalmazása változtatná meg leginkább a két ember közötti távolságot?
+:::
+
+A *The Decision Book* a politikai iránytűt két dimenzió, egy gazdasági és egy társadalmi tengely mentén mutatja be [@krogerus2011]. A gondolat a döntéselméletben a **térbeli preferenciamodellek** családjába tartozik: Anthony Downs óta ismert, hogy a választók és a jelöltek egy ideológiai térben elhelyezhetők, és a választó a hozzá legközelebbi jelöltet részesíti előnyben [@downs1957]. A könyvben a keret csak szemléltetésre szolgál, politikai állásfoglalást nem tartalmaz. A módszertani tanulság kettős. A távolság a kérdések kiválasztásától és értelmezésétől függ, és két dimenzió gyakran elrejt olyan különbségeket, amelyek egy harmadik dimenzióban jelennének meg. A [-@sec-topsis]. fejezetben a TOPSIS-módszer ugyanígy egy ideálponttól mért távolságra épül, és ott is látni fogjuk, hogy a távolság a választott skáláktól és súlyoktól függ.
+
+::: {.demo app="h07-kriteriumok" nezet="D22" magassag="780" title="Próbáld ki: távolság egy preferenciatérben"}
+Helyezz el két szintetikus válaszadót egy kétdimenziós térben, majd módosítsd egy kérdés értelmezését. Az alkalmazás kiszámítja a távolságot, és megmutatja, melyik dimenzió felel a változásért.
+:::
+
+::: {.hiba title="Különböző mértékegységek közvetlen összeadása"}
+Egy táblázatban gyakran látni, hogy a millió forintot, a kilométert és az 1–5-ös osztályzatot közvetlenül összeadják. Az eredmény értelmetlen, mert attól függ, milyen egységben mértünk: ha a költséget ezer forintban írjuk, az eltörpít minden más szempontot. Az összegzés előtt minden kritériumot közös, értelmezett skálára kell transzformálni, és ez a transzformáció maga is értékítélet. A következő fejezet erről szól.
+:::
+
+::: {.osszefoglalo}
+- A kritériumszótár minden kritériumnál rögzíti a definíciót, az irányt, a mértékegységet, a tartományt és a horgonyokat, az adatforrást és a felelőst.
+- A mérési skála típusa meghatározza a megengedett műveleteket; ordinális értékeket csak lehorgonyzás és dokumentált értékítélet után szabad összegezni.
+- A kritérium lehet haszon-, költség- vagy célértékjellegű; a célértékes kritérium nem monoton értékfüggvényt kap.
+- A kötelező korlát nem kompenzálható, ezért a pontozás előtt szűr; a korlátnak indokoltnak, mérhetőnek és minimálisnak kell lennie, az előszűrést naplózni kell.
+- A kettős beszámítás ugyanazt a következményt kétszer számolja el; a redundancia és a preferenciális függés az additív modell feltételeit veszélyezteti.
+- A dominanciát a teljes kritériumkészleten kell vizsgálni; a CASE02 négy jelöltje között nincs dominancia, így a végső sorrendet a preferenciák döntik el.
+- A hiányzó adat külön státusz, nem nulla.
+:::
+
+::: {.onell}
+1. Mi a különbség a kötelező korlát és a kritérium között? Miért nem elég a hatótávot egy nagy súlyú kritériumként kezelni?
+2. Milyen skálán mérjük a CASE02 hat kritériumát? Melyiknél volt szükség lehorgonyzásra, és miért?
+3. Egy új jelölt, F: költség 11, kibocsátás 80, hatótáv 440, kiesés 4, szervizpont 8, komfort 75. Dominálja-e valamelyik CASE02-jelölt?
+4. Egy elemző a „fogyasztás” és a „ötéves költség” kritériumot is felvenné. Mikor jelent ez kettős beszámítást, és mikor nem?
+5. Egy táblázatkezelő a hiányzó kiesési adatot nullának veszi. Milyen irányban torzítja ez az eredményt, és mit kellene tenni helyette?
+
+::: {.megoldas}
+1. A kötelező korlát olyan feltétel, amelyet minden elfogadható jelöltnek teljesítenie kell; a megsértését semmi sem kompenzálja. A kritérium kompenzálható: egy rossz eredményt másutt elért előny ellensúlyozhat. Egy akármilyen nagy súlyú kritérium is kompenzálható, így egy elég olcsó és tiszta, de a feladatot nem teljesítő jelölt is nyerhetne.
+2. C1–C5 arányskálán (valódi nullával), C6 egy lehorgonyzott 0–100-as skálán, amely intervallumskálaként kezelhető. A komfortnál volt szükség lehorgonyzásra, mert az eredetileg szubjektív, fokozatos értékelés.
+3. D dominálja F-et: D költsége 11 (egyenlő), kibocsátása 70 (jobb), hatótávja 450 (jobb), kiesése 3 (jobb), szervizpontja 9 (jobb), komfortja 80 (jobb). F így kizárható.
+4. Kettős beszámítás, ha a fogyasztást a pénzügyi hatása miatt vesszük fel, mert az energia ára már a teljes birtoklási költség része. Nem az, ha a fogyasztás más értéket képvisel, amely a költségben nem jelenik meg, például az energiaellátás bizonytalanságát; ezt azonban külön meg kell indokolni.
+5. A kiesés költségjellegű kritérium, ezért a nulla a legjobb érték: a hiányzó adat a jelöltet indokolatlanul előnyhöz juttatja. Helyette az adatot be kell szerezni, vagy a számítást meg kell állítani, vagy egy dokumentált pótlási forgatókönyvvel kell megvizsgálni a rangsor érzékenységét.
+:::
+:::
+
+::: {.forras}
+- Belton, V., Stewart, T. J. (2002): *Multiple Criteria Decision Analysis*, 3–4. fejezet – a problémastrukturálás és a kritériumok [@belton2002].
+- Keeney, R. L., Raiffa, H. (1976): *Decisions with Multiple Objectives* – a preferenciális függetlenség [@keeney1976].
+- Dodgson, J. S. és mtsai (2009): *Multi-Criteria Analysis: A Manual* – a teljesítménytáblázat és a kritériumok gyakorlati kezelése [@dodgson2009].
+- HM Treasury és DESNZ (2024) – a többkritériumos elemzés hivatalos brit útmutatója [@hmt2024mcda].
+:::
+
+::: {.labor}
+A Döntési műhely 7. műhelyében a kritériumszerkesztővel (H07) elkészítheted a CASE02 vagy egy saját döntés kritériumszótárát, alkalmazhatod a kötelező korlátokat, és vizsgálhatod a dominanciát. Az E07 munkafüzet a kritériumszótárt, az adatminőségi táblát és a szűrési naplót tartalmazza; az üres cellák nem válnak nullává, hanem külön jelzést kapnak.
+:::

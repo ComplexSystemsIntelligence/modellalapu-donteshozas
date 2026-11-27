@@ -1,0 +1,69 @@
+# Előrejelzés-ellenőrző {#sec-muhely-18}
+
+::: {.cel}
+A műhely végére képes leszel
+
+- időrendi tanuló–teszt felosztással modelleket értékelni;
+- hibamértékeket (MAE, RMSE) értelmezni és az adatszivárgást felismerni;
+- az előrejelzés és az oksági hatás kérdését megkülönböztetni.
+:::
+
+**Háttér:** [18. fejezet – Adatok, előrejelzés, okság és modellvalidálás](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/kezikonyv/fejezetek/18-adatok-oksag.html). A műhely a fejezet kártyáihoz tartozó interaktív nézeteket, a notebookot és a feladatokat fogja össze.
+
+## Az alkalmazás {.unnumbered}
+
+::: {.content-visible when-format="html"}
+```{=html}
+<iframe class="alkalmazas" src="../alkalmazasok/h18-elorejelzes.html" title="Előrejelzés-ellenőrző" loading="lazy" style="width:100%;height:1150px;border:1px solid #d8dee6;border-radius:4px"></iframe>
+```
+:::
+
+[Az alkalmazás megnyitása külön lapon](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h18-elorejelzes.html). A nézetek közvetlenül is elérhetők:
+
+- [K15 – Tanuló–teszt felosztás](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h18-elorejelzes.html#K15)
+- [D41 – Két fekete doboz](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h18-elorejelzes.html#D41)
+
+Minden nézet ugyanazt az ívet követi: előbb rögzíted a tippedet, aztán kísérletezel, végül egy mondatban leírod, melyik feltevésen múlik a következtetés. A bevitt adatok csak a saját böngésződben maradnak.
+
+## Feladatok {.unnumbered}
+
+1. Tippeld meg a legjobb modellt, majd ellenőrizd a **K15** nézetben (regresszió, MAE 23,5).
+2. Kapcsold be a szivárgásos illesztést: mennyivel tűnik jobbnak a modell, és miért félrevezető ez?
+3. Mozgasd a tanuló–teszt határt: mennyire stabil a modellek sorrendje?
+4. A **D41** nézetben fedd fel a két modell feltevéseit, és alkalmazd a beavatkozást. Melyik modellre építenél létszámdöntést?
+5. Az **N18** notebookban ellenőrizd, hogy a tesztadat nem vesz részt az illesztésben.
+
+## Munkafüzet és notebook {.unnumbered}
+
+- **N18.ipynb** – [megnyitás Google Colabban](https://colab.research.google.com/github/ComplexSystemsIntelligence/modellalapu-donteshozas/blob/main/gyakorlat/notebookok/N18.ipynb). A notebook a tárolóból tölti be az adatokat, és az utolsó cellája ellenőrzi a kézikönyv számait.
+
+## Mintapromptok {.unnumbered}
+
+A mintapromptok általános nyelvi modellekkel használhatók. A válasz számait mindig vesd össze az alkalmazás, a munkafüzet vagy a notebook eredményével, és a ténybeli állításokat kösd forráshoz (lásd a kézikönyv 27. fejezetét).
+
+::: {.prompt title="1. mintaprompt"}
+Egy idősoros előrejelzés értékelését terveztük [leírás]. Ellenőrizd, van-e adatszivárgás (jövőbeli információ a tanulóadatban, a tesztadaton végzett illesztés vagy paraméterválasztás), és javasolj helyes időrendi felosztást.
+:::
+
+::: {.prompt title="2. mintaprompt"}
+Két változó között pozitív együttjárást látunk [leírás]. Sorold fel a lehetséges zavaró tényezőket, és mondd meg, milyen adat vagy elemzés kellene az oksági hatás becsléséhez. Ne állíts oksági hatást az együttjárásból.
+:::
+
+## Ellenőrző szempontok {.unnumbered}
+
+- A felosztás időrendi, és a tesztadat nem vesz részt az illesztésben.
+- A hibamértékek helyesen számoltak és értelmezettek.
+- A szivárgás hatása ki van mutatva.
+- Az oksági következtetés a zavaró tényezőt figyelembe veszi.
+
+::: {.onell}
+1. Miért nem véletlenszerű a felosztás idősornál?
+2. Mit jelent, hogy a nyers meredekség +0,22, a kiigazított −1,43?
+3. Miért lehet két fekete doboz azonos múltbeli hibával mégis eltérő a beavatkozásnál?
+
+::: {.megoldas}
+1. Mert a véletlen felosztás jövőbeli információt visz a tanulóadatba, és a teszthiba túl optimista lesz.
+2. Hogy a létszám és a várakozás együttjárását a kereslet mint közös ok okozza; a keresletre kiigazítva a létszám valódi hatása csökkenti a várakozást.
+3. Mert más összefüggést tanultak meg (együttjárást vagy oksági hatást); beavatkozáskor csak az oksági összefüggés marad érvényben.
+:::
+:::

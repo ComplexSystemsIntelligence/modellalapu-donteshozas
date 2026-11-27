@@ -1,0 +1,15 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{peabra}
+\begin{document}
+\begin{tikzpicture}[node distance=4mm and 5mm, every node/.append style={font=\footnotesize}]
+  \node[sotetdoboz=24mm] (k) {1. kérdés};
+  \node[doboz=24mm, right=of k] (m) {2. modell\\és nézőpont};
+  \node[doboz=24mm, right=of m] (f) {3. feltevések};
+  \node[doboz=24mm, right=of f] (e) {4. eredmény};
+  \node[zolddoboz=24mm, right=of e] (c) {5. ellenőrzés};
+  \node[kiemeltdoboz=40mm, below=10mm of f] (v) {6. változtatási feltétel:\\mi forgatná meg a javaslatot?};
+  \draw[nyil] (k) -- (m); \draw[nyil] (m) -- (f); \draw[nyil] (f) -- (e); \draw[nyil] (e) -- (c);
+  \draw[nyil] (c.south) |- (v.east);
+  \draw[nyil, szaggatott] (v.west) -| (m.south); \node[font=\scriptsize, text=peSzurke, text width=30mm, align=center, anchor=north] at ([yshift=-3mm]v.south -| m.south) {új adat, új kérdés vagy elvetett feltevés};
+\end{tikzpicture}
+\end{document}

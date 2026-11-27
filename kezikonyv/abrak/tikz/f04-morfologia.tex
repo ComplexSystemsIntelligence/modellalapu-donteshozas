@@ -1,0 +1,19 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{peabra}
+\begin{document}
+\begin{tikzpicture}[x=1mm,y=1mm, every node/.append style={font=\scriptsize}]
+  \def\w{27}\def\h{14}
+  \foreach \r/\nev in {0/Célcsoport,1/Csatorna,2/Időzítés,3/Támogatás}{
+    \node[sotetdoboz=24mm, minimum height=8mm, font=\scriptsize\bfseries] at (12,-\r*\h-5) {\nev};}
+  \foreach \c/\t in {0/pályakezdők,1/középvezetők,2/vállalati csapatok,3/nyugdíj előtt állók}{\node[doboz=24mm, minimum height=8mm, font=\scriptsize] (a\c) at (30+\c*\w+12,-5) {\t};}
+  \foreach \c/\t in {0/önálló online,1/élő online,2/jelenléti,3/vegyes}{\node[doboz=24mm, minimum height=8mm, font=\scriptsize] (b\c) at (30+\c*\w+12,-19) {\t};}
+  \foreach \c/\t in {0/hétvégi intenzív,1/esti heti,2/munkaidős blokk}{\node[doboz=24mm, minimum height=8mm, font=\scriptsize] (c\c) at (30+\c*\w+12,-33) {\t};}
+  \foreach \c/\t in {0/mentor,1/közösségi fórum,2/vállalati projekt,3/nincs külön}{\node[doboz=24mm, minimum height=8mm, font=\scriptsize] (d\c) at (30+\c*\w+12,-47) {\t};}
+  \foreach \n in {a1,b3,c1,d0} \node[kiemeltdoboz=24mm, minimum height=8mm, font=\scriptsize\bfseries] at (\n) {};
+  \node[font=\scriptsize\bfseries] at (a1) {középvezetők}; \node[font=\scriptsize\bfseries] at (b3) {vegyes};
+  \node[font=\scriptsize\bfseries] at (c1) {esti heti}; \node[font=\scriptsize\bfseries] at (d0) {mentor};
+  \draw[peKiemel, line width=1.6pt, opacity=0.8] (a1.south) -- (b3.north) (b3.south) -- (c1.north) (c1.south) -- (d0.north);
+  \draw[pePiros, line width=1pt, dash pattern=on 2pt off 1.5pt] (b0.south east) to[bend left=15] node[pos=0.12, left, fill=white, inner sep=1pt, text=pePiros] {tiltott pár} (d2.north west);
+  \node[felirat, text width=140mm] at (82,-58) {Négy szempont $4\times4\times3\times4 = 192$ kombinációt ad; négy kompatibilitási szabály után 130 marad. A kiemelt út egy kiválasztott alternatíva.};
+\end{tikzpicture}
+\end{document}

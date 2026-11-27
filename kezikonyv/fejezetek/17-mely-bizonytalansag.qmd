@@ -1,0 +1,173 @@
+# Mély bizonytalanság, ritka esemény és robusztus döntés {#sec-mely-bizonytalansag}
+
+![](../abrak/gen/terkep-17.svg){width=100%}
+
+::: {.kartya kartya="F17" title="Mi történik, ha a jövő másképp alakul?" demo="h17-stresszteszt#K14"}
+A korábbi költségtervben fel sem merült egy tartós infrastruktúra-kiesés. Az esemény után kiderül, hogy a legjobbnak pontozott megoldás nehezen használható.
+
+**A lényeg:** Egy újabb, hihető forgatókönyv feltárhatja a korábbi ajánlás sérülékenységét és egy tartalékmegoldás értékét.
+
+**Kérdés:** Melyik kimaradt eseménnyel terhelnéd meg először a saját tervedet?
+:::
+
+A döntési fa és a Monte Carlo-szimuláció egyaránt feltételezi, hogy a bizonytalanságot valószínűségekkel le tudjuk írni. Sok fontos döntésnél ez nem teljesül. Nem tudjuk, mekkora eséllyel duplázódik meg az energiaár, milyen szabályozás jön öt év múlva, vagy bekövetkezik-e egy tartós regionális infrastruktúra-kiesés. A szakértők sem értenek egyet abban, milyen jövőképek hihetők, és mekkora az esélyük. Az ilyen helyzetet **mély bizonytalanságnak** (*deep uncertainty*) nevezzük [@lempert2003; @marchau2019]. Ez a fejezet olyan eszközöket mutat be, amelyekkel valószínűségek nélkül is megalapozott, robusztus és felülvizsgálható döntés hozható.
+
+::: {.cel}
+A fejezet végére képes leszel
+
+- megkülönböztetni az ismert kockázatot a vitatott jövőképek mély bizonytalanságától;
+- forgatókönyveket és stressztesztet alkalmazni egy döntési javaslatra;
+- valószínűségek nélkül értékelni az alternatívákat a maximin és a minimax megbánás szabályával;
+- értelmezni a fekete hattyú gondolatát és az előrejelezhetőség határait;
+- felismerni a védelmi rétegek közös hibaforrásait;
+- adaptív döntési tervet fogalmazni jelzőszámokkal és felülvizsgálati küszöbökkel.
+:::
+
+A fejezet az ismert kockázat és a mély bizonytalanság különbségével kezd. Ezután a forgatókönyveket és a stressztesztet, majd a valószínűség nélküli döntési szabályokat tárgyalja a CASE02-n. A negyedik szakasz a fekete hattyúkkal és az előrejelezhetőség határaival, az ötödik a védelmi rétegekkel foglalkozik. A fejezet az adaptív tervvel zárul.
+
+## Ismert kockázat és vitatott jövőkép {#sec-kockazat-vs-melybiz}
+
+A közgazdaságtan régóta megkülönbözteti a **kockázatot**, amelynél a lehetséges kimenetelek és a valószínűségeik ismertek, és a **bizonytalanságot**, amelynél nem. A döntéstámogatásban ez a különbség fokozatos. Egy vonat lekésési esélye a tapasztalatokból jól becsülhető: ez kockázat. Az energiaár öt év múlva bizonytalan, de a lehetséges értékek tartományáról van elképzelésünk: ez egy szimulációval kezelhető bizonytalanság. Egy új szabályozás tartalma, egy technológiai áttörés vagy egy tartós infrastruktúra-kiesés viszont olyan, amelynél a szakértők sem értenek egyet abban, mi hihető, és egy valószínűség megadása önkényes lenne. Ez a **mély bizonytalanság**.
+
+Mély bizonytalanságnál a döntéstámogatás célja megváltozik. Nem a várható értéket maximalizáljuk egy bizonytalan valószínűség-eloszlás alapján, hanem olyan döntést keresünk, amely sok hihető jövőben elfogadhatóan teljesít (**robusztus**), és amely módosítható, ha a jövő a vártnál másként alakul (**adaptív**) [@lempert2003; @haasnoot2013].
+
+## Forgatókönyv, stresszteszt és modellhibák {#sec-forgatokonyv}
+
+::: {.kartya kartya="K14" title="A legjobb egy jövőben, vagy elég jó sokban?" demo="h17-stresszteszt#K14"}
+A bázisszámítás szerint D a legjobb. Négy stresszforgatókönyvben újraszámolva kétszer A kerül az élre, és a legrosszabb esetben D sokkal rosszabbul teljesít, mint A.
+
+**A lényeg:** Ha a jövőképek valószínűsége vitatott, olyan megoldás is választható, amely egyik jövőben sem a legjobb, de egyikben sem okoz nagy megbánást.
+
+**Kérdés:** Inkább a bázisban legjobb megoldást választanád, vagy azt, amelyik a legrosszabb esetben is elfogadható?
+:::
+
+A **forgatókönyv** egy hihető, belsőleg következetes jövőkép, amely nem előrejelzés, hanem egy „mi lenne, ha” kérdés kidolgozása. A **stresszteszt** egy döntési javaslatot kedvezőtlen, de hihető forgatókönyvekkel terhel meg, és azt vizsgálja, hol válik sérülékennyé. A forgatókönyvek kiválasztásánál nem az a cél, hogy a legvalószínűbbeket fedjük le, hanem az, hogy a döntés szempontjából *különböző* jövőket vizsgáljunk.
+
+::: {.eset eset="2" title="CASE02 – Négy stresszforgatókönyv"}
+A bázis mellett négy forgatókönyvet vizsgálunk, mindegyiket a nyers adatok módosításával, a bázissúlyokkal és a rögzített horgonyokkal értékelve.
+
+- **Energiaár-ugrás:** az üzemanyag 30%-kal, a villamos energia 150%-kal drágul; ez az ötéves költséget A-nál 1,2, B-nél 2,0, C-nél 2,8, D-nél 2,9 millió forinttal növeli.
+- **Infrastruktúra-kiesés:** a régióban tartósan romlik a töltési lehetőség; az elektromos jelöltek (C, D) tényleges hatótávja 30%-kal csökken, kiesésük évi 4 nappal nő, a konnektoros hibridé (B) 1 nappal.
+- **Finanszírozási szigor:** a hitelkamatok emelkedése miatt a vásárlásos jelöltek (A, D) 1,5, a bérletesek (B, C) 0,5 millió forinttal drágulnak.
+- **Nagy futás:** az éves futás 40%-kal nő, az energiaköltség ennek megfelelően, a kiesés minden jelöltnél évi 1 nappal.
+
+A forgatókönyvekhez nem rendelünk valószínűséget. A számértékek szemléltetők.
+:::
+
+Az eredményt a [-@fig-hoterkep]. ábra mutatja. D a bázisban, a finanszírozási szigor és a nagy futás forgatókönyvében az első, A az energiaár-ugrás és az infrastruktúra-kiesés forgatókönyvében. C egyik forgatókönyvben sem versenyképes.
+
+![A CASE02 jelöltjeinek additív értéke és megbánása öt forgatókönyvben. A félkövér számok a forgatókönyv legjobb jelöltjét jelölik; az alsó sor a legrosszabb értéket és a legnagyobb megbánást mutatja.](../abrak/gen/f17-hoterkep.svg){#fig-hoterkep width=100%}
+
+A stresszteszt a modellhibák feltárásának is eszköze. Ha egy forgatókönyv a modell olyan feltevését teszi próbára, amelyet eddig senki sem vitatott (például hogy a hatótáv nem függ a töltőhálózattól), az eredmény nem csak a jelöltekről, hanem a modellről is szól. Ezért érdemes a forgatókönyveket olyan résztvevőkkel is megbeszélni, akik a modell készítésében nem vettek részt.
+
+## Maximin és minimax megbánás {#sec-maximin}
+
+Ha a forgatókönyvek valószínűségét nem ismerjük, két klasszikus döntési szabály segít.
+
+**Maximin** [@wald1950]: minden jelöltnél megnézzük a legrosszabb forgatókönyvbeli értéket, és azt választjuk, amelyiknek ez a legjobb. Ez a legrosszabb esetre felkészülő, óvatos szabály. A CASE02-ben a legrosszabb értékek: A 65,6, B 62,3, C 52,0, D 63,1; a maximin-választás **A**.
+
+**Minimax megbánás** [@savage1951]: a **megbánás** egy jelölt és egy forgatókönyv esetén az a veszteség, amelyet akkor érzünk, ha utólag kiderül, hogy abban a forgatókönyvben egy másik jelölt jobb lett volna: $r(a,s) = \max_b V(b,s) - V(a,s)$. Minden jelöltnél megnézzük a legnagyobb megbánást, és azt választjuk, amelyiknél ez a legkisebb. A CASE02-ben a legnagyobb megbánások: A 4,3 (nagy futás), B 5,5, C 17,5, D 6,4 (infrastruktúra-kiesés); a minimax megbánás választása szintén **A**.
+
+Ez fontos eredmény. A bázisban D a legjobb, és D nyer az öt forgatókönyvből háromban. A két robusztus szabály mégis A-t választja, mert D legrosszabb esete (az energiaár-ugrás és az infrastruktúra-kiesés) súlyosabb, mint A legrosszabb esete. Hogy melyik választás a jobb, az a döntéshozó kockázatvállalási hajlandóságától és attól függ, mennyire tartja hihetőnek a kedvezőtlen forgatókönyveket. A robusztussági elemzés ezt a mérlegelést nem dönti el, de láthatóvá teszi.
+
+::: {.fogalom title="Robusztusság"}
+Egy döntés **robusztus**, ha a hihető jövőképek széles körében elfogadhatóan teljesít. A robusztusság definíciója mindig egy választott szabályhoz kötött (például maximin, minimax megbánás, vagy egy küszöbérték teljesítése a forgatókönyvek adott hányadában), ezért a jelentésben ki kell mondani, melyik definíciót alkalmaztuk [@marchau2019].
+:::
+
+::: {.demo app="h17-stresszteszt" nezet="K14" magassag="1000" title="Próbáld ki: stresszteszt és megbánás"}
+Előbb tippeld meg, melyik jelöltet választaná a minimax megbánás szabálya. Ezután kapcsold ki és be a forgatókönyveket, módosítsd a hatásaikat, és figyeld meg, hogyan változik a maximin és a minimax megbánás választása, valamint a forgatókönyvenkénti nyertes.
+:::
+
+## Fekete hattyú és az előrejelezhetőség határa {#sec-fekete-hattyu}
+
+::: {.kartya kartya="D39" title="Mit nem tanítanak meg a múltbeli adatok?" demo="h17-stresszteszt#D39"}
+Egy szolgáltatás évek óta zavartalanul működik, a kockázati táblázat szerint minden rendben. Egy nap olyan esemény történik, amely a korábbi adatokban egyszer sem fordult elő, és amelyre senki sem készült.
+
+**A lényeg:** A múltbeli adatokból nem lehet megbecsülni annak esélyét, ami még soha nem fordult elő; a sérülékenységet ezért külön kell vizsgálni.
+
+**Kérdés:** Mi lenne a te rendszered „sosem látott” eseménye, és mennyire bírná ki?
+:::
+
+Nassim Nicholas Taleb **fekete hattyúnak** nevezi azt a ritka, nagy hatású eseményt, amely a korábbi tapasztalatok alapján váratlan, utólag mégis magyarázhatónak tűnik [@taleb2007]. Az elnevezés arra utal, hogy Európában sokáig minden ismert hattyú fehér volt, és ebből arra következtettek, hogy minden hattyú fehér, amíg Ausztráliában fekete hattyúkat nem találtak. A gondolat a döntéstámogatás számára két tanulságot hordoz.
+
+Az első **ismeretelméleti**: a múltbeli adatokból nem lehet megbecsülni annak a valószínűségét, ami még soha nem fordult elő. Egy pontosnak látszó kockázati szám ilyenkor hamis biztonságot ad. A második **gyakorlati**: ha az esemény valószínűségét nem tudjuk megbecsülni, a *sérülékenységünket* akkor is vizsgálhatjuk. Mi történne a rendszerrel, ha egy ilyen esemény bekövetkezne? Mennyire tudna alkalmazkodni? A stresszteszt éppen ezt a kérdést teszi fel. A *The Decision Book* is ebből a szemszögből tárgyalja a fekete hattyú modellt [@krogerus2011].
+
+::: {.demo app="h17-stresszteszt" nezet="D39" magassag="860" title="Próbáld ki: egy hiányzó stresszeset"}
+A bázismodellből egy forgatókönyv hiányzik. Add hozzá, és figyeld meg, mennyire változik az ajánlás, és mekkora lesz a korábbi nyertes megbánása.
+:::
+
+::: {.hiba title="Ismeretlen szélsőségnek ne adjunk önkényes pontos valószínűséget"}
+Csábító egy ritka eseménynek „egy a tízezerhez” valószínűséget adni, hogy beférjen a várható értékes számításba. Ha ennek a számnak nincs alapja, a számítás pontosnak látszik, de valójában egy önkényes feltevést rejt el. Mély bizonytalanságnál őszintébb a forgatókönyvet valószínűség nélkül, stressztesztként kezelni, és megkérdezni, mit tennénk, ha bekövetkezne.
+:::
+
+## Svájci sajt: védelmi rétegek és közös hibaforrások {#sec-svajci-sajt}
+
+::: {.kartya kartya="D30" title="Négy védelmi réteg elég biztonságos?" demo="h17-stresszteszt#D30"}
+A szolgáltatás kiesése ellen négy védelmi réteg van: tartalék jármű, garancia, kettős töltési terv és felügyeleti jelzőszámok. Mindegyik ritkán hibázik. Egy regionális áramkimaradás azonban kettőt egyszerre tesz használhatatlanná.
+
+**A lényeg:** A független rétegek együttes hibája ritka, de egy közös ok több réteget is egyszerre gyengíthet.
+
+**Kérdés:** Melyik két védelmi rétegednek van közös gyenge pontja?
+:::
+
+James Reason **svájcisajt-modellje** a balesetek kialakulását védelmi rétegek sorozataként írja le: minden rétegben vannak „lyukak” (hibák, hiányosságok), és baj akkor történik, ha a lyukak egy vonalba esnek, és a veszély minden rétegen áthatol [@reason1990; @reason2000]. A modell a rendszerszemléletű hibakezelés egyik alapgondolata: a baleset ritkán egyetlen ember vagy egyetlen hiba következménye, sokkal inkább több réteg együttes gyengeségéé ([-@fig-svajci]. ábra).
+
+![A svájcisajt-modell a CASE02 szolgáltatás-folytonossági rétegeire. Egy közös ok (regionális áramkimaradás) több réteget egyszerre gyengít, és a lyukak egy vonalba rendeződnek.](../abrak/gen/f17-svajci.svg){#fig-svajci width=100%}
+
+A modell döntéstámogatási tanulsága a **közös hibaforrás**. Ha négy réteg egyenként 10% eséllyel hibázik, és a hibák függetlenek, mind a négy egyszerre csak $0{,}1^4 = 0{,}0001$ eséllyel hibázik. Ha azonban egy közös ok, például egy regionális áramkimaradás, két réteget egyszerre tesz használhatatlanná, a független számítás nagyságrendekkel alábecsüli a kockázatot. A CASE02-ben az elektromos jármű töltési terve és a tartalék jármű töltése egyaránt az áramellátástól függ. Egy robusztusabb terv olyan tartalékot választ, amelynek más a gyenge pontja, például egy hibrid bérelt járművet.
+
+::: {.demo app="h17-stresszteszt" nezet="D30" magassag="860" title="Próbáld ki: védelmi rétegek"}
+Állítsd be négy védelmi réteg hibavalószínűségét, és kapcsolj össze közös okkal két réteget. Az alkalmazás összeveti a független és a közös okú számítás eredményét, és megmutatja a lehetséges hibautakat.
+:::
+
+## Adaptív terv, jelzőszám és felülvizsgálati küszöb {#sec-adaptiv}
+
+A robusztus döntés nem feltétlenül egyetlen, végleges választás. Egy **adaptív terv** kezdő döntést hoz, és előre rögzíti, milyen **jelzőszámokat** figyelünk, és milyen **felülvizsgálati küszöb** elérésekor váltunk egy előre kidolgozott alternatív útra [@haasnoot2013]. A terv így egyszerre használja ki a legvalószínűbbnek tartott jövő előnyeit, és véd a kedvezőtlen jövőkkel szemben.
+
+A CASE02 elemzése egy ilyen tervet sugall ([-@fig-adaptiv]. ábra). A szervezet a D jelöltet választja, mert a bázisban és három forgatókönyvben a legjobb, de két feltétellel. Egyrészt megköt egy garanciális megállapodást az akkumulátorcserére, amely D legnagyobb költségkockázatát csökkenti ([-@sec-mc-erzekenyseg]. szakasz). Másrészt rögzít két felülvizsgálati küszöböt: ha a villamosenergia-ár három hónapon át 160 Ft/kWh fölött marad, vagy az évi kiesés meghaladja a 6 napot, a szervezet egy hibrid tartalék jármű (A típusú) bérletére vált. A tartalék bérletének előzetes keretszerződése a terv része, így a váltás gyorsan végrehajtható.
+
+![Adaptív döntési terv a CASE02-re. A kezdő döntés D; a negyedéves jelzőszámok egy felülvizsgálati küszöb elérésekor egy előre kidolgozott átállási utat indítanak el.](../abrak/gen/f17-adaptiv.svg){#fig-adaptiv width=100%}
+
+Az adaptív terv egyesíti a fejezet eszközeit. A forgatókönyvek megmutatták, hol sérülékeny a bázisdöntés; a megbánás megmutatta, mekkora az ára; a svájcisajt-modell megmutatta, hogy a tartaléknak más gyenge pontja kell legyen; a jelzőszámok és a küszöbök pedig a döntést a [-@sec-integralt-muhely]. fejezet követési tervéhez kapcsolják.
+
+::: {.kitekintes title="Átviteli példa: vízhiány egy közös tartálynál (CASE06)"}
+Egy kis közösség közös víztartályának bővítéséről dönt. A hosszú távú csapadékelőrejelzések vitatottak, a szárazság gyakoriságáról a szakértők nem értenek egyet. A közösség három forgatókönyvet vizsgál (változatlan éghajlat, gyakoribb szárazság, szélsőséges, többéves szárazság), és azt a bővítési változatot választja, amelynek a legnagyobb megbánása a legkisebb. A döntés adaptív: egy kisebb bővítéssel indulnak, és rögzítik, hogy ha a tartály szintje két egymást követő nyáron 20% alá esik, a második bővítési szakasz indul. A [-@sec-egyuttmukodes]. fejezetben ugyanezt a közösséget a használati szabályok és az ösztönzők szempontjából vizsgáljuk.
+:::
+
+::: {.osszefoglalo}
+- Mély bizonytalanságnál a jövőképek valószínűsége vitatott; a cél robusztus és adaptív döntés, nem a várható érték maximalizálása.
+- A forgatókönyv hihető jövőkép, nem előrejelzés; a stresszteszt a javaslat sérülékenységét és a modell rejtett feltevéseit tárja fel.
+- A maximin a legrosszabb esetre, a minimax megbánás a legnagyobb utólagos veszteségre optimalizál; a CASE02-ben mindkettő A-t választja, bár D a bázisban és három forgatókönyvben a legjobb.
+- A robusztusság definícióját mindig meg kell nevezni.
+- A fekete hattyú a múltból nem becsülhető ritka esemény; valószínűsége helyett a sérülékenységünket kell vizsgálni.
+- A svájcisajt-modell szerint egy közös ok több védelmi réteget is gyengíthet, ezért a független számítás alábecsülheti a kockázatot.
+- Az adaptív terv kezdő döntést, jelzőszámokat, felülvizsgálati küszöböket és előre kidolgozott alternatív utat tartalmaz.
+:::
+
+::: {.onell}
+1. Mi a különbség a kockázat és a mély bizonytalanság között?
+2. Számold ki a megbánást egy forgatókönyvben, ahol az értékek A 60, B 66, C 55, D 64!
+3. Miért választhat a maximin és a minimax megbánás más jelöltet, mint a bázisban legjobb?
+4. Négy független védelmi réteg egyenként 5% eséllyel hibázik. Mekkora az együttes hiba esélye? Hogyan változik ez, ha két réteg közös okból egyszerre hibázik 5% eséllyel?
+5. Mi a felülvizsgálati küszöb szerepe egy adaptív tervben?
+
+::: {.megoldas}
+1. A kockázatnál a kimenetelek és a valószínűségeik ismertek vagy jól becsülhetők; mély bizonytalanságnál a valószínűségek, sőt a hihető jövőképek köre is vitatott.
+2. A legjobb érték 66 (B). A megbánások: A 6, B 0, C 11, D 2.
+3. Mert a bázisban legjobb jelölt egy vagy több kedvezőtlen forgatókönyvben sokkal rosszabbul teljesíthet; a robusztus szabályok a legrosszabb esetet vagy a legnagyobb megbánást nézik, nem a bázist.
+4. Függetlenül $0{,}05^4 = 6{,}25\cdot10^{-6}$. Ha két réteg közös okból együtt hibázik 5% eséllyel, az együttes hiba esélye körülbelül $0{,}05\cdot0{,}05\cdot0{,}05 = 1{,}25\cdot10^{-4}$, vagyis hússzor nagyobb.
+5. Előre rögzíti, milyen megfigyelhető változás esetén kell a kezdő döntést felülvizsgálni, és elindítani az előre kidolgozott alternatív utat; így a döntés alkalmazkodik, és nem kell utólagos indoklást gyártani.
+:::
+:::
+
+::: {.forras}
+- Lempert, R. J., Popper, S. W., Bankes, S. C. (2003); Marchau, V. A. W. J. és mtsai (szerk., 2019) – a mély bizonytalanság és a robusztus döntéshozatal [@lempert2003; @marchau2019].
+- Haasnoot, M. és mtsai (2013): Dynamic adaptive policy pathways [@haasnoot2013].
+- Wald, A. (1950); Savage, L. J. (1951) – a maximin és a minimax megbánás szabálya [@wald1950; @savage1951].
+- Reason, J. (2000): Human error: models and management [@reason2000].
+- Taleb, N. N. (2007): *The Black Swan* [@taleb2007].
+:::
+
+::: {.labor}
+A Döntési műhely 17. műhelyében a stresszteszt-alkalmazással (H17) forgatókönyveket adhatsz hozzá, kiszámíthatod a maximin és a minimax megbánás választását, és kipróbálhatod a svájcisajt-modellt. Az E17 munkafüzet és az N17 notebook a forgatókönyv–alternatíva táblát, a megbánástáblát és két beavatkozási küszöböt rögzíti; a jelentés a robusztusság választott definícióját is tartalmazza.
+:::

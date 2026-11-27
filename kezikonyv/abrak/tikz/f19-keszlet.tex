@@ -1,0 +1,16 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{peabra}
+\begin{document}
+\begin{tikzpicture}[every node/.append style={font=\scriptsize}]
+  \node[draw=peSotet, fill=peHalvany, line width=1pt, minimum width=32mm, minimum height=16mm, align=center, font=\small\bfseries] (b) at (0,0) {hátralék $B(t)$\\{\normalfont\scriptsize ügy}};
+  \node[cloud, draw=peSzurke, fill=peSzurkeH, aspect=1.6, minimum width=14mm] (f) at (-5,0) {};
+  \node[cloud, draw=peSzurke, fill=peSzurkeH, aspect=1.6, minimum width=14mm] (n) at (5,0) {};
+  \draw[peKek, line width=3.5pt, -{Triangle[length=3mm]}] (f) -- node[above=3mm, text=peSotet] {beérkezés: 500 ügy/hét} (b);
+  \draw[peKiemel, line width=3.5pt, -{Triangle[length=3mm]}] (b) -- node[above=3mm, text=peSotet] {teljesítés: 480 ügy/hét} (n);
+  \node[doboz=34mm] (k) at (2.6,-2.3) {kapacitás\\(létszám $\times$ termelékenység)};
+  \draw[nyilv] (k) -- (2.6,-0.15);
+  \node[kiemeltdoboz=30mm] (d) at (-1.5,-2.3) {döntés: kapacitásbővítés\\{\normalfont 2 hét késéssel hat}};
+  \draw[nyil, dashed] (d) -- node[below] {késleltetés} (k);
+  \node[felirat, text width=120mm] at (0,-3.6) {$B(t+1) = B(t) + \text{beérkezés}(t) - \text{teljesítés}(t)$; minden áramnak időegysége van (ügy/hét), a készletnek nincs (ügy).};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,183 @@
+# Outranking: PROMETHEE és ELECTRE {#sec-outranking}
+
+![](../abrak/gen/terkep-11.svg){width=100%}
+
+::: {.kartya kartya="F11" title="Mekkora különbség számít neked?" demo="h11-outranking#K07"}
+Két ajánlat között alig fél nap az ígért kiesési különbség. A mérés ennél pontatlanabb, a rangsor mégis ezen fordulna meg.
+
+**A lényeg:** Két teljesítmény különbségét akkor érdemes erős preferenciává alakítani, ha valódi jelentést tudunk adni neki.
+
+**Kérdés:** Mekkora eltérésnél mondanád biztosan, hogy az egyik ajánlat a kedvezőbb?
+:::
+
+Az additív értékmodell és a TOPSIS minden jelöltnek egyetlen számot ad, és a számok egy teljes rangsort határoznak meg. Ez nem mindig tükrözi jól a döntéshozó gondolkodását. Egy félnapos kiesési különbség lehet a mérési pontatlanságon belül; egy nagyon súlyos hátrány pedig lehet olyan, amelyet semmilyen előny nem kompenzál. Az **outranking** (*túlszárnyalási*) módszerek, amelyek főként Bernard Roy és munkatársai francia iskolájához kötődnek, a jelölteket páronként hasonlítják össze, és azt vizsgálják, van-e elég ok azt mondani, hogy az egyik legalább olyan jó, mint a másik [@roy1968; @roy1991]. Ez a fejezet a két legismertebb családot, a PROMETHEE-t és az ELECTRE-t mutatja be.
+
+::: {.cel}
+A fejezet végére képes leszel
+
+- megmagyarázni, miért lehet indokolt két jelöltet összehasonlíthatatlannak tekinteni;
+- közömbösségi és preferenciaküszöbbel kritériumonkénti preferenciát számolni;
+- kiszámítani egy kis PROMETHEE II-példa pozitív, negatív és nettó áramait;
+- felírni egy ELECTRE I-reláció konkordancia- és diszkordanciafeltételét, és felrajzolni a relációgráfot;
+- megindokolni a küszöbök választását, és megnevezni egy vitatható párt;
+- elkülöníteni a PROMETHEE II, az ELECTRE I és az ELECTRE III eltérő konstrukcióját.
+:::
+
+A fejezet az összehasonlíthatatlanság gondolatával kezd. Ezután a páros fölény és a kritériumonkénti preferencia fogalmát vezeti be, majd a PROMETHEE II áramait számolja végig a CASE02-n. A negyedik szakasz a küszöbök szerepét, az ötödik az ELECTRE I relációját tárgyalja, az utolsó a különböző ELECTRE-változatok határait.
+
+## Miért lehet indokolt az összehasonlíthatatlanság? {#sec-osszehasonlithatatlansag}
+
+A kompenzáló modellekben két jelölt mindig összevethető: vagy az egyik jobb, vagy egyformák. A valóságban azonban előfordul, hogy két lehetőségről a döntéshozó őszintén nem tudja megmondani, melyik a jobb, és ez nem a figyelmetlenség, hanem a helyzet jele. Az egyik jelölt olcsó, de sokat bocsát ki, a másik tiszta, de drága, és nincs olyan átváltás, amelyet a döntéshozó magabiztosan vállalna. Ilyenkor az **összehasonlíthatatlanság** (*incomparability*) őszintébb eredmény, mint egy erőltetett sorrend.
+
+Az outranking-módszerek három lehetséges viszonyt különböztetnek meg két jelölt között: az egyik **előnyben részesített** a másikkal szemben, a kettő **közömbös**, vagy **összehasonlíthatatlan**. A harmadik kategória a fontos újdonság. Egy részleges rangsor, amelyben néhány pár nincs összevetve, kevesebbet állít, de amit állít, azt jobban alátámasztja [@roy1991; @belton2002].
+
+## Páros fölény és kritériumonkénti preferencia {#sec-paros-folény}
+
+::: {.kartya kartya="K07" title="Mikor számít egy különbség valódi előnynek?" demo="h11-outranking#K07"}
+Az egyik jármű egymillió forinttal olcsóbb a másiknál öt évre. Ha a különbség csak félmillió lenne, már a becslés bizonytalanságán belül volna, kétmillió fölött viszont egyértelmű előny.
+
+**A lényeg:** A különbségek fokozatosan válnak preferenciává; a közömbösségi és a preferenciaküszöb ezt az átmenetet rögzíti.
+
+**Kérdés:** Mekkora költségkülönbséget tartanál még a becslés pontatlanságának?
+:::
+
+A **PROMETHEE** (*Preference Ranking Organization METHod for Enrichment Evaluations*) módszercsaládot Jean-Pierre Brans és munkatársai dolgozták ki [@brans1986]. Kiindulópontja két jelölt, $a$ és $b$ összehasonlítása kritériumonként. Először a különbséget egységesítjük úgy, hogy $a$ javára pozitív legyen: $d_j(a,b) = x_{aj} - x_{bj}$ haszonkritériumnál, és $x_{bj} - x_{aj}$ költségkritériumnál. Ezután egy **preferenciafüggvény** $P_j(d) \in [0, 1]$ megmondja, mennyire erős $a$ előnye ezen a kritériumon. A könyv a **lineáris preferenciafüggvényt közömbösségi tartománnyal** használja ([-@fig-preferencia]. ábra):
+
+$$
+P_j(d) = \begin{cases} 0, & d \le q_j, \\ \dfrac{d - q_j}{p_j - q_j}, & q_j < d < p_j, \\ 1, & d \ge p_j. \end{cases}
+$$ {#eq-promethee-p}
+
+A $q_j$ **közömbösségi küszöb** alatt a különbség nem számít, a $p_j$ **preferenciaküszöb** fölött teljes, köztük fokozatosan erősödik. Követelmény, hogy $0 \le q_j < p_j$, és a küszöböket a nyers mértékegységben adjuk meg.
+
+![Lineáris preferenciafüggvény közömbösségi tartománnyal a költségkritériumra. Félmillió forint alatt a különbség közömbös, kétmillió fölött teljes preferencia; A és D egymillió forintos különbsége 0,33-os preferenciát ad.](../abrak/gen/f11-preferencia.svg){#fig-preferencia width=86%}
+
+A CASE02 küszöbei a következők. A költségnél $q = 0{,}5$, $p = 2$ millió Ft; a kibocsátásnál $q = 10$, $p = 50$ g/km; a hatótávnál $q = 20$, $p = 100$ km; a kiesésnél $q = 1$, $p = 4$ nap; a szervizpontoknál $q = 1$, $p = 3$ darab; a komfortnál $q = 5$, $p = 20$ pont. A küszöbök a mérés és a becslés bizonytalanságából, valamint a döntéshozó megítéléséből származnak: a félmillió forint a költségbecslés tipikus pontatlansága, az egy nap a kiesési statisztika évenkénti ingadozása.
+
+A kritériumonkénti preferenciákból a súlyokkal **páros preferenciaindexet** képezünk:
+
+$$
+\pi(a,b) = \sum_{j=1}^{m} w_j\,P_j\bigl(d_j(a,b)\bigr) .
+$$ {#eq-promethee-pi}
+
+::: {.pelda title="D és A páros összevetése"}
+D és A különbségei D javára: költség $-1$ millió Ft (A az olcsóbb), kibocsátás $+80$ g/km, hatótáv $-150$ km, kiesés $+3$ nap, szervizpont $+1$, komfort $+15$ pont. D preferenciái: a kibocsátásban $P = 1$ (80 > 50), a kiesésben $(3-1)/(4-1) = 0{,}667$, a komfortban $(15-5)/(20-5) = 0{,}667$, a szervizpontokban 0, mert az egy darab különbség éppen a közömbösségi küszöbön van. Így $\pi(\text{D},\text{A}) = 0{,}15\cdot1 + 0{,}15\cdot0{,}667 + 0{,}10\cdot0{,}667 = 0{,}317$. A preferenciái: a költségben $(1-0{,}5)/(2-0{,}5) = 0{,}333$, a hatótávban 1, így $\pi(\text{A},\text{D}) = 0{,}35\cdot0{,}333 + 0{,}15\cdot1 = 0{,}267$. D tehát valamivel erősebben szárnyalja túl A-t, mint fordítva, de mindkét irányban van fölény.
+:::
+
+## PROMETHEE II: pozitív, negatív és nettó áram {#sec-promethee-aramok}
+
+A páros indexekből minden jelöltre két **áramot** számolunk, a többi $n-1$ jelölttel szemben átlagolva:
+
+$$
+\phi^{+}(a) = \frac{1}{n-1}\sum_{b \ne a}\pi(a,b), \qquad \phi^{-}(a) = \frac{1}{n-1}\sum_{b \ne a}\pi(b,a), \qquad \phi(a) = \phi^{+}(a) - \phi^{-}(a) .
+$$ {#eq-promethee-aram}
+
+A **pozitív áram** azt méri, mennyire szárnyalja túl a jelölt a többit, a **negatív áram** azt, mennyire szárnyalják túl őt. A PROMETHEE I a két áramot külön tartja meg, és csak akkor mondja egy jelöltet jobbnak, ha mindkét áram szerint az; ellenkező esetben a két jelölt összehasonlíthatatlan. A **PROMETHEE II** a **nettó áram** szerint teljes rangsort ad. A nettó áramok összege mindig nulla, ami jó ellenőrzési pont.
+
+| Jelölt | $\phi^{+}$ | $\phi^{-}$ | $\phi$ (nettó) | PROMETHEE II-rang |
+|:--|--:|--:|--:|:-:|
+| A | 0,3910 | 0,2667 | 0,1243 | 2. |
+| B | 0,2778 | 0,2646 | 0,0132 | 3. |
+| C | 0,1986 | 0,4854 | −0,2868 | 4. |
+| D | 0,3257 | 0,1764 | **0,1493** | 1. |
+
+: A CASE02 PROMETHEE II-áramai {#tbl-promethee}
+
+A PROMETHEE II-rangsor **D > A > B > C**, ugyanaz, mint az additív modellé. Az áramok azonban többet mutatnak ([-@fig-aramok]. ábra): A-nak a legnagyobb a pozitív árama, vagyis A szárnyalja túl a legerősebben a többieket, de a negatív árama is jelentős. D-nek a legkisebb a negatív árama: őt szárnyalják túl a legkevésbé. A PROMETHEE I szerint D és A **összehasonlíthatatlan**, mert A pozitív árama nagyobb, D negatív árama kisebb. Ez a részleges rangsor őszintén mutatja, hogy a két jelölt között nincs egyértelmű fölény, ami megfelel a [-@sec-erzekenyseg-additiv]. szakasz érzékenységvizsgálatának is.
+
+![A CASE02 jelöltjeinek pozitív, negatív és nettó árama. A-nak a legnagyobb a pozitív, D-nek a legkisebb a negatív árama; a nettó áram szerint D az első.](../abrak/gen/f11-aramok.svg){#fig-aramok width=92%}
+
+::: {.demo app="h11-outranking" nezet="K07" magassag="1040" title="Próbáld ki: páros fölény és áramok"}
+Előbb tippeld meg, változik-e D és A sorrendje, ha a költség preferenciaküszöbét 2-ről 1 millió forintra csökkented. Ezután mozgasd a küszöböket és a súlyokat, és kövesd a páros preferenciatáblát, az áramokat és a PROMETHEE I részleges rangsorát.
+:::
+
+## A küszöbök szerepe {#sec-kuszobok}
+
+A küszöbök a PROMETHEE legfontosabb, egyben legvitatottabb paraméterei. A [-@fig-preferencia]. ábra szerint a költségkülönbségek fél- és kétmillió forint között fokozatosan válnak preferenciává. Ha a preferenciaküszöböt kétmillióról egymillióra csökkentjük, A egymillió forintos előnye D-vel szemben teljes preferenciává válik, és A nettó árama nő. A küszöböknek ezért ugyanolyan gondos indoklás kell, mint a súlyoknak.
+
+A küszöbök megválasztásának három forrása van. A **mérési pontosság**: ha a kiesési adat évente $\pm 1$ nappal ingadozik, az egy nap alatti különbség közömbös. A **döntési jelentőség**: ha egy szervizpont többlet a gyakorlatban alig változtat az elérhetőségen, a $q = 1$ indokolt. A **döntéshozó megítélése**: a $p$ küszöb az a különbség, amely fölött a döntéshozó „biztosan” a jobbat választaná. Egy jó gyakorlat az, ha a küszöböket a döntéshozóval közösen, a jelöltek ismerete előtt rögzítjük, és dokumentáljuk, melyik forrásból erednek.
+
+::: {.hiba title="A nettó áram és a részleges reláció összekeverése"}
+A PROMETHEE II nettó árama teljes rangsort ad, de elveszíti az információ egy részét: két jelölt nettó árama lehet közel azonos úgy, hogy az egyik sok jelöltet szárnyal túl, és őt is sokan, a másik pedig keveset és őt is kevesen. A PROMETHEE I részleges relációja ezt megőrzi. Ha a két eredmény eltér, a részleges reláció a megbízhatóbb jelzés arra, hol nincs egyértelmű fölény.
+:::
+
+## ELECTRE I: konkordancia, diszkordancia és reláció {#sec-electre}
+
+::: {.kartya kartya="K08" title="Elég, hogy a többségben jobb?" demo="h11-outranking#K08"}
+Az egyik jelölt a hat szempontból ötben jobb a másiknál. A hatodikban viszont olyan nagy a hátránya, hogy a csapat egy része szerint ez önmagában kizáró ok lehet.
+
+**A lényeg:** A túlszárnyaláshoz kettő kell: elég erős támogatás a kritériumok részéről, és ne legyen túl erős ellenvetés egyetlen kritériumban sem.
+
+**Kérdés:** Mekkora hátrányt fogadnál el egyetlen szempontban, ha a többiben jobb a jelölt?
+:::
+
+Az **ELECTRE** (*ELimination Et Choix Traduisant la REalité*) család első tagját Bernard Roy publikálta 1968-ban [@roy1968]. Az ELECTRE I két kérdést tesz fel minden $(a,b)$ párra.
+
+A **konkordancia** azt méri, a kritériumok mekkora súlya támogatja, hogy $a$ legalább olyan jó, mint $b$:
+$$
+c(a,b) = \sum_{j:\ v_{aj} \ge v_{bj}} w_j .
+$$
+
+A **diszkordancia** azt méri, mekkora $b$ legnagyobb előnye $a$-val szemben, a közös 0–1-es értékskálán:
+$$
+D(a,b) = \max_j\bigl(\max(0,\ v_{bj} - v_{aj})\bigr) .
+$$
+
+Az $a$ **túlszárnyalja** $b$-t ($a\,S\,b$), ha $c(a,b) \ge \hat c$ és $D(a,b) \le \hat d$, ahol $\hat c$ a konkordancia-, $\hat d$ a diszkordanciaküszöb. A diszkordanciafeltétel a **vétó** gondolatát hordozza: ha $b$-nek egyetlen kritériumban is elég nagy az előnye, az megakadályozza a túlszárnyalást, akármilyen erős a konkordancia.
+
+::: {.eset eset="2" title="CASE02 – ELECTRE I-reláció"}
+A [-@sec-ertekfuggvenyek]. fejezet 0–100-as értékeit 100-zal osztva, a bázissúlyokkal és $\hat c = 0{,}65$, $\hat d = 0{,}40$ küszöbökkel a reláció két párt tartalmaz: **D S B** és **D S C** ([-@fig-electre]. ábra). D a hat kritériumból ötben legalább olyan jó, mint B (a súlyok 85%-a), és B egyetlen előnye, a hatótáv, a skála 25%-a. D és A között nincs reláció: D csak a súlyok 50%-ában jobb vagy egyenlő A-nál, A pedig D-nél szintén 50%-ban. A, B és C között sincs reláció, például A konkordanciája C-vel szemben 0,6, a küszöb alatt.
+:::
+
+![Az ELECTRE I-reláció gráfja a CASE02-re ($\hat c = 0{,}65$, $\hat d = 0{,}40$). D túlszárnyalja B-t és C-t; A, B és C között nincs reláció, ezért összehasonlíthatatlanok.](../abrak/gen/f11-electre.svg){#fig-electre width=90%}
+
+Az ELECTRE I eredménye tehát nem rangsor, hanem egy **részleges reláció**. Ebből a „magot” (*kernel*) szokás meghatározni: azokat a jelölteket, amelyeket egyik sem szárnyal túl, és amelyek együtt minden más jelöltet túlszárnyalnak. Itt a mag {A, D}: D túlszárnyalja B-t és C-t, A-t pedig senki sem szárnyalja túl. Az ELECTRE I tehát azt mondja: a választás A és D között dől el, B és C kiesik. Ez a következtetés összhangban van a másik két módszerrel, de kevesebbet állít, és ezt őszintén teszi.
+
+::: {.demo app="h11-outranking" nezet="K08" magassag="900" title="Próbáld ki: ELECTRE I-reláció"}
+Változtasd a konkordancia- és a diszkordanciaküszöböt, és figyeld, hogyan bővül vagy szűkül a reláció. Keresd meg azt a küszöbpárt, amelynél D már A-t is túlszárnyalja, és nézd meg, mit kell ehhez elfogadnod a diszkordanciából.
+:::
+
+## A különböző ELECTRE-változatok határai {#sec-electre-valtozatok}
+
+Az ELECTRE-családnak több tagja van, és fontos, hogy ne keverjük őket. Az **ELECTRE I** a kiválasztási problémára (egy jelölt vagy egy szűk kör kiválasztására) való, éles küszöbökkel. Az **ELECTRE II** és **III** rangsorolásra szolgál. Az ELECTRE III kritériumonként közömbösségi, preferencia- és **vétóküszöböt** használ, és a túlszárnyalás erősségét fokozatos, 0 és 1 közötti hitelességi indexszel fejezi ki [@roy1991; @greco2016]. Az **ELECTRE TRI** a jelölteket előre definiált kategóriákba sorolja.
+
+Az ELECTRE III vétóküszöbe más konstrukció, mint az ELECTRE I diszkordanciaküszöbe: kritériumonként adott, a nyers mértékegységben, és fokozatosan gyengíti a túlszárnyalást. A könyv a PROMETHEE II-t használja fő számítási eszközként, rögzített lineáris preferenciafüggvénnyel, az ELECTRE I-et pedig külön, kézzel követhető relációpéldaként. Az ELECTRE III részleteit nem keverjük az ELECTRE I képletébe; aki ezt a módszert alkalmazná, annak az eredeti forrásokhoz kell fordulnia.
+
+::: {.kitekintes title="Átviteli példa: egy súlyos környezeti hátrány (CASE06)"}
+Egy közösen használt víztartály bővítésére három terv készül. Az egyik a legolcsóbb, és a legtöbb vizet tárolja, de szárazság idején a forrás kiapadását kockáztatja. Egy kompenzáló modellben a költség- és kapacitáselőny ezt a hátrányt ellensúlyozhatja. Az ELECTRE-szemlélet szerint viszont a kiapadás kockázata olyan erős ellenvetés, amely vétóként megakadályozza, hogy ez a terv túlszárnyalja a többit. A választott módszer itt nem technikai kérdés: azt fejezi ki, hogy a közösség hajlandó-e egy súlyos környezeti kockázatot pénzben kompenzálhatónak tekinteni.
+:::
+
+::: {.osszefoglalo}
+- Az outranking-módszerek páronként hasonlítják össze a jelölteket, és megengedik az összehasonlíthatatlanságot.
+- A PROMETHEE kritériumonként egy preferenciafüggvénnyel alakítja preferenciává a különbséget; a közömbösségi ($q$) és a preferenciaküszöb ($p$) a mérési pontosságból és a döntési jelentőségből ered.
+- A páros preferenciaindexekből pozitív, negatív és nettó áram számolható; a nettó áramok összege nulla.
+- A CASE02 PROMETHEE II-rangsora D > A > B > C; a PROMETHEE I szerint D és A összehasonlíthatatlan.
+- Az ELECTRE I a konkordancia- és a diszkordanciafeltétellel részleges relációt ad; a CASE02-ben D túlszárnyalja B-t és C-t, a mag {A, D}.
+- A PROMETHEE II nettó rangsora, az ELECTRE I részleges relációja és az ELECTRE III vétója különböző konstrukció; képleteiket nem szabad keverni.
+:::
+
+::: {.onell}
+1. Mi a különbség a közömbösség és az összehasonlíthatatlanság között?
+2. Számold ki a lineáris preferenciafüggvény értékét a kiesésre ($q = 1$, $p = 4$ nap), ha a különbség 2,5 nap!
+3. Miért ad a PROMETHEE I részleges rangsort, a PROMETHEE II pedig teljest?
+4. Számold ki A és C ELECTRE I-konkordanciáját ($c(\text{A},\text{C})$) a CASE02-ben!
+5. Egy elemző az ELECTRE III vétóküszöbét az ELECTRE I diszkordanciaképletébe építi. Miért probléma ez?
+
+::: {.megoldas}
+1. A közömbösség azt jelenti, hogy a két jelölt nagyjából egyformán jó; az összehasonlíthatatlanság azt, hogy a döntéshozó nem tudja megmondani, melyik a jobb, mert az egyik bizonyos szempontokban, a másik másokban jobb, és nincs elfogadott átváltás.
+2. $(2{,}5 - 1)/(4 - 1) = 0{,}5$.
+3. A PROMETHEE I a pozitív és a negatív áramot külön tartja meg, és csak akkor mondja az egyiket jobbnak, ha mindkét áram szerint az; ha az áramok ellentmondanak egymásnak, a pár összehasonlíthatatlan. A PROMETHEE II a kettő különbségét, a nettó áramot használja, amely mindig sorrendbe állítja a jelölteket.
+4. A ott legalább olyan jó, mint C, ahol $v_\text{A} \ge v_\text{C}$: a költségben (80 ≥ 40, súly 0,35), a hatótávban (100 ≥ 50, 0,15) és a szervizpontokban (80 ≥ 70, 0,10). $c(\text{A},\text{C}) = 0{,}35 + 0{,}15 + 0{,}10 = 0{,}60$.
+5. Mert a két konstrukció eltér: az ELECTRE III vétója kritériumonkénti, a nyers mértékegységben adott, és fokozatosan gyengíti a hitelességi indexet; az ELECTRE I diszkordanciája egyetlen, a közös értékskálán vett maximum éles küszöbbel. A keverés olyan eljárást ad, amelynek egyik eredeti módszer tulajdonságai sem érvényesek rá.
+:::
+:::
+
+::: {.forras}
+- Brans, J.-P., Vincke, P., Mareschal, B. (1986): How to select and how to rank projects: The PROMETHEE method [@brans1986].
+- Roy, B. (1968, 1991) – az ELECTRE-módszer eredeti leírása és az outranking-megközelítés alapjai [@roy1968; @roy1991].
+- Greco, S., Ehrgott, M., Figueira, J. R. (szerk., 2016) – a PROMETHEE- és ELECTRE-családok részletes áttekintése [@greco2016].
+- Dodgson, J. S. és mtsai (2009): *Multi-Criteria Analysis: A Manual* – az outranking-módszerek helye a gyakorlatban [@dodgson2009].
+:::
+
+::: {.labor}
+A Döntési műhely 11. műhelyében az outranking-alkalmazással (H11) a PROMETHEE II páros preferenciáit és áramait, valamint az ELECTRE I relációgráfját vizsgálhatod. Az E11 munkafüzet és az N11 notebook a CASE02 referenciaáramait állítja elő; a nettó áramok összege mindkettőben ellenőrzött, és a küszöbök indoklása külön munkalapra kerül.
+:::

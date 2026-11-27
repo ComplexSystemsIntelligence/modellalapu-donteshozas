@@ -1,0 +1,160 @@
+# Fordulópontok, diffúzió és útfüggőség {#sec-diffuzio}
+
+![](../abrak/gen/terkep-21.svg){width=100%}
+
+::: {.kartya kartya="F21" title="Melyik lépéstől kezd el terjedni?" demo="h21-terjedes#K18"}
+Az új digitális szolgáltatás hónapokig alig terjed. Amikor egy közösségi csomópont csatlakozik, sokan egyszerre kezdik használni, és a csapat azt keresi, mi változott.
+
+**A lényeg:** A terjedés ütemét a kapcsolatok, az elfogadási küszöbök és a korábbi lépések együtt alakíthatják.
+
+**Kérdés:** Melyik felhasználói kör csatlakozását segítenéd elő a következő beavatkozással?
+:::
+
+Egy új szolgáltatás, technológia vagy gyakorlat elterjedése ritkán egyenletes. Hosszú, lassú kezdet után hirtelen gyorsulás jöhet, majd telítődés; máskor egy ígéretes kezdet elakad. Ugyanaz a termék két piacon egészen különböző pályát futhat be attól függően, kik csatlakoztak először. Ez a fejezet a terjedés modelljeit mutatja be: a kontaktuson alapuló diffúziót, az elfogadási küszöböket, a fordulópontokat és az útfüggőséget. A modellek közös tanulsága, hogy a korai lépéseknek és a kapcsolatok szerkezetének aránytalanul nagy hatása lehet a végeredményre [@page2018; @rogers2003].
+
+::: {.cel}
+A fejezet végére képes leszel
+
+- megkülönböztetni a gyors növekedést a valódi rezsimváltástól (fordulóponttól);
+- leírni a kontaktuson alapuló terjedést (diffúzió, SIS-modell) és a perkoláció küszöbét;
+- megmagyarázni az egyéni elfogadási küszöbök és a társas hatás szerepét egy kaszkádban;
+- elkülöníteni az elfogadói csoportok üzleti keretét a formális diffúziós modelltől;
+- a Pólya-urna példáján megmutatni a megerősítést és a bezáródást;
+- korai jelzőszámokat és egy kísérletet javasolni a kritikus feltevés mérésére.
+:::
+
+A fejezet a perkolációval és a kontaktuson alapuló terjedéssel kezd. Ezután az egyszerű diffúziót és a SIS-modellt, majd az elfogadási küszöböket tárgyalja. A negyedik szakasz az elfogadói csoportok és a szakadék keretét, az ötödik a Pólya-urnát és a bezáródást mutatja be. A fejezet a bevezetési stratégiával és a korai jelzőszámokkal zárul.
+
+::: {.eset eset="7" title="CASE07 – Digitális szolgáltatás bevezetése"}
+Az egyetem a vállalati képzéshez egy online gyakorló- és mentorplatformot indít. A célközönség néhány ezer szakember a régió cégeinél. A felhasználók egy része akkor csatlakozik, ha a kollégái közül már néhányan használják, más részük akkor, ha a szakmai közösségük ismert alakjai ajánlják. A csapat azt mérlegeli, kiket érdemes elsőként megnyerni. A számértékek szemléltetők.
+:::
+
+## Perkoláció, kontaktus és terjedés {#sec-perkolacio}
+
+::: {.kartya kartya="K18" title="Mikor ér át a terjedés az egész hálózaton?" demo="h21-terjedes#K18"}
+Egy erdőben a tűz fáról fára terjed. Ha a fák ritkák, a tűz hamar kialszik; ha sűrűk, végigsöpör az erdőn. Egy szűk tartományban egy kis sűrűségváltozás eldönti, melyik történik.
+
+**A lényeg:** A hálózaton való terjedésnek gyakran éles küszöbe van: alatta helyi marad, fölötte az egész rendszert eléri.
+
+**Kérdés:** Szerinted hol van a küszöb: a fák fele, kétharmada vagy háromnegyede kell az átéréshez?
+:::
+
+A **perkolációelmélet** azt vizsgálja, mikor alakul ki egy rácson vagy hálózaton összefüggő út egyik oldalról a másikra, ha az elemek (csomópontok vagy élek) véletlenszerűen, $p$ valószínűséggel „nyitottak” [@stauffer1994]. A meglepő eredmény, hogy van egy **kritikus valószínűség** $p_c$, amely alatt a nyitott elemek kis, elszigetelt csoportokat alkotnak, fölötte pedig hirtelen kialakul egy az egész rendszert átfogó összefüggő csoport. Egy négyzetrácson, ahol a csomópontok nyitottak, $p_c \approx 0{,}593$. A küszöb közelében egy kis változás drámai hatású: ez a **fordulópont** (*tipping point*) egyik pontos jelentése.
+
+Page hangsúlyozza, hogy a fordulópontot meg kell különböztetni a gyors, de folytonos növekedéstől [@page2018]. Egy exponenciális vagy logisztikus görbe ([-@sec-logisztikus]. szakasz) gyorsuló szakasza nem fordulópont: a rendszer állapota folytonosan, előre jelezhetően változik. A valódi fordulópontnál egy paraméter kis változása a rendszert egy másik **rezsimbe** viszi (helyi helyett átfogó terjedés, elakadás helyett kaszkád).
+
+::: {.demo app="h21-terjedes" nezet="K18" magassag="1040" title="Próbáld ki: terjedés és megerősítés"}
+Előbb tippeld meg a perkoláció küszöbét. Ezután a perkolációs nézetben változtasd a sűrűséget, és figyeld, mikor ér át a terjedés; a SIS-nézetben a fertőzési és a gyógyulási rátát; a küszöbnézetben az egyéni elfogadási küszöböket; az urnanézetben pedig indíts több futást ugyanazzal a beállítással.
+:::
+
+## Egyszerű diffúzió és a SIS-modell {#sec-diffuzios-modell}
+
+Az innovációk terjedésének legismertebb formális modellje Frank Bass modellje [@bass1969]. Eszerint a még nem elfogadók két okból csatlakoznak: egy külső hatás (hirdetés, ajánlat) miatt $p$ rátával, és a már elfogadókkal való kapcsolat miatt $q$ rátával, arányosan az elfogadók arányával. A kumulált elfogadók aránya $F(t)$ egy S alakú görbe, az időszakonkénti új elfogadók száma pedig egy harang alakú görbe, amelynek csúcsa a $t^{*} = \ln(q/p)/(p+q)$ időpontban van ([-@fig-bass]. ábra).
+
+![A Bass-diffúziós modell $p = 0{,}03$, $q = 0{,}38$ és 1000 fős potenciális piac mellett: kumulált (S alakú) és új (harang alakú) elfogadók. Az új elfogadók száma a 6,2. időszakban tetőzik.](../abrak/gen/f21-bass.svg){#fig-bass width=92%}
+
+### Elfogadói csoportok és terjedési mechanizmus {#sec-bass-modell}
+
+::: {.kartya kartya="D40b" title="Hirdetés vagy szájhagyomány hajtja?" demo="h21-terjedes#D40b"}
+Két szolgáltatás ugyanannyi felhasználót ér el egy év alatt. Az egyiknél az első hónapban sokan csatlakoznak a hirdetés miatt, aztán lassul; a másiknál lassan indul, de a felhasználók egymást hívják, és felgyorsul.
+
+**A lényeg:** A terjedés ütemét a külső hatás és a felhasználók közötti kapcsolat aránya határozza meg; a kettő más görbét és más beavatkozást kíván.
+
+**Kérdés:** Ha a szolgáltatásod lassan indul, hirdetésre vagy ajánlási programra költenél?
+:::
+
+A Bass-modell két paramétere két különböző beavatkozást sugall. Ha $p$ (a külső hatás) a meghatározó, a hirdetés és a közvetlen megkeresés gyorsít. Ha $q$ (az utánzás) a meghatározó, az ajánlási programok, a közösségi jelenlét és a korai elfogadók láthatósága hatékonyabb. A **SIS-modell** (*susceptible–infected–susceptible*) a járványtanból ismert változat, amelyben az elfogadók egy idő után fel is hagyhatnak a használattal: az elfogadók aránya akkor marad fenn tartósan, ha a terjedési ráta és a felhagyási ráta aránya meghalad egy küszöböt, különben a használat kihal [@pastorsatorras2015]. Egy előfizetéses szolgáltatásnál ez a lemorzsolódás szerepére figyelmeztet: hiába a gyors terjedés, ha a felhasználók gyorsabban hagyják el, mint ahogy újak érkeznek.
+
+::: {.demo app="h21-terjedes" nezet="D40b" magassag="860" title="Próbáld ki: diffúziós görbék"}
+Változtasd a külső hatás és az utánzás paraméterét, és figyeld meg külön görbén a napi új és a kumulált elfogadókat. Keresd meg azt a beállítást, amelynél a csúcs a leghamarabb jön.
+:::
+
+## Elfogadási küszöbök és társas hatások {#sec-kuszobmodell}
+
+Mark Granovetter **küszöbmodellje** szerint minden ember egy saját küszöbbel rendelkezik: akkor csatlakozik egy kollektív cselekvéshez, ha a már csatlakozottak száma eléri a küszöbét [@granovetter1978]. A modell híres gondolatkísérlete egy száz fős csoport, amelynek tagjai 0, 1, 2, …, 99 küszöbbel rendelkeznek. Az első (0-s küszöbű) mindenképp csatlakozik, ez elindítja az 1-es küszöbűt, és így tovább: végül mindenki csatlakozik. Ha azonban egyetlen embernek a küszöbe 1 helyett 2, a kaszkád az első ember után megáll, mert senki sem csatlakozik, ha csak egy ember van ([-@fig-kuszob]. ábra).
+
+![A Granovetter-féle küszöbmodell. A kék lépcső (küszöbök 0, 1, 2, …) végig a vonal fölött marad: teljes kaszkád. A narancs lépcsőben egyetlen küszöb 1 helyett 2, a lépcső 1-nél eléri a vonalat, és a kaszkád megáll.](../abrak/gen/f21-kuszob.svg){#fig-kuszob width=74%}
+
+A két csoport átlagos küszöbe szinte azonos, a kimenetel mégis gyökeresen eltér. A tanulság kettős. Az egyéni preferenciák *eloszlása* és nem az átlaga dönti el a kollektív eredményt. Ráadásul egy kis változás a küszöbök eloszlásában fordulópontot okozhat. A CASE07-ben ez azt jelenti, hogy nem elég az átlagos felhasználót meggyőzni: a terjedés azon múlik, vannak-e elég alacsony küszöbű felhasználók minden lépcsőfokon, és ha valahol hiányzik egy fok, azt célzott beavatkozással (például egy kísérleti csoport bevonásával) lehet pótolni.
+
+## A szakadékmodell és a célcsoportok {#sec-szakadek}
+
+::: {.kartya kartya="D40a" title="Miért akad el a jól induló termék?" demo="h21-terjedes#D40a"}
+A szolgáltatást a lelkes korai felhasználók imádják. A szélesebb kör mégsem csatlakozik, mert ők bevált, kiszámítható megoldást keresnek, nem újdonságot.
+
+**A lényeg:** Az elfogadói csoportok eltérő igényeket támasztanak, és a korai sikert nem lehet automatikusan kiterjeszteni a többségre.
+
+**Kérdés:** Mire lenne szüksége a kiszámíthatóságot kereső többségnek a te szolgáltatásodnál?
+:::
+
+Everett Rogers diffúziós elmélete az elfogadókat öt csoportra osztja aszerint, mikor csatlakoznak: újítók, korai elfogadók, korai többség, késői többség és lemaradók ([-@fig-szakadek]. ábra) [@rogers2003]. A csoportok aránya Rogers eredeti, a normális eloszlás szórásaihoz kötött felosztásából ered (2,5%, 13,5%, 34%, 34%, 16%). Geoffrey Moore üzleti könyve szerint a technológiai termékeknél a korai elfogadók és a korai többség között egy „szakadék” (*chasm*) van: a két csoport más miatt vásárol (újdonság, illetve kiszámítható, bevált megoldás), ezért a korai siker nem viszi át automatikusan a terméket a többséghez [@moore1991].
+
+![Az elfogadói csoportok Rogers szerint és a Moore-féle „szakadék” a korai elfogadók és a korai többség között.](../abrak/gen/f21-szakadek.svg){#fig-szakadek width=96%}
+
+Fontos megkülönböztetni a két keret jellegét. Rogers csoportjai egy *leíró* kategorizálás, amelynek arányai konvenciót követnek; Moore szakadéka egy *üzleti keret*, amely tapasztalati megfigyelésekre épül, de nem formális modell. A Bass-modell viszont *mechanizmust* ír le, amelyből a görbe levezethető. A három nem helyettesíti egymást: a Bass-modell az ütemet, a csoportkeret a célcsoportok eltérő igényeit, a szakadékmodell a stratégiai átmenet nehézségét segít végiggondolni.
+
+::: {.demo app="h21-terjedes" nezet="D40a" magassag="820" title="Próbáld ki: elfogadói csoportok"}
+Állíts be csoportonként eltérő igényeket (újdonság, ár, referencia, kiszámíthatóság), és figyeld meg, milyen feltétellel lép át a terjedés a korai elfogadóktól a korai többséghez.
+:::
+
+## Pólya-urna, megerősítés és bezáródás {#sec-polya}
+
+Az eddigi modellekben a végeredmény nagyrészt a paraméterektől függött. Az **útfüggőség** (*path dependence*) azt jelenti, hogy a végeredményt a korai, esetleges események is meghatározzák. Ennek legegyszerűbb modellje a **Pólya-urna** [@eggenberger1923]: egy urnában egy piros és egy kék golyó van. Minden lépésben véletlenszerűen húzunk egyet, és visszatesszük egy azonos színű golyóval együtt. A népszerű szín így egyre valószínűbb lesz: ez a **megerősítés**.
+
+A Pólya-urna egyik meglepő tulajdonsága, hogy a piros golyók aránya hosszú távon egy határértékhez tart, de *ez a határérték minden futásban más*, és a 0 és 1 között egyenletes eloszlású ([-@fig-polya]. ábra). A korai húzások döntik el, hol stabilizálódik az arány. W. Brian Arthur ezzel a gondolattal magyarázta a technológiai **bezáródást** (*lock-in*): ha egy technológia használóinak száma növeli a technológia vonzerejét (hálózati hatás, tanulási előny), a korai, esetleges előny tartós dominanciához vezethet, akkor is, ha a másik technológia hosszú távon jobb lett volna [@arthur1989].
+
+![Hat Pólya-urna-futás ugyanazzal a kezdőállapottal. A piros arány minden futásban stabilizálódik, de mindegyikben máshol: a korai, véletlen húzások döntenek.](../abrak/gen/f21-polya.svg){#fig-polya width=88%}
+
+A döntéshozó számára az útfüggőség két tanulságot hordoz. Egyrészt a korai beavatkozások értéke aránytalanul nagy: egy bevezetés első heteiben elért kis előny később nehezen behozható. Másrészt egy kedvező kimenetel nem feltétlenül bizonyítja a stratégia helyességét; lehet, hogy egy szerencsés korai sorozat eredménye. Ez a [-@sec-kepesseg-szerencse]. szakasz kimenetelalapú torzításának dinamikus változata.
+
+::: {.hiba title="Egy S alakú görbe önmagában nem azonosítja az okot"}
+Egy S alakú elfogadási görbe sokféle mechanizmusból kijöhet: külső hatásból és utánzásból (Bass), küszöbkaszkádból, vagy egyszerűen abból, hogy az egyéni bevezetési időpontok normális eloszlásúak. Ha csak a görbét látjuk, nem tudjuk, melyik mechanizmus működik, és így azt sem, melyik beavatkozás gyorsítana. A mechanizmust kísérlettel vagy egyéni szintű adatokkal kell azonosítani. Ugyanígy a determinisztikus és a sztochasztikus modell eredményét is külön kell kezelni: egy sztochasztikus modell egyetlen futása nem a modell előrejelzése.
+:::
+
+## Bevezetési stratégia és korai jelzőszámok {#sec-bevezetesi-strategia}
+
+A terjedési modellek egy bevezetési stratégiát nem írnak elő, de segítenek megfogalmazni azt, és kijelölik, mit kell mérni. A CASE07-ben három kérdést kell tisztázni. *Melyik mechanizmus a meghatározó?* Ha az utánzás, az ajánlási program és a közösségi csomópontok megnyerése a fontos; ha a külső hatás, a közvetlen megkeresés. *Hol van a küszöbök eloszlásában rés?* Ha a korai többség magas küszöbű, egy kísérleti csoport (például egy nagyobb cég egy osztálya) bevonása átsegíthet a résen. *Mennyire erős a megerősítés?* Ha erős, a korai lépések kritikusak, és érdemes a bevezetés elejére koncentrálni az erőforrásokat.
+
+A **korai jelzőszámok** azok a mérhető mennyiségek, amelyek a kritikus feltevést ellenőrzik: a meghívásból érkezett új felhasználók aránya (az utánzás erőssége), a második hónapban is aktív felhasználók aránya (a lemorzsolódás), a csatlakozás ideje a kollégák csatlakozásához képest (a küszöbök eloszlása). A legerősebb bizonyítékot egy **kísérlet** adja: ha két, hasonló céget véletlenszerűen két különböző bevezetési módra osztunk, a különbség már a mechanizmusról is mond valamit.
+
+::: {.kitekintes title="Átviteli példa: technológiai bezáródás és alternatív bevezetési sorrendek"}
+Egy egyetemen két oktatásszervezési rendszer közül választanak. Az egyiket néhány kar már használja, ezért több oktató ismeri, és több segédanyag készült hozzá. A másik funkcionálisan jobb, de kevesebben ismerik. A Pólya-urna logikája szerint a korai előny önmagát erősíti: ha az első évben az ismertebb rendszert vezetik be szélesebb körben, a váltás később egyre drágább lesz. A döntésnél ezért nemcsak a mai tulajdonságokat, hanem a bezáródás várható költségét és a váltás lehetőségét is mérlegelni kell.
+:::
+
+::: {.osszefoglalo}
+- A fordulópont egy paraméter kis változására bekövetkező rezsimváltás; nem azonos a folytonos, gyors növekedéssel.
+- A perkolációnak éles küszöbe van, amely alatt a terjedés helyi, fölötte átfogó.
+- A Bass-modell a külső hatás és az utánzás kombinációjából S alakú elfogadási görbét ad; a két paraméter más beavatkozást sugall. A SIS-modellben a terjedés és a felhagyás aránya dönti el, fennmarad-e a használat.
+- A küszöbmodellben a küszöbök eloszlása, nem az átlaga dönti el a kaszkádot; egy kis változás fordulópontot okozhat.
+- Rogers csoportjai leíró kategorizálás, Moore szakadéka üzleti keret, a Bass-modell mechanizmus; a hármat külön kell kezelni.
+- A Pólya-urna megerősítés révén útfüggőséghez és bezáródáshoz vezet: a korai, véletlen események tartósan meghatározzák a végeredményt.
+- Egy S alakú görbe nem azonosítja az okot; a mechanizmust kísérlettel és egyéni szintű jelzőszámokkal kell ellenőrizni.
+:::
+
+::: {.onell}
+1. Mi a különbség egy fordulópont és egy exponenciális növekedés gyorsuló szakasza között?
+2. Számold ki a Bass-modell csúcsidőpontját $p = 0{,}02$, $q = 0{,}5$ esetén!
+3. A Granovetter-példában miért áll meg a kaszkád, ha egyetlen ember küszöbe 1 helyett 2?
+4. Mit jelent, hogy a Pólya-urnában a határérték minden futásban más? Milyen döntési tanulsága van?
+5. Egy csapat a szolgáltatás S alakú elfogadási görbéjéből arra következtet, hogy a szájhagyomány hajtja a terjedést. Mit vetnél ellen?
+
+::: {.megoldas}
+1. A fordulópontnál egy paraméter kis változása a rendszert egy másik rezsimbe viszi (például helyi helyett átfogó terjedés); az exponenciális növekedés gyorsuló szakasza folytonos, előre jelezhető változás, rezsimváltás nélkül.
+2. $t^{*} = \ln(0{,}5/0{,}02)/(0{,}02 + 0{,}5) = \ln 25/0{,}52 = 3{,}219/0{,}52 \approx 6{,}2$.
+3. Mert az első (0-s küszöbű) ember csatlakozása után senki sem csatlakozik, akinek a küszöbe 1, hiszen ilyen ember már nincs; a 2-es küszöbűek két csatlakozott embert várnának.
+4. A piros golyók aránya minden futásban egy határértékhez tart, de a határérték a korai, véletlen húzásoktól függ, és futásonként más. A döntési tanulság: a korai lépések értéke aránytalanul nagy, és egy kedvező kimenetel szerencsés korai sorozat eredménye is lehet.
+5. Egy S alakú görbe sokféle mechanizmusból kijöhet (külső hatás, küszöbkaszkád, normális eloszlású bevezetési időpontok). A szájhagyomány szerepét egyéni szintű adatokkal (meghívásból érkezők aránya) vagy kísérlettel kell igazolni.
+:::
+:::
+
+::: {.forras}
+- Rogers, E. M. (2003): *Diffusion of Innovations* – az elfogadói csoportok és az innovációk terjedése [@rogers2003].
+- Bass, F. M. (1969) – a diffúziós modell [@bass1969].
+- Granovetter, M. (1978): Threshold models of collective behavior [@granovetter1978].
+- Arthur, W. B. (1989) – megerősítés és technológiai bezáródás [@arthur1989].
+- Page, S. E. (2018): *The Model Thinker* – fordulópontok, perkoláció és útfüggőség [@page2018].
+:::
+
+::: {.labor}
+A Döntési műhely 21. műhelyében a terjedési alkalmazással (H21) a perkolációt, a SIS-modellt, a küszöbkaszkádot és a Pólya-urnát próbálhatod ki, ismételt futásokkal. Az N21 notebook a Bass-modellt és a Pólya-urnát szimulálja; a determinisztikus és a sztochasztikus eredmény külön jelölést kap, és azonos paraméterek mellett több futás is látható.
+:::

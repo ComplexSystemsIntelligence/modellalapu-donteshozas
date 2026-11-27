@@ -1,0 +1,22 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{peabra}
+\begin{document}
+\begin{tikzpicture}[every node/.append style={font=\scriptsize},
+  dont/.style={draw=peSotet, fill=peKek, minimum size=7mm, inner sep=0},
+  vel/.style={circle, draw=peKiemel, fill=peKiemelH, line width=0.9pt, minimum size=7mm, inner sep=0},
+  level/.style={draw=peSotet, fill=white, shape=isosceles triangle, shape border rotate=180, minimum size=4mm, inner sep=0}]
+  \node[dont] (d) at (0,0) {};
+  \node[vel] (v) at (3.6,1.4) {};
+  \node[level] (l1) at (8.0,2.3) {}; \node[level] (l2) at (8.0,0.5) {}; \node[level] (l3) at (8.0,-1.6) {};
+  \draw[peSotet, line width=0.8pt] (d) -- node[above, sloped] {korai olcsó jegy: $-200$} (v);
+  \draw[peSotet, line width=0.8pt] (d) -- node[below, sloped] {későbbi jegy: $-400$} (l3);
+  \draw[peSotet, line width=0.8pt] (v) -- node[above, sloped] {eléri: 0,6} (l1);
+  \draw[peSotet, line width=0.8pt] (v) -- node[below, sloped] {lekési: 0,4; új jegy $-400$} (l2);
+  \node[anchor=west] at (8.3,2.3) {nettó költség: \textbf{200}};
+  \node[anchor=west] at (8.3,0.5) {nettó költség: \textbf{600}};
+  \node[anchor=west] at (8.3,-1.6) {nettó költség: \textbf{400}};
+  \node[kiemeltdoboz=30mm] at (3.6,3.0) {várható költség a véletlen csomópontban:\\$0{,}6\cdot200 + 0{,}4\cdot600 = \mathbf{360}$}; \draw[nyilv] (3.6,2.45) -- (v);
+  \node[sotetdoboz=24mm, below left=2mm and -6mm of d] {döntés: $\min(360;\ 400)$\\$\Rightarrow$ korai jegy};
+  \node[anchor=north west, align=left, text=peSzurke] at (-0.4,-2.6) {négyzet: döntési csomópont \quad kör: véletlen csomópont \quad háromszög: végpont (a teljes út nettó költségével)};
+\end{tikzpicture}
+\end{document}

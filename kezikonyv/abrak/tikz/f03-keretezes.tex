@@ -1,0 +1,14 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{peabra}
+\begin{document}
+\begin{tikzpicture}[every node/.append style={font=\footnotesize}]
+  \node[sotetdoboz=110mm] (h) at (0,0) {Hat telephely jövője a kiinduló helyzet: átszervezés nélkül mind a hat bezár.};
+  \node[zolddoboz=52mm, minimum height=26mm, align=left] (n) at (-3.0,-2.5) {\textbf{Nyereségkeret}\\[1mm]
+    A program: 2 telephely biztosan megmarad.\\B program: $1/3$ eséllyel mind a 6 megmarad, $2/3$ eséllyel egy sem.};
+  \node[pirosdoboz=52mm, minimum height=26mm, align=left] (v) at (3.0,-2.5) {\textbf{Veszteségkeret}\\[1mm]
+    C program: 4 telephely biztosan bezár.\\D program: $1/3$ eséllyel egy sem zár be, $2/3$ eséllyel mind a 6 bezár.};
+  \draw[nyil] (h) -- (n); \draw[nyil] (h) -- (v);
+  \node[doboz=110mm] (e) at (0,-5.0) {A = C és B = D: a várható megmaradó telephelyek száma mindegyik programban 2.\\A keret mégis jellemzően a biztos változat felé (nyereség) vagy a kockázatos felé (veszteség) tereli a választást.};
+  \draw[nyilv] (n) -- (e); \draw[nyilv] (v) -- (e);
+\end{tikzpicture}
+\end{document}

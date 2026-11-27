@@ -1,0 +1,14 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{peabra}
+\begin{document}
+\begin{tikzpicture}
+\begin{axis}[ybar, width=118mm, height=60mm, bar width=4.2mm, ymin=50, ymax=80, symbolic x coords={pénzügy,felhasználó,fenntarthatóság,bázis}, xtick=data,
+  axis lines=left, ylabel={additív érték $V$}, every axis label/.style={font=\footnotesize}, ticklabel style={font=\scriptsize}, enlarge x limits=0.18,
+  legend style={font=\scriptsize, draw=none, at={(0.5,1.03)}, anchor=south, legend columns=4}]
+  \addplot[fill=peKek, draw=none] coordinates {(pénzügy,74.25) (felhasználó,77.25) (fenntarthatóság,57.5) (bázis,71.75)}; \addlegendentry{A}
+  \addplot[fill=peZold, draw=none] coordinates {(pénzügy,67.25) (felhasználó,74.625) (fenntarthatóság,65.75) (bázis,69.125)}; \addlegendentry{B}
+  \addplot[fill=peLila, draw=none] coordinates {(pénzügy,56.75) (felhasználó,64.75) (fenntarthatóság,70.5) (bázis,61.75)}; \addlegendentry{C}
+  \addplot[fill=peKiemel, draw=none] coordinates {(pénzügy,73.5) (felhasználó,74.875) (fenntarthatóság,71.75) (bázis,73.375)}; \addlegendentry{D}
+\end{axis}
+\end{tikzpicture}
+\end{document}

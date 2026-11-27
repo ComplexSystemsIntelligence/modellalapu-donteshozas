@@ -1,0 +1,69 @@
+# Döntési fa visszagöngyölítése {#sec-muhely-14}
+
+::: {.cel}
+A műhely végére képes leszel
+
+- döntési fát felrajzolni és visszagöngyölítéssel megoldani;
+- a kockázati attitűdöt exponenciális hasznossággal és biztos egyenértékkel kezelni;
+- döntési küszöböt számítani.
+:::
+
+**Háttér:** [14. fejezet – Döntési fák, valószínűség és hasznosság](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/kezikonyv/fejezetek/14-dontesi-fak.html). A műhely a fejezet kártyáihoz tartozó interaktív nézeteket, a munkafüzetet, a notebookot és a feladatokat fogja össze.
+
+## Az alkalmazás {.unnumbered}
+
+::: {.content-visible when-format="html"}
+```{=html}
+<iframe class="alkalmazas" src="../alkalmazasok/h14-dontesi-fa.html" title="Döntési fa visszagöngyölítése" loading="lazy" style="width:100%;height:1150px;border:1px solid #d8dee6;border-radius:4px"></iframe>
+```
+:::
+
+[Az alkalmazás megnyitása külön lapon](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h14-dontesi-fa.html). A nézetek közvetlenül is elérhetők:
+
+- [K12 – Visszagöngyölítés](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h14-dontesi-fa.html#K12)
+
+Minden nézet ugyanazt az ívet követi: előbb rögzíted a tippedet, aztán kísérletezel, végül egy mondatban leírod, melyik feltevésen múlik a következtetés. A bevitt adatok csak a saját böngésződben maradnak.
+
+## Feladatok {.unnumbered}
+
+1. Tippeld meg a választást 0,4-es lekésési esélynél, majd ellenőrizd a **K12** nézetben.
+2. Állítsd a valószínűségek összegét 1-től eltérőre: mit jelez az alkalmazás?
+3. Keresd meg azt a kockázattűrést, amelynél a két jegy egyenértékű (R* ≈ 493).
+4. Számold ki a kockázatsemleges és a kockázatkerülő döntési küszöböt (0,5 és 0,339).
+5. Az **E14** munkafüzetben és az **N14** notebookban rajzold fel és oldd meg a CASE07 bevezetési döntésének fáját.
+
+## Munkafüzet és notebook {.unnumbered}
+
+- **E14.xlsx** – [letöltés](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/munkafuzetek/E14.xlsx). Makró nélküli Excel-munkafüzet látható képletekkel; az *Ellenőrzés* lap a kézikönyv referenciaértékeivel veti össze az eredményt.
+- **N14.ipynb** – [megnyitás Google Colabban](https://colab.research.google.com/github/ComplexSystemsIntelligence/modellalapu-donteshozas/blob/main/gyakorlat/notebookok/N14.ipynb). A notebook a tárolóból tölti be az adatokat, és az utolsó cellája ellenőrzi a kézikönyv számait.
+
+## Mintapromptok {.unnumbered}
+
+A mintapromptok általános nyelvi modellekkel használhatók. A válasz számait mindig vesd össze az alkalmazás, a munkafüzet vagy a notebook eredményével, és a ténybeli állításokat kösd forráshoz (lásd a kézikönyv 27. fejezetét).
+
+::: {.prompt title="1. mintaprompt"}
+Egy döntési helyzetet írok le [leírás]. Rajzold fel a döntési fát szövegesen (döntési, véletlen és végcsomópontok, valószínűségek, kimenetek), és ellenőrizd, hogy minden véletlen csomópontban 1 a valószínűségek összege. A valószínűségeket ne találd ki: ahol hiányoznak, kérdezz.
+:::
+
+::: {.prompt title="2. mintaprompt"}
+Magyarázd el legfeljebb 100 szóban, miért választhat egy kockázatkerülő döntéshozó nagyobb várható költségű, de biztos lehetőséget, és mit jelent a biztos egyenérték.
+:::
+
+## Ellenőrző szempontok {.unnumbered}
+
+- A fa minden csomópontja és ága helyes, a valószínűségek összege 1.
+- A visszagöngyölítés lépései láthatók.
+- A kockázati attitűd paramétere indokolt.
+- A döntési küszöb számítása helyes.
+
+::: {.onell}
+1. Mi a visszagöngyölítés?
+2. Mit jelent, hogy a korai jegy biztos egyenértéke 425 (R = 300)?
+3. Mi a kockázatsemleges döntési küszöb a vonatpéldában?
+
+::: {.megoldas}
+1. A fa megoldása a végpontoktól visszafelé: a véletlen csomópontban várható értéket, a döntési csomópontban a legjobb ágat vesszük.
+2. Hogy a kockázatkerülő döntéshozó a korai jegy kockázatos kimenetét egy biztos 425-ös költséggel tartja egyenértékűnek, ezért a biztos 400-as későbbi jegyet választja.
+3. p* = (400 − 200)/400 = 0,5; ennél nagyobb lekésési esélynél a későbbi jegy a jobb.
+:::
+:::

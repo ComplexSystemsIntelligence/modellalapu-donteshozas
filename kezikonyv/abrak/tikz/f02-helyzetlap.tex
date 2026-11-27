@@ -1,0 +1,15 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{peabra}
+\begin{document}
+\begin{tikzpicture}[every node/.append style={font=\footnotesize}]
+  \node[sotetdoboz=52mm, minimum height=20mm] (k) at (0,0) {Döntési kérdés\\[1mm]{\normalfont Melyik mobilitási megoldást vezessük be a szervizfeladatokhoz a következő öt évre?}};
+  \node[doboz=38mm] (d) at (0,3.3) {\textbf{Döntéshozó és jogosultság}\\ki dönt, ki javasol, ki hagy jóvá?};
+  \node[doboz=38mm] (c) at (5.4,2.0) {\textbf{Célok}\\gazdaságosság, környezet, használhatóság};
+  \node[doboz=38mm] (e) at (5.4,-2.0) {\textbf{Érintettek}\\pénzügy, szervizmunkatársak, fenntarthatósági felelős};
+  \node[doboz=38mm] (i) at (0,-3.3) {\textbf{Időhorizont és viszonyítási alap}\\öt év; a jelenlegi jármű mint kiinduló állapot};
+  \node[doboz=38mm] (a) at (-5.4,-2.0) {\textbf{Alternatívák}\\vásárlás, bérlet, megosztás, igénycsökkentés};
+  \node[pirosdoboz=38mm] (kk) at (-5.4,2.0) {\textbf{Kötelező korlátok}\\legalább 250 km hatótáv, költségkeret};
+  \foreach \n in {d,c,e,i,a,kk} \draw[nyilv, line width=0.8pt] (\n) -- (k);
+  \node[felirat, text width=120mm] at (0,-4.6) {A helyzetlap minden eleme a későbbi számítás egy bemenetévé válik: a célokból kritériumok, a korlátokból előszűrés, az érintettekből súlyprofilok lesznek.};
+\end{tikzpicture}
+\end{document}

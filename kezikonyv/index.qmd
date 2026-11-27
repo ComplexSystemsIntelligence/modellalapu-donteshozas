@@ -1,0 +1,68 @@
+# Előszó {.unnumbered}
+
+Döntéseink többségét nem számítással, hanem tapasztalattal, megérzéssel és mások tanácsával hozzuk meg, és ez sokszor így is van jól. Vannak azonban helyzetek, amelyekben a tét nagy, a lehetőségek sokfélék, a következmények bizonytalanok, és a döntést másoknak is meg kell indokolnunk. Ilyenkor segít, ha a gondolkodásunkat **modellekkel** tesszük kifejezetté: leírjuk, mit akarunk elérni, milyen lehetőségeink vannak, mi múlik a véletlenen és mi a többi szereplőn, és mely feltevéseken áll a következtetésünk.
+
+Ez a tankönyv arról szól, hogyan válasszunk és használjunk modelleket egy döntési helyzetben. Az egyszerű gondolkodási keretektől (prioritási mátrixok, célfák, önismereti modellek) a többkritériumos döntési módszereken (additív értékmodell, AHP, TOPSIS, PROMETHEE, ELECTRE) és a bizonytalanság kezelésén (döntési fák, Bayes-frissítés, Monte Carlo-szimuláció, forgatókönyvek) át a dinamikus és társas rendszerek modelljéig (Markov-láncok, diffúzió, hálózatok, játékelmélet, tanulás) vezet. A könyv nem módszertani katalógus: minden modellnél azt kérdezi, milyen döntési kérdésre ad választ, milyen feltevésekre épül, és mikor vezet félre [@page2018].
+
+## Kinek szól a könyv? {.unnumbered}
+
+A könyv egyetemi hallgatóknak készült a modellalapú döntéstámogatás alapozó és haladó kurzusaihoz, de gyakorló szakemberek – vezetők, elemzők, projektmenedzserek – is haszonnal forgathatják. A megértéshez középiskolai matematika elég; a formálisabb részek (képletek, levezetések, notebookok) külön rétegben szerepelnek, és kihagyhatók anélkül, hogy a gondolatmenet megszakadna. A szükséges matematikai fogalmakat a [-@sec-matematika]. függelék foglalja össze.
+
+## Hogyan olvasd? {.unnumbered}
+
+A könyv három, egymásra épülő olvasási réteget kínál ([-@sec-konyv-hasznalata]. szakasz):
+
+- a **megértés** rétege a nyitókártyákból, a közérthető magyarázatokból, az ábrákból és a böngészőben futó kísérletekből áll; egy-egy téma 5–8 perc alatt áttekinthető;
+- az **alkalmazás** rétege kidolgozott számításokat, Excel-munkafüzeteket és döntési feljegyzéseket tartalmaz;
+- az **elemzés** rétege képleteket, levezetéseket, Python-notebookokat és a módszerek összehasonlítását kínálja.
+
+Minden téma egy **nyitókártyával** indul: egy rövid helyzet, egy felismerés („a lényeg”) és egy személyes kérdés. A kártyához egy interaktív nézet tartozik, amelyben előbb tippelsz, aztán változtatsz, és megfigyeled a következményt. A könyv 107 kártyája a [kártyalapozóban](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/kartyak.html) egy helyen, felidézésre is használható formában lapozható.
+
+A fejezetek elején tanulási eredmények és egy rövid áttekintés, a végén módszer-összefoglaló, önellenőrző kérdések megoldással és a további olvasásra ajánlott források állnak. A keretes dobozok jelentése:
+
+| Doboz | Szerepe |
+|:--|:--|
+| Nyitókártya | rövid helyzet, a lényeg és egy kérdés, interaktív nézettel |
+| Fogalom | pontos meghatározás |
+| Eset | a könyv hét végigvitt esetének egy-egy lépése |
+| Példa | kidolgozott, kézzel követhető számítás |
+| Buktató | tipikus hiba vagy félreértés |
+| Próbáld ki | beágyazott interaktív kísérlet |
+| Kitekintés | átviteli példa egy másik területre |
+| Mintaprompt | MI-eszközzel használható feladatleírás |
+
+## Javasolt olvasási utak {.unnumbered}
+
+A fejezetek sorban olvasva építenek egymásra, de különböző célokra rövidebb utak is járhatók:
+
+| Cél | Javasolt fejezetek |
+|:--|:--|
+| Gyors áttekintés a modellalapú gondolkodásról | [-@sec-modellek], [-@sec-problema], [-@sec-itelet], [-@sec-kriteriumok], [-@sec-ertekfuggvenyek], [-@sec-dontesi-fak], [-@sec-integralt-muhely] |
+| Többkritériumos döntéstámogatás kurzus | [-@sec-problema], [-@sec-alternativak], [-@sec-kriteriumok]–[-@sec-portfolio], [-@sec-integralt-muhely] |
+| Döntés bizonytalanság mellett | [-@sec-modellek], [-@sec-dontesi-fak]–[-@sec-mely-bizonytalansag], [-@sec-adatok-oksag], [-@sec-mi] |
+| Rendszerek, hálózatok és társas döntések | [-@sec-idobeli-kovetkezmenyek]–[-@sec-csapat] |
+| Személyes és vezetői döntések | [-@sec-itelet], [-@sec-prioritasok], [-@sec-strategia], [-@sec-csapat], [-@sec-mi] |
+
+## A könyv esetei {.unnumbered}
+
+A modelleket hét végigvitt eset köti össze; ugyanazt a helyzetet több módszerrel is megvizsgáljuk, így a módszerek eltérései és feltevései összevethetők. A legtöbbször a **CASE02** szervezeti mobilitási döntés szerepel: ezen mutatjuk be a kötelező korlátokat, az értékfüggvényeket, a súlyozást, az AHP-t, a TOPSIS-t, a felülmúlási módszereket, a csoportos és robusztus értékelést, a költségszimulációt, a forgatókönyveket és a karbantartás Markov-modelljét, a [-@sec-integralt-muhely]. fejezetben pedig a teljes döntési folyamatot. A további esetek egy laptopválasztás (CASE01), egy projektportfólió és pályázati verseny (CASE03), egy szolgáltatási iroda kapacitása és előrejelzése (CASE04), egy dolgozó hallgató hete és fejlődése (CASE05), egy közös víztartály (CASE06) és egy új továbbképzési szolgáltatás bevezetése (CASE07). Minden adat szintetikus, tanulási célra készült; a teljes adatokat és a számításokat előállító szkripteket a [-@sec-esetek]. függelék sorolja fel.
+
+## A Döntési műhely {.unnumbered}
+
+A tankönyv párja a [*Döntési műhely*](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/) kötet. Minden fejezethez egy műhelyoldal tartozik egy böngészős alkalmazással (összesen 28), és ahol a téma indokolja, egy Excel-munkafüzettel (21) és egy Google Colab-notebookkal (20). A műhelyoldalak feladatokat, mintapromptokat, ellenőrző szempontokat és önellenőrző kérdéseket tartalmaznak; a záró műhely egy saját döntési projekt kidolgozását vezeti végig ([-@sec-eszkozok]. függelék).
+
+## Források és köszönetnyilvánítás {.unnumbered}
+
+A könyv tematikájának kiindulópontjai: a Pannon Egyetem *Döntéstámogatás és döntési modellek Python és Matlab alapokon* (VEMKFOB146DT) tárgyának Dr. Darányi András Pál által készített diasorai; Scott E. Page *Model Thinking* kurzusa és *The Model Thinker* című könyve [@page_modelthinking; @page2018]; valamint Mikael Krogerus és Roman Tschäppeler *The Decision Book* című kötetének ötven döntési modellje [@krogerus2011]. Köszönöm Darányi András Pálnak, hogy a tárgy anyagai e könyv kiindulópontjául szolgálhattak. A könyv szövege, ábrái, esetei és számításai új munka; a modellek eredeti forrásait és a kapcsolódó kutatási irodalmat a fejezetek hivatkozásai adják.
+
+A könyv elkészítését mesterségesintelligencia-alapú eszközök is segítették a szövegváltozatok, az ábrák forráskódja, a számítások és az alkalmazások előkészítésében. Minden számot a tárolóban közzétett, újrafuttatható szkriptek állítanak elő; a szöveg, a számítások és a hivatkozások helyességéért a szerző felel. A hibákról, javaslatokról szóló visszajelzéseket a könyv [GitHub-tárolójában](https://github.com/ComplexSystemsIntelligence/modellalapu-donteshozas/issues) örömmel fogadom.
+
+## Licenc és hivatkozás {.unnumbered}
+
+A könyv szövege és ábrái a [Creative Commons Nevezd meg! – Ne add el! – Így add tovább! 4.0 Nemzetközi](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.hu) (CC BY-NC-SA 4.0) licenc, a programkódok (alkalmazások, szkriptek, notebookok) az MIT-licenc szerint használhatók. Javasolt hivatkozás:
+
+> Abonyi János (2026): *Modellalapú döntéshozatal. Gondolkodási eszközök, többkritériumos módszerek és interaktív döntési műhelyek.* Pannon Egyetem, Veszprém. <https://complexsystemsintelligence.github.io/modellalapu-donteshozas/>
+
+Veszprém, 2026. november
+
+Abonyi János

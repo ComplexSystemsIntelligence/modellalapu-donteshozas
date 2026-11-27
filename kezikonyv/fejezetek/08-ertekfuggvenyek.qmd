@@ -1,0 +1,222 @@
+# Értékfüggvények, súlyok és additív értékelés {#sec-ertekfuggvenyek}
+
+![](../abrak/gen/terkep-08.svg){width=100%}
+
+::: {.kartya kartya="F08" title="Ugyanazok az adatok, másik győztes" demo="h08-ertekelo#K04"}
+A pénzügyi és a felhasználói oldal felelőse ugyanazokat az adatokat fogadja el. A vita akkor kezdődik, amikor arról beszélnek, mennyit ér a kisebb kiesés a drágább beszerzéshez képest.
+
+**A lényeg:** A súlyok és az értékfüggvények azt mutatják meg, milyen átváltásokat fogadunk el a számunkra fontos következmények között.
+
+**Kérdés:** Mennyi többletköltséget érne meg neked egy nappal kevesebb kiesés?
+:::
+
+Az előző fejezetben elkészült a CASE02 értékelési táblázata: négy jelölt, hat kritérium, mértékegységekkel. A jelöltek között nincs dominancia, tehát a sorrendet a preferenciák döntik el. Ez a fejezet azt mutatja meg, hogyan lehet a preferenciákat átlátható, ellenőrizhető formába önteni. A **többattribútumos értékelmélet** (*multi-attribute value theory*, MAVT) két lépésben dolgozik: először minden kritériumon egy **értékfüggvény** fejezi ki, mennyire jó egy teljesítmény, aztán a **súlyok** mondják meg, mennyit ér egymáshoz képest a kritériumok tartományának bejárása. A kettő együtt egy additív értékmodellt ad, amely a könyv számszerű alapmintája lesz.
+
+::: {.cel}
+A fejezet végére képes leszel
+
+- rögzített referenciapontokkal lineáris, célértékes és szakaszonként lineáris értékfüggvényt felírni;
+- a súlyokat a swing-eljárással meghatározni, és megmagyarázni, miért függ a súly jelentése a kritérium tartományától;
+- kiszámítani egy jelölt additív értékét és kritériumonkénti hozzájárulásait;
+- megfogalmazni az additív modell feltételeit (preferenciális függetlenség, teljes kompenzáció);
+- meghatározni egy rangsorváltás küszöbét egy súly változtatásakor;
+- dokumentálni a súlyválasztást, és feltételes döntési javaslatot megfogalmazni.
+:::
+
+A fejezet először a referenciapontokat és az értékfüggvényeket vezeti be, majd a swing-súlyozást. Ezután a súlyozott összeget és a feltételeit tárgyalja, a CASE02 teljes, kézzel is követhető számításával. A negyedik szakasz a kompenzációval és az érzékenységgel foglalkozik, levezetjük az első rangsorváltás küszöbét. A fejezet a döntési javaslat megfogalmazásával és a súlyválasztás dokumentálásával zárul. Ez a könyv mintafejezete: a hozzá tartozó H08 alkalmazás, az E08 munkafüzet és az N08 notebook ugyanazokat az adatokat és képleteket használja, és ugyanazokat a számokat adja.
+
+## Referenciapontok és értékfüggvények {#sec-ertekfuggveny}
+
+::: {.kartya kartya="K03" title="Mennyit ér a 450 kilométer?" demo="h08-ertekelo#K03"}
+Az egyik jármű 450, a másik 550 kilométert tesz meg egy töltéssel. A heti leghosszabb út 240 kilométer. Megéri-e a többlet, és ha igen, mennyire?
+
+**A lényeg:** Egy teljesítmény értéke attól függ, mihez viszonyítjuk, és a további javulás nem mindig ér ugyanannyit.
+
+**Kérdés:** Hol húznád meg azt a hatótávot, amely fölött a további kilométerek már alig érnek valamit?
+:::
+
+::: {.fogalom title="Értékfüggvény"}
+Az $j$-edik kritérium **értékfüggvénye** $v_j(x)$ a nyers teljesítményt egy közös, értelmezett skálára képezi le. A könyvben a 0–100-as skálát használjuk: a 0 a kritérium rögzített alsó (legrosszabb) horgonyát, a 100 a felső (legjobb) horgonyát jelenti. Az értékfüggvény két dolgot fejez ki: a horgonyok közötti tartományt és azt, hogy a tartományon belül hogyan nő az érték.
+:::
+
+A legegyszerűbb a **lineáris** értékfüggvény. Haszonjellegű kritériumnál (a nagyobb a jobb)
+
+$$
+v_j(x) = 100\,\frac{x - L_j}{U_j - L_j},
+$$ {#eq-linearis-haszon}
+
+költségjellegű kritériumnál (a kisebb a jobb)
+
+$$
+v_j(x) = 100\,\frac{U_j - x}{U_j - L_j},
+$$ {#eq-linearis-koltseg}
+
+ahol $L_j$ és $U_j$ a rögzített alsó és felső horgony. A CASE02 horgonyait a [-@sec-kriteriumszotar]. szakasz kritériumszótára rögzíti. Például az A jelölt 10 millió forintos költsége $v_1 = 100\cdot(18-10)/(18-8) = 80$ pont, a 600 km-es hatótávja $v_3 = 100\cdot(600-200)/(600-200) = 100$ pont.
+
+A horgonyokat a döntés előtt, a jelöltektől függetlenül rögzítjük. Ennek két oka van. Egyrészt így az értékek nem változnak, ha egy új jelölt kerül a listára; ha a horgonyokat a jelöltek legkisebb és legnagyobb értékéből vennénk, egy új jelölt minden pontszámot átírhatna. Másrészt a súlyok értelmezése a horgonyok közötti tartományhoz kötődik, ahogy a következő szakaszban látni fogjuk. A tartományon kívüli érték hibát jelez: ilyenkor vagy a horgonyokat kell felülvizsgálni, vagy egy előre rögzített levágási szabályt kell alkalmazni. Ha $U_j = L_j$, a kritérium nem különbözteti meg a jelölteket, és osztás helyett állandóként kell kezelni.
+
+A lineáris értékfüggvény feltevés: azt állítja, hogy a tartomány minden egységnyi javulása ugyanannyit ér. Ez sokszor nem igaz ([-@fig-ertekfuggvenyek]. ábra). A **célértékes** kritériumnál egy köztes érték a legjobb: a CASE01 laptopjainál a 14 colos kijelző kapja a 100 pontot, a 12,5 és a 17 colos 0 pontot, köztük lineárisan változik az érték. A **csökkenő határértékű** (konkáv) értékfüggvény azt fejezi ki, hogy az első néhány egység sokat, a további egységek egyre kevesebbet érnek: az első három szervizpont a régióban sokat jelent, a tizedik már alig. Az ilyen függvényeket a gyakorlatban **szakaszonként lineáris** alakban adjuk meg: néhány pontban megkérdezzük a döntéshozót, mennyit ér az adott teljesítmény, és a pontok között lineárisan interpolálunk [@belton2002; @goodwin2014].
+
+![Értékfüggvény-típusok. A lineáris haszon- és költségfüggvények (a narancs pontok a CASE02 jelöltjei), a célértékes kijelzőméret a CASE01-ből, és egy szakaszonként lineáris, csökkenő határértékű függvény a szervizpontokra, amelynek lineáris megfelelőjét a szaggatott vonal mutatja.](../abrak/gen/f08-ertekfuggvenyek.svg){#fig-ertekfuggvenyek width=100%}
+
+Az értékfüggvény alakjának meghatározására a legegyszerűbb a **felezési eljárás** (*bisection*): megkérdezzük, melyik az a hatótáv, amely félúton van a 200 és a 600 km értéke között, vagyis a 200 km-ről erre a pontra való javulás ugyanannyit ér, mint innen a 600 km-re való javulás [@vonwinterfeldt1986]. Ha a válasz 400 km, a függvény lineáris; ha 320 km, a függvény konkáv, mert az első 120 km ugyanannyit ér, mint az utána következő 280. Az ilyen kérdésekre adott válaszok mérhető értékfüggvényt adnak, amelyben a különbségek is értelmesek [@dyer1979].
+
+::: {.demo app="h08-ertekelo" nezet="K03" magassag="980" title="Próbáld ki: értékfüggvény és horgonyok"}
+Előbb tippeld meg, hány pontot ér a 450 km-es hatótáv lineáris értékfüggvénnyel. Ezután mozgasd a felezési pontot és a horgonyokat, és figyeld meg, hogyan változnak a jelöltek pontszámai. A swing-nézetben a súlyok meghatározását is kipróbálhatod.
+:::
+
+## Swing-súlyozás és a skálatartomány jelentősége {#sec-swing}
+
+A súly a többkritériumos értékelés leggyakrabban félreértett fogalma. A hétköznapi kérdés, „mennyire fontos a költség a kényelemhez képest?”, értelmetlen, amíg nem mondjuk meg, *mekkora* költségkülönbségről és *mekkora* kényelemkülönbségről van szó. Egy 100 forintos költségkülönbség senkinek sem fontos, egy 10 millió forintos mindenkinek. A súlynak ezért a kritérium **tartományához** kell kötődnie.
+
+::: {.fogalom title="Swing-súly"}
+A $j$-edik kritérium **swing-súlya** $w_j$ arányos azzal, mennyit ér a döntéshozónak az, ha ez a kritérium a legrosszabb horgonyáról a legjobbra ugrik, miközben minden más kritérium változatlan. A súlyok nemnegatívak, és összegük 1.
+:::
+
+A **swing-eljárás** [@vonwinterfeldt1986; @edwards1994] lépései:
+
+1. Képzeljünk el egy olyan alternatívát, amely minden kritériumban a legrosszabb horgonyon áll (18 millió Ft, 200 g/km, 200 km, 20 nap kiesés, 0 szervizpont, 0 komfortpont).
+2. Ha egyetlen kritériumot a legjobb horgonyra emelhetnénk, melyiket választanánk? Ez kapja a 100 pontot.
+3. A többi kritérium ugrását ehhez mérjük: „a kibocsátás 200-ról 0 g/km-re való javulása a költség 18-ról 8 millió forintra való csökkenésének hányadát éri?”
+4. A pontokat elosztjuk az összegükkel, így a súlyok összege 1 lesz.
+
+::: {.eset eset="2" title="CASE02 – A bázissúlyok meghatározása"}
+A gazdasági igazgató és a szervizvezető közösen végzi el a swing-eljárást. A legértékesebb ugrásnak a költség 18 millió forintról 8 millió forintra való csökkenését tartják (100 pont). A kibocsátás, a hatótáv és a kiesési idő teljes ugrását egyenként a költségugrás $3/7$ részének értékelik (kb. 42,9 pont), a szervizpontokét és a komfortét $2/7$ részének (kb. 28,6 pont). A pontok összege $100 + 3\cdot\tfrac{300}{7} + 2\cdot\tfrac{200}{7} = \tfrac{2000}{7}$, így a súlyok: $w_1 = 0{,}35$; $w_2 = w_3 = w_4 = 0{,}15$; $w_5 = w_6 = 0{,}10$ ([-@fig-swing]. ábra).
+:::
+
+![A swing-súlyozás a CASE02 esetre. Minden sáv azt mutatja, mennyit ér a kritérium teljes ugrása a legrosszabb horgonytól a legjobbig a legértékesebb ugráshoz (100 pont) képest.](../abrak/gen/f08-swing.svg){#fig-swing width=94%}
+
+A swing-súly **átváltást** fejez ki, és ez az átváltás közvetlenül is kiolvasható. A költség teljes ugrása (10 millió Ft) 100 értékpont a C1 skáláján, súlyozva $0{,}35\cdot100 = 35$ pont a végső skálán; egymillió forint tehát $3{,}5$ végső pontot ér. A kiesési idő teljes ugrása (20 nap) $0{,}15\cdot100 = 15$ végső pontot ér, egy nap $0{,}75$ pontot. Egy nappal kevesebb kiesés így $0{,}75/3{,}5 \approx 0{,}214$ millió forintot, mintegy **214 ezer forintot** ér a döntéshozónak. Ez a szám válasz a nyitókártya kérdésére, és egyben a súlyok legjobb ellenőrzése: ha a döntéshozó szerint egy nap kiesés valójában 400 ezer forintba kerül (pótjármű, elmaradt munka), akkor a súlyok nem tükrözik a valódi preferenciáit, és felül kell vizsgálni őket.
+
+::: {.hiba title="A súlyt nem lehet a tartománytól függetlenül megadni"}
+Ha a C1 horgonyait 8–18 helyett 10–14 millió forintra szűkítenénk, de a súlyt 0,35-ön hagynánk, egymillió forint már $0{,}35\cdot100/4 = 8{,}75$ végső pontot érne $3{,}5$ helyett: a költség észrevétlenül két és félszer fontosabb lenne. A tartomány változásakor a súlyokat újra meg kell határozni. A „fontossági súly” kifejezés ezért félrevezető; pontosabb a *tartományhoz kötött átváltási súly*.
+:::
+
+## A súlyozott összeg és feltételei {#sec-sulyozott-osszeg}
+
+::: {.kartya kartya="K04" title="Miből áll össze a győztes pontszáma?" demo="h08-ertekelo#K04"}
+A táblázat szerint D nyer 73,4 ponttal, A a második 71,8-del. A vezetőség megkérdezi: miben jobb D, és mekkora a különbség valójában?
+
+**A lényeg:** Az additív pontszám kritériumonkénti hozzájárulásokból épül fel; a részek láthatóvá teszik, mi viszi a rangsort.
+
+**Kérdés:** Melyik kritérium hozzájárulása választja el leginkább D-t és A-t?
+:::
+
+Az előszűrt $a$ alternatíva **additív értéke**
+
+$$
+V(a) = \sum_{j=1}^{m} w_j\, v_j(x_{aj}), \qquad w_j \ge 0, \qquad \sum_{j=1}^m w_j = 1 .
+$$ {#eq-additiv}
+
+A $w_j v_j(x_{aj})$ tagok a kritériumonkénti **hozzájárulások**. A CASE02 teljes számítása kézzel is követhető. Az értékfüggvények szerint
+
+| Jelölt | $v_1$ | $v_2$ | $v_3$ | $v_4$ | $v_5$ | $v_6$ | $V$ |
+|:--|--:|--:|--:|--:|--:|--:|--:|
+| A | 80 | 25 | 100 | 70 | 80 | 65 | 71,75 |
+| B | 60 | 55 | 87,5 | 75 | 80 | 75 | 69,125 |
+| C | 40 | 85 | 50 | 80 | 70 | 85 | 61,75 |
+| D | 70 | 65 | 62,5 | 85 | 90 | 80 | **73,375** |
+
+: A CASE02 értékei és additív pontszámai a bázissúlyokkal {#tbl-case02-ertekek}
+
+Az A jelölt értéke például
+
+$$
+V(\text{A}) = 0{,}35\cdot80 + 0{,}15\cdot25 + 0{,}15\cdot100 + 0{,}15\cdot70 + 0{,}10\cdot80 + 0{,}10\cdot65 = 28 + 3{,}75 + 15 + 10{,}5 + 8 + 6{,}5 = 71{,}75 .
+$$
+
+A bázisrangsor: **D > A > B > C**; az E jelölt az előszűrésen kiesett, ezért nem kap rangsorpozíciót. A [-@fig-hozzajarulas]. ábra a hozzájárulásokat mutatja. D és A különbsége 1,625 pont. A A költségben (28 a 24,5-tel szemben) és hatótávban (15 a 9,375-tel szemben) előzi meg D-t, D pedig kibocsátásban (9,75 a 3,75-tel szemben), kiesésben, szervizpontokban és komfortban jobb. A rangsort tehát nem egyetlen kritérium dönti el, hanem az, hogy D sok kisebb előnye együtt valamivel többet ér, mint A két nagy előnye.
+
+![A CASE02 jelöltjeinek additív pontszáma kritériumonkénti hozzájárulásokra bontva. A sávok hossza a súlyozott érték, a zárójelben a teljes pontszám áll.](../abrak/gen/f08-hozzajarulas.svg){#fig-hozzajarulas width=100%}
+
+Az additív modell két fontos feltételen nyugszik. Az első a **kölcsönös preferenciális függetlenség**: két kritérium közötti átváltás nem függhet attól, milyen szinten áll a többi kritérium [@keeney1976]. Ha a hatótáv értéke attól függ, hány szervizpont van, a feltétel sérül ([-@sec-redundancia-kettos]. szakasz). A második a **teljes kompenzáció**: bármely kritériumban elért hátrány ellensúlyozható elég nagy előnnyel máshol. Ezért kell a nem kompenzálható követelményeket kötelező korlátként, a pontozás előtt kezelni ([-@sec-kotelezo-korlat]. szakasz). Ha egyik feltétel sem teljesül, más modell kell: a [-@sec-outranking]. fejezet outranking-módszerei részben kompenzáló megközelítést kínálnak.
+
+::: {.demo app="h08-ertekelo" nezet="K04" magassag="1040" title="Próbáld ki: súlyozott értékelő"}
+Előbb tippeld meg, melyik jelölt nyerne, ha a költség súlyát 0,50-re emelnéd. Ezután mozgasd a súlyokat; a többi súly a korábbi arányában normálódik. Figyeld a hozzájárulási sávokat, a rangsort és azt a küszöböt, ahol két jelölt helyet cserél.
+:::
+
+## Dominancia, kompenzáció és érzékenység {#sec-erzekenyseg-additiv}
+
+A bázisrangsor egyetlen súlyprofil eredménye. Mielőtt javaslatot tennénk, meg kell vizsgálnunk, mennyire érzékeny a súlyokra. A legegyszerűbb az **egyparaméteres érzékenységvizsgálat**: egyetlen súlyt változtatunk, a többit eredeti egymáshoz viszonyított arányukban újranormáljuk.
+
+::: {.fogalom title="Újranormalizálási szabály"}
+Ha a $k$-adik súlyt $t$-re állítjuk, a többi súly
+$$
+w_j(t) = w_j^{0}\,\frac{1 - t}{1 - w_k^{0}}, \qquad j \ne k,
+$$
+így az összegük $1 - t$, és egymáshoz viszonyított arányuk nem változik.
+:::
+
+Ezzel a szabállyal minden jelölt értéke $t$ lineáris függvénye: $V_a(t) = t\,v_{ak} + (1-t)\,S_a/(1-w^0_k)$, ahol $S_a = \sum_{j\ne k} w^0_j v_{aj}$. A költségsúlyra ($k = 1$, $w^0_1 = 0{,}35$) A és D különbsége
+
+$$
+V_\text{A}(t) - V_\text{D}(t) = t\,(80 - 70) + \frac{1-t}{0{,}65}\sum_{j=2}^{6} w^0_j\,(v_{\text{A}j} - v_{\text{D}j}) .
+$$
+
+A második tag összege $0{,}15\cdot(-40) + 0{,}15\cdot37{,}5 + 0{,}15\cdot(-15) + 0{,}10\cdot(-10) + 0{,}10\cdot(-15) = -5{,}125$, így a különbség $10t - 7{,}8846\,(1-t)$, amely
+
+$$
+t^{*} = \frac{7{,}8846}{17{,}8846} = 0{,}44086
+$$
+
+mellett nulla. Ha a költségsúly 0,4409 fölé nő, A megelőzi D-t ([-@fig-kuszob]. ábra). A bázissúly 0,35, tehát a költségsúlynak mintegy 9 százalékponttal kellene nőnie a rangsorváltáshoz. Az ábráról az is leolvasható, hogy a teljes rangsor több ponton is változik: 0,14 alatt a sorrend D > B > C > A, 0,14 és 0,26 között D > B > A > C, 0,26 és 0,44 között D > A > B > C, 0,44 fölött A > D > B > C. D tehát a 0–0,44 tartományban végig első.
+
+![Az additív értékek a költségsúly függvényében, a többi súly arányos újranormálásával. A szaggatott függőleges vonalak a bázissúlyt és az A–D rangsorváltás küszöbét jelölik; fent a sávonkénti teljes rangsor.](../abrak/gen/f08-kuszob.svg){#fig-kuszob width=96%}
+
+Hasonló vizsgálat a többi kritériumra is elvégezhető, és tanulságos eredményt ad. A számítás szerint D első helye a költség mellett még három irányban változhat meg: ha a kibocsátás súlya 0,15-ről 0,1145 alá csökken, ha a hatótáv súlya 0,1855 fölé nő, vagy ha a kiesési idő súlya 0,047 alá csökken. Mindhárom esetben A kerül az élre. A kibocsátás és a hatótáv súlyának már 3,5 százalékpontos változása is elég ehhez, ami a súlyfelvétel szokásos bizonytalanságán belül van. D első helye tehát a költségsúlyra nézve viszonylag stabil, a kibocsátás és a hatótáv súlyára nézve viszont érzékeny. Ez nem a modell hibája, hanem fontos információ a döntéshozó számára: a választás azon múlik, mennyit ér neki a kisebb kibocsátás a nagyobb hatótávhoz képest. A [-@sec-csoport]. fejezetben ezt a kérdést több súly egyidejű változtatásával és a rangelfogadottsággal vizsgáljuk tovább.
+
+A D és A közötti 1,625 pontos különbséget ezért nem értelmezzük erős fölényként. A különbség kisebb, mint amekkorát egy-egy bemenet ésszerű bizonytalansága okozhat: ha D ötéves költsége 11 helyett 11,5 millió forint lenne, az D értékét $0{,}35\cdot5 = 1{,}75$ ponttal csökkentené, és A kerülne előre. A költségbecslés bizonytalanságát a [-@sec-monte-carlo]. fejezet szimulációja kezeli.
+
+## A döntési javaslat és a súlyválasztás dokumentálása {#sec-javaslat-additiv}
+
+Az additív értékelés eredménye nem egyetlen szám, hanem egy **feltételes javaslat**: mit javasolunk, milyen preferenciák mellett, és mi változtatná meg. A CASE02-re ez így hangozhat:
+
+> A bázissúlyokkal (költség 0,35; kibocsátás, hatótáv és kiesés 0,15; szervizpont és komfort 0,10) a D jelölt (elektromos jármű vásárlással) kapja a legmagasabb értéket (73,4 pont), közvetlenül A (hibrid vásárlással, 71,8 pont) előtt. D első helye megmarad, ha a költségsúly 0,44 alatt, a hatótáv súlya 0,185 alatt és a kibocsátás súlya 0,115 fölött marad. A rangsor tehát azon múlik, mennyit ér a szervezetnek a kisebb kibocsátás a nagyobb hatótávhoz képest; ezt a döntéshozónak kifejezetten meg kell erősítenie. A két jelölt különbsége kicsi, egy fél millió forintos költségtöbblet D-nél már megfordítaná. Javasoljuk ezért a D és az A ajánlat költségbecslésének pontosítását és a bizonytalanság számszerű vizsgálatát a végső döntés előtt.
+
+A súlyválasztás dokumentálása legalább a következőket tartalmazza: a horgonyokat és azok indoklását; az értékfüggvények alakját; a swing-eljárás menetét, résztvevőit és a pontokat; a kapott átváltások ellenőrzését (például „egy nap kiesés 214 ezer Ft-ot ér”); a preferenciális függetlenség vizsgálatát; és az érzékenységvizsgálat eredményét a rangsorváltási küszöbökkel. Ha a döntéshozó egy átváltást nem fogad el, nem a végeredményt kell kozmetikázni, hanem a súlyokat vagy az értékfüggvényeket kell újra meghatározni.
+
+::: {.kitekintes title="Átviteli példa: célértékes tulajdonság a laptopválasztásban (CASE01)"}
+A CASE01-ben a kijelzőméret célértékes kritérium: a 14 col a legjobb (100 pont), a 12,5 és a 17 col 0 pont. L3 és L5 (14 col) 100, L1 (13,6 col) 73,3, L2 (15,6 col) 46,7, L4 (16 col) 33,3 pontot kap. Ha a kijelzőt lineáris haszonkritériumként kezelnénk („a nagyobb a jobb”), L4 kapná a legtöbb pontot, pedig a hallgató számára a nagy kijelző a hordozhatóság rovására megy. Az értékfüggvény alakja tehát nem technikai részlet: a preferencia lényegét fejezi ki.
+:::
+
+::: {.hiba title="Az eredmény utólagos „igazítása”"}
+Ha a végeredmény nem tetszik, kísértés a súlyokat addig csavarni, amíg a kívánt jelölt nyer. Ez a modellt érvekből díszletté változtatja. A súlyokat a jelöltek ismerete előtt, a horgonyokhoz kötve kell meghatározni, és a változtatásokat a döntési naplóban indokolni. Az érzékenységvizsgálat éppen arra jó, hogy őszintén megmutassa, milyen preferenciák mellett nyerne a másik jelölt; ezt a döntéshozó elé kell tárni, nem elrejteni.
+:::
+
+::: {.osszefoglalo}
+- Az értékfüggvény a nyers teljesítményt rögzített horgonyokhoz kötött 0–100-as skálára képezi; lehet lineáris, célértékes vagy szakaszonként lineáris, és alakját a döntéshozó preferenciái határozzák meg.
+- A horgonyokat a jelöltektől függetlenül rögzítjük, hogy egy új jelölt ne írja át a pontszámokat.
+- A swing-súly a kritérium teljes tartományának bejárásához kötött átváltást fejez ki; a súly jelentése a tartománytól függ, ezért a tartomány változásakor újra kell határozni.
+- Az additív érték a kritériumonkénti hozzájárulások összege; a CASE02 bázisrangsora D (73,375) > A (71,75) > B (69,125) > C (61,75).
+- Az additív modell feltétele a kölcsönös preferenciális függetlenség és a teljes kompenzáció; a nem kompenzálható követelményeket korlátként kell kezelni.
+- Az egyparaméteres érzékenységvizsgálat arányos újranormálással lineáris; a CASE02-ben A a költségsúly $t^{*} = 0{,}4409$ fölötti értékénél előzi meg D-t, de a kibocsátás és a hatótáv súlyának 3,5 százalékpontos változása is elég ehhez.
+- Az eredmény feltételes javaslat a preferenciák, a küszöbök és a további vizsgálatok megnevezésével.
+:::
+
+::: {.onell}
+1. Mit jelent a swing-súly, és miért nem lehet a kritérium tartományától függetlenül megadni?
+2. Számold ki a B jelölt additív értékét a bázissúlyokkal, és ellenőrizd a táblázatot!
+3. A bázissúlyok mellett hány forintot ér a döntéshozónak 100 km többlethatótáv?
+4. Ha a hatótáv értékfüggvénye nem lineáris, hanem 250 km fölött lassan telítődik, hogyan változhat A és D sorrendje? Indokold minőségileg!
+5. Egy kolléga szerint a TOPSIS és az additív modell eltérő rangsora azt bizonyítja, hogy valamelyik számítás hibás. Mit válaszolnál?
+
+::: {.megoldas}
+1. A swing-súly azzal arányos, mennyit ér a kritérium legrosszabb horgonyától a legjobbig való ugrás a többi ugráshoz képest. Mivel az ugrás nagysága a horgonyok közötti tartománytól függ, a súly is attól függ: szűkebb tartományhoz ugyanaz a súly erősebb átváltást jelent.
+2. $0{,}35\cdot60 + 0{,}15\cdot55 + 0{,}15\cdot87{,}5 + 0{,}15\cdot75 + 0{,}10\cdot80 + 0{,}10\cdot75 = 21 + 8{,}25 + 13{,}125 + 11{,}25 + 8 + 7{,}5 = 69{,}125$.
+3. 100 km a C3 skáláján 25 értékpont, súlyozva $0{,}15\cdot25 = 3{,}75$ végső pont. Egymillió forint 3,5 végső pontot ér, így 100 km $3{,}75/3{,}5 \approx 1{,}07$ millió forintot.
+4. Ha a 250 km fölötti hatótáv alig ér többet, A 600 km-es és D 450 km-es hatótávja közötti különbség értéke csökken. Mivel A a hatótávban szerzett nagy előnyt D-vel szemben, A pontszáma relatíve csökken, és D előnye nő.
+5. Az eltérő rangsor nem automatikusan számolási hiba: a két módszer más geometriai és preferenciafeltevésekre épül, és az azonos súlyszámok jelentése sem ugyanaz bennük. Mindkét számítást ellenőrizni kell a referenciaértékekkel, és ha helyesek, meg kell vizsgálni, melyik feltevés tükrözi jobban a döntéshozó preferenciáit ([-@sec-topsis]. fejezet).
+:::
+:::
+
+::: {.forras}
+- Keeney, R. L., Raiffa, H. (1976): *Decisions with Multiple Objectives* – az additív értékmodell és a preferenciális függetlenség elmélete [@keeney1976].
+- von Winterfeldt, D., Edwards, W. (1986): *Decision Analysis and Behavioral Research* – az értékfüggvények és a swing-súlyozás felvétele [@vonwinterfeldt1986].
+- Edwards, W., Barron, F. H. (1994): SMARTS and SMARTER [@edwards1994].
+- Belton, V., Stewart, T. J. (2002), 5. fejezet; Goodwin, P., Wright, G. (2014), 3. fejezet – gyakorlati bevezetés [@belton2002; @goodwin2014].
+- HM Treasury és DESNZ (2024) – a súlyozás és az érzékenységvizsgálat dokumentálása a közszférában [@hmt2024mcda].
+:::
+
+::: {.labor}
+A Döntési műhely 8. műhelyében a súlyozott értékelővel (H08) a CASE02 teljes számítását, a súlyok változtatását és a rangsorváltási küszöböket próbálhatod ki. Az E08 munkafüzet látható képletekkel ugyanezt a számítást végzi, az N08 notebook pedig Pythonban számolja végig, ábrázolja a küszöböt, és ellenőrzi, hogy a három eszköz eredménye $10^{-8}$ pontos eltérésen belül egyezik.
+:::

@@ -1,0 +1,25 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{peabra}
+\begin{document}
+\begin{tikzpicture}[every node/.append style={font=\scriptsize},
+  lep/.style={doboz=34mm, minimum height=14mm, font=\scriptsize},
+  dok/.style={font=\scriptsize\itshape, text=peKiemel!80!black, align=center, text width=30mm}]
+  \def\R{5.0}
+  \foreach \i/\t/\d [count=\k from 0] in {
+    1/{1. döntési feladat,\\rendszerhatár, érintettek}/{helyzetlap, célfa},
+    2/{2. alternatívák,\\kötelező korlátok}/{alternatívalista, szűrési tábla},
+    3/{3. kritériumok,\\adatok, preferenciák}/{kritériumszótár, adatlap},
+    4/{4. következmény- és\\értékelő modellek}/{számítási melléklet},
+    5/{5. érzékenység,\\módszerek összevetése}/{bizonytalansági jelentés},
+    6/{6. feltételes ajánlás,\\vezetői feljegyzés}/{2 oldalas feljegyzés},
+    7/{7. végrehajtás,\\követés, újranyitás}/{követési terv, napló}}{
+    \pgfmathsetmacro{\ang}{90-\k*360/7}
+    \ifnum\k=6 \def\fc{peZoldH}\else\def\fc{peHalvany}\fi
+    \node[lep, fill=\fc] (n\i) at (\ang:\R) {\t\\[1pt]{\color{peKiemel!80!black}\itshape \d}};
+  }
+  \foreach \i/\j in {1/2,2/3,3/4,4/5,5/6,6/7,7/1}{\draw[nyil, peKek] (n\i) -- (n\j);}
+  \draw[nyil, pePiros, szaggatott] (n5) to[bend left=18] node[pos=0.5, fill=white, inner sep=1pt, text=pePiros] {feltevések újra} (n3);
+  \draw[nyil, pePiros, szaggatott] (n7) to[bend left=18] node[pos=0.5, fill=white, inner sep=1pt, text=pePiros] {újranyitási feltétel teljesül} (n4);
+  \node[sotetdoboz=30mm] at (0,0) {CASE02\\feltételes ajánlás:\\D, ha \ldots};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,14 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{peabra}
+\begin{document}
+\begin{tikzpicture}
+\begin{axis}[width=96mm, height=58mm, xmode=log, xmin=70, xmax=30000, ymin=0.5, ymax=1.5, axis lines=left,
+  xlabel={mintaelemszám $N$ (log. skála)}, ylabel={D és A átlagos költségkülönbsége [M Ft]},
+  every axis label/.style={font=\footnotesize}, ticklabel style={font=\scriptsize}, grid=major, grid style={peSzurkeH}]
+  \addplot[peKek, mark=*, line width=1.2pt, error bars/.cd, y dir=both, y explicit] coordinates {
+    (100,1.121) +- (0,0.240) (300,0.890) +- (0,0.118) (1000,0.942) +- (0,0.068) (3000,0.960) +- (0,0.042) (10000,0.991) +- (0,0.023) (20000,0.998) +- (0,0.016)};
+  \addplot[peSzurke, dashed] coordinates {(70,1) (30000,1)};
+  \node[font=\scriptsize, text=peSzurke, anchor=south east] at (axis cs:28000,1.01) {elméleti érték: 1,0};
+\end{axis}
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,19 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{peabra}
+\begin{document}
+\begin{tikzpicture}[x=1mm,y=1mm, every node/.append style={font=\footnotesize}]
+  \fill[peZoldH] (0,30) rectangle (45,60); \fill[peKiemelH] (45,30) rectangle (90,60);
+  \fill[peHalvany] (0,0) rectangle (45,30); \fill[peSzurkeH] (45,0) rectangle (90,30);
+  \draw[peSotet, line width=0.8pt] (0,0) rectangle (90,60); \draw[peSotet] (45,0) -- (45,60) (0,30) -- (90,30);
+  \node[text width=40mm, align=center] at (22.5,45) {\textbf{nyílt terület}\\ismerem, és mások is ismerik};
+  \node[text width=40mm, align=center] at (67.5,45) {\textbf{vak folt}\\mások látják, én nem};
+  \node[text width=40mm, align=center] at (22.5,15) {\textbf{rejtett terület}\\ismerem, mások nem};
+  \node[text width=40mm, align=center] at (67.5,15) {\textbf{ismeretlen}\\sem én, sem mások nem ismerik};
+  \node[font=\scriptsize\bfseries, text=peKek] at (22.5,64) {én ismerem};
+  \node[font=\scriptsize\bfseries, text=peKek] at (67.5,64) {én nem ismerem};
+  \node[font=\scriptsize\bfseries, text=peKek, rotate=90] at (-4,45) {mások ismerik};
+  \node[font=\scriptsize\bfseries, text=peKek, rotate=90] at (-4,15) {mások nem ismerik};
+  \draw[nyil, draw=peKiemel] (60,52) -- (52,52) node[midway, above, font=\scriptsize, text=peKiemel] {visszajelzés};
+  \draw[nyil, draw=peZold] (30,22) -- (30,36) node[midway, right, font=\scriptsize, text=peZold] {megosztás};
+\end{tikzpicture}
+\end{document}

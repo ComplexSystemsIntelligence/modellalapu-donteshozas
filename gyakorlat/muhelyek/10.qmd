@@ -1,0 +1,68 @@
+# TOPSIS-geometria {#sec-muhely-10}
+
+::: {.cel}
+A műhely végére képes leszel
+
+- a TOPSIS lépéseit (normalizálás, súlyozás, ideálok, távolságok, közelség) elvégezni;
+- a TOPSIS és az additív modell eltérő rangsorát értelmezni;
+- a rangsorfordulás jelenségét felismerni.
+:::
+
+**Háttér:** [10. fejezet – TOPSIS és az ideális megoldás közelsége](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/kezikonyv/fejezetek/10-topsis.html). A műhely a fejezet kártyáihoz tartozó interaktív nézeteket, a munkafüzetet, a notebookot és a feladatokat fogja össze.
+
+## Az alkalmazás {.unnumbered}
+
+::: {.content-visible when-format="html"}
+```{=html}
+<iframe class="alkalmazas" src="../alkalmazasok/h10-topsis.html" title="TOPSIS-geometria" loading="lazy" style="width:100%;height:1150px;border:1px solid #d8dee6;border-radius:4px"></iframe>
+```
+:::
+
+[Az alkalmazás megnyitása külön lapon](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h10-topsis.html). A nézetek közvetlenül is elérhetők:
+
+- [K06 – Ideálpont és közelség](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h10-topsis.html#K06)
+
+Minden nézet ugyanazt az ívet követi: előbb rögzíted a tippedet, aztán kísérletezel, végül egy mondatban leírod, melyik feltevésen múlik a következtetés. A bevitt adatok csak a saját böngésződben maradnak.
+
+## Feladatok {.unnumbered}
+
+1. Tippeld meg az utolsó helyet, majd ellenőrizd a **K06** nézetben (D > C > B > A).
+2. Állítsd a súlyokat úgy, hogy a TOPSIS és az additív rangsor megegyezzen. Mit tanulsz ebből a két módszer feltevéseiről?
+3. Válassz kritériumpárt a kétdimenziós képhez, és magyarázd meg, miért kerül C a TOPSIS-ban A elé.
+4. Az **E10** munkafüzetben és az **N10** notebookban számold újra a közelségeket, és add hozzá a kézikönyv dominált F jelöltjét: mi történik a sorrenddel?
+
+## Munkafüzet és notebook {.unnumbered}
+
+- **E10.xlsx** – [letöltés](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/munkafuzetek/E10.xlsx). Makró nélküli Excel-munkafüzet látható képletekkel; az *Ellenőrzés* lap a kézikönyv referenciaértékeivel veti össze az eredményt.
+- **N10.ipynb** – [megnyitás Google Colabban](https://colab.research.google.com/github/ComplexSystemsIntelligence/modellalapu-donteshozas/blob/main/gyakorlat/notebookok/N10.ipynb). A notebook a tárolóból tölti be az adatokat, és az utolsó cellája ellenőrzi a kézikönyv számait.
+
+## Mintapromptok {.unnumbered}
+
+A mintapromptok általános nyelvi modellekkel használhatók. A válasz számait mindig vesd össze az alkalmazás, a munkafüzet vagy a notebook eredményével, és a ténybeli állításokat kösd forráshoz (lásd a kézikönyv 27. fejezetét).
+
+::: {.prompt title="1. mintaprompt"}
+Ellenőrizd az alábbi TOPSIS-számítás lépéseit [táblázat]: a vektornormalizálást, a súlyozást, az ideális és az anti-ideális pontot a kritériumok iránya szerint, és a közelséget. Jelöld, ha valamelyik lépésben hiba van.
+:::
+
+::: {.prompt title="2. mintaprompt"}
+Két módszer eltérő rangsort ad ugyanarra az adatra [eredmények]. Magyarázd el a különbséget a módszerek feltevéseivel (kompenzáció, normalizálás, referencia), és ne mondd meg, melyik a „helyes”.
+:::
+
+## Ellenőrző szempontok {.unnumbered}
+
+- A költségkritérium ideálja a legkisebb érték.
+- A normalizálás és a súlyozás egyszer történik.
+- A rangsorok eltérése a feltevésekkel van magyarázva.
+- A rangsorfordulás példája reprodukált.
+
+::: {.onell}
+1. Miért függ a TOPSIS eredménye a többi jelölttől?
+2. Mi a relatív közelség?
+3. Miért lehet a TOPSIS-ban más a sorrend, mint az additív modellben?
+
+::: {.megoldas}
+1. Mert a normalizálás és az ideálpontok az adott jelölthalmazból számolódnak; egy jelölt hozzáadása vagy elvétele mindkettőt megváltoztathatja.
+2. Az anti-ideálistól mért távolság osztva a két távolság összegével; 1 az ideális pontban, 0 az anti-ideálisban.
+3. Mert más a normalizálás (vektor vs. horgonyos értékfüggvény), és a TOPSIS geometriai távolsággal, nem súlyozott összeggel aggregál.
+:::
+:::

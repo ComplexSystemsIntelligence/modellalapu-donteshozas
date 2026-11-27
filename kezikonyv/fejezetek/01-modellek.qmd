@@ -1,0 +1,217 @@
+# Miért és hogyan gondolkodunk modellekkel? {#sec-modellek}
+
+![](../abrak/gen/terkep-01.svg){width=100%}
+
+::: {.kartya kartya="F01" title="Ugyanaz a lista, másik választás" demo="h01-nezopontok#F01"}
+Két kolléga ugyanabból a laptoplistából választ: egyikük az árat, a másik az egész napos használatot nézi. Ugyanazt a táblázatot látják, mégis más az első választásuk.
+
+**A lényeg:** A választás attól is függ, melyik célhoz és használati helyzethez keresünk megfelelő megoldást.
+
+**Kérdés:** Melyik két különböző nézőpontból vizsgálnád meg a saját választásodat?
+:::
+
+Minden döntés mögött ott van valamilyen modell, akkor is, ha nem írjuk le. Amikor egy ajánlatot drágának tartunk, egy belső viszonyítási pontot használunk; amikor egy útvonalat gyorsabbnak gondolunk, a tapasztalatainkból becsülünk; amikor egy projektet fontosnak nevezünk, egy hallgatólagos értékrendet alkalmazunk. A modellalapú döntéshozatal ezeket a rejtett modelleket láthatóvá, ellenőrizhetővé és összehasonlíthatóvá teszi. Ez a fejezet a könyv kiindulópontja: tisztázza, mit nevezünk modellnek, mire használhatjuk, és miért érdemes ugyanazt a helyzetet több modellel is megvizsgálni.
+
+::: {.cel}
+A fejezet végére képes leszel
+
+- megnevezni egy modell célját és azt a kérdést, amelyre választ ad;
+- megnevezni legalább két tényezőt, amelyet egy adott modell szándékosan elhagy;
+- összehasonlítani két modellnézőpontot ugyanazon döntési helyzetben, és megmagyarázni, miért vezetnek eltérő javaslatra;
+- elkülöníteni egy döntés minőségét a véletlenül jó vagy rossz kimeneteltől;
+- modellhasználati naplót vezetni: kérdés, modell, feltevés, eredmény, ellenőrzés, változtatási feltétel.
+:::
+
+A fejezet öt lépésben halad. Először a modell fogalmát és a modellek szerepeit tisztázzuk, mert a könyv minden későbbi eszközénél meg kell tudnunk mondani, milyen tudásállítást tesz. Ezután egyetlen hétköznapi döntést három nézőpontból vizsgálunk meg, hogy lássuk, mit nyerünk és mit veszítünk egy-egy egyszerűsítéssel. A harmadik lépés a modellek négy alkotóelemét (feltevés, mechanizmus, adat, preferencia) választja szét. A negyedik a döntési folyamatot és a döntési naplót mutatja be. A fejezet végén a modellekbe vetett bizalom határairól és a könyv használatáról lesz szó.
+
+## Modell, valóság, egyszerűsítés és cél {#sec-modell-fogalma}
+
+::: {.fogalom title="Modell"}
+A **modell** a valóság egy részének céltudatosan egyszerűsített, kifejezett leírása, amely lehetővé teszi, hogy egy kérdésről a valóság közvetlen kipróbálása nélkül gondolkodjunk, számoljunk vagy érveljünk. A modell lehet szöveges keret, ábra, táblázat, egyenletrendszer vagy számítógépes program.
+:::
+
+A meghatározás három eleme egyformán fontos. Az **egyszerűsítés** nem hiba, hanem a modell lényege: egy térkép azért használható, mert nem mutat meg minden fát. A **cél** dönti el, mit szabad elhagyni: a turistatérkép a szintvonalakat, az úthálózati térkép a forgalmi rendet tartja meg. A **kifejezettség** pedig azt jelenti, hogy a modellt mások is megvizsgálhatják, kipróbálhatják és vitathatják, szemben a fejünkben lévő, kimondatlan elképzelésekkel.
+
+George Box gyakran idézett megjegyzése szerint minden modell téves, de némelyik hasznos [@box1976]. A mondat második fele a fontosabb: egy modellt nem az igazsága, hanem a célhoz mért **használhatósága** alapján ítélünk meg. Egy egyszerű súlyozott pontozás lehet teljesen megfelelő egy irodabútor kiválasztásához, és lehet súlyosan félrevezető egy kórházi beruházás rangsorolásához, ha a kötelező biztonsági feltételeket nem kezeli külön ([-@sec-kriteriumok]. fejezet).
+
+Scott Page a modellek felhasználási módjait hét igével foglalja össze: a modellek segítenek **érvelni**, **magyarázni**, **tervezni**, **kommunikálni**, **cselekedni**, **előre jelezni** és **feltárni** [@page2018]. A döntéshozatalban mind a hét szerep előfordul, de nem ugyanazzal a modellel. Ami jól magyaráz egy mechanizmust, nem feltétlenül jelez jól előre, és ami jól előre jelez, nem feltétlenül mondja meg, mit tegyünk.
+
+## Mit adhat egy modell a döntéshez? {#sec-modellszerepek}
+
+A könyv minden eszköznél megnevezi annak szerepét és tudásállításának jellegét ([-@fig-modelltipusok]. ábra). Hat típust különböztetünk meg; egy konkrét eszköz több típus elemeit is hordozhatja.
+
+![A modellek hat szerepe a döntéstámogatásban. Balról jobbra haladva egyre több a formális feltevés és az ellenőrizhető számítás; minden típusnál más az, amit a használat előtt tisztázni kell.](../abrak/gen/f01-modelltipusok.svg){#fig-modelltipusok width=100%}
+
+| Típus | Mit ad? | Kötelező tisztázás | Példa a könyvben |
+|:--|:--|:--|:--|
+| Gondolkodási vagy reflektív keret | kérdéseket, elrendezést, megbeszélési struktúrát | a kitöltés és az önértékelés korlátai | Eisenhower-mátrix, Johari-ablak |
+| Leíró viselkedési modell | hipotézist arról, hogyan döntenek az emberek | milyen megfigyelés támasztja alá, milyen körben érvényes | keretezési hatás, elsüllyedt költség |
+| Magyarázó vagy dinamikai modell | mechanizmust és feltételes következményt | egyenletek, szabályok, kezdeti feltételek | készletmodell, terjedési modell |
+| Előrejelző modell | becsült jövőbeli vagy ismeretlen értéket | teszthiba, kalibráció, alkalmazási tartomány | regresszió, közös előrejelzés |
+| Preferencia- vagy döntési modell | összehasonlítást egy megadott értékrend szerint | skálák, súlyok, átváltások, kompenzálhatóság | additív értékmodell, AHP, döntési fa |
+| Optimalizálási vagy intézménytervezési modell | választást korlátok mellett vagy szabályrendszert | megengedett megoldások, célfüggvény, ösztönzők | portfólióválasztás, aukció |
+
+: A modellek szerepei és a használatuk előtt tisztázandó kérdések {#tbl-modelltipusok}
+
+A típus megnevezése azért fontos, mert eltérő bizonyítékot kíván. Egy reflektív keret akkor jó, ha segít jobb kérdéseket feltenni; nem kell, és nem is lehet „igaznak” lennie. Egy előrejelző modellt viszont a korábban nem látott adatokon elért hibája alapján ítélünk meg ([-@sec-adatok-oksag]. fejezet). Egy preferenciamodell nem a világot írja le, hanem azt, amit a döntéshozó fontosnak tart; az eredménye ezért csak annyira érvényes, amennyire a súlyok és az értékfüggvények a döntéshozó valódi átváltásait tükrözik ([-@sec-ertekfuggvenyek]. fejezet).
+
+::: {.hiba title="A népszerűség nem bizonyíték"}
+Egy keret attól, hogy sokan ismerik és szívesen használják, még nem igazolt. A Maslow-piramis, a helyzetfüggő vezetés vagy a portfóliómátrixok tárgyalásakor ezért a könyv mindig külön megvizsgálja, mit állít a keret, és milyen kutatási eredmények szólnak mellette vagy ellene ([-@sec-csapat]. fejezet, [-@sec-strategia]. fejezet). Ugyanez fordítva is igaz: egy pontos számítás eredménye sem erősebb a mögötte álló feltevéseknél.
+:::
+
+## Egy döntés több nézőpontból {#sec-tobb-nezopont}
+
+Nézzük meg az első futó esetet. A részletes adatokat a [-@sec-esetek]. függelék tartalmazza; most csak annyit használunk, amennyi a nézőpontok összevetéséhez kell.
+
+::: {.eset eset="1" title="CASE01 – Laptop tanuláshoz és munkához"}
+Egy dolgozó hallgató öt laptop közül választ (L1–L5). Ismeri a vételárat, a tömeget, az akkumulátoros üzemidőt, egy összevont teljesítménypontszámot és a gyártói szerviz hosszát. Három kérdést tehet fel: melyik a legolcsóbb, melyik bírja ki egy teljes egyetemi és munkanapot, és melyikkel jár a legkevesebb kiadással a következő négy évben. Az adatok szintetikusak, a cél a módszer bemutatása.
+:::
+
+A három kérdéshez három modell tartozik ([-@fig-harom-nezopont]. ábra):
+
+1. **Költségnézőpont.** A modell egyetlen változót néz: a vételárat. Az eredmény L2 (220 ezer Ft).
+2. **Használati nézőpont.** Két kötelező feltételt szab: legalább 10 óra üzemidő és legfeljebb 1,5 kg tömeg. A feltételeknek L1, L3 és L5 felel meg, közülük a leghosszabb üzemidejű L3 (18 óra, 1,4 kg).
+3. **Jövőbeli nézőpont.** Négyéves várható költséget becsül: a vételárhoz hozzáadja a rövid üzemidő miatt szükséges második akkumulátor és töltő árát (40 ezer Ft, ha az üzemidő 10 óra alatti), a négy évből hiányzó szervizévek kiterjesztett garanciáját (évi 30 ezer Ft), és a gyenge teljesítmény miatti idő előtti csere várható költségét (50% esély egy 250 ezer forintos cserére, ha a teljesítménypont 70 alatti). Ezzel L5 a legkedvezőbb (290 ezer Ft), L2 a második (320 ezer Ft), L3 és L4 egyaránt 440, L1 pedig 445 ezer Ft.
+
+![Ugyanaz a döntési helyzet három modellnézőpontból. Mindhárom modell helyesen számol, de más kérdésre válaszol, és mást hagy el. A szürke dobozok mutatják az elhagyott szempontokat.](../abrak/gen/f01-harom-nezopont.svg){#fig-harom-nezopont width=100%}
+
+A három modell három különböző választást ad, pedig egyik sem számol rosszul. A különbség a kérdésben és az elhagyott tényezőkben van. A költségnézőpont nem látja, hogy L2 rövid üzemideje miatt pótakkumulátorra lesz szükség. A használati nézőpont nem látja, hogy L3 a legdrágább. A jövőbeli nézőpont feltevései (a csere 50%-os esélye, az évi garanciadíj) szemléltető becslések; ha a valódi esély 20%, akkor L1 négyéves költsége 370 ezer forintra csökken, és a sorrend megváltozik. A három modell együtt mégis többet mond bármelyiknél külön: L5 az egyetlen, amely mindhárom nézőpontból a jobbak közé tartozik, és ezzel jó jelöltje egy megalapozott választásnak.
+
+Page ezt a jelenséget a **sokmodellű gondolkodás** előnyének nevezi: ha több, egymástól eltérő feltevésekre épülő modell ugyanarra a következtetésre jut, a következtetés erősebb, ha pedig eltérnek, az eltérés megmutatja, melyik feltevést kell tisztázni [@page2018]. A [-@sec-tanulas]. fejezetben ezt az állítást pontosan is megfogalmazzuk; ott látni fogjuk, hogy a modellek közötti egyetértés csak akkor erősít, ha a modellek tévedései nem ugyanabból a forrásból erednek.
+
+::: {.demo app="h01-nezopontok" nezet="F01" magassag="1020" title="Próbáld ki: nézőpontváltás a laptopválasztásban"}
+Előbb tippeld meg, melyik gépet választanád. Ezután válts a három nézőpont között, és változtasd meg a jövőbeli nézőpont két feltevését (a csere esélyét és a garancia évi díját). Figyeld meg, melyik feltevésnél változik meg a választás, és melyik szempontot hagyja el az éppen aktív modell.
+:::
+
+::: {.kitekintes title="Átviteli példa: kapacitásbővítés egy szolgáltatásban"}
+Egy ügyfélszolgálat vezetője azt mérlegeli, felvegyen-e két új munkatársat. A rövid távú költségmodell szerint a bővítés drága. A torlódási modell szerint viszont a várakozási idő a kihasználtság közeledtével nem lineárisan, hanem egyre meredekebben nő ([-@sec-idobeli-kovetkezmenyek]. fejezet), így néhány százalékpontnyi többletkapacitás nagyon sok várakozást takaríthat meg. A két modell nem mond ellent egymásnak: más kérdésre felel. A döntéshez mindkettőre szükség van, és a vezetőnek ki kell mondania, mennyi várakozási időt ér meg neki egy forint.
+:::
+
+## Feltevés, mechanizmus, adat és preferencia {#sec-modell-osszetevoi}
+
+Egy döntéstámogató modell négy, egymástól jól elválasztható összetevőből áll. A szétválasztás azért hasznos, mert vitás helyzetben megmutatja, *miben* nem értünk egyet.
+
+- **Feltevések.** Mit tekintünk adottnak, és mit hagyunk el? A laptopesetben ilyen feltevés, hogy négy év a használati idő, és hogy a teljesítménypont előre jelzi az idő előtti cserét.
+- **Mechanizmus.** Hogyan kapcsolódnak egymáshoz a változók? A négyéves költségmodellben a mechanizmus egy egyszerű összeadás; egy készletmodellben a beérkezés és a teljesítés különbsége; egy terjedési modellben a kapcsolatokon keresztüli fertőződés.
+- **Adatok.** Milyen számértékeket helyettesítünk be, honnan származnak, mennyire megbízhatók? A könyvben az adatoknál mindig jelöljük, hogy mért, becsült, szakértői ítéleten alapuló vagy szintetikus értékről van-e szó ([-@sec-esetek]. függelék).
+- **Preferenciák.** Mit tartunk jobbnak, és mennyivel? A preferencia nem az adatból következik, hanem a döntéshozó értékrendjéből. Két ember ugyanazokból az adatokból jogosan juthat eltérő választásra, ha másképp értékeli a kisebb tömeget a magasabb árhoz képest.
+
+A legtöbb döntési vita valójában ezek közül egyetlen összetevőről szól, csak a résztvevők ezt nem mondják ki. A pénzügyi és a műszaki vezető ugyanazt a beruházást vitatja, de az egyik az adatok (a becsült megtakarítás) megbízhatóságában kételkedik, a másik a preferenciákban (mennyit ér a kisebb kiesés) gondolkodik másképp. Ha a vitát összetevőnként folytatják, gyorsabban kiderül, hol van szükség új adatra, és hol egy kimondott értékválasztásra. A [-@sec-csapat]. fejezet ezt a szétválasztást a csoportos megbeszélés eszközeként is bemutatja.
+
+## A döntési folyamat és a döntési napló {#sec-dontesi-naplo}
+
+A könyv minden fejezete egy visszatérő folyamat valamelyik lépéséhez kapcsolódik: helyzet, döntési kérdés, célok és érintettek, alternatívák, következménymodell, preferenciák, összehasonlítás, bizonytalanság és érzékenység, döntési javaslat, követés és tanulás. A fejezetek elején álló kis térkép mutatja, hol tartunk. A lépések nem szigorúan egymás utániak; egy érzékenységvizsgálat után például gyakran vissza kell térni a kritériumokhoz vagy az alternatívákhoz. A folyamat hasonló a döntéselemzés klasszikus leírásaihoz [@raiffa1968; @clemen2014] és a gyakorlati útmutatók PrOACT-szerkezetéhez (problem, objectives, alternatives, consequences, trade-offs) [@hammond1999].
+
+::: {.fogalom title="Döntésminőség és kimenetel"}
+A **döntés minősége** azon múlik, hogy a döntés pillanatában rendelkezésre álló információt, alternatívákat és értékeket mennyire jól használtuk fel. A **kimenetel** az, ami utána ténylegesen történt. Bizonytalan helyzetben egy jó döntés is vezethet rossz kimenetelhez, és egy rossz döntés is szerencsésen végződhet [@howard1988; @spetzler2016].
+:::
+
+A két fogalom összekeverése a döntéshozatal egyik leggyakoribb hibája, és a [-@sec-itelet]. fejezetben látni fogjuk, milyen torzításokhoz vezet. Aki a döntéseit kizárólag a kimenetelük alapján ítéli meg, az a szerencsét képességnek, a balszerencsét hibának tulajdonítja, és nem tanul a valódi hibáiból. A védekezés legegyszerűbb eszköze a **döntési napló**: a döntés pillanatában leírjuk, mit tudunk, mit feltételezünk, mit várunk, és mi változtatná meg a véleményünket ([-@fig-modellnaplo]. ábra).
+
+![A modellhasználati napló hat eleme. A változtatási feltétel előre rögzíti, milyen új információ esetén kell a javaslatot újragondolni.](../abrak/gen/f01-modellnaplo.svg){#fig-modellnaplo width=96%}
+
+A napló hat rovata egy-egy kérdés. *Mi a kérdés?* (Pontosan, a döntéshozóval és az időhorizonttal együtt.) *Milyen modellt használok, és milyen nézőpontból?* *Mit feltételezek?* *Mi az eredmény?* *Hogyan ellenőriztem?* (Kézi számítással, másik eszközzel, szélső esettel.) *Mi forgatná meg a javaslatot?* Az utolsó rovat a legértékesebb: ha előre leírjuk, hogy „ha a csere esélye 30% alá esik, L1 is versenyképes”, akkor később nem kell utólagos magyarázatot gyártanunk. A [-@sec-integralt-muhely]. fejezet integrált projektje is ezt a naplót bővíti teljes döntési feljegyzéssé.
+
+## Mennyire bízhatunk a modellekben? {#sec-modellekbe-vetett-hit}
+
+### A modellekbe vetett hit határai {#sec-modellek-modellje}
+
+::: {.kartya kartya="D17" title="Mennyire hiszel egy bevált táblázatnak?" demo="h01-nezopontok#D17"}
+A keresleti előrejelző táblázat három éve pontosan működik, ezért idén is erre épül a költségvetés. Senki sem kérdezi meg, milyen feltevés miatt volt eddig pontos.
+
+**A lényeg:** Egy modell megbízhatósága addig tart, ameddig a feltevései érvényesek.
+
+**Kérdés:** Melyik feltevés megváltozása tenné érvénytelenné a saját kedvenc táblázatodat?
+:::
+
+A *The Decision Book* egyik záró esszéje arra figyelmeztet, hogy a modellek könnyen önálló tekintélyre tesznek szert: amit egy ábra vagy egy szám mutat, azt hajlamosak vagyunk a valóságnak tekinteni [@krogerus2011]. A gondolat a döntéstámogatásban konkrét formát ölt. Egy modell három okból veszítheti el az érvényességét: megváltozik a környezet (a kereslet szerkezete, a technológia, a szabályozás), megváltozik a kérdés (például a költségminimalizálás helyett a szolgáltatás biztonsága lesz a fő cél), vagy kiderül, hogy egy eddig elhanyagolt tényező mégis számít.
+
+A védekezés nem a modellek elvetése, hanem a feltevések kifejezett nyilvántartása. Minden fontos feltevés mellé érdemes odaírni, milyen megfigyelés jelezné, hogy már nem érvényes. A [-@sec-mely-bizonytalansag]. fejezetben ezt adaptív döntési tervként, jelzőszámokkal és felülvizsgálati küszöbökkel fogalmazzuk meg.
+
+::: {.demo app="h01-nezopontok" nezet="D17" magassag="900" title="Próbáld ki: mi marad, ha egy feltevés elesik?"}
+Egy egyszerű keresleti modell három feltevésre épül. Kapcsold ki egyenként a feltevéseket, és figyeld meg, melyik következtetés marad érvényben, és melyik esik el.
+:::
+
+### Mennyi tudásba érdemes befektetni? {#sec-tudasterkep}
+
+::: {.kartya kartya="D29" title="Melyik módszert tanulnád meg először?" demo="h01-nezopontok#D29"}
+Egy kolléga három új módszert szeretne elsajátítani a félév során. Az egyiket egy délután alatt meg lehet tanulni, és havonta hasznos. A másik hónapokig tart, és ritkán van rá szükség.
+
+**A lényeg:** A tanulásra fordított idő is döntés: a várható hasznot és a ráfordítást együtt kell mérlegelni.
+
+**Kérdés:** Melyik módszert tennéd a saját munkádban a „gyors haszon” mezőbe?
+:::
+
+A könyv sok modellt mutat be, de nem mindegyiket kell mindenkinek mélyen ismernie. A *The Decision Book* egy szemléltető mátrixot javasol arra, hogy a tudás hasznosságát és az elsajátítás nehézségét együtt vizsgáljuk [@krogerus2011]. A [-@fig-tudasterkep]. ábra ezt a gondolatot a könyv módszereire alkalmazza. A bal felső mező a gyors haszon: a várható érték vagy a súlyozott összeg kevés idő alatt megtanulható, és szinte minden döntésnél jól jön. A jobb felső mező tudatos befektetés: az érzékenységvizsgálat vagy a Bayes-frissítés több munkát kíván, de sokféle helyzetben megtérül. Az alsó sorba kerülő módszereket gyakran elég felismerni, és csak akkor kell mélyebben megtanulni, ha a feladat valóban megkívánja.
+
+![Szemléltető tudástérkép a könyv néhány módszeréről. A pozíció az olvasó döntési helyzetétől és előismereteitől függ; a térkép a saját tanulási tervünk kiindulópontja, nem általános rangsor.](../abrak/gen/f01-tudasterkep.svg){#fig-tudasterkep width=88%}
+
+A térkép nem kompetenciaháló, és nem mér semmit: egy beszélgetés kiindulópontja arról, mire érdemes időt fordítani. A pozíciók személyesek. Egy logisztikai elemzőnek a Monte Carlo-szimuláció a gyors haszon mezőbe kerülhet, egy humánerőforrás-szakembernek a tudatos befektetésbe vagy éppen az alsó sorba.
+
+::: {.demo app="h01-nezopontok" nezet="D29" magassag="860" title="Próbáld ki: saját tudástérkép"}
+Helyezd el a felsorolt módszereket a két tengelyen a saját munkád alapján. Az alkalmazás megmutatja, melyik mezőbe kerültek, és javaslatot tesz a következő lépésre.
+:::
+
+### Ugyanaz a probléma, három reprezentáció {#sec-kovetkezo-modell}
+
+::: {.kartya kartya="D52" title="Táblázat, hálózat vagy adatsor?" demo="h01-nezopontok#D52"}
+A projektek rendszeresen késnek. A feladatlistában minden csapat túlterheltnek látszik. Ha felrajzolod, ki kitől vár eredményt, egyetlen csapat válik szűk keresztmetszetté. A heti adatsorban pedig egy visszatérő minta is felsejlik.
+
+**A lényeg:** Minden reprezentáció mást tesz láthatóvá, és mást rejt el.
+
+**Kérdés:** Melyik nézetben keresnéd először a késések okát?
+:::
+
+A *The Decision Book* záró esszéje a hálózatos gondolkodás és az adatvezérelt megközelítések felé mutat [@krogerus2011]. A gondolat a könyv szerkezetében is megjelenik: ugyanazt a helyzetet leírhatjuk táblázattal (alternatívák és kritériumok, [-@sec-kriteriumok]. fejezet), hálózattal (szereplők és kapcsolataik, [-@sec-halozatok]. fejezet) vagy idősorral (állapotok és változások, [-@sec-adatok-oksag]. fejezet). A táblázat a szempontok összevetésére jó, de elrejti a függőségeket. A hálózat a kapcsolatokat és a szűk keresztmetszeteket mutatja meg, de nem mondja meg, mennyit ér egy-egy javulás. Az idősor a változásokat és a mintázatokat teszi láthatóvá, de a mechanizmusról önmagában nem sokat árul el.
+
+::: {.demo app="h01-nezopontok" nezet="D52" magassag="900" title="Próbáld ki: nézetváltás"}
+Ugyanazt a késési problémát válaszd táblázatos, hálózati vagy idősoros nézetben. Mindegyik nézet alatt megjelenik, mit mutat meg és mit hagy el.
+:::
+
+## A könyv és a digitális műhelyek használata {#sec-konyv-hasznalata}
+
+A könyv három, együtt használható olvasási réteget kínál. A **megértés** rétege minden olvasónak szól: a rövid nyitókártya, a közérthető magyarázat, a fogalmi ábra és a böngészőben futó kipróbálás együtt egy 5–8 perces tanulási egységet ad. Az **alkalmazás** rétege kidolgozott számításokat, Excel-munkafüzeteket és döntési feljegyzéseket tartalmaz. Az **elemzés** rétege képleteket, levezetéseket, Python-notebookokat és modellösszehasonlítást kínál. A három réteg ugyanazt a döntési kérdést követi, így a képletek kihagyása után is követhető a gondolatmenet.
+
+Minden önálló téma ugyanazt az ívet járja be. A **nyitókártya** egy apró helyzettel, egyetlen felismeréssel és egy személyes kérdéssel indít. A **koncepció** és az **ábra** a modell lényegét és a legfontosabb feltevését mutatja meg. A **„Próbáld ki”** doboz a kártya kérdését egy interaktív demóban teszi vizsgálhatóvá: előbb tippelsz, aztán változtatsz, és megfigyeled a következményt. A **formalizálás** a pontos jelöléseket és a kis, kézzel követhető számítást adja. Végül a **Döntési műhely** kötet az Excel-munkafüzetekhez, a Colab-notebookokhoz és a mintapromptokhoz vezet. A kártyák a [kártyalapozóban](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/kartyak.html) egymás után is lapozhatók.
+
+A [-@sec-modelltar]. függelék modelltára a *The Decision Book* modelljeit és a könyv kiegészítő módszercsaládjait kereshető formában gyűjti össze. Gyakorló szakemberként onnan is érdemes indulni: minden tételnél megtalálod a kártya címét, azt a szakaszt, ahol részletesen tárgyaljuk, és a hozzá tartozó interaktív nézetet; a modell szerepét és bizonyítéki státuszát az adott szakasz tárgyalja.
+
+::: {.hiba title="A precíz képlet hamis biztonságot adhat"}
+Egy pontatlan feltevés pontos képletbe helyettesítve pontatlan eredményt ad, csak éppen sok tizedesjeggyel. A laptopesetben a négyéves költség egy ezer forintra kerekített szám, de a mögötte álló csereesély egy durva becslés. Ezért a könyvben az eredmények mellett mindig megadjuk, melyik feltevés megváltozása forgatná meg a következtetést. A tizedesjegyek száma soha ne sugalljon nagyobb biztonságot, mint amennyit a leggyengébb bemenet indokol.
+:::
+
+::: {.osszefoglalo}
+- A modell a valóság céltudatosan egyszerűsített, kifejezett leírása; az egyszerűsítés a lényege, a célhoz mért használhatóság a mércéje.
+- A modellek hat szerepet tölthetnek be (reflektív keret, leíró, magyarázó-dinamikai, előrejelző, preferencia- és döntési, optimalizálási-intézménytervezési); mindegyik más bizonyítékot kíván.
+- Ugyanaz a döntési helyzet több modellnézőpontból eltérő javaslatot adhat, mert a modellek más kérdésre felelnek, és mást hagynak el; az eltérés a tisztázandó feltevésekre mutat.
+- A döntéstámogató modell négy összetevője a feltevés, a mechanizmus, az adat és a preferencia; a viták többsége ezek közül egyetlen összetevőről szól.
+- A döntés minőségét el kell választani a kimeneteltől; a döntési napló előre rögzíti a kérdést, a modellt, a feltevéseket, az eredményt, az ellenőrzést és a változtatási feltételt.
+- A modellekbe vetett bizalom addig tart, ameddig a feltevéseik érvényesek; a feltevéseket ezért jelzőszámokkal érdemes követni.
+:::
+
+::: {.onell}
+1. Mi a különbség egy reflektív keret és egy előrejelző modell bizonyítékigénye között?
+2. Miért nem mondható, hogy a laptopeset három nézőpontja közül kettő „rosszul számol”?
+3. A jövőbeli nézőpontban a csere esélye 50% helyett 20%. Számold ki L1 négyéves költségét, és add meg az új sorrend első két helyét!
+4. Egy kolléga azt mondja: „Tavaly ugyanezzel a módszerrel döntöttünk, és bejött, tehát a módszer jó.” Mit vetnél ellen?
+5. Egy beruházási vitában az egyik fél szerint a megtakarítás túlbecsült, a másik szerint a kisebb kiesés nem ér ennyit. A modell melyik összetevőjéről szól az egyik, és melyikről a másik ellenvetés?
+
+::: {.megoldas}
+1. A reflektív keret attól jó, hogy segít jobb kérdéseket feltenni és a megbeszélést szervezni; nem tesz ellenőrizhető állítást a világról, ezért „igazsága” nem vizsgálható. Az előrejelző modell számszerű állítást tesz egy ismeretlen értékről, ezért a korábban nem látott adatokon mért hibájával, kalibrációjával és alkalmazási tartományával kell igazolni.
+2. Mert mindhárom modell helyesen alkalmazza a saját szabályát; a különbség a feltett kérdésben (vételár, egész napos használat, négyéves költség) és az elhagyott tényezőkben van.
+3. L1: $290 + 0 + 30 + 0{,}2\cdot250 = 370$ ezer Ft. A sorrend eleje: L5 (290), L2 (320), majd L1 (370). L5 és L2 helye nem változik, mert az ő teljesítménypontjuk 70 vagy afölötti, így a csereesély nem érinti őket.
+4. Egyetlen kedvező kimenetel nem bizonyítja a döntés vagy a módszer minőségét: lehetett szerencse is. Meg kell vizsgálni, hogy a döntés idején a módszer feltevései érvényesek voltak-e, és hogy ma is azok-e. Hasznos lenne a korábbi döntési napló is, ha volt.
+5. Az első az adatokról szól (a becsült megtakarítás megbízhatósága), a második a preferenciákról (a kiesés csökkentésének értéke a költséghez képest).
+:::
+:::
+
+::: {.forras}
+- Page, S. E. (2018): *The Model Thinker.* Basic Books – a modellek hét felhasználási módja és a sokmodellű gondolkodás [@page2018].
+- Clemen, R. T., Reilly, T. (2014): *Making Hard Decisions with DecisionTools*, 1. fejezet – a döntéselemzés folyamata [@clemen2014].
+- Howard, R. A. (1988): Decision analysis: practice and promise – a döntésminőség és a kimenetel különbsége [@howard1988].
+- Hammond, J. S., Keeney, R. L., Raiffa, H. (1999): *Smart Choices* – a PrOACT-szerkezet gyakorlati bemutatása [@hammond1999].
+:::
+
+::: {.labor}
+A Döntési műhely 1. műhelyében a nézőpontváltó alkalmazással (H01) a laptopeset három modelljét és a feltevések változtatását próbálhatod ki, és elkészítheted az első modellhasználati naplódat egy saját döntésedről. Ehhez a fejezethez nem tartozik munkafüzet vagy notebook: a cél a fogalmi alapok rögzítése.
+:::

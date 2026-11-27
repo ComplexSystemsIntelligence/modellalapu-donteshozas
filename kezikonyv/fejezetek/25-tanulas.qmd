@@ -1,0 +1,186 @@
+# Tanulás, közös előrejelzés és többmodellű gondolkodás {#sec-tanulas}
+
+![](../abrak/gen/terkep-25.svg){width=100%}
+
+::: {.kartya kartya="F25" title="Több becslésből jobb előrejelzés születik?" demo="h25-tanulas#K22"}
+Három tapasztalt munkatárs eltérően becsüli a másnapi ügyfélszámot. A csoportátlag néha jobb, máskor mindenki ugyanabba az irányba téved.
+
+**A lényeg:** Az átlagolás eredménye az egyéni hibák nagyságától és attól is függ, hogyan különböznek a becslések.
+
+**Kérdés:** Mikor kérnél egymástól független becslést, és mikor szerveznél közös megbeszélést?
+:::
+
+A döntéshozó nemcsak dönt, hanem tanul is: a tapasztalatból, mások sikeréből, saját hibáiból és mások becsléseiből. Ez a fejezet a tanulás néhány formális modelljét mutatja be. A **replikátordinamika** azt írja le, hogyan terjednek a sikeres szabályok utánzással. A **felfedezés és kiaknázás** dilemmája és a **kéthurkú tanulás** a szervezeti tanulás két kulcskérdése. A **diverzitás-azonosság** pontosan megmondja, mikor jobb a csoport becslése az egyénekénél. Végül a többmodellű gondolkodás azt a fejezeteken átívelő tanulságot fogalmazza meg, hogy egyetlen modell helyett gyakran modellek sokasága ad megbízhatóbb képet [@page2018].
+
+::: {.cel}
+A fejezet végére képes leszel
+
+- kiszámítani egy replikátorlépést, és értelmezni a diszkrét kiválasztási azonosságot;
+- megmagyarázni, miért nem jelenhet meg utánzással egy kezdetben senki által nem követett stratégia;
+- megkülönböztetni az egy- és a kéthurkú tanulást egy szervezeti hibánál;
+- ellenőrizni a diverzitás-azonosságot egy kis példán, és megkülönböztetni a sokféleséget a pontosságtól;
+- felismerni a korrelált hibák és a konformitás veszélyét a csoportos becslésben;
+- modellportfóliót összeállítani, és indokolni a modellválasztást a feltevések alapján.
+:::
+
+A fejezet a replikátordinamikával kezdődik, majd a felfedezés, a kiaknázás és a kéthurkú tanulás kérdésére tér át. A harmadik szakasz az egyéni tanulást, az időzített felidézést tárgyalja. A negyedik és az ötödik szakasz a közös előrejelzés matematikáját és buktatóit, az utolsó a többmodellű gondolkodást mutatja be.
+
+## Replikátordinamika: a sikeres szabályok terjedése {#sec-replikator}
+
+A **replikátordinamika** az evolúciós játékelmélet alapmodellje [@taylor1978; @hofbauer1998]. Egy sokaságban többféle stratégia (viselkedési szabály) él egymás mellett; a stratégiák aránya azzal arányosan nő, mennyivel sikeresebbek az átlagnál. A diszkrét idejű változat egy lépése:
+
+$$
+p_i' = p_i \,\frac{f_i}{\bar f}, \qquad \bar f = \sum_j p_j f_j,
+$$
+
+ahol $p_i$ az $i$-edik stratégia aránya, $f_i$ a sikeressége („fitnesze”), $\bar f$ az átlagos sikeresség. Szervezeti nyelven: a szervezetek vagy a munkatársak azokat a gyakorlatokat utánozzák, amelyek a környezetükben sikeresebbnek bizonyultak.
+
+::: {.eset eset="7" title="CASE07 – Bevezetési stratégiák utánzása"}
+Egy ágazat szervezetei háromféle stratégiával vezetnek be új szolgáltatásokat: **A** gyors, teljes körű bevezetés; **B** fokozatos bevezetés; **C** kísérleti (pilot) bevezetés. Induláskor a szervezetek 50, 30 és 20%-a követi a három stratégiát. Negyedévente a szervezetek a sikeresebb stratégiák felé mozdulnak. Egy negyedik, **D** stratégiát (platformalapú bevezetés) induláskor senki sem követ. A sikerességi értékek szemléltetők.
+:::
+
+Az első 12 negyedévben a sikerességek $f = (1{,}0;\ 1{,}3;\ 1{,}1)$. Az első lépésben az átlagos sikeresség $\bar f = 0{,}5\cdot1{,}0 + 0{,}3\cdot1{,}3 + 0{,}2\cdot1{,}1 = 1{,}11$, az új arányok
+
+$$
+p' = \left(\frac{0{,}5\cdot1{,}0}{1{,}11};\ \frac{0{,}3\cdot1{,}3}{1{,}11};\ \frac{0{,}2\cdot1{,}1}{1{,}11}\right) = (0{,}4505;\ 0{,}3514;\ 0{,}1982).
+$$
+
+Az átlagos sikeresség az új arányokkal 1,1252-re nő. A növekmény (0,01523) pontosan egyenlő a sikeresség szórásnégyzetének és átlagának hányadosával: $\operatorname{Var}_p(f)/\bar f = 0{,}0169/1{,}11 = 0{,}01523$. Ez a **diszkrét kiválasztási azonosság**: állandó sikerességi értékek mellett az átlagos sikeresség egy lépésben pontosan $\operatorname{Var}_p(f)/\bar f$-fel nő. Az összefüggés Ronald Fisher **természetes kiválasztódási alaptételének** egyszerű változata [@fisher1930]; az általános esetet a Price-egyenlet írja le, amelyben a sikeresség változása is szerepel [@price1970].
+
+::: {.hiba title="A Fisher-tétel pontos feltételekkel érvényes"}
+Az „átlagos sikeresség mindig nő” állítás csak akkor igaz, ha a sikerességi értékek nem változnak, és nem függnek a stratégiák arányától. Ha a környezet változik, vagy ha egy stratégia sikere attól függ, hányan követik (mint a [-@sec-strategiai]. fejezet játékaiban), az átlagos sikeresség csökkenhet is. A tétel nem azt mondja, hogy az utánzás mindig javít, hanem hogy rögzített feltételek mellett a javulás mértéke a sokféleségtől függ.
+:::
+
+![Bevezetési stratégiák aránya replikátordinamikával. A 12. negyedévben a környezet megváltozik, és D lesz a legsikeresebb stratégia. Utánpótlás nélkül D sosem jelenik meg (a); 2%-os utánpótlással a 30. negyedévre a szervezetek 89%-a D-t követi (b).](../abrak/gen/f25-replikator.svg){#fig-replikator width=100%}
+
+A [-@fig-replikator]. ábra a 12. negyedév utáni környezetváltozást is mutatja: a sikerességek $f = (1{,}2;\ 0{,}9;\ 1{,}0;\ 1{,}5)$ lesznek. A B stratégia, amely a változás pillanatában a szervezetek 86%-át vonzotta, gyorsan visszaszorul. A legfontosabb tanulság azonban a D stratégiáról szól: bár a változás után ez a legsikeresebb, **utánpótlás nélkül sosem jelenik meg**, mert a nulla arány a replikátorlépésben nulla marad. A sokaság a meglévők közül a legjobbat (A) választja, és a szervezetek 89%-a ezt követi. Ha viszont minden lépésben a szervezetek 2%-a véletlenszerűen új stratégiát próbál ki (utánpótlás, „mutáció”), D a 30. negyedévre 89%-os arányt ér el. **Az utánzás csak a már kipróbált lehetőségek között választ; az újhoz felfedezés kell.**
+
+## Felfedezés, kiaknázás és kéthurkú tanulás {#sec-felfedezes}
+
+James March a szervezeti tanulás alapdilemmájaként írta le a **felfedezés** (*exploration*: új lehetőségek keresése, kísérletezés) és a **kiaknázás** (*exploitation*: a meglévő tudás finomítása és hatékony alkalmazása) közötti feszültséget [@march1991]. A kiaknázás hozama gyors és biztos, a felfedezésé lassú és bizonytalan; ezért a szervezetek hajlamosak túlságosan a kiaknázásra összpontosítani, és ez hosszú távon „sikercsapdához” vezet. A [-@fig-replikator]. ábra ugyanezt mutatja: az utánpótlás a felfedezés, amely nélkül a sokaság a meglévő legjobb megoldásba zárkózik.
+
+::: {.kartya kartya="D51" title="A hibát javítod, vagy a célt is újragondolod?" demo="h25-tanulas#D51"}
+Egy projekt rendre csúszik. A csapat minden alkalommal szorosabb ütemtervet készít, de a csúszás megmarad. Valaki végül megkérdezi: biztosan jó célt tűztünk ki?
+
+**A lényeg:** A hiba javítása mellett a célokat és a mögöttes feltevéseket is érdemes felülvizsgálni.
+
+**Kérdés:** Melyik ismétlődő problémád mögött állhat egy hibás feltevés?
+:::
+
+Chris Argyris és Donald Schön megkülönböztetése szerint az **egyhurkú tanulás** a cselekvést módosítja a célok és a feltevések változatlanul hagyásával, a **kéthurkú tanulás** a célokat, a normákat és a mögöttes feltevéseket is felülvizsgálja [@argyris1978; @krogerus2011]. A termosztát egyhurkú tanuló: a beállított hőmérséklethez igazítja a fűtést, de nem kérdezi meg, jó-e a beállított érték.
+
+![Egy- és kéthurkú tanulás. Az egyhurkú tanulás a cselekvést igazítja, a kéthurkú a célokat és a feltevéseket is felülvizsgálja.](../abrak/gen/f25-ketthurku.svg){#fig-ketthurku width=92%}
+
+A [-@fig-ketthurku]. ábra a két hurkot mutatja. A csúszó projektnél az egyhurkú válasz a szorosabb ütemterv; a kéthurkú kérdés az, hogy reális volt-e a cél, jól becsültük-e a munkaigényt, és jó-e a feladatok sorrendje. A kéthurkú tanuláshoz biztonságos légkör kell, amelyben a feltevések megkérdőjelezése nem számít támadásnak; erről a [-@sec-csapat]. fejezet szól. A döntési napló ([-@sec-dontesi-naplo]. szakasz) a kéthurkú tanulás eszköze: a rögzített feltevések utólag összevethetők a tapasztalattal.
+
+::: {.demo app="h25-tanulas" nezet="D51" magassag="760" title="Próbáld ki: egy- és kéthurkú tanulás"}
+Válassz egy ismétlődő hibát, és döntsd el, hogy a cselekvést vagy a célt, illetve feltevést módosítod. Az alkalmazás egy egyszerű modellen mutatja meg, hogyan alakul a két válasz hatása több körön át.
+:::
+
+## Időzített felidézés: egyéni tanulás {#sec-felidezes}
+
+::: {.kartya kartya="D21" title="Mikor ismételd át, amit megtanultál?" demo="h25-tanulas#D21"}
+Egy új szakterület fogalmait a vizsga előtti éjszakán tanulod meg. Egy hónap múlva szinte semmire sem emlékszel; a kollégád, aki néhány naponként átismételte őket, igen.
+
+**A lényeg:** Az időben elosztott ismétlés tartósabb emlékezést ad, mint ugyanannyi idő egy tömbben.
+
+**Kérdés:** Melyik tudásodat ismételnéd át rendszeresen, és milyen időközönként?
+:::
+
+Hermann Ebbinghaus 1885-ös önkísérletei óta ismert, hogy a megtanult anyag felidézési valószínűsége az idővel gyorsan csökken (**felejtési görbe**), és hogy az ismétlés lassítja a felejtést [@ebbinghaus1885]; az eredményt modern replikáció is megerősítette [@murre2015]. A **térközös ismétlés** (*spacing effect*) a kognitív pszichológia egyik legjobban alátámasztott jelensége: az időben elosztott gyakorlás tartósabb emlékezést ad, mint ugyanannyi gyakorlás egy tömbben [@cepeda2006]. A *The Decision Book* a SuperMemo-modellt idézi, amely növekvő időközökkel ütemezi az ismétlést [@krogerus2011; @wozniak1994].
+
+![Szemléltető felejtési görbék. Minden ismétlés után a felejtés lassul (a felezési idő megduplázódik). A görbék a mechanizmust mutatják, nem általános optimális ütemtervet.](../abrak/gen/f25-felejtes.svg){#fig-felejtes width=92%}
+
+A [-@fig-felejtes]. ábra egy egyszerű modellt mutat: a felidézési valószínűség $R(t) = e^{-t/s}$, ahol az $s$ „stabilitás” minden ismétlés után megduplázódik. Az optimális ismétlési időköz a valóságban attól is függ, mennyi ideig kell megőrizni a tudást: Cepeda és szerzőtársai nagy kísérletében az optimális köz egyhetes megőrzésnél a megőrzési idő körülbelül 20–40%-a, egyéves megőrzésnél csak 5–10%-a volt [@cepeda2008].
+
+::: {.hiba title="A szemléltető ütemterv nem általános optimum"}
+Az ábrán és a *The Decision Book* példájában szereplő ismétlési időpontok szemléltetők. Az optimális ütemezés függ az anyagtól, a tanulótól, a kívánt megőrzési időtől és a felidézés sikerességétől; konkrét ütemtervhez a tanulásra vonatkozó kutatási irodalmat kell követni.
+:::
+
+::: {.demo app="h25-tanulas" nezet="D21" magassag="720" title="Próbáld ki: időzített felidézés"}
+Helyezd el az ismétlési időpontokat a felejtési görbén, és figyeld, hogyan változik a felidézési valószínűség egy választott vizsganapon. Az alkalmazás jelzi, hogy a modell feltevése (a stabilitás megduplázódása) szemléltetés.
+:::
+
+## Közös előrejelzés és a diverzitás-azonosság {#sec-diverzitas}
+
+::: {.kartya kartya="K22" title="Mikor okosabb a csoport, mint a tagjai?" demo="h25-tanulas#K22"}
+Egy vásáron közel nyolcszáz ember tippelte meg egy ökör súlyát. Egyik tipp sem volt pontos, a tippek mediánja azonban kevesebb mint egy százalékkal tért el a valódi értéktől.
+
+**A lényeg:** A csoport becslése annál jobb, minél pontosabbak az egyének, és minél jobban különböznek egymástól a becsléseik.
+
+**Kérdés:** Hogyan gyűjtenéd össze a csapatod becsléseit, hogy azok függetlenek maradjanak?
+:::
+
+Francis Galton 1907-ben egy vásári versenyen elemezte 787 résztvevő tippjét egy ökör súlyáról; a tippek mediánja (1207 font) kevesebb mint 1%-kal tért el a valódi súlytól (1198 font) [@galton1907]. James Surowiecki „a tömegek bölcsessége” néven népszerűsítette a jelenséget [@surowiecki2004]. Hogy mikor működik, azt egy egyszerű, de pontos azonosság mondja meg.
+
+::: {.fogalom title="Diverzitás-azonosság"}
+Legyen $x_1,\dots,x_n$ az egyéni becslés, $\bar x$ az átlaguk és $\theta$ a valódi érték. Ekkor
+
+$$
+\underbrace{(\bar x - \theta)^2}_{\text{a csoport hibája}} \;=\; \underbrace{\frac1n\sum_{i=1}^n (x_i - \theta)^2}_{\text{átlagos egyéni hiba}} \;-\; \underbrace{\frac1n\sum_{i=1}^n (x_i - \bar x)^2}_{\text{diverzitás}}.
+$$
+
+A csoportátlag négyzetes hibája egyenlő az átlagos egyéni négyzetes hiba és a becslések diverzitásának (szórásnégyzetének) különbségével [@page2007; @hong2004; @krogh1995].
+:::
+
+![A diverzitás-azonosság a CASE04 példáján. Az egyéni hibák átlaga (1275,0) a diverzitás (1205,6) és a csoportátlag hibájának (69,4) összege.](../abrak/gen/f25-diverzitas.svg){#fig-diverzitas width=100%}
+
+A CASE04 szolgáltatási kapacitás esetében ([-@sec-adatok-oksag]. fejezet) három előrejelző becsüli a másnapi ügyfélszámot: 480, 545 és 560; a tényleges érték 520 ([-@fig-diverzitas]. ábra). Az egyéni négyzetes hibák átlaga $(40^2 + 25^2 + 40^2)/3 = 1275{,}0$. A becslések átlaga 528,3, ennek négyzetes hibája 69,4. A diverzitás 1205,6, és valóban $1275{,}0 = 1205{,}6 + 69{,}4$; a numerikus ellenőrzés eltérése $10^{-12}$ nagyságrendű, vagyis gépi pontosságú. A csoport tehát sokkal jobb, mint az átlagos tagja, mert a becslések jelentősen különböznek, és **ellentétes irányba tévednek**.
+
+Az azonosság két következménye fontos. Először: a csoportátlag **soha nem rosszabb** az átlagos egyénnél (a diverzitás nem negatív). Másodszor: a csoport akkor jó, ha az egyének pontosak **és** különbözőek. A sokféleség önmagában nem elég, és a pontosság sem.
+
+## Korrelált hibák, konformitás és csoportvita {#sec-korrelalt}
+
+Ha az előrejelzők ugyanabba az irányba tévednek, a diverzitás kicsi, és az átlagolás alig segít. Ha a három becslés 540, 548 és 556, az átlagos egyéni hiba 826,7, a diverzitás csak 42,7, a csoportátlag hibája pedig 784,0: a csoport alig jobb az átlagos tagjánál. A korrelált hibák tipikus forrásai a közös adatforrás, a közös képzés és módszer, és a **társas befolyás**.
+
+Lorenz és szerzőtársai kísérletében a résztvevők becsléseit akkor is rontotta, ha csak a többiek becsléséről kaptak információt: a becslések közeledtek egymáshoz, a diverzitás csökkent, a csoport pontossága nem javult, miközben a résztvevők magabiztossága nőtt [@lorenz2011]. Irving Janis a **csoportgondolkodás** (*groupthink*) jelenségét írta le: az összetartó csoportok hajlamosak elnyomni az eltérő véleményeket, és túlbecsülni a saját döntéseik helyességét [@janis1972].
+
+A gyakorlati tanulság a becslések összegyűjtésének sorrendje. **Először független egyéni becslés**, csak utána megbeszélés. A megbeszélés értéke az, hogy az eltérő becslések mögötti információk és érvek a felszínre kerülnek; ha előbb beszélgetünk, és csak utána becslünk, a diverzitás elveszhet. Philip Tetlock előrejelzési versenyein a legjobb eredményt a független becslésekből induló, majd egymás érveit megismerő és a becslésüket frissítő csapatok érték el [@tetlock2015].
+
+::: {.demo app="h25-tanulas" nezet="K22" magassag="900" title="Próbáld ki: közös előrejelzés és replikátorlépés"}
+Előbb add meg a saját becslésedet a másnapi ügyfélszámra, majd mozgasd a három előrejelző becslését és a tényleges értéket. Az alkalmazás folyamatosan ellenőrzi a diverzitás-azonosságot. A replikátornézetben a sikerességi értékeket, a környezetváltozás időpontját és az utánpótlás mértékét állíthatod.
+:::
+
+## Modellportfólió és feltevésalapú modellválasztás {#sec-modellportfolio}
+
+A diverzitás-azonosság nemcsak emberi becslésekre igaz, hanem modellekre is. Ha ugyanarra a kérdésre több, eltérő feltevésekre épülő modellt alkalmazunk, és az eredményeiket összevetjük vagy átlagoljuk, a modellek eltérő hibái részben kioltják egymást. Ez a **többmodellű gondolkodás** alapgondolata [@page2018]. A könyv eddigi fejezetei ezt a gyakorlatot követték: a CASE02 járműválasztását additív értékmodellel, AHP-val, TOPSIS-szal, PROMETHEE-vel és ELECTRE-vel is elemeztük, és a [-@sec-csoport]. fejezetben az eredmények összevetése mutatta meg, mennyire robusztus a rangsor.
+
+Egy modellportfólió összeállításának három szempontja van. **Feltevésbeli különbözőség:** a modellek különböző mechanizmusokat ragadjanak meg (például egy Markov-modell és egy rendszerdinamikai modell); a csak paramétereikben eltérő modellek hibái erősen korreláltak. **Pontosság:** minden modellnek a saját érvényességi tartományában megbízhatónak kell lennie. **Feltevésalapú választás:** ha a modellek eltérnek, nem átlagolni kell vakon, hanem megkérdezni, melyik modell feltevései illenek jobban a konkrét helyzethez; ez a kéthurkú tanulás modellszintű változata.
+
+::: {.osszefoglalo}
+- A replikátordinamikában a stratégiák aránya a relatív sikerességükkel arányosan változik; állandó sikerességnél az átlagos sikeresség egy lépésben pontosan $\operatorname{Var}_p(f)/\bar f$-fel nő.
+- A kezdetben senki által nem követett stratégia utánzással sosem jelenik meg: az újhoz felfedezés (utánpótlás) kell.
+- A felfedezés és a kiaknázás közötti egyensúly a szervezeti tanulás alapkérdése; a kéthurkú tanulás a célokat és a feltevéseket is felülvizsgálja.
+- Az időben elosztott ismétlés tartósabb tudást ad; a konkrét ütemterv a megőrzési céltól függ.
+- A diverzitás-azonosság szerint a csoportátlag hibája az átlagos egyéni hiba és a diverzitás különbsége; a csoport akkor jó, ha a tagjai pontosak és különbözőek.
+- A korrelált hibák és a társas befolyás csökkentik a diverzitást; először független becslés, utána megbeszélés.
+- A modellportfólió feltevéseikben különböző, a saját tartományukban pontos modellekből áll; eltérésük a feltevések felülvizsgálatára ösztönöz.
+:::
+
+::: {.onell}
+1. Számítsd ki egy replikátorlépést a $p = (0{,}6;\ 0{,}4)$ arányokkal és $f = (1{,}0;\ 1{,}5)$ sikerességekkel!
+2. Miért nem jelenik meg a D stratégia utánpótlás nélkül, bár a legsikeresebb?
+3. Mi a különbség az egyhurkú és a kéthurkú tanulás között egy ismétlődő csúszásnál?
+4. Négy becslés: 90, 100, 110, 120; a valódi érték 100. Ellenőrizd a diverzitás-azonosságot!
+5. Miért érdemes a becsléseket a megbeszélés előtt összegyűjteni?
+
+::: {.megoldas}
+1. $\bar f = 0{,}6 + 0{,}6 = 1{,}2$; $p' = (0{,}6/1{,}2;\ 0{,}6/1{,}2) = (0{,}5;\ 0{,}5)$.
+2. Mert a replikátorlépés az arányt a sikerességgel szorozza: a nulla arány nulla marad. A sokaság csak a már követett stratégiák között választ.
+3. Az egyhurkú tanulás a cselekvést módosítja (szorosabb ütemterv), a kéthurkú a célt és a feltevéseket is felülvizsgálja (reális-e a cél, jó-e a munkaigény becslése).
+4. Átlag 105, a csoport hibája $5^2 = 25$. Átlagos egyéni hiba $(100 + 0 + 100 + 400)/4 = 150$. Diverzitás $(225 + 25 + 25 + 225)/4 = 125$. Valóban $25 = 150 - 125$.
+5. Mert a megbeszélés közelíti egymáshoz a becsléseket, csökkenti a diverzitást, és a csoportátlag hibája nőhet. A független becslések összegyűjtése után a megbeszélés az eltérések mögötti érveket hozza felszínre.
+:::
+:::
+
+::: {.forras}
+- Page, S. E. (2018): *The Model Thinker* – többmodellű gondolkodás, replikátordinamika, diverzitás-azonosság [@page2018].
+- March, J. G. (1991): Exploration and exploitation in organizational learning [@march1991].
+- Argyris, C., Schön, D. A. (1978): *Organizational Learning* – a kéthurkú tanulás [@argyris1978].
+- Cepeda, N. J. és mtsai (2006, 2008) – a térközös ismétlés [@cepeda2006; @cepeda2008].
+- Lorenz, J. és mtsai (2011): How social influence can undermine the wisdom of crowd effect [@lorenz2011].
+:::
+
+::: {.labor}
+A Döntési műhely 25. műhelyében a tanulási alkalmazással (H25) a replikátordinamikát, a kéthurkú tanulást, az időzített felidézést és a diverzitás-azonosságot próbálhatod ki. Az E25 munkafüzet a diverzitás-azonosságot és egy replikátorlépést látható képletekkel számolja; az N25 notebook a replikátorpályákat környezetváltozással és utánpótlással szimulálja.
+:::

@@ -1,0 +1,14 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{peabra}
+\begin{document}
+\begin{tikzpicture}
+\begin{axis}[width=112mm, height=62mm, xmin=0, xmax=20, ymin=0, ymax=600, axis lines=left,
+  xlabel={hét}, ylabel={hátralék [ügy]}, every axis label/.style={font=\footnotesize}, ticklabel style={font=\scriptsize}, grid=major, grid style={peSzurkeH},
+  legend style={font=\scriptsize, draw=none, at={(0.02,0.98)}, anchor=north west}]
+  \addplot[peKiemel, line width=1.4pt, mark=*, mark size=1.2pt] coordinates {(0,300) (1,320) (2,340) (3,360) (4,380) (5,250) (6,270) (7,290) (8,310) (9,330) (10,350) (11,370) (12,390) (13,410) (14,430) (15,450) (16,470) (17,490) (18,510) (19,530) (20,550)}; \addlegendentry{egyszeri pluszhét (+150 a 4. héten)}
+  \addplot[peKek, line width=1.4pt, mark=square*, mark size=1.2pt] coordinates {(0,300) (1,320) (2,340) (3,360) (4,380) (5,400) (6,420) (7,400) (8,380) (9,360) (10,340) (11,320) (12,300) (13,280) (14,260) (15,240) (16,220) (17,200) (18,180) (19,160) (20,140)}; \addlegendentry{tartós +40/hét, 2 hét késéssel}
+  \addplot[peSzurke, dashed] coordinates {(4,0) (4,600)};
+  \node[font=\scriptsize, text=peSzurke, anchor=south west, rotate=90] at (axis cs:4.3,20) {döntés};
+\end{axis}
+\end{tikzpicture}
+\end{document}

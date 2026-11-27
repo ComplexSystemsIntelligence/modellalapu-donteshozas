@@ -1,0 +1,69 @@
+# Páros fölény {#sec-muhely-11}
+
+::: {.cel}
+A műhely végére képes leszel
+
+- PROMETHEE-preferenciafüggvényeket küszöbökkel paraméterezni, és áramokat számítani;
+- az ELECTRE I-reláció konkordancia- és diszkordanciafeltételét alkalmazni;
+- a részleges rangsor és az összehasonlíthatatlanság jelentését értelmezni.
+:::
+
+**Háttér:** [11. fejezet – Outranking: PROMETHEE és ELECTRE](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/kezikonyv/fejezetek/11-outranking.html). A műhely a fejezet kártyáihoz tartozó interaktív nézeteket, a munkafüzetet, a notebookot és a feladatokat fogja össze.
+
+## Az alkalmazás {.unnumbered}
+
+::: {.content-visible when-format="html"}
+```{=html}
+<iframe class="alkalmazas" src="../alkalmazasok/h11-outranking.html" title="Páros fölény" loading="lazy" style="width:100%;height:1150px;border:1px solid #d8dee6;border-radius:4px"></iframe>
+```
+:::
+
+[Az alkalmazás megnyitása külön lapon](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h11-outranking.html). A nézetek közvetlenül is elérhetők:
+
+- [K07 – PROMETHEE-áramok](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h11-outranking.html#K07)
+- [K08 – ELECTRE I-reláció](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h11-outranking.html#K08)
+
+Minden nézet ugyanazt az ívet követi: előbb rögzíted a tippedet, aztán kísérletezel, végül egy mondatban leírod, melyik feltevésen múlik a következtetés. A bevitt adatok csak a saját böngésződben maradnak.
+
+## Feladatok {.unnumbered}
+
+1. Tippeld meg, változik-e D és A sorrendje a költség preferenciaküszöbének csökkentésével, majd ellenőrizd a **K07** nézetben.
+2. Kövesd a PROMETHEE I részleges rangsorát: mely párok összehasonlíthatatlanok, és miért?
+3. A **K08** nézetben keresd meg azt a küszöbpárt, amelynél D túlszárnyalja A-t. Mit kell ehhez elfogadni?
+4. Az **E11** munkafüzetben és az **N11** notebookban számold újra a nettó áramokat (A 0,1243; B 0,0132; C −0,2868; D 0,1493), és ellenőrizd, hogy összegük nulla.
+
+## Munkafüzet és notebook {.unnumbered}
+
+- **E11.xlsx** – [letöltés](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/munkafuzetek/E11.xlsx). Makró nélküli Excel-munkafüzet látható képletekkel; az *Ellenőrzés* lap a kézikönyv referenciaértékeivel veti össze az eredményt.
+- **N11.ipynb** – [megnyitás Google Colabban](https://colab.research.google.com/github/ComplexSystemsIntelligence/modellalapu-donteshozas/blob/main/gyakorlat/notebookok/N11.ipynb). A notebook a tárolóból tölti be az adatokat, és az utolsó cellája ellenőrzi a kézikönyv számait.
+
+## Mintapromptok {.unnumbered}
+
+A mintapromptok általános nyelvi modellekkel használhatók. A válasz számait mindig vesd össze az alkalmazás, a munkafüzet vagy a notebook eredményével, és a ténybeli állításokat kösd forráshoz (lásd a kézikönyv 27. fejezetét).
+
+::: {.prompt title="1. mintaprompt"}
+Kritériumaink mértékegységei és mérési pontosságuk: [lista]. Javasolj PROMETHEE közömbösségi és preferenciaküszöböket indoklással (mérési pontosság, döntési jelentőség), és jelezd, ahol a küszöb választása vitatható.
+:::
+
+::: {.prompt title="2. mintaprompt"}
+Az ELECTRE I-reláció eredménye [reláció]. Magyarázd el egy döntéshozónak, mit jelent, hogy két jelölt összehasonlíthatatlan, és milyen további információ döntene közöttük.
+:::
+
+## Ellenőrző szempontok {.unnumbered}
+
+- A küszöbök a nyers mértékegységben, indokolva szerepelnek (0 ≤ q < p).
+- A nettó áramok összege nulla.
+- A reláció a konkordancia- és a diszkordanciafeltétellel helyesen számolt.
+- Az összehasonlíthatatlanság értelmezett, nem hibaként kezelt.
+
+::: {.onell}
+1. Mi a közömbösségi küszöb szerepe?
+2. Miért nem ad az ELECTRE I teljes rangsort?
+3. Mit jelent a diszkordanciafeltétel?
+
+::: {.megoldas}
+1. Alatta a különbség nem számít (például a mérési pontosságon belül van); a preferencia csak fölötte kezd erősödni.
+2. Mert részleges relációt határoz meg: ahol sem a konkordancia, sem a diszkordancia nem enged túlszárnyalást, a párt összehasonlíthatatlannak tekinti.
+3. A vétó gondolatát: ha a másik jelöltnek egyetlen kritériumon túl nagy az előnye, az megakadályozza a túlszárnyalást.
+:::
+:::

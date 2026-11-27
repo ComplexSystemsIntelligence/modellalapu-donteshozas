@@ -1,0 +1,18 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{peabra}
+\begin{document}
+\begin{tikzpicture}[x=1mm,y=1mm, every node/.append style={font=\scriptsize}]
+  \fill[peKiemelH] (0,0) -- (0,70) -- (55,70) -- cycle;
+  \fill[peHalvany] (0,0) -- (80,0) -- (80,25) -- cycle;
+  \fill[peZoldH] (0,0) -- (55,70) -- (80,70) -- (80,25) -- cycle;
+  \draw[peSotet, line width=0.8pt, -{Stealth[length=2.4mm]}] (0,0) -- (84,0) node[below left] {észlelt készség};
+  \draw[peSotet, line width=0.8pt, -{Stealth[length=2.4mm]}] (0,0) -- (0,74) node[above right] {észlelt kihívás};
+  \node[font=\scriptsize\bfseries, text=peKiemel] at (16,52) {szorongás};
+  \node[font=\scriptsize\bfseries, text=peKek] at (62,8) {unalom};
+  \node[font=\scriptsize\bfseries, text=peZold, rotate=45] at (48,42) {áramlat-csatorna};
+  \fill[peSotet] (20,45) circle (1.2) node[above, font=\scriptsize] {új feladat};
+  \draw[nyil, draw=peZold] (21.5,44) -- (30,36) node[midway, below left, font=\tiny, text=peZold, align=center] {tanulás,\\támogatás};
+  \fill[peSotet] (65,20) circle (1.2) node[left, font=\scriptsize] {rutinfeladat};
+  \draw[nyil, draw=peZold] (65,22) -- (65,40) node[midway, right, font=\tiny, text=peZold, align=left] {nehezebb\\célkitűzés};
+\end{tikzpicture}
+\end{document}

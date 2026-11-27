@@ -1,0 +1,14 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{peabra}
+\begin{document}
+\begin{tikzpicture}
+\begin{axis}[width=104mm, height=56mm, xmin=0, xmax=200, ymin=0, ymax=105, axis lines=left,
+  xlabel={a tételek rangja (népszerűség szerint)}, ylabel={kereslet (relatív)}, every axis label/.style={font=\footnotesize}, ticklabel style={font=\scriptsize}]
+  \addplot[fill=peKek!70, draw=none, domain=1:20, samples=40] {100/x^0.8} \closedcycle;
+  \addplot[fill=peKiemel!55, draw=none, domain=20:200, samples=80] {100/x^0.8} \closedcycle;
+  \addplot[peSotet, line width=1pt, domain=1:200, samples=120] {100/x^0.8};
+  \node[font=\scriptsize, text=peKek, anchor=west] at (axis cs:22,80) {„fej”: a 20 legnépszerűbb tétel};
+  \node[font=\scriptsize, text=peKiemel, anchor=west, align=left] at (axis cs:70,35) {„hosszú farok”: a többi 180 tétel\\együtt nagyobb keresletet ad,\\ha az elérésük költsége kicsi};
+\end{axis}
+\end{tikzpicture}
+\end{document}

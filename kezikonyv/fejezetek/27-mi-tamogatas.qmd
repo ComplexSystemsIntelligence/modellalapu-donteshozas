@@ -1,0 +1,139 @@
+# MI-támogatás a döntési folyamatban {#sec-mi}
+
+![](../abrak/gen/terkep-27.svg){width=100%}
+
+::: {.kartya kartya="F27" title="A magabiztos javaslatot is ellenőrzöd?" demo="h27-mi-ellenorzes#K23"}
+A nyelvi modell gyors, magabiztos javaslatot ad az ajánlatokra. A táblázat újraszámításakor kiderül, hogy egy kizárt alternatívát tett első helyre.
+
+**A lényeg:** Az MI javaslatát a felhasznált adatokhoz, korlátokhoz és ellenőrizhető számításokhoz kell kapcsolni.
+
+**Kérdés:** Melyik három ellenőrzést végeznéd el a javaslat elfogadása előtt?
+:::
+
+A nagy nyelvi modellek és más mesterségesintelligencia-eszközök (MI) a döntési folyamat sok lépésében gyorsan és jól használhatók: alternatívákat és kritériumokat javasolnak, adatokat strukturálnak, ellenérveket fogalmaznak meg, és érthető magyarázatot írnak egy számítás eredményéről. Ugyanakkor folyékony, magabiztos szöveget akkor is adnak, ha a tartalom hibás vagy kitalált. Ez a fejezet azt mutatja be, hogyan illeszthető az MI a könyvben eddig felépített döntési folyamatba úgy, hogy a **döntési felelősség az embernél maradjon**, és minden állításnak ellenőrizhető státusza legyen.
+
+::: {.hiba title="Két „AI” a könyvben"}
+A [-@sec-csapat]. fejezetben szereplő AI-modell az *Appreciative Inquiry* (erősségekre építő kérdezés) rövidítése. Ez a fejezet a mesterséges intelligenciáról szól, és következetesen az MI rövidítést használja.
+:::
+
+::: {.cel}
+A fejezet végére képes leszel
+
+- egy döntési feladatot MI-vel támogatható és emberi felelősségű lépésekre bontani;
+- MI-eszköztől alternatíva- és kritériumjelölteket kérni, és ezeket a korábbi fejezetek szűrőivel értékelni;
+- az MI tény- és számállításait forráshoz és tesztelt számításhoz kötni;
+- elkülöníteni a generált javaslatot az igazolt eredménytől, és minden állításhoz státuszt rendelni;
+- az MI-t ellenérvek és feltevéskritika megfogalmazására használni;
+- reprodukálható, naplózott, felülvizsgálható MI-támogatott munkafolyamatot összeállítani.
+:::
+
+A fejezet a feladatbontással és a felelősség kérdésével kezd. Ezután sorra veszi a döntési folyamat azon lépéseit, ahol az MI segíthet: a jelöltek generálását, az adatok strukturálását, a számítás és a magyarázat összekapcsolását és a feltevéskritikát. Az utolsó szakasz a naplózásról, a reprodukálhatóságról és a szabályozási keretről szól.
+
+## Feladatbontás és emberi döntési felelősség {#sec-mi-feladatbontas}
+
+::: {.kartya kartya="K23" title="Melyik lépést bízod az MI-re, és melyiket nem?" demo="h27-mi-ellenorzes#K23"}
+Egy beszerzési döntést készítesz elő. Az MI-től kérhetsz ötleteket, összefoglalót, számítást és ajánlást is. Ha minden lépést rábízol, már nem tudod megmondani, melyik állítás honnan származik.
+
+**A lényeg:** Az MI-támogatás ott hasznos, ahol a hozzájárulása ellenőrizhető; a döntésért és az ellenőrzésért az ember felel.
+
+**Kérdés:** A te döntési folyamatodban melyik lépés eredményét tudnád a legkönnyebben ellenőrizni?
+:::
+
+Az MI-támogatás első kérdése nem az, hogy mit tud az eszköz, hanem az, hogy a döntési folyamat melyik lépésében milyen hozzájárulás **ellenőrizhető**. A [-@fig-mi-folyamat]. ábra egy ilyen munkafolyamatot mutat. A kérdés megfogalmazása és a döntés az ember feladata; a jelöltek generálása és a magyarázat megírása jól támogatható MI-vel; a számszerű eredményt viszont egy **tesztelt számítás** (kód vagy munkafüzet) adja, nem a nyelvi modell.
+
+![MI-támogatott döntési munkafolyamat. Az MI jelölteket és magyarázatot ad, a számszerű eredményt tesztelt számítás állítja elő; minden állításnak státusza van: generált, igazolt vagy elutasított.](../abrak/gen/f27-folyamat.svg){#fig-mi-folyamat width=100%}
+
+Az emberi felelősség hangsúlyozásának empirikus oka is van. Az **automatizálási torzítás** (*automation bias*) azt jelenti, hogy az emberek hajlamosak egy automatizált rendszer javaslatát kritika nélkül elfogadni, és kevésbé figyelni az ellentmondó jelekre; a jelenség szakértőknél is megfigyelhető [@parasuraman2010]. Dell'Acqua és szerzőtársai terepkísérletében tanácsadók az MI képességein belül eső feladatokban gyorsabban és jobb minőségben dolgoztak MI-vel, egy azon kívül eső feladatban viszont az MI-t használók gyakrabban jutottak hibás következtetésre, mint a nélküle dolgozók [@dellacqua2023]. Az MI képességeinek határa tehát egyenetlen, és nem mindig látható.
+
+## Alternatívák és kritériumok generálása {#sec-mi-generalas}
+
+Az MI erőssége a gyors, széles körű ötletgenerálás. A [-@sec-alternativak]. fejezet módszerei (morfológiai tábla, SCAMPER, nézőpontváltás) jól kiegészíthetők azzal, hogy az MI-től további alternatívákat vagy kritériumjelölteket kérünk. A generált jelölteket azonban ugyanazokkal a szűrőkkel kell értékelni, mint bármely más javaslatot: teljesítik-e a kötelező korlátokat ([-@sec-kotelezo-korlat]. szakasz), és megfelelnek-e a kritériumokkal szemben támasztott követelményeknek (teljesség, redundanciamentesség, mérhetőség, preferenciafüggetlenség; [-@sec-kriteriumok]. fejezet).
+
+::: {.prompt title="Mintaprompt: kritériumjelöltek kérése"}
+„Egy szervezet flottájába új járművet választunk öt alternatíva közül. Jelenlegi kritériumaink: teljes birtoklási költség, CO₂-kibocsátás, hatótáv, kiesési idő. Javasolj legfeljebb öt további kritériumjelöltet. Mindegyiknél add meg: mit mér, hogyan lehetne mérni, és átfed-e valamelyik meglévő kritériummal. Ne találj ki számszerű adatot vagy hivatkozást; ha egy állítás bizonytalan, jelöld.”
+:::
+
+::: {.eset eset="2" title="CASE02 – Az MI kritériumot és rangsort javasol"}
+A CASE02 mobilitási döntésénél a csapat az MI-től kritériumjelölteket és egy előzetes rangsort kért. Az MI javasolta a töltési időt mint új kritériumot, és az E megoldást (kis városi elektromos megosztott autó + heti bérelt autó) tette első helyre a legalacsonyabb költsége miatt.
+:::
+
+A [-@fig-mi-allitasok]. ábra az MI öt állítását és ellenőrzésük eredményét mutatja. Az E megoldás első helye **elutasított**: E a 180 km-es hatótávja miatt nem teljesíti a 250 km-es kötelező korlátot ([-@sec-eloszures]. szakasz), ezért nem szerepelhet a rangsorban. A töltési idő **jelölt** marad: releváns, de átfedhet a kiesési idővel, és a csapatnak kell eldöntenie, felveszi-e. Ez a kiinduló kártya helyzete: egy magabiztos, folyékony javaslat, amely egy alapvető korlátot figyelmen kívül hagyott.
+
+![Az MI öt állítása a CASE02-ben és ellenőrzésük. Az állítások egy része igazolt, más része elutasított vagy forrásra vár.](../abrak/gen/f27-allitasok.svg){#fig-mi-allitasok width=100%}
+
+## Adatok strukturálása és forrásellenőrzés {#sec-mi-forras}
+
+A nyelvi modellek **hallucinációra** hajlamosak: folyékony, hihető, de a forrásanyaggal ellentétes vagy kitalált tartalmat generálnak, beleértve a nem létező hivatkozásokat is [@ji2023]. Ezért az MI által adott minden ténybeli állítást forráshoz kell kötni. Ha a forrás nem adható meg, az állítás **forrásra vár** státuszú, és nem kerülhet a döntési dokumentumba. A [-@fig-mi-allitasok]. ábrán az „elektromos autó karbantartása feleannyiba kerül” állítás ilyen: lehet, hogy igaz, de a saját adatainkban nem szerepel, és az MI nem adott forrást.
+
+Az MI jól használható viszont **meglévő adatok strukturálására**: ajánlatok, szerződések, e-mailek adatainak táblázatba rendezésére. Ilyenkor az ellenőrzés egyszerű: a táblázat minden cellája visszakereshető az eredeti dokumentumban. Egy szúrópróbaszerű ellenőrzés (például minden tizedik cella) és a teljes táblázat összegeinek összevetése a forrással jó gyakorlat.
+
+## Számításos eszköz és nyelvi magyarázat összekapcsolása {#sec-mi-szamitas}
+
+A nyelvi modellek a számolásban is tévedhetnek, és egy számítás eredményét nem mindig jelzik bizonytalannak. A megbízható megoldás a **munkamegosztás**: a számszerű eredményt egy tesztelt számítás adja (a könyv `_shared/esetek` mappájának Python-szkriptjei, a Döntési műhely munkafüzetei vagy az alkalmazások), a nyelvi modell pedig a számítás eredményéből magyarázatot ír. A CASE02-ben a „D értéke 73,4, az A-é 71,8” állítás **igazolt**, mert egyezik a tesztelt számítás eredményével (73,375 és 71,75).
+
+A modell magabiztossága és a helyesség közötti kapcsolatot **kalibrációnak** nevezzük ([-@sec-ellenorzo-eszkozok]. szakasz). A modern neurális hálózatok gyakran rosszul kalibráltak, általában túl magabiztosak [@guo2017]. A nyelvi modellek bizonyos feltételek mellett képesek jelezni, mennyire biztosak egy válaszban [@kadavath2022], de egy magabiztosan megfogalmazott szöveg **nem kalibrált döntési valószínűség**. Ha valószínűségre van szükség, azt modellből, adatból vagy kalibrált szakértői becslésből kell származtatni.
+
+::: {.prompt title="Mintaprompt: magyarázat a számítás eredményéből"}
+„Az alábbi táblázat egy tesztelt additív értékmodell eredménye (alternatívák, súlyok, részpontszámok, összpontszám). Írj belőle legfeljebb 150 szavas magyarázatot egy vezetői összefoglalóhoz. Csak a táblázatban szereplő számokat használd; ne számolj újra, és ne adj hozzá új állítást. A végén sorold fel, mely feltevésektől függ leginkább az eredmény.”
+:::
+
+## Érzékenység, ellenérvek és feltevéskritika {#sec-mi-kritika}
+
+Az MI egyik leghasznosabb szerepe a **kritikus partner**: ellenérvek, hiányzó szempontok és rejtett feltevések felvetése. Ez a [-@sec-tobb-nezopont]. szakasz többnézőpontú gondolkodásának és a [-@sec-korrelalt]. szakasz figyelmeztetésének gyakorlati alkalmazása: az MI egy további, független „becslő” lehet, ha nem a saját véleményünket kérjük vissza tőle.
+
+A [-@fig-mi-allitasok]. ábra utolsó állítása („a D első helye biztos”) **elutasított**, mert a [-@sec-rangelfogadottsag]. szakasz rangelfogadottsági elemzése szerint ±30%-os súlyváltozásnál a D csak az esetek 83,2%-ában első, a maradékban az A. A rangsor tehát robusztus, de nem biztos. Az MI-től kérhetünk érzékenységi kérdéseket („milyen súlyoknál változna a sorrend?”), de a választ a számítással kell ellenőrizni.
+
+::: {.prompt title="Mintaprompt: feltevéskritika"}
+„Az alábbi döntési javaslatot kaptam [javaslat]. Sorold fel azt az öt feltevést, amelytől a javaslat leginkább függ. Mindegyikhez írd le, milyen adat vagy megfigyelés cáfolná, és mi történne a döntéssel, ha a feltevés nem teljesülne. Ne értékeld a javaslatot összességében; csak a feltevéseket vizsgáld.”
+:::
+
+::: {.kitekintes title="Átviteli példa: túl magabiztos bevezetési javaslat"}
+A CASE07 új szolgáltatásának bevezetéséről az MI határozott, „azonnali, teljes körű bevezetést” javasolt. A [-@sec-informacio]. fejezet döntési fája szerint a felmérés várható értéke (EVSI = 9,6) meghaladja a költségét, a [-@sec-tanulas]. fejezet replikátormodellje pedig arra figyelmeztet, hogy a környezet változásakor a korábban sikeres stratégia gyorsan visszaszorulhat. Több modell együttesen tehát óvatosabb, lépcsőzetes bevezetést indokol; az MI magabiztossága nem helyettesíti ezt az elemzést.
+:::
+
+## Naplózás, reprodukálhatóság és felülvizsgálat {#sec-mi-naplo}
+
+Az MI-támogatott döntés akkor vállalható, ha utólag **visszakövethető**: milyen kérdést tettünk fel, milyen eszközzel (és milyen változattal), mit válaszolt, mit ellenőriztünk, és mi lett az állítások státusza. A [-@sec-dontesi-naplo]. szakasz döntési naplója ezzel az MI-naplóval egészül ki. A reprodukálhatóság érdekében a számítások kódja és adatai verziókövetett formában maradnak meg, a nyelvi modell válaszai pedig szó szerint, dátummal.
+
+A szabályozási keretek ugyanezt az irányt követik. Az amerikai NIST MI-kockázatkezelési keretrendszere négy funkciót (irányítás, feltérképezés, mérés, kezelés) határoz meg a megbízható MI-hez [@nist2023airmf], a generatív MI-re vonatkozó kiegészítő profilja pedig külön kezeli a konfabulációt, vagyis a magabiztosan előadott hamis tartalmat [@nist2024genai]. Az európai uniós MI-rendelet (2024/1689) kockázatalapú szabályozást vezetett be [@euaiact2024]; a 2026 júliusában elfogadott „Digital Omnibus” módosítás a III. melléklet szerinti nagy kockázatú rendszerekre (köztük az oktatási és a munkaerő-felvételi alkalmazásokra) vonatkozó kötelezettségek alkalmazását 2027. december 2-ra halasztotta [@euomnibus2026]. Szervezeti szinten az ISO/IEC 42001 szabvány ad keretet az MI-irányítási rendszerhez [@iso42001]. A szabályozási részleteket az alkalmazás idején mindig a hatályos szöveg alapján kell ellenőrizni.
+
+::: {.demo app="h27-mi-ellenorzes" nezet="K23" magassag="980" title="Próbáld ki: MI-javaslatok ellenőrzése"}
+Az alkalmazás előre rögzített MI-válaszokkal dolgozik, külső szolgáltatás és kulcs nélkül. Előbb jelöld meg, melyik állítást fogadnád el, majd futtasd az ellenőrzéseket (korlátok, újraszámítás, forrás, érzékenység). Az alkalmazás minden állításhoz státuszt rendel, és hibajavítási naplót készít. A két további nézetben alternatívagenerálást és feltevéskritikát próbálhatsz ki.
+:::
+
+::: {.osszefoglalo}
+- Az MI a döntési folyamat ellenőrizhető lépéseiben hasznos: jelöltek generálása, adatok strukturálása, magyarázat, ellenérvek; a kérdés és a döntés az ember felelőssége.
+- Minden MI-állításnak státusza van: generált, igazolt (forrással vagy tesztelt számítással alátámasztott) vagy elutasított.
+- A generált jelölteket ugyanazokkal a korlátokkal és kritériumkövetelményekkel kell szűrni, mint bármely más javaslatot.
+- A számszerű eredményt tesztelt számítás adja, a nyelvi modell a magyarázatot írja; a magabiztos szöveg nem kalibrált valószínűség.
+- Az MI kritikus partnerként ellenérveket és feltevéseket vethet fel, de az érzékenységi állításokat számítással kell ellenőrizni.
+- Az MI-támogatott döntés naplózott, reprodukálható és felülvizsgálható; a szabályozási keretek (NIST AI RMF, EU MI-rendelet, ISO/IEC 42001) ugyanezt várják el.
+:::
+
+::: {.onell}
+1. Miért nem a nyelvi modell adja a számszerű eredményt a javasolt munkafolyamatban?
+2. Milyen ellenőrzéssel szűrhető ki az a hiba, hogy az MI egy kizárt alternatívát tett első helyre?
+3. Mi a különbség egy „forrásra vár” és egy „elutasított” státuszú állítás között?
+4. Miért nem helyettesíti egy magabiztos MI-válasz a valószínűségi becslést?
+5. Mit kell rögzíteni egy MI-napló bejegyzésében?
+
+::: {.megoldas}
+1. Mert a nyelvi modellek a számolásban is tévedhetnek, és a hibát nem mindig jelzik; a tesztelt számítás reprodukálható és ellenőrizhető.
+2. A kötelező korlátok ellenőrzésével (előszűrés): az E megoldás hatótávja (180 km) nem éri el a 250 km-es korlátot.
+3. A „forrásra vár” állítás lehet igaz, de még nincs alátámasztva, ezért nem kerülhet a döntési dokumentumba; az „elutasított” állításról kiderült, hogy hibás, ellenőrizhetetlen vagy korlátot sért.
+4. Mert a nyelvi modellek magabiztossága gyakran rosszul kalibrált; a döntési valószínűséget modellből, adatból vagy kalibrált szakértői becslésből kell származtatni.
+5. A kérdést (promptot), az eszközt és változatát, a dátumot, a választ szó szerint, az elvégzett ellenőrzéseket és az állítások státuszát, valamint azt, hogy mi került be a döntésbe.
+:::
+:::
+
+::: {.forras}
+- Ji, Z. és mtsai (2023): Survey of hallucination in natural language generation [@ji2023].
+- Parasuraman, R., Manzey, D. H. (2010) – automatizálási torzítás [@parasuraman2010].
+- Dell'Acqua, F. és mtsai (2023) – az MI egyenetlen képességhatára tudásmunkában [@dellacqua2023].
+- NIST (2023, 2024): AI RMF 1.0 és a generatív MI profil [@nist2023airmf; @nist2024genai].
+- Az (EU) 2024/1689 rendelet és a 2026-os módosítás [@euaiact2024; @euomnibus2026].
+:::
+
+::: {.labor}
+A Döntési műhely 27. műhelyében az MI-ellenőrző alkalmazással (H27) előre rögzített MI-válaszokat ellenőrizhetsz, és hibajavítási naplót készíthetsz. Az N27 notebook a CASE02 számításait futtatja, és egy opcionális (alaphelyzetben kikapcsolt) külső MI-hívás válaszát veti össze velük. A műhely produktuma egy ellenőrzött munkafolyamat, egy hibajavítási napló és egy elutasított MI-javaslat indoklással.
+:::

@@ -1,0 +1,13 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{peabra}
+\begin{document}
+\begin{tikzpicture}
+\begin{axis}[xbar, width=110mm, height=58mm, bar width=4mm, xmin=-0.55, xmax=0.45, ytick=data, symbolic y coords={C,B,A,D},
+  axis lines=left, xlabel={áram}, every axis label/.style={font=\footnotesize}, ticklabel style={font=\scriptsize}, enlarge y limits=0.22,
+  legend style={font=\scriptsize, draw=none, at={(0.5,1.03)}, anchor=south, legend columns=3}, extra x ticks={0}, extra x tick style={grid=major, grid style={peSotet}}]
+  \addplot[fill=peZold, draw=none] coordinates {(0.3910,A) (0.2778,B) (0.1986,C) (0.3257,D)}; \addlegendentry{pozitív áram $\phi^{+}$}
+  \addplot[fill=pePiros!80, draw=none] coordinates {(-0.2667,A) (-0.2646,B) (-0.4854,C) (-0.1764,D)}; \addlegendentry{negatív áram $-\phi^{-}$}
+  \addplot[fill=peKek, draw=none] coordinates {(0.1243,A) (0.0132,B) (-0.2868,C) (0.1493,D)}; \addlegendentry{nettó áram $\phi$}
+\end{axis}
+\end{tikzpicture}
+\end{document}

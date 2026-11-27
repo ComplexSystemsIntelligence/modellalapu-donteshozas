@@ -1,0 +1,17 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{peabra}
+\begin{document}
+\begin{tikzpicture}
+\begin{axis}[width=120mm, height=58mm, xmin=0, xmax=30, ymin=0, ymax=1.05, axis lines=left,
+  xlabel={eltelt napok}, ylabel={felidézési valószínűség},
+  every axis label/.style={font=\footnotesize}, ticklabel style={font=\scriptsize}, grid=major, grid style={peSzurkeH},
+  legend style={font=\scriptsize, draw=none, at={(0.5,-0.25)}, anchor=north, legend columns=2}]
+  \addplot[peSzurke, dashed, line width=1.2pt, domain=0:30, samples=120] {exp(-x/2)}; \addlegendentry{ismétlés nélkül ($s=2$ nap)}
+  \addplot[peKiemel, line width=1.3pt, domain=0:2, samples=40, forget plot] {exp(-x/2)};
+  \addplot[peKiemel, line width=1.3pt, domain=2:6, samples=60, forget plot] {exp(-(x-2)/4)};
+  \addplot[peKiemel, line width=1.3pt, domain=6:14, samples=80, forget plot] {exp(-(x-6)/8)};
+  \addplot[peKiemel, line width=1.3pt, domain=14:30, samples=120] {exp(-(x-14)/16)}; \addlegendentry{ismétlés a 2., 6. és 14. napon (szemléltetés)}
+  \foreach \t in {2,6,14}{\addplot[peKiemel, dotted] coordinates {(\t,0) (\t,1)};}
+\end{axis}
+\end{tikzpicture}
+\end{document}

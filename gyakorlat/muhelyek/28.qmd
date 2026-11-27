@@ -1,0 +1,105 @@
+# Integrált döntési feljegyzés {#sec-muhely-28}
+
+::: {.cel}
+A műhely végére képes leszel
+
+- a teljes döntési folyamatot egy saját vagy a CASE02 eseten végigvinni;
+- eltérő módszerek eredményeit a feltevésekre visszavezetni;
+- feltételes ajánlást, követési tervet és reprodukálható csomagot készíteni.
+:::
+
+**Háttér:** [28. fejezet – Integrált döntési műhely és saját projekt](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/kezikonyv/fejezetek/28-integralt-muhely.html). A műhely a fejezet kártyáihoz tartozó interaktív nézeteket, a munkafüzetet, a notebookot és a feladatokat fogja össze.
+
+## Az alkalmazás {.unnumbered}
+
+::: {.content-visible when-format="html"}
+```{=html}
+<iframe class="alkalmazas" src="../alkalmazasok/h28-feljegyzes.html" title="Integrált döntési feljegyzés" loading="lazy" style="width:100%;height:1150px;border:1px solid #d8dee6;border-radius:4px"></iframe>
+```
+:::
+
+[Az alkalmazás megnyitása külön lapon](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h28-feljegyzes.html). A nézetek közvetlenül is elérhetők:
+
+- [F28 – Feltételes ajánlás](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h28-feljegyzes.html#F28)
+- [D49 – Három munkaciklus](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h28-feljegyzes.html#D49)
+
+Minden nézet ugyanazt az ívet követi: előbb rögzíted a tippedet, aztán kísérletezel, végül egy mondatban leírod, melyik feltevésen múlik a következtetés. A bevitt adatok csak a saját böngésződben maradnak.
+
+## Feladatok {.unnumbered}
+
+1. Az **F28** nézetben változtasd a költségsúlyt és a forgatókönyvet, és figyeld a feljegyzés változását. Adj meg legalább három újranyitási feltételt.
+2. A **D49** nézetben hasonlítsd össze az egy hosszú és a három lezárt munkaciklust.
+3. Készítsd el a saját döntési projekted (lásd a lenti folyamatábrát és mintapromptokat).
+4. Az **E28** munkafüzetben és az **N28** notebookban reprodukáld a CASE02 teljes elemzését egy fájlban, és ellenőrizd a referenciaértékeket.
+5. Értékeld saját projektedet a kézikönyv 28. fejezetének értékelési szempontjai szerint.
+
+## Munkafüzet és notebook {.unnumbered}
+
+- **E28.xlsx** – [letöltés](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/munkafuzetek/E28.xlsx). Makró nélküli Excel-munkafüzet látható képletekkel; az *Ellenőrzés* lap a kézikönyv referenciaértékeivel veti össze az eredményt.
+- **N28.ipynb** – [megnyitás Google Colabban](https://colab.research.google.com/github/ComplexSystemsIntelligence/modellalapu-donteshozas/blob/main/gyakorlat/notebookok/N28.ipynb). A notebook a tárolóból tölti be az adatokat, és az utolsó cellája ellenőrzi a kézikönyv számait.
+
+## Mintapromptok {.unnumbered}
+
+A mintapromptok általános nyelvi modellekkel használhatók. A válasz számait mindig vesd össze az alkalmazás, a munkafüzet vagy a notebook eredményével, és a ténybeli állításokat kösd forráshoz (lásd a kézikönyv 27. fejezetét).
+
+::: {.prompt title="1. mintaprompt"}
+Saját döntési projektem kérdése: [kérdés]. Segíts ellenőrizni, hogy a helyzetlap teljes-e (döntéshozó, határidő, célok, korlátok, alternatívák, érintettek, bizonytalanságok, rendszerhatár). Ahol hiány van, tegyél fel kérdést; ne töltsd ki helyettem.
+:::
+
+::: {.prompt title="2. mintaprompt"}
+Ez az elemzésem összefoglalója [összefoglaló]. Fogalmazz meg belőle legfeljebb kétoldalas vezetői feljegyzésvázlatot a következő szerkezetben: ajánlás, indoklás, feltételek, újranyitási feltételek, fennmaradó nézeteltérések. Csak a megadott számokat használd, és jelöld, ahol az ajánlás bizonytalan.
+:::
+
+## A saját döntési projekt menete {.unnumbered}
+
+![A saját döntési projekt lépései és átadandó dokumentumai. A visszafelé mutató nyilak a feltevések újragondolását jelölik.](../abrak/gen/projekt.svg){#fig-projekt width=100%}
+
+A projekt minden lépéséhez egy-egy mintaprompt tartozik; a lépések sorrendje kötött, az időzítés a kurzus rendjéhez igazodik.
+
+::: {.prompt title="1. lépés – Helyzetlap"}
+Segíts megfogalmazni egy mondatban a döntési kérdést: [helyzet]. Kérdezz rá a döntéshozóra, a határidőre és a kötelező korlátokra; ne találd ki őket.
+:::
+
+::: {.prompt title="2. lépés – Alternatívák"}
+Javasolj a következő döntéshez legalább négy, érdemben eltérő alternatívát [kérdés és korlátok], és jelöld, melyik sérthet kötelező korlátot.
+:::
+
+::: {.prompt title="3. lépés – Kritériumok és adatok"}
+Bontsd a céljaimat [célok] mérhető kritériumokra (irány, mértékegység, mérési szabály), és sorold fel, honnan szerezhetők be az adatok. Adatot ne találj ki.
+:::
+
+::: {.prompt title="4. lépés – Preferenciák"}
+Fogalmazz meg swing-kérdéseket a kritériumaimhoz [kritériumok és horgonyok], amelyeket az érintetteknek feltehetek.
+:::
+
+::: {.prompt title="5. lépés – Modellek és számítás"}
+Ellenőrizd a számítási mellékletem lépéseit [leírás], és jelöld, hol lehet hiba; ne számolj újra helyettem, csak a módszert vizsgáld.
+:::
+
+::: {.prompt title="6. lépés – Érzékenység"}
+Az eredményem [táblázat]. Sorold fel azokat a feltevéseket, amelyek változása megfordíthatja az első helyet, és javasolj mindegyikhez egy vizsgálható tartományt.
+:::
+
+::: {.prompt title="7. lépés – Feljegyzés és követés"}
+Készíts a megadott eredményekből legfeljebb kétoldalas vezetői feljegyzésvázlatot (ajánlás, indoklás, feltételek, újranyitási feltételek, fennmaradó nézeteltérések), csak a megadott számokkal.
+:::
+
+## Ellenőrző szempontok {.unnumbered}
+
+- A döntési kérdés pontos, legalább négy érdemi alternatívával és öt indokolt kritériummal.
+- Az adatok eredete és a preferenciafelvétel dokumentált.
+- Az érzékenységvizsgálat küszöböt és döntési következményt ad.
+- Az ajánlás feltételes, újranyitási feltételekkel.
+- Az elemzés másik gépen is reprodukálható.
+
+::: {.onell}
+1. Miért feltételes az ajánlás?
+2. Hogyan oldjuk fel két módszer eltérő eredményét?
+3. Mi a három munkaciklus előnye?
+
+::: {.megoldas}
+1. Mert az eredmény feltevéseken (súlyok, forgatókönyvek) áll; a feltételek és az újranyitási jelek kimondják, meddig érvényes.
+2. Visszatérünk a feltevésekhez: melyik feltevés okozza az eltérést, és melyik illik jobban a helyzethez.
+3. Minden kör végén van átadható eredmény, és az alapvető hibák korán kiderülnek.
+:::
+:::

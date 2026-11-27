@@ -1,0 +1,19 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{peabra}
+\begin{document}
+\begin{tikzpicture}[every node/.append style={font=\scriptsize}]
+  \begin{scope}
+    \node[font=\cimbetu\small, text=peZold] at (0,2.4) {Következetes ítéletek};
+    \node[sotetdoboz=24mm, font=\scriptsize\bfseries] (g) at (90:1.5) {Gazdaságosság}; \node[doboz=22mm] (k) at (210:1.7) {Környezet}; \node[doboz=22mm] (h) at (330:1.7) {Használhatóság};
+    \draw[nyil] (g) -- node[left, font=\scriptsize] {3$\times$} (k); \draw[nyil] (h) -- node[below, font=\scriptsize] {3$\times$} (k); \draw[ketnyil] (g) -- node[right, font=\scriptsize] {1$\times$} (h);
+    \node[zolddoboz=46mm] at (0,-2.6) {$w = (0{,}429;\ 0{,}143;\ 0{,}429)$\\$\lambda_{\max} = 3$, CR $= 0$};
+  \end{scope}
+  \begin{scope}[xshift=7.2cm]
+    \node[font=\cimbetu\small, text=pePiros] at (0,2.4) {Körbe futó ítéletek};
+    \node[sotetdoboz=24mm, font=\scriptsize\bfseries] (g) at (90:1.5) {Gazdaságosság}; \node[doboz=22mm] (k) at (210:1.7) {Környezet}; \node[doboz=22mm] (h) at (330:1.7) {Használhatóság};
+    \draw[nyil] (g) -- node[left, font=\scriptsize] {3$\times$} (k); \draw[nyil] (k) -- node[below, font=\scriptsize] {3$\times$} (h); \draw[nyil] (h) -- node[right, font=\scriptsize] {2$\times$} (g);
+    \node[pirosdoboz=46mm] at (0,-2.6) {$w = (0{,}379;\ 0{,}331;\ 0{,}289)$\\$\lambda_{\max} = 4{,}00$, CR $= 0{,}86$};
+  \end{scope}
+  \node[felirat, text width=130mm] at (3.6,-3.7) {A nyíl a fontosabb felé mutat, a szám az ítélet erőssége. A jobb oldali ítéletek körbe futnak: G $>$ K $>$ H $>$ G. A konzisztenciaarány ezt jelzi, de nem mondja meg, melyik ítélet a hibás.};
+\end{tikzpicture}
+\end{document}

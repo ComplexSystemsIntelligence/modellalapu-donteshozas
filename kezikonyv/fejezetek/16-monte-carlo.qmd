@@ -1,0 +1,147 @@
+# Monte Carlo-szimuláció és bizonytalan következmények {#sec-monte-carlo}
+
+![](../abrak/gen/terkep-16.svg){width=100%}
+
+::: {.kartya kartya="F16" title="Elég összehasonlítani a két átlagot?" demo="h16-szimulacio#D38"}
+Két ajánlat átlagos éves költsége hasonló. Az egyiknél ritkán, de előfordulhat egy nagy javítási tétel, a másiknál egyenletesebb a kiadás.
+
+**A lényeg:** Az átlag mellett az eredmények eloszlása és a nagy veszteségek lehetősége is számít.
+
+**Kérdés:** Melyik költségpályát választanád, ha egy nagy javítás meghiúsítaná az éves tervedet?
+:::
+
+A döntési fa néhány diszkrét eseménnyel írja le a bizonytalanságot. Sok döntésben azonban a bizonytalan mennyiségek folytonosak (energiaár, futásteljesítmény, kereslet), és sok van belőlük egyszerre. Az ilyen helyzetekben a következmények eloszlását **Monte Carlo-szimulációval** becsüljük: a bizonytalan bemenetekből sokszor, véletlenszerűen mintát veszünk, mindegyik mintára kiszámítjuk a következményt, és a kapott értékek eloszlását elemezzük. A módszert Nicholas Metropolis és Stanisław Ulam írta le először 1949-ben [@metropolis1949]; ma a kockázatelemzés egyik alapeszköze [@vose2008]. Ez a fejezet a CASE02 ötéves költségét szimulálja, és összekapcsolja az eredményt a többkritériumos értékeléssel.
+
+::: {.cel}
+A fejezet végére képes leszel
+
+- egy döntési probléma bizonytalan bemeneteihez indokolt eloszlást választani;
+- kezelni a bemenetek közötti függőséget és a közös kockázati tényezőket;
+- felírni és futtatni egy egyszerű szimulációs modellt, rögzített véletlenmaggal;
+- összegezni az eredményeloszlást (átlag, szórás, kvantilisek, túllépési valószínűség);
+- megkülönböztetni a bemeneti bizonytalanságot a Monte Carlo-becslés saját hibájától;
+- a szimuláció eredményét egy többkritériumos értékeléshez kapcsolni.
+:::
+
+A fejezet a bizonytalan bemenetekkel és az eloszlások választásával kezd. Ezután a függőségek és a közös kockázati tényezők szerepét tárgyalja, majd a mintavételt, az ismételhetőséget és a szimulációs hibát. A negyedik szakasz az eredmények összegzését, az ötödik az érzékenységet, a hatodik pedig a szimuláció és az értékelés kapcsolatát mutatja be.
+
+## Bizonytalan bemenetek és eloszlások {#sec-eloszlasok}
+
+::: {.kartya kartya="D38" title="Mi jön ki, ha ezerszer lejátszod?" demo="h16-szimulacio#D38"}
+A költségtáblázatban egyetlen szám áll az energiaárra, a futásra és a javításra. Mindhárom bizonytalan. Ha ezerszer lejátszhatnád az öt évet, a teljes költség minden alkalommal más lenne.
+
+**A lényeg:** A szimuláció a bizonytalan bemenetekből a következmények teljes eloszlását állítja elő.
+
+**Kérdés:** Mekkora költségre készülnél fel, ha húszból egyszer sem akarnál a keret fölé kerülni?
+:::
+
+A szimuláció első lépése a bizonytalan bemenetek azonosítása és mindegyikhez egy **valószínűségeloszlás** megadása. Az eloszlást az adatokból, a mechanizmus ismeretéből vagy szakértői becslésből választjuk [@vose2008]. A leggyakoribb választások:
+
+- **háromszög-eloszlás:** ha csak a legkisebb, a legvalószínűbb és a legnagyobb értéket ismerjük (szakértői becslésnél gyakori);
+- **lognormális eloszlás:** pozitív, jobbra ferde mennyiségekre, például árakra, ahol a relatív változások számítanak;
+- **Bernoulli-eloszlás:** ritka, igen–nem eseményekre, például egy nagy javításra;
+- **normális eloszlás:** sok kis, független hatás összegére, ha a negatív értékek nem okoznak problémát.
+
+::: {.eset eset="2" title="CASE02 – A teljes birtoklási költség szimulációs modellje"}
+Az ötéves költség négy részből áll: egy fix részből (beszerzés, karbantartás, biztosítás, mínusz a maradványérték), az energiaköltségből, és egy ritka, nagy javítási tételből. A bizonytalan bemenetek: az éves futás háromszög-eloszlású (20, 25 és 32 ezer km); az üzemanyagár lognormális, 600 Ft/l átlaggal és 15%-os relatív szórással; a villamosenergia-ár lognormális, 80 Ft/kWh átlaggal és 25%-os relatív szórással. A nagy javítás esélye öt év alatt A-nál 15% (1,5 millió Ft), B-nél 10% (1,2 millió), C-nél 5% (0,5 millió, a bérlet nagyrészt fedezi), D-nél 8% (3,0 millió, akkumulátorcsere). A fix részt úgy választottuk meg, hogy a várható költség megegyezzen a determinisztikus C1 értékkel (10, 12, 14, 11 millió Ft); ez a modell kiinduló feltevése, nem utólagos igazítás. A számértékek szemléltetők.
+:::
+
+![A CASE02 költségszimulációjának szerkezete. A bizonytalan bemenetekből közös mintákon keresztül számoljuk a jelöltek költségét; az üzemanyag- és a villamosenergia-árat egy közös tényező köti össze.](../abrak/gen/f16-folyamat.svg){#fig-mc-folyamat width=100%}
+
+## Függőség és közös kockázati tényezők {#sec-fuggoseg}
+
+A bemenetek ritkán függetlenek egymástól. Az üzemanyag- és a villamosenergia-ár egy energiapiaci sokk idején együtt mozdul el; a futásteljesítmény és a karbantartási költség együtt nő. Ha a függőséget figyelmen kívül hagyjuk, a szimuláció rosszul becsüli a kockázatot: túl szűknek vagy túl szélesnek mutatja az eredményeloszlást, és rosszul becsüli a jelöltek összevetését.
+
+A CASE02-ben a két energiaárat egy **közös energiaár-tényező** köti össze: mindkét ár logaritmusa egy közös és egy egyéni véletlen komponensből áll, $\rho = 0{,}6$ közös súllyal. A másik fontos elv a **közös minták** (*common random numbers*) használata: egy adott mintában ugyanaz a futás és ugyanaz az energiapiaci helyzet érvényes minden jelöltre. A szimuláció így azt méri, hogyan viselkednek a jelöltek *ugyanabban a jövőben*, és nem keveri össze a jelöltek közötti különbséget a minták közötti véletlen eltéréssel.
+
+A függőség hatása itt mérsékelt, de jól látható. Korrelált árakkal annak esélye, hogy D öt év alatt olcsóbb legyen A-nál, 16,4%; független árakkal 18,6%. A korreláció miatt a két jelölt energiaköltsége együtt mozog, így a különbségük kevésbé szóródik, és D ritkábban kerül A elé.
+
+::: {.hiba title="A független mintavétel nem helyettesíti a közös kockázatot"}
+Ha minden jelöltet külön, egymástól független mintákkal szimulálunk, vagy a bemeneteket függetlennek tekintjük, pedig közös okuk van, a szimuláció hamis képet ad. Egy energiapiaci sokk minden jelöltet egyszerre érint; ezt a modellben is így kell leírni. A túl szűk bemeneti eloszlás ugyanígy pontosnak látszó, de félrevezető eredményt ad: a szimuláció nem lehet bizonyosabb a bemeneteinél.
+:::
+
+## Mintavétel, ismételhetőség és szimulációs hiba {#sec-szimulacios-hiba}
+
+A szimuláció $N$ mintát vesz. Az eredményként kapott átlag maga is véletlen: egy másik $N$ elemű mintából kissé más jönne ki. Ez a **Monte Carlo-hiba**, amelyet a **standard hiba** mér: $\text{SE} = s/\sqrt{N}$, ahol $s$ a mintabeli szórás. A standard hiba a mintaelemszám négyzetgyökével csökken: négyszer annyi minta a hibát felére csökkenti ([-@fig-konvergencia]. ábra).
+
+![A D és az A közötti átlagos költségkülönbség becslése a mintaelemszám függvényében, a standard hiba kétszeresével. A becslés az elméleti 1,0 millió forinthoz tart, a hiba $1/\sqrt{N}$ ütemben csökken.](../abrak/gen/f16-konvergencia.svg){#fig-konvergencia width=82%}
+
+Fontos különbséget tenni a kétféle bizonytalanság között. A **bemeneti bizonytalanság** a világ tulajdonsága (nem tudjuk, mennyi lesz az energiaár); ezt a szimuláció *leírja*, és több mintával nem csökken. A **Monte Carlo-hiba** a számítás tulajdonsága; több mintával tetszőlegesen kicsivé tehető. A CASE02-ben 20 ezer mintával a költségek átlagának standard hibája 0,004–0,007 millió forint, a szórása viszont 0,5–1,0 millió forint: a számítás pontos, a világ bizonytalan.
+
+Az **ismételhetőséghez** rögzített véletlenmag (*seed*) kell: ugyanazzal a maggal ugyanaz az eredmény jön ki. A véletlenszám-mag azonban nem garantál azonos mintákat különböző programok és platformok között (az Excel, a Python és a böngésző más véletlenszám-generátort használ). Ezért a könyv a formátumok közötti ellenőrzéshez egy **rögzített mintatáblát** használ: 1000 előre legenerált mintát, amelyet a H16 alkalmazás, az E16 munkafüzet és az N16 notebook egyaránt beolvas, és amelyen pontosan ugyanazt az eredményt kell adniuk. A „natív” futtatás, saját véletlenszámokkal, külön mód, amelynek eredményét statisztikai tűréshatárral vizsgáljuk.
+
+## Kvantilis, veszteségküszöb és túllépési esély {#sec-kvantilis}
+
+A szimuláció eredménye egy eloszlás, amelyet néhány mutatóval összegzünk:
+
+- **átlag és szórás:** a várható érték és a szóródás;
+- **kvantilisek:** a P5 és a P95 az az érték, amely alatt a minták 5, illetve 95%-a van; a P95 a „húszból egyszer előforduló rossz eset”;
+- **túllépési valószínűség:** annak esélye, hogy a költség egy küszöböt (keretet) meghalad.
+
+| Jelölt | Átlag | Szórás | P5 | P50 | P95 | P(költség > 13 M Ft) |
+|:--|--:|--:|--:|--:|--:|--:|
+| A | 10,00 | 0,88 | 8,79 | 9,87 | 11,64 | 0,3% |
+| B | 12,00 | 0,63 | 11,14 | 11,91 | 13,19 | 7,6% |
+| C | 14,00 | 0,51 | 13,29 | 13,94 | 14,93 | 99,7% |
+| D | 11,00 | 0,97 | 10,04 | 10,75 | 13,53 | 7,7% |
+
+: A CASE02 ötéves költségének szimulált eloszlása (millió Ft, 20 ezer minta, korrelált energiaárak) {#tbl-mc}
+
+A táblázat a nyitókártya kérdésére felel ([-@fig-hisztogram]. ábra). D átlaga mindössze egymillió forinttal nagyobb A-énál, de a P95-értéke közel kétmillióval: a 8%-os esélyű akkumulátorcsere egy hosszú jobb oldali farkat ad az eloszlásnak. Ha a szervezet 13 millió forintos keretet nem léphet túl, D 7,7%, A 0,3% eséllyel lépi túl. Egy kockázatkerülő döntéshozó számára ez a különbség fontosabb lehet, mint az átlagok különbsége. A medián (P50) D-nél kisebb az átlagnál: a legtöbb esetben D költsége 10,8 millió körül van, de a ritka nagy javítás felhúzza az átlagot.
+
+![Az A és a D jelölt ötéves költségének szimulált eloszlása. D eloszlásának jobb oldali farka a ritka akkumulátorcsere következménye; a szaggatott vonal a 13 millió forintos tűréshatár.](../abrak/gen/f16-hisztogram.svg){#fig-hisztogram width=100%}
+
+::: {.demo app="h16-szimulacio" nezet="D38" magassag="1020" title="Próbáld ki: szimulációs eloszlás"}
+Előbb tippeld meg, melyik jelöltnél nagyobb az esélye a 13 millió forintos keret túllépésének. Ezután változtasd a mintaelemszámot, a bemeneti eloszlások szélességét, a korrelációt és a javítási kockázatot. Az alkalmazás kirajzolja az eloszlásokat, kiszámítja a kvantiliseket és a túllépési esélyt, és a rögzített mintatábla módban a könyv referenciaértékeit adja.
+:::
+
+## Bemeneti és szerkezeti érzékenység {#sec-mc-erzekenyseg}
+
+A szimuláció után érdemes megnézni, *melyik* bemenet bizonytalansága adja az eredmény bizonytalanságának nagyobb részét. A legegyszerűbb eljárás, hogy a bemeneteket egyenként rögzítjük a várható értékükön, és megnézzük, mennyivel csökken az eredmény szórása. A CASE02-ben D-nél a szórás legnagyobb része a ritka akkumulátorcseréből ered; ha ezt rögzítenénk, a szórás nagyjából a felére csökkenne. Ez azt jelzi, hogy D kockázatát leginkább egy garanciális vagy biztosítási megállapodás csökkentené. Az ilyen vizsgálatok formális kiterjesztései a globális érzékenységvizsgálat módszerei, amelyek a teljes bemeneti térben bontják fel a szórást [@saltelli2008].
+
+A **szerkezeti érzékenység** a modell felépítésére vonatkozik: mi történik, ha más eloszlást választunk, vagy egy mechanizmust másként írunk le? Ha például az akkumulátorcsere esélye nem 8, hanem 15%, vagy a villamosenergia-ár nem lognormális, hanem egy sokkal szélesebb eloszlást követ, a következtetés változhat. A szerkezeti bizonytalanságot nem lehet több mintával csökkenteni; forgatókönyvekkel és a modell feltevéseinek vitájával kell kezelni ([-@sec-mely-bizonytalansag]. fejezet).
+
+## A szimuláció összekapcsolása az értékeléssel {#sec-mc-mcda}
+
+A szimuláció eredménye közvetlenül beépíthető a többkritériumos értékelésbe. A [-@sec-erzekenyseg-additiv]. szakasz szerint az additív modellben D akkor előzi meg A-t, ha a két jelölt ötéves költségének különbsége 1,464 millió forintnál kisebb ($V_\text{D} - V_\text{A} = 3{,}5\,(c_\text{A} - c_\text{D}) + 5{,}125$, ami $c_\text{D} - c_\text{A} < 1{,}464$ esetén pozitív). A szimulált költségekből ennek esélye **74,8%**. A bázissúlyokkal tehát D a költségbizonytalanság mellett az esetek mintegy háromnegyedében marad az első, egynegyedében A kerül elé.
+
+Ez az eredmény a [-@sec-rangelfogadottsag]. szakasz rangelfogadottságához hasonló, de más forrásból ered: ott a súlyok, itt a következmények bizonytalansága okozza a rangsor változékonyságát. A két vizsgálat együtt adja a javaslat stabilitásának teljesebb képét. A CASE02 döntési feljegyzésébe így kerülhet: „D a bázissúlyokkal és a várható költségekkel az első; a költségbizonytalanság mellett 75%, a súlyok ±30%-os bizonytalansága mellett 83% eséllyel marad az első. D fő kockázata az akkumulátorcsere; ennek garanciális kezelése a javaslat feltétele.”
+
+::: {.kitekintes title="Átviteli példa: kapacitástartalék bizonytalan kereslet mellett (CASE04)"}
+Egy ügyfélszolgálat napi kereslete bizonytalan: átlagosan 400 megkeresés, de egyes napokon 550 is előfordul. A vezető azt mérlegeli, mekkora kapacitást tartson. Egy szimuláció a napi keresletet egy illesztett eloszlásból mintavételezi, és minden kapacitásszintre kiszámítja a kiszolgálatlan megkeresések arányát és a várakozási időt. Az eredmény nem egyetlen optimális kapacitás, hanem egy görbe: mennyi többletköltség mekkora szolgáltatási szintet biztosít. A döntéshozónak ezen a görbén kell kiválasztania az elfogadható kompromisszumot, ahogy a [-@sec-pareto-front]. szakaszban a Pareto-fronton.
+:::
+
+::: {.osszefoglalo}
+- A Monte Carlo-szimuláció a bizonytalan bemenetek mintavételezésével a következmények teljes eloszlását állítja elő.
+- Az eloszlást az adatokból, a mechanizmusból vagy szakértői becslésből választjuk; a túl szűk eloszlás félrevezetően pontos eredményt ad.
+- A függő bemeneteket közös tényezővel, a jelöltek összevetését közös mintákkal kell modellezni.
+- A Monte Carlo-hiba $s/\sqrt N$ ütemben csökken; a bemeneti bizonytalanság nem csökken több mintával. A formátumok közötti ellenőrzéshez rögzített mintatábla kell.
+- Az eredményt átlaggal, szórással, kvantilisekkel és túllépési valószínűséggel összegezzük; a CASE02-ben D átlaga alig nagyobb A-énál, de a P95-értéke és a keret túllépésének esélye lényegesen nagyobb.
+- A szimuláció az értékelésbe is beépíthető: a költségbizonytalanság mellett D 74,8% eséllyel marad az első az additív modellben.
+:::
+
+::: {.onell}
+1. Mi a különbség a bemeneti bizonytalanság és a Monte Carlo-hiba között? Melyik csökken több mintával?
+2. Egy szimulációban 2500 minta mellett az átlag standard hibája 0,04. Hány minta kell a 0,01-es standard hibához?
+3. Miért fontos, hogy minden jelöltet ugyanazokkal a mintákkal szimuláljunk?
+4. Miért nagyobb D P95-értéke A-énál, ha az átlaguk alig különbözik?
+5. Egy elemző az energiaárakat függetlennek tekinti, mert „így egyszerűbb”. Milyen irányban torzíthatja ez a jelöltek összevetését?
+
+::: {.megoldas}
+1. A bemeneti bizonytalanság a világ tulajdonsága, a szimuláció leírja, de nem csökkenti; a Monte Carlo-hiba a becslés pontatlansága, amely több mintával csökken.
+2. A standard hiba $1/\sqrt N$ ütemben csökken; negyedére csökkentéséhez 16-szor annyi minta, 40 000 kell.
+3. Mert így a jelöltek ugyanabban a jövőben (ugyanazzal a futással és energiapiaci helyzettel) kerülnek összevetésre, és a különbségük nem keveredik a minták közötti véletlen eltéréssel.
+4. Mert D-nél a ritka, de nagy akkumulátorcsere (8%, 3 millió Ft) hosszú jobb oldali farkat ad az eloszlásnak, amely az átlagot keveset, a felső kvantilist sokat növeli.
+5. A független árak mellett a jelöltek energiaköltsége kevésbé mozog együtt, így a különbségük jobban szóródik; az elemző túlbecsüli annak esélyét, hogy a drágább jelölt olcsóbb lesz (a CASE02-ben 16,4% helyett 18,6%).
+:::
+:::
+
+::: {.forras}
+- Metropolis, N., Ulam, S. (1949): The Monte Carlo method [@metropolis1949].
+- Vose, D. (2008): *Risk Analysis: A Quantitative Guide* – eloszlások választása, függőségek, eredmények összegzése [@vose2008].
+- Saltelli, A. és mtsai (2008): *Global Sensitivity Analysis: The Primer* – a bemeneti bizonytalanság felbontása [@saltelli2008].
+:::
+
+::: {.labor}
+A Döntési műhely 16. műhelyében a szimulációs alkalmazással (H16) a CASE02 költségeloszlását vizsgálhatod különböző bemeneti feltevések mellett. Az E16 munkafüzetben „rögzített példa” és „új kísérlet” mód van; az N16 notebook a rögzített mintatáblán ellenőrzi a három eszköz egyezését, és konvergenciavizsgálatot is végez.
+:::

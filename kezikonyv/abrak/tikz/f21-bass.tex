@@ -1,0 +1,17 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{peabra}
+\begin{document}
+\begin{tikzpicture}[declare function={F(\t)=(1-exp(-0.41*\t))/(1+(0.38/0.03)*exp(-0.41*\t)); f(\t)=0.41^2/0.03*exp(-0.41*\t)/(1+(0.38/0.03)*exp(-0.41*\t))^2;}]
+\begin{axis}[width=104mm, height=60mm, xmin=0, xmax=20, ymin=0, ymax=1050, axis lines=left, axis y line*=left,
+  xlabel={időszak}, ylabel={kumulált elfogadók}, every axis label/.style={font=\footnotesize}, ticklabel style={font=\scriptsize}]
+  \addplot[peKek, line width=1.5pt, domain=0:20, samples=100] {1000*F(x)};
+  \node[font=\scriptsize, text=peKek, anchor=west] at (axis cs:12,900) {kumulált (S alakú)};
+  \addplot[peSzurke, dashed] coordinates {(6.19,0) (6.19,1050)};
+  \node[font=\scriptsize, text=peSzurke, anchor=south west, rotate=90] at (axis cs:6.4,30) {csúcs: $t^{*} \approx 6{,}2$};
+\end{axis}
+\begin{axis}[width=104mm, height=60mm, xmin=0, xmax=20, ymin=0, ymax=130, axis y line*=right, axis x line=none, ylabel={új elfogadók időszakonként}, every axis label/.style={font=\footnotesize}, ticklabel style={font=\scriptsize}]
+  \addplot[peKiemel, line width=1.5pt, domain=0:20, samples=100] {1000*f(x)};
+  \node[font=\scriptsize, text=peKiemel, anchor=west] at (axis cs:8,105) {új elfogadók};
+\end{axis}
+\end{tikzpicture}
+\end{document}

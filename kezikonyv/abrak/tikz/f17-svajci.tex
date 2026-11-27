@@ -1,0 +1,15 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{peabra}
+\begin{document}
+\begin{tikzpicture}[x=1mm,y=1mm, every node/.append style={font=\scriptsize}]
+  \foreach \i/\nev/\lyuk in {0/{tartalék jármű-\\megállapodás}/{14,26.3}, 1/{garanciális\\csereprogram}/{28.1,42}, 2/{töltési terv\\két hálózattal}/{12,29.95}, 3/{felügyeleti\\jelzőszámok}/{31.8,46}}{
+    \begin{scope}[xshift=\i*28mm, yshift=-\i*3mm]
+      \fill[peSarga!35, draw=peSarga!80!black, line width=0.6pt] (0,0) -- (8,6) -- (8,58) -- (0,52) -- cycle;
+      \foreach \y in \lyuk {\fill[white, draw=peSarga!80!black] (4,\y) ellipse (2 and 3);}
+      \node[text width=22mm, align=center] at (4,-6) {\nev};
+    \end{scope}}
+  \draw[pePiros, line width=1.4pt, -{Stealth[length=3mm]}] (-12,27) -- (106,22) node[right, text=pePiros, align=left] {veszteség:\\a szolgáltatás leáll};
+  \node[text=pePiros, align=center] at (-14,33) {közös ok:\\regionális\\áramkimaradás};
+  \node[felirat, text width=130mm] at (48,-22) {A rétegek független hibái ritkán esnek egy vonalba. Egy közös ok azonban több réteget egyszerre gyengíthet (itt a töltési terv és a tartalék jármű is áramhoz kötött), és ilyenkor a lyukak egy vonalba rendeződnek.};
+\end{tikzpicture}
+\end{document}

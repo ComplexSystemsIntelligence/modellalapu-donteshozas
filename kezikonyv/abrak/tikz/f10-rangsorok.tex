@@ -1,0 +1,13 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{peabra}
+\begin{document}
+\begin{tikzpicture}[x=1mm,y=1mm, every node/.append style={font=\scriptsize}]
+  \foreach \x/\t in {0/{additív\\értékmodell}, 45/{TOPSIS}, 90/{PROMETHEE II}} \node[font=\scriptsize\bfseries, align=center] at (\x,8) {\t};
+  \foreach \r in {1,2,3,4} \node[text=peSzurke] at (-16,-\r*10) {\r.};
+  % additív: D A B C ; TOPSIS: D C B A ; PROMETHEE: D A B C
+  \foreach \nev/\a/\t/\p/\sz in {D/1/1/1/peKiemel, A/2/4/2/peKek, B/3/3/3/peZold, C/4/2/4/peLila}{
+    \draw[\sz, line width=1.6pt] (0,-\a*10) -- (45,-\t*10) -- (90,-\p*10);
+    \foreach \x/\y in {0/\a, 45/\t, 90/\p} {\fill[white] (\x,-\y*10) circle (3.2); \draw[\sz, line width=1.2pt] (\x,-\y*10) circle (3.2); \node[font=\scriptsize\bfseries, text=\sz] at (\x,-\y*10) {\nev};}}
+  \node[felirat, text width=110mm] at (45,-52) {Azonos adatok és azonos súlyszámok, három módszer. D mindhárom módszerrel első; A helye a TOPSIS-ban az utolsó, mert a kibocsátásban nagyon távol esik az ideáltól.};
+\end{tikzpicture}
+\end{document}

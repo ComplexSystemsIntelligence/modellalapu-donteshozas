@@ -1,0 +1,160 @@
+# Erőforrás-elosztás és többcélú optimalizálás {#sec-portfolio}
+
+![](../abrak/gen/terkep-13.svg){width=100%}
+
+::: {.kartya kartya="F13" title="A legjobb projektből lesz a legjobb csomag?" demo="h13-portfolio#K11"}
+A legjobb pontszámú projekt majdnem az egész éves keretet felemésztené. Három kisebb projekt együtt nagyobb eredményt hozhat, csak más kockázattal.
+
+**A lényeg:** A portfólió eredménye a projektek kombinációjától és a közös erőforráskorlátoktól is függ.
+
+**Kérdés:** Milyen kisebb projektcsomagot állítanál a nagy beruházás mellé összehasonlításra?
+:::
+
+Az eddigi fejezetekben egyetlen alternatívát választottunk ki több közül. Sok döntésben azonban nem egy, hanem *több* lehetőséget kell egyszerre kiválasztani: melyik projekteket finanszírozzuk, mely termékeket fejlesszük, mely képzéseket indítsuk el. A választást közös erőforrások korlátozzák, és a lehetőségek egymásra is hatnak: az egyik csak a másikkal együtt valósítható meg, kettő pedig kizárhatja egymást. Ez a **portfólióválasztás** problémája. A [-@sec-projektportfolio]. szakaszban láttuk, hogy a portfólióábra nem mondja meg, melyik csomag fér bele a keretbe. Ez a fejezet ezt a kérdést optimalizálási feladatként fogalmazza meg, és a CASE03 nyolc projektjére teljes felsorolással meg is oldja.
+
+::: {.cel}
+A fejezet végére képes leszel
+
+- megkülönböztetni egy alternatíva kiválasztását a portfólióválasztástól;
+- felírni a döntési változókat, a célfüggvényt és a korlátokat (költségvetés, kapacitás, kölcsönös kizárás, függőség);
+- felismerni a hátizsákfeladatot, és tudni, mikor oldható meg teljes felsorolással;
+- megmutatni egy dominált csomagot, és összevetni két nem dominált csomagot;
+- megkülönböztetni a Pareto-front támogatott és nem támogatott pontjait, és megmagyarázni a súlyozott összeg és az epszilon-korlát különbségét;
+- kiválasztani egy végrehajtható csomagot, és megindokolni a kompromisszumot.
+:::
+
+A fejezet a portfólióválasztás és az egyszeres kiválasztás különbségével kezd. Ezután a modell elemeit (döntési változók, célfüggvény, korlátok) írja fel, majd a hátizsákfeladatot és a teljes felsorolást mutatja be. A negyedik szakasz a két- és többcélú optimalizálást, a Pareto-frontot, a súlyozott összeget és az epszilon-korlátot tárgyalja. A fejezet a végrehajtható csomag kiválasztásával zárul.
+
+## Egy alternatíva kiválasztása és portfólióválasztás {#sec-portfolio-vs-egy}
+
+Az egyszeres kiválasztásnál a jelöltek egymást kizárják: egy járművet veszünk, az egyik ajánlatot fogadjuk el. A portfólióválasztásnál a lehetőségek egymás mellett valósulhatnak meg, és a döntés tárgya a **csomag**. Nyolc projekt esetén $2^8 = 256$ lehetséges csomag van, beleértve az üres csomagot (semmit sem valósítunk meg) és a teljes csomagot (mindet megvalósítjuk).
+
+A két feladat közötti legfontosabb különbség, hogy a csomag értéke nem mindig a projektek értékének összege, és a csomag megengedettsége a projektek *együttes* erőforrásigényétől függ. A legjobb egyedi projekt nem feltétlenül része a legjobb csomagnak: ha sok erőforrást köt le, kiszoríthat két-három kisebb, együtt értékesebb projektet. Ezért a projektek rangsora, akár egy kifinomult többkritériumos módszerrel készült, nem helyettesíti a csomagok összevetését.
+
+## Döntési változók, célfüggvények és megengedettség {#sec-portfolio-modell}
+
+::: {.kartya kartya="K11" title="Melyik csomag fér bele, és mit ad?" demo="h13-portfolio#K11"}
+Nyolc projekt, két keret: költség és munkaóra. Az egyik projekt csak egy másikkal együtt indulhat, kettő kizárja egymást. A falon lógó rangsor alapján senki sem tudja megmondani, melyik csomag a legjobb.
+
+**A lényeg:** A portfólióválasztás korlátok melletti optimalizálás; a megengedett csomagokat és a köztük lévő kompromisszumokat kell megtalálni.
+
+**Kérdés:** Mennyi eredményről mondanál le egy fenntarthatóbb csomagért?
+:::
+
+A portfóliómodell három elemből áll [@kellerer2004; @ehrgott2005].
+
+**Döntési változók.** Minden projekthez egy bináris változót rendelünk: $x_i = 1$, ha a $P_i$ projektet megvalósítjuk, és $x_i = 0$, ha nem.
+
+**Célfüggvény.** Azt fejezi ki, mit akarunk maximalizálni vagy minimalizálni. Egycélú esetben például az összes eredményértéket: $\max\ \sum_i e_i\,x_i$. Többcélú esetben több célfüggvény van, például az eredményérték és a fenntarthatósági hozzájárulás.
+
+**Korlátok.** Meghatározzák, mely csomagok **megengedettek**. A leggyakoribb korláttípusok:
+
+- **költségvetés:** $\sum_i k_i\,x_i \le K$;
+- **kapacitás:** $\sum_i o_i\,x_i \le O$ (munkaóra, gépidő, szakember);
+- **kölcsönös kizárás:** $x_1 + x_7 \le 1$ (P1 és P7 közül legfeljebb egy);
+- **függőség:** $x_4 \le x_2$ (P4 csak P2-vel együtt).
+
+::: {.eset eset="3" title="CASE03 – A portfóliómodell"}
+| Projekt | Költség $k_i$ | Munkaóra $o_i$ | Eredményérték $e_i$ | Fenntarthatósági hozzájárulás $f_i$ |
+|:--|--:|--:|--:|--:|
+| P1 | 3 | 5 | 8 | 4 |
+| P2 | 4 | 4 | 10 | 5 |
+| P3 | 2 | 3 | 6 | 2 |
+| P4 | 5 | 6 | 14 | 8 |
+| P5 | 1 | 2 | 3 | 1 |
+| P6 | 3 | 3 | 7 | 6 |
+| P7 | 4 | 5 | 11 | 7 |
+| P8 | 2 | 2 | 5 | 3 |
+
+Korlátok: $\sum k_i x_i \le 12$, $\sum o_i x_i \le 15$, $x_4 \le x_2$, $x_1 + x_7 \le 1$, $x_i \in \{0,1\}$. Az adatok szintetikusak.
+:::
+
+![A CASE03 projektjei és a közöttük lévő kapcsolatok. A narancs nyíl a függőséget (P4 csak P2-vel), a szaggatott vonal a kölcsönös kizárást (P1 vagy P7) jelöli.](../abrak/gen/f13-fuggoseg.svg){#fig-fuggoseg width=92%}
+
+## A hátizsákfeladat és a teljes felsorolás {#sec-hatizsak}
+
+Az egycélú, egyetlen költségkorlátos változat a klasszikus **hátizsákfeladat** (*knapsack problem*): melyik tárgyakat tegyük egy korlátozott teherbírású hátizsákba, hogy az értékük a lehető legnagyobb legyen [@kellerer2004]. A feladat a kombinatorikus optimalizálás egyik alapproblémája, általános esetben számításilag nehéz (NP-nehéz). A gyakorlatban azonban az egészértékű lineáris programozás megoldói (*solverek*) sok ezer változós feladatokat is gyorsan megoldanak.
+
+Kis feladatnál a legbiztosabb eljárás a **teljes felsorolás**: minden lehetséges csomagot megvizsgálunk. A CASE03-ban 256 csomag van; ezek közül **92 megengedett** (a többi túllépi valamelyik keretet, vagy sérti a függőséget, illetve a kölcsönös kizárást). A teljes felsorolás két okból fontos a könyvben. Egyrészt garantáltan megtalálja az optimumot. Másrészt ellenőrzési út: egy optimalizáló eredményét a kis eseten mindig össze kell vetni vele.
+
+A csak az eredményértéket maximalizáló optimum a **P2 + P3 + P4 + P5** csomag: költsége 12, munkaórája 15, eredményértéke 33, fenntarthatósági hozzájárulása 16. A csomag mindkét keretet pontosan kimeríti, és tartalmazza a P4-et, amely miatt a P2-t is választani kell. Érdemes összevetni két egyszerű, *mohó* szabállyal. Ha a projekteket az eredményértékük szerint csökkenő sorrendben vesszük fel, amíg beférnek, a P2 + P5 + P6 + P7 csomagot kapjuk 31-es eredménnyel. Ha az eredmény és a költség aránya szerint haladunk, a P2 + P3 + P5 + P7 csomagot kapjuk 30-as eredménnyel. Mindkét mohó szabály rosszabb az optimumnál, mert nem veszi figyelembe a függőséget és a kombinációkat.
+
+::: {.hiba title="A rangsor sorban finanszírozása nem optimális"}
+A legmagasabb egyéni pontszámú projektek sorban történő finanszírozása nem garantál jó portfóliót. A CASE03-ban a legnagyobb eredményű P4 csak P2-vel együtt valósítható meg, és a mohó sorrend P7-et választja, amely kizárja P1-et. Az optimum a P5-öt is tartalmazza, a legkisebb eredményű projektet, mert az éppen kitölti a keret maradékát. A csomagokat kell összevetni, nem a projekteket.
+:::
+
+## Pareto-front, súlyozott cél és epszilon-korlát {#sec-pareto-front}
+
+A legtöbb portfóliódöntésben több cél van. A CASE03-ban az eredményérték mellett a fenntarthatósági hozzájárulás is számít, és a költséget is érdemes célként kezelni: nem biztos, hogy ki kell meríteni a keretet, ha egy olcsóbb csomag majdnem ugyanannyit ér.
+
+::: {.fogalom title="Pareto-optimális csomag"}
+Egy megengedett csomag **Pareto-optimális** (nem dominált), ha nincs olyan másik megengedett csomag, amely minden célban legalább olyan jó, és legalább egyben szigorúan jobb. A Pareto-optimális csomagok célértékeinek halmaza a **Pareto-front**.
+:::
+
+A [-@fig-portfolio-front]. ábra a 92 megengedett csomagot a költség és az eredményérték terében mutatja. A Pareto-front 13 pontból áll: minden költségszinthez azt a csomagot, amely annál olcsóbban nem ad nagyobb eredményt. Egy **dominált csomag** például a P5 + P6 + P7 + P8 (költség 10, eredmény 26): a P1 + P2 + P3 + P5 csomag ugyanannyiba kerül, és 27-et ad, a P3 + P5 + P7 + P8 pedig 9 egységből 25-öt. Két nem dominált csomag összevetése a valódi kompromisszumot mutatja: a P2 + P3 + P4 + P5 (12 egység, 33) és a P3 + P5 + P7 (7 egység, 20) között 5 egység költség 13 egység eredményt hoz.
+
+![A CASE03 92 megengedett csomagja a költség és az eredményérték terében, a 13 pontos Pareto-fronttal. A szaggatott vonal a támogatott pontok konvex burka; a narancs körök a nem támogatott pontok, amelyek egy súlyozott összeggel nem találhatók meg.](../abrak/gen/f13-front.svg){#fig-portfolio-front width=96%}
+
+A többcélú feladatok megoldására két klasszikus eljárás van.
+
+**Súlyozott összeg.** A célokat egyetlen célfüggvénnyé vonjuk össze: $\max\ \alpha\cdot\text{eredmény} - (1-\alpha)\cdot\text{költség}$. Különböző $\alpha$ értékekkel különböző Pareto-pontokat kapunk. A súlyozott összeg azonban csak a front **támogatott pontjait** találja meg: azokat, amelyek a front konvex burkán fekszenek. A CASE03-ban a 13 frontpontból csak hat támogatott (0, 1, 2, 3, 7 és 12 egység költségnél). A többi hét, például a P1 + P3 (5 egység, 14) vagy a P2 + P3 + P4 (11 egység, 30), **nem támogatott**: semmilyen súlyozással nem lesz optimális, mert a konvex burok alatt fekszik. Diszkrét feladatokban ez gyakori [@ehrgott2005].
+
+**Epszilon-korlát.** Az egyik célt optimalizáljuk, a többit korlátként kezeljük: $\max$ eredmény, feltéve, hogy a költség $\le \varepsilon$ [@haimes1971]. Ha $\varepsilon$-t 0-tól 12-ig változtatjuk, a front minden pontját megkapjuk, a nem támogatottakat is. Az epszilon-korlát a döntéshozónak is természetesebb: „mennyi a legtöbb eredmény, amit 9 egységből elérhetünk?” könnyebben megválaszolható, mint „mennyit ér egy egység költség eredményben?”.
+
+::: {.pelda title="Az eredmény és a fenntarthatóság kompromisszuma"}
+Ha a költséget nem célként, hanem korlátként kezeljük (legfeljebb 12), és két célt nézünk, az eredményértéket és a fenntarthatósági hozzájárulást, a Pareto-front mindössze két pontból áll. A P2 + P3 + P4 + P5 csomag 33-as eredményt és 16-os fenntarthatósági hozzájárulást ad, a P3 + P5 + P6 + P7 + P8 csomag 32-t és 19-et. Egy egység eredményről lemondva három egység fenntarthatósági hozzájárulás nyerhető. Ez a döntés már nem optimalizálási, hanem értékválasztási kérdés: a döntéshozónak kell eldöntenie, megéri-e.
+:::
+
+::: {.demo app="h13-portfolio" nezet="K11" magassag="1060" title="Próbáld ki: portfólióválasztó"}
+Előbb tippeld meg, hány csomag megengedett a 256-ból. Ezután jelöld ki a projekteket, változtasd a kereteket, és kapcsold ki-be a függőségi és a kizárási szabályt. Az alkalmazás felsorolja a megengedett csomagokat, megrajzolja a Pareto-frontot, és megmutatja, mit talál meg a súlyozott összeg és mit az epszilon-korlát.
+:::
+
+## A végrehajtható projektcsomag kiválasztása {#sec-vegrehajthato}
+
+Az optimalizálás eredménye nem egy döntés, hanem egy *szűkített választék*: a Pareto-front csomagjai, amelyek közül a döntéshozó választ. A választás négy szempontot mérlegel.
+
+1. **A célok közötti átváltás.** Mennyit ér egy egység fenntarthatósági hozzájárulás az eredményhez képest? Ezt a [-@sec-ertekfuggvenyek]. fejezet eszközeivel lehet rögzíteni.
+2. **A tartalék.** A kereteket teljesen kimerítő csomag nem hagy tartalékot a költségtúllépésre. A P2 + P3 + P4 (11 egység, 30) egy egység tartalékot hagy, három egység eredmény árán.
+3. **A kockázat.** A nagy projektek (P4) bukása a portfólió nagy részét érinti; több kisebb projekt kiegyensúlyozottabb kockázatot jelenthet. Ezt a [-@sec-monte-carlo]. fejezet szimulációja számszerűsítheti.
+4. **A megvalósíthatóság.** A modellben nem szereplő szempontok, például a projektvezetők rendelkezésre állása vagy a projektek időbeli ütemezése.
+
+A javaslat ezért egy kis számú, a fronton fekvő csomag összevetése, a szempontok kifejezett mérlegelésével. A CASE03-ban egy ésszerű javaslat a P2 + P3 + P4 + P5 csomag, azzal a kiegészítéssel, hogy ha a fenntarthatósági vállalások erősödnek, a P3 + P5 + P6 + P7 + P8 csomag egy egység eredményért három egység fenntarthatósági hozzájárulást ad.
+
+::: {.kitekintes title="Átviteli példa: szolgáltatási kapacitás elosztása (CASE04)"}
+Egy ügyfélszolgálat négy csatorna (telefon, chat, e-mail, személyes) között osztja el a munkatársait. A célok: a költség és a várakozási idő. A várakozási idő a kihasználtsággal nem lineárisan, hanem egyre meredekebben nő ([-@sec-idobeli-kovetkezmenyek]. fejezet), ezért a Pareto-front erősen görbült: kevés többletkapacitás egy túlterhelt csatornán sokat javít, egy alulterheltnél alig. A súlyozott összeg itt is támogatott pontokra vezet, az epszilon-korlát pedig természetes kérdést tesz fel: mekkora a legkisebb költség, ha az átlagos várakozás nem haladhatja meg a három percet?
+:::
+
+::: {.osszefoglalo}
+- A portfólióválasztás egyszerre több lehetőséget választ ki közös erőforrás-korlátok mellett; a projektek rangsora nem helyettesíti a csomagok összevetését.
+- A modell elemei a bináris döntési változók, a célfüggvény és a korlátok (költségvetés, kapacitás, kölcsönös kizárás, függőség).
+- A hátizsákfeladat általános esetben nehéz, de kis feladatnál a teljes felsorolás garantáltan megoldja, és ellenőrzési út; a CASE03 256 csomagjából 92 megengedett, az eredményoptimum P2 + P3 + P4 + P5 (33).
+- A mohó szabályok nem veszik figyelembe a függőségeket és a kombinációkat, ezért rosszabb csomagot adhatnak.
+- A Pareto-front a nem dominált csomagok halmaza; a súlyozott összeg csak a támogatott pontokat találja meg, az epszilon-korlát a nem támogatottakat is.
+- Az optimalizálás szűkített választékot ad; a végső csomag kiválasztása a célok közötti átváltás, a tartalék, a kockázat és a megvalósíthatóság mérlegelése.
+:::
+
+::: {.onell}
+1. Mi a különbség egy alternatíva kiválasztása és a portfólióválasztás között?
+2. Írd fel a „P3 és P8 közül legalább egyet meg kell valósítani” és a „P6 csak akkor, ha P3 is” korlátot!
+3. Megengedett-e a P1 + P2 + P4 csomag? Ha igen, mennyi az eredményértéke?
+4. Miért nem találja meg a súlyozott összeg a P1 + P3 csomagot, bár az a Pareto-fronton van?
+5. Egy vezető a rangsor első négy projektjét akarja finanszírozni (P4, P7, P2, P1). Milyen problémába ütközik?
+
+::: {.megoldas}
+1. Az egyszeres kiválasztásnál a jelöltek kizárják egymást, egyet választunk; a portfólióválasztásnál több lehetőség valósulhat meg egyszerre, és a döntés tárgya a csomag, amelynek megengedettsége a projektek együttes erőforrásigényétől és kapcsolataitól függ.
+2. $x_3 + x_8 \ge 1$, illetve $x_6 \le x_3$.
+3. Költség $3 + 4 + 5 = 12$, munkaóra $5 + 4 + 6 = 15$; a függőség teljesül (P2 benne van), P7 nincs benne. Megengedett, eredményértéke $8 + 10 + 14 = 32$.
+4. Mert a P1 + P3 pont (5 egység, 14) a támogatott pontok konvex burka alatt fekszik: a 3 és a 7 egységes támogatott pontot összekötő szakaszon 5 egységnél $9 + (20-9)\cdot2/4 = 14{,}5$ lenne az érték, a 14 ennél kisebb. Így semmilyen súlyozás mellett nem lesz ez a csomag a legjobb, bár nem dominált.
+5. A négy projekt költsége $5 + 4 + 4 + 3 = 16$, a keret 12; ráadásul P1 és P7 kizárja egymást. A csomag kétszeresen sem megengedett.
+:::
+:::
+
+::: {.forras}
+- Kellerer, H., Pferschy, U., Pisinger, D. (2004): *Knapsack Problems.* Springer – a hátizsákfeladat és változatai [@kellerer2004].
+- Ehrgott, M. (2005): *Multicriteria Optimization* – a Pareto-optimalitás, a támogatott és nem támogatott pontok [@ehrgott2005].
+- Haimes, Y. Y., Lasdon, L. S., Wismer, D. A. (1971) – az epszilon-korlát módszer [@haimes1971].
+:::
+
+::: {.labor}
+A Döntési műhely 13. műhelyében a portfólióválasztóval (H13) mind a 256 csomagot megvizsgálhatod, és összevetheted a súlyozott összeg és az epszilon-korlát eredményét. Az E13 munkafüzet a teljes felsorolást képletekkel, Solver nélkül végzi; az N13 notebook ugyanezt Pythonban számolja, és ellenőrzi a dominanciavizsgálatot a célirányok figyelembevételével.
+:::

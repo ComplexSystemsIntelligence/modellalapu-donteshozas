@@ -1,0 +1,29 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{peabra}
+\begin{document}
+\begin{tikzpicture}[x=1mm,y=1mm, every node/.append style={font=\scriptsize}]
+  \fill[pePirosH] (0,35) rectangle (40,70); \fill[peZoldH] (40,35) rectangle (80,70);
+  \fill[peSargaH] (0,0) rectangle (40,35); \fill[peSzurkeH] (40,0) rectangle (80,35);
+  \draw[peSotet, line width=0.8pt] (0,0) rectangle (80,70); \draw[peSotet] (40,0) -- (40,70) (0,35) -- (80,35);
+  \node[font=\scriptsize\bfseries, text=pePiros, anchor=north west] at (1,69) {most elvégezni};
+  \node[font=\scriptsize\bfseries, text=peZold, anchor=north west] at (41,69) {időt foglalni rá};
+  \node[font=\scriptsize\bfseries, text=peSarga!70!black, anchor=north west] at (1,34) {rövidíteni, átadni};
+  \node[font=\scriptsize\bfseries, text=peSzurke, anchor=north west] at (41,34) {elhagyni};
+  \node[align=left, anchor=north west, text width=37mm] at (2,62) {zárthelyi (5 ó)\\heti jelentés (2 ó)\\[1mm]\textbf{7 óra}};
+  \node[align=left, anchor=north west, text width=37mm] at (42,62) {szakdolgozat (6), pályázat (4)\\edzés (3), születésnap (3)\\nyelvvizsga (3), pihenés (3)\\[1mm]\textbf{22 óra}};
+  \node[align=left, anchor=north west, text width=37mm] at (2,27) {csoportegyeztetés (1,5)\\e-mailek (2,5)\\[1mm]\textbf{4 óra}};
+  \node[align=left, anchor=north west, text width=37mm] at (42,27) {rendrakás (2)\\online videók (3)\\[1mm]\textbf{5 óra}};
+  \node[font=\scriptsize\bfseries, text=peKek] at (20,74) {sürgős}; \node[font=\scriptsize\bfseries, text=peKek] at (60,74) {nem sürgős};
+  \node[font=\scriptsize\bfseries, text=peKek, rotate=90] at (-4,52) {fontos}; \node[font=\scriptsize\bfseries, text=peKek, rotate=90] at (-4,17) {nem fontos};
+  % kapacitás
+  \begin{scope}[xshift=95mm]
+    \node[font=\cimbetu\scriptsize, text=peSotet, anchor=west] at (0,74) {heti óraigény és kapacitás};
+    \fill[pePiros!70] (0,58) rectangle (7*1.6,64); \fill[peZold!80] (7*1.6,58) rectangle (29*1.6,64);
+    \fill[peSarga!80] (29*1.6,58) rectangle (33*1.6,64); \fill[peSzurke!60] (33*1.6,58) rectangle (38*1.6,64);
+    \node[anchor=west] at (0,54) {igény: 38 óra};
+    \fill[peKek] (0,40) rectangle (23*1.6,46); \node[anchor=west] at (0,36) {kapacitás: 23 óra};
+    \draw[pePiros, line width=1pt, dashed] (23*1.6,30) -- (23*1.6,68);
+    \node[text=pePiros, align=left, anchor=north west, text width=40mm] at (0,28) {Már a két fontos mező is 29 órát kér: 6 óra hiányzik akkor is, ha az alsó sort teljesen elhagyjuk.};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

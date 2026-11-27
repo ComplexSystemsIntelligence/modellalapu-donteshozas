@@ -1,0 +1,15 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{peabra}
+\begin{document}
+\begin{tikzpicture}[every node/.append style={font=\scriptsize}]
+  \node[doboz=26mm] (be) at (0,0) {bemenet:\\nap, korábbi igény,\\létszám};
+  \node[sotetdoboz=28mm, minimum height=14mm] (m1) at (3.6,1.0) {1. modell\\{\normalfont a keresletből jósol}};
+  \node[sotetdoboz=28mm, minimum height=14mm] (m2) at (3.6,-1.0) {2. modell\\{\normalfont a létszámból jósol}};
+  \draw[nyil] (be) -- (m1); \draw[nyil] (be) -- (m2);
+  \node[zolddoboz=34mm] (k1) at (7.6,1.0) {múltbeli adatokon:\\azonos pontosság};
+  \node[zolddoboz=34mm] (k2) at (7.6,-1.0) {múltbeli adatokon:\\azonos pontosság};
+  \draw[nyil] (m1) -- (k1); \draw[nyil] (m2) -- (k2);
+  \node[pirosdoboz=76mm] (b) at (5.2,-2.7) {beavatkozás: két új munkatárs a csendes napokon\\1. modell: a várakozás nem nő; 2. modell: „a várakozás nő”};
+  \draw[nyilv] (k1.south) -- (b); \draw[nyilv] (k2.south) -- (b);
+\end{tikzpicture}
+\end{document}

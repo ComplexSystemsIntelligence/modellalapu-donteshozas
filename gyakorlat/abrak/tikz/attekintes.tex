@@ -1,0 +1,16 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{peabra}
+\begin{document}
+\begin{tikzpicture}[every node/.append style={font=\small}, node distance=7mm]
+  \node[kiemeltdoboz=30mm, minimum height=14mm] (k) {107 nyitókártya\\(F, D, K)};
+  \node[doboz=30mm, minimum height=14mm, right=10mm of k] (n) {83 interaktív\\nézet};
+  \node[sotetdoboz=30mm, minimum height=14mm, right=10mm of n] (a) {28 alkalmazás\\(fejezetenként egy)};
+  \node[zolddoboz=30mm, minimum height=12mm, above right=2mm and 12mm of a] (e) {21 Excel-\\munkafüzet};
+  \node[zolddoboz=30mm, minimum height=12mm, below right=2mm and 12mm of a] (c) {20 Colab-\\notebook};
+  \node[doboz=34mm, minimum height=14mm, right=48mm of a] (p) {28. műhely:\\saját döntési projekt};
+  \draw[nyil] (k) -- node[above, font=\scriptsize] {kísérlet} (n); \draw[nyil] (n) -- (a);
+  \draw[nyil] (a) |- (e); \draw[nyil] (a) |- (c); \draw[nyil] (e) -| (p); \draw[nyil] (c) -| (p);
+  \node[szurkedoboz=58mm, below=16mm of n] (r) {közös referenciaértékek: \texttt{\_shared/esetek} szkriptjei};
+  \draw[nyil, szaggatott] (r) -| (a); \draw[nyil, szaggatott] (r.east) -| (c.south);
+\end{tikzpicture}
+\end{document}

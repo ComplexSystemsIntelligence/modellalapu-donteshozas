@@ -1,0 +1,155 @@
+# Döntési fák, valószínűség és hasznosság {#sec-dontesi-fak}
+
+![](../abrak/gen/terkep-14.svg){width=100%}
+
+::: {.kartya kartya="F14" title="Mennyit ér neked a biztosabb indulás?" demo="h14-dontesi-fa#K12"}
+A múzeumi program végén olcsóbb korai vonatjegyet lehetne venni, de könnyen lekésitek a vonatot. A drágább, későbbi jegy más kockázattal jár.
+
+**A lényeg:** Bizonytalan helyzetben a kimenetelek esélye és a kedvezőtlen kimenetel következménye együtt alakítja a választást.
+
+**Kérdés:** Mekkora lekésési esélynél választanád inkább a későbbi vonatot?
+:::
+
+Az eddigi fejezetekben a jelöltek következményeit ismertnek tekintettük: tudtuk, mennyibe kerül egy jármű és mekkora a hatótávja. A valóságban a következmények gyakran bizonytalanok, és azon múlnak, mi történik a döntés után: eléri-e a vonatot a társaság, sikeres lesz-e a pilot, emelkedik-e az energiaár. A könyv negyedik része a bizonytalanság kezelésével foglalkozik. Ez a fejezet az alapeszközt, a **döntési fát** mutatja be, a valószínűséggel, a várható értékkel és a kockázati attitűdöt kifejező hasznossággal együtt.
+
+::: {.cel}
+A fejezet végére képes leszel
+
+- megkülönböztetni az állapotot, az eseményt, a döntési és a véletlen csomópontot;
+- feltételes valószínűségekkel és várható értékkel számolni;
+- helyesen kezelni a költségeket és az előjeleket a döntési fa útjain;
+- egy fát visszafelé kiértékelni, és feltételes döntési szabályt megfogalmazni;
+- megmagyarázni a kockázati attitűdöt, és várható hasznossággal számolni;
+- elkülöníteni a döntés minőségét a kimeneteltől egy bizonytalan helyzetben.
+:::
+
+A fejezet a döntési fa elemeivel kezd. Ezután a valószínűség, a feltételes valószínűség és a várható érték alapjait foglalja össze, majd a költségek és az előjelek helyes kezelését. A negyedik szakasz a visszagöngyölítést és a feltételes döntési szabályt, az ötödik a kockázati attitűdöt és a várható hasznosságot tárgyalja. A fejezet a kimenetel és a döntésminőség újraértékelésével zárul.
+
+## Állapot, esemény, döntési és véletlen csomópont {#sec-fa-elemei}
+
+A döntési fa a döntés és a bizonytalanság időbeli sorrendjét ábrázolja balról jobbra haladva [@raiffa1968; @clemen2014]. Három csomóponttípusa van ([-@fig-dontesi-fa]. ábra).
+
+- **Döntési csomópont** (négyzet): itt a döntéshozó választ; az ágak a lehetséges alternatívák.
+- **Véletlen csomópont** (kör): itt a környezet „választ”; az ágak a lehetséges **események** vagy **állapotok**, valószínűségükkel. Egy véletlen csomópont ágainak valószínűsége együtt 1.
+- **Végpont** (háromszög): itt a teljes út következménye áll, például a nettó költség vagy a nettó haszon.
+
+A fa sorrendje lényeges: ami egy döntési csomóponttól balra van, azt a döntéshozó a döntés pillanatában már tudja; ami jobbra, azt még nem. Ha egy információ a döntés előtt érkezik, a véletlen csomópont a döntési csomópont elé kerül, és ez megváltoztatja a fa szerkezetét és az értékét. Ezt a [-@sec-informacio]. fejezetben részletesen kihasználjuk.
+
+## Valószínűség, feltételes valószínűség és várható érték {#sec-valoszinuseg}
+
+A döntési fában a valószínűségek lehetnek gyakoriságon alapulók (a vonat az esetek 40%-ában indul el pontosan akkor, amikor a program véget ér) vagy szubjektívek (a szakértő 60%-ra becsli egy pilot sikerét). A **szubjektív valószínűség** a döntéselméletben teljes jogú fogalom, ha következetes, és ha kifejezetten rögzítjük, kinek a becslése, és min alapul [@raiffa1968]. A valószínűségek a [-@sec-matematika]. függelékben összefoglalt szabályoknak engedelmeskednek.
+
+A **feltételes valószínűség** $P(B \mid A)$ annak esélye, hogy $B$ bekövetkezik, ha tudjuk, hogy $A$ bekövetkezett. A döntési fa egy véletlen csomópontjának valószínűségei mindig feltételesek az odáig vezető út eseményeire: egy második véletlen csomópont esélyei a fa korábbi eseményeitől függhetnek.
+
+::: {.fogalom title="Várható érték"}
+Egy véletlen csomópont **várható értéke** a kimenetelek valószínűségekkel súlyozott átlaga: $E[X] = \sum_k p_k\,x_k$. A várható érték egy hosszú távú átlag: ha ugyanezt a döntést sokszor, egymástól függetlenül meghoznánk, a kimenetelek átlaga ehhez tartana.
+:::
+
+## Költségek és előjelek a döntési fa útjain {#sec-elojelek}
+
+A legtöbb hiba a döntési fákban nem a valószínűségekben, hanem a következmények könyvelésében történik. Két szabály segít.
+
+**Egységes előjel és cél.** Döntsük el, hogy költséget minimalizálunk vagy hasznot maximalizálunk, és tartsuk magunkat ehhez. Ha a végpontokon nettó költség áll, a döntési csomópontban a minimumot választjuk; ha nettó haszon, a maximumot.
+
+**A teljes út nettó következménye a végponton.** A végpontra az egész út összes költségét és hasznát írjuk, egyszer. A vonatjegy példájában a korai jegy 200 ezer forintba kerül; ha a társaság lekési a vonatot, új jegyet kell vennie 400 ezer forintért. A lekésés végpontján tehát a nettó költség $200 + 400 = 600$, nem 400 és nem 200. Ha a 200-at az ágon is levonnánk, és a végponton is szerepeltetnénk, kétszer számolnánk el.
+
+::: {.eset title="Vonatjegy-dilemma"}
+Egy kiscsoport múzeumi program után utazik haza. A korai vonatra szóló jegy 200 ezer forintba kerül a csoportnak, de a program vége és a vonat indulása között szűk az idő; tapasztalat szerint 0,4 a lekésés esélye, ekkor a következő vonatra új, 400 ezer forintos jegyet kell venni. A későbbi vonatra szóló jegy biztosan elérhető, ára 400 ezer forint. A számértékek szemléltetők.
+:::
+
+## Visszagöngyölítés és feltételes döntési szabály {#sec-visszagongyolites}
+
+::: {.kartya kartya="K12" title="Visszafelé kell gondolkodni?" demo="h14-dontesi-fa#K12"}
+A döntési fa balról jobbra mutatja az eseményeket: előbb a jegyvásárlás, aztán a vonat. A kiértékelés mégis jobbról balra halad, a végpontoktól a döntésig.
+
+**A lényeg:** Egy döntés értékét a későbbi események és döntések várható következményei adják; ezért a fát a végpontoktól visszafelé kell kiértékelni.
+
+**Kérdés:** Mekkora a korai jegy várható költsége, ha a lekésés esélye 0,4?
+:::
+
+A döntési fát a **visszagöngyölítés** (*rollback*) eljárásával értékeljük ki: a végpontoktól haladunk visszafelé. Egy véletlen csomópontban a várható értéket számoljuk, egy döntési csomópontban a cél szerint a legjobb ágat választjuk, a többit levágjuk [@raiffa1968].
+
+A vonatjegy példájában ([-@fig-dontesi-fa]. ábra) a véletlen csomópont várható költsége $0{,}6\cdot200 + 0{,}4\cdot600 = 360$ ezer forint. A döntési csomópontban a korai jegy (360) és a későbbi jegy (400) közül a kisebb várható költségű a korai jegy. Kockázatsemleges döntéshozónak tehát a korai jegyet érdemes venni.
+
+![A vonatjegy-dilemma döntési fája. A végpontokon a teljes út nettó költsége áll; a véletlen csomópont várható költsége 360, a döntési csomópontban a kisebb várható költségű ág nyer.](../abrak/gen/f14-fa.svg){#fig-dontesi-fa width=100%}
+
+A döntési fa eredménye nem egyetlen szám, hanem egy **feltételes döntési szabály**. A korai jegy várható költsége $200 + 400p$, ahol $p$ a lekésés esélye; ez akkor kisebb 400-nál, ha $p < 0{,}5$ ([-@fig-fa-kuszob]. ábra). A szabály tehát: *ha a lekésés esélye 0,5 alatt van, vegyük a korai jegyet, különben a későbbit*. Ez a nyitókártya kérdésére adott válasz egy kockázatsemleges döntéshozó számára. A szabály azt is megmutatja, mit érdemes pontosan megbecsülni: nem kell tudni, hogy a lekésés esélye pontosan 0,4 vagy 0,42, csak azt, hogy 0,5 alatt van-e.
+
+![A korai jegy várható költsége a lekésés valószínűségének függvényében. A döntési küszöb $p^{*} = 0{,}5$; ez alatt a korai jegy a kedvezőbb.](../abrak/gen/f14-kuszob.svg){#fig-fa-kuszob width=82%}
+
+::: {.demo app="h14-dontesi-fa" nezet="K12" magassag="1000" title="Próbáld ki: döntési fa visszagöngyölítése"}
+Előbb tippeld meg, melyik jegyet választanád 0,4-es lekésési esély mellett. Ezután változtasd a valószínűséget, a jegyárakat és a kockázati attitűdöt. Az alkalmazás visszagöngyölíti a fát, kiírja a várható költséget, a biztos egyenértéket és a döntési küszöböt, és jelzi, ha egy véletlen csomópont valószínűségeinek összege nem 1.
+:::
+
+## Kockázati attitűd és várható hasznosság {#sec-hasznossag}
+
+A várható érték szerinti döntés akkor indokolt, ha a döntéshozó **kockázatsemleges**: egy bizonytalan kimenetel ugyanannyit ér neki, mint a várható értéke. Sokan azonban nem ilyenek. Egy 360 ezer forint várható költségű, de 40% eséllyel 600 ezer forintba kerülő lehetőség helyett szívesebben fizetnek biztosan 400-at, mert a 600 ezer forint egy szűkös keretet szétfeszítene. Ők **kockázatkerülők**.
+
+A kockázati attitűdöt a **hasznosságfüggvény** fejezi ki, amelyet Neumann János és Oskar Morgenstern axiomatikusan megalapozott [@vonneumann1944]. A **várható hasznosság** elve szerint a döntéshozó azt az alternatívát választja, amelynek a kimenetelei hasznosságának várható értéke a legnagyobb. Kockázatkerülő döntéshozónál a költségek „kára” gyorsabban nő, mint a költség ([-@fig-hasznossag]. ábra). Egy gyakran használt alak az exponenciális hasznosságfüggvény, amelynek egyetlen paramétere, az $R$ **kockázattűrés**, kifejezi, mennyire kerüli a döntéshozó a kockázatot: minél kisebb $R$, annál kockázatkerülőbb [@clemen2014].
+
+::: {.fogalom title="Biztos egyenérték"}
+Egy bizonytalan lehetőség **biztos egyenértéke** az a biztos összeg, amelyet a döntéshozó egyformán értékel a bizonytalan lehetőséggel. Kockázatkerülő döntéshozónál költségek esetén a biztos egyenérték nagyobb a várható költségnél; a különbség a **kockázati prémium**.
+:::
+
+A vonatjegy példájában, költségekre felírt exponenciális hasznossággal és $R = 300$ ezer forintos kockázattűréssel, a korai jegy biztos egyenértéke
+
+$$
+\text{CE} = R\,\ln\!\left(0{,}6\,e^{200/R} + 0{,}4\,e^{600/R}\right) = 300\cdot\ln(4{,}124) \approx 425
+$$
+
+ezer forint. Ez több, mint a későbbi jegy biztos 400 ezer forintja, így ez a döntéshozó a **későbbi jegyet** választja. A kockázati prémium $425 - 360 = 65$ ezer forint: ennyit hajlandó fizetni azért, hogy a bizonytalanságot elkerülje. A kockázattűrés küszöbértéke, amelynél a két lehetőség egyenértékű, $R^{*} \approx 493$ ezer forint. $R = 300$ mellett a döntési küszöb is eltolódik: a korai jegy csak akkor kedvezőbb, ha a lekésés esélye 0,34 alatt van, nem 0,5 alatt.
+
+![Kockázatsemleges, kockázatkerülő és kockázatvállaló attitűd költségekre. A kockázatkerülő döntéshozó számára a nagy költség aránytalanul nagy kárt jelent; a korai jegy biztos egyenértéke 425 ezer forint, több a későbbi jegy 400 ezer forintjánál.](../abrak/gen/f14-hasznossag.svg){#fig-hasznossag width=82%}
+
+A hasznosságfüggvény felvétele gyakorlati kérdés: a döntéshozónak egyszerű sorsolásokat mutatunk („inkább fizetne biztosan X-et, vagy 50–50% eséllyel 200-at vagy 600-at?”), és a válaszokból becsüljük $R$-et. Kahneman és Tversky kilátáselmélete ([-@sec-keretezes]. szakasz) arra figyelmeztet, hogy a valóságos döntések eltérhetnek a várható hasznosság elvétől, például a veszteségtartományban gyakran kockázatvállalók vagyunk [@kahneman1979]. A döntéstámogatásban a várható hasznosság *normatív* modell: azt írja le, hogyan érdemes következetesen dönteni, ha elfogadjuk az axiómáit.
+
+::: {.hiba title="A várható költség nem egy tényleges számla"}
+A 360 ezer forintos várható költséget soha senki nem fizeti ki: a társaság vagy 200-at, vagy 600-at fizet. A várható érték egy hosszú távú átlag, amely ismételt döntéseknél értelmes. Egyszeri, nagy tétű döntésnél a kimenetelek eloszlása, különösen a legrosszabb eset, külön figyelmet érdemel. Ezért kell a döntési fa mellé a kockázati attitűdöt vagy a kimenetelek eloszlását is megvizsgálni ([-@sec-monte-carlo]. fejezet).
+:::
+
+## Kimenetel és döntésminőség újraértékelése {#sec-kimenetel-ujra}
+
+Tegyük fel, hogy a társaság a korai jegyet választja, és lekési a vonatot. Rossz döntés volt? Nem feltétlenül. Ha a lekésés esélye valóban 0,4 volt, a döntés a kockázatsemleges döntéshozó számára jó volt, a kimenetel pedig balszerencsés. A [-@sec-dontesi-naplo]. szakaszban bevezetett különbségtétel itt kap pontos tartalmat: a döntés minőségét az határozza meg, hogy a döntés pillanatában ismert valószínűségekkel, következményekkel és preferenciákkal a legjobb alternatívát választottuk-e [@howard1988].
+
+A döntési fa és a döntési napló együtt teszi lehetővé a **tanulást**. Ha a lekésés gyakrabban fordul elő, mint 0,4-es eséllyel, a valószínűségi becslés volt rossz, és azt kell javítani. Ha a valószínűség helyes volt, de a 600 ezer forintos kimenetel elfogadhatatlannak bizonyult, a kockázati attitűdöt kell újragondolni. Egyetlen kimenetelből azonban egyik következtetést sem lehet levonni; ehhez több hasonló döntés tapasztalata kell.
+
+::: {.kitekintes title="Átviteli példa: pilot utáni bevezetés (CASE07)"}
+Az egyetem az új vállalati képzésről két lépésben dönt: először egy kis pilotot indíthat, utána a pilot eredményének ismeretében dönt a teljes bevezetésről. A döntési fa két döntési és két véletlen csomópontot tartalmaz: pilot vagy azonnali bevezetés; a pilot sikere; teljes bevezetés vagy elállás; a piac kedvező vagy kedvezőtlen alakulása. A visszagöngyölítés feltételes stratégiát ad: „indítsunk pilotot, és ha sikeres, vezessük be teljesen, ha nem, álljunk el”. A pilot értékét a [-@sec-informacio]. fejezetben számszerűen is meghatározzuk.
+:::
+
+::: {.osszefoglalo}
+- A döntési fa a döntések és a bizonytalan események időbeli sorrendjét ábrázolja; a döntési csomópontban választunk, a véletlen csomópontban valószínűségek szerint ágazik el a fa.
+- Egy véletlen csomópont ágainak valószínűsége együtt 1; az ágak valószínűsége feltételes az odáig vezető útra.
+- A végpontokon a teljes út nettó következménye áll; a költségeket egyszer, egységes előjellel kell könyvelni.
+- A visszagöngyölítés a végpontoktól visszafelé halad: véletlen csomópontban várható érték, döntési csomópontban a legjobb ág.
+- Az eredmény feltételes döntési szabály: a vonatjegy példájában kockázatsemleges döntéshozónak a korai jegy akkor jobb, ha a lekésés esélye 0,5 alatt van.
+- A kockázati attitűdöt a hasznosságfüggvény fejezi ki; kockázatkerülő döntéshozónál a biztos egyenérték nagyobb a várható költségnél, és a döntés megfordulhat.
+- A várható érték hosszú távú átlag, nem tényleges számla; a döntés minőségét el kell választani a kimeneteltől.
+:::
+
+::: {.onell}
+1. Mi a különbség a döntési és a véletlen csomópont között, és miért számít a csomópontok sorrendje?
+2. Egy véletlen csomópontnak három ága van, 0,5, 0,3 és 0,25 valószínűséggel. Mi a probléma?
+3. A vonatjegy példájában a lekésés esélye 0,3, az új jegy ára 500 ezer forint. Melyik jegyet választja egy kockázatsemleges döntéshozó?
+4. Mi a kockázati prémium, és mekkora a vonatjegy példájában $R = 300$ mellett?
+5. A társaság a korai jegyet választotta, és lekéste a vonatot. Egy kolléga szerint ez bizonyítja, hogy rossz volt a döntés. Mit válaszolnál?
+
+::: {.megoldas}
+1. A döntési csomópontban a döntéshozó választ, a véletlen csomópontban a környezet, valószínűségek szerint. A sorrend azt fejezi ki, mit tud a döntéshozó a döntés pillanatában: ami a döntési csomóponttól balra van, azt már tudja.
+2. A valószínűségek összege $1{,}05 \ne 1$; a csomópont hibás, a valószínűségeket javítani kell.
+3. A korai jegy várható költsége $0{,}7\cdot200 + 0{,}3\cdot(200 + 500) = 140 + 210 = 350$, kevesebb 400-nál, tehát a korai jegyet.
+4. A kockázati prémium a biztos egyenérték és a várható érték különbsége; itt $425 - 360 = 65$ ezer forint, ennyit hajlandó fizetni a döntéshozó a bizonytalanság elkerüléséért.
+5. Egyetlen kedvezőtlen kimenetel nem bizonyítja a döntés rossz voltát. Ha a 0,4-es lekésési esély és a következmények helyesek voltak, a kockázatsemleges döntéshozónak a korai jegy volt a jobb döntés, a kimenetel balszerencsés. Azt kell megvizsgálni, helyes volt-e a valószínűségi becslés és a kockázati attitűd.
+:::
+:::
+
+::: {.forras}
+- Raiffa, H. (1968): *Decision Analysis.* Addison-Wesley – a döntési fák és a visszagöngyölítés klasszikus bemutatása [@raiffa1968].
+- Clemen, R. T., Reilly, T. (2014): *Making Hard Decisions with DecisionTools*, 3–4. és 13–14. fejezet – döntési fák és hasznosság [@clemen2014].
+- von Neumann, J., Morgenstern, O. (1944) – a várható hasznosság axiomatikus megalapozása [@vonneumann1944].
+- Howard, R. A. (1988) – a döntésminőség és a kimenetel különbsége [@howard1988].
+:::
+
+::: {.labor}
+A Döntési műhely 14. műhelyében a döntési fa alkalmazással (H14) a vonatjegy-dilemmát és egy saját döntési fát értékelhetsz ki, kockázatsemleges és kockázatkerülő attitűddel. Az E14 munkafüzet és az N14 notebook ugyanezt a fát számolja; mindkettő ellenőrzi, hogy a véletlen csomópontok valószínűségeinek összege 1, és hogy a költségek előjele következetes.
+:::

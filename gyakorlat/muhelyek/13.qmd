@@ -1,0 +1,69 @@
+# Portfólióválasztó {#sec-muhely-13}
+
+::: {.cel}
+A műhely végére képes leszel
+
+- bináris portfólióválasztási feladatot felírni és teljes felsorolással megoldani;
+- a Pareto-frontot és a támogatott pontokat azonosítani;
+- a súlyozott összeg és az epszilon-korlát különbségét megmutatni.
+:::
+
+**Háttér:** [13. fejezet – Erőforrás-elosztás és többcélú optimalizálás](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/kezikonyv/fejezetek/13-portfolio.html). A műhely a fejezet kártyáihoz tartozó interaktív nézeteket, a munkafüzetet, a notebookot és a feladatokat fogja össze.
+
+## Az alkalmazás {.unnumbered}
+
+::: {.content-visible when-format="html"}
+```{=html}
+<iframe class="alkalmazas" src="../alkalmazasok/h13-portfolio.html" title="Portfólióválasztó" loading="lazy" style="width:100%;height:1150px;border:1px solid #d8dee6;border-radius:4px"></iframe>
+```
+:::
+
+[Az alkalmazás megnyitása külön lapon](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h13-portfolio.html). A nézetek közvetlenül is elérhetők:
+
+- [K11 – Csomagok és Pareto-front](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h13-portfolio.html#K11)
+
+Minden nézet ugyanazt az ívet követi: előbb rögzíted a tippedet, aztán kísérletezel, végül egy mondatban leírod, melyik feltevésen múlik a következtetés. A bevitt adatok csak a saját böngésződben maradnak.
+
+## Feladatok {.unnumbered}
+
+1. Tippeld meg a megengedett csomagok számát, majd ellenőrizd a **K11** nézetben (92).
+2. Kapcsold ki a függőségi és a kizárási szabályt: hány csomaggal több lesz megengedett, és változik-e az optimum?
+3. Keress olyan Pareto-pontot, amelyet a súlyozott összeg semmilyen súlynál nem talál meg, az epszilon-korlát viszont igen.
+4. Hasonlítsd össze a mohó (eredmény/költség arány szerinti) választást az optimummal.
+5. Az **E13** munkafüzetben és az **N13** notebookban sorold fel a 256 csomagot, és ellenőrizd a P2+P3+P4+P5 optimumot (33; 16).
+
+## Munkafüzet és notebook {.unnumbered}
+
+- **E13.xlsx** – [letöltés](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/munkafuzetek/E13.xlsx). Makró nélküli Excel-munkafüzet látható képletekkel; az *Ellenőrzés* lap a kézikönyv referenciaértékeivel veti össze az eredményt.
+- **N13.ipynb** – [megnyitás Google Colabban](https://colab.research.google.com/github/ComplexSystemsIntelligence/modellalapu-donteshozas/blob/main/gyakorlat/notebookok/N13.ipynb). A notebook a tárolóból tölti be az adatokat, és az utolsó cellája ellenőrzi a kézikönyv számait.
+
+## Mintapromptok {.unnumbered}
+
+A mintapromptok általános nyelvi modellekkel használhatók. A válasz számait mindig vesd össze az alkalmazás, a munkafüzet vagy a notebook eredményével, és a ténybeli állításokat kösd forráshoz (lásd a kézikönyv 27. fejezetét).
+
+::: {.prompt title="1. mintaprompt"}
+Nyolc projekt adatai és a keretek: [táblázat]. Írd fel a bináris programozási modellt (változók, célfüggvény, korlátok, függőségek) matematikai alakban. Ne oldd meg; csak a modellt fogalmazd meg, és jelöld, ha egy feltétel nem egyértelmű.
+:::
+
+::: {.prompt title="2. mintaprompt"}
+A Pareto-front pontjai: [lista]. Magyarázd el egy pénzügyi döntéshozónak, mi a választás valódi ára a két cél között, és milyen kérdésre kell válaszolnia a választáshoz.
+:::
+
+## Ellenőrző szempontok {.unnumbered}
+
+- A modell minden korlátja és függősége szerepel.
+- A megengedett csomagok száma és az optimum ellenőrzött.
+- A front támogatott és nem támogatott pontjai megkülönböztetettek.
+- A mohó megoldás eltérése az optimumtól ki van mutatva.
+
+::: {.onell}
+1. Miért nem találja meg a súlyozott összeg a nem támogatott Pareto-pontokat?
+2. Mi a mohó heurisztika gyengesége?
+3. Mit fejez ki egy függőségi korlát (x₄ ≤ x₂)?
+
+::: {.megoldas}
+1. Mert a súlyozott összeg optimuma mindig a front konvex burkán van; a burkon belül fekvő hatékony pontokat semmilyen súly nem hozza ki.
+2. Az arány szerinti sorrend nem veszi figyelembe a keret kitöltését és a függőségeket, ezért elmaradhat az optimumtól.
+3. Hogy a P4 csak akkor választható, ha a P2-t is választjuk.
+:::
+:::

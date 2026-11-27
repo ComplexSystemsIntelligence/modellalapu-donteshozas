@@ -1,0 +1,146 @@
+# Időbeli következmények: készletek, növekedés és stabilitás {#sec-idobeli-kovetkezmenyek}
+
+![](../abrak/gen/terkep-19.svg){width=100%}
+
+::: {.kartya kartya="F19" title="Miért nő vissza a már ledolgozott hátralék?" demo="h19-keszlet#K16"}
+A hátralék csökkentésére egy hétre növelik a kapacitást. A látványos javulás után a sor újra nőni kezd, mert a beérkező igény változatlan marad.
+
+**A lényeg:** A készletet a beérkezés és a teljesítés folyamatos különbsége alakítja az időben.
+
+**Kérdés:** Milyen tartós változtatás tartaná alacsonyan a hátralékot a pluszhét után is?
+:::
+
+Sok döntés következménye nem egy pillanatban, hanem időben bontakozik ki. Egy kapacitásbővítés hetek alatt hat, egy beruházás évek alatt térül meg, egy szolgáltatás felhasználói köre fokozatosan nő, és egy idő után telítődik. Az ilyen helyzetekben a döntés értékét az határozza meg, hogyan alakul a rendszer állapota több időlépésen keresztül. Ez a fejezet a dinamikus gondolkodás alapjait mutatja be: a készleteket és az áramokat, a növekedés típusait, a késleltetéseket és a visszacsatolásokat, végül az egyensúly és a stabilitás fogalmát [@sterman2000; @meadows2008].
+
+::: {.cel}
+A fejezet végére képes leszel
+
+- felírni egy készletmérleget, és elkülöníteni a készletet és az áramot mértékegységük alapján;
+- összevetni az összeadódó (lineáris) és a kamatos (exponenciális) növekedést, és felismerni az erőforráskorlát szerepét;
+- felismerni a késleltetés és a visszacsatolási hurkok hatását egy beavatkozásra;
+- különbséget tenni az egyensúly és a stabil állapot között;
+- megmagyarázni a Ljapunov-gondolat lényegét és a konvergencia feltételeit;
+- egy egyszerű diszkrét időlépéses modellel indokolni egy stabilizáló beavatkozást.
+:::
+
+A fejezet a készletek és az áramok fogalmával kezd, és a CASE04 hátralékán mutatja be. Ezután a növekedés két alaptípusát, majd a késleltetést és a visszacsatolást tárgyalja. A negyedik szakasz az egyensúlyt és a stabilitást, az ötödik a Ljapunov-gondolatot, az utolsó a növekedési modelleket és az erőforráskorlátot.
+
+## Készlet, áram és mértékegység {#sec-keszlet-aram}
+
+::: {.kartya kartya="K16" title="Mi marad a kádban?" demo="h19-keszlet#K16"}
+A kádba percenként tíz liter folyik be, és nyolc folyik ki. Hiába csavarod el egy percre a lefolyót, a víz szintje utána ugyanúgy emelkedik tovább, ahogy előtte.
+
+**A lényeg:** A készlet szintjét nem az egyszeri beavatkozás, hanem a be- és a kiáramlás tartós különbsége határozza meg.
+
+**Kérdés:** Mekkora tartós változás kellene ahhoz, hogy a szint ne emelkedjen tovább?
+:::
+
+A dinamikus rendszerek két alapfogalma a **készlet** (*stock*) és az **áram** (*flow*) [@forrester1961; @sterman2000]. A készlet egy adott pillanatban mérhető mennyiség: a hátralék (ügy), a raktárkészlet (darab), a bankszámla egyenlege (forint), a felhasználók száma (fő). Az áram a készlet időegységenkénti változása: a beérkező ügyek (ügy/hét), a teljesítés (ügy/hét), a befizetés (forint/hónap). A legegyszerűbb ellenőrzés a **mértékegység**: a készletnek nincs időegysége, az áramnak van.
+
+A készlet a be- és a kiáramlás különbségét gyűjti fel. Diszkrét időlépéssel
+
+$$
+B(t+1) = B(t) + \text{beérkezés}(t) - \text{teljesítés}(t) .
+$$ {#eq-keszletmerleg}
+
+::: {.eset eset="4" title="CASE04 – A felhalmozódó hátralék"}
+A hallgatói szolgáltatási irodába hetente 500 ügy érkezik, a jelenlegi kapacitás heti 480 ügy. A kiinduló hátralék 300 ügy. A negyedik héten a vezetés egy pluszhetet szervez: aznap 150 ügyet többet dolgoznak fel. Egy másik változatban tartósan heti 40 ügy többletkapacitást teremtenek (egy részmunkaidős munkatárs felvételével), amely a döntés után két héttel lép érvénybe. A számértékek szemléltetők.
+:::
+
+A [-@fig-keszlet]. ábra a rendszer szerkezetét, a [-@fig-hatralek]. ábra a két beavatkozás hatását mutatja. A pluszhét után a hátralék 380-ról 250-re esik, de mivel a beérkezés (500) továbbra is meghaladja a teljesítést (480), utána ismét heti 20 üggyel nő, és a huszadik hétre 550-re emelkedik, többre, mint a beavatkozás előtt. A tartós bővítés két hét késéssel hat: addig a hátralék tovább nő (420-ig), utána viszont, mivel a teljesítés (520) meghaladja a beérkezést, heti 20 üggyel csökken, és a huszadik hétre 140 lesz.
+
+![A CASE04 hátralékának készlet–áram szerkezete. A kapacitásbővítési döntés késleltetéssel hat a teljesítésre.](../abrak/gen/f19-keszlet.svg){#fig-keszlet width=100%}
+
+![A hátralék alakulása két beavatkozás mellett. Az egyszeri pluszhét csak ideiglenesen csökkenti a hátralékot; a tartós, kis többletkapacitás késleltetve, de tartósan hat.](../abrak/gen/f19-hatralek.svg){#fig-hatralek width=92%}
+
+A tanulság a nyitókártya kérdésére felel: a hátralékot nem egyszeri akció, hanem a be- és a kiáramlás *tartós* viszonyának megváltoztatása tartja alacsonyan. Ehhez vagy a teljesítést kell tartósan növelni, vagy a beérkezést csökkenteni (például egy önkiszolgáló online felülettel, amely a gyakori kérdéseket megválaszolja).
+
+::: {.demo app="h19-keszlet" nezet="K16" magassag="1000" title="Próbáld ki: készlet és visszacsatolás"}
+Előbb tippeld meg, hol lesz a hátralék a huszadik héten egyszeri pluszhét után. Ezután változtasd a beérkezést, a kapacitást, a beavatkozás formáját és a késleltetést. Az alkalmazás kirajzolja az időpályát, és jelzi, ha a rendszer nem éri el a stabil állapotot.
+:::
+
+## Összeadódó és kamatos változás {#sec-novekedes-tipusai}
+
+A növekedésnek két alaptípusa van ([-@fig-novekedes]. ábra). Az **összeadódó** (lineáris) növekedésnél minden időszakban ugyanannyi adódik hozzá a készlethez: $x(t+1) = x(t) + a$. A **kamatos** (exponenciális) növekedésnél a hozzáadott mennyiség a készlettel arányos: $x(t+1) = (1+r)\,x(t)$, így $x(t) = x(0)\,(1+r)^t$. Az exponenciális növekedés kezdetben lassúnak tűnik, aztán egyre gyorsul: 10%-os időszakonkénti növekedésnél a készlet nagyjából hét időszak alatt megduplázódik ($\ln 2/\ln 1{,}1 \approx 7{,}3$), harminc időszak alatt pedig tizenhétszeresére nő.
+
+Az exponenciális növekedés a **pozitív visszacsatolás** jele: minél nagyobb a készlet, annál gyorsabban nő. A valóságban ez soha nem tart örökké, mert előbb-utóbb egy erőforrás korlátozza. Erről szól a fejezet utolsó szakasza.
+
+![Összeadódó, kamatos és logisztikus növekedés. A kamatos növekedés eleinte lassabb az összeadódónál, aztán gyorsan túllépi; a logisztikus növekedés egy kapacitáskorlát felé telítődik.](../abrak/gen/f19-novekedes.svg){#fig-novekedes width=88%}
+
+## Késleltetés és visszacsatolási hurok {#sec-kesleltetes}
+
+A dinamikus rendszerek két legfontosabb szerkezeti eleme a **visszacsatolási hurok** és a **késleltetés** [@sterman2000]. A **negatív** (kiegyenlítő) visszacsatolás egy célállapot felé tereli a rendszert: ha a hátralék nő, a vezetés több kapacitást rendel hozzá, és a hátralék csökken. A **pozitív** (erősítő) visszacsatolás eltávolítja a célállapottól: ha a hátralék nő, a munkatársak túlterheltek, többen betegszenek meg, a kapacitás csökken, és a hátralék tovább nő.
+
+A **késleltetés** a beavatkozás és a hatása között eltelt idő. A késleltetés miatt a negatív visszacsatolás is okozhat ingadozást: ha a vezetés a jelenlegi hátralék alapján dönt, de a döntés csak két hét múlva hat, könnyen túlreagál, és a hátralék a kívánt szint alá esik, majd a csökkentett kapacitás miatt ismét fölé nő. Jay Forrester ipari dinamikai modelljei éppen ezt mutatták meg az ellátási láncokban: a késleltetett, de jó szándékú döntések erős ingadozást okozhatnak [@forrester1961].
+
+### Torlódás és a kihasználtság nemlinearitása {#sec-torlodas}
+
+Egy kiszolgáló rendszerben a várakozás a kihasználtsággal nem lineárisan, hanem egyre meredekebben nő. A legegyszerűbb sorbanállási modellben (egy kiszolgáló, véletlenszerű érkezés és kiszolgálási idő) az átlagos rendszerben töltött idő $W = 1/(\mu - \lambda)$, ahol $\lambda$ az érkezési, $\mu$ a kiszolgálási ráta. Ha a kihasználtság $\rho = \lambda/\mu$ 80%-ról 90%-ra nő, a várakozás megduplázódik; 95%-nál megnégyszereződik. A **Little-törvény** szerint egy stabil rendszerben a rendszerben lévők átlagos száma $L = \lambda W$, ami az érkezési rátát és a várakozási időt köti össze, a részletes eloszlásoktól függetlenül [@little1961]. Ezért kis többletkapacitás egy közel teljesen kihasznált rendszerben aránytalanul sokat javít, ahogy a [-@sec-tobb-nezopont]. szakasz kapacitásbővítési példája is mutatta.
+
+## Egyensúly és stabilitás {#sec-egyensuly}
+
+Egy dinamikus rendszer **egyensúlyi állapota** az, amelyben a készletek nem változnak: a be- és a kiáramlás egyenlő. A hátralékmodellben egyensúly akkor van, ha a beérkezés és a teljesítés egyenlő; ilyenkor a hátralék bármely szinten állandó maradhat.
+
+Az egyensúly létezése azonban nem jelenti, hogy a rendszer el is jut oda, vagy ott is marad ([-@fig-stabilitas]. ábra). Egy egyensúly **stabil**, ha egy kis kitérítés után a rendszer visszatér hozzá, és **instabil**, ha egy kis kitérítés is eltávolítja tőle. A völgy alján nyugvó golyó stabil, a domb tetején egyensúlyozó instabil egyensúlyban van: mindkettő nyugalomban maradhat, de csak az első tér vissza egy kis lökés után.
+
+![Stabil és instabil egyensúly. Mindkét helyzetben nyugalomban maradhat a golyó, de csak a bal oldaliban tér vissza egy kis kitérítés után.](../abrak/gen/f19-stabilitas.svg){#fig-stabilitas width=88%}
+
+Egy egyszerű lineáris modellben a stabilitás pontosan megadható. Ha egy kiegyenlítő szabály szerint a vezetés minden héten a célszinttől való eltérés $k$-szorosával módosítja a kapacitást, a hátralék eltérése a célszinttől $e(t+1) = (1-k)\,e(t)$. A rendszer akkor tér vissza a célszinthez, ha $|1-k| < 1$, vagyis $0 < k < 2$. Ha $k > 1$, a rendszer túllő és oszcillál, de csillapodva; $k \ge 2$ esetén az oszcilláció nem csillapodik, a beavatkozás többet árt, mint használ. Késleltetéssel a stabil tartomány tovább szűkül.
+
+## Ljapunov-gondolat és konvergencia {#sec-ljapunov}
+
+Bonyolultabb, nemlineáris rendszereknél a stabilitás nem mindig vezethető le ilyen egyszerűen. Alekszandr Ljapunov orosz matematikus gondolata az volt, hogy ilyenkor egy „energiaszerű” függvényt keresünk, amely az egyensúlyban a legkisebb, és a rendszer mozgása során mindig csökken. Ha ilyen **Ljapunov-függvény** létezik, a rendszer az egyensúlyhoz konvergál, még akkor is, ha a pályáját nem tudjuk kiszámolni [@strogatz2015].
+
+A gondolat a döntéshozatalban is hasznos. Page példája szerint ha egy folyamatban minden lépés csökkent egy korlátos mennyiséget (például a résztvevők elégedetlenségét vagy egy feladatlista hosszát), és minden lépésben legalább egy rögzített minimummal csökken, akkor a folyamat véges sok lépés után megáll [@page2018]. Ez magyarázza például, miért jut el egy önkéntes cserekereskedelem (ahol minden csere mindkét félnek előnyös) egy olyan állapotba, ahol további csere már nem történik.
+
+::: {.hiba title="Egyensúly létezése nem bizonyít konvergenciát"}
+Gyakori hiba, hogy egy modellben megtaláljuk az egyensúlyi állapotot, és azt gondoljuk, a rendszer oda is fog jutni. A konvergenciához stabilitás kell, és a stabilitás a beavatkozási szabálytól, a késleltetéstől és a paraméterektől függ. Egy állandó növekedési ráta extrapolálása sem mechanizmus: azt állítja, hogy a múltbeli ütem folytatódik, de nem mondja meg, miért, és meddig.
+:::
+
+## Növekedési modellek és erőforráskorlát {#sec-logisztikus}
+
+Ha egy exponenciálisan növekvő folyamatot egy erőforrás korlátoz, a növekedés lelassul, és a készlet egy **kapacitáshatár** felé telítődik. A legegyszerűbb ilyen modell a **logisztikus** növekedés: $x(t+1) = x(t) + r\,x(t)\,(1 - x(t)/K)$, ahol $K$ a kapacitás ([-@fig-novekedes]. ábra). Kezdetben, amikor $x$ kicsi, a növekedés közel exponenciális; ahogy $x$ közelít $K$-hoz, a növekedés lelassul. A logisztikus görbe S alakú, és a [-@sec-diffuzio]. fejezetben az innovációk elterjedésének modelljeként is visszatér.
+
+A közgazdaságtanban a Solow-féle növekedési modell ugyanezt a szerkezetet mutatja: a tőkefelhalmozás egy csökkenő határhozadékú termelési függvény miatt egy egyensúlyi tőkeállományhoz konvergál, és a hosszú távú növekedést csak a technológiai fejlődés tartja fenn [@solow1956]. A modell részletes bemutatása a Döntési műhely választható közgazdasági feladata.
+
+::: {.kitekintes title="Átviteli példa: egy közös erőforrás megújulása (CASE06)"}
+Egy közösen használt víztartályba hetente esővíz folyik be, a használók pedig vizet vesznek ki. A tartály szintje készlet, a beáramlás és a kivétel áram. Ha a kivétel tartósan meghaladja a beáramlást, a tartály kiürül; ha a közösség a szint alapján szabályozza a kivételt (alacsony szintnél kevesebbet szabad kivenni), negatív visszacsatolás jön létre, amely stabilizálja a szintet. A késleltetés itt is számít: ha a szintet csak havonta mérik, a szabály túl későn reagál. A [-@sec-egyuttmukodes]. fejezet ezt a helyzetet az egyéni ösztönzők szempontjából is megvizsgálja.
+:::
+
+::: {.osszefoglalo}
+- A készlet egy pillanatban mérhető mennyiség, az áram a változásának üteme; a mértékegység (van-e időegység) egyszerű ellenőrzés.
+- A készletet a be- és a kiáramlás tartós különbsége alakítja; egyszeri beavatkozás csak ideiglenesen hat, ha az áramok viszonya nem változik.
+- Az összeadódó növekedés lineáris, a kamatos exponenciális; az exponenciális növekedés pozitív visszacsatolás jele, és erőforráskorlát nélkül nem tartható fenn.
+- A késleltetés a kiegyenlítő visszacsatolást is ingadozóvá teheti; a kiszolgáló rendszerek várakozása a kihasználtsággal nemlineárisan nő.
+- Az egyensúly létezése nem jelent stabilitást; a stabilitás a beavatkozási szabálytól és a késleltetéstől függ.
+- A Ljapunov-gondolat szerint egy minden lépésben csökkenő, korlátos mennyiség konvergenciát garantál.
+- A logisztikus növekedés egy kapacitáshatár felé telítődő S alakú pálya.
+:::
+
+::: {.onell}
+1. Melyik készlet és melyik áram: raktárkészlet, havi eladás, felhasználók száma, napi új regisztráció?
+2. A hátralék 200 ügy, hetente 300 érkezik, a kapacitás 280. Mennyi lesz a hátralék tíz hét múlva, ha nincs beavatkozás?
+3. Miért nő újra a hátralék az egyszeri pluszhét után?
+4. Egy kiegyenlítő szabály szerint $e(t+1) = (1-k)\,e(t)$. Mi történik $k = 0{,}5$, $k = 1{,}5$ és $k = 2{,}5$ esetén?
+5. Egy elemző a felhasználók számának elmúlt két évi 8%-os havi növekedését a következő öt évre extrapolálja. Mit vetnél ellen?
+
+::: {.megoldas}
+1. Készlet: raktárkészlet, felhasználók száma. Áram: havi eladás, napi új regisztráció.
+2. $200 + 10\cdot(300 - 280) = 400$ ügy.
+3. Mert a pluszhét csak egyszer csökkentette a készletet, a beérkezés (500) és a teljesítés (480) tartós különbsége nem változott; utána a hátralék ugyanúgy heti 20 üggyel nő.
+4. $k = 0{,}5$: az eltérés minden héten feleződik, monoton konvergencia. $k = 1{,}5$: az eltérés előjelet vált és feleződik, csillapodó oszcilláció. $k = 2{,}5$: az eltérés előjelet vált és másfélszeresére nő, a rendszer instabil.
+5. Az exponenciális növekedés extrapolálása nem mechanizmus; öt év alatt a 8%-os havi növekedés több mint százszoros növekedést jelentene, amit a piac mérete és más erőforrások szinte biztosan korlátoznak. Egy telítődő (például logisztikus) modell és a korlátozó tényező megnevezése indokoltabb.
+:::
+:::
+
+::: {.forras}
+- Sterman, J. D. (2000): *Business Dynamics* – készletek, áramok, visszacsatolás és késleltetés [@sterman2000].
+- Meadows, D. H. (2008): *Thinking in Systems* – a rendszerszemlélet közérthető bevezetése [@meadows2008].
+- Strogatz, S. H. (2015): *Nonlinear Dynamics and Chaos* – egyensúly, stabilitás és Ljapunov-függvények [@strogatz2015].
+- Little, J. D. C. (1961) – a Little-törvény [@little1961].
+- Solow, R. M. (1956) – a neoklasszikus növekedési modell [@solow1956].
+:::
+
+::: {.labor}
+A Döntési műhely 19. műhelyében a készletmodell-alkalmazással (H19) a CASE04 hátralékát és a kiegyenlítő szabályok stabilitását vizsgálhatod. Az E19 munkafüzet a hétről hétre számolt készletmérleget tartalmazza, az N19 notebook pedig a lineáris, az exponenciális és a logisztikus növekedést, valamint a lépésköz hatását is megvizsgálja; minden áramhoz időegység tartozik.
+:::

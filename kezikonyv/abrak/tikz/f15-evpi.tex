@@ -1,0 +1,16 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{peabra}
+\begin{document}
+\begin{tikzpicture}[declare function={evno(\p)=max(0,90*\p-30); evpi(\p)=60*\p-evno(\p); evsi(\p)=max(0,54*\p-6)+max(0,36*\p-24)-evno(\p);}]
+\begin{axis}[width=100mm, height=62mm, xmin=0, xmax=1, ymin=0, ymax=21, axis lines=left,
+  xlabel={a sikeres piac előzetes valószínűsége $p$}, ylabel={az információ értéke [millió Ft]},
+  every axis label/.style={font=\footnotesize}, ticklabel style={font=\scriptsize}, grid=major, grid style={peSzurkeH},
+  legend style={font=\scriptsize, draw=none, at={(0.98,0.98)}, anchor=north east}]
+  \addplot[peKek, line width=1.4pt, domain=0:1, samples=201] {evpi(x)}; \addlegendentry{EVPI (tökéletes információ)}
+  \addplot[peKiemel, line width=1.4pt, domain=0:1, samples=201] {evsi(x)}; \addlegendentry{EVSI (felmérés)}
+  \addplot[peSzurke, dashed] coordinates {(0,2) (1,2)}; \addlegendentry{a felmérés díja}
+  \addplot[pePiros, dotted, line width=1pt] coordinates {(0.4,0) (0.4,21)};
+  \node[font=\scriptsize, text=pePiros, anchor=south west] at (axis cs:0.41,0.5) {$p = 0{,}4$};
+\end{axis}
+\end{tikzpicture}
+\end{document}

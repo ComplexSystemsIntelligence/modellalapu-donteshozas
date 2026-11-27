@@ -1,0 +1,159 @@
+# Adatok, előrejelzés, okság és modellvalidálás {#sec-adatok-oksag}
+
+![](../abrak/gen/terkep-18.svg){width=100%}
+
+::: {.kartya kartya="F18" title="A több munkatárs okozza a hosszabb sort?" demo="h18-elorejelzes#K15"}
+A múltbeli adatokban a zsúfolt napokon több ügyintéző dolgozott, a várakozás mégis hosszabb volt. A nyers együttjárásból könnyű rossz szervezési következtetést levonni.
+
+**A lényeg:** Az együttjárás mögött közös ok is állhat, amely a beavatkozás hatását egészen másként alakítja.
+
+**Kérdés:** Mi történne, ha ugyanannyi ügyfél mellé érkezne egy új munkatárs?
+:::
+
+A könyv ötödik része azt vizsgálja, hogyan viselkedik a rendszer, amelybe a döntéssel beavatkozunk. Ehhez gyakran adatokra támaszkodunk: a múltbeli kereslet, a várakozási idők, a költségek alapján becsüljük a jövőt, és következtetünk a beavatkozások hatására. Ez a fejezet két, gyakran összekevert kérdést választ szét. Az **előrejelzés** azt kérdezi, mi fog történni, ha minden úgy megy tovább, mint eddig. Az **oksági** kérdés azt, mi történne, ha *beavatkoznánk*. Egy modell lehet kiváló az elsőben és teljesen félrevezető a másodikban [@shmueli2010].
+
+::: {.cel}
+A fejezet végére képes leszel
+
+- értékelni az adatok minőségét, reprezentativitását és mérési hibáját;
+- elkülöníteni a becslési és a beavatkozási kérdést;
+- egyszerű alapmodellt (átlagmodell, szezonális naiv) választani, és ahhoz mérni egy összetettebb modellt;
+- időrendi tanuló–teszt felosztással, adatszivárgás nélkül összevetni a modellek teszthibáját;
+- oksági ábrán felismerni a közös okot, és megmagyarázni, miért nem igazolja a korreláció az oksági értelmezést;
+- megnevezni a visszacsatolás, az adateltolódás és a monitorozás szerepét.
+:::
+
+A fejezet az adatminőséggel kezd, majd a kategóriamodellek és a regresszió alapjait foglalja össze. A harmadik szakasz az időrendi tanuló–teszt felosztást, a negyedik a hibamértékeket mutatja be a CASE04-en. Az ötödik szakasz az oksági kérdéssel és a fekete doboz modellek korlátaival foglalkozik, a hatodik a modellek követésével.
+
+## Adatminőség, reprezentativitás és mérési hiba {#sec-adatminoseg}
+
+Egy adatmodell nem lehet jobb az adatainál. Mielőtt bármilyen modellt illesztenénk, három kérdést kell feltenni. **Mit mér pontosan az adat?** A „várakozási idő” lehet az érkezéstől a kiszolgálás kezdetéig vagy a végéig eltelt idő; a „kereslet” lehet a beérkezett vagy a kiszolgált megkeresések száma, és a kettő eltér, ha a túlterhelt napokon sokan feladják. **Reprezentatív-e az adat a döntési helyzetre?** Egy járvány idején gyűjtött ügyfélszolgálati adat nem feltétlenül írja le a mostani keresletet. **Mekkora a mérési hiba, és van-e szisztematikus torzítás?** A kézzel rögzített időadatok kerekítettek; a hiányzó napok nem véletlenszerűek, ha éppen a legforgalmasabb napokon nem volt idő rögzíteni.
+
+A [-@sec-ertekelesi-tablazat]. szakaszban a hiányzó adatot külön státuszként kezeltük; az adatmodelleknél ugyanez érvényes. A könyv minden adatkészletnél jelöli, hogy mért, becsült, szakértői vagy szintetikus adatról van-e szó, és mikor rögzítették.
+
+## Kategóriamodellek, lineáris regresszió és nemlinearitás {#sec-regresszio}
+
+A legegyszerűbb előrejelző modellek **kategóriamodellek**: az adatokat csoportokra osztjuk (például a hét napjai szerint), és minden csoportra a csoport átlagát jósoljuk. Page ezt a „kategóriákkal való gondolkodás” modelljének nevezi: a kategória jó, ha a csoportokon belüli szóródás kicsi a csoportok közöttihez képest [@page2018]. A **lineáris regresszió** a célváltozót (a keresletet) magyarázó változók (a hét napja, a trend) lineáris kombinációjaként írja le, és az együtthatókat a legkisebb négyzetek módszerével becsüli [@hastie2009]. A regresszió a kategóriamodellt is tartalmazza: a hét napjait ún. dummy változókkal építjük be.
+
+A valódi összefüggések gyakran nemlineárisak: a várakozási idő a kihasználtság növekedésével egyre meredekebben nő ([-@sec-idobeli-kovetkezmenyek]. fejezet). A nemlinearitást transzformált változókkal vagy rugalmasabb modellekkel lehet kezelni, de minden további rugalmasság a **túlillesztés** veszélyével jár: a modell a tanulóadat zaját is megtanulja, és új adatokon rosszabbul teljesít. Ezért kell a modelleket a tanulóadattól független adatokon ellenőrizni.
+
+## Tanuló- és tesztadat, időbeli felosztás {#sec-idorendi-felosztas}
+
+::: {.kartya kartya="K15" title="Jó a modell, vagy csak emlékszik?" demo="h18-elorejelzes#K15"}
+Egy előrejelző modell szinte tökéletesen illeszkedik a múltbeli adatokra. Az első valódi hónapban mégis sokat téved, mert a teszteléshez a jövőbeli adatokat is felhasználták az illesztésben.
+
+**A lényeg:** Egy előrejelző modellt olyan adatokon kell ellenőrizni, amelyeket az illesztésnél nem használtunk, idősorban időrendben elkülönítve.
+
+**Kérdés:** Hol húznád meg a határt a tanuló- és a tesztadat között egy kétéves idősorban?
+:::
+
+Egy előrejelző modell minőségét a korábban nem látott adatokon elért hibája méri. Ehhez az adatokat **tanuló-** és **tesztadatra** bontjuk: a modellt csak a tanulóadaton illesztjük, a tesztadaton csak értékeljük. Idősoroknál a felosztásnak **időrendinek** kell lennie: a tanulóadat a múlt, a tesztadat a jövő. Véletlenszerű felosztásnál a modell a jövőbeli adatokból is tanulna, ami a valóságban nem lehetséges [@hyndman2021].
+
+::: {.eset eset="4" title="CASE04 – A napi igény előrejelzése"}
+Egy hallgatói szolgáltatási iroda két év napi megkeresési adatát vizsgálja. Az igényben erős heti mintázat van (hétfőn a legtöbb, szombaton kevés, vasárnap zárva), és enyhe, évi mintegy 10%-os növekedés. Az első 18 hónap (469 nyitvatartási nap) a tanulóadat, az utolsó hat hónap (157 nap) a tesztadat ([-@fig-felosztas]. ábra). Az adatok szintetikusak.
+:::
+
+![A CASE04 napi igényének heti átlaga két évre, az időrendi tanuló–teszt felosztással. A modelleket csak a zöld szakaszon illesztjük, és a narancs szakaszon értékeljük.](../abrak/gen/f18-felosztas.svg){#fig-felosztas width=100%}
+
+Három modellt vetünk össze. Az **átlagmodell** minden napra a tanulóadat átlagát jósolja. A **szezonális naiv** modell az egy héttel korábbi, azonos napi értéket. A **regresszió** a hét napjait és egy lineáris trendet használ. Az első kettő **alapmodell** (*baseline*): minden összetettebb modellnek meg kell vernie őket, különben nincs értelme.
+
+## Hibamérték és bizonytalansági tartomány {#sec-hibamertek}
+
+Két gyakori hibamértéket használunk. Az **átlagos abszolút hiba** $\text{MAE} = \frac1n\sum|y_i - \hat y_i|$ a hibák átlagos nagysága, az eredeti mértékegységben. A **négyzetes középhiba** $\text{RMSE} = \sqrt{\frac1n\sum(y_i - \hat y_i)^2}$ a nagy hibákat erősebben bünteti.
+
+| Modell | MAE (megkeresés/nap) | RMSE |
+|:--|--:|--:|
+| átlagmodell | 124,0 | 146,1 |
+| szezonális naiv | 27,3 | 33,9 |
+| regresszió (hét napjai + trend) | **23,5** | **28,2** |
+| regresszió adatszivárgással (hibás) | 22,0 | 26,3 |
+
+: A CASE04 modelljeinek teszthibája (157 nap) {#tbl-elorejelzes}
+
+Az átlagmodell nagyon gyenge, mert figyelmen kívül hagyja a heti mintázatot. A szezonális naiv modell már jó: egyszerűen a múlt heti értéket ismétli. A regresszió valamivel jobb nála, mert a véletlen ingadozást kiátlagolja, és a trendet is követi. A különbség a szezonális naiv modellhez képest mintegy 14% (MAE), ami egy kapacitástervben érezhető, de nem drámai javulás.
+
+A táblázat utolsó sora figyelmeztetés. Ha a regressziót a *teljes* adaton illesztjük, és csak utána értékeljük a teszten, a hiba kisebbnek látszik (22,0). Ez **adatszivárgás** (*leakage*): a tesztadat információja bekerült a modellbe, ezért a teszthiba túl optimista képet ad [@kaufman2012]. A valóságban a jövőbeli adatok nem állnak rendelkezésre, így a jövőbeli hiba a 23,5-höz lesz közelebb. A szivárgás finomabb formái is gyakoriak, például ha a normalizálás paramétereit a teljes adatból számoljuk.
+
+Egy előrejelzés soha nem egyetlen szám. A tesztmaradékokból egy **bizonytalansági tartomány** is becsülhető: ha a hibák nagyjából normális eloszlásúak, az RMSE kétszerese körülbelül a 95%-os tartomány félszélessége. A CASE04-ben egy átlagos napra jósolt 450 megkeresés mellé így $\pm 56$-os tartomány tartozik, és a kapacitástervnek erre is fel kell készülnie.
+
+::: {.demo app="h18-elorejelzes" nezet="K15" magassag="1000" title="Próbáld ki: előrejelzés-ellenőrző"}
+Előbb tippeld meg, melyik modell lesz a legjobb a teszten. Ezután mozgasd a tanuló–teszt határt, válts modellt, és kapcsold be a szivárgásos illesztést. Az alkalmazás megmutatja a teszthibákat és azt, hogyan torzítja a szivárgás az értékelést.
+:::
+
+## Korreláció, oksági ábra és beavatkozás {#sec-oksag}
+
+A nyitókártya helyzete a CASE04-ben is előfordul. A vezetők a várhatóan forgalmas napokon több ügyintézőt osztanak be. Ha a múltbeli adatokban a létszám és a várakozási idő kapcsolatát nézzük, *pozitív* összefüggést kapunk: a több ügyintéző hosszabb várakozással jár együtt (meredekség $+0{,}22$ perc/fő, korreláció 0,22). Ebből arra lehetne következtetni, hogy a létszám növelése rontja a helyzetet. Ez téves.
+
+Az **oksági ábra** ([-@fig-oksagi]. ábra) megmutatja, mi történik. A kereslet **közös ok** (*confounder*): növeli a létszámot (a vezető több embert oszt be) és a várakozást is (több ügyfél, hosszabb sor). A létszám valódi hatása a várakozásra *negatív*: minden további ügyintéző azonos kereslet mellett 1,5 perccel csökkenti a várakozást. Ha a keresletet is bevonjuk a regresszióba, a létszám együtthatója $-1{,}43$ lesz, közel a valódi hatáshoz.
+
+![Oksági ábra a CASE04 létszám–várakozás kapcsolatára. A kereslet közös ok; a nyers együttjárás pozitív, a keresletre kiigazított hatás negatív. Szintetikus adatok.](../abrak/gen/f18-oksagi.svg){#fig-oksagi width=82%}
+
+Judea Pearl oksági keretrendszere megkülönbözteti a **megfigyelést** ($P(Y \mid X = x)$: mit látunk, ha a létszám $x$) és a **beavatkozást** ($P(Y \mid \text{do}(X = x))$: mi történik, ha a létszámot $x$-re *állítjuk*) [@pearl2009]. A kettő csak akkor egyezik, ha nincs közös ok, vagy ha azt figyelembe vesszük. Az oksági ábra eszköz arra, hogy eldöntsük, mely változókat kell kiigazításba bevonni, és melyeket nem [@hernan2020].
+
+::: {.hiba title="A jó előrejelző nem feltétlenül jó beavatkozási modell"}
+Az együttható és a jó tesztpontosság önmagában nem igazolja az oksági értelmezést. Egy modell, amely a létszámból kiválóan előre jelzi a várakozást (mert a létszám a keresletet jelzi), egy beavatkozásnál teljesen tévedhet. Az oksági következtetéshez az oksági szerkezetről kell állítást tenni, és ezt adatokkal, kísérlettel vagy szakértői tudással alátámasztani.
+:::
+
+### Fekete doboz modellek {#sec-fekete-doboz}
+
+::: {.kartya kartya="D41" title="Mit tudsz egy modellről, amelybe nem látsz bele?" demo="h18-elorejelzes#D41"}
+Két előrejelző modell a múltbeli adatokon ugyanolyan pontos. Az egyik a keresletből, a másik a beosztott létszámból jósol. Amikor a vezetés két új munkatársat vesz fel a csendes napokra, a két modell ellentétes előrejelzést ad.
+
+**A lényeg:** Egy modell kimeneti pontossága nem árulja el, milyen összefüggésekre épít, és ezért azt sem, hogyan viselkedik egy beavatkozás után.
+
+**Kérdés:** Milyen kérdést tennél fel egy modell készítőjének, mielőtt egy beavatkozást a jóslataira alapoznál?
+:::
+
+A *The Decision Book* fekete doboz modellje arra figyelmeztet, hogy egy rendszer bemeneteit és kimeneteit ismerhetjük úgy is, hogy a belső működését nem értjük [@krogerus2011]. Az adatvezérelt modelleknél ez a kérdés különösen éles. Leo Breiman a statisztikai modellezés „két kultúrájáról” írt: az egyik a mechanizmus leírására, a másik a pontos előrejelzésre törekszik [@breiman2001]. A fekete doboz modellek (például összetett neurális hálók) gyakran pontosabbak, de nem mondják meg, milyen összefüggésekre épülnek. Cynthia Rudin szerint nagy tétű döntéseknél a fekete doboz magyarázata helyett, ahol lehet, eleve értelmezhető modellt érdemes használni [@rudin2019]. A [-@fig-feketedoboz]. ábra azt mutatja, miért: két modell ugyanolyan pontos a múltbeli adatokon, de egy beavatkozásnál ellentétes következtetést ad.
+
+![Két, a múltbeli adatokon azonos pontosságú modell eltérő belső feltevései. Egy beavatkozás után ellentétes előrejelzést adnak.](../abrak/gen/f18-feketedoboz.svg){#fig-feketedoboz width=96%}
+
+::: {.demo app="h18-elorejelzes" nezet="D41" magassag="860" title="Próbáld ki: két fekete doboz"}
+Két modell ugyanazt a múltbeli adatot közel azonos hibával jelzi előre. Fedd fel a belső feltevéseiket, majd alkalmazz egy beavatkozást (két új munkatárs a csendes napokon), és figyeld meg, mit jósolnak.
+:::
+
+## Visszacsatolás, adateltolódás és monitorozás {#sec-monitorozas}
+
+Egy előrejelző modell a használatba vétel után is változó környezetben működik. Három jelenségre kell figyelni. **Visszacsatolás:** ha a modell előrejelzése alapján döntünk (például több ügyintézőt osztunk be), a döntés megváltoztatja a jövőbeli adatokat (a várakozás csökken), és a modell a saját hatását is megtanulhatja. **Adateltolódás** (*data drift*, *concept drift*): a kereslet szerkezete változik, például egy új online szolgáltatás miatt kevesebben jönnek személyesen, és a modell egyre többet téved [@gama2014]. **Monitorozás:** a modell hibáját folyamatosan követni kell, és előre rögzíteni, mekkora hibánál kell újraillesztni vagy újragondolni. Ez a [-@sec-adaptiv]. szakasz felülvizsgálati küszöbeinek adatmodellekre vonatkozó változata.
+
+::: {.kitekintes title="Átviteli példa: költség és futásteljesítmény (CASE02)"}
+A CASE02 szervezet korábbi járműveinek adataiban a nagyobb futású járművek karbantartási költsége kisebb volt kilométerenként. Ebből arra lehetne következtetni, hogy a több futás csökkenti a fajlagos karbantartási költséget. Az oksági ábra azonban egy közös okra figyelmeztet: a megbízhatóbb járműveket osztották be a hosszú utakra, és ezek eleve kevesebb javítást igényeltek. Egy üzemeltetési beavatkozás (például a futás növelése) hatását a nyers együttjárásból nem lehet megbecsülni.
+:::
+
+::: {.osszefoglalo}
+- Az adatmodell előtt tisztázni kell, mit mér az adat, reprezentatív-e, és mekkora a mérési hiba.
+- Az előrejelzési és az oksági kérdés különböző; egy jó előrejelző nem feltétlenül jó beavatkozási modell.
+- Minden összetettebb modellt alapmodellekhez (átlag, szezonális naiv) kell mérni; a CASE04-ben a regresszió 23,5-ös MAE-vel valamivel jobb a szezonális naiv modell 27,3-ánál.
+- Idősoroknál időrendi tanuló–teszt felosztás kell; az adatszivárgás túl optimista hibát mutat.
+- A közös ok a korrelációt az oksági hatással ellentétes irányba is fordíthatja; az oksági ábra megmutatja, mit kell kiigazítani.
+- A fekete doboz modellek pontossága nem árulja el, hogyan viselkednek beavatkozás után; nagy tétnél az értelmezhető modell előnyös.
+- A használatban lévő modellt a visszacsatolás és az adateltolódás miatt monitorozni kell.
+:::
+
+::: {.onell}
+1. Mi a különbség a megfigyelés és a beavatkozás valószínűsége, $P(Y \mid X = x)$ és $P(Y \mid \text{do}(X = x))$ között?
+2. Miért nem szabad idősornál véletlenszerűen felosztani az adatokat tanuló- és tesztadatra?
+3. Számold ki a MAE-t és az RMSE-t, ha a három teszthiba 10, −20 és 30!
+4. A CASE04-ben miért pozitív a létszám és a várakozás nyers együttjárása, ha a létszám valódi hatása negatív?
+5. Egy elemző a normalizálás átlagát és szórását a teljes adatból számolja, majd időrendben bontja tanuló- és tesztadatra. Mi a probléma?
+
+::: {.megoldas}
+1. Az első azt írja le, mit figyelünk meg azokban az esetekben, ahol $X = x$ volt; a második azt, mi történne, ha $X$-et beavatkozással $x$-re állítanánk. Közös ok esetén a kettő eltér.
+2. Mert a modell így a jövőbeli adatokból is tanulna, ami a valóságos előrejelzésnél nem lehetséges; a teszthiba túl optimista lenne.
+3. $\text{MAE} = (10 + 20 + 30)/3 = 20$; $\text{RMSE} = \sqrt{(100 + 400 + 900)/3} = \sqrt{466{,}7} \approx 21{,}6$.
+4. Mert a kereslet közös ok: a forgalmas napokon több az ügyintéző és hosszabb a sor is. A nyers együttjárás a keresletet tükrözi, nem a létszám hatását.
+5. Adatszivárgás: a tesztadat információja a normalizálás paraméterein keresztül bekerül a modellbe. A paramétereket csak a tanulóadatból szabad számolni, és a tesztadatra ugyanazokkal kell transzformálni.
+:::
+:::
+
+::: {.forras}
+- Shmueli, G. (2010): To explain or to predict? – a magyarázó és az előrejelző modellezés különbsége [@shmueli2010].
+- Hyndman, R. J., Athanasopoulos, G. (2021): *Forecasting: Principles and Practice* – alapmodellek, időrendi validálás [@hyndman2021].
+- Pearl, J. (2009): *Causality*; Hernán, M. A., Robins, J. M. (2020): *Causal Inference: What If* [@pearl2009; @hernan2020].
+- Kaufman, S. és mtsai (2012) – az adatszivárgás formái [@kaufman2012].
+- Rudin, C. (2019) – értelmezhető modellek nagy tétű döntésekhez [@rudin2019].
+:::
+
+::: {.labor}
+A Döntési műhely 18. műhelyében az előrejelzés-ellenőrzővel (H18) a CASE04 modelljeit vetheted össze időrendi felosztással, és kipróbálhatod az adatszivárgás és a közös ok hatását. Az N18 notebook a teljes elemzést végzi: adatlap, alapmodellek, regresszió, teszthiba és egy oksági példa; a teszthalmaz előfeldolgozása kizárólag a tanulóadat paramétereit használja.
+:::

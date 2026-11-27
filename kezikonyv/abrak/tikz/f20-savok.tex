@@ -1,0 +1,18 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{peabra}
+\begin{document}
+\begin{tikzpicture}
+\begin{axis}[at={(0mm,0)}, width=70mm, height=56mm, xmin=0, xmax=12, ymin=0, ymax=1, axis lines=left, title={halasztás}, title style={font=\scriptsize\bfseries, text=peSotet},
+  xlabel={hónap}, ylabel={állapotvalószínűség}, every axis label/.style={font=\scriptsize}, ticklabel style={font=\tiny}]
+  \fill[pePiros!45] (axis cs:0,0) rectangle (axis cs:12,1);
+  \addplot[fill=peSarga!70, draw=none] coordinates {(0,1.0000) (1,0.9700) (2,0.9385) (3,0.9075) (4,0.8773) (5,0.8482) (6,0.8200) (7,0.7927) (8,0.7663) (9,0.7408) (10,0.7162) (11,0.6924) (12,0.6694)} \closedcycle;
+  \addplot[fill=peZold!75, draw=none] coordinates {(0,1.0000) (1,0.8500) (2,0.7945) (3,0.7617) (4,0.7349) (5,0.7101) (6,0.6864) (7,0.6636) (8,0.6415) (9,0.6202) (10,0.5995) (11,0.5796) (12,0.5603)} \closedcycle;
+\end{axis}\begin{axis}[at={(78mm,0)}, width=70mm, height=56mm, xmin=0, xmax=12, ymin=0, ymax=1, axis lines=left, title={rendszeres karbantartás}, title style={font=\scriptsize\bfseries, text=peSotet},
+  xlabel={hónap}, ylabel={állapotvalószínűség}, every axis label/.style={font=\scriptsize}, ticklabel style={font=\tiny}]
+  \fill[pePiros!45] (axis cs:0,0) rectangle (axis cs:12,1);
+  \addplot[fill=peSarga!70, draw=none] coordinates {(0,1.0000) (1,0.9900) (2,0.9773) (3,0.9640) (4,0.9506) (5,0.9373) (6,0.9243) (7,0.9114) (8,0.8986) (9,0.8861) (10,0.8737) (11,0.8615) (12,0.8495)} \closedcycle;
+  \addplot[fill=peZold!75, draw=none] coordinates {(0,1.0000) (1,0.9200) (2,0.8884) (3,0.8707) (4,0.8570) (5,0.8446) (6,0.8327) (7,0.8210) (8,0.8095) (9,0.7982) (10,0.7871) (11,0.7761) (12,0.7653)} \closedcycle;
+\end{axis}
+\node[font=\scriptsize, anchor=north west, align=left] at (0,-14mm) {\textcolor{peZold}{\rule{3mm}{2mm}} működik \quad \textcolor{peSarga}{\rule{3mm}{2mm}} javítás alatt \quad \textcolor{pePiros!60}{\rule{3mm}{2mm}} cserére vár};
+\end{tikzpicture}
+\end{document}

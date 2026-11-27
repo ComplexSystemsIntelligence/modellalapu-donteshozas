@@ -1,0 +1,19 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{peabra}
+\begin{document}
+\begin{tikzpicture}
+\begin{axis}[width=100mm, height=62mm, xmin=0, xmax=1, ymin=0, ymax=11, axis lines=left,
+  xlabel={a versenytárs ennyi valószínűséggel pályázik a nagyra: $q$}, ylabel={saját várható kifizetés [millió Ft]},
+  every axis label/.style={font=\footnotesize}, ticklabel style={font=\scriptsize}, grid=major, grid style={peSzurkeH},
+  legend style={font=\scriptsize, draw=none, at={(0.98,0.02)}, anchor=south east}]
+  \addplot[peKek, line width=1.4pt, domain=0:1] {4*x+10*(1-x)}; \addlegendentry{nagy pályázat: $4q+10(1-q)$}
+  \addplot[peKiemel, line width=1.4pt, domain=0:1] {6*x+2*(1-x)}; \addlegendentry{kis pályázat: $6q+2(1-q)$}
+  \addplot[peSzurke, dashed] coordinates {(0.8,0) (0.8,5.2)};
+  \addplot[only marks, mark=*, mark size=2.4pt, peSotet] coordinates {(0.8,5.2)};
+  \node[font=\scriptsize, anchor=south west, align=left] at (axis cs:0.42,6.6) {közömbösségi pont\\$q^{*}=0{,}8$, várható érték $5{,}2$};
+  \draw[nyilv] (axis cs:0.6,6.5) -- (axis cs:0.78,5.4);
+  \node[font=\scriptsize, text=peKek] at (axis cs:0.33,9.6) {itt a nagy a legjobb válasz};
+  \node[font=\scriptsize, text=peKiemel] at (axis cs:0.94,6.8) {itt a kis};
+\end{axis}
+\end{tikzpicture}
+\end{document}

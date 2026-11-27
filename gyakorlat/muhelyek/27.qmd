@@ -1,0 +1,68 @@
+# MI-válaszok ellenőrzése {#sec-muhely-27}
+
+::: {.cel}
+A műhely végére képes leszel
+
+- döntési feladatot MI-vel támogatható és emberi felelősségű lépésekre bontani;
+- az MI tény- és számállításait forráshoz és tesztelt számításhoz kötni;
+- a generált és az igazolt állítást elkülöníteni, és hibajavítási naplót vezetni.
+:::
+
+**Háttér:** [27. fejezet – MI-támogatás a döntési folyamatban](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/kezikonyv/fejezetek/27-mi-tamogatas.html). A műhely a fejezet kártyáihoz tartozó interaktív nézeteket, a notebookot és a feladatokat fogja össze.
+
+## Az alkalmazás {.unnumbered}
+
+::: {.content-visible when-format="html"}
+```{=html}
+<iframe class="alkalmazas" src="../alkalmazasok/h27-mi-ellenorzes.html" title="MI-válaszok ellenőrzése" loading="lazy" style="width:100%;height:1150px;border:1px solid #d8dee6;border-radius:4px"></iframe>
+```
+:::
+
+[Az alkalmazás megnyitása külön lapon](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h27-mi-ellenorzes.html). A nézetek közvetlenül is elérhetők:
+
+- [K23 – Állítások ellenőrzése](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h27-mi-ellenorzes.html#K23)
+
+Minden nézet ugyanazt az ívet követi: előbb rögzíted a tippedet, aztán kísérletezel, végül egy mondatban leírod, melyik feltevésen múlik a következtetés. A bevitt adatok csak a saját böngésződben maradnak.
+
+## Feladatok {.unnumbered}
+
+1. Tippeld meg, hány MI-állítás lesz igazolt, majd a **K23** nézetben jelöld, mit fogadnál el ellenőrzés nélkül.
+2. Futtasd az ellenőrzéseket egyenként, és figyeld a státuszok változását; készítsd el a hibajavítási naplót.
+3. Az alternatívagenerálásnál értékeld a három javaslatot a kötelező korlátok és a célfa alapján.
+4. Írj feltevéskritikát a „D első” javaslathoz.
+5. Az **N27** notebookban futtasd a CASE02 számításait, és vesd össze egy (opcionális, alaphelyzetben kikapcsolt) MI-válasz számaival.
+
+## Munkafüzet és notebook {.unnumbered}
+
+- **N27.ipynb** – [megnyitás Google Colabban](https://colab.research.google.com/github/ComplexSystemsIntelligence/modellalapu-donteshozas/blob/main/gyakorlat/notebookok/N27.ipynb). A notebook a tárolóból tölti be az adatokat, és az utolsó cellája ellenőrzi a kézikönyv számait.
+
+## Mintapromptok {.unnumbered}
+
+A mintapromptok általános nyelvi modellekkel használhatók. A válasz számait mindig vesd össze az alkalmazás, a munkafüzet vagy a notebook eredményével, és a ténybeli állításokat kösd forráshoz (lásd a kézikönyv 27. fejezetét).
+
+::: {.prompt title="1. mintaprompt"}
+Az alábbi döntési javaslatot egy nyelvi modell adta [javaslat]. Sorold fel a javaslat összes ténybeli és számszerű állítását külön sorokban, és mindegyik mellé írd, milyen forrással vagy számítással ellenőrizhető. Ne értékeld az állításokat.
+:::
+
+::: {.prompt title="2. mintaprompt"}
+Egy tesztelt számítás eredménye [táblázat]. Írj belőle legfeljebb 150 szavas magyarázatot; csak a táblázat számait használd, ne számolj újra, és ne adj hozzá új állítást. A végén sorold fel, mely feltevésektől függ leginkább az eredmény.
+:::
+
+## Ellenőrző szempontok {.unnumbered}
+
+- Minden állításnak státusza van (generált, igazolt, elutasított, forrásra vár).
+- A számszerű eredmény tesztelt számításból származik.
+- A hibajavítási napló teljes.
+- Van legalább egy indokolt elutasított MI-javaslat.
+
+::: {.onell}
+1. Miért nem a nyelvi modell adja a számszerű eredményt?
+2. Mi a különbség a „forrásra vár” és az „elutasított” státusz között?
+3. Mi az automatizálási torzítás?
+
+::: {.megoldas}
+1. Mert a számolásban is tévedhet, és a hibát nem mindig jelzi; a tesztelt számítás reprodukálható.
+2. Az előbbi lehet igaz, de nincs alátámasztva; az utóbbiról kiderült, hogy hibás vagy korlátot sért.
+3. Az automatizált rendszer javaslatának kritika nélküli elfogadása.
+:::
+:::

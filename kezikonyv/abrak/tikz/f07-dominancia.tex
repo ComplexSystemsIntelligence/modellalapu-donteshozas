@@ -1,0 +1,17 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{peabra}
+\begin{document}
+\begin{tikzpicture}
+\begin{axis}[width=82mm, height=70mm, xmin=8, xmax=16, ymin=0, ymax=12, axis lines=left,
+  xlabel={C1 ötéves költség [millió Ft] (kisebb a jobb)}, ylabel={C4 éves kiesés [nap] (kisebb a jobb)}, x dir=reverse, y dir=reverse,
+  every axis label/.style={font=\footnotesize}, ticklabel style={font=\scriptsize}, grid=major, grid style={peSzurkeH}]
+  \fill[pePirosH, opacity=0.7] (axis cs:11,3) rectangle (axis cs:16,12);
+  \addplot[only marks, mark=*, mark size=2.6pt, peKek] coordinates {(10,6) (12,5) (14,4) (11,3)};
+  \addplot[only marks, mark=square*, mark size=2.6pt, pePiros] coordinates {(13,7)};
+  \node[font=\scriptsize, anchor=south west] at (axis cs:10,6) {A}; \node[font=\scriptsize, anchor=south west] at (axis cs:12,5) {B};
+  \node[font=\scriptsize, anchor=south west] at (axis cs:14,4) {C}; \node[font=\scriptsize, anchor=north east] at (axis cs:11,3) {D};
+  \node[font=\scriptsize, anchor=south west, text=pePiros] at (axis cs:13,7) {X};
+  \node[font=\scriptsize, text=pePiros, align=center] at (axis cs:14.2,10) {D által\\dominált terület};
+\end{axis}
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,15 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{peabra}
+\begin{document}
+\begin{tikzpicture}[x=1mm,y=1mm, every node/.append style={font=\scriptsize}]
+  \draw[peSotet, line width=0.8pt, -{Stealth}] (0,0) -- (130,0) node[right] {idő (év)};
+  \foreach \x/\t in {0/0,26/1,52/2,78/3,104/4,128/5} \draw (\x,-1.5) -- (\x,1.5) node[above=1mm] {\t};
+  \fill[peKiemel!80] (0,8) rectangle (60,13); \node[anchor=west, text=white, font=\scriptsize\bfseries] at (1,10.5) {D: elektromos jármű, vásárlás};
+  \fill[peKiemel!45] (60,8) rectangle (128,13); \node[anchor=west, font=\scriptsize] at (61,10.5) {D folytatása, ha a jelzőszámok rendben};
+  \fill[peKek!70] (60,18) rectangle (128,23); \node[anchor=west, text=white, font=\scriptsize\bfseries] at (61,20.5) {átállás: hibrid tartalék jármű (A típus) bérlete};
+  \draw[pePiros, line width=1.2pt] (60,4) -- (60,27);
+  \node[pirosdoboz=44mm, anchor=south] at (60,28) {felülvizsgálati küszöb: villamosenergia-ár\\$>$ 160 Ft/kWh 3 hónapig, \textbf{vagy}\\évi kiesés $>$ 6 nap};
+  \draw[nyil, draw=peKek] (60,13) -- (60,18);
+  \node[zolddoboz=40mm, anchor=north west] at (0,-6) {jelzőszámok negyedévente:\\energiaár, kiesési napok,\\töltőhálózat elérhetősége};
+\end{tikzpicture}
+\end{document}

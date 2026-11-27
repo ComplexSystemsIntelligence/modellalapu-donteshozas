@@ -1,0 +1,20 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{peabra}
+\begin{document}
+\begin{tikzpicture}[node distance=5mm and 6mm, every node/.append style={font=\footnotesize}]
+  \node[sotetdoboz=44mm] (h) {Döntési helyzet: laptop tanuláshoz és munkához\\{\normalfont öt jelölt, ugyanaz a táblázat}};
+  \node[doboz=42mm, minimum height=14mm] (n1) at ([shift={(-50mm,-24mm)}]h.south) {\textbf{Költségnézőpont}\\a vételár a legkisebb};
+  \node[doboz=42mm, minimum height=14mm] (n2) at ([shift={(0mm,-24mm)}]h.south) {\textbf{Használati nézőpont}\\legalább 10 óra üzemidő,\\legfeljebb 1,5 kg};
+  \node[doboz=42mm, minimum height=14mm] (n3) at ([shift={(50mm,-24mm)}]h.south) {\textbf{Jövőbeli nézőpont}\\négyéves várható költség};
+  \foreach \n in {n1,n2,n3} \draw[nyil] (h.south) -- (\n.north);
+  \node[kiemeltdoboz=42mm, minimum height=11mm, below=6mm of n1] (v1) {választás: \textbf{L2}\\220 ezer Ft};
+  \node[kiemeltdoboz=42mm, minimum height=11mm, below=6mm of n2] (v2) {választás: \textbf{L3}\\18 óra, 1,4 kg};
+  \node[kiemeltdoboz=42mm, minimum height=11mm, below=6mm of n3] (v3) {választás: \textbf{L5}\\290 ezer Ft négy évre};
+  \foreach \a/\b in {n1/v1,n2/v2,n3/v3} \draw[nyil] (\a) -- (\b);
+  \node[szurkedoboz=42mm, minimum height=11mm, below=6mm of v1, align=left] (e1) {\textit{elhagyja:} üzemidő, tömeg, későbbi kiadások};
+  \node[szurkedoboz=42mm, minimum height=11mm, below=6mm of v2, align=left] (e2) {\textit{elhagyja:} ár, élettartam, szerviz};
+  \node[szurkedoboz=42mm, minimum height=11mm, below=6mm of v3, align=left] (e3) {\textit{elhagyja:} kényelem, hordozhatóság, egyéni ízlés};
+  \foreach \a/\b in {v1/e1,v2/e2,v3/e3} \draw[nyilv, szaggatott] (\a) -- (\b);
+  \node[felirat, below=5mm of e2, text width=130mm] {Mindhárom modell helyesen számol. A különbség abból ered, hogy más kérdésre válaszolnak, és mást hagynak el.};
+\end{tikzpicture}
+\end{document}

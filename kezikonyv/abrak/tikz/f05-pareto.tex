@@ -1,0 +1,16 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{peabra}
+\begin{document}
+\begin{tikzpicture}
+\begin{axis}[width=96mm, height=66mm, xmin=0, xmax=100, ymin=0, ymax=100, axis lines=left,
+  xlabel={a feladatok aránya, csökkenő hozzájárulás szerint [\%]}, ylabel={kumulált hozzájárulás [\%]},
+  every axis label/.style={font=\footnotesize}, ticklabel style={font=\scriptsize}, grid=major, grid style={peSzurkeH},
+  legend style={font=\scriptsize, draw=none, at={(0.97,0.03)}, anchor=south east}]
+  \addplot[peKek, line width=1.4pt, mark=*, mark size=1.4pt] coordinates {(0,0) (10,30) (20,52) (30,66) (40,75) (50,82) (60,88) (70,93) (80,96) (90,98) (100,100)}; \addlegendentry{a vizsgált feladatlista}
+  \addplot[peKiemel, line width=1.2pt, dashed] coordinates {(0,0) (20,80) (100,100)}; \addlegendentry{a „80/20” sematikus arány}
+  \addplot[peSzurke, line width=0.8pt] coordinates {(0,0) (100,100)}; \addlegendentry{egyenletes hozzájárulás}
+  \draw[peSotet, dotted, line width=0.8pt] (axis cs:20,0) -- (axis cs:20,52) -- (axis cs:0,52);
+  \node[font=\scriptsize, anchor=west, text=peSotet] at (axis cs:21,46) {20\% \textrightarrow{} 52\%};
+\end{axis}
+\end{tikzpicture}
+\end{document}

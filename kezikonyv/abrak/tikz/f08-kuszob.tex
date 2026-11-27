@@ -1,0 +1,21 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{peabra}
+\begin{document}
+\begin{tikzpicture}
+\begin{axis}[width=118mm, height=70mm, xmin=0, xmax=0.8, ymin=45, ymax=82, axis lines=left,
+  xlabel={a költség súlya, $t = w_1$ (a többi súly arányosan normálva)}, ylabel={additív érték $V$},
+  every axis label/.style={font=\footnotesize}, ticklabel style={font=\scriptsize}, grid=major, grid style={peSzurkeH},
+  legend style={font=\scriptsize, draw=none, at={(0.02,0.03)}, anchor=south west, legend columns=4}]
+  \addplot[peKek, line width=1.4pt, domain=0:0.8] {67.3077+12.6923*x}; \addlegendentry{A}
+  \addplot[peZold, line width=1.4pt, domain=0:0.8] {74.0385-14.0385*x}; \addlegendentry{B}
+  \addplot[peLila, line width=1.4pt, domain=0:0.8] {73.4615-33.4615*x}; \addlegendentry{C}
+  \addplot[peKiemel, line width=1.4pt, domain=0:0.8] {75.1923-5.1923*x}; \addlegendentry{D}
+  \addplot[peSzurke, dashed] coordinates {(0.35,45) (0.35,82)};
+  \addplot[pePiros, dashed] coordinates {(0.4409,45) (0.4409,82)};
+  \node[font=\scriptsize, anchor=south west, text=peSzurke] at (axis cs:0.352,79) {bázis: 0,35};
+  \node[font=\scriptsize, anchor=south west, text=pePiros] at (axis cs:0.443,76) {$t^{*} = 0{,}4409$: A $=$ D};
+  \node[font=\scriptsize, text=peSotet, align=center] at (axis cs:0.07,80.5) {D\,B\,C\,A}; \node[font=\scriptsize, text=peSotet] at (axis cs:0.2,80.5) {D\,B\,A\,C};
+  \node[font=\scriptsize, text=peSotet] at (axis cs:0.30,80.5) {D\,A\,B\,C}; \node[font=\scriptsize, text=peSotet] at (axis cs:0.6,80.5) {A\,D\,B\,C};
+\end{axis}
+\end{tikzpicture}
+\end{document}

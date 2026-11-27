@@ -1,0 +1,200 @@
+# Hálózatok, aggregáció és emergens következmények {#sec-halozatok}
+
+![](../abrak/gen/terkep-22.svg){width=100%}
+
+::: {.kartya kartya="F22" title="Honnan keletkeznek az információs szigetek?" demo="h22-halozat#K19"}
+Minden munkatárs csak néhány közeli kollégával egyeztet. Senki sem akar szervezeti silót, mégis elkülönülő információs szigetek alakulnak ki.
+
+**A lényeg:** A helyi kapcsolatok egyszerű szabályaiból olyan közös minta is kialakulhat, amelyet senki sem tervezett.
+
+**Kérdés:** Melyik két csoport közé építenél új kapcsolatot, és miért éppen oda?
+:::
+
+Egy szervezet, egy piac vagy egy közösség viselkedése nem egyszerűen a benne lévő egyének viselkedésének összege. Az egyének kapcsolatokon keresztül hatnak egymásra, és a kapcsolatok szerkezete gyakran többet számít, mint az egyének tulajdonságai. Ez a fejezet a hálózatok alapfogalmait és a helyi szabályokból kialakuló rendszerszintű mintákat, az **emergens** jelenségeket mutatja be. Ugyanaz a helyi szabály két különböző kapcsolati hálón egészen más eredményt adhat; és olyan közös minta is kialakulhat, amelyet egyetlen résztvevő sem akart [@newman2018; @page2018].
+
+::: {.cel}
+A fejezet végére képes leszel
+
+- felrajzolni egy kis hálózatot, és kiszámítani a fokszámot, az úthosszt és két központisági mértéket;
+- megmagyarázni a kicsi világ jelenséget és a gyenge kapcsolatok szerepét;
+- felismerni a preferenciális kapcsolódás és a koncentráció összefüggését;
+- bemutatni egy olyan rendszermintát (Schelling-modell, sejtautomata), amely nem következik közvetlenül az egyéni szándékokból;
+- kapcsolati és tudástérképet készíteni, és ebből hálózati beavatkozást javasolni;
+- megnevezni az aggregáció korlátait és a szimulációs szemléltetés határait.
+:::
+
+A fejezet a gráfok alapfogalmaival kezd, majd a kicsi világ jelenséget és a gyenge kapcsolatokat tárgyalja. A harmadik szakasz a preferenciális kapcsolódást és a hosszú farok modelljét, a negyedik a helyi szabályokból kialakuló mintákat mutatja be. Az ötödik szakasz a kapcsolati és a tudásáramlási térképekkel foglalkozik, az utolsó a hálózati beavatkozásokkal és az aggregáció korlátaival.
+
+::: {.eset eset="6" title="CASE06 – Együttműködő szereplők információhálózata"}
+Egy kistérség településeinek vízügyi felelősei, gazdálkodói és civil szervezetei közösen használnak egy víztartályt. Az információ (a vízszint, a tervezett kivételek, a szárazsági előrejelzés) a szereplők közötti kapcsolatokon terjed. A koordinátor azt keresi, hogyan juthat el az információ gyorsan mindenkihez, és hol van a hálózatnak gyenge pontja. A számértékek szemléltetők.
+:::
+
+## Gráf, fokszám, út és központiság {#sec-graf}
+
+::: {.kartya kartya="K19" title="Ki köti össze a két csoportot?" demo="h22-halozat#K19"}
+Egy hálózatban mindenkinek ugyanannyi kapcsolata van. Mégis két ember kiemelkedik: rajtuk keresztül fut minden információ, amely a két csoport között áramlik.
+
+**A lényeg:** A kapcsolatok száma és a hálózatban betöltött szerep két különböző dolog; a központiságot többféleképpen kell mérni.
+
+**Kérdés:** Kit hívnál meg először egy egyeztetésre, ha a két csoportot össze akarnád kötni?
+:::
+
+A **hálózat** (gráf) csomópontokból és a közöttük lévő élekből áll. A csomópontok lehetnek emberek, szervezetek vagy települések, az élek kapcsolatok, információáramlás vagy kereskedelem. Néhány alapmérték [@newman2018]:
+
+- a **fokszám** egy csomópont kapcsolatainak száma;
+- az **úthossz** két csomópont között a legrövidebb összekötő út éleinek száma; az **átlagos úthossz** ($L$) ennek átlaga minden csomópontpárra;
+- a **csoportosulási együttható** ($C$) azt méri, egy csomópont szomszédai milyen arányban kapcsolódnak egymáshoz is („a barátaim barátai egymásnak is barátai”);
+- a **közöttiségi központiság** (*betweenness*) azt méri, a csomópontpárok közötti legrövidebb utak mekkora része halad át egy adott csomóponton.
+
+![Egy kis hálózat két háromszöges csoporttal és egy híddal. A 2–7. csomópont fokszáma azonos, de a 4. és az 5. közöttisége sokszorosa a többiének: rajtuk keresztül fut a csoportok közötti összes legrövidebb út.](../abrak/gen/f22-kozpontisag.svg){#fig-kozpontisag width=100%}
+
+A [-@fig-kozpontisag]. ábra hálózatában a 2–7. csomópont mind három kapcsolattal rendelkezik: fokszám szerint egyformák. A közöttiség azonban egészen mást mutat: a 4. és az 5. csomópont 0,571-es értéke sokszorosa a többiének (legfeljebb 0,119), mert minden, a két csoport közötti legrövidebb út rajtuk halad át. Ők a hálózat hídjai, és egyben a gyenge pontjai is: ha a 4–5 kapcsolat megszűnik, a hálózat két szigetre esik. A központiság mértékének megválasztása tehát a kérdéstől függ: a fokszám a helyi befolyást, a közöttiség a közvetítő szerepet méri.
+
+::: {.demo app="h22-halozat" nezet="K19" magassag="1040" title="Próbáld ki: hálózati és ágensműhely"}
+Előbb tippeld meg, melyik csomópontnak legnagyobb a közöttisége. Ezután adj hozzá és törölj kapcsolatokat, és figyeld a mutatók változását. A Schelling- és a sejtautomata-nézetben a helyi szabályokat és a frissítési sorrendet is változtathatod.
+:::
+
+## Kicsi világ és gyenge kapcsolatok {#sec-kicsi-vilag}
+
+::: {.kartya kartya="D35" title="Hány lépésre vagy bárkitől?" demo="h22-halozat#D35"}
+A munkatársak mind csak a közvetlen szomszédaikkal beszélnek, ezért egy hír lassan jut el az épület másik végébe. Két kolléga véletlenül egy közös projektbe kerül, és a hírek hirtelen sokkal gyorsabban terjednek.
+
+**A lényeg:** Néhány távoli kapcsolat drámaian lerövidítheti az átlagos utat egy egyébként helyi hálózatban.
+
+**Kérdés:** Hol lenne az a két ember a szervezetedben, akiket érdemes lenne összekötni?
+:::
+
+Stanley Milgram híres kísérletében a résztvevőknek egy levelet kellett eljuttatniuk egy ismeretlen célszemélyhez, csak személyes ismerősökön keresztül; a célba ért levelek átlagosan körülbelül hat lépésben értek oda [@milgram1967; @travers1969]. Innen ered a „hat lépés távolság” kifejezés. Duncan Watts és Steven Strogatz megmutatta, hogy ehhez nem kell véletlenszerű hálózat: egy szabályos, helyi kapcsolatokból álló gyűrűben néhány véletlen, távoli kapcsolat elég ahhoz, hogy az átlagos úthossz drámaian csökkenjen, miközben a csoportosulás magas marad. Ezt nevezték **kicsi világ** (*small world*) hálózatnak [@watts1998].
+
+![Egy szabályos gyűrű (minden csomópont a két-két legközelebbi szomszédjával kapcsolódik) és ugyanez két távoli kapcsolattal. Az átlagos úthossz 2,90-ről 2,35-re csökken, a csoportosulás alig változik.](../abrak/gen/f22-kicsivilag.svg){#fig-kicsivilag width=96%}
+
+A [-@fig-kicsivilag]. ábra húszcsomópontos gyűrűjében két távoli kapcsolat az átlagos úthosszt 2,90-ről 2,35-re, mintegy 19%-kal csökkenti, a csoportosulási együttható pedig csak 0,50-ről 0,46-ra. Mark Granovetter már korábban rámutatott a **gyenge kapcsolatok** erejére: az új információ (például egy álláslehetőség) gyakran nem a szoros baráti körből, hanem a távolabbi ismerősöktől érkezik, mert ők más körökbe látnak bele [@granovetter1973].
+
+::: {.hiba title="A rövid átlagos úthossz nem jelent gyors, mindenkihez eljutó kommunikációt"}
+Az átlagos úthossz azt mondja meg, milyen közel *lehetne* az információ mindenkihez, ha mindenki továbbadná. A valóságban az információ elakadhat, torzulhat, és a kapcsolatok nem egyformán aktívak. Egy kicsi világ hálózatban is lehet lassú a terjedés, ha a hídszerepű emberek túlterheltek vagy nem érdekeltek a továbbadásban.
+:::
+
+::: {.demo app="h22-halozat" nezet="D35" magassag="820" title="Próbáld ki: kicsi világ"}
+Indulj egy szabályos gyűrűből, és adj hozzá egyenként távoli kapcsolatokat. Figyeld meg, hogyan változik az átlagos úthossz és a csoportosulás, és hány új kapcsolat kell az úthossz felezéséhez.
+:::
+
+## Preferenciális kapcsolódás és koncentráció {#sec-preferencialis}
+
+Sok valódi hálózatban a fokszámok nagyon egyenetlenek: néhány csomópontnak rengeteg kapcsolata van, a legtöbbnek kevés. Albert-László Barabási és Réka Albert modellje szerint ez a **preferenciális kapcsolódásból** ered: az új csomópontok nagyobb eséllyel kapcsolódnak a már sok kapcsolattal rendelkezőkhöz („a gazdag még gazdagabb lesz”) [@barabasi1999]. A mechanizmus a [-@sec-polya]. szakasz Pólya-urnájának hálózati rokona, és erősen koncentrált, gyakran hatványfüggvényhez hasonló fokszám-eloszlást ad.
+
+### A hosszú farok {#sec-hosszu-farok}
+
+::: {.kartya kartya="D37" title="Sok kicsi többet ér, mint néhány nagy?" demo="h22-halozat#D37"}
+Egy online könyvesbolt eladásainak nagy része a legnépszerűbb könyvekből jön. A sok, egyenként ritkán keresett könyv együtt mégis jelentős forgalmat ad, ha a raktározásuk és a megtalálásuk szinte semmibe sem kerül.
+
+**A lényeg:** Egy koncentrált eloszlás „farka” is jelentős lehet, ha a kis tételek elérésének költsége kicsi.
+
+**Kérdés:** Melyik kis tételek összessége jelentős a te tevékenységedben?
+:::
+
+Chris Anderson a **hosszú farok** (*long tail*) kifejezéssel írta le, hogy az online kereskedelemben a ritkán keresett termékek összessége jelentős keresletet adhat, mert a polc nélküli bolt alacsony költséggel tudja kínálni őket [@anderson2006]. Brynjolfsson, Hu és Smith becslése szerint az online könyvkereskedelemben a hagyományos boltokban nem kapható könyvek jelentős fogyasztói többletet teremtettek [@brynjolfsson2003]. A [-@fig-hosszufarok]. ábra szemléltető eloszlásában a 200 tételből a 20 legnépszerűbb a kereslet 47%-át, a többi 180 a 53%-át adja.
+
+![Egy szemléltető, koncentrált kereslet-eloszlás. A 20 legnépszerűbb tétel („fej”) a kereslet 47%-át, a többi 180 tétel („farok”) az 53%-át adja.](../abrak/gen/f22-hosszufarok.svg){#fig-hosszufarok width=88%}
+
+A hosszú farok és a Pareto-elv ([-@sec-pareto]. szakasz) ugyanannak az eloszlásnak két nézőpontja. A Pareto-elv a fejre figyelmeztet („néhány tétel adja az eredmény nagy részét”), a hosszú farok a farokra („a sok kicsi együtt sokat ér”). Hogy melyik a fontosabb, az a kis tételek elérésének költségétől függ. Ha minden tétel kezelése azonos fix költséggel jár, a farok veszteséges lehet; ha a kezelés szinte ingyenes, a farok értékes. A portfólióválasztásnál ([-@sec-portfolio]. fejezet) ugyanezt láttuk: a kis projektek (P5) gyakran éppen a keret kitöltésében hasznosak.
+
+::: {.demo app="h22-halozat" nezet="D37" magassag="800" title="Próbáld ki: hosszú farok"}
+Változtasd az eloszlás koncentrációját és a tételenkénti kiszolgálási költséget. Az alkalmazás kiszámítja a fej és a farok hozzájárulását és megtérülését, és megmutatja, hol fordul át a farok veszteségessé.
+:::
+
+## Helyi szabályok: a Schelling-modell és a sejtautomaták {#sec-schelling}
+
+Thomas Schelling 1971-es modellje az emergencia talán leghíresebb példája [@schelling1971]. Egy rácson kétféle szereplő él, néhány üres hellyel. Minden szereplő akkor elégedett, ha a szomszédai legalább egy bizonyos hányada hozzá hasonló; ha nem elégedett, egy véletlenszerű üres helyre költözik. Schelling meglepő felismerése az volt, hogy már enyhe preferencia (például legalább a szomszédok harmada legyen hasonló) is erős elkülönüléshez vezet ([-@fig-schelling]. ábra). A szimulációnkban a hasonló szomszédok átlagos aránya a kiinduló 49%-ról 80%-ra nő, pedig senki sem kívánt 33%-nál többet.
+
+![A Schelling-modell egy 20 × 20-as rácson, 10% üres hellyel és 1/3-os elégedettségi küszöbbel. A hasonló szomszédok aránya 49%-ról 80%-ra nő.](../abrak/gen/f22-schelling.svg){#fig-schelling width=94%}
+
+A **sejtautomaták** még egyszerűbb helyi szabályokból mutatnak bonyolult mintákat. John Conway Életjátékában (*Game of Life*) minden sejt élő vagy halott, és a következő lépésben a nyolc szomszédja alapján él vagy hal; a néhány egyszerű szabályból stabil alakzatok, oszcillátorok és „vándorló” minták jönnek létre [@gardner1970]. Stephen Wolfram egydimenziós sejtautomatái azt mutatták meg, hogy már három szomszéd alapján működő szabályok is a szabályostól a kaotikusig sokféle viselkedést adhatnak [@wolfram2002].
+
+A modellek tanulsága a döntéshozó számára: **a helyi szabály és a rendszerszintű kimenet között nem mindig van egyszerű kapcsolat**. Egy szervezetben a helyi, ésszerű döntések (mindenki a hozzá közel állókkal egyeztet) olyan közös mintát hozhatnak létre (silók), amelyet senki sem akart. A beavatkozást ezért a szerkezetre kell irányítani, nem az egyének szándékára.
+
+::: {.hiba title="A szimuláció szemléltetés, nem empirikus bizonyítás"}
+A Schelling-modell megmutatja, hogy enyhe egyéni preferenciák *elvileg* erős elkülönüléshez vezethetnek. Azt nem bizonyítja, hogy egy konkrét városban vagy szervezetben ez a mechanizmus működik; ehhez empirikus vizsgálat kell. A szimuláció eredménye a részletektől is függ: a frissítés sorrendjétől (egyszerre vagy egymás után lépnek-e a szereplők), a szomszédság definíciójától és a rács széleinek kezelésétől. Ezeket mindig dokumentálni kell.
+:::
+
+## Kapcsolati térkép és tudásáramlás {#sec-kapcsolati-terkep}
+
+A hálózati gondolkodás a döntéshozó saját kapcsolataira is alkalmazható. A *The Decision Book* két egyszerű keretet kínál erre [@krogerus2011].
+
+### Az ajánlások családfája {#sec-csaladfa}
+
+::: {.kartya kartya="D07" title="Honnan jönnek az ügyfeleid?" demo="h22-halozat#D07"}
+Egy tanácsadó végiggondolja, hogyan találták meg őt a megbízói. Kiderül, hogy a mostani ügyfelek többsége egyetlen korábbi megbízó ajánlásával érkezett, közvetve vagy közvetlenül.
+
+**A lényeg:** Az ajánlási kapcsolatok eredetfája megmutatja, mennyire függ a tevékenységed néhány közvetítőtől.
+
+**Kérdés:** Ki az a közvetítő, akin a legtöbb kapcsolatod múlik?
+:::
+
+A **családfamodell** azt javasolja, hogy rajzoljuk fel, kitől származnak az ügyfeleink, ötleteink vagy kapcsolataink, mintha egy családfát rajzolnánk [@krogerus2011]. A fa megmutatja a **koncentrációt**: ha a kapcsolatok nagy része egyetlen közvetítőtől ered, a tevékenység sérülékeny, mert ennek a közvetítőnek a kiesése sok későbbi kapcsolatot is elvág. Ez a közöttiségi központiság személyes léptékű változata.
+
+::: {.demo app="h22-halozat" nezet="D07" magassag="780" title="Próbáld ki: ajánlási eredetfa"}
+Adj hozzá ajánlási kapcsolatokat a fához, és figyeld meg, mekkora hányad múlik egyetlen közvetítőn. Az alkalmazás kiemeli a legnagyobb koncentrációt.
+:::
+
+### Kapcsolati célábra {#sec-kapcsolati-celabra}
+
+::: {.kartya kartya="D28" title="Kivel tartod a kapcsolatot, és milyen gyakran?" demo="h22-halozat#D28"}
+Végignézed a naptáradat: a hét nagy részében ugyanazzal a néhány emberrel egyeztetsz. Azokkal, akik új nézőpontot hoznának, fél éve nem beszéltél.
+
+**A lényeg:** A kapcsolatok típusa és gyakorisága egy egyszerű térképen láthatóvá teszi, hol szűkül be a hálózatod.
+
+**Kérdés:** Melyik kapcsolatodat erősítenéd, hogy új információhoz juss?
+:::
+
+A **kapcsolati célábra** (*network target*) koncentrikus körökben helyezi el a kapcsolatainkat aszerint, milyen gyakran tartjuk velük a kapcsolatot, és kategóriákba sorolja őket (szakmai, személyes, tanácsadó) [@krogerus2011]. A gyenge kapcsolatok elmélete [@granovetter1973] szerint a külső körök kapcsolatai az új információ forrásai; ha ezek elhalványulnak, a hálózatunk beszűkül. A célábra egy reflektív eszköz, amely egy konkrét lépést javasol: melyik kapcsolatot érdemes tudatosan erősíteni.
+
+::: {.demo app="h22-halozat" nezet="D28" magassag="780" title="Próbáld ki: kapcsolati célábra"}
+Helyezd el a kapcsolataidat kategória és gyakoriság szerint. Az alkalmazás újrarajzolja a célábrát, és megmutatja, melyik kategóriában vagy körben ritkult meg a hálózatod.
+:::
+
+## Hálózati beavatkozás és aggregációs korlátok {#sec-halozati-beavatkozas}
+
+A hálózati elemzés beavatkozási javaslatokhoz vezet. A CASE06-ban a koordinátor három lehetőséget mérlegel. **Híd építése:** egy új kapcsolat két, egymástól elkülönült csoport között (például a gazdálkodók és a civil szervezetek között) csökkenti az úthosszt, és megszünteti a hálózat egyetlen hídtól való függését. **A hidak tehermentesítése:** a nagy közöttiségű szereplők túlterheltek lehetnek; egy második összekötő csatorna (közös üzenőfelület) csökkenti a sérülékenységet. **A helyi szabály megváltoztatása:** ha a szereplők csak a közvetlen szomszédaiknak adják tovább az információt, egy egyszerű szabály („a szárazsági riasztást mindenki két, nem szomszédos szereplőnek is továbbítja”) a teljes hálózat szerkezetét megváltoztathatja anélkül, hogy új kapcsolatokat kellene létrehozni.
+
+Az aggregációnak is vannak korlátai. Egy átlagos mutató (átlagos fokszám, átlagos úthossz) elrejtheti a szerkezet fontos részleteit: két hálózatnak lehet azonos az átlagos fokszáma, mégis az egyik összefüggő, a másik két részre esik. Ugyanígy az egyéni tulajdonságok átlaga sem jelzi előre a csoport viselkedését, ahogy a [-@sec-kuszobmodell]. szakasz küszöbmodellje mutatta. A döntéshez a szerkezetet magát kell megvizsgálni.
+
+::: {.kitekintes title="Átviteli példa: Schelling és az Életjáték külön műhelyben"}
+A Döntési műhely 22. műhelye két külön előbeállítást kínál. A Schelling-modellben az elégedettségi küszöböt és a frissítési sorrendet változtathatod, és megfigyelheted, milyen küszöbnél fordul át a rendszer gyenge keveredésből erős elkülönülésbe. Az Életjátékban néhány egyszerű kezdőalakzat sorsát követheted. Mindkét példa azt mutatja, hogy a lokális szabály és a kimenet kapcsolatát csak a szabály *és* a szerkezet együttes vizsgálatával lehet megérteni.
+:::
+
+::: {.osszefoglalo}
+- A hálózat csomópontokból és élekből áll; a fokszám a helyi kapcsolatokat, a közöttiség a közvetítő szerepet méri, és a kettő eltérhet.
+- Néhány távoli kapcsolat egy helyi hálózatban drámaian csökkenti az átlagos úthosszt (kicsi világ); a gyenge kapcsolatok az új információ forrásai.
+- A preferenciális kapcsolódás koncentrált fokszám-eloszlást ad; a hosszú farok a sok kis tétel együttes jelentőségére figyelmeztet, ha az elérésük olcsó.
+- A Schelling-modell és a sejtautomaták szerint a helyi szabályokból olyan rendszerszintű minta is kialakulhat, amelyet senki sem akart; a szimuláció szemléltetés, nem empirikus bizonyítás.
+- A családfa és a kapcsolati célábra a személyes hálózat koncentrációját és beszűkülését teszi láthatóvá.
+- A hálózati beavatkozás a szerkezetre irányul: hidak építése, a hidak tehermentesítése vagy a helyi szabály megváltoztatása; az átlagos mutatók elrejthetik a szerkezet lényegét.
+:::
+
+::: {.onell}
+1. Mi a különbség a fokszám és a közöttiségi központiság között?
+2. Miért csökkenti néhány távoli kapcsolat az átlagos úthosszt sokkal jobban, mint a csoportosulást?
+3. A hosszú farok és a Pareto-elv ugyanannak az eloszlásnak két nézőpontja. Mitől függ, melyik fontosabb egy döntésben?
+4. A Schelling-modellben mindenki csak a szomszédai harmadának hasonlóságát kívánja, a végeredmény mégis 80%. Mit tanít ez az egyéni szándékok és a rendszerszintű kimenet kapcsolatáról?
+5. Két hálózat átlagos fokszáma azonos. Következik-e ebből, hogy az információ ugyanolyan gyorsan terjed bennük?
+
+::: {.megoldas}
+1. A fokszám a közvetlen kapcsolatok száma; a közöttiség azt méri, a legrövidebb utak mekkora része halad át a csomóponton, vagyis a közvetítő szerepet.
+2. Mert egy távoli kapcsolat sok csomópontpár útját rövidíti le egyszerre (minden olyan párét, amely a kapcsolat két végének közelében van), a csoportosulást viszont csak a két végpont helyi szerkezetében változtatja meg.
+3. A kis tételek elérésének költségétől: ha minden tétel kezelése jelentős fix költséggel jár, a fej a fontosabb; ha a kezelés szinte ingyenes, a farok együttes értéke jelentős lehet.
+4. Hogy a rendszerszintű kimenet nem következik közvetlenül az egyéni szándékokból: enyhe egyéni preferenciák a kölcsönhatások révén erős közös mintát hozhatnak létre. A beavatkozást ezért a szerkezetre és a szabályokra kell irányítani.
+5. Nem. Az átlagos fokszám elrejti a szerkezetet: az egyik hálózat lehet összefüggő és kicsi világ jellegű, a másik két, egymástól elszigetelt részre eshet.
+:::
+:::
+
+::: {.forras}
+- Newman, M. (2018): *Networks* – a hálózatelmélet átfogó tankönyve [@newman2018].
+- Watts, D. J., Strogatz, S. H. (1998) – a kicsi világ hálózatok [@watts1998].
+- Granovetter, M. S. (1973): The strength of weak ties [@granovetter1973].
+- Barabási, A.-L., Albert, R. (1999) – a preferenciális kapcsolódás [@barabasi1999].
+- Schelling, T. C. (1971): Dynamic models of segregation [@schelling1971].
+:::
+
+::: {.labor}
+A Döntési műhely 22. műhelyében a hálózati alkalmazással (H22) a központisági mértékeket, a kicsi világot, a hosszú farkat, a Schelling-modellt és a sejtautomatákat próbálhatod ki, és egy új kapcsolatot javasolhatsz a CASE06 hálózatába. Az N22 notebook a hálózatot a szomszédsági táblából építi fel, és dokumentálja a frissítés sorrendjét és a peremfeltételt.
+:::

@@ -1,0 +1,173 @@
+# Együttműködés, közös erőforrás és mechanizmustervezés {#sec-egyuttmukodes}
+
+![](../abrak/gen/terkep-24.svg){width=100%}
+
+::: {.kartya kartya="F24" title="Mikor működik a közös megállapodás?" demo="h24-kozos-eroforras#K21"}
+A közös esővíztartályból eleinte mindenki annyit vesz ki, amennyit szeretne. Szárazabb időben a jó szándék mellé mérési és elosztási szabály is kell.
+
+**A lényeg:** Az együttműködés tartósságát a mérés, a hozzáférés és a résztvevőket érő következmények is alakítják.
+
+**Kérdés:** Milyen szabályt vezetnél be, és hogyan ellenőriznéd a hatását a közös készletre?
+:::
+
+Az előző fejezet versengő szereplőket vizsgált. Sok fontos helyzetben azonban a szereplők együtt jobban járnának, mégsem működnek együtt, mert az egyéni érdek mást diktál. Ez a fejezet azt vizsgálja, mikor és miért válik el az egyéni és a közös érdek, és milyen mechanizmusok (ismétlődés, hírnév, szabályok, intézmények) teszik vállalhatóvá az együttműködést. A **mechanizmustervezés** a játékelmélet „fordított” kérdését teszi fel: milyen szabályokat alkossunk, hogy a szereplők saját érdekükből is a közösen kívánatos kimenetet válasszák [@osborne2004; @page2018].
+
+::: {.cel}
+A fejezet végére képes leszel
+
+- felismerni a fogolydilemma szerkezetét, és ellenőrizni a feltételeit;
+- megmagyarázni, hogyan tarthatja fenn az ismétlődés, a hírnév és a hálózati szerkezet az együttműködést;
+- egy közös erőforrás készletmérlegét felírni, és különválasztani a készletet és a használók hasznát;
+- felismerni a rejtett cselekvés és a rejtett információ problémáját;
+- megmagyarázni a második áras aukció ösztönzési tulajdonságát;
+- egy intézményi szabályt a részvételi, finanszírozási és ösztönzési feltételek szerint értékelni, és megmutatni egy lehetséges kijátszását.
+:::
+
+A fejezet a fogolydilemmával indul, majd az ismétlődés és a hálózat szerepét tárgyalja. A harmadik szakasz a CASE06 közös víztartályán mutatja be a közjószág- és közöserőforrás-problémát. A negyedik szakasz a rejtett cselekvésről és a rejtett információról, az ötödik az aukciókról szól. Az utolsó szakasz az intézményi beavatkozás feltételeit foglalja össze.
+
+## Fogolydilemma és közös cselekvés {#sec-fogolydilemma}
+
+::: {.kartya kartya="D43" title="Miért nem működnek együtt, ha mindkettőnek jobb lenne?" demo="h24-kozos-eroforras#D43"}
+Két osztály közösen fejleszthetne egy adatbázist, amelyből mindkettő profitálna. Mindkettő arra vár, hogy a másik tegye bele a munkát; végül egyik sem kezdi el.
+
+**A lényeg:** Ha az egyéni érdek az elhajlás felé húz, a közösen jobb kimenet magától nem jön létre.
+
+**Kérdés:** Mi változtatná meg a két osztály ösztönzőit?
+:::
+
+A **fogolydilemmában** két szereplő egymástól függetlenül dönt arról, együttműködik-e vagy elhajlik [@krogerus2011; @axelrod1984]. A kifizetéseket hagyományosan négy betűvel jelöljük: $R$ a kölcsönös együttműködés jutalma, $T$ az egyoldalú elhajlás „kísértése”, $S$ a becsapott együttműködő kifizetése, $P$ a kölcsönös elhajlás „büntetése”. A helyzet akkor fogolydilemma, ha
+
+$$
+T > R > P > S \qquad\text{és}\qquad 2R > T + S.
+$$
+
+A második feltétel azt biztosítja, hogy a kölcsönös együttműködés együttesen is jobb legyen, mint a felváltott elhajlás.
+
+![A fogolydilemma adományjáték formájában. Az elhajlás mindkét szereplőnek domináns stratégia, ezért az egyensúly a kölcsönös elhajlás, pedig a kölcsönös együttműködés mindkettőnek jobb.](../abrak/gen/f24-fogoly.svg){#fig-fogoly width=100%}
+
+A [-@fig-fogoly]. ábra az **adományjáték** formáját mutatja: az együttműködő $c = 1$ költséggel $b = 3$ hasznot juttat a másiknak. Ekkor $T = 3$, $R = 2$, $P = 0$, $S = -1$, és mindkét feltétel teljesül. A másik fél bármely választására az elhajlás jobb ($3 > 2$ és $0 > -1$), tehát az elhajlás domináns stratégia, és az egyetlen Nash-egyensúly a kölcsönös elhajlás. Ez a fogolydilemma lényege: **az egyénileg ésszerű döntések együttesen rossz kimenetet adnak**.
+
+::: {.hiba title="Az egyensúly, a hatékonyság és az igazságosság külön szempont"}
+A kölcsönös elhajlás Nash-egyensúly, de nem **Pareto-hatékony**: van olyan kimenet (a kölcsönös együttműködés), amely mindenkinek jobb. Egy kimenet lehet hatékony, mégis igazságtalan (ha az egyik fél viseli az összes költséget), és egy szabály lehet igazságos, mégis finanszírozhatatlan. A négy szempontot – egyensúly, hatékonyság, igazságosság, költségfedezet – mindig külön kell vizsgálni.
+:::
+
+## Ismétlődés, hírnév és hálózati hatás {#sec-ismetles}
+
+Ha ugyanazok a szereplők ismételten találkoznak, a jövőbeli kapcsolat megváltoztatja az ösztönzőket. Robert Axelrod számítógépes versenyein a legegyszerűbb stratégia, a **„szemet szemért”** (*tit for tat*: kezdetben együttműködik, utána azt teszi, amit a másik az előző körben) bizonyult a legsikeresebbnek: barátságos, megtorló, megbocsátó és könnyen érthető [@axelrod1984].
+
+Az ismétlődés hatása egyszerű feltétellel írható le. Jelölje $\delta$ annak valószínűségét, hogy a kapcsolat a következő körben is folytatódik (vagy a jövő diszkonttényezőjét). Ha a másik fél a „szemet szemért” vagy a „kíméletlen” (*grim trigger*: egyetlen elhajlás után örökre elhajlik) stratégiát követi, az együttműködés akkor tartható fenn, ha a jövőbeli veszteség meghaladja az egyszeri nyereséget:
+
+$$
+\delta \;\ge\; \frac{T - R}{T - P}.
+$$
+
+Az adományjátékban ez $\delta \ge (3-2)/(3-0) = 1/3$, ami a $\delta \ge c/b$ feltétellel azonos. Martin Nowak összefoglalása szerint az együttműködés kialakulásának öt egyszerű mechanizmusa van: rokonsági szelekció, közvetlen viszonosság (ismétlődés), közvetett viszonosság (hírnév), hálózati viszonosság és csoportszelekció; mindegyikhez egy-egy $b/c$-küszöb tartozik [@nowak2006].
+
+A **hálózati viszonosság** azt jelenti, hogy ha a szereplők csak a hálózati szomszédaikkal játszanak, az együttműködők csoportjai megvédhetik egymást. Ohtsuki és szerzőtársai szerint gyenge szelekció és „halál–születés” frissítési szabály mellett az együttműködés akkor terjed, ha $b/c > k$, ahol $k$ az átlagos szomszédszám [@ohtsuki2006]. Az adományjáték $b/c = 3$ értékénél ez négy szomszéd mellett nem teljesül, két szomszéd mellett igen.
+
+::: {.hiba title="A hálózati küszöb a frissítési szabállyal együtt érvényes"}
+A $b/c > k$ szabály meghatározott feltevések mellett vezethető le: gyenge szelekció, nagy hálózat és a „halál–születés” típusú frissítés. Más frissítési szabálynál (például ha a szereplők egyszerűen a legsikeresebb szomszédot utánozzák) a küszöb más, és bizonyos szabályoknál a hálózat egyáltalán nem segíti az együttműködést. A küszöböt ezért mindig a frissítési szabállyal együtt kell megadni, a szimulációban pedig dokumentálni kell.
+:::
+
+::: {.demo app="h24-kozos-eroforras" nezet="D43" magassag="900" title="Próbáld ki: fogolydilemma és ismétlődés"}
+Állítsd be a négy kifizetést, és az alkalmazás jelzi, teljesülnek-e a fogolydilemma feltételei. Ezután változtasd a folytatás valószínűségét, és játssz a „szemet szemért” és a „mindig elhajlik” stratégia ellen. A hálózati nézetben a szomszédszámot és a $b/c$ arányt módosíthatod.
+:::
+
+## Közjószág és közös erőforrás {#sec-kozos-eroforras}
+
+::: {.kartya kartya="K21" title="Ki fizeti meg a közös szivattyút?" demo="h24-kozos-eroforras#K21"}
+Öt gazdálkodó egy közös tartályból öntöz. Amíg van víz, mindenki annyit vesz ki, amennyit szeretne; száraz nyáron a tartály kiürül, és mindenki lajtos kocsiból kénytelen vizet venni.
+
+**A lényeg:** Egy közös erőforrásnál a készlet mérlegét és a használók hasznát külön kell követni, mert az egyéni haszon a közös készlet rovására nőhet.
+
+**Kérdés:** Milyen szabály tartaná a tartályt száraz időben is használható szinten, és ki tudná kijátszani?
+:::
+
+A közgazdaságtan két jószágtulajdonság alapján különböztet meg közös problémákat. A **közjószág** (*public good*) fogyasztásából senki sem zárható ki, és az egyik fogyasztó nem csökkenti a másikét (például egy árvízvédelmi gát). A **közös erőforrás** (*common-pool resource*) használatából nehéz kizárni bárkit, de a használat csökkenti a többiek számára elérhető mennyiséget (például egy víztartály, egy halászterület). Garrett Hardin „a közlegelő tragédiájának” nevezte azt a helyzetet, amikor a szabad hozzáférés az erőforrás kimerüléséhez vezet [@hardin1968].
+
+A **közjószág-játékban** $n$ szereplő mindegyike $e$ egységet tehet egy közös alapba; az alapot $r$-rel megszorozzák, és egyenlően szétosztják. Öt szereplő, $e = 10$ és $r = 2$ esetén minden befizetett egység csak $r/n = 0{,}4$ egységet hoz vissza a befizetőnek, ezért az egyéni érdek a potyázás. Ha mindenki befizet, mindenki 20-at kap; ha senki, mindenki megtartja a 10-et; ha egy szereplő potyázik, a többiek befizetnek, ő 26-ot kap. A kísérletekben a résztvevők kezdetben a keretük 40–60%-át fizetik be, de ez az ismétlések során csökken, hacsak nincs lehetőség a potyázók büntetésére [@ledyard1995; @fehr2000].
+
+::: {.eset eset="6" title="CASE06 – Közös víztartály"}
+Öt gazdálkodó egy 120 m³-es esővíztartályt használ; induláskor 80 m³ víz van benne. A heti beáramlás 16 m³, a 9–18. héten (száraz időszak) csak 5 m³. Minden gazdálkodónak heti 2 m³ alapigénye van (egységenként 3 pont értékkel), és további 2 m³-t is szívesen felhasználna (egységenként 1 pont). A hiányzó alapigényt lajtos kocsival kell pótolni, ami egységenként 4 pont többletköltség. A számok szemléltetők.
+:::
+
+A tartály **készletmérlege**: a heti készlet a korábbi készlet, plusz a beáramlás, mínusz a kivétel, mínusz a túlfolyás (ha a tartály tele van). A szimuláció minden szabálynál ellenőrzi, hogy a mérleg bezárul: a 26 hét után a kezdő készlet és a beáramlás összege pontosan egyenlő a kivétel, a túlfolyás és a záró készlet összegével. Három szabályt hasonlítunk össze ([-@fig-tartaly]. ábra):
+
+- **szabad hozzáférés:** mindenki heti 4 m³-t vesz ki, amíg van víz;
+- **állapotfüggő kvóta:** ha a készlet 70 m³ alá csökken, mindenki csak az alapigényét veheti ki;
+- **állandó korlát:** mindig csak az alapigény vehető ki.
+
+![A víztartály készlete a három szabály mellett (bal) és a használók összes haszna (jobb). A szabad hozzáférésnél a tartály a száraz időszakban kiürül; az állapotfüggő kvóta adja a legnagyobb közös hasznot.](../abrak/gen/f24-tartaly.svg){#fig-tartaly width=100%}
+
+Szabad hozzáférésnél a tartály a száraz időszak közepére kiürül: 8 héten át összesen 40 m³ alapigény marad fedezetlen, és a közös haszon 650 pont. Az állandó korlát elkerüli a hiányt, de túl óvatos: a nedves időszakban 8 m³ víz túlfolyik, a felhasználható többlet kárba vész, a haszon 780 pont. Az **állapotfüggő kvóta** a legjobb: nincs hiány, a készlet legalacsonyabb szintje 18 m³, a közös haszon 840 pont. A szabály a visszacsatolás elvét követi ([-@sec-kesleltetes]. szakasz): a használat a készlet állapotától függ.
+
+A szabály azonban kijátszható. Ha egyetlen gazdálkodó a kvóta idején is heti 4 m³-t vesz ki, a saját haszna 168-ról 185,2 pontra nő, a többieké viszont 151,2 pontra csökken, mert a száraz időszak végén 3 héten át hiány lép fel, amelynek költségét mindenki viseli. A közös haszon 840-ről 790-re esik. Az egyéni ösztönző tehát a szabály megszegése felé húz: a szabály csak akkor tartható, ha a kivétel **mérhető**, és a szabályszegésnek **következménye** van.
+
+Elinor Ostrom terepkutatásai megmutatták, hogy a közösségek sok esetben külső szabályozás nélkül is fenntartható módon kezelik a közös erőforrásokat, ha bizonyos intézményi feltételek teljesülnek [@ostrom1990]. Ostrom tervezési elvei között szerepel az erőforrás és a jogosultak világos határa, a helyi viszonyokhoz illeszkedő szabályok, az érintettek részvétele a szabályalkotásban, a használat megfigyelése, a fokozatos szankciók, az olcsó vitarendezés, és az, hogy a külső hatóság elismerje a közösség önszerveződési jogát.
+
+::: {.demo app="h24-kozos-eroforras" nezet="K21" magassag="1000" title="Próbáld ki: közös víztartály"}
+Válaszd ki a használati szabályt, és állítsd a kvótaküszöböt, a beáramlást és a csalók számát. Az alkalmazás külön mutatja a készletet, a készletmérleg ellenőrzését, a közös hasznot és az egyes használók hasznát. A közjószág-nézetben a szorzót és a büntetés lehetőségét módosíthatod.
+:::
+
+## Rejtett cselekvés és rejtett információ {#sec-rejtett}
+
+Az együttműködés másik akadálya az **aszimmetrikus információ**: az egyik fél többet tud, mint a másik [@page2018]. Két típusa van.
+
+A **rejtett cselekvés** (*moral hazard*) akkor lép fel, ha a megbízó nem látja, mennyi erőfeszítést tesz a megbízott, csak az eredményt, amely a véletlentől is függ. Ha a megbízott fix díjat kap, nincs ösztönzője az erőfeszítésre; ha teljesen az eredménytől függ a díjazása, ő viseli a véletlen kockázatát. Bengt Holmström megmutatta, hogy az optimális szerződés a kettő között egyensúlyoz, és minden olyan jelet felhasznál, amely az erőfeszítésről informatív [@holmstrom1979]. A víztartálynál a vízórák ilyen jelek: nélkülük a kvóta betartása nem ellenőrizhető.
+
+A **rejtett információ** (*adverse selection*) akkor lép fel, ha az egyik fél a szerződés előtt tud valamit, amit a másik nem. George Akerlof „citrompiac” modelljében a használtautó-vásárló nem tudja megkülönböztetni a jó és a rossz autókat, ezért csak az átlagos minőségnek megfelelő árat hajlandó fizetni. Ez az ár a jó autók tulajdonosainak túl alacsony, ezért kivonulnak a piacról, és végül csak a rossz autók maradnak [@akerlof1970]. Garancia, minősítés és szakértői vizsgálat csökkentheti a problémát.
+
+## Aukciók és ösztönzés-kompatibilitás {#sec-aukcio}
+
+Egy jól megtervezett mechanizmus **ösztönzés-kompatibilis**: a résztvevőknek saját érdekük az igazmondás. William Vickrey **második áras zárt aukciójában** mindenki egyetlen zárt ajánlatot tesz, a legmagasabb ajánlattevő nyer, de a második legmagasabb ajánlatot fizeti [@vickrey1961]. Ebben az aukcióban a saját értékünk szerinti ajánlat **domináns stratégia**: ha alacsonyabbat ajánlunk, elveszíthetjük az aukciót olyan áron, amelyen még megérte volna nyerni; ha magasabbat, nyerhetünk olyan áron, amely már nem éri meg. Ha például három település 70, 55 és 40 millió Ft-ra értékeli egy vízjogi engedélyt, és őszintén ajánlanak, az első nyer, és 55 millió Ft-ot fizet; a nyeresége 15 millió Ft.
+
+A Vickrey-elv általánosítása a Vickrey–Clarke–Groves-mechanizmus, amely közös projektekre is ösztönzés-kompatibilis döntést ad [@clarke1971; @groves1973]. Ennek ára van: a mechanizmus általában nem fedezi pontosan a költségeket. Myerson és Satterthwaite tétele szerint kétoldalú kereskedelemben nincs olyan mechanizmus, amely egyszerre hatékony, ösztönzés-kompatibilis, önkéntes részvételű és költségfedező [@myerson1983]. A mechanizmustervezés ezért kompromisszumok között választ.
+
+## Intézményi beavatkozás, részvétel és finanszírozhatóság {#sec-intezmenyi}
+
+Egy közös beruházás – például egy új szivattyú a tartályhoz – akkor **hatékony**, ha az érintettek értékeinek összege meghaladja a költségét. A megvalósításhoz azonban két további feltétel is kell: a **részvételi feltétel** (mindenkinek megéri részt venni, vagyis a rá eső költség nem nagyobb az értékénél) és a **finanszírozási feltétel** (a befizetések fedezik a költséget).
+
+![Közös szivattyú 60 millió Ft-ért három település számára. Mindkét esetben hatékony a beruházás, de egyenlő költségmegosztásnál a b) esetben a 3. település nem vesz részt.](../abrak/gen/f24-kozprojekt.svg){#fig-kozprojekt width=100%}
+
+A [-@fig-kozprojekt]. ábra a) esetében a három település értéke 30, 25 és 20 millió Ft, összesen 75 millió Ft; az egyenlő, 20 millió Ft-os rész mindenkinek megéri. A b) esetben a 3. település értéke csak 10 millió Ft, a projekt még mindig hatékony (65 > 60), de az egyenlő megosztásnál a 3. település kilép, és a maradék kettő nem tudja egyedül finanszírozni. Ha a költséget a bejelentett érték arányában osztják meg (27,7; 23,1; 9,2 millió Ft), a részvételi feltétel teljesül – de ekkor mindenkinek érdeke **alulbecsülni** a saját értékét, hogy kevesebbet fizessen. Ez a szabály lehetséges kijátszása, és ezért nincs egyszerű, minden feltételt teljesítő megoldás.
+
+::: {.kitekintes title="Átviteli példa: a közös kávégép"}
+Egy irodában a munkatársak közös kávégépet vásárolnának. Az egyenlő befizetés azokat sújtja, akik ritkán isznak kávét; a fogyasztás szerinti díj mérést igényel; az önkéntes befizetés potyázáshoz vezet. A Döntési műhely 24. műhelyének haladó feladata a három szabályt a részvételi, a finanszírozási és az ösztönzési feltétel szerint hasonlítja össze, és egy második áras aukciót is kipróbál a gép elhelyezésének jogára.
+:::
+
+::: {.osszefoglalo}
+- A fogolydilemmában ($T > R > P > S$, $2R > T + S$) az elhajlás domináns stratégia, pedig a kölcsönös együttműködés mindenkinek jobb.
+- Az ismétlődés ($\delta \ge (T-R)/(T-P)$), a hírnév és a hálózati szerkezet fenntarthatja az együttműködést; a hálózati küszöb a frissítési szabállyal együtt érvényes.
+- A közös erőforrásnál a készletmérleget és a használók hasznát külön kell követni; a CASE06-ban az állapotfüggő kvóta adja a legnagyobb közös hasznot (840 pont), de egyetlen csaló egyénileg nyer vele, közösen veszít.
+- A szabály akkor tartható, ha a használat mérhető, a szabályszegésnek következménye van, és az érintettek részt vesznek a szabályalkotásban.
+- A rejtett cselekvés és a rejtett információ az ösztönzőket torzítja; a második áras aukció az igazmondást teszi domináns stratégiává.
+- Egy intézményi szabályt az egyensúly, a hatékonyság, az igazságosság, a részvétel és a finanszírozhatóság szempontjából külön kell értékelni, és meg kell vizsgálni a lehetséges kijátszását.
+:::
+
+::: {.onell}
+1. Ellenőrizd, hogy a $T = 5$, $R = 3$, $P = 1$, $S = 0$ kifizetések fogolydilemmát adnak-e.
+2. Mekkora folytatási valószínűség kell az együttműködéshez az 1. kérdés kifizetéseivel?
+3. Miért nem elég a CASE06-ban egy jó szabály kihirdetése?
+4. Miért domináns stratégia a saját érték szerinti ajánlat a második áras aukcióban?
+5. Mi a különbség a hatékonysági és a részvételi feltétel között egy közös beruházásnál?
+
+::: {.megoldas}
+1. Igen: $5 > 3 > 1 > 0$, és $2 \cdot 3 = 6 > 5 + 0 = 5$.
+2. $\delta \ge (5-3)/(5-1) = 0{,}5$.
+3. Mert az egyéni ösztönző a szabály megszegése felé húz: egy csaló a saját hasznát 168-ról 185,2 pontra növeli, miközben a közös haszon csökken. A szabályhoz mérés (vízóra) és következmény (fokozatos szankció) kell.
+4. Mert az ajánlat csak azt dönti el, nyerünk-e, az árat a második ajánlat határozza meg. Alacsonyabb ajánlattal olyan aukciót veszíthetünk el, amelyet megérte volna megnyerni; magasabbal olyat nyerhetünk meg, amely már veszteséges.
+5. A hatékonysági feltétel a közösségre vonatkozik (az értékek összege meghaladja a költséget), a részvételi feltétel minden egyes szereplőre (a rá eső költség nem nagyobb az értékénél). Egy hatékony projekt is meghiúsulhat, ha a részvételi feltétel valakinél nem teljesül.
+:::
+:::
+
+::: {.forras}
+- Axelrod, R. (1984): *The Evolution of Cooperation* – az ismételt fogolydilemma [@axelrod1984].
+- Nowak, M. A. (2006): Five rules for the evolution of cooperation [@nowak2006].
+- Ostrom, E. (1990): *Governing the Commons* – a közös erőforrások intézményei [@ostrom1990].
+- Holmström, B. (1979) és Akerlof, G. (1970) – rejtett cselekvés és rejtett információ [@holmstrom1979; @akerlof1970].
+- Vickrey, W. (1961) – a második áras aukció [@vickrey1961].
+:::
+
+::: {.labor}
+A Döntési műhely 24. műhelyében a közös erőforrás alkalmazásával (H24) a fogolydilemmát, az ismétlődést, a víztartály szabályait és a közös beruházás finanszírozását próbálhatod ki. Az E24 munkafüzet a víztartály heti készletmérlegét látható képletekkel számolja; az N24 notebook a szabályokat és egy csaló hatását szimulálja, és ellenőrzi, hogy a mérleg minden futásban bezárul.
+:::

@@ -1,0 +1,157 @@
+# Csoportos döntés, érzékenység és robusztusság {#sec-csoport}
+
+![](../abrak/gen/terkep-12.svg){width=100%}
+
+::: {.kartya kartya="F12" title="Egy kis változás új győztest hoz?" demo="h12-stabilitas#K10"}
+Három vezető három különböző győztest nevez meg. A vita közepén kiderül, hogy egy kis súlyváltozás is elég lenne ahhoz, hogy két jelölt helyet cseréljen.
+
+**A lényeg:** Egy ajánlás stabilitását az mutatja meg, hogyan alakul az elfogadható feltevések és preferenciák egész tartományában.
+
+**Kérdés:** Melyik súlyt változtatnád meg először, és mekkora eltérést tartanál reálisnak?
+:::
+
+Az eddigi fejezetekben egyetlen döntéshozó egyetlen súlyprofiljával számoltunk. A valóságban a döntéseket gyakran többen hozzák meg vagy befolyásolják, eltérő értékrenddel, és a súlyok még egyetlen ember esetében is bizonytalanok. Két kérdés merül fel. Hogyan lehet az eltérő preferenciákat egy közös döntésben figyelembe venni? És mennyire stabil a javaslat, ha a súlyok az elfogadható tartományon belül változnak? Ez a fejezet mindkettőre választ keres. A szavazási szabályok paradoxonjaitól a súlytartományokon át a mintavételes rangelfogadottságig jutunk el.
+
+::: {.cel}
+A fejezet végére képes leszel
+
+- egyéni preferenciaprofilokat felvenni és összevetni egy közös megbeszélés előkészítéseként;
+- Borda-sorrendet számolni, felismerni egy Condorcet-ciklust, és megmagyarázni a szavazási szabályok korlátait;
+- elkülöníteni az ítéletek és a prioritások összesítését;
+- egyparaméteres és több súlyra kiterjedő érzékenységvizsgálattal megadni, hol marad stabil az ajánlás;
+- mintavételes rangelfogadottságot számolni és helyesen értelmezni;
+- dokumentálni a fennmaradó nézetkülönbségeket és a kisebbségi szempontokat.
+:::
+
+A fejezet az egyéni profilokkal és a közös megbeszéléssel kezd. Ezután a szavazási szabályokat, a Borda-módszert és a Condorcet-paradoxont mutatja be. A harmadik szakasz az összesítés módjait foglalja össze. A negyedik és ötödik szakasz az érzékenységgel és a rangelfogadottsággal foglalkozik, az utolsó pedig a megmaradó ellentétek dokumentálásával.
+
+## Egyéni preferenciaprofilok és közös megbeszélés {#sec-profilok}
+
+A CASE02-ben három érintett vesz részt a döntésben: a pénzügy, a szervizmunkatársakat képviselő felhasználói oldal és a fenntarthatósági felelős. Mindegyikük elvégzi a swing-eljárást ([-@sec-swing]. szakasz), és saját súlyprofilt ad.
+
+::: {.eset eset="2" title="CASE02 – Három érintetti súlyprofil"}
+| Kritérium | Pénzügy | Felhasználó | Fenntarthatóság | Bázis |
+|:--|--:|--:|--:|--:|
+| C1 költség | 0,50 | 0,20 | 0,20 | 0,35 |
+| C2 kibocsátás | 0,10 | 0,05 | 0,40 | 0,15 |
+| C3 hatótáv | 0,10 | 0,25 | 0,10 | 0,15 |
+| C4 kiesés | 0,15 | 0,20 | 0,10 | 0,15 |
+| C5 szervizpont | 0,10 | 0,10 | 0,10 | 0,10 |
+| C6 komfort | 0,05 | 0,20 | 0,10 | 0,10 |
+| **Rangsor** | A > D > B > C | A > D > B > C | D > C > B > A | D > A > B > C |
+| Első helyezett értéke | A 74,25 | A 77,25 | D 71,75 | D 73,375 |
+:::
+
+Az eredmény meglepő ([-@fig-profilok]. ábra). A pénzügy és a felhasználói oldal egyaránt A-t választaná, a fenntarthatósági felelős D-t, a bázisprofil, amely a gazdasági igazgató és a szervizvezető közös ítélete volt, szintén D-t. A három érintett közül kettő tehát A-t preferálja. Ugyanakkor D mindhárom profilban az első kettő között van, és a legrosszabb értéke (71,75) is magasabb, mint A legrosszabb értéke (57,5 a fenntarthatósági profilban).
+
+![A CASE02 jelöltjeinek additív értéke a három érintetti profil és a bázisprofil szerint. Két profilban A, egyben D az első; D legrosszabb értéke magasabb, mint bármely más jelölt legrosszabb értéke.](../abrak/gen/f12-profilok.svg){#fig-profilok width=96%}
+
+Az egyéni profilok összevetése egy közös megbeszélés legjobb előkészítése. Ahelyett, hogy azonnal egyetlen közös súlyvektort keresnénk, először azt érdemes megérteni, *miben* térnek el a profilok, és ez milyen eltéréshez vezet a rangsorban. Itt a fő eltérés a kibocsátás súlyában van (0,05–0,40). Ha a megbeszélés tisztázza, hogy a szervezet fenntarthatósági vállalásai miatt a kibocsátás nem lehet elhanyagolható, a pénzügyi és a felhasználói profil is közelíthet.
+
+## Szavazás, Borda és a Condorcet-ciklus {#sec-szavazas}
+
+::: {.kartya kartya="K09" title="Miért fut körbe a többség akarata?" demo="h12-stabilitas#K09"}
+Három kolléga három tervről szavaz páronként. X legyőzi Y-t, Y legyőzi Z-t, és Z is legyőzi X-et. Mindhárom szavazás tisztességes volt, a csoportnak mégsincs következetes sorrendje.
+
+**A lényeg:** A páronkénti többségi döntés akkor is körbe futhat, ha minden résztvevő preferenciája következetes.
+
+**Kérdés:** Milyen szabályt javasolnál, hogy a csoport mégis döntésre jusson?
+:::
+
+Ha csak a rangsorokat ismerjük, szavazási szabállyal is összesíthetjük őket. A **Borda-módszer** minden résztvevő rangsorában pontot ad: $n$ jelölt esetén az első $n-1$, a második $n-2$, az utolsó 0 pontot kap, a pontokat összeadjuk. A három érintetti rangsorból (A > D > B > C kétszer, D > C > B > A egyszer) a Borda-pontszámok: A $3+3+0 = 6$, B $1+1+1 = 3$, C $0+0+2 = 2$, D $2+2+3 = 7$. A Borda-győztes D.
+
+A **Condorcet-módszer** páronként hasonlít: az a jelölt nyer, amely minden másikat legyőz páronkénti többségi szavazással. A CASE02-ben A két szavazattal egy ellenében legyőzi B-t, C-t és D-t is, tehát A a **Condorcet-győztes**. A két szabály így eltérő győztest ad: a Borda D-t, a Condorcet A-t. Ez nem számolási hiba: a Borda azt is figyelembe veszi, *mennyire* rossz helyre kerül egy jelölt egy rangsorban (A a fenntarthatósági profilban az utolsó), a Condorcet csak azt, hogy két jelölt közül melyiket részesíti előnyben a többség.
+
+A Condorcet-módszernek egy híres korlátja is van. Ha három résztvevő preferenciája X > Y > Z, Y > Z > X és Z > X > Y, a páronkénti többség körbe fut ([-@fig-condorcet]. ábra): nincs Condorcet-győztes, a csoport preferenciája nem tranzitív, pedig mindenki egyénileg következetes. Ez a **Condorcet-paradoxon**.
+
+![A Condorcet-ciklus. Három következetes egyéni rangsor páronkénti többségi szavazással körbe futó csoportpreferenciát ad.](../abrak/gen/f12-condorcet.svg){#fig-condorcet width=96%}
+
+Kenneth Arrow lehetetlenségi tétele szerint nincs olyan szavazási szabály, amely három vagy több jelölt esetén minden lehetséges egyéni rangsorra néhány ésszerű követelményt (többek között a Pareto-elvet, a független alternatívák függetlenségét és a diktátor hiányát) egyszerre teljesítene [@arrow1951; @gaertner2009]. A tanulság a döntéstámogatás számára nem az, hogy a csoportos döntés reménytelen, hanem az, hogy a szabály megválasztása maga is értékválasztás, és a rangsorok helyett érdemes a mögöttük álló értékekről és átváltásokról beszélni.
+
+::: {.demo app="h12-stabilitas" nezet="K09" magassag="980" title="Próbáld ki: szavazási szabályok"}
+Előbb tippeld meg, ugyanazt a győztest adja-e a Borda és a Condorcet a CASE02 három profiljára. Ezután változtasd az egyéni rangsorokat, és keresd meg azt az elrendezést, amelynél a páronkénti többség körbe fut.
+:::
+
+## Aggregált ítélet és aggregált prioritás {#sec-aggregalas}
+
+Ha a profilokat egyetlen közös súlyvektorrá akarjuk összevonni, három lehetőség van. A **súlyok átlagolása** a legegyszerűbb, de elrejti, hogy a résztvevők között nagy lehet az eltérés. Az AHP-nál láttuk, hogy az **ítéletek** és a **prioritások** összesítése is szóba jöhet, a geometriai átlaggal vagy a számtani átlaggal ([-@sec-ahp-csoport]. szakasz). A harmadik, gyakran informatívabb lehetőség, hogy nem vonjuk össze a profilokat, hanem minden jelöltet minden profil szerint értékelünk, és a döntési szabályt az eredményekre alkalmazzuk, például azt választjuk, amelyiknek a legrosszabb profilbeli értéke a legnagyobb (*maximin*). A CASE02-ben ez D (legrosszabb értéke 71,75). Ez a szabály a [-@sec-mely-bizonytalansag]. fejezet robusztus döntési szemléletét előlegezi meg.
+
+## Súlytartományok, rangsorváltás és forgatókönyvek {#sec-sulytartomanyok}
+
+::: {.kartya kartya="K10" title="Mennyit kell változnia egy súlynak?" demo="h12-stabilitas#K10"}
+A bázissúlyokkal D nyer, de senki sem mondaná, hogy a költség súlya pontosan 0,35. Lehet 0,30, de akár 0,40 is.
+
+**A lényeg:** Egy javaslat akkor stabil, ha a súlyok elfogadható tartományában sem változik a győztes.
+
+**Kérdés:** Mekkora tartományban mozoghat szerinted a költség súlya ebben a döntésben?
+:::
+
+A [-@sec-erzekenyseg-additiv]. szakaszban egyenként változtattuk a súlyokat, a többit arányosan újranormálva. A CASE02-ben D első helye megmarad, ha a költségsúly 0,4409 alatt, a kibocsátás súlya 0,1145 fölött, a hatótáv súlya 0,1855 alatt és a kiesés súlya 0,047 fölött marad. Ezek a **rangsorváltási küszöbök** a stabilitás első, egyszerű mértékei. Ha a döntéshozó szerint a súlyok elfogadható tartománya mindegyik küszöbtől távol esik, a javaslat stabil; ha valamelyik küszöb a tartományon belül van, a javaslat attól az egy preferenciától függ, és azt tisztázni kell.
+
+Az egyenkénti vizsgálat azonban nem mutatja meg, mi történik, ha *több* súly egyszerre változik. Két ilyen eszköz van. A **forgatókönyvek** néhány, értelmesen megfogalmazott súlyprofilt vizsgálnak (például a három érintetti profilt). A **mintavételes vizsgálat** a súlyok egész tartományából véletlenszerűen húz súlyvektorokat, és megnézi, milyen gyakran kerül egy jelölt egy adott helyre.
+
+::: {.fogalom title="Rangelfogadottság"}
+A **rangelfogadottsági index** $b_i^r$ annak a gyakorisága, hogy az $i$ jelölt az $r$-edik helyre kerül, ha a súlyokat egy előre megadott eloszlásból mintavételezzük. A módszer a sztochasztikus többkritériumos elfogadhatósági elemzés (SMAA) alapgondolata [@lahdelma1998].
+:::
+
+::: {.demo app="h12-stabilitas" nezet="K10" magassag="1000" title="Próbáld ki: súlytartomány és rangelfogadottság"}
+Állítsd be, mennyivel térhetnek el a súlyok a bázistól, és indítsd el a mintavételt. Az alkalmazás megmutatja, milyen gyakran kerül az egyes jelöltek az első, a második, a harmadik és a negyedik helyre, valamint az egyes érintetti profilok eredményét.
+:::
+
+## Mintavételes rangelfogadottság {#sec-rangelfogadottsag}
+
+A CASE02-ben két mintavételt végeztünk, egyenként 20 ezer súlyvektorral. Az elsőben minden súlyt a bázisérték ±30%-os tartományából, egyenletesen húztunk, majd újranormáltunk. Az eredmény ([-@fig-rangelfogadottsag]. ábra): D az esetek 83%-ában első, 17%-ában második; A 17%-ban első, 80%-ban második; B 96%-ban harmadik; C mindig utolsó. A második mintavételben a súlyokat a lehetséges súlyvektorok teljes terén egyenletesen húztuk (ez azt modellezi, hogy semmit sem tudunk a preferenciákról). Ekkor D 57,5%, A 22,7%, C 12,7%, B 7,2% eséllyel első.
+
+![Rangelfogadottság a CASE02-ben, a bázissúlyok ±30%-os egyenletes perturbációjával, 20 ezer mintával. D az esetek 83%-ában első; C mindig utolsó.](../abrak/gen/f12-rangelfogadottsag.svg){#fig-rangelfogadottsag width=96%}
+
+A két eredmény együtt azt mutatja, hogy a javaslat a bázis közelében meglehetősen stabil, de nem feltétlen: a súlyok tudatos módosítása, különösen a kibocsátás súlyának csökkentése és a hatótávé növelése, A-t hozhatja előre. A teljes súlytér egyenletes mintavétele pedig figyelmeztet, hogy ha a preferenciákról semmit sem tudnánk, akár C is nyerhetne. A preferenciák felvétele tehát nem formalitás: ez szűkíti le a lehetséges eredményeket.
+
+::: {.hiba title="A rangelfogadottság nem a helyesség valószínűsége"}
+A 83%-os első helyi rangelfogadottság nem azt jelenti, hogy D 83% eséllyel a „jó” választás. Azt jelenti, hogy a *választott* súlyeloszlás (a bázis ±30%-a, egyenletesen) mellett a súlyvektorok 83%-ában D kapja a legmagasabb értéket. Más eloszlás más számot adna. A súlyokra felvett eloszlás *modellezési döntés*, amelyet ugyanúgy dokumentálni és indokolni kell, mint a bázissúlyokat. Hasonlóképpen, a különböző módszerek egyetértése (az additív modell és a PROMETHEE II azonos rangsora) sem független bizonyíték: ugyanazokra az adatokra és súlyokra épülnek, így közös hibáik is lehetnek.
+:::
+
+## Ellentétek és kisebbségi szempontok dokumentálása {#sec-ellentetek}
+
+Egy csoportos döntés végén ritkán ért egyet mindenki. A jó döntési feljegyzés ezért nem csak a többségi javaslatot rögzíti, hanem a **megmaradó nézetkülönbségeket** is: ki, milyen szempont miatt és milyen feltevés mellett jutott más eredményre. A CASE02-ben például a feljegyzés így szólhat: „A pénzügy és a felhasználói oldal profilja A-t részesíti előnyben, főként a kisebb költség és a nagyobb hatótáv miatt. A javaslat (D) indoka a profilok közötti stabilitás: D mindhárom profilban az első kettő között van, legrosszabb értéke a legmagasabb. Ha a szervezet fenntarthatósági vállalásai megváltoznak, a döntést újra kell vizsgálni.”
+
+A kisebbségi szempontok dokumentálásának három haszna van. Láthatóvá teszi, hogy a döntés nem egyhangú, ezért a megvalósításnál különös figyelmet kíván. Megőrzi azokat az érveket, amelyek a körülmények változásakor fontossá válhatnak. Végül tiszteletben tartja a résztvevőket, ami a későbbi együttműködés feltétele ([-@sec-csapat]. fejezet).
+
+::: {.kitekintes title="Átviteli példa: sorrend és finanszírozható csomag (CASE03)"}
+A CASE03 nyolc projektjét két érintett eltérő súlyokkal rangsorolja. A pénzügyi vezető rangsorának első négy projektje együtt 16 egységbe kerülne, a keret 12. Ha egyszerűen sorban finanszíroznánk a projekteket, a keret végén egy kevésbé értékes, de olcsó projekt kerülhetne be egy jobb, de drágább helyett. A projektek sorrendje és a ténylegesen finanszírozható csomag tehát eltérhet; a csomagok összevetése a [-@sec-portfolio]. fejezet feladata.
+:::
+
+::: {.osszefoglalo}
+- Az egyéni súlyprofilok összevetése megmutatja, miben és milyen következménnyel térnek el a résztvevők; ez a közös megbeszélés legjobb előkészítése.
+- A Borda- és a Condorcet-módszer eltérő győztest adhat; a páronkénti többség körbe futhat (Condorcet-paradoxon), és Arrow tétele szerint nincs minden követelményt teljesítő szavazási szabály.
+- A profilok összevonhatók a súlyok, az ítéletek vagy a prioritások átlagolásával, vagy profilonkénti értékelés után egy döntési szabállyal (például maximin).
+- A rangsorváltási küszöbök az egyparaméteres stabilitás mértékei; a forgatókönyvek és a mintavétel a több súly egyidejű változását vizsgálja.
+- A rangelfogadottság a választott súlyeloszlás mellett mutatja a helyezések gyakoriságát; nem a helyesség valószínűsége, és a súlyeloszlás modellezési döntés.
+- A megmaradó nézetkülönbségeket és kisebbségi szempontokat a döntési feljegyzésben dokumentálni kell.
+:::
+
+::: {.onell}
+1. Számold ki a Borda-pontszámokat négy jelöltre, ha két résztvevő rangsora D > A > C > B, egyé pedig A > B > D > C!
+2. Mi a Condorcet-paradoxon, és mit jelent a csoportos döntésre nézve?
+3. Miért ad eltérő győztest a Borda- és a Condorcet-módszer a CASE02 három profiljára?
+4. Egy elemző szerint D 83%-os első helyi rangelfogadottsága azt jelenti, hogy D 83% eséllyel a helyes döntés. Mit vetnél ellen?
+5. Melyik jelöltet választaná a maximin szabály a három érintetti profil alapján, és miért?
+
+::: {.megoldas}
+1. Négy jelöltnél az első 3, a második 2, a harmadik 1, a negyedik 0 pontot kap. D: $3+3+1 = 7$; A: $2+2+3 = 7$; C: $1+1+0 = 2$; B: $0+0+2 = 2$. D és A holtversenyben áll.
+2. Ha minden résztvevő egyénileg következetes rangsorral rendelkezik, a páronkénti többségi szavazás akkor is körbe futó, nem tranzitív csoportpreferenciát adhat. A csoportos döntéshez ezért nem elég a többségi elv, a szabály megválasztása maga is értékválasztás.
+3. A Condorcet-módszer csak a páronkénti többséget nézi: A két profilban D előtt áll, ezért 2:1-re nyer. A Borda azt is figyelembe veszi, hogy A a fenntarthatósági profilban az utolsó, D viszont mindhárom profilban az első kettő között van, így D több pontot gyűjt.
+4. A rangelfogadottság a választott súlyeloszlás melletti gyakoriság, nem a helyesség valószínűsége; más súlyeloszlás más számot adna. A súlyeloszlás modellezési döntés, amelyet indokolni kell.
+5. D-t: a legrosszabb profilbeli értékek A 57,5, B 65,75, C 56,75, D 71,75, és ezek közül D-é a legnagyobb.
+:::
+:::
+
+::: {.forras}
+- Arrow, K. J. (1951): *Social Choice and Individual Values*; Gaertner, W. (2009): *A Primer in Social Choice Theory* – a szavazási szabályok és a lehetetlenségi tétel [@arrow1951; @gaertner2009].
+- Lahdelma, R., Hokkanen, J., Salminen, P. (1998): SMAA – a mintavételes elfogadhatósági elemzés [@lahdelma1998].
+- Belton, V., Stewart, T. J. (2002), 6. és 8. fejezet – érzékenységvizsgálat és csoportos döntéstámogatás [@belton2002].
+- Saltelli, A. és mtsai (2008): *Global Sensitivity Analysis: The Primer* [@saltelli2008].
+:::
+
+::: {.labor}
+A Döntési műhely 12. műhelyében a stabilitási alkalmazással (H12) összevetheted a három érintetti profilt, kipróbálhatod a Borda- és a Condorcet-szabályt, és mintavételes rangelfogadottságot számolhatsz. Az E12 munkafüzet a profilokat és a rangsorváltási küszöböket, az N12 notebook a mintavételes vizsgálatot rögzített véletlenmaggal végzi; a mintavételi és az újranormalizálási szabályokat mindkettő kiírja.
+:::

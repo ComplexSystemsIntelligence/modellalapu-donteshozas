@@ -1,0 +1,70 @@
+# Súlyozott értékelő {#sec-muhely-08}
+
+::: {.cel}
+A műhely végére képes leszel
+
+- lineáris és nemlineáris értékfüggvényt horgonyok és felezési pont alapján felírni;
+- swing-súlyozással súlyokat meghatározni;
+- a súlyozott összeg érzékenységét és küszöbeit vizsgálni.
+:::
+
+**Háttér:** [8. fejezet – Értékfüggvények, súlyok és additív értékelés](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/kezikonyv/fejezetek/08-ertekfuggvenyek.html). A műhely a fejezet kártyáihoz tartozó interaktív nézeteket, a munkafüzetet, a notebookot és a feladatokat fogja össze.
+
+## Az alkalmazás {.unnumbered}
+
+::: {.content-visible when-format="html"}
+```{=html}
+<iframe class="alkalmazas" src="../alkalmazasok/h08-ertekelo.html" title="Súlyozott értékelő" loading="lazy" style="width:100%;height:1150px;border:1px solid #d8dee6;border-radius:4px"></iframe>
+```
+:::
+
+[Az alkalmazás megnyitása külön lapon](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h08-ertekelo.html). A nézetek közvetlenül is elérhetők:
+
+- [K03 – Értékfüggvény és horgonyok](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h08-ertekelo.html#K03)
+- [K04 – Súlyozott összeg és küszöbök](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h08-ertekelo.html#K04)
+
+Minden nézet ugyanazt az ívet követi: előbb rögzíted a tippedet, aztán kísérletezel, végül egy mondatban leírod, melyik feltevésen múlik a következtetés. A bevitt adatok csak a saját böngésződben maradnak.
+
+## Feladatok {.unnumbered}
+
+1. Tippeld meg a 450 km-es hatótáv lineáris értékét, majd ellenőrizd a **K03** nézetben. Mozgasd a felezési pontot: melyik jelölt pontszáma változik a legtöbbet?
+2. A swing-blokkban add meg a saját swing-pontjaidat. Mennyire térnek el a súlyaid a bázistól?
+3. A **K04** nézetben emeld a költség súlyát 0,50-re. Ki nyer? Keresd meg a küszöböt, ahol A és D helyet cserél (0,4409).
+4. Keresd meg a többi kritérium küszöbét is, és vesd össze a kézikönyv 8. fejezetével.
+5. Az **E08** munkafüzetben és az **N08** notebookban számold újra a CASE02 additív értékeit (A 71,75; B 69,125; C 61,75; D 73,375).
+
+## Munkafüzet és notebook {.unnumbered}
+
+- **E08.xlsx** – [letöltés](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/munkafuzetek/E08.xlsx). Makró nélküli Excel-munkafüzet látható képletekkel; az *Ellenőrzés* lap a kézikönyv referenciaértékeivel veti össze az eredményt.
+- **N08.ipynb** – [megnyitás Google Colabban](https://colab.research.google.com/github/ComplexSystemsIntelligence/modellalapu-donteshozas/blob/main/gyakorlat/notebookok/N08.ipynb). A notebook a tárolóból tölti be az adatokat, és az utolsó cellája ellenőrzi a kézikönyv számait.
+
+## Mintapromptok {.unnumbered}
+
+A mintapromptok általános nyelvi modellekkel használhatók. A válasz számait mindig vesd össze az alkalmazás, a munkafüzet vagy a notebook eredményével, és a ténybeli állításokat kösd forráshoz (lásd a kézikönyv 27. fejezetét).
+
+::: {.prompt title="1. mintaprompt"}
+Kritériumaink és horgonyaink: [lista]. Fogalmazz meg minden kritériumhoz egy swing-kérdést („mennyit ér a legrosszabb szintről a legjobbra javítani…”), amelyet az érintetteknek feltehetek. Ne adj meg súlyokat helyettük.
+:::
+
+::: {.prompt title="2. mintaprompt"}
+Ez az additív modellünk eredménye [táblázat]. Írj belőle legfeljebb 120 szavas magyarázatot, csak a táblázat számait használva, és nevezd meg, melyik súly változása fordítaná meg az első két helyet.
+:::
+
+## Ellenőrző szempontok {.unnumbered}
+
+- Az értékfüggvények horgonyai indokoltak, és az irány helyes.
+- A súlyok swing-eljárásból származnak, nem fontossági benyomásból.
+- Az érzékenységvizsgálat megadja a sorrendcsere küszöbét.
+- Az eredmény reprodukálja a referenciaértékeket.
+
+::: {.onell}
+1. Mi a swing-súlyozás lényege?
+2. Miért változnak a súlyok, ha a horgonyokat szélesebbre vesszük?
+3. Mit jelent a 0,4409-es költségsúly-küszöb?
+
+::: {.megoldas}
+1. A súly nem a kritérium általános fontosságát, hanem a legrosszabb és a legjobb szint közötti javulás értékét fejezi ki az adott horgonyok mellett.
+2. Mert a súly a horgonyok közötti javulás értéke; szélesebb tartomány nagyobb javulást jelent ugyanabban a mértékegységben.
+3. Ennél nagyobb költségsúlynál (arányos újranormálással) A megelőzi D-t a CASE02 additív modelljében.
+:::
+:::

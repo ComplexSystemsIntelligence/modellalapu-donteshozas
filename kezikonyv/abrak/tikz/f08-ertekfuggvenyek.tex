@@ -1,0 +1,21 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{peabra}
+\usepgfplotslibrary{groupplots}
+\begin{document}
+\begin{tikzpicture}
+\begin{groupplot}[group style={group size=4 by 1, horizontal sep=12mm}, width=44mm, height=40mm, ymin=0, ymax=105, axis lines=left,
+  ticklabel style={font=\tiny}, every axis label/.style={font=\scriptsize}, title style={font=\scriptsize\bfseries, text=peSotet}, ytick={0,50,100}]
+  \nextgroupplot[title={haszon: hatótáv}, xlabel={km}, ylabel={érték $v$}, xmin=200, xmax=600, xtick={200,400,600}]
+    \addplot[peKek, line width=1.3pt] coordinates {(200,0) (600,100)};
+    \addplot[only marks, mark=*, mark size=1.5pt, peKiemel] coordinates {(600,100) (550,87.5) (400,50) (450,62.5)};
+  \nextgroupplot[title={költség: ötéves költség}, xlabel={millió Ft}, xmin=8, xmax=18, xtick={8,13,18}]
+    \addplot[peKek, line width=1.3pt] coordinates {(8,100) (18,0)};
+    \addplot[only marks, mark=*, mark size=1.5pt, peKiemel] coordinates {(10,80) (12,60) (14,40) (11,70)};
+  \nextgroupplot[title={célérték: kijelző}, xlabel={col}, xmin=12, xmax=17.5, xtick={12.5,14,17}]
+    \addplot[peKek, line width=1.3pt] coordinates {(12,0) (12.5,0) (14,100) (17,0) (17.5,0)};
+  \nextgroupplot[title={csökkenő határérték}, xlabel={szervizpont, db}, xmin=0, xmax=10, xtick={0,5,10}]
+    \addplot[peKek, line width=1.3pt] coordinates {(0,0) (3,55) (6,85) (10,100)};
+    \addplot[peSzurke, dashed] coordinates {(0,0) (10,100)};
+\end{groupplot}
+\end{tikzpicture}
+\end{document}

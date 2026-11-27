@@ -1,0 +1,20 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{peabra}
+\begin{document}
+\begin{tikzpicture}[every node/.append style={font=\scriptsize},
+  all/.style={draw=peSzurke, fill=white, minimum height=9mm, text width=62mm, align=left, inner sep=4pt, anchor=west},
+  ell/.style={draw=peSzurke, fill=white, minimum height=9mm, text width=56mm, align=left, inner sep=4pt, anchor=west},
+  st/.style={minimum height=9mm, minimum width=24mm, align=center, anchor=west, font=\scriptsize\bfseries}]
+  \node[font=\footnotesize\bfseries, anchor=west] at (0,0.8) {az MI állítása};
+  \node[font=\footnotesize\bfseries, anchor=west] at (6.6,0.8) {ellenőrzés};
+  \node[font=\footnotesize\bfseries, anchor=west] at (12.6,0.8) {státusz};
+  \foreach \y/\a/\e/\s/\c in {
+    0/{„Az E megoldás a legjobb: a legolcsóbb.”}/{Kizáró korlát: hatótáv 180 < 250 km. E nem megengedett.}/elutasított/pePirosH,
+    -1/{„A D értéke 73,4, az A-é 71,8.”}/{A tesztelt számítás szerint D 73,375, A 71,75.}/igazolt/peZoldH,
+    -2/{„Az elektromos autó karbantartása feleannyiba kerül.”}/{Forrás nem adott; a saját adatainkban nem szerepel.}/{forrásra vár}/peSargaH,
+    -3/{„Új kritériumjelölt: a töltési idő.”}/{Releváns, de redundáns lehet a kiesési idővel; a csapat dönt róla.}/{jelölt}/peSzurkeH,
+    -4/{„A D első helye biztos.”}/{Rangelfogadottság $\pm$30\% súlyváltozásnál: D első 83,2\%-ban.}/elutasított/pePirosH}{
+    \node[all] at (0,\y) {\a}; \node[ell] at (6.6,\y) {\e}; \node[st, fill=\c] at (12.6,\y) {\s};
+  }
+\end{tikzpicture}
+\end{document}

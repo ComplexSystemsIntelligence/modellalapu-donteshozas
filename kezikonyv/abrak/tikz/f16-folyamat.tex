@@ -1,0 +1,17 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{peabra}
+\begin{document}
+\begin{tikzpicture}[every node/.append style={font=\scriptsize}]
+  \node[doboz=34mm] (b1) at (0,1.8) {éves futás\\{\normalfont háromszög (20; 25; 32 ezer km)}};
+  \node[doboz=34mm] (b2) at (0,0.6) {üzemanyagár\\{\normalfont lognormális, átlag 600 Ft/l}};
+  \node[doboz=34mm] (b3) at (0,-0.6) {villamosenergia-ár\\{\normalfont lognormális, átlag 80 Ft/kWh}};
+  \node[doboz=34mm] (b4) at (0,-1.8) {nagy javítás\\{\normalfont Bernoulli, jelöltenként}};
+  \node[kiemeltdoboz=22mm] (z) at (-3.6,0) {közös\\energiaár-tényező\\$\rho = 0{,}6$};
+  \draw[nyilv] (z) -- (b2.west); \draw[nyilv] (z) -- (b3.west);
+  \node[sotetdoboz=30mm, minimum height=24mm] (m) at (4.0,0) {TCO-modell\\[1mm]{\normalfont fix rész\\+ futás $\times$ fogyasztás $\times$ ár\\+ javítás}};
+  \foreach \b in {b1,b2,b3,b4} \draw[nyil] (\b.east) -- (m.west);
+  \node[zolddoboz=34mm, minimum height=24mm] (o) at (8.0,0) {eredményeloszlás\\[1mm]{\normalfont átlag, szórás\\kvantilisek (P5, P95)\\P(költség $>$ keret)\\P(D olcsóbb A-nál)}};
+  \draw[nyil] (m) -- node[above] {$N$ közös minta} (o);
+  \node[felirat, text width=130mm] at (3.4,-2.9) {Minden mintában ugyanazok a bemenetek érvényesek minden jelöltre (közös minták), így a jelöltek összevetése a közös kockázatot is tükrözi.};
+\end{tikzpicture}
+\end{document}

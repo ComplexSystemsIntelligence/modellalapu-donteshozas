@@ -1,0 +1,17 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{peabra}
+\begin{document}
+\begin{tikzpicture}
+\begin{axis}[xbar stacked, width=118mm, height=56mm, bar width=7mm, xmin=0, xmax=80, ytick=data, symbolic y coords={C,B,A,D},
+  yticklabels={C (61{,}75),B (69{,}125),A (71{,}75),D (73{,}375)}, axis lines=left, xlabel={súlyozott érték, $w_j v_j$ (pont)},
+  every axis label/.style={font=\footnotesize}, ticklabel style={font=\scriptsize}, enlarge y limits=0.2,
+  legend style={font=\scriptsize, draw=none, at={(0.5,1.03)}, anchor=south, legend columns=6}, reverse legend=false]
+  \addplot[fill=peKek, draw=white] coordinates {(14,C) (21,B) (28,A) (24.5,D)}; \addlegendentry{C1 költség}
+  \addplot[fill=peZold, draw=white] coordinates {(12.75,C) (8.25,B) (3.75,A) (9.75,D)}; \addlegendentry{C2 kibocsátás}
+  \addplot[fill=peKozep, draw=white] coordinates {(7.5,C) (13.125,B) (15,A) (9.375,D)}; \addlegendentry{C3 hatótáv}
+  \addplot[fill=peKiemel, draw=white] coordinates {(12,C) (11.25,B) (10.5,A) (12.75,D)}; \addlegendentry{C4 kiesés}
+  \addplot[fill=peLila, draw=white] coordinates {(7,C) (8,B) (8,A) (9,D)}; \addlegendentry{C5 szerviz}
+  \addplot[fill=peSarga, draw=white] coordinates {(8.5,C) (7.5,B) (6.5,A) (8,D)}; \addlegendentry{C6 komfort}
+\end{axis}
+\end{tikzpicture}
+\end{document}

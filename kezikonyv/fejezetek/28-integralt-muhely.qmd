@@ -1,0 +1,175 @@
+# Integrált döntési műhely és saját projekt {#sec-integralt-muhely}
+
+![](../abrak/gen/terkep-28.svg){width=100%}
+
+::: {.kartya kartya="F28" title="Mikor nyitnád újra a döntést?" demo="h28-feljegyzes#F28"}
+A döntési ülés végén már van rangsor, de marad egy kérdés: mi változtathatná meg a választást három hónap múlva? Az ajánláshoz követési terv készül.
+
+**A lényeg:** Az indokolt ajánláshoz megvalósítási lépés és előre kijelölt felülvizsgálati feltétel is tartozik.
+
+**Kérdés:** Melyik megfigyelhető változásnál térnél vissza először a választásodhoz, és mit számolnál újra?
+:::
+
+A könyv fejezetei egy-egy modellt vagy módszercsaládot mutattak be, legtöbbször ugyanazon az eseten. Ez a záró fejezet összeilleszti őket: a CASE02 mobilitási döntésén végigjárja a teljes döntési folyamatot a feladat megfogalmazásától a feltételes ajánlásig és a követési tervig, majd keretet ad egy saját döntési projekt kidolgozásához. A fejezet fő üzenete, hogy **a sok módszer felsorolása nem helyettesíti az alkalmazásuk indoklását**: az eltérő eredmények feloldásához vissza kell térni a feltevésekhez.
+
+::: {.cel}
+A fejezet végére képes leszel
+
+- egy döntési feladatot és a hozzá illő modelleket védhetően specifikálni;
+- az adat- és preferenciafelvételt dokumentálni;
+- következmény- és értékelő modelleket összekapcsolni;
+- eltérő módszerek eredményeit összevetni, és az eltéréseket a feltevésekre visszavezetni;
+- feltételes ajánlást, vezetői feljegyzést és követési tervet készíteni újranyitási feltételekkel;
+- reprodukálható elemzési csomagot átadni, és saját munkádat az értékelési szempontok szerint ellenőrizni.
+:::
+
+A fejezet a döntési folyamat körfolyamatával kezd, majd a CASE02 lépésein halad végig: specifikáció, adat- és preferenciafelvétel, a modellek összekapcsolása, az érzékenység és a módszerek összevetése, a feltételes ajánlás és a követés. Ezután a munkaszervezés kérdése (három teljes munkaciklus) és a saját projekt értékelési szempontjai következnek.
+
+## A döntési folyamat egésze {#sec-dontesi-folyamat}
+
+![A döntési folyamat körfolyamata. Minden szakasznak van átadandó dokumentuma (dőlt betűvel), és minden szakaszból vissza lehet lépni egy korábbiba, ha egy feltevés megváltozik.](../abrak/gen/f28-korfolyamat.svg){#fig-korfolyamat width=88%}
+
+A [-@fig-korfolyamat]. ábra a könyv felépítését egyetlen folyamatban foglalja össze. A folyamat nem lineáris: az érzékenységvizsgálat gyakran a kritériumok vagy az adatok újragondolásához vezet, a követés pedig egy előre rögzített feltétel teljesülésekor újranyitja a döntést. Minden szakasz egy **átadandó dokumentummal** zárul, amely nélkül a következő szakasz nem indítható; így az elemzés bármikor felülvizsgálható.
+
+## A döntési feladat és a modellválasztás specifikációja {#sec-specifikacio}
+
+A CASE02 döntési kérdése: melyik mobilitási megoldást válassza a szervezet a következő öt évre, a munkafeladatok ellátásához szükséges hatótáv biztosításával ([-@sec-problema]. fejezet). Az érintettek a pénzügyi vezetés, a járművet használó munkatársak és a fenntarthatósági felelős; a rendszerhatár az öt éves használat, a beszerzéstől a maradványértékig.
+
+A modellválasztást a probléma szerkezete indokolja, nem a módszerek népszerűsége ([-@sec-modellszerepek]. szakasz):
+
+- a **kötelező hatótáv** miatt előszűrés kell ([-@sec-kriteriumok]. fejezet);
+- **hat, eltérő mértékegységű kritérium** és értelmezhető átváltások miatt az additív értékmodell a fő értékelő módszer ([-@sec-ertekfuggvenyek]. fejezet), kiegészítve egy eltérő feltevésekre épülő összevető módszerrel (TOPSIS, PROMETHEE; [-@sec-topsis]. és [-@sec-outranking]. fejezet);
+- **három érintetti csoport** eltérő prioritásai miatt profilok és rangelfogadottság ([-@sec-csoport]. fejezet);
+- a **költség bizonytalansága** miatt Monte Carlo-szimuláció ([-@sec-monte-carlo]. fejezet), a mély bizonytalanságú külső tényezők (energiaár, infrastruktúra) miatt forgatókönyvek ([-@sec-mely-bizonytalansag]. fejezet);
+- a **karbantartási stratégia** megválasztásához Markov-modell ([-@sec-allapotvaltasok]. fejezet).
+
+::: {.hiba title="A sok módszer nem helyettesíti az indoklást"}
+Egy elemzés nem attól jó, hogy tíz módszert alkalmaz. Minden módszernek egy kérdésre kell választ adnia, amelyre a többi nem ad. Ha két módszer eltérő eredményt ad, a feladat nem a „többségi szavazás”, hanem annak megértése, melyik feltevés okozza az eltérést, és melyik feltevés illik jobban a helyzethez.
+:::
+
+## Adat- és preferenciafelvétel {#sec-adat-preferencia}
+
+Az adatok eredetét adatlap dokumentálja: minden értéknél szerepel a forrás, a mérés módja, a dátum és a bizonytalanság ([-@sec-adatminoseg]. szakasz). A CASE02 adatai szintetikusak; egy valódi döntésnél az ajánlatok, a műszaki adatlapok és a saját flottaadatok lennének a források.
+
+A preferenciákat dokumentált eljárással vesszük fel: értékfüggvények a kritériumok horgonyaival ([-@sec-ertekfuggveny]. szakasz), súlyok a kilengési (*swing*) módszerrel ([-@sec-swing]. szakasz), az érintetti csoportoktól külön-külön. A preferenciafelvétel jegyzőkönyve rögzíti, kik vettek részt, milyen kérdéseket kaptak, és hol voltak bizonytalanok.
+
+## Következmény- és értékelő modellek összekapcsolása {#sec-modellek-osszekapcsolasa}
+
+A modellek egymásra épülnek. Az előszűrés kizárja az E megoldást (hatótáv 180 km a kötelező 250 km helyett). A költségmodell (TCO) a kiesési idő pénzértékét is figyelembe veszi: egy nap kiesés körülbelül 214 ezer Ft-nak felel meg ([-@sec-erzekenyseg-additiv]. szakasz). A Markov-modell megmutatta, hogy a megelőző karbantartás a rendelkezésre állást 68,4%-ról 83,1%-ra javítja, és a 12 havi költséget is csökkenti ([-@sec-allapotvaltasok]. fejezet); ez nem a járműválasztás, hanem a választott jármű üzemeltetésének döntése, de a kiesési idő kritériumán keresztül visszahat az értékelésre. A Monte Carlo-szimuláció a költségbecslések bizonytalanságát viszi át a rangsorra ([-@sec-mc-mcda]. szakasz).
+
+## Érzékenység és eltérő módszerek összehasonlítása {#sec-modszerek-osszevetese}
+
+![A CASE02 elemzéseinek összevetése. A legtöbb elemzés D-t teszi az élre; az AHP-súlyok, a Condorcet-összevetés és a legrosszabb esetre figyelő szabályok A-t.](../abrak/gen/f28-osszevetes.svg){#fig-osszevetes width=100%}
+
+A [-@fig-osszevetes]. ábra a könyvben elvégzett elemzéseket foglalja össze. A kép nem egyértelmű, de értelmezhető:
+
+- a bázissúlyokkal az additív modell, a PROMETHEE II és a Borda-összesítés is D-t teszi az élre; a TOPSIS szintén, bár a többi alternatíva sorrendje nála eltér, mert a geometriai közelséget méri;
+- az AHP-hierarchia súlyaival A kerül az élre (73,39 a D 73,04-es értékével szemben), mert ezek a súlyok a költséget erősebben súlyozzák; ez egybevág azzal, hogy 0,4409 feletti költségsúlynál A megelőzi D-t ([-@sec-erzekenyseg-additiv]. szakasz);
+- az ELECTRE I magjában A és D is benne van: egyik sem múlja felül a másikat elég erősen;
+- a három érintetti profil páros összevetésében A a Condorcet-győztes, a Borda-pontszám szerint viszont D vezet ([-@sec-szavazas]. szakasz);
+- ±30%-os súlybizonytalanság mellett D az esetek 83,2%-ában első, a költségbizonytalanság mellett 74,8%-ában;
+- az öt forgatókönyvből D hármat nyer, de a legrosszabb esetre figyelő szabályok (maximin, minimax megbánás) A-t választják, mert A az energiaár-ugrás és az infrastruktúra-kiesés forgatókönyvében kevésbé sérül.
+
+Az eltérések tehát **két feltevésre** vezethetők vissza: mekkora a költség súlya, és mennyire akarunk a kedvezőtlen külső forgatókönyvek ellen védekezni. Ez a két kérdés a döntéshozó felelőssége, nem a módszereké.
+
+## Döntési feljegyzés, végrehajtás és követés {#sec-feljegyzes}
+
+Az elemzés eredménye **feltételes ajánlás**: a javasolt alternatíva, a feltételek, amelyek mellett javasolt, és azok a jelek, amelyek esetén a döntést újra kell nyitni. A CASE02 vezetői feljegyzésének magja:
+
+::: {.pelda title="A CASE02 feltételes ajánlása (részlet a vezetői feljegyzésből)"}
+**Ajánlás:** a D megoldás (elektromos vásárlás nagy akkumulátorral), megelőző karbantartási szerződéssel.
+
+**Indoklás:** a bázispreferenciákkal D a legjobb (73,4 pont), és ±30%-os súlyváltozásnál az esetek 83%-ában, a költségbizonytalanság mellett 75%-ában első marad. A második jelölt az A (hibrid vásárlás), amely a legrosszabb forgatókönyvekben kevésbé sérül.
+
+**Feltételek:** az ajánlás akkor érvényes, ha a költség súlya nem haladja meg a 0,44-et, és a töltési infrastruktúra a szervezet telephelyén a beszerzésig kiépül.
+
+**Újranyitási feltételek:** (1) ha a vezetés a költségnek 0,44-nél nagyobb súlyt ad; (2) ha a villamosenergia-ár tartósan a forgatókönyv „energiaár-ugrás” szintje fölé emelkedik; (3) ha a töltőpont kiesése egy negyedévben meghaladja a 3 napot. Ezek bármelyikénél az additív modellt és a forgatókönyv-elemzést újra kell futtatni.
+
+**Fennmaradó nézeteltérés:** a fenntarthatósági felelős a C megoldást is versenyben tartaná, ha a zöldáram-szerződés ára csökken.
+:::
+
+A végrehajtás felelősöket, határidőket és mutatókat kap, és a követési terv kijelöli, ki és milyen gyakran figyeli az újranyitási feltételeket ([-@sec-monitorozas]. szakasz). A Gary Klein-féle **előzetes hibafeltárás** (*pre-mortem*) itt is hasznos: a csapat elképzeli, hogy a döntés egy év múlva kudarcot vallott, és összegyűjti a lehetséges okokat ([-@sec-ellenorzo-eszkozok]. szakasz) [@klein2007].
+
+::: {.demo app="h28-feljegyzes" nezet="F28" magassag="1000" title="Próbáld ki: döntési feljegyzés és követési terv"}
+Az alkalmazás a könyv CASE02-eredményeiből vezetői feljegyzés-vázlatot állít össze. Változtasd a költségsúlyt és a forgatókönyvet, és figyeld, hogyan változik az ajánlás és a feltételek szövege. Adj meg saját újranyitási feltételeket, és az alkalmazás jelzi, melyik elemzést kell újrafuttatni, ha teljesülnek.
+:::
+
+## Utólagos tanulás és a döntés újranyitása {#sec-ujranyitas}
+
+A döntés után a tanulás két szinten folyik ([-@sec-felfedezes]. szakasz). Az egyhurkú tanulás azt kérdezi, jól hajtottuk-e végre a döntést; a kéthurkú azt, hogy jók voltak-e a feltevéseink. A döntési napló ([-@sec-dontesi-naplo]. szakasz) ehhez a döntés idején rögzített feltevéseket, becsléseket és várakozásokat tartalmazza, hogy utólag ne a kimenetel alapján ítéljük meg a döntést ([-@sec-kimenetel-ujra]. szakasz): egy jó döntésnek is lehet rossz kimenetele, és fordítva.
+
+## Három teljes munkaciklus {#sec-eredmenyoptimalizalas}
+
+::: {.kartya kartya="D49" title="Egy hosszú nekifutás vagy három rövid kör?" demo="h28-feljegyzes#D49"}
+Egy elemzést a határidő előtti utolsó hétre hagysz, és egyetlen hosszú nekifutással akarod tökéletesre csinálni. A hibák a beadás előtti éjszakán derülnek ki, amikor már nincs idő javítani.
+
+**A lényeg:** Három teljes, egymásra épülő munkaciklus korábban mutatja meg a hibákat, és mindig van átadható eredmény.
+
+**Kérdés:** Mikor lesz a következő munkád első teljes, végigjárható változata?
+:::
+
+Az **eredményoptimalizálási modell** azt javasolja, hogy egy munkát ne egyetlen hosszú nekifutással, hanem három teljes, egymásra épülő körben végezzünk: az első kör egy durva, de teljes változatot ad, a második a tartalmi és használhatósági hibákat javítja, a harmadik a megbízhatóságot és a kidolgozottságot ([-@fig-ciklusok]. ábra) [@krogerus2011]. A gondolat a szoftverfejlesztés iteratív, kockázatvezérelt modelljeivel rokon, például Barry Boehm spirálmodelljével [@boehm1988]. A döntési projektben ez azt jelenti, hogy az első héten már egy egyszerű, de teljes elemzés készül (kérdés, alternatívák, egyszerű additív modell, vázlatos ajánlás), és a további körök ezt finomítják.
+
+![Egy hosszú munkakör és három teljes munkaciklus összevetése. A három kör mindegyike átadható eredménnyel zárul. Szemléltetés, nem ütemterv.](../abrak/gen/f28-ciklusok.svg){#fig-ciklusok width=96%}
+
+::: {.demo app="h28-feljegyzes" nezet="D49" magassag="720" title="Próbáld ki: munkaciklusok"}
+Válassz egyetlen hosszú vagy három lezárt munkaciklust, és állítsd be, mekkora valószínűséggel derül ki egy alapvető hiba a munka során. Az alkalmazás megmutatja a feltételezett újramunkát és a határidőig megmaradó tartalékot.
+:::
+
+## A saját projekt és értékelési szempontjai {#sec-sajat-projekt}
+
+A könyv záró feladata egy saját döntési projekt: egy intézményi, szakmai vagy személyes döntés teljes elemzése, megfelelő adatvédelemmel és világos döntési jogosultsággal. A projekt minimális tartalma: pontos döntési kérdés; legalább négy érdemi alternatíva; legalább öt indokolt kritérium; kötelező feltételek; az adatok eredete; dokumentált preferenciafelvétel; egy részletes értékelő módszer; egy indokolt összehasonlító vagy következménymodell; érzékenységvizsgálat; döntési javaslat; megvalósítási és felülvizsgálati terv. A leadandó csomag egy legfeljebb kétoldalas vezetői feljegyzés, a számítási melléklet, az adatlap, a bizonytalansági jelentés és a követési terv. A módszerek számát a probléma indokolja.
+
+Az alábbi értékelési szempontok az önellenőrzést és az oktatói értékelést egyaránt segítik. A szintek 0–3 között értékelhetők, a súlyozott pontszám `súly × szint / 3`; a szempontokat a konkrét kurzus helyi szabályaihoz kell igazítani.
+
+| Szempont | Súly | 1: részleges | 3: alapos és kritikus |
+|:--|:-:|:--|:--|
+| Probléma és alternatívák | 15 | homályos kérdés vagy szinte azonos alternatívák | a rendszerhatár, az érintettek és a kimaradt lehetőségek is indokoltak |
+| Kritériumok és preferencia | 15 | a skálák és a súlyok részben tisztázatlanok | a függés, a kettős beszámítás és a preferenciafelvétel kritikája is megjelenik |
+| Számítás és modellhelyesség | 15 | anyagi hiba maradt | referenciaérték és szélső eset is ellenőrzött |
+| Bizonytalanság és érzékenység | 15 | egyetlen, indokolatlan változtatás | küszöb, modellhiba és döntési következmény együtt szerepel |
+| Modellválasztás | 10 | megszokásból választott módszer | alternatív megközelítés és a módszerek határai is összevetve |
+| Következtetés és kommunikáció | 10 | túlzottan magabiztos ajánlás | az ellentmondások és a fennmaradó kérdések világosan kezelve |
+| Megvalósítás és követés | 10 | általános szándék | újranyitási feltételek és alkalmazkodó lépés is van |
+| Reprodukálhatóság | 10 | részben újrafuttatható | másik környezetben is ellenőrizhető |
+
+: A saját döntési projekt értékelési szempontjai (a 0. szint a hiányzó, a 2. szint az önállóan megfelelő teljesítés). {#tbl-szempontok}
+
+A hibás alapmodell javítása akkor is szükséges, ha a többi szempont alapján magas pontszám adódna. A Döntési műhely 28. műhelye a projekt lépéseihez mintapromptokat és egy folyamatábrát ad.
+
+::: {.osszefoglalo}
+- A döntési folyamat körfolyamat: feladat, alternatívák, kritériumok és adatok, modellek, érzékenység, ajánlás, követés; minden szakasz átadandó dokumentummal zárul, és vissza lehet lépni.
+- A modellválasztást a probléma szerkezete indokolja; minden módszernek egy olyan kérdésre kell válaszolnia, amelyre a többi nem.
+- A CASE02-ben a legtöbb elemzés D-t, a költségre és a legrosszabb esetre érzékenyebb elemzések A-t hozzák ki; az eltérés két feltevésre (költségsúly, védekezés a kedvezőtlen forgatókönyvek ellen) vezethető vissza.
+- Az ajánlás feltételes: tartalmazza a feltételeket, az újranyitási jeleket és a fennmaradó nézeteltéréseket.
+- Három teljes munkaciklus korábban mutatja meg a hibákat, mint egy hosszú nekifutás.
+- A saját projekt értékelési szempontjai a problémától a reprodukálhatóságig terjednek; a hibás alapmodell javítása minden esetben szükséges.
+:::
+
+::: {.onell}
+1. Miért zárul a döntési folyamat minden szakasza átadandó dokumentummal?
+2. A CASE02 elemzései D-t és A-t is első helyre teszik. Hogyan dönthető el, melyiket ajánljuk?
+3. Mi a különbség egy rangsor és egy feltételes ajánlás között?
+4. Adj meg egy újranyitási feltételt a CASE02-höz, és mondd meg, melyik elemzést kell akkor újrafuttatni!
+5. Miért jobb három teljes munkaciklus, mint egy hosszú?
+
+::: {.megoldas}
+1. Mert így az elemzés minden lépése felülvizsgálható, és egy későbbi változásnál pontosan látszik, melyik szakaszhoz kell visszatérni.
+2. Az eltérést okozó feltevések tisztázásával: mekkora a költség súlya, és mennyire akar a döntéshozó a kedvezőtlen forgatókönyvek ellen védekezni. Ha a költségsúly 0,44 alatt marad, és a döntéshozó elfogadja a forgatókönyvek kockázatát, D; különben A.
+3. A rangsor egy adott feltevésrendszer eredménye; a feltételes ajánlás megadja a feltevéseket, a feltételeket, a második legjobb jelöltet és azokat a jeleket, amelyek esetén a döntést újra kell nyitni.
+4. Például: ha a vezetés a költségnek 0,44-nél nagyobb súlyt ad, az additív modellt és a rangelfogadottsági elemzést kell újrafuttatni; ha az energiaár tartósan megugrik, a forgatókönyv-elemzést.
+5. Mert minden kör végén van átadható, teljes eredmény, és az alapvető hibák már az első körben kiderülnek, amikor még van idő javítani.
+:::
+:::
+
+::: {.forras}
+- Keeney, R. L. (1992): *Value-Focused Thinking* – értékközpontú döntési folyamat [@keeney1992].
+- Belton, V., Stewart, T. J. (2002): *Multiple Criteria Decision Analysis: An Integrated Approach* [@belton2002].
+- Page, S. E. (2018): *The Model Thinker* – többmodellű gondolkodás [@page2018].
+- Klein, G. (2007): Performing a project premortem [@klein2007].
+- Boehm, B. W. (1988): A spiral model of software development and enhancement [@boehm1988].
+:::
+
+::: {.labor}
+A Döntési műhely 28. műhelyében a döntési feljegyzés alkalmazásával (H28) a CASE02 feltételes ajánlását és követési tervét állíthatod össze. Az E28 munkafüzet a teljes CASE02-elemzést (szűrés, additív modell, érzékenység, forgatókönyvek) egy fájlban, látható képletekkel tartalmazza; az N28 notebook a könyv összes CASE02-számítását egy futtatással reprodukálja, és ellenőrzi a referenciaértékeket. A műhely a saját projekt folyamatábráját és lépésenkénti mintapromptjait is tartalmazza.
+:::

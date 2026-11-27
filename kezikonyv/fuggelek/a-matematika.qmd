@@ -1,0 +1,127 @@
+# Matematikai alapok {#sec-matematika}
+
+Ez a függelék a könyvben használt matematikai fogalmakat foglalja össze tömören, a fejezetekre hivatkozva. Nem helyettesít egy matematikai tankönyvet; célja, hogy a szöveg képletei egy helyen visszakereshetők legyenek.
+
+## Jelölések {#sec-jelolesek}
+
+| Jel | Jelentés |
+|:--|:--|
+| $a_1,\dots,a_m$ | alternatívák |
+| $c_1,\dots,c_n$ | kritériumok |
+| $x_{ij}$ | az $i$-edik alternatíva nyers értéke a $j$-edik kritériumon |
+| $v_j(\cdot)$ | a $j$-edik kritérium részértékfüggvénye (0–100 vagy 0–1 skála) |
+| $w_j$ | a $j$-edik kritérium súlya, $w_j \ge 0$, $\sum_j w_j = 1$ |
+| $V(a_i)$ | az $i$-edik alternatíva összesített értéke |
+| $P(A)$, $P(A \mid B)$ | valószínűség, feltételes valószínűség |
+| $\mathrm{E}[X]$, $\operatorname{Var}(X)$ | várható érték, szórásnégyzet |
+| $u(\cdot)$ | hasznossági függvény |
+
+A tizedesvessző a magyar helyesírás szerint vessző, a könyv számai ennek megfelelően szerepelnek; a kódban és a munkafüzetek képleteiben a programok saját jelölése (pont) érvényes.
+
+## Értékfüggvények, normalizálás és additív aggregálás {#sec-m-additiv}
+
+A lineáris részértékfüggvény egy növekvő irányú kritériumra, az $L$ alsó és $U$ felső horgony között:
+
+$$
+v_j(x) = 100\cdot\frac{x - L_j}{U_j - L_j},
+$$
+
+csökkenő irányú kritériumra $v_j(x) = 100\cdot(U_j - x)/(U_j - L_j)$. Az **additív értékmodell** ([-@sec-ertekfuggvenyek]. fejezet):
+
+$$
+V(a_i) = \sum_{j=1}^n w_j\, v_j(x_{ij}).
+$$
+
+A modell érvényességének feltétele a kölcsönös preferenciafüggetlenség: egy kritérium szerinti preferencia ne függjön a többi kritérium rögzített értékétől [@keeney1976]. Ha egy súlyt $t$-re változtatunk, és a többit eredeti arányukban $1-t$ összegre normáljuk, az összesített érték $t$ lineáris függvénye; két alternatíva egyenlőségének küszöbe egy lineáris egyenlet megoldása ([-@sec-erzekenyseg-additiv]. szakasz).
+
+A TOPSIS **vektornormalizálása** ([-@sec-topsis-normalizalas]. szakasz): $r_{ij} = x_{ij}/\sqrt{\sum_k x_{kj}^2}$, a súlyozott érték $y_{ij} = w_j r_{ij}$, a közelségi mutató $C_i = d_i^- / (d_i^+ + d_i^-)$, ahol $d_i^{\pm}$ az ideális és az anti-ideális ponttól mért euklideszi távolság.
+
+## Sajátérték, sajátvektor és az AHP {#sec-m-sajatvektor}
+
+Egy $n\times n$-es $A$ mátrix **sajátvektora** olyan $w \ne 0$ vektor, amelyre $A w = \lambda w$; a $\lambda$ szám a sajátérték. Pozitív mátrixnak a Perron–Frobenius-tétel szerint van egy legnagyobb, pozitív sajátértéke ($\lambda_{\max}$), és a hozzá tartozó sajátvektor minden eleme pozitív. Az AHP prioritásvektora ez a sajátvektor, egységnyi összegre normálva ([-@sec-ahp-sajatvektor]. szakasz) [@saaty1980]. Közelítő kiszámítása **hatványiterációval**: $w^{(k+1)} = A w^{(k)} / \lVert A w^{(k)} \rVert_1$, amíg a vektor nem változik.
+
+Konzisztens (kölcsönösen és tranzitívan egyező) páros összehasonlító mátrixnál $\lambda_{\max} = n$. A **konzisztenciaindex** és **-hányados**:
+
+$$
+CI = \frac{\lambda_{\max} - n}{n - 1}, \qquad CR = \frac{CI}{RI_n},
+$$
+
+ahol $RI_n$ véletlen mátrixok átlagos konzisztenciaindexe ($RI_3 = 0{,}58$, $RI_4 = 0{,}90$, $RI_5 = 1{,}12$ Saaty táblázata szerint). A szokásos elfogadási küszöb $CR \le 0{,}10$ ([-@sec-ahp-konzisztencia]. szakasz).
+
+## Valószínűség és Bayes-tétel {#sec-m-valoszinuseg}
+
+Események $A$ és $B$, $P(B) > 0$ esetén a **feltételes valószínűség** $P(A \mid B) = P(A \cap B)/P(B)$. A **teljes valószínűség tétele** egy $B_1,\dots,B_k$ teljes eseményrendszerre $P(A) = \sum_i P(A \mid B_i)\,P(B_i)$. A **Bayes-tétel** ([-@sec-prior-poszterior]. szakasz):
+
+$$
+P(B_i \mid A) = \frac{P(A \mid B_i)\, P(B_i)}{\sum_k P(A \mid B_k)\, P(B_k)}.
+$$
+
+Egy $X$ valószínűségi változó **várható értéke** diszkrét esetben $\mathrm{E}[X] = \sum_x x\,P(X=x)$, **szórásnégyzete** $\operatorname{Var}(X) = \mathrm{E}[(X-\mathrm{E}X)^2]$. Független változók összegének szórásnégyzete a szórásnégyzetek összege; korrelált változóknál a kovarianciák kétszeresével bővül. A Monte Carlo-becslés standard hibája $\sigma/\sqrt{N}$, ahol $N$ a minták száma ([-@sec-szimulacios-hiba]. szakasz).
+
+## Várható érték, hasznosság és az információ értéke {#sec-m-hasznossag}
+
+A döntési fában a véletlen csomópont értéke az ágak várható értéke, a döntési csomópont értéke a legjobb ág értéke (visszagöngyölítés, [-@sec-visszagongyolites]. szakasz). Az exponenciális hasznossági függvény $u(x) = 1 - e^{-x/R}$ ($R$ a kockázattűrés), a **biztos egyenérték** az az összeg, amelynek hasznossága egyenlő a lottéria várható hasznosságával: $CE = u^{-1}(\mathrm{E}[u(X)])$ ([-@sec-hasznossag]. szakasz) [@howard1988].
+
+A **tökéletes információ várható értéke**:
+
+$$
+\mathrm{EVPI} = \mathrm{E}_{\theta}\Big[\max_a U(a,\theta)\Big] - \max_a \mathrm{E}_{\theta}\big[U(a,\theta)\big],
+$$
+
+a **mintainformáció várható értéke** (EVSI) ugyanez a lehetséges mérési eredményekre vett, a poszterior eloszlással számolt várható értékkel ([-@sec-evpi-evsi]. szakasz) [@raiffa1968]. Mindig $0 \le \mathrm{EVSI} \le \mathrm{EVPI}$.
+
+## Lineáris és egészértékű programozás {#sec-m-lp}
+
+A **lineáris program** általános alakja:
+
+$$
+\max_{x}\; c^{\top} x \quad\text{feltéve, hogy}\quad A x \le b,\; x \ge 0.
+$$
+
+Ha a változók csak 0 vagy 1 értéket vehetnek fel, **bináris programozásról** beszélünk; a [-@sec-hatizsak]. szakasz portfólióválasztása (hátizsák-feladat) ilyen [@kellerer2004]. A CASE03 kis mérete miatt mind a $2^8 = 256$ részhalmaz felsorolható, nagyobb feladatnál korlátozás és szétválasztás (*branch and bound*) vagy kereskedelmi és nyílt forrású megoldók kellenek. Két cél esetén az **$\varepsilon$-korlát módszer** az egyik célt korlátként kezeli, és a másikat optimalizálja; a korlát változtatásával a Pareto-front nem támogatott pontjai is elérhetők [@haimes1971; @ehrgott2005].
+
+A kétszemélyes **zéróösszegű játék** kevert egyensúlya is lineáris programmal számítható ([-@sec-blotto]. szakasz). Ha $M$ a sorjátékos kifizetési táblázata, a sorjátékos optimális kevert stratégiája $x$:
+
+$$
+\max_{x, v}\; v \quad\text{feltéve, hogy}\quad M^{\top} x \ge v\mathbf{1},\; \mathbf{1}^{\top}x = 1,\; x \ge 0.
+$$
+
+Az optimális $v$ a játék értéke; a minimax-tétel szerint a két játékos optimuma egyenlő [@vonneumann1944].
+
+## Markov-láncok {#sec-m-markov}
+
+Egy véges állapotterű, diszkrét idejű **Markov-lánc** átmenetmátrixa $P$, ahol $P_{ij}$ annak valószínűsége, hogy az $i$ állapotból egy lépésben a $j$ állapotba jutunk; minden sor összege 1. Ha $p^{(t)}$ az állapotvalószínűségek sorvektora, akkor $p^{(t+1)} = p^{(t)} P$, így $p^{(t)} = p^{(0)} P^{t}$ ([-@sec-atmeneti-matrix]. szakasz) [@norris1997].
+
+Irreducibilis, aperiodikus láncnak egyértelmű **stacionárius eloszlása** van: $\pi P = \pi$, $\sum_i \pi_i = 1$ ([-@sec-stacionarius]. szakasz). **Elnyelő** láncnál a $P$ mátrixot a tranziens állapotok $Q$ blokkjára és az elnyelő átmenetekre bontjuk; az **alapmátrix** $N = (I - Q)^{-1}$, az elnyelésig várható lépésszám $t = N\mathbf{1}$ ([-@sec-elnyelesi-ido]. szakasz) [@kemeny1960].
+
+## Differenciaegyenletek és növekedési modellek {#sec-m-dinamika}
+
+A készlet–áram modell diszkrét alakja $S_{t+1} = S_t + \text{beáramlás}_t - \text{kiáramlás}_t$ ([-@sec-keszlet-aram]. szakasz). A **logisztikus növekedés** $x_{t+1} = x_t + r\,x_t(1 - x_t/K)$, folytonos alakja $\dot x = r x (1 - x/K)$ ([-@sec-logisztikus]. szakasz). A **Bass-diffúziós modell** ([-@sec-bass-modell]. szakasz) [@bass1969]:
+
+$$
+\frac{dN}{dt} = \left(p + q\,\frac{N}{m}\right)(m - N),
+$$
+
+ahol $p$ az innovációs, $q$ az imitációs együttható, $m$ a piaci potenciál; az új elfogadók száma a $t^{*} = \ln(q/p)/(p+q)$ időpontban maximális.
+
+A **diszkrét replikátordinamika** ([-@sec-replikator]. szakasz): $p_i' = p_i f_i/\bar f$. Állandó sikerességi értékek mellett az átlagos sikeresség egy lépésben pontosan $\operatorname{Var}_p(f)/\bar f$-fel nő.
+
+## Hálózati mértékek {#sec-m-halozat}
+
+Egy $n$ csúcsú, irányítatlan gráf csúcsának **fokszáma** a szomszédai száma; az **átlagos úthossz** $L = \frac{2}{n(n-1)} \sum_{i<j} d(i,j)$, ahol $d(i,j)$ a legrövidebb út hossza. A csúcs **csoportosulási együtthatója** $C_i = \frac{2 e_i}{k_i (k_i - 1)}$, ahol $e_i$ a $k_i$ szomszéd közötti élek száma. A **közöttiségi központiság** normált alakja
+
+$$
+b(v) = \frac{2}{(n-1)(n-2)} \sum_{s \ne v \ne t} \frac{\sigma_{st}(v)}{\sigma_{st}},
+$$
+
+ahol $\sigma_{st}$ az $s$ és $t$ közötti legrövidebb utak száma, $\sigma_{st}(v)$ ezek közül a $v$-n áthaladóké ([-@sec-graf]. szakasz) [@newman2018].
+
+## A diverzitás-azonosság levezetése {#sec-m-diverzitas}
+
+Legyen $\bar x = \frac1n\sum_i x_i$. Ekkor
+
+$$
+\frac1n\sum_i (x_i - \theta)^2 = \frac1n\sum_i \big((x_i - \bar x) + (\bar x - \theta)\big)^2 = \frac1n\sum_i (x_i - \bar x)^2 + (\bar x - \theta)^2,
+$$
+
+mert a vegyes tag $\frac2n(\bar x - \theta)\sum_i (x_i - \bar x) = 0$. Ez a [-@sec-diverzitas]. szakasz azonossága [@krogh1995; @page2007].

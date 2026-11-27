@@ -1,0 +1,21 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{peabra}
+\begin{document}
+\begin{tikzpicture}[every node/.append style={font=\footnotesize},
+  level 1/.style={sibling distance=64mm, level distance=17mm},
+  level 2/.style={sibling distance=25mm, level distance=19mm},
+  edge from parent/.style={draw=peSotet, line width=0.7pt}]
+  \node[sotetdoboz=58mm] {Megbízható és felelős mobilitás a szervizfeladatokhoz}
+    child {node[doboz=36mm] {Gazdaságosság}
+      child {node[zolddoboz=22mm] {C1 ötéves költség\\{\scriptsize min}}}
+      child {node[zolddoboz=22mm] {C4 éves kiesés\\{\scriptsize min}}}}
+    child {node[doboz=36mm] {Környezeti hatás}
+      child {node[zolddoboz=22mm] {C2 életciklus-kibocsátás\\{\scriptsize min}}}}
+    child {node[doboz=36mm] {Használhatóság}
+      child {node[zolddoboz=22mm] {C3 hatótáv\\{\scriptsize max}}}
+      child {node[zolddoboz=22mm] {C5 szervizpontok\\{\scriptsize max}}}
+      child {node[zolddoboz=22mm] {C6 komfort\\{\scriptsize max}}}};
+  \node[pirosdoboz=46mm] at (-6.6,-5.3) {Kötelező korlát (nem kritérium):\\hatótáv $\ge$ 250 km};
+  \node[felirat, text width=60mm, anchor=west] at (1.0,-5.3) {A kiesési idő a gazdaságossághoz került, mert itt a pótjármű bérlésének költsége a fő következménye. Más szervezetben a használhatósághoz tartozhatna.};
+\end{tikzpicture}
+\end{document}

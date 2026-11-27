@@ -1,0 +1,68 @@
+# AHP-ítéletek {#sec-muhely-09}
+
+::: {.cel}
+A műhely végére képes leszel
+
+- páros összehasonlító mátrixot felírni és prioritásvektort számítani;
+- a konzisztenciát CI és CR alapján megítélni;
+- a leginkább ellentmondó ítéletet megtalálni.
+:::
+
+**Háttér:** [9. fejezet – AHP: páronkénti összehasonlítás](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/kezikonyv/fejezetek/09-ahp.html). A műhely a fejezet kártyáihoz tartozó interaktív nézeteket, a munkafüzetet, a notebookot és a feladatokat fogja össze.
+
+## Az alkalmazás {.unnumbered}
+
+::: {.content-visible when-format="html"}
+```{=html}
+<iframe class="alkalmazas" src="../alkalmazasok/h09-ahp.html" title="AHP-ítéletek" loading="lazy" style="width:100%;height:1150px;border:1px solid #d8dee6;border-radius:4px"></iframe>
+```
+:::
+
+[Az alkalmazás megnyitása külön lapon](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h09-ahp.html). A nézetek közvetlenül is elérhetők:
+
+- [K05 – Páros ítéletek és konzisztencia](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h09-ahp.html#K05)
+
+Minden nézet ugyanazt az ívet követi: előbb rögzíted a tippedet, aztán kísérletezel, végül egy mondatban leírod, melyik feltevésen múlik a következtetés. A bevitt adatok csak a saját böngésződben maradnak.
+
+## Feladatok {.unnumbered}
+
+1. Tippeld meg a CR-t, ha a harmadik ítéletet megfordítod, majd ellenőrizd a **K05** nézetben.
+2. Hasonlítsd össze a sajátvektoros és a geometriai átlagos prioritásokat konzisztens és ellentmondó ítéletek mellett.
+3. Keresd meg azt a legkisebb változtatást, amellyel egy ellentmondó ítéletsor CR-je 0,10 alá kerül.
+4. Az **E09** munkafüzetben és az **N09** notebookban számold ki a CASE02 célcsoport-mátrixának súlyait (0,429; 0,143; 0,429).
+
+## Munkafüzet és notebook {.unnumbered}
+
+- **E09.xlsx** – [letöltés](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/munkafuzetek/E09.xlsx). Makró nélküli Excel-munkafüzet látható képletekkel; az *Ellenőrzés* lap a kézikönyv referenciaértékeivel veti össze az eredményt.
+- **N09.ipynb** – [megnyitás Google Colabban](https://colab.research.google.com/github/ComplexSystemsIntelligence/modellalapu-donteshozas/blob/main/gyakorlat/notebookok/N09.ipynb). A notebook a tárolóból tölti be az adatokat, és az utolsó cellája ellenőrzi a kézikönyv számait.
+
+## Mintapromptok {.unnumbered}
+
+A mintapromptok általános nyelvi modellekkel használhatók. A válasz számait mindig vesd össze az alkalmazás, a munkafüzet vagy a notebook eredményével, és a ténybeli állításokat kösd forráshoz (lásd a kézikönyv 27. fejezetét).
+
+::: {.prompt title="1. mintaprompt"}
+Három kritériumot páronként hasonlítottunk össze a Saaty-skálán [ítéletek]. Számold ki a prioritásvektort és a konzisztenciahányadost, és mutasd meg a számítás lépéseit. Ha a CR meghaladja a 0,10-et, nevezd meg, melyik ítéletet érdemes újragondolni, de ne írd át helyettünk.
+:::
+
+::: {.prompt title="2. mintaprompt"}
+Magyarázd el egy vezetőnek legfeljebb 100 szóban, mit jelent a CR = 0,19, és miért nem szabad az ítéleteket egyszerűen „kiigazítani”, hogy a CR elfogadható legyen.
+:::
+
+## Ellenőrző szempontok {.unnumbered}
+
+- A mátrix reciprok, a főátlóban 1 áll.
+- A prioritásvektor összege 1.
+- A CI és a CR számítása helyes (RI₃ = 0,58).
+- Ellentmondásnál az ítélet újragondolása indokolt, nem mechanikus.
+
+::: {.onell}
+1. Mennyi a λmax egy teljesen konzisztens 3×3-as mátrixnál?
+2. Miért nem jó gyakorlat az ítéleteket addig módosítani, amíg a CR 0,10 alá esik?
+3. Mikor ad a geometriai átlag és a sajátvektor azonos prioritást?
+
+::: {.megoldas}
+1. 3, ezért CI = CR = 0.
+2. Mert az ítéletek a döntéshozó preferenciáit fejezik ki; a módosításnak a tisztázott preferencián, nem a mutató kozmetikázásán kell alapulnia.
+3. Konzisztens mátrixnál; ellentmondó ítéleteknél kissé eltérhetnek.
+:::
+:::

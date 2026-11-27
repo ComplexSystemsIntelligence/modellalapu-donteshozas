@@ -1,0 +1,21 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{peabra}
+\begin{document}
+\begin{tikzpicture}[every node/.append style={font=\scriptsize}]
+  \fill[peLilaH] (0,0) rectangle (4,3); \fill[peHalvany] (4,0) rectangle (8,3);
+  \fill[peZoldH] (0,3) rectangle (4,6); \fill[peKiemelH] (4,3) rectangle (8,6);
+  \draw[peSzurke] (0,0) rectangle (8,6); \draw[peSzurke] (4,0) -- (4,6); \draw[peSzurke] (0,3) -- (8,3);
+  \draw[peKiemel!70, line width=1.4pt, dashed, -{Stealth}] (7.6,0.4) .. controls (8.2,7.4) and (-0.2,7.4) .. (0.4,0.4);
+  \node[align=center, fill=white, fill opacity=0.8, text opacity=1, rounded corners=2pt] at (6,1.4) {\textbf{S1 irányítás}\\sok utasítás,\\kevés támogatás};
+  \node[align=center, fill=white, fill opacity=0.8, text opacity=1, rounded corners=2pt] at (6,4.2) {\textbf{S2 meggyőzés}\\sok utasítás,\\sok támogatás};
+  \node[align=center, fill=white, fill opacity=0.8, text opacity=1, rounded corners=2pt] at (2,4.2) {\textbf{S3 részvétel}\\kevés utasítás,\\sok támogatás};
+  \node[align=center, fill=white, fill opacity=0.8, text opacity=1, rounded corners=2pt] at (2,1.4) {\textbf{S4 delegálás}\\kevés utasítás,\\kevés támogatás};
+  \draw[peSzurke, -{Stealth}] (0,-0.25) -- (8.3,-0.25);
+  \node[font=\footnotesize] at (4,-0.55) {irányító (feladatközpontú) viselkedés};
+  \draw[peSzurke, -{Stealth}] (-0.25,0) -- (-0.25,6.3);
+  \node[rotate=90, font=\footnotesize] at (-0.6,3) {támogató (kapcsolati) viselkedés};
+  \foreach \x/\t in {1/R4, 3/R3, 5/R2, 7/R1}{\node[draw=peSotet, fill=white, minimum width=18mm] at (\x,-1.2) {\t};}
+  \node[font=\footnotesize, align=center] at (4,-1.85) {a munkatárs feladatspecifikus felkészültsége: magas (R4) $\longleftarrow$ alacsony (R1)};
+  \node[pirosdoboz=42mm, anchor=west] at (8.8,3) {Empirikus megjegyzés: a modell előírásait a vizsgálatok csak részben támasztják alá; kiinduló kérdéssorként használjuk, nem diagnózisként.};
+\end{tikzpicture}
+\end{document}

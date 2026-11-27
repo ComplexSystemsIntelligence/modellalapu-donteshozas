@@ -1,0 +1,20 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{peabra}
+\begin{document}
+\begin{tikzpicture}[every node/.append style={font=\small}, node distance=8mm]
+  \node[sotetdoboz=30mm, minimum height=14mm] (k) {1. kérdés és\\döntési felelős\\(ember)};
+  \node[doboz=30mm, minimum height=14mm, right=of k] (g) {2. MI: jelöltek\\(alternatívák,\\kritériumok, érvek)};
+  \node[doboz=30mm, minimum height=14mm, right=of g] (a) {3. adat és forrás\\ellenőrzése};
+  \node[zolddoboz=30mm, minimum height=14mm, right=of a] (s) {4. tesztelt\\számítás\\(kód, munkafüzet)};
+  \node[doboz=30mm, minimum height=14mm, below=12mm of s] (m) {5. MI: magyarázat\\a számítás\\eredményeiből};
+  \node[kiemeltdoboz=30mm, minimum height=14mm, left=of m] (e) {6. érzékenység,\\ellenérvek,\\feltevéskritika};
+  \node[sotetdoboz=30mm, minimum height=14mm, left=of e] (d) {7. döntés és\\napló (ember)};
+  \draw[nyil] (k) -- (g); \draw[nyil] (g) -- (a); \draw[nyil] (a) -- (s); \draw[nyil] (s) -- (m); \draw[nyil] (m) -- (e); \draw[nyil] (e) -- (d);
+  \draw[nyil, pePiros, szaggatott] (a.north) -- ++(0,0.6) -| node[pos=0.25, above, font=\scriptsize, text=pePiros] {hibás vagy forrás nélküli állítás: vissza} (g.north);
+  % státusz sáv
+  \node[szurkedoboz=36mm, anchor=north west] at ([yshift=-14mm]d.south west) {\textbf{generált}\\az MI javaslata, még nem ellenőrzött};
+  \node[zolddoboz=36mm, anchor=north west] at ([yshift=-14mm, xshift=40mm]d.south west) {\textbf{igazolt}\\forrással vagy tesztelt számítással alátámasztott};
+  \node[pirosdoboz=36mm, anchor=north west] at ([yshift=-14mm, xshift=80mm]d.south west) {\textbf{elutasított}\\hibás, ellenőrizhetetlen vagy korlátot sért};
+  \node[font=\scriptsize, text=peSzurke, anchor=south west] at ([yshift=-12mm]d.south west) {minden állítás státusza:};
+\end{tikzpicture}
+\end{document}

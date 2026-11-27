@@ -1,0 +1,15 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{peabra}
+\begin{document}
+\begin{tikzpicture}[every node/.append style={font=\small},
+  lep/.style={doboz=27mm, minimum height=16mm, font=\small}, dok/.style={font=\scriptsize\itshape, text=peKiemel!80!black, align=center, text width=27mm}]
+  \foreach \i/\t/\d [count=\k from 0] in {1/{1. helyzetlap}/{helyzetlap, célfa}, 2/{2. alternatívák,\\korlátok}/{szűrési tábla}, 3/{3. kritériumok,\\adatok}/{kritériumszótár,\\adatlap}, 4/{4. preferenciák}/{súlyozási\\jegyzőkönyv}, 5/{5. modellek,\\számítás}/{számítási\\melléklet}, 6/{6. érzékenység}/{bizonytalansági\\jelentés}, 7/{7. feljegyzés,\\követés}/{vezetői feljegyzés,\\követési terv}}{
+    \ifnum\k=6 \def\fc{peZoldH}\else\def\fc{peHalvany}\fi
+    \node[lep, fill=\fc] (n\i) at (\k*3.25,0) {\t};
+    \node[dok, below=2mm of n\i] {\d};
+  }
+  \foreach \i/\j in {1/2,2/3,3/4,4/5,5/6,6/7}{\draw[nyil] (n\i) -- (n\j);}
+  \draw[nyil, pePiros, szaggatott] (n6.north) to[bend right=18] node[above, font=\scriptsize, text=pePiros] {feltevések újragondolása} (n3.north);
+  \draw[nyil, pePiros, szaggatott] (n7.north) to[bend right=32] node[above, font=\scriptsize, text=pePiros] {újranyitási feltétel teljesül} (n2.north);
+\end{tikzpicture}
+\end{document}

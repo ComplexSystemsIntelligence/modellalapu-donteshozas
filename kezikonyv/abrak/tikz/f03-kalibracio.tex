@@ -1,0 +1,15 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{peabra}
+\begin{document}
+\begin{tikzpicture}
+\begin{axis}[width=82mm, height=72mm, xmin=0.5, xmax=1, ymin=0.4, ymax=1, axis lines=left,
+  xlabel={kimondott bizonyosság}, ylabel={a beteljesült állítások aránya},
+  xtick={0.5,0.6,0.7,0.8,0.9,1}, ytick={0.4,0.5,0.6,0.7,0.8,0.9,1},
+  xticklabel style={font=\scriptsize}, yticklabel style={font=\scriptsize}, every axis label/.style={font=\footnotesize},
+  legend style={font=\scriptsize, draw=none, at={(0.02,0.98)}, anchor=north west}, grid=major, grid style={peSzurkeH}]
+  \addplot[peSzurke, dashed, line width=1pt] coordinates {(0.5,0.5) (1,1)}; \addlegendentry{tökéletes kalibráció}
+  \addplot[peKiemel, mark=*, line width=1.3pt] coordinates {(0.5,0.52) (0.6,0.56) (0.7,0.6) (0.8,0.64) (0.9,0.7) (1.0,0.78)}; \addlegendentry{túlzott magabiztosság}
+  \addplot[peKek, mark=square*, line width=1.3pt] coordinates {(0.5,0.5) (0.6,0.59) (0.7,0.71) (0.8,0.79) (0.9,0.88) (1.0,0.96)}; \addlegendentry{jól kalibrált becslő}
+\end{axis}
+\end{tikzpicture}
+\end{document}
