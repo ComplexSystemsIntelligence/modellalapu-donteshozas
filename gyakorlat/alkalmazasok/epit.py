@@ -29,7 +29,7 @@ forrasok = sorted(src.glob("h*.js")) + sorted(src.glob("kartyak*.js"))
 for f in forrasok:
     t = VAZ.replace("/*APP_JS*/", f.read_text(encoding="utf-8"))
     ids = set(re.findall(r"\b([FDK]\d{2}[ab]?)\b", t))
-    sajat = {i: {k: kartyak[i][k] for k in ("cim", "helyzet", "lenyeg", "kerdes", "url", "fejezet", "fejezetcim")} for i in ids if i in kartyak}
+    sajat = {i: {k: kartyak[i][k] for k in ("cim", "helyzet", "lenyeg", "kerdes", "url", "fejezet", "fejezetcim")} for i in sorted(ids) if i in kartyak}
     if f.stem == "kartyak":
         sajat = kartyak
     jsk = js.replace("/*KARTYAK_JSON*/", json.dumps(sajat, ensure_ascii=False))
