@@ -1,13 +1,13 @@
-// Kártyalapozó: a tankönyv 107 nyitókártyája egy helyen, szűréssel és felidéző móddal
+// Kártyalapozó: a tankönyv összes nyitókártyája egy helyen, szűréssel és felidéző móddal
 (function () {
   document.title = 'Kártyalapozó – Döntési műhely';
   const fej = el('header', {class: 'app'}); if (PE_LOGO.startsWith('<a')) fej.innerHTML = PE_LOGO;
-  fej.append(el('div', {class: 'szoveg'}, el('h1', {}, 'Kártyalapozó'), el('p', {}, 'A Modellalapú döntéshozatal tankönyv 107 nyitókártyája: helyzet, kérdés, a lényeg és a hozzá tartozó kísérlet.'))); document.body.prepend(fej);
+  fej.append(el('div', {class: 'szoveg'}, el('h1', {}, 'Kártyalapozó'), el('p', {}, 'A Modellalapú döntéshozatal tankönyv ' + Object.keys(KARTYAK).length + ' nyitókártyája: helyzet, kérdés, a lényeg és a hozzá tartozó kísérlet.'))); document.body.prepend(fej);
   const main = el('main'); fej.after(main); main.after(el('footer', {class: 'app'}, 'Modellalapú döntéshozatal – Döntési műhely · Pannon Egyetem · kód: MIT licenc'));
   const K = Object.values(KARTYAK).sort((a, b) => { const p = x => [('FDK').indexOf(x.id[0]), parseInt(x.id.slice(1)), x.id.slice(3)]; const [a1, a2, a3] = p(a), [b1, b2, b3] = p(b); return a1 - b1 || a2 - b2 || (a3 > b3 ? 1 : a3 < b3 ? -1 : 0); });
   const S = Object.assign({tipus: 'mind', fej: 'mind', kereses: '', felidez: false, i: 0}, betolt('kartyak') || {});
   const vez = el('div', {class: 'kartya racs'}); main.append(vez);
-  valaszto(vez, 'Kártyatípus', [['mind', 'mind (107)'], ['F', 'fejezetnyitók (F)'], ['D', 'The Decision Book-modellek (D)'], ['K', 'kiegészítő módszercsaládok (K)']], S.tipus, v => { S.tipus = v; S.i = 0; frissit(); });
+  valaszto(vez, 'Kártyatípus', [['mind', 'mind (' + Object.keys(KARTYAK).length + ')'], ['F', 'fejezetnyitók (F)'], ['D', 'The Decision Book-modellek (D)'], ['K', 'kiegészítő módszerkártyák (K)']], S.tipus, v => { S.tipus = v; S.i = 0; frissit(); });
   valaszto(vez, 'Fejezet', [['mind', 'mind']].concat(Array.from({length: 28}, (_, i) => [String(i + 1), (i + 1) + '. fejezet'])), S.fej, v => { S.fej = v; S.i = 0; frissit(); });
   mezo(vez, 'Keresés a címben és a szövegben', S.kereses, v => { S.kereses = v; S.i = 0; frissit(); }, 'text');
   const fd = el('div'); vez.append(fd); jelolo(fd, 'Felidéző mód: a lényeg rejtve, kattintásra nyílik', S.felidez, v => { S.felidez = v; frissit(); });

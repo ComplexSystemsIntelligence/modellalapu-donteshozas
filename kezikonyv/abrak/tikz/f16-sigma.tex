@@ -1,0 +1,24 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{peabra}
+\begin{document}
+\begin{tikzpicture}
+\pgfmathdeclarefunction{nd}{2}{\pgfmathparse{exp(-0.5*((x-#1)/#2)^2)/(#2*sqrt(2*pi))}}
+\begin{axis}[width=120mm, height=64mm, xmin=46.6, xmax=53.4, ymin=0, ymax=1.32, axis lines=left,
+  xlabel={a szelet tömege (g)}, ytick=\empty, every axis label/.style={font=\footnotesize}, ticklabel style={font=\scriptsize},
+  xtick={47,48,49,50,51,52,53}, samples=160, clip=false,
+  legend style={font=\scriptsize, draw=none, fill=white, fill opacity=0.9, text opacity=1, at={(0.01,0.99)}, anchor=north west, cells={anchor=west}}]
+  \addplot[draw=none, fill=pePiros!35, domain=52:53.4, forget plot] {nd(50.3,0.6)} \closedcycle;
+  \addplot[draw=none, fill=pePiros!35, domain=46.6:48, forget plot] {nd(50.3,0.6)} \closedcycle;
+  \addplot[peKek, line width=1.2pt, domain=46.6:53.4] {nd(50,0.4)};
+  \addlegendentry{középre állított, kisebb szórású gép: $\mu = 50$, $\sigma = 0{,}4$ $\Rightarrow$ $C_p = C_{pk} = 1{,}67$, kb. 0,6 ppm}
+  \addplot[peKiemel, line width=1.2pt, domain=46.6:53.4] {nd(50.3,0.6)};
+  \addlegendentry{jelenlegi gép: $\mu = 50{,}3$, $\sigma = 0{,}6$ $\Rightarrow$ $C_p = 1{,}11$, $C_{pk} = 0{,}94$, kb. 2400 ppm}
+  \draw[pePiros, line width=1pt] (axis cs:48,0) -- (axis cs:48,0.95);
+  \node[font=\scriptsize, text=pePiros, rotate=90, anchor=south] at (axis cs:48,0.5) {alsó tűréshatár (48 g)};
+  \draw[pePiros, line width=1pt] (axis cs:52,0) -- (axis cs:52,0.95);
+  \node[font=\scriptsize, text=pePiros, rotate=90, anchor=north] at (axis cs:52,0.5) {felső tűréshatár (52 g)};
+  \draw[{Stealth[length=1.6mm]}-{Stealth[length=1.6mm]}, peSzurke] (axis cs:50.3,0.06) -- (axis cs:52,0.06) node[midway, above, font=\scriptsize, text=peSzurke] {$2{,}83\,\sigma$};
+  \node[font=\scriptsize, text=pePiros, anchor=south] at (axis cs:52.55,0.05) {selejt};
+\end{axis}
+\end{tikzpicture}
+\end{document}

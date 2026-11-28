@@ -5,7 +5,8 @@ A műhely végére képes leszel
 
 - hálózati mutatókat (fokszám, úthossz, csoportosulás, közöttiség) számítani;
 - a kicsi világ és a hosszú farok jelenségét kimutatni;
-- ágensalapú modellben a helyi szabály és a rendszerszintű minta kapcsolatát vizsgálni.
+- ágensalapú modellben a helyi szabály és a rendszerszintű minta kapcsolatát vizsgálni;
+- az Életjáték, az elemi sejtautomaták és a fraktálok példáján bemutatni, hogyan jönnek létre egyszerű helyi szabályokból komplex mintázatok.
 :::
 
 **Háttér:** [22. fejezet – Hálózatok, aggregáció és emergens következmények](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/kezikonyv/fejezetek/22-halozatok.html). A műhely a fejezet kártyáihoz tartozó interaktív nézeteket, a notebookot és a feladatokat fogja össze.
@@ -25,6 +26,8 @@ A műhely végére képes leszel
 - [D37 – Hosszú farok](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h22-halozat.html#D37)
 - [D07 – Ajánlási eredetfa](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h22-halozat.html#D07)
 - [D28 – Kapcsolati célábra](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h22-halozat.html#D28)
+- [K38 – Életjáték](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h22-halozat.html#K38)
+- [K39 – Sejtautomaták és fraktálok](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h22-halozat.html#K39)
 
 Minden nézet ugyanazt az ívet követi: előbb rögzíted a tippedet, aztán kísérletezel, végül egy mondatban leírod, melyik feltevésen múlik a következtetés. A bevitt adatok csak a saját böngésződben maradnak.
 
@@ -35,11 +38,14 @@ Minden nézet ugyanazt az ívet követi: előbb rögzíted a tippedet, aztán k�
 3. A Schelling-nézetben keresd meg azt a küszöböt, ahol a rendszer erős elkülönülésbe fordul; vesd össze a két frissítési sorrendet.
 4. A **D35** nézetben hány távoli kapcsolat kell az úthossz felezéséhez?
 5. A **D37**, **D07** és **D28** nézetben vizsgáld meg a koncentrációt a keresletben, az ajánlásokban és a saját kapcsolati hálódban.
-6. Az **N22** notebookban építsd fel a hálózatot szomszédsági táblából, és dokumentáld a frissítési sorrendet és a peremfeltételt.
+6. A **K38** nézetben tippeld meg, hány lépés után ismétlődik a sikló (4). Indítsd el a siklóágyút és az R-pentominót: mitől nő korlátlanul az egyik, és mitől áll be a másik?
+7. A **K39** nézetben hasonlítsd össze a 30-as, 90-es, 110-es és 184-es szabályt egyetlen sejtből és véletlen kezdőállapotból. Melyik Wolfram-osztályba sorolnád őket?
+8. A káoszjátékban becsüld meg a Sierpiński-háromszög dimenzióját dobozszámlálással (elméleti érték: 1,585). Mi történik négyzettel és 0,5-ös aránnyal, és miért?
+9. Az **N22** notebookban építsd fel a hálózatot szomszédsági táblából, és dokumentáld a frissítési sorrendet és a peremfeltételt.
 
 ## Munkafüzet és notebook {.unnumbered}
 
-- **N22.ipynb** – [megnyitás Google Colabban](https://colab.research.google.com/github/ComplexSystemsIntelligence/modellalapu-donteshozas/blob/main/gyakorlat/notebookok/N22.ipynb). A notebook a tárolóból tölti be az adatokat, és az utolsó cellája ellenőrzi a kézikönyv számait.
+- **N22.ipynb** – [megnyitás Google Colabban](https://colab.research.google.com/github/ComplexSystemsIntelligence/modellalapu-donteshozas/blob/main/gyakorlat/notebookok/N22.ipynb). A notebook a kézikönyv számait reprodukálja és ellenőrzi; a végén a fejezet Python-demói következnek, változtatás nélkül.
 
 ## Mintapromptok {.unnumbered}
 
@@ -59,15 +65,20 @@ Egy ágensalapú szimuláció eredményét kaptuk [eredmény]. Sorold fel, milye
 - A beavatkozás hatása mutatókkal kimutatott.
 - Az ágensalapú modell beállításai dokumentáltak.
 - A szimuláció eredménye szemléltetésként, nem bizonyítékként értelmezett.
+- A mintázat leírása megkülönbözteti a szabályt és a belőle kialakuló viselkedést, és megnevezi, mit lehet csak szimulációval megtudni.
 
 ::: {.onell}
 1. Miért lehet két csomópont fokszáma azonos, közöttisége mégis eltérő?
 2. Miért csökkenti néhány távoli kapcsolat drasztikusan az úthosszt?
 3. Mi a Schelling-modell tanulsága?
+4. Mit jelent, hogy az Életjáték univerzális számítógép?
+5. Mekkora a Koch-görbe hasonlósági dimenziója?
 
 ::: {.megoldas}
 1. Mert a közöttiség azt méri, a legrövidebb utak hány százaléka halad át rajtuk; a hídszerepű csomópontokon sok csoportközi út megy át.
 2. Mert egy távoli kapcsolat egyszerre sok csomópontpár útját rövidíti le.
 3. Hogy enyhe egyéni preferenciák is erős rendszerszintű elkülönüléshez vezethetnek; a kimenet nem következik közvetlenül a szándékokból.
+4. Hogy alkalmas kezdőállapottal bármely algoritmus végrehajtható benne; ezért viselkedése általában nem jelezhető előre rövidítéssel, csak szimulációval.
+5. Négy, harmadára kicsinyített másolatból áll, így D = log 4 / log 3 ≈ 1,262.
 :::
 :::

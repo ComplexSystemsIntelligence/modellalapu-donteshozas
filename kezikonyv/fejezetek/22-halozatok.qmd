@@ -3,7 +3,7 @@
 ![](../abrak/gen/terkep-22.svg){width=100%}
 
 ::: {.kartya kartya="F22" title="Honnan keletkeznek az információs szigetek?" demo="h22-halozat#K19"}
-Minden munkatárs csak néhány közeli kollégával egyeztet. Senki sem akar szervezeti silót, mégis elkülönülő információs szigetek alakulnak ki.
+Noémi új munkatársként azt veszi észre, hogy mindenki csak a szomszéd asztalnál ülőkkel egyeztet. Senki sem akar szervezeti silókat, mégis elkülönülő információs szigetek alakultak ki, és a jó ötletek ritkán jutnak át egyikből a másikba.
 
 **A lényeg:** A helyi kapcsolatok egyszerű szabályaiból olyan közös minta is kialakulhat, amelyet senki sem tervezett.
 
@@ -19,11 +19,12 @@ A fejezet végére képes leszel
 - megmagyarázni a kicsi világ jelenséget és a gyenge kapcsolatok szerepét;
 - felismerni a preferenciális kapcsolódás és a koncentráció összefüggését;
 - bemutatni egy olyan rendszermintát (Schelling-modell, sejtautomata), amely nem következik közvetlenül az egyéni szándékokból;
+- az Életjáték, az elemi sejtautomaták és a fraktálok példáján megmutatni, hogyan jönnek létre egyszerű helyi szabályokból komplex, önhasonló mintázatok, és mit jelent ez az előrejelezhetőségre;
 - kapcsolati és tudástérképet készíteni, és ebből hálózati beavatkozást javasolni;
 - megnevezni az aggregáció korlátait és a szimulációs szemléltetés határait.
 :::
 
-A fejezet a gráfok alapfogalmaival kezd, majd a kicsi világ jelenséget és a gyenge kapcsolatokat tárgyalja. A harmadik szakasz a preferenciális kapcsolódást és a hosszú farok modelljét, a negyedik a helyi szabályokból kialakuló mintákat mutatja be. Az ötödik szakasz a kapcsolati és a tudásáramlási térképekkel foglalkozik, az utolsó a hálózati beavatkozásokkal és az aggregáció korlátaival.
+A fejezet a gráfok alapfogalmaival kezd, majd a kicsi világ jelenséget és a gyenge kapcsolatokat tárgyalja. A harmadik szakasz a preferenciális kapcsolódást és a hosszú farok modelljét, a negyedik a helyi szabályokból kialakuló mintákat, az ötödik az Életjátékot, az elemi sejtautomatákat és a fraktálokat mutatja be. A hatodik szakasz a kapcsolati és a tudásáramlási térképekkel foglalkozik, az utolsó a hálózati beavatkozásokkal és az aggregáció korlátaival.
 
 ::: {.eset eset="6" title="CASE06 – Együttműködő szereplők információhálózata"}
 Egy kistérség településeinek vízügyi felelősei, gazdálkodói és civil szervezetei közösen használnak egy víztartályt. Az információ (a vízszint, a tervezett kivételek, a szárazsági előrejelzés) a szereplők közötti kapcsolatokon terjed. A koordinátor azt keresi, hogyan juthat el az információ gyorsan mindenkihez, és hol van a hálózatnak gyenge pontja. A számértékek szemléltetők.
@@ -108,12 +109,187 @@ Thomas Schelling 1971-es modellje az emergencia talán leghíresebb példája [@
 
 ![A Schelling-modell egy 20 × 20-as rácson, 10% üres hellyel és 1/3-os elégedettségi küszöbbel. A hasonló szomszédok aránya 49%-ról 80%-ra nő.](../abrak/gen/f22-schelling.svg){#fig-schelling width=94%}
 
-A **sejtautomaták** még egyszerűbb helyi szabályokból mutatnak bonyolult mintákat. John Conway Életjátékában (*Game of Life*) minden sejt élő vagy halott, és a következő lépésben a nyolc szomszédja alapján él vagy hal; a néhány egyszerű szabályból stabil alakzatok, oszcillátorok és „vándorló” minták jönnek létre [@gardner1970]. Stephen Wolfram egydimenziós sejtautomatái azt mutatták meg, hogy már három szomszéd alapján működő szabályok is a szabályostól a kaotikusig sokféle viselkedést adhatnak [@wolfram2002].
+A **sejtautomaták** még egyszerűbb helyi szabályokból mutatnak bonyolult mintákat: John Conway Életjátékában és Stephen Wolfram egydimenziós automatáiban néhány szomszéd állapota alapján működő szabályok is a szabályostól a kaotikusig sokféle viselkedést adnak [@gardner1970; @wolfram2002]. Ezeket a [-@sec-eletjatek]. szakasz mutatja be részletesen.
 
 A modellek tanulsága a döntéshozó számára: **a helyi szabály és a rendszerszintű kimenet között nem mindig van egyszerű kapcsolat**. Egy szervezetben a helyi, ésszerű döntések (mindenki a hozzá közel állókkal egyeztet) olyan közös mintát hozhatnak létre (silók), amelyet senki sem akart. A beavatkozást ezért a szerkezetre kell irányítani, nem az egyének szándékára.
 
 ::: {.hiba title="A szimuláció szemléltetés, nem empirikus bizonyítás"}
 A Schelling-modell megmutatja, hogy enyhe egyéni preferenciák *elvileg* erős elkülönüléshez vezethetnek. Azt nem bizonyítja, hogy egy konkrét városban vagy szervezetben ez a mechanizmus működik; ehhez empirikus vizsgálat kell. A szimuláció eredménye a részletektől is függ: a frissítés sorrendjétől (egyszerre vagy egymás után lépnek-e a szereplők), a szomszédság definíciójától és a rács széleinek kezelésétől. Ezeket mindig dokumentálni kell.
+:::
+
+## Életjáték, elemi sejtautomaták és fraktálok {#sec-eletjatek}
+
+::: {.kartya kartya="K38" title="Elindult a füzetben!" demo="h22-halozat#K38"}
+Luca informatikus hallgató egy esős vasárnap délután kockás füzetben próbálja ki az Életjáték szabályait, amelyekről előző nap hallott. Öt sejtből álló kis alakzatot rajzol, és lépésről lépésre, ceruzával számolja ki a következő állapotot. A negyedik lépés után meglepődve látja, hogy az alakzat ugyanolyan, mint az elején, csak egy kockával arrébb került: „elindult”. Pedig a szabályok csak a szomszédokat számolják, mozgásról egy szó sincs bennük.
+
+**A lényeg:** Egyszerű, helyi és determinisztikus szabályokból mozgó, növekvő vagy önmagát ismétlő mintázatok emelkedhetnek ki. A rendszerszintű viselkedés nem olvasható ki közvetlenül a szabályokból, gyakran csak szimulációval ismerhető meg.
+
+**Kérdés:** Hány lépés után veszi fel újra a „sikló” az eredeti alakját, és merre mozdul el közben?
+:::
+
+A **sejtautomata** a helyi szabályokból kialakuló mintázatok legtisztább modellje: egy rács minden cellája véges sok állapot egyikében van, és minden lépésben a saját és a szomszédai állapota alapján, mindenhol ugyanazzal a szabállyal frissül. A gondolat Neumann Jánostól ered, aki az 1940-es években önmagukat reprodukáló gépek elméleti modelljeként vezette be [@vonneumann1966]. A legismertebb sejtautomata John Conway 1970-es **Életjátéka** (*Game of Life*): egy négyzetrácson minden sejt élő vagy halott, és a következő lépés a nyolc szomszéd alapján dől el [@gardner1970]:
+
+- egy halott sejt életre kel, ha pontosan három élő szomszédja van;
+- egy élő sejt életben marad, ha két vagy három élő szomszédja van;
+- minden más esetben a sejt meghal, illetve halott marad.
+
+A három szabályból meglepően gazdag világ születik ([-@fig-eletjatek]. ábra). Vannak **csendéletek**, amelyek nem változnak (például a 2 × 2-es blokk), **oszcillátorok**, amelyek periodikusan ismétlődnek (a három sejtből álló villogó), és **siklók**, amelyek négy lépésenként ugyanazt az alakot veszik fel, de közben átlósan egy cellával arrébb kerülnek – ez a kártya kérdésére adott válasz. Bill Gosper még 1970-ben olyan alakzatot talált, amely harminc lépésenként egy új siklót bocsát ki (siklóágyú), így egy véges kezdőállapotból korlátlanul nő a népesség. Az öt sejtből álló **R-pentominó** 1103 lépésen át változik: népessége a 821. lépésben 319 sejttel tetőzik, és csak ezután áll be 116 élő sejtre.
+
+![Az Életjáték két jellegzetes viselkedése. a) A sikló négy lépés után ugyanazt az alakot veszi fel, átlósan egy cellával eltolva. b) Az öt sejtből induló R-pentominó népessége: több mint ezer lépésnyi szabálytalan fejlődés után áll be.](../abrak/gen/f22-eletjatek.svg){#fig-eletjatek width=100%}
+
+Az Életjáték legmélyebb tulajdonsága, hogy **univerzális számítógép**: alkalmas kezdőállapottal bármilyen algoritmus végrehajtható benne [@berlekamp1982]. Ebből az is következik, hogy nincs általános rövidítés a jövőjének előrejelzésére: arra a kérdésre, hogy egy kezdőállapot valaha kihal-e, nem létezik minden esetben működő eljárás, a viselkedést sokszor csak lépésről lépésre szimulálva ismerhetjük meg. Stephen Wolfram ezt a tulajdonságot **számítási visszavezethetetlenségnek** nevezi [@wolfram2002].
+
+Wolfram az **elemi sejtautomatákat** vizsgálta: egy egydimenziós sorban minden cella 0 vagy 1, és a következő állapota a saját és a két szomszédja állapotától függ [@wolfram2002]. A három cella $2^3 = 8$ lehetséges állapotához egy-egy új állapotot rendelve $2^8 = 256$ szabály adódik, amelyeket a nyolc kimenetből képzett bináris szám nevez meg; a 30-as szabály például a 00011110 kimenetsor. Wolfram a szabályokat négy osztályba sorolta [@wolfram1984]. Az első osztályban szinte minden kezdőállapotból egyforma végállapot alakul ki, a másodikban stabil vagy periodikus szerkezetek, a harmadikban kaotikus, véletlenszerűnek látszó mintázat, a negyedikben pedig egymással kölcsönható, helyhez kötött és vándorló szerkezetek: ez a komplexitás a rend és a káosz határán.
+
+A [-@fig-wolfram]. ábra négy jellegzetes szabályt mutat. A 30-as szabály egyetlen sejtből kaotikus mintázatot hoz létre, amelyet véletlenszám-előállításra is használtak. A 90-es szabály egyetlen sejtből a Sierpiński-háromszöget rajzolja: a mintázat önhasonló, és minden $(2^k - 1)$-edik sorában pontosan $2^k$ élő sejt van. A 110-es szabály a negyedik osztályba tartozik; Matthew Cook bebizonyította, hogy az Életjátékhoz hasonlóan univerzális számításra képes [@cook2004]. A 184-es szabály a közúti forgalom legegyszerűbb modellje: minden „autó” akkor lép előre, ha előtte üres a hely, és ha az autók sűrűsége meghaladja a felet, visszafelé haladó torlódási hullámok alakulnak ki. Ennek valószínűségi kiterjesztése, a Nagel–Schreckenberg-modell a látszólag ok nélkül kialakuló dugók klasszikus magyarázata [@nagel1992].
+
+![Négy elemi sejtautomata téridő-ábrája; az idő lefelé halad. A 30-as szabály egyetlen sejtből kaotikus, a 90-es önhasonló (Sierpiński-háromszög) mintázatot hoz létre; a 110-es szabályban véletlen kezdőállapotból kölcsönható, vándorló szerkezetek, a 184-esben visszafelé haladó torlódási hullámok jelennek meg.](../abrak/gen/f22-wolfram.svg){#fig-wolfram width=100%}
+
+Az önhasonló mintázatokat Benoît Mandelbrot nevezte **fraktáloknak** [@mandelbrot1982]. A fraktál részei kicsiben az egészre hasonlítanak, ezért nem jellemezhetők a megszokott egész dimenzióval. Ha egy alakzat $N$ darab, $r$-szeresére kicsinyített másolatából áll, **hasonlósági dimenziója**
+$$
+D = \frac{\log N}{\log (1/r)} .
+$$ {#eq-fraktaldimenzio}
+A Sierpiński-háromszög három, felére kicsinyített másolatból áll, így $D = \log 3/\log 2 \approx 1{,}585$: több, mint egy vonal, de kevesebb, mint egy felület. A dimenzió adatokból **dobozszámlálással** is becsülhető: megszámoljuk, hány $\varepsilon$ oldalú négyzet kell az alakzat lefedéséhez, és kihasználjuk, hogy $N(\varepsilon) \sim \varepsilon^{-D}$. Mandelbrot híres kérdése, hogy milyen hosszú Nagy-Britannia partvonala, éppen erre mutatott rá: a mért hossz a mérőpálca hosszától függ, mert a part minden léptékben újabb öblöket és kiszögelléseket mutat [@mandelbrot1967].
+
+A fraktálok véletlen eljárással is előállíthatók. A **káoszjátékban** egy háromszög csúcsai közül véletlenszerűen választunk egyet, és a jelenlegi pontból félúton lépünk felé; a pontfelhő néhány ezer lépés után a Sierpiński-háromszöget rajzolja ki [@barnsley1988]. A **Mandelbrot-halmaz** azoknak a $c$ komplex számoknak a halmaza, amelyekre a $z \mapsto z^2 + c$ leképezés a nulláról indulva korlátos marad ([-@fig-fraktal]. ábra). A halmaz valós tengelyre eső része a [-@sec-bifurkacio]. szakasz logisztikus leképezésével rokon: a valós tengely mentén ugyanaz a periódus-kettőződési kaszkád jelenik meg, ugyanazokkal a Feigenbaum-arányokkal.
+
+![Fraktálok. a) A káoszjáték 60 000 pontja: véletlen lépésekből szabályos Sierpiński-háromszög. b) Dobozszámlálás: a lefedő négyzetek száma és a négyzetméret logaritmusa között egyenes kapcsolat van, a meredekség (1,61) a fraktáldimenzió becslése (elméleti értéke 1,585). c) A Mandelbrot-halmaz; a színárnyalat azt mutatja, hány lépés után lép ki a pálya a 2 sugarú körből.](../abrak/gen/f22-fraktal.svg){#fig-fraktal width=100%}
+
+A döntéshozó számára három tanulság adódik. Először: egyszerű helyi szabályokból gazdag, előre nehezen látható mintázatok emelkedhetnek ki; ha egy szervezetben vagy egy piacon meglepő minta jelenik meg, nem feltétlenül kell mögötte bonyolult okot vagy tervezőt keresni. Másodszor: egyes rendszerek viselkedését csak szimulációval ismerhetjük meg, ezért az ágensalapú modellek és a szimuláció nem a pontos előrejelzés, hanem a lehetséges kimenetek feltárásának eszközei. Harmadszor: a fraktálszerkezet léptékfüggő mérést jelent; egy fraktálszerű jelenségnél (partvonal, hálózat, erősen ingadozó idősor) a mért mennyiség a felbontástól függ, ezért mindig meg kell adni, milyen léptékben mérünk.
+
+::: {.demo app="h22-halozat" nezet="K38" magassag="1150" title="Próbáld ki: az Életjáték"}
+Előbb tippeld meg, hány lépés után ismétlődik a sikló alakja. Ezután válassz kezdőalakzatot (sikló, villogó, siklóágyú, R-pentominó vagy véletlen), rajzolj saját mintát kattintással, és indítsd el az animációt; a grafikon a népesség alakulását mutatja.
+:::
+
+::: {.demo app="h22-halozat" nezet="K39" magassag="1200" title="Próbáld ki: elemi sejtautomaták és fraktálok"}
+Válassz Wolfram-szabályt, és figyeld, melyik osztályba tartozik; játszd le a káoszjátékot különböző sokszögekkel és lépésarányokkal, és becsüld meg a kirajzolódó alakzat dimenzióját; nagyíts bele a Mandelbrot-halmaz határába.
+:::
+
+::: {.pydemo title="Az Életjáték: sikló és R-pentominó"}
+A szomszédok számát a rács nyolc irányba eltolt másolatainak összege adja (`np.roll`); a rács széle körbeér, ezért elég nagy rácsot választunk, hogy a távolodó siklók ne érjenek vissza.
+
+```python
+import numpy as np
+
+def lepes(G):
+    """Az Életjáték egy lépése (körbeérő szélű rácson)."""
+    N = sum(np.roll(np.roll(G, i, 0), j, 1)
+            for i in (-1, 0, 1) for j in (-1, 0, 1)
+            if (i, j) != (0, 0))
+    return ((N == 3) | ((G == 1) & (N == 2))).astype(np.uint8)
+
+# Sikló: négy lépés után ugyanaz az alakzat, átlósan eltolva
+G = np.zeros((10, 10), np.uint8)
+for r, c in [(0, 1), (1, 2), (2, 0), (2, 1), (2, 2)]:
+    G[r, c] = 1
+H = G.copy()
+for _ in range(4):
+    H = lepes(H)
+print("4 lépés után eltolt sikló:",
+      np.array_equal(H, np.roll(np.roll(G, 1, 0), 1, 1)))
+
+# R-pentominó: öt sejtből több mint ezer lépésnyi fejlődés
+n = 900
+G = np.zeros((n, n), np.uint8)
+for r, c in [(0, 1), (0, 2), (1, 0), (1, 1), (2, 1)]:
+    G[n // 2 + r, n // 2 + c] = 1
+nepesseg = [int(G.sum())]
+for t in range(1200):
+    G = lepes(G)
+    nepesseg.append(int(G.sum()))
+nep = np.array(nepesseg)
+utolso = np.nonzero(np.diff(nep))[0].max() + 1
+print(f"legnagyobb népesség: {nep.max()} "
+      f"a {nep.argmax()}. lépésben")
+print(f"a népesség utoljára a {utolso}. lépésben változik; "
+      f"végső népesség: {nep[-1]}")
+```
+
+A futás eredménye: a sikló négy lépés után eltolva visszatér; az R-pentominó népessége a 821. lépésben 319-cel tetőzik, utoljára az 1103. lépésben változik, a végső népesség 116.
+:::
+
+::: {.pydemo title="Elemi sejtautomaták"}
+A szabály számának bináris jegyei adják meg a nyolc szomszédsági esethez tartozó új állapotot; az eset sorszáma a három cella bináris értéke (bal · 4 + közép · 2 + jobb).
+
+```python
+import numpy as np
+import matplotlib.pyplot as plt
+
+def elemi(szabaly, szelesseg=201, lepesek=100, veletlen=False):
+    """Wolfram-féle elemi sejtautomata téridő-ábrája."""
+    tabla = np.array([(szabaly >> k) & 1 for k in range(8)])
+    if veletlen:
+        x = np.random.default_rng(1).integers(0, 2, szelesseg)
+    else:
+        x = np.zeros(szelesseg, int)
+        x[szelesseg // 2] = 1       # egyetlen élő sejt középen
+    sorok = [x]
+    for _ in range(lepesek - 1):
+        bal, jobb = np.roll(x, 1), np.roll(x, -1)
+        x = tabla[4 * bal + 2 * x + jobb]
+        sorok.append(x)
+    return np.array(sorok)
+
+fig, axs = plt.subplots(1, 4, figsize=(12, 3.2))
+for ax, (sz, vel) in zip(axs, [(30, False), (90, False),
+                               (110, True), (184, True)]):
+    ax.imshow(elemi(sz, veletlen=vel), cmap="Blues",
+              interpolation="nearest")
+    ax.set_title(f"{sz}-es szabály"); ax.axis("off")
+plt.show()
+
+# 90-es szabály: a (2^k - 1)-edik sorban 2^k élő sejt van
+D = elemi(90, szelesseg=257, lepesek=129)
+print([int(D[2**k - 1].sum()) for k in range(8)])
+```
+
+A futás eredménye a négy téridő-ábra és a 90-es szabály sejtszámai: 1, 2, 4, 8, 16, 32, 64, 128.
+:::
+
+::: {.pydemo title="Káoszjáték, dobozszámlálás és Mandelbrot-halmaz"}
+A dobozszámlálásnál a pontokat $\varepsilon$ oldalú négyzetekbe soroljuk, megszámoljuk a nem üres négyzeteket, és a log-log egyenes meredekségéből becsüljük a dimenziót.
+
+```python
+import numpy as np
+import matplotlib.pyplot as plt
+
+# Káoszjáték: véletlen lépésekből szabályos fraktál
+rng = np.random.default_rng(0)
+csucs = np.array([[0, 0], [1, 0], [0.5, np.sqrt(3) / 2]])
+p = np.array([0.3, 0.3])
+pontok = np.empty((60_000, 2))
+for i in range(len(pontok)):
+    p = (p + csucs[rng.integers(3)]) / 2   # félúton egy csúcshoz
+    pontok[i] = p
+
+# Dobozszámlálás: N(eps) ~ eps^(-D)
+meretek = np.array([1/8, 1/16, 1/32, 1/64, 1/128])
+db = [len(np.unique(np.floor(pontok[100:] / e), axis=0))
+      for e in meretek]
+D = -np.polyfit(np.log(meretek), np.log(db), 1)[0]
+print(f"dobozszámlálással becsült dimenzió: {D:.3f} "
+      f"(elmélet: log 3 / log 2 = {np.log(3) / np.log(2):.3f})")
+
+# Mandelbrot-halmaz: c, amelyre z -> z^2 + c korlátos marad
+x, y = np.meshgrid(np.linspace(-2.2, 0.8, 600),
+                   np.linspace(-1.3, 1.3, 520))
+c = x + 1j * y
+z = np.zeros_like(c)
+lepes = np.zeros(c.shape, int)
+for k in range(80):
+    belul = np.abs(z) <= 2
+    z[belul] = z[belul] ** 2 + c[belul]
+    lepes[belul] += 1
+
+fig, (a1, a2) = plt.subplots(1, 2, figsize=(10, 4.2))
+a1.scatter(*pontok[100:].T, s=0.1, color="navy")
+a1.set_aspect("equal"); a1.axis("off")
+a2.imshow(lepes, cmap="Blues_r", extent=(-2.2, 0.8, -1.3, 1.3))
+a2.set_xlabel("Re c"); a2.set_ylabel("Im c")
+plt.show()
+```
+
+A futás eredménye: a dobozszámlálással becsült dimenzió 1,610, az elméleti érték 1,585; mellette a két ábra.
 :::
 
 ## Kapcsolati térkép és tudásáramlás {#sec-kapcsolati-terkep}
@@ -167,6 +343,7 @@ A Döntési műhely 22. műhelye két külön előbeállítást kínál. A Schel
 - Néhány távoli kapcsolat egy helyi hálózatban drámaian csökkenti az átlagos úthosszt (kicsi világ); a gyenge kapcsolatok az új információ forrásai.
 - A preferenciális kapcsolódás koncentrált fokszám-eloszlást ad; a hosszú farok a sok kis tétel együttes jelentőségére figyelmeztet, ha az elérésük olcsó.
 - A Schelling-modell és a sejtautomaták szerint a helyi szabályokból olyan rendszerszintű minta is kialakulhat, amelyet senki sem akart; a szimuláció szemléltetés, nem empirikus bizonyítás.
+- Az Életjáték és a 110-es elemi szabály univerzális számításra képes, ezért viselkedésük általában csak szimulációval ismerhető meg. A fraktálok önhasonlók, nem egész dimenziójúak, és rajtuk a mért mennyiség a mérés léptékétől függ.
 - A családfa és a kapcsolati célábra a személyes hálózat koncentrációját és beszűkülését teszi láthatóvá.
 - A hálózati beavatkozás a szerkezetre irányul: hidak építése, a hidak tehermentesítése vagy a helyi szabály megváltoztatása; az átlagos mutatók elrejthetik a szerkezet lényegét.
 :::
@@ -177,6 +354,9 @@ A Döntési műhely 22. műhelye két külön előbeállítást kínál. A Schel
 3. A hosszú farok és a Pareto-elv ugyanannak az eloszlásnak két nézőpontja. Mitől függ, melyik fontosabb egy döntésben?
 4. A Schelling-modellben mindenki csak a szomszédai harmadának hasonlóságát kívánja, a végeredmény mégis 80%. Mit tanít ez az egyéni szándékok és a rendszerszintű kimenet kapcsolatáról?
 5. Két hálózat átlagos fokszáma azonos. Következik-e ebből, hogy az információ ugyanolyan gyorsan terjed bennük?
+6. Az Életjátékban egy halott sejtnek három élő szomszédja van, egy élő sejtnek négy. Mi lesz velük a következő lépésben?
+7. Egy alakzat négy, harmadára kicsinyített másolatából áll (Koch-görbe). Mekkora a hasonlósági dimenziója?
+8. Miért nem lehet az Életjáték minden kezdőállapotáról szimuláció nélkül megmondani, hogy kihal-e?
 
 ::: {.megoldas}
 1. A fokszám a közvetlen kapcsolatok száma; a közöttiség azt méri, a legrövidebb utak mekkora része halad át a csomóponton, vagyis a közvetítő szerepet.
@@ -184,6 +364,9 @@ A Döntési műhely 22. műhelye két külön előbeállítást kínál. A Schel
 3. A kis tételek elérésének költségétől: ha minden tétel kezelése jelentős fix költséggel jár, a fej a fontosabb; ha a kezelés szinte ingyenes, a farok együttes értéke jelentős lehet.
 4. Hogy a rendszerszintű kimenet nem következik közvetlenül az egyéni szándékokból: enyhe egyéni preferenciák a kölcsönhatások révén erős közös mintát hozhatnak létre. A beavatkozást ezért a szerkezetre és a szabályokra kell irányítani.
 5. Nem. Az átlagos fokszám elrejti a szerkezetet: az egyik hálózat lehet összefüggő és kicsi világ jellegű, a másik két, egymástól elszigetelt részre eshet.
+6. A halott sejt életre kel (pontosan három élő szomszéd), az élő sejt meghal (négy szomszéd: túlnépesedés).
+7. $D = \log 4/\log 3 \approx 1{,}262$.
+8. Mert az Életjáték univerzális számítógép: a kihalás kérdése a megállási problémával rokon, ezért nincs olyan általános eljárás, amely minden kezdőállapotra véges idő alatt helyes választ adna.
 :::
 :::
 
@@ -193,8 +376,11 @@ A Döntési műhely 22. műhelye két külön előbeállítást kínál. A Schel
 - Granovetter, M. S. (1973): The strength of weak ties [@granovetter1973].
 - Barabási, A.-L., Albert, R. (1999) – a preferenciális kapcsolódás [@barabasi1999].
 - Schelling, T. C. (1971): Dynamic models of segregation [@schelling1971].
+- Gardner, M. (1970); Berlekamp, E. R., Conway, J. H., Guy, R. K. (1982) – az Életjáték és univerzalitása [@gardner1970; @berlekamp1982].
+- Wolfram, S. (1984; 2002); Cook, M. (2004) – az elemi sejtautomaták osztályai és a 110-es szabály univerzalitása [@wolfram1984; @wolfram2002; @cook2004].
+- Mandelbrot, B. B. (1982): *The Fractal Geometry of Nature*; Barnsley, M. (1988): *Fractals Everywhere* – fraktálok és fraktáldimenzió [@mandelbrot1982; @barnsley1988].
 :::
 
 ::: {.labor}
-A Döntési műhely 22. műhelyében a hálózati alkalmazással (H22) a központisági mértékeket, a kicsi világot, a hosszú farkat, a Schelling-modellt és a sejtautomatákat próbálhatod ki, és egy új kapcsolatot javasolhatsz a CASE06 hálózatába. Az N22 notebook a hálózatot a szomszédsági táblából építi fel, és dokumentálja a frissítés sorrendjét és a peremfeltételt.
+A Döntési műhely 22. műhelyében a hálózati alkalmazással (H22) a központisági mértékeket, a kicsi világot, a hosszú farkat, a Schelling-modellt, az Életjátékot, az elemi sejtautomatákat és a fraktálokat próbálhatod ki, és egy új kapcsolatot javasolhatsz a CASE06 hálózatába. Az N22 notebook a hálózatot a szomszédsági táblából építi fel, és dokumentálja a frissítés sorrendjét és a peremfeltételt.
 :::

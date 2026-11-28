@@ -3,27 +3,29 @@
 ![](../abrak/gen/terkep-19.svg){width=100%}
 
 ::: {.kartya kartya="F19" title="Miért nő vissza a már ledolgozott hátralék?" demo="h19-keszlet#K16"}
-A hátralék csökkentésére egy hétre növelik a kapacitást. A látványos javulás után a sor újra nőni kezd, mert a beérkező igény változatlan marad.
+Vera csapata egy hétre mindenki segítségét kéri, hogy ledolgozzák a felgyűlt kérelmeket. A hét végén büszkén nézik a látványosan rövid sort, pár héttel később azonban a hátralék újra nőni kezd, mert a beérkező igény nem változott. Vera nem érti, hová lett a sok munka eredménye.
 
 **A lényeg:** A készletet a beérkezés és a teljesítés folyamatos különbsége alakítja az időben.
 
 **Kérdés:** Milyen tartós változtatás tartaná alacsonyan a hátralékot a pluszhét után is?
 :::
 
-Sok döntés következménye nem egy pillanatban, hanem időben bontakozik ki. Egy kapacitásbővítés hetek alatt hat, egy beruházás évek alatt térül meg, egy szolgáltatás felhasználói köre fokozatosan nő, és egy idő után telítődik. Az ilyen helyzetekben a döntés értékét az határozza meg, hogyan alakul a rendszer állapota több időlépésen keresztül. Ez a fejezet a dinamikus gondolkodás alapjait mutatja be: a készleteket és az áramokat, a növekedés típusait, a késleltetéseket és a visszacsatolásokat, végül az egyensúly és a stabilitás fogalmát [@sterman2000; @meadows2008].
+Sok döntés következménye nem egy pillanatban, hanem időben bontakozik ki. Egy kapacitásbővítés hetek alatt hat, egy beruházás évek alatt térül meg, egy szolgáltatás felhasználói köre fokozatosan nő, és egy idő után telítődik. Az ilyen helyzetekben a döntés értékét az határozza meg, hogyan alakul a rendszer állapota több időlépésen keresztül. Ez a fejezet a dinamikus gondolkodás alapjait mutatja be: a készleteket és az áramokat, a készletezés klasszikus modelljeit, a növekedés típusait, a késleltetéseket és a visszacsatolásokat, az állapottér-modellt és a stabilitás pontos fogalmát, végül azt, hogyan vezethet egy egészen egyszerű szabály bifurkációhoz és kaotikus viselkedéshez [@sterman2000; @meadows2008; @strogatz2015].
 
 ::: {.cel}
 A fejezet végére képes leszel
 
 - felírni egy készletmérleget, és elkülöníteni a készletet és az áramot mértékegységük alapján;
+- kiszámítani a gazdaságos tételnagyságot, a biztonsági készletet és az újságárus-modell optimális rendelési mennyiségét;
 - összevetni az összeadódó (lineáris) és a kamatos (exponenciális) növekedést, és felismerni az erőforráskorlát szerepét;
 - felismerni a késleltetés és a visszacsatolási hurkok hatását egy beavatkozásra;
-- különbséget tenni az egyensúly és a stabil állapot között;
+- felírni egy egyszerű állapottér-modellt differencia- és differenciálegyenlettel;
+- definiálni az egyensúlyt és a stabilitást, és a sajátértékek alapján eldönteni egy lineáris rendszer stabilitását;
 - megmagyarázni a Ljapunov-gondolat lényegét és a konvergencia feltételeit;
-- egy egyszerű diszkrét időlépéses modellel indokolni egy stabilizáló beavatkozást.
+- a logisztikus leképezésen bemutatni a bifurkációt és a kaotikus viselkedést, és értelmezni a Ljapunov-exponenst.
 :::
 
-A fejezet a készletek és az áramok fogalmával kezd, és a CASE04 hátralékán mutatja be. Ezután a növekedés két alaptípusát, majd a késleltetést és a visszacsatolást tárgyalja. A negyedik szakasz az egyensúlyt és a stabilitást, az ötödik a Ljapunov-gondolatot, az utolsó a növekedési modelleket és az erőforráskorlátot.
+A fejezet a készletek és az áramok fogalmával kezd, és a CASE04 hátralékán mutatja be, majd a készletezés klasszikus modelljeivel (gazdaságos tételnagyság, biztonsági készlet, újságárus-modell) folytatja. Ezután a növekedés két alaptípusát, a késleltetést és a visszacsatolást tárgyalja. A következő rész az állapottér-modellt, az egyensúly és a stabilitás pontos fogalmát, valamint a Ljapunov-gondolatot mutatja be. Az utolsó két szakasz a telítődő növekedés modelljeivel (logisztikus és Solow-modell) foglalkozik, és megmutatja, hogyan vezet ugyanaz az egyszerű egyenlet bifurkációhoz és káoszhoz.
 
 ## Készlet, áram és mértékegység {#sec-keszlet-aram}
 
@@ -59,11 +61,123 @@ A tanulság a nyitókártya kérdésére felel: a hátralékot nem egyszeri akci
 Előbb tippeld meg, hol lesz a hátralék a huszadik héten egyszeri pluszhét után. Ezután változtasd a beérkezést, a kapacitást, a beavatkozás formáját és a késleltetést. Az alkalmazás kirajzolja az időpályát, és jelzi, ha a rendszer nem éri el a stabil állapotot.
 :::
 
+## Készletezési modellek: mennyit és mikor rendeljünk? {#sec-keszletezes}
+
+::: {.kartya kartya="K31" title="Hány kiló kávét rendeljen egyszerre Lili?" demo="h19-keszlet#K31"}
+Lili tavaly nyitotta meg kis kávézóját Veszprém belvárosában. A babot egy pörkölőtől rendeli: minden szállítás 20 ezer forintba kerül fuvarral és ügyintézéssel együtt. A raktáron álló kávé viszont pénzt köt le, és lassan veszít a frissességéből; ezt Lili kilogrammonként évi 4000 forintra becsüli. Egy év alatt nagyjából 1000 kilogramm fogy. Ha ritkán rendel, sok kávé áll a polcon; ha gyakran, a szállítási díj emészti fel a hasznot.
+
+**A lényeg:** A rendelési és a tartási költség a tételnagysággal ellentétes irányba mozdul. A kettő összege egy jól meghatározott tételnagyságnál a legkisebb, és a minimum körül meglepően lapos.
+
+**Kérdés:** Hány kilogrammot rendeljen Lili egyszerre, és nagyjából hányszor egy évben?
+:::
+
+A készlet puffer a beszerzés és a felhasználás között: azért tartunk raktáron alapanyagot, alkatrészt vagy árut, mert a beszerzés és a felhasználás ritmusa eltér, és mert a jövőbeli igény bizonytalan. A készletezési modellek két kérdésre felelnek: *mennyit* rendeljünk egyszerre, és *mikor* adjuk le a rendelést [@silver2017]. Az első kérdésre adott klasszikus válasz Ford W. Harris 1913-as cikkéből származik, amely egy gyár alkatrészgyártási tételeinek gazdaságos nagyságát vizsgálta [@harris1913].
+
+::: {.fogalom title="Gazdaságos tételnagyság (EOQ)"}
+Legyen az éves igény $D$ egyenletes és ismert, egy rendelés (vagy gyártási beállítás) fix költsége $S$, egy egység egyévi tartási költsége $h$, és érkezzen meg a rendelt tétel azonnal. $Q$ tételnagyságnál az átlagos készlet $Q/2$, az éves rendelésszám $D/Q$, az éves költség tehát
+$$
+K(Q) = \frac{D}{Q}\,S + \frac{Q}{2}\,h , \qquad Q^* = \sqrt{\frac{2DS}{h}} .
+$$ {#eq-eoq}
+Az optimális $Q^*$ tételnagyságnál a rendelési és a tartási költség éppen egyenlő.
+:::
+
+Lili kávézójában $Q^* = \sqrt{2\cdot1000\cdot20\,000/4000} = 100$ kg, vagyis évente tízszer érdemes rendelnie. Az éves költség 400 ezer forint, fele szállítás, fele tartás ([-@fig-keszletezes]. ábra, jobb oldal). A költséggörbe a minimum körül lapos: ha Lili kényelmi okból havonta rendel (kb. 83 kg-ot), mindössze 1,7%-kal fizet többet, 150 kg-os tételeknél 8,3%-kal; heti rendelésnél (kb. 19 kg) viszont 2,7-szer annyit. A képlet tehát nem a tizedesjegyek miatt hasznos, hanem mert megmutatja, melyik irányban és mennyire tér el a jelenlegi gyakorlat az észszerűtől. A gyökös összefüggésnek van egy kevésbé nyilvánvaló következménye is: ha az igény megnégyszereződik, a tételnagyság csak kétszeresére nő, vagyis a nagy forgalmú tételeket arányosan gyakrabban érdemes rendelni.
+
+![A készletezés két alapkérdése Lili kávézójának adataival. a) Átlagos igény mellett a készlet fűrészfog alakban fogy; a rendelést az újrarendelési pontnál kell leadni, hogy az átfutási idő alatt se fogyjon ki a raktár. b) Az éves rendelési és tartási költség összege 100 kg-nál a legkisebb, és a minimum körül lapos.](../abrak/gen/f19-keszletezes.svg){#fig-keszletezes width=100%}
+
+### Biztonsági készlet és újrarendelési pont {#sec-biztonsagi-keszlet}
+
+A gazdaságos tételnagyság azt mondja meg, mennyit rendeljünk, de azt nem, mikor. Ha a rendelés beérkezéséig $L$ idő telik el (ez az *átfutási idő*), a rendelést akkor kell leadni, amikor a készlet már csak az átfutási idő alatti igényre elég. Bizonytalan igénynél ehhez **biztonsági készlet** is kell, amely a vártnál nagyobb igényt fedezi. Ha az időegységenkénti igény átlaga $d$, szórása $\sigma_d$, és az egymást követő időszakok igénye független, az **újrarendelési pont**
+$$
+R = d\,L + z\,\sigma_d \sqrt{L} ,
+$$ {#eq-ujrarendelesi-pont}
+ahol $z$ a kívánt **ciklus-kiszolgálási szinthez** (annak esélyéhez, hogy egy rendelési ciklusban nem fogy ki a készlet) tartozó standard normális kvantilis [@silver2017]. Lilinél a heti igény átlagosan 20 kg, szórása 5 kg, a pörkölő egy hét alatt szállít. 95%-os kiszolgálási szinthez $z = 1{,}645$, a biztonsági készlet 8,2 kg, az újrarendelési pont 28,2 kg ([-@fig-keszletezes]. ábra, bal oldal). 90%-hoz 6,4 kg, 99%-hoz már 11,6 kg biztonsági készlet kell: az utolsó néhány százalékpontnyi biztonság egyre drágább. Évi tíz rendelési ciklus mellett a 95%-os szint azt jelenti, hogy átlagosan kétévente egyszer fogy ki a kávé egy szállítás előtt.
+
+Ha az átfutási idő is bizonytalan, vagy a készletet csak rögzített időközönként ellenőrzik, a képlet bonyolultabb, de a gondolat ugyanaz. A bizonytalan igényű készletezés matematikai elméletét Kenneth Arrow, Theodore Harris és Jacob Marschak 1951-es cikke alapozta meg; ebből a hagyományból erednek a gyakorlatban elterjedt „ha a készlet $s$ alá esik, töltsd fel $S$-ig” típusú szabályok [@arrow1951opt; @silver2017].
+
+### Egyszeri rendelés romlandó termékből: az újságárus-modell {#sec-ujsagarus}
+
+::: {.kartya kartya="K32" title="Hány csokrot rendeljen Kinga anyák napjára?" demo="h19-keszlet#K32"}
+Kinga virágboltjában az anyák napja az év legforgalmasabb hétvégéje. A csokrokat két héttel korábban kell megrendelnie a nagykereskedőtől, darabját 4000 forintért; ő 10 000 forintért adja el őket. Ami vasárnap estére megmarad, azt hétfőn 1000 forintért viszik el. Tavaly 140 csokor fogyott, tavalyelőtt 105; idénre nagyjából 120-at vár, de ebben maga sem biztos.
+
+**A lényeg:** Ha a hiány és a maradék költsége nem egyforma, nem a várható igényt érdemes rendelni. Az optimális mennyiséget az elmaradt haszon és a maradék vesztesége közötti arány határozza meg.
+
+**Kérdés:** Kevesebbet, pontosan 120-at vagy többet rendeljen Kinga a várható igénynél?
+:::
+
+Az **újságárus-modell** (*newsvendor model*) egyszeri beszerzést ír le, amikor a termék a szezon végén elveszíti értékének nagy részét: napilap, friss pékáru, szezonális áru, egy rendezvényre rendelt étel [@arrow1951opt; @silver2017]. Kétféle hiba lehetséges. Ha keveset rendelünk, minden hiányzó darabon elveszítjük a hasznot, $c_u = p - c$ forintot (eladási ár mínusz beszerzési ár). Ha sokat, minden megmaradt darabon $c_o = c - v$ forintot veszítünk (beszerzési ár mínusz maradványérték). A várható nyereséget az a $Q^*$ maximalizálja, amelynél annak esélye, hogy az igény nem haladja meg $Q^*$-ot, éppen a **kritikus hányados**:
+$$
+P(D \le Q^*) = \frac{c_u}{c_u + c_o} = \frac{p - c}{p - v} .
+$$ {#eq-ujsagarus}
+
+Kingánál $c_u = 6000$ és $c_o = 3000$ forint, a kritikus hányados $6000/9000 = 0{,}667$. Ha az igény 120 várható értékű, 30 szórású normális eloszlással írható le, $Q^* = 120 + 0{,}43\cdot30 \approx 133$ csokor. A várható nyereség így kb. 622 ezer forint, szemben a 120 csokornál várható 612 és a 100 csokornál várható 559 ezer forinttal. A különbség nem óriási, de a gondolat általános: mivel egy elmaradt eladás kétszer annyiba kerül, mint egy megmaradt csokor, Kingának a várható igénynél többet érdemes rendelnie, és el kell fogadnia, hogy a legtöbb évben marad néhány csokra (az összes csak kb. egyharmad eséllyel fogy el). Ha a maradékot nem tudná értékesíteni ($v = 0$), a kritikus hányados 0,6 lenne, és kb. 128 csokor volna az optimum.
+
+::: {.hiba title="Az átlagra tervezés csapdája"}
+Ha a bizonytalan igény helyére a várható értékét írjuk, és arra optimalizálunk, a terv szisztematikusan téved. A várható igényre méretezett készlet a ciklusok nagyjából felében kifogy, és egy nemlineáris költségfüggvény várható értéke általában nem egyenlő a várható igénynél számolt költséggel. Sam Savage ezt az *átlagok hibájának* nevezi [@savage2009]. A helyes kérdés nem az, hogy mennyi lesz az igény, hanem az, hogy mennyibe kerül, ha többet vagy kevesebbet rendeltünk, és ennek mekkora az esélye.
+:::
+
+::: {.demo app="h19-keszlet" nezet="K31" magassag="1150" title="Próbáld ki: rendelési politika és biztonsági készlet"}
+Előbb tippeld meg Lili gazdaságos tételnagyságát. Ezután változtasd a tételnagyságot, az újrarendelési pontot, az átfutási időt és az igény szórását: az alkalmazás egy év heti készletpályáját szimulálja, megszámolja a kifogyásokat, és összeveti a költséget a képlet szerinti optimummal.
+:::
+
+::: {.demo app="h19-keszlet" nezet="K32" magassag="1000" title="Próbáld ki: az újságárus-modell"}
+Előbb tippeld meg, hány csokrot érdemes rendelni. Ezután változtasd az árakat, a maradványértéket és az igény bizonytalanságát, és figyeld, hogyan mozdul el a várható nyereség maximuma a várható igényhez képest.
+:::
+
+::: {.pydemo title="Gazdaságos tételnagyság, biztonsági készlet és újságárus-modell"}
+A biztonsági készlethez és a kritikus hányadoshoz a standard normális eloszlás kvantilisfüggvénye (`norm.ppf`) kell; a várható nyereséget szimulációval ellenőrizzük.
+
+```python
+import numpy as np
+from scipy.stats import norm
+
+# Lili kávézója: éves igény, rendelési és tartási költség
+D, S, h = 1000.0, 20000.0, 4000.0   # kg/év, Ft/rendelés, Ft/kg/év
+
+def eves_koltseg(Q):
+    """Rendelési és tartási költség (Ft/év) Q tételnagyságnál."""
+    return D / Q * S + Q / 2 * h
+
+Q_opt = np.sqrt(2 * D * S / h)       # Harris képlete
+print(f"Q* = {Q_opt:.0f} kg, évi {D / Q_opt:.0f} rendelés, "
+      f"{eves_koltseg(Q_opt):,.0f} Ft/év")
+for Q in [50, 83.3, 150, 200]:
+    tobblet = eves_koltseg(Q) / eves_koltseg(Q_opt) - 1
+    print(f"Q = {Q:5.1f} kg: +{tobblet:.1%} költség")
+
+# Újrarendelési pont bizonytalan heti igénynél
+d, sd = 20.0, 5.0       # heti igény átlaga és szórása (kg)
+L = 1.0                 # átfutási idő (hét)
+for szint in [0.90, 0.95, 0.99]:
+    bk = norm.ppf(szint) * sd * np.sqrt(L)   # biztonsági készlet
+    print(f"{szint:.0%}: biztonsági készlet {bk:.1f} kg, "
+          f"újrarendelési pont {d * L + bk:.1f} kg")
+
+# Újságárus-modell: Kinga anyák napi csokrai
+ar, beszer, marad = 10000, 4000, 1000    # Ft/csokor
+mu, sigma = 120, 30                      # várható igény, szórás
+kritikus = (ar - beszer) / (ar - marad)
+Q_uj = mu + sigma * norm.ppf(kritikus)
+print(f"kritikus hányados {kritikus:.3f}, "
+      f"rendelés {Q_uj:.0f} csokor")
+
+rng = np.random.default_rng(1)
+igeny = rng.normal(mu, sigma, 200_000).clip(0).round()
+for Q in [100, 120, round(Q_uj), 150]:
+    eladott = np.minimum(igeny, Q)
+    nyereseg = ar * eladott + marad * (Q - eladott) - beszer * Q
+    print(f"Q = {Q}: várható nyereség {nyereseg.mean():,.0f} Ft, "
+          f"elfogy {np.mean(igeny >= Q):.0%} eséllyel")
+```
+
+A futás eredménye: $Q^* = 100$ kg, évi 10 rendelés, 400 000 Ft/év; havi rendelésnél +1,7%, 50 kg-nál +25%. A biztonsági készlet 6,4, 8,2, illetve 11,6 kg. A kritikus hányados 0,667, az optimális rendelés 133 csokor, kb. 622 ezer forint várható nyereséggel; az összes csokor 34% eséllyel fogy el.
+:::
+
 ## Összeadódó és kamatos változás {#sec-novekedes-tipusai}
 
 A növekedésnek két alaptípusa van ([-@fig-novekedes]. ábra). Az **összeadódó** (lineáris) növekedésnél minden időszakban ugyanannyi adódik hozzá a készlethez: $x(t+1) = x(t) + a$. A **kamatos** (exponenciális) növekedésnél a hozzáadott mennyiség a készlettel arányos: $x(t+1) = (1+r)\,x(t)$, így $x(t) = x(0)\,(1+r)^t$. Az exponenciális növekedés kezdetben lassúnak tűnik, aztán egyre gyorsul: 10%-os időszakonkénti növekedésnél a készlet nagyjából hét időszak alatt megduplázódik ($\ln 2/\ln 1{,}1 \approx 7{,}3$), harminc időszak alatt pedig tizenhétszeresére nő.
 
-Az exponenciális növekedés a **pozitív visszacsatolás** jele: minél nagyobb a készlet, annál gyorsabban nő. A valóságban ez soha nem tart örökké, mert előbb-utóbb egy erőforrás korlátozza. Erről szól a fejezet utolsó szakasza.
+Az exponenciális növekedés a **pozitív visszacsatolás** jele: minél nagyobb a készlet, annál gyorsabban nő. A valóságban ez soha nem tart örökké, mert előbb-utóbb egy erőforrás korlátozza. Erről szól a fejezet két utolsó szakasza.
 
 ![Összeadódó, kamatos és logisztikus növekedés. A kamatos növekedés eleinte lassabb az összeadódónál, aztán gyorsan túllépi; a logisztikus növekedés egy kapacitáskorlát felé telítődik.](../abrak/gen/f19-novekedes.svg){#fig-novekedes width=88%}
 
@@ -75,7 +189,39 @@ A **késleltetés** a beavatkozás és a hatása között eltelt idő. A késlel
 
 ### Torlódás és a kihasználtság nemlinearitása {#sec-torlodas}
 
-Egy kiszolgáló rendszerben a várakozás a kihasználtsággal nem lineárisan, hanem egyre meredekebben nő. A legegyszerűbb sorbanállási modellben (egy kiszolgáló, véletlenszerű érkezés és kiszolgálási idő) az átlagos rendszerben töltött idő $W = 1/(\mu - \lambda)$, ahol $\lambda$ az érkezési, $\mu$ a kiszolgálási ráta. Ha a kihasználtság $\rho = \lambda/\mu$ 80%-ról 90%-ra nő, a várakozás megduplázódik; 95%-nál megnégyszereződik. A **Little-törvény** szerint egy stabil rendszerben a rendszerben lévők átlagos száma $L = \lambda W$, ami az érkezési rátát és a várakozási időt köti össze, a részletes eloszlásoktól függetlenül [@little1961]. Ezért kis többletkapacitás egy közel teljesen kihasznált rendszerben aránytalanul sokat javít, ahogy a [-@sec-tobb-nezopont]. szakasz kapacitásbővítési példája is mutatta.
+Egy kiszolgáló rendszerben a várakozás a kihasználtsággal nem lineárisan, hanem egyre meredekebben nő. A legegyszerűbb sorbanállási modellben az átlagos rendszerben töltött idő $W = 1/(\mu - \lambda)$, ahol $\lambda$ az érkezési, $\mu$ a kiszolgálási ráta; ha a kihasználtság $\rho = \lambda/\mu$ 80%-ról 90%-ra nő, a várakozás megduplázódik, 95%-nál megnégyszereződik. Ezért kis többletkapacitás egy közel teljesen kihasznált rendszerben aránytalanul sokat javít, ahogy az [-@sec-tobb-nezopont]. szakasz kapacitásbővítési példája is mutatta. A várakozási sorok modelljeit, a Little-törvényt és a közös sor előnyét a [-@sec-varakozasi-sorok]. szakasz tárgyalja részletesen.
+
+## Állapottér: differencia- és differenciálegyenletek {#sec-allapotter}
+
+::: {.kartya kartya="K33" title="Miért hullámzik egyre jobban a hátralék?" demo="h19-keszlet#K33"}
+Orsi két hónapja vezeti a hallgatói szolgáltatási irodát. Hétfő reggelente megnézi a hátralékot, és ennek alapján kér több vagy kevesebb kisegítőt a következő hétre. Az első hetekben türelmes volt, két hét alatt akarta ledolgozni a többletet, és a hátralék szépen beállt. Egy rossz hónap után aztán elhatározta, hogy mostantól egy héten belül eltünteti. Azóta a hátralék egyre nagyobb kilengésekkel hullámzik, pedig Orsi minden héten pontosan azt teszi, ami akkor észszerűnek látszik.
+
+**A lényeg:** A rendszer viselkedését nemcsak az egyes döntések, hanem a döntési szabály és az állapotok összekapcsolódása határozza meg. Egy túl erős, késleltetéssel ható szabály a jó szándékú beavatkozást is instabillá teheti.
+
+**Kérdés:** Mi történik a hátralékkal, ha Orsi egy hétnél rövidebb idő alatt akarja ledolgozni a többletet?
+:::
+
+Az eddigi modellekben egyetlen készlet változott. A legtöbb rendszert azonban több, egymásra ható mennyiség írja le: a hátralék és a kapacitás, a raktárkészlet és a beszállítónál lévő rendelésállomány, a tőke és a foglalkoztatás. Az **állapot** azoknak a mennyiségeknek az összessége, amelyek ismeretében – a jövőbeli bemenetekkel együtt – a rendszer további viselkedése meghatározható; a múlt minden más részlete ebben az értelemben fölösleges. Ugyanez a gondolat áll a [-@sec-allapotvaltasok]. fejezet Markov-feltevése mögött is, ott diszkrét állapotokra és véletlen átmenetekre alkalmazva [@luenberger1979; @astrom2021].
+
+::: {.fogalom title="Állapottér-modell"}
+Az **állapottér-modell** az $x(t)$ állapotvektor időbeli változását írja le az $u(t)$ bemenetek (beavatkozások, külső hatások) függvényében. Diszkrét időben **differenciaegyenlettel** a következő állapotot, folytonos időben **differenciálegyenlettel** a változás ütemét adjuk meg:
+$$
+x(t+1) = f\bigl(x(t), u(t)\bigr), \qquad \dot x(t) = \frac{\mathrm{d}x}{\mathrm{d}t} = F\bigl(x(t), u(t)\bigr) .
+$$ {#eq-allapotter}
+A megfigyelt kimenet az állapot függvénye: $y(t) = g\bigl(x(t)\bigr)$. Lineáris esetben $x(t+1) = A\,x(t) + B\,u(t)$, illetve $\dot x = A\,x + B\,u$.
+:::
+
+A [-@fig-allapotter]. ábra a szerkezetet mutatja. Az állapotfrissítés a jelenlegi állapotból és a bemenetből számolja a következőt; a döntéshozó a megfigyelt kimenet alapján avatkozik be, és ez a visszacsatolás zárja a hurkot. A [-@sec-keszlet-aram]. szakasz készletmérlege ([-@eq-keszletmerleg]) egyállapotú differenciaegyenlet volt; a következő példa két állapotot kapcsol össze.
+
+![Az állapottér-modell szerkezete. Az állapot a rendszer „emlékezete”: belőle és a bemenetből számolható a következő állapot. A döntési szabály a megfigyelt kimenet alapján avatkozik be, és ezzel visszacsatolási hurkot zár.](../abrak/gen/f19-allapotter.svg){#fig-allapotter width=100%}
+
+Írjuk le a CASE04 irodáját két állapottal: $x_1$ a hátralék eltérése a célszinttől (ügy), $x_2$ a kapacitás eltérése a beérkezéstől, vagyis a többletkapacitás (ügy/hét). A hátralék eltérése annyival csökken, amennyi a többletkapacitás. A vezető hetente a kapacitást annak a szintnek az irányába igazítja, amely a többlethátralékot $\tau$ hét alatt ledolgozná, és a hiányzó rész $\alpha$-szorosát pótolja:
+$$
+x_1(t+1) = x_1(t) - x_2(t), \qquad x_2(t+1) = x_2(t) + \alpha\Bigl(\frac{x_1(t)}{\tau} - x_2(t)\Bigr),
+$$ {#eq-hatralek-allapot}
+vagyis $x(t+1) = A\,x(t)$ az $A = \begin{pmatrix} 1 & -1 \\ \alpha/\tau & 1-\alpha \end{pmatrix}$ mátrixszal. A célállapot $x^* = (0, 0)$: nincs többlethátralék és nincs többletkapacitás.
+
+A folytonos és a diszkrét modell kapcsolata egyszerű. Ha a $\dot x = F(x)$ differenciálegyenletet $\Delta t$ lépésközzel közelítjük, az **Euler-módszer** az $x(t+\Delta t) \approx x(t) + \Delta t\,F\bigl(x(t)\bigr)$ differenciaegyenletet adja. A fenti modell éppen a $\dot x_1 = -x_2$, $\dot x_2 = \alpha(x_1/\tau - x_2)$ folytonos rendszer egyhetes lépésközű változata, és itt a lépésköz a döntési ritmus: Orsi hetente egyszer nézi meg a hátralékot, és ekkor módosít. A következő szakaszból kiderül, hogy ez a látszólag technikai részlet a stabilitás szempontjából döntő.
 
 ## Egyensúly és stabilitás {#sec-egyensuly}
 
@@ -85,7 +231,73 @@ Az egyensúly létezése azonban nem jelenti, hogy a rendszer el is jut oda, vag
 
 ![Stabil és instabil egyensúly. Mindkét helyzetben nyugalomban maradhat a golyó, de csak a bal oldaliban tér vissza egy kis kitérítés után.](../abrak/gen/f19-stabilitas.svg){#fig-stabilitas width=88%}
 
-Egy egyszerű lineáris modellben a stabilitás pontosan megadható. Ha egy kiegyenlítő szabály szerint a vezetés minden héten a célszinttől való eltérés $k$-szorosával módosítja a kapacitást, a hátralék eltérése a célszinttől $e(t+1) = (1-k)\,e(t)$. A rendszer akkor tér vissza a célszinthez, ha $|1-k| < 1$, vagyis $0 < k < 2$. Ha $k > 1$, a rendszer túllő és oszcillál, de csillapodva; $k \ge 2$ esetén az oszcilláció nem csillapodik, a beavatkozás többet árt, mint használ. Késleltetéssel a stabil tartomány tovább szűkül.
+::: {.fogalom title="Egyensúly és stabilitás"}
+Az $x^*$ állapot **egyensúly** (nyugalmi vagy rögzített pont), ha a rendszer onnan nem mozdul el: diszkrét időben $f(x^*) = x^*$, folytonos időben $F(x^*) = 0$. Az egyensúly
+
+- **stabil** (Ljapunov értelmében), ha bármilyen kis $\varepsilon > 0$-hoz van olyan $\delta > 0$, hogy az $x^*$-hoz $\delta$-nál közelebbről induló pályák mindvégig $\varepsilon$-nál közelebb maradnak hozzá;
+- **aszimptotikusan stabil**, ha stabil, és a közelből induló pályák $x^*$-hoz tartanak;
+- **instabil**, ha nem stabil: tetszőlegesen kis kitérítés után is van olyan pálya, amely eltávolodik tőle.
+:::
+
+A gyakorlatban a stabilitást legtöbbször **linearizálással** döntjük el [@luenberger1979; @strogatz2015]. Az egyensúly kis környezetében a rendszer jól közelíthető egy lineárissal, és a lineáris rendszer viselkedését a mátrix $\lambda_i$ sajátértékei határozzák meg. Az egyensúly aszimptotikusan stabil, ha
+$$
+\text{diszkrét időben } |\lambda_i| < 1, \qquad \text{folytonos időben } \operatorname{Re}\lambda_i < 0 \qquad \text{minden } i\text{-re} ;
+$$ {#eq-stabilitas}
+ha pedig valamelyik sajátérték abszolút értéke 1-nél nagyobb (illetve valós része pozitív), instabil. Egyváltozós $x(t+1) = f\bigl(x(t)\bigr)$ esetben a feltétel $|f'(x^*)| < 1$. A komplex sajátértékek lengést jeleznek: csillapodót, ha az abszolút értékük 1-nél kisebb, és erősödőt, ha nagyobb.
+
+A legegyszerűbb, egyváltozós esetben a stabilitás közvetlenül látszik. Ha egy kiegyenlítő szabály szerint a vezetés minden héten a célszinttől való eltérés $k$-szorosával módosítja a kapacitást, a hátralék eltérése a célszinttől $e(t+1) = (1-k)\,e(t)$. A rendszer akkor tér vissza a célszinthez, ha $|1-k| < 1$, vagyis $0 < k < 2$. Ha $k > 1$, a rendszer túllő és oszcillál, de csillapodva; $k \ge 2$ esetén az oszcilláció nem csillapodik, a beavatkozás többet árt, mint használ.
+
+A kétállapotú hátralékmodellben ([-@eq-hatralek-allapot]) a sajátértékek a $\lambda^2 - (2-\alpha)\lambda + 1 - \alpha + \alpha/\tau = 0$ egyenlet gyökei. $\alpha = 0{,}5$ és $\tau = 2$ hét mellett $\lambda = 0{,}75 \pm 0{,}43\,i$, abszolút értékük 0,87: a hátralék csillapodó lengéssel áll vissza a célszintre ([-@fig-fazis]. ábra). Ha Orsi türelmetlen, és $\tau = 0{,}8$ hét alatt akarja ledolgozni a többletet, $|\lambda| = 1{,}06$, vagyis a lengés hétről hétre erősödik. Rövid számolással belátható, hogy $0 < \alpha < 2$ esetén a rendszer pontosan akkor stabil, ha $\tau > 1$ hét: ha a vezető nem akarja gyorsabban ledolgozni a többletet, mint ahogy a saját döntési ritmusa engedi. Ez a kártya kérdésére adott válasz: a túl gyors célkitűzés nem gyorsítja a rendeződést, hanem a lengés forrásává válik.
+
+![A kétállapotú hátralékmodell pályái 40 ügy többlethátralékból indulva. Bal oldalon a hátralék eltérése az időben, jobb oldalon ugyanezek a pályák az állapotsíkon, ahol egy pont a hátralék és a többletkapacitás együttes állapota. A stabil pályák a célállapotba (az origóba) spiráloznak, az instabil kifelé.](../abrak/gen/f19-fazis.svg){#fig-fazis width=100%}
+
+Érdemes ezt összevetni a folytonos idejű változattal. A $\dot x_1 = -x_2$, $\dot x_2 = \alpha(x_1/\tau - x_2)$ rendszer mátrixának nyoma $-\alpha < 0$, determinánsa $\alpha/\tau > 0$, ezért mindkét sajátérték valós része negatív: a folyamatosan, minden pillanatban igazító vezető bármilyen $\tau$ mellett stabilizálná a hátralékot. Az instabilitást tehát nem maga a szabály, hanem a szabály és a heti döntési ritmus találkozása okozza. Ez a [-@sec-kesleltetes]. szakasz késleltetési tanulságának pontos formája: minél ritkábban mérünk és avatkozunk be, annál óvatosabb szabály kell.
+
+::: {.demo app="h19-keszlet" nezet="K33" magassag="1150" title="Próbáld ki: állapottér és stabilitás"}
+Előbb tippeld meg, mi történik, ha Orsi egy hétnél rövidebb idő alatt akarja ledolgozni a többletet. Ezután változtasd az igazítás ütemét ($\alpha$) és a lebontási időt ($\tau$): az alkalmazás kirajzolja az időpályát és az állapotsíkot, kiszámítja a sajátértékeket, és összeveti a heti és a folytonos döntési ritmust.
+:::
+
+::: {.pydemo title="Állapottér-modell, sajátértékek és stabilitás"}
+A kód a ([-@eq-hatralek-allapot]) modell mátrixának sajátértékeit számolja, majd az $x(t+1) = A\,x(t)$ szorzást ismételve kirajzolja a pályát. Az utolsó rész a folytonos idejű változatot vizsgálja, amelynek mátrixa $A - I$.
+
+```python
+import numpy as np
+import matplotlib.pyplot as plt
+
+def rendszer(alfa, tau):
+    """Állapot: (hátralék eltérése, többletkapacitás).
+    alfa: a kapacitás heti igazítási üteme,
+    tau: a többlethátralék lebontására szánt idő (hét)."""
+    return np.array([[1.0, -1.0],
+                     [alfa / tau, 1.0 - alfa]])
+
+for tau in [2.0, 1.2, 0.8]:
+    lam = np.linalg.eigvals(rendszer(0.5, tau))
+    r = np.abs(lam).max()
+    print(f"tau = {tau}: |lambda| = {r:.3f} ->",
+          "stabil" if r < 1 else "instabil")
+
+fig, ax = plt.subplots(figsize=(6, 3))
+for tau, szin in [(2.0, "C0"), (0.8, "C3")]:
+    A, x = rendszer(0.5, tau), np.array([40.0, 0.0])
+    palya = [x[0]]
+    for het in range(20):
+        x = A @ x                    # x(t+1) = A x(t)
+        palya.append(x[0])
+    ax.plot(palya, "o-", color=szin, label=f"tau = {tau} hét")
+ax.axhline(0, color="gray", lw=0.8)
+ax.set_xlabel("hét"); ax.set_ylabel("hátralék eltérése (ügy)")
+ax.legend(); plt.show()
+
+# A folytonos idejű változat (dx/dt = (A - I) x) mindig stabil
+for tau in [2.0, 0.8]:
+    lam_c = np.linalg.eigvals(rendszer(0.5, tau) - np.eye(2))
+    print(f"folytonos, tau = {tau}: Re(lambda) =",
+          np.round(lam_c.real, 3))
+```
+
+A futás eredménye: $\tau = 2$ hétnél $|\lambda| = 0{,}866$, $\tau = 1{,}2$ hétnél $0{,}957$ (mindkettő stabil), $\tau = 0{,}8$ hétnél $1{,}061$ (instabil). A folytonos változat sajátértékeinek valós része mindkét esetben $-0{,}25$.
+:::
 
 ## Ljapunov-gondolat és konvergencia {#sec-ljapunov}
 
@@ -94,14 +306,162 @@ Bonyolultabb, nemlineáris rendszereknél a stabilitás nem mindig vezethető le
 A gondolat a döntéshozatalban is hasznos. Page példája szerint ha egy folyamatban minden lépés csökkent egy korlátos mennyiséget (például a résztvevők elégedetlenségét vagy egy feladatlista hosszát), és minden lépésben legalább egy rögzített minimummal csökken, akkor a folyamat véges sok lépés után megáll [@page2018]. Ez magyarázza például, miért jut el egy önkéntes cserekereskedelem (ahol minden csere mindkét félnek előnyös) egy olyan állapotba, ahol további csere már nem történik.
 
 ::: {.hiba title="Egyensúly létezése nem bizonyít konvergenciát"}
-Gyakori hiba, hogy egy modellben megtaláljuk az egyensúlyi állapotot, és azt gondoljuk, a rendszer oda is fog jutni. A konvergenciához stabilitás kell, és a stabilitás a beavatkozási szabálytól, a késleltetéstől és a paraméterektől függ. Egy állandó növekedési ráta extrapolálása sem mechanizmus: azt állítja, hogy a múltbeli ütem folytatódik, de nem mondja meg, miért, és meddig.
+Gyakori hiba, hogy egy modellben megtaláljuk az egyensúlyi állapotot, és azt gondoljuk, a rendszer oda is fog jutni. A konvergenciához stabilitás kell, és a stabilitás a beavatkozási szabálytól, a késleltetéstől, a döntési ritmustól és a paraméterektől függ. Egy állandó növekedési ráta extrapolálása sem mechanizmus: azt állítja, hogy a múltbeli ütem folytatódik, de nem mondja meg, miért, és meddig.
 :::
 
 ## Növekedési modellek és erőforráskorlát {#sec-logisztikus}
 
-Ha egy exponenciálisan növekvő folyamatot egy erőforrás korlátoz, a növekedés lelassul, és a készlet egy **kapacitáshatár** felé telítődik. A legegyszerűbb ilyen modell a **logisztikus** növekedés: $x(t+1) = x(t) + r\,x(t)\,(1 - x(t)/K)$, ahol $K$ a kapacitás ([-@fig-novekedes]. ábra). Kezdetben, amikor $x$ kicsi, a növekedés közel exponenciális; ahogy $x$ közelít $K$-hoz, a növekedés lelassul. A logisztikus görbe S alakú, és a [-@sec-diffuzio]. fejezetben az innovációk elterjedésének modelljeként is visszatér.
+Ha egy exponenciálisan növekvő folyamatot egy erőforrás korlátoz, a növekedés lelassul, és a készlet egy **kapacitáshatár** felé telítődik. A legegyszerűbb ilyen modell a **logisztikus** növekedés: $x(t+1) = x(t) + r\,x(t)\,(1 - x(t)/K)$, ahol $K$ a kapacitás ([-@fig-novekedes]. ábra). Kezdetben, amikor $x$ kicsi, a növekedés közel exponenciális; ahogy $x$ közelít $K$-hoz, a növekedés lelassul. A logisztikus görbe S alakú, és a [-@sec-diffuzio]. fejezetben az innovációk elterjedésének modelljeként is visszatér. Nagy időlépésenkénti növekedési ütemnél azonban ugyanez az egyenlet egészen más viselkedést mutat; erről szól a fejezet utolsó szakasza.
 
-A közgazdaságtanban a Solow-féle növekedési modell ugyanezt a szerkezetet mutatja: a tőkefelhalmozás egy csökkenő határhozadékú termelési függvény miatt egy egyensúlyi tőkeállományhoz konvergál, és a hosszú távú növekedést csak a technológiai fejlődés tartja fenn [@solow1956]. A modell részletes bemutatása a Döntési műhely választható közgazdasági feladata.
+### A Solow-modell: felhalmozás és innováció {#sec-solow}
+
+::: {.kartya kartya="K34" title="Miért lassult le a gyár növekedése?" demo="h19-keszlet#K34"}
+Ádám nagyapja a hetvenes években egy veszprémi gyárban dolgozott. Szívesen meséli, hogy évről évre új gépsorokat állítottak be, a nyereség jó részét visszaforgatták, és az első években látványosan nőtt a termelés. Később hiába vásároltak továbbra is gépeket, a növekedés egyre lassult. Ádám, aki most tanul makroökonómiát, azon gondolkodik, mi lehetett ennek az oka.
+
+**A lényeg:** Ha a tőke határhozadéka csökken, a felhalmozás egy egyensúlyi szint felé lassul. Tartós növekedést csak a termelékenység javulása, az innováció hozhat.
+
+**Kérdés:** Ha a megtakarítási ráta 25%-ról 50%-ra nő, hányszorosára nő hosszú távon az egy főre jutó kibocsátás?
+:::
+
+A Solow-féle növekedési modell ugyanezt a telítődő szerkezetet mutatja egy gazdaság tőkefelhalmozásában [@solow1956]. Egyszerűsített, népességnövekedés nélküli alakjában az egy főre jutó tőke $k$, a kibocsátás $y = A\,k^\alpha$, ahol $0 < \alpha < 1$, így a tőke határhozadéka csökken. A kibocsátás $s$ hányadát beruházzák, a tőke évente $\delta$ hányada elavul:
+$$
+k(t+1) = k(t) + s\,A\,k(t)^\alpha - \delta\,k(t), \qquad k^* = \Bigl(\frac{sA}{\delta}\Bigr)^{1/(1-\alpha)} .
+$$ {#eq-solow}
+Az egyensúlyban a beruházás éppen pótolja az elavulást ([-@fig-solow]. ábra). A $k^*$-nál kisebb tőkénél a beruházás a nagyobb, és a tőke nő; nagyobb tőkénél az elavulás, és a tőke fogy. Az egyensúly tehát stabil, és a növekedés üteme a közeledéssel lelassul: $\alpha = 1/3$, $s = 0{,}25$, $\delta = 0{,}05$, $A = 1$ és $k(0) = 1$ mellett az egy főre jutó kibocsátás az első évben 6,3%-kal, a tizedikben 2,4%-kal, az ötvenedikben már csak 0,3%-kal nő.
+
+![A Solow-modell egyensúlya. A beruházási görbe és az értékcsökkenési egyenes metszéspontja az egyensúlyi tőkeállomány; a nyilak mutatják, hogy mindkét oldalról ide tart a rendszer. Az innováció (nagyobb $A$) a beruházási görbét felfelé tolja, és magasabb egyensúlyt hoz.](../abrak/gen/f19-solow.svg){#fig-solow width=90%}
+
+A modellből két, a döntéshozók számára is fontos következtetés adódik. Az első, hogy a megtakarítási ráta emelése csak a szintet emeli, a tartós ütemet nem. Kétszeres megtakarítás mellett az egyensúlyi tőke 11,2-ről 31,6-ra nő, a kibocsátás viszont csak 2,24-ről 3,16-ra, vagyis $\sqrt 2 \approx 1{,}41$-szeresére, a fogyasztás pedig 1,68-ról 1,58-ra *csökken*. Az egyensúlyi fogyasztást az $s = \alpha$ megtakarítási ráta maximalizálja; ez a felhalmozás úgynevezett aranyszabálya [@phelps1961]. A második következtetés, hogy a tartós növekedés forrása a termelékenység, $A$ javulása: 10%-kal jobb technológia az egyensúlyi kibocsátást 15%-kal emeli, és az ismételt innováció ismételt növekedést hoz. Paul Krugman ezzel a gondolatmenettel érvelt amellett, hogy a döntően a tőke és a munkaerő bevonására épülő növekedés – akár a szovjet típusú gazdaságokban, akár egyes kelet-ázsiai országokban – előbb-utóbb lelassul [@krugman1994]. A [-@sec-pareto-hatekonysag]. szakasz innovációs tanulsága itt makroszinten tér vissza: a front, itt az egyensúlyi szint eltolása többet ér, mint a meglévő kereteken belüli optimalizálás.
+
+::: {.demo app="h19-keszlet" nezet="K34" magassag="1050" title="Próbáld ki: a Solow-modell"}
+Előbb tippeld meg, hányszorosára nő az egyensúlyi kibocsátás kétszeres megtakarítás mellett. Ezután változtasd a megtakarítási rátát, az értékcsökkenést és a tőke hozadékát, és indíts el egy innovációs lökést: az alkalmazás kirajzolja a tőke, a kibocsátás és a növekedési ütem pályáját.
+:::
+
+::: {.pydemo title="A Solow-modell egyensúlya és lassuló növekedése"}
+Az egyensúlyi tőkét az $s A k^\alpha = \delta k$ egyenlet adja; a pályát a ([-@eq-solow]) differenciaegyenlet ismétlésével számoljuk.
+
+```python
+import numpy as np
+
+alfa, delta = 1 / 3, 0.05        # tőkehányad, értékcsökkenés
+
+def egyensuly(s, A):
+    """Egyensúlyi tőke és kibocsátás: s*A*k^alfa = delta*k."""
+    k = (s * A / delta) ** (1 / (1 - alfa))
+    return k, A * k ** alfa
+
+for nev, s, A in [("alap", 0.25, 1.0),
+                  ("kétszeres megtakarítás", 0.50, 1.0),
+                  ("10%-kal jobb technológia", 0.25, 1.1)]:
+    k, y = egyensuly(s, A)
+    print(f"{nev:25s} k* = {k:5.2f}  y* = {y:4.2f}  "
+          f"fogyasztás = {(1 - s) * y:4.2f}")
+
+# A pálya: a növekedés üteme fokozatosan lelassul
+k = 1.0
+y_elozo = k ** alfa
+for ev in range(1, 51):
+    k = k + 0.25 * k ** alfa - delta * k
+    y = k ** alfa
+    if ev in (1, 10, 50):
+        print(f"{ev}. év: növekedés {y / y_elozo - 1:.1%}")
+    y_elozo = y
+```
+
+A futás eredménye: az alapesetben $k^* = 11{,}18$, $y^* = 2{,}24$; kétszeres megtakarításnál $k^* = 31{,}62$, $y^* = 3{,}16$, a fogyasztás 1,68-ról 1,58-ra csökken; jobb technológiával $y^* = 2{,}58$. A növekedési ütem az 1., 10. és 50. évben 6,3%, 2,4% és 0,3%.
+:::
+
+## Bifurkáció és káosz: a logisztikus leképezés {#sec-bifurkacio}
+
+::: {.kartya kartya="K35" title="Lehet-e egyetlen, egyszerű oka a kiszámíthatatlanságnak?" demo="h19-keszlet#K35"}
+Dóra nagyapja negyven éve vezeti a falu horgászegyesületét, és egy füzetben jegyzi, mennyi halat fognak évente a tóban. Volt évtized, amikor a számok szépen beálltak, máskor kétévente váltakozott a jó és a gyenge év, az utóbbi időben pedig szinte kiszámíthatatlanul hullámzanak, pedig a tó kezelése alig változott. A nagyapa külső okot keres: időjárást, betegséget, orvhalászokat. Dóra, aki most ismerkedik a dinamikus modellekkel, arra gondol, hogy talán nincs is szükség külső okra.
+
+**A lényeg:** Egyetlen paraméter, itt a szaporodás ütemének változása minőségileg más viselkedést hozhat: egyensúlyt, periodikus ingadozást vagy kaotikus hullámzást. Egy egyszerű, véletlent nem tartalmazó szabály is lehet a gyakorlatban előrejelezhetetlen.
+
+**Kérdés:** Mi történik a hosszú távú viselkedéssel, ha a szaporodási paraméter 2,8-ról fokozatosan 4-re nő?
+:::
+
+Térjünk vissza a [-@sec-logisztikus]. szakasz logisztikus növekedéséhez, de most egy olyan populációt nézzünk, amelynek nemzedékei évente követik egymást, például egy rovar- vagy halállományt. Az $x(t+1) = x(t) + r\,x(t)\,\bigl(1 - x(t)/K\bigr)$ diszkrét logisztikus modell az $y = r\,x/\bigl((1+r)K\bigr)$ új változóval a **logisztikus leképezés** alakjára hozható:
+$$
+y(t+1) = R\,y(t)\,\bigl(1 - y(t)\bigr), \qquad R = 1 + r .
+$$ {#eq-logisztikus-lekepezes}
+Robert May 1976-os, nagy hatású cikkében éppen ezen a látszólag ártatlan egyenleten mutatta meg, hogy egy egyszerű determinisztikus szabály is rendkívül bonyolult viselkedést produkálhat [@may1976]. Az alábbiakban a változót ismét $x$-szel jelöljük.
+
+Az egyenletnek két egyensúlya van: $x^* = 0$ és $x^* = 1 - 1/R$. A második stabilitását a derivált dönti el: $f'(x^*) = R(1 - 2x^*) = 2 - R$, ezért az egyensúly $1 < R < 3$ esetén stabil. A [-@fig-pokhalo]. ábra **pókhálóábrákon** mutatja a pályákat: a parabolától az átlóig, onnan vissza a parabolára lépkedve kapjuk a soron következő értékeket. $R = 2{,}8$-nál a pálya az egyensúlyhoz tart. $R = 3$-nál a derivált $-1$, az egyensúly elveszíti stabilitását, és helyette egy stabil kétlépéses ciklus jelenik meg: $R = 3{,}3$-nál a populáció egy jó (0,82) és egy gyenge (0,48) év között váltakozik. Ez a **periódus-kettőződés**.
+
+![A logisztikus leképezés pókhálóábrái. A parabola a következő évi értéket adja, a szaggatott átló segítségével lépünk tovább. Az R növelésével a pálya egyensúlyhoz, majd kétlépéses ciklushoz tart, végül kaotikussá válik; a jobb alsó panelen két, csupán 0,0001-gyel eltérő kezdőértékből induló pálya néhány tucat lépés után már teljesen különbözik.](../abrak/gen/f19-pokhalo.svg){#fig-pokhalo width=96%}
+
+::: {.fogalom title="Bifurkáció és káosz"}
+**Bifurkációnak** nevezzük, ha egy paraméter kis változása egy kritikus értéken áthaladva a rendszer hosszú távú viselkedésében minőségi változást okoz: megváltozik az egyensúlyok vagy a ciklusok száma, illetve stabilitása. **Káosznak** egy determinisztikus rendszer olyan hosszú távú, nem periodikus viselkedését nevezzük, amely érzékenyen függ a kezdőfeltételektől: két tetszőlegesen közeli kezdőállapotból induló pálya idővel eltávolodik egymástól [@strogatz2015].
+:::
+
+Ha $R$-et tovább növeljük, a kettőződések egyre sűrűbben követik egymást: négyes ciklus $R = 1 + \sqrt6 \approx 3{,}449$-nél, nyolcas kb. 3,544-nél jelenik meg, és a sorozat $R_\infty \approx 3{,}5699$-nél véget ér ([-@fig-bifurkacio]. ábra). Mitchell Feigenbaum felfedezte, hogy az egymást követő kettőződési intervallumok hosszának aránya egy univerzális állandóhoz, $\delta \approx 4{,}669$-hez tart, amely a parabolához hasonló alakú leképezések egész családjában ugyanaz [@feigenbaum1978]. $R_\infty$ fölött a viselkedés többnyire kaotikus, de periodikus ablakok szakítják meg; a legszembetűnőbb a háromperiódusú ablak $R \approx 3{,}83$ körül. A bifurkációs ábra ráadásul önhasonló: egy-egy ágát kinagyítva az egész ábra kicsinyített mását látjuk, ami a [-@sec-eletjatek]. szakaszban bemutatott fraktálok rokonává teszi.
+
+![A logisztikus leképezés bifurkációs ábrája (fent) és Ljapunov-exponense (lent). Minden R értéknél a kezdeti átmenet utáni értékeket ábrázoltuk. A szaggatott vonalak az első két kettőződést és a káosz kezdetét jelzik; ahol a Ljapunov-exponens pozitív, a viselkedés kaotikus.](../abrak/gen/f19-bifurkacio.svg){#fig-bifurkacio width=96%}
+
+Hogyan mérhető a kezdőfeltételektől való érzékeny függés? Ha két pálya kezdetben $\varepsilon_0$ távolságra van, a távolság átlagosan $\varepsilon_t \approx \varepsilon_0\,e^{\lambda t}$ szerint változik, ahol $\lambda$ a **Ljapunov-exponens**:
+$$
+\lambda = \lim_{n\to\infty} \frac1n \sum_{t=0}^{n-1} \ln\bigl|f'(x_t)\bigr| .
+$$ {#eq-ljapunov-exponens}
+Negatív exponens esetén a közeli pályák összetartanak (egyensúly vagy ciklus), pozitívnál széttartanak: ez a káosz kvantitatív ismérve ([-@fig-bifurkacio]. ábra, alsó panel). A mérőszám ugyanannak a Ljapunovnak a nevét viseli, akinek a stabilitási gondolatát a [-@sec-ljapunov]. szakasz bemutatta: ő vezette be a megoldások exponenciális növekedési ütemét jellemző kitevőket. $R = 3{,}9$-nél $\lambda \approx 0{,}50$, vagyis a kezdeti hiba lépésenként átlagosan 1,6-szorosára nő; $R = 4$-nél $\lambda = \ln 2$, a hiba lépésenként megduplázódik. A gyakorlati következmény az **előrejelzési horizont**: egy 0,0001 pontossággal ismert kezdőállapotból indított előrejelzés $R = 3{,}9$-nél már a 16. lépésben 0,1-nél többet téved ([-@fig-pokhalo]. ábra, jobb alsó panel), és a mérés tízszeres pontosítása is csak kb. öt lépéssel tolja ki a horizontot.
+
+A káosz nem a logisztikus leképezés különlegessége. Edward Lorenz 1963-ban egy háromváltozós, a légköri áramlást durván közelítő differenciálegyenlet-rendszerben fedezte fel ugyanezt az érzékenységet, és ebből következtetett az időjárás-előrejelzés elvi határára [@lorenz1963]. Folytonos idejű rendszerben a káoszhoz legalább három állapotváltozó kell, mert két dimenzióban a pályák nem keresztezhetik egymást, ezért csak egyensúlyhoz vagy ciklushoz tarthatnak; diszkrét időben viszont már egyetlen változó is elég [@strogatz2015]. Laboratóriumi kísérletek is igazolták, hogy valódi populációk viselkedése a modell által jósolt módon válthat át egyensúlyból ciklusokba és káoszba: Costantino és munkatársai a felnőtt egyedek halandóságát magasra állítva, az utánpótlás ütemének kísérleti változtatásával egyensúlyból kváziperiodikus ciklusokon át kaotikus viselkedésbe vitték lisztbogár-populációk létszámát [@costantino1997].
+
+::: {.kitekintes title="Mit jelent a káosz a döntéshozó számára?"}
+Három tanulság adódik. Először: egy szabálytalan idősor mögött nem feltétlenül áll külső ok vagy véletlen; egy egyszerű, visszacsatolt szabály is termelhet ilyen viselkedést, ezért a „bűnös” keresése mellett érdemes a rendszer szerkezetét is megvizsgálni. Másodszor: kaotikus rendszerben a pontos, hosszú távú előrejelzés elvileg lehetetlen, a statisztikai jellemzők (átlag, ingadozási tartomány) viszont előrejelezhetők. A tervezés célja ilyenkor a tartományra méretezett, robusztus döntés, nem a pontos pálya ([-@sec-mely-bizonytalansag]. fejezet). Harmadszor: a viselkedés egy paraméter függvényében hirtelen válthat. Egy lassan változó tényező (a szaporodás üteme, egy szabály erőssége, a kihasználtság) a kritikus érték közelében kis változással is minőségi fordulatot hozhat, ahogy a [-@sec-diffuzio]. fejezet fordulópontjai is mutatják.
+:::
+
+::: {.demo app="h19-keszlet" nezet="K35" magassag="1200" title="Próbáld ki: bifurkáció és káosz"}
+Előbb tippeld meg, melyik R értéknél kezd a hosszú távú viselkedés két érték között váltakozni. Ezután mozgasd az R paramétert: a pókhálóábra lépésről lépésre kirajzolja a pályát, a bifurkációs ábrán egy jelölő mutatja a helyed, és két, nagyon közeli kezdőértékből indított pálya szemlélteti a kezdőfeltételektől való érzékeny függést.
+:::
+
+::: {.pydemo title="A logisztikus leképezés: periódus-kettőződés, káosz és Ljapunov-exponens"}
+A kód először néhány R értékre kiírja a hosszú távú viselkedést, majd két közeli kezdőérték pályáját hasonlítja össze, kiszámítja a Ljapunov-exponenst, végül kirajzolja a bifurkációs ábrát.
+
+```python
+import numpy as np
+import matplotlib.pyplot as plt
+
+def palya(R, x0, n):
+    """A logisztikus leképezés: x(t+1) = R x(t) (1 - x(t))."""
+    x = np.empty(n)
+    x[0] = x0
+    for t in range(n - 1):
+        x[t + 1] = R * x[t] * (1 - x[t])
+    return x
+
+# Hosszú távú viselkedés különböző R mellett
+for R in [2.8, 3.3, 3.5, 3.9]:
+    print(f"R = {R}:", np.round(palya(R, 0.2, 1000)[-6:], 3))
+
+# Érzékeny függés a kezdőértéktől
+a, b = palya(3.9, 0.2, 60), palya(3.9, 0.2001, 60)
+lepes = np.argmax(np.abs(a - b) > 0.1)
+print("a 0,0001-es különbség", lepes, "lépés alatt 0,1 fölé nő")
+
+# Ljapunov-exponens: ln|f'(x)| = ln|R (1 - 2x)| átlaga
+for R in [2.8, 3.5, 3.9, 4.0]:
+    x = palya(R, 0.2, 20000)[1000:]
+    lyap = np.mean(np.log(np.abs(R * (1 - 2 * x))))
+    print(f"R = {R}: Ljapunov-exponens {lyap:+.3f}")
+
+# Bifurkációs ábra: minden R-re a kezdeti átmenet utáni értékek
+Rs = np.linspace(2.5, 4.0, 1500)
+x = np.full_like(Rs, 0.2)
+for _ in range(600):
+    x = Rs * x * (1 - x)
+pontok = []
+for _ in range(150):
+    x = Rs * x * (1 - x)
+    pontok.append(x.copy())
+plt.figure(figsize=(6, 3.2))
+plt.plot(np.tile(Rs, 150), np.ravel(pontok), ",", alpha=0.3)
+plt.xlabel("R"); plt.ylabel("hosszú távú x értékek")
+plt.show()
+```
+
+A futás eredménye: $R = 2{,}8$-nál a pálya 0,643-nál nyugszik meg, $R = 3{,}3$-nál 0,824 és 0,479 között váltakozik, $R = 3{,}5$-nél négy érték ismétlődik, $R = 3{,}9$-nél nincs ismétlődés. A 0,0001-es különbség 16 lépés alatt nő 0,1 fölé. A Ljapunov-exponens $R = 2{,}8$-nál $-0{,}22$, $3{,}5$-nél $-0{,}87$, $3{,}9$-nél $+0{,}50$, $4$-nél $+0{,}69 = \ln 2$.
+:::
 
 ::: {.kitekintes title="Átviteli példa: egy közös erőforrás megújulása (CASE06)"}
 Egy közösen használt víztartályba hetente esővíz folyik be, a használók pedig vizet vesznek ki. A tartály szintje készlet, a beáramlás és a kivétel áram. Ha a kivétel tartósan meghaladja a beáramlást, a tartály kiürül; ha a közösség a szint alapján szabályozza a kivételt (alacsony szintnél kevesebbet szabad kivenni), negatív visszacsatolás jön létre, amely stabilizálja a szintet. A késleltetés itt is számít: ha a szintet csak havonta mérik, a szabály túl későn reagál. A [-@sec-egyuttmukodes]. fejezet ezt a helyzetet az egyéni ösztönzők szempontjából is megvizsgálja.
@@ -110,11 +470,14 @@ Egy közösen használt víztartályba hetente esővíz folyik be, a használók
 ::: {.osszefoglalo}
 - A készlet egy pillanatban mérhető mennyiség, az áram a változásának üteme; a mértékegység (van-e időegység) egyszerű ellenőrzés.
 - A készletet a be- és a kiáramlás tartós különbsége alakítja; egyszeri beavatkozás csak ideiglenesen hat, ha az áramok viszonya nem változik.
+- A gazdaságos tételnagyság, $Q^* = \sqrt{2DS/h}$ a rendelési és a tartási költséget egyensúlyozza, a költség a minimum körül lapos. A biztonsági készlet az átfutási idő alatti igény bizonytalanságát fedezi; az újságárus-modellben a $(p-c)/(p-v)$ kritikus hányados adja az optimális rendelést.
 - Az összeadódó növekedés lineáris, a kamatos exponenciális; az exponenciális növekedés pozitív visszacsatolás jele, és erőforráskorlát nélkül nem tartható fenn.
 - A késleltetés a kiegyenlítő visszacsatolást is ingadozóvá teheti; a kiszolgáló rendszerek várakozása a kihasználtsággal nemlineárisan nő.
-- Az egyensúly létezése nem jelent stabilitást; a stabilitás a beavatkozási szabálytól és a késleltetéstől függ.
+- Az állapottér-modell az állapot változását differencia- vagy differenciálegyenlettel írja le; a döntési szabály visszacsatolási hurkot zár.
+- Az egyensúly létezése nem jelent stabilitást. Lineáris közelítésben egy egyensúly stabil, ha minden sajátérték abszolút értéke 1-nél kisebb (diszkrét idő), illetve valós része negatív (folytonos idő); a ritka döntési ritmus egy folytonosan stabil szabályt is instabillá tehet.
 - A Ljapunov-gondolat szerint egy minden lépésben csökkenő, korlátos mennyiség konvergenciát garantál.
-- A logisztikus növekedés egy kapacitáshatár felé telítődő S alakú pálya.
+- A logisztikus növekedés egy kapacitáshatár felé telítődő S alakú pálya; a Solow-modellben a felhalmozás egyensúlyhoz lassul, tartós növekedést a termelékenység javulása hoz.
+- A logisztikus leképezés a szaporodási paraméter növelésével egyensúlyból periódus-kettőződéseken át káoszba jut. Pozitív Ljapunov-exponens esetén a kezdeti hiba exponenciálisan nő, és a pontos előrejelzés horizontja véges.
 :::
 
 ::: {.onell}
@@ -123,6 +486,11 @@ Egy közösen használt víztartályba hetente esővíz folyik be, a használók
 3. Miért nő újra a hátralék az egyszeri pluszhét után?
 4. Egy kiegyenlítő szabály szerint $e(t+1) = (1-k)\,e(t)$. Mi történik $k = 0{,}5$, $k = 1{,}5$ és $k = 2{,}5$ esetén?
 5. Egy elemző a felhasználók számának elmúlt két évi 8%-os havi növekedését a következő öt évre extrapolálja. Mit vetnél ellen?
+6. Egy termék éves igénye 4000 darab, egy rendelés költsége 5000 Ft, a tartási költség darabonként évi 1000 Ft. Mekkora a gazdaságos tételnagyság, és mennyi az éves rendelési és tartási költség?
+7. Kinga a csokrokat 5000 forintért kapja; az eladási ár és a maradványérték változatlan. Hogyan változik a kritikus hányados, és többet vagy kevesebbet rendeljen, mint korábban?
+8. Stabil-e az $x(t+1) = A\,x(t)$ rendszer $(0, 0)$ egyensúlya, ha $A = \begin{pmatrix} 0{,}5 & 0{,}4 \\ 0 & 1{,}1 \end{pmatrix}$?
+9. A logisztikus leképezésben $R = 2{,}5$. Hol van a nem nulla egyensúly, stabil-e, és hogyan közelít hozzá a pálya?
+10. Miért nem lehet egy kaotikus rendszer állapotát hosszú távra pontosan előrejelezni, ha a szabálya pontosan ismert?
 
 ::: {.megoldas}
 1. Készlet: raktárkészlet, felhasználók száma. Áram: havi eladás, napi új regisztráció.
@@ -130,17 +498,25 @@ Egy közösen használt víztartályba hetente esővíz folyik be, a használók
 3. Mert a pluszhét csak egyszer csökkentette a készletet, a beérkezés (500) és a teljesítés (480) tartós különbsége nem változott; utána a hátralék ugyanúgy heti 20 üggyel nő.
 4. $k = 0{,}5$: az eltérés minden héten feleződik, monoton konvergencia. $k = 1{,}5$: az eltérés előjelet vált és feleződik, csillapodó oszcilláció. $k = 2{,}5$: az eltérés előjelet vált és másfélszeresére nő, a rendszer instabil.
 5. Az exponenciális növekedés extrapolálása nem mechanizmus; öt év alatt a 8%-os havi növekedés több mint százszoros növekedést jelentene, amit a piac mérete és más erőforrások szinte biztosan korlátoznak. Egy telítődő (például logisztikus) modell és a korlátozó tényező megnevezése indokoltabb.
+6. $Q^* = \sqrt{2\cdot4000\cdot5000/1000} = 200$ darab, évi 20 rendelés; a költség $20\cdot5000 + 100\cdot1000 = 200\,000$ Ft évente.
+7. $c_u = 10\,000 - 5000 = 5000$, $c_o = 5000 - 1000 = 4000$, a kritikus hányados $5/9 \approx 0{,}56$, $z \approx 0{,}14$, így kb. $120 + 0{,}14\cdot30 \approx 124$ csokor: kevesebbet érdemes rendelni, mert a maradék vesztesége közelebb került az elmaradt haszonhoz.
+8. Nem stabil. A mátrix háromszögmátrix, sajátértékei a főátló elemei: 0,5 és 1,1. Mivel $|1{,}1| > 1$, a második állapotváltozó minden lépésben 10%-kal nő, és magával húzza az elsőt is.
+9. $x^* = 1 - 1/2{,}5 = 0{,}6$; $f'(x^*) = 2 - 2{,}5 = -0{,}5$, tehát $|f'(x^*)| < 1$, az egyensúly stabil. A negatív derivált miatt az eltérés lépésenként előjelet vált és nagyjából feleződik: a pálya csillapodó oszcillációval közelít.
+10. Mert a kezdőállapotot sosem ismerjük tökéletesen, és kaotikus rendszerben a kezdeti hiba átlagosan $e^{\lambda t}$ szerint nő (pozitív Ljapunov-exponens). A hiba egy idő után a változó teljes tartományával összemérhető lesz; a mérés pontosítása a horizontot csak logaritmikusan tolja ki.
 :::
 :::
 
 ::: {.forras}
 - Sterman, J. D. (2000): *Business Dynamics* – készletek, áramok, visszacsatolás és késleltetés [@sterman2000].
 - Meadows, D. H. (2008): *Thinking in Systems* – a rendszerszemlélet közérthető bevezetése [@meadows2008].
-- Strogatz, S. H. (2015): *Nonlinear Dynamics and Chaos* – egyensúly, stabilitás és Ljapunov-függvények [@strogatz2015].
-- Little, J. D. C. (1961) – a Little-törvény [@little1961].
-- Solow, R. M. (1956) – a neoklasszikus növekedési modell [@solow1956].
+- Harris, F. W. (1913); Silver, E. A., Pyke, D. F., Thomas, D. J. (2017): *Inventory and Production Management in Supply Chains* – gazdaságos tételnagyság, biztonsági készlet, újságárus-modell [@harris1913; @silver2017].
+- Arrow, K. J., Harris, T., Marschak, J. (1951) – optimális készletpolitika bizonytalan igény mellett [@arrow1951opt].
+- Luenberger, D. G. (1979): *Introduction to Dynamic Systems*; Åström, K. J., Murray, R. M. (2021): *Feedback Systems* – állapottér-modellek, sajátértékek, stabilitás és visszacsatolás [@luenberger1979; @astrom2021].
+- Strogatz, S. H. (2015): *Nonlinear Dynamics and Chaos* – egyensúly, stabilitás, Ljapunov-függvények, bifurkáció és káosz [@strogatz2015].
+- May, R. M. (1976); Feigenbaum, M. J. (1978); Lorenz, E. N. (1963) – a logisztikus leképezés, az univerzalitás és az érzékeny függés [@may1976; @feigenbaum1978; @lorenz1963].
+- Solow, R. M. (1956); Phelps, E. S. (1961); Krugman, P. (1994) – a neoklasszikus növekedési modell, az aranyszabály és a felhalmozásra épülő növekedés határai [@solow1956; @phelps1961; @krugman1994].
 :::
 
 ::: {.labor}
-A Döntési műhely 19. műhelyében a készletmodell-alkalmazással (H19) a CASE04 hátralékát és a kiegyenlítő szabályok stabilitását vizsgálhatod. Az E19 munkafüzet a hétről hétre számolt készletmérleget tartalmazza, az N19 notebook pedig a lineáris, az exponenciális és a logisztikus növekedést, valamint a lépésköz hatását is megvizsgálja; minden áramhoz időegység tartozik.
+A Döntési műhely 19. műhelyében a készletmodell-alkalmazással (H19) a CASE04 hátralékát és a kiegyenlítő szabályok stabilitását, a készletezési modelleket (gazdaságos tételnagyság, biztonsági készlet, újságárus-modell), a kétállapotú állapottér-modellt, a Solow-modellt és a logisztikus leképezés bifurkációit vizsgálhatod. Az E19 munkafüzet a hétről hétre számolt készletmérleget tartalmazza, az N19 notebook pedig a lineáris, az exponenciális és a logisztikus növekedést, a lépésköz hatását és a fejezet Python-demóit is tartalmazza; minden áramhoz időegység tartozik.
 :::

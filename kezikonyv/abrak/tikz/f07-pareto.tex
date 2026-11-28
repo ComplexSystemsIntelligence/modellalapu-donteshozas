@@ -1,0 +1,43 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{peabra}
+\begin{document}
+\begin{tikzpicture}
+\begin{axis}[width=118mm, height=78mm, xmin=340, xmax=860, ymin=45, ymax=100, axis lines=left,
+  xlabel={ár (ezer Ft) $\longrightarrow$ kisebb a jobb}, ylabel={minőség (pont) $\longrightarrow$ nagyobb a jobb},
+  every axis label/.style={font=\footnotesize}, ticklabel style={font=\scriptsize},
+  xtick={400,500,600,700,800}, ytick={50,60,70,80,90,100}, grid=major, grid style={peSzurkeH},
+  legend style={font=\scriptsize, draw=none, fill=white, fill opacity=0.85, text opacity=1, at={(0.98,0.03)}, anchor=south east},
+  clip=false]
+  % a régi front által dominált terület (lépcsős határ)
+  \addplot[fill=peSzurkeH, draw=none, forget plot] coordinates {(380,45) (380,55) (450,55) (450,70) (480,70) (480,78) (600,78) (600,85) (700,85) (700,92) (820,92) (820,95) (860,95) (860,45)} -- cycle;
+  \addplot[peKek, line width=1.1pt, mark=none] coordinates {(380,55) (450,55) (450,70) (480,70) (480,78) (600,78) (600,85) (700,85) (700,92) (820,92) (820,95) (860,95)};
+  \addlegendentry{Pareto-front az innováció előtt}
+  \addplot[peKiemel, line width=1.1pt, dashed, mark=none] coordinates {(380,55) (420,55) (420,80) (520,80) (520,90) (700,90) (700,92) (820,92) (820,95) (860,95)};
+  \addlegendentry{Pareto-front az innováció után}
+  \addplot[only marks, mark=*, mark size=2.2pt, peSzurke!60, forget plot] coordinates {(520,68) (400,52) (650,80) (550,75) (590,74)};
+  \addplot[only marks, mark=*, mark size=2.6pt, peKek, forget plot] coordinates {(380,55) (450,70) (480,78) (600,85) (700,92) (820,95)};
+  \addplot[only marks, mark=square*, mark size=2.6pt, peKiemel, forget plot] coordinates {(420,80) (520,90)};
+  % feliratok
+  \node[font=\scriptsize\bfseries, left, inner sep=2.4pt] at (axis cs:380,55) {C};
+  \node[font=\scriptsize\bfseries, left, inner sep=2.4pt] at (axis cs:450,70) {A};
+  \node[font=\scriptsize\bfseries, left, inner sep=2.4pt] at (axis cs:480,78) {H};
+  \node[font=\scriptsize\bfseries, above left, inner sep=2.4pt] at (axis cs:600,85) {B};
+  \node[font=\scriptsize\bfseries, above left, inner sep=2.4pt] at (axis cs:700,92) {E};
+  \node[font=\scriptsize\bfseries, above left, inner sep=2.4pt] at (axis cs:820,95) {J};
+  \node[font=\scriptsize\bfseries, right, inner sep=2.4pt] at (axis cs:520,68) {D};
+  \node[font=\scriptsize\bfseries, below, inner sep=2.4pt] at (axis cs:400,52) {F};
+  \node[font=\scriptsize\bfseries, right, inner sep=2.4pt] at (axis cs:650,80) {G};
+  \node[font=\scriptsize\bfseries, below, inner sep=2.4pt] at (axis cs:550,75) {I};
+  \node[font=\scriptsize\bfseries, below right, inner sep=2.4pt] at (axis cs:590,74) {K};
+
+  \node[font=\scriptsize\bfseries, text=peKiemel, above left, inner sep=2.4pt] at (axis cs:420,80) {L};
+  \node[font=\scriptsize\bfseries, text=peKiemel, above left, inner sep=2.4pt] at (axis cs:520,90) {M};
+  \draw[-{Stealth[length=2.2mm]}, peKiemel, line width=0.9pt] (axis cs:548,64) -- (axis cs:506,83);
+  \node[font=\scriptsize, text=peKiemel, below] at (axis cs:548,64) {innováció};
+  % ideálpont
+  \addplot[only marks, mark=star, mark size=3.4pt, peZold, forget plot] coordinates {(380,95)};
+  \node[font=\scriptsize, text=peZold, right, xshift=2pt] at (axis cs:380,95) {ideálpont (380; 95)};
+  \node[font=\scriptsize, text=peSzurke, align=center] at (axis cs:770,62) {dominált terület:\\van nála olcsóbb \emph{és} jobb};
+\end{axis}
+\end{tikzpicture}
+\end{document}

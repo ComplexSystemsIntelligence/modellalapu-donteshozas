@@ -1,0 +1,15 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{peabra}
+\begin{document}
+\begin{tikzpicture}[font=\footnotesize,
+  lep/.style={draw=peKek, fill=peHalvany, rounded corners=2pt, minimum width=29mm, minimum height=15mm, align=center, text width=27mm, line width=0.8pt},
+  nyil/.style={-{Stealth[length=2.2mm]}, peKek, line width=1pt}]
+  \node[lep] (D) at (0,0) {\textbf{Meghatározás}\\[1pt]\scriptsize ki a vevő, mi a hiba, mi a cél?};
+  \node[lep] (M) at (3.6,0) {\textbf{Mérés}\\[1pt]\scriptsize megbízható adat, kiinduló $C_p$, $C_{pk}$};
+  \node[lep] (A) at (7.2,0) {\textbf{Elemzés}\\[1pt]\scriptsize a szórás forrásai, okok};
+  \node[lep] (I) at (10.8,0) {\textbf{Fejlesztés}\\[1pt]\scriptsize beavatkozás, kísérlet, ellenőrzés};
+  \node[lep] (C) at (14.4,0) {\textbf{Szabályozás}\\[1pt]\scriptsize szabályozási kártya, átadás};
+  \draw[nyil] (D) -- (M); \draw[nyil] (M) -- (A); \draw[nyil] (A) -- (I); \draw[nyil] (I) -- (C);
+  \draw[nyil, peKiemel, dashed] (C.south) -- ++(0,-0.75) -| node[pos=0.25, below, font=\scriptsize, text=peKiemel] {új hiba vagy új vevői igény: a ciklus újraindul} (D.south);
+\end{tikzpicture}
+\end{document}

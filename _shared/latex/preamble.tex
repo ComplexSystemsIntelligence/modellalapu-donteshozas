@@ -68,6 +68,7 @@
 \colorlet{dobozF-labor}{peKiemel}    \colorlet{dobozH-labor}{peKiemel!8}
 \colorlet{dobozF-baleset}{pePiros}   \colorlet{dobozH-baleset}{pePiros!5}
 \colorlet{dobozF-eszkoz}{peKiemel}   \colorlet{dobozH-eszkoz}{peKiemel!6}
+\colorlet{dobozF-pydemo}{peSotet}    \colorlet{dobozH-pydemo}{peSotet!3}
 % a hét visszatérő esetcsalád (CASE01–CASE07) színei
 \colorlet{dobozF-eset1}{peKozep}     \colorlet{dobozH-eset1}{peKozep!8}
 \colorlet{dobozF-eset2}{peKek}       \colorlet{dobozH-eset2}{peKek!7}
@@ -82,6 +83,13 @@
   title={#2}, fonttitle=\ralewayextra\small, titlerule=0pt,
   toptitle=1.6mm, bottomtitle=-0.4mm, left=3.2mm, right=3.2mm, top=1mm, bottom=1.8mm,
   before skip=3.5mm, after skip=3.5mm, fontupper=\small}
+% --- Kódblokkok: halvány hátterű, törhető doboz (dobozon belül automatikusan nem törik) ---
+\makeatletter
+\AtBeginDocument{\@ifundefined{Shaded}{}{%
+  \renewenvironment{Shaded}{\begin{tcolorbox}[enhanced, breakable, sharp corners, boxrule=0pt,
+      colback=peSzurkeH, left=1.6mm, right=1.6mm, top=0.8mm, bottom=0.8mm, before skip=1.5mm, after skip=1.5mm,
+      fontupper=\footnotesize]}{\end{tcolorbox}}}}
+\makeatother
 % nyitókártya: rövid felvetés fehér kártyán, narancs felső éllel
 \newtcolorbox{pekartya}[1]{enhanced, breakable=false, sharp corners, colback=white, colframe=peVilagos,
   boxrule=0.5pt, toprule=2.4pt, colbacktitle=white, coltitle=peSotet, title={#1},

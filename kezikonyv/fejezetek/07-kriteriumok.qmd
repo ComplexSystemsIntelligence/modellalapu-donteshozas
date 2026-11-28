@@ -3,7 +3,7 @@
 ![](../abrak/gen/terkep-07.svg){width=100%}
 
 ::: {.kartya kartya="F07" title="Az olcsó megoldás elég jó neked?" demo="h07-kriteriumok#K02"}
-Az olcsó megoldás magas összpontszámot kap, majd valaki megkérdezi: eléri-e egyáltalán a szükséges úti célt? A hiányzó minimumfeltétel átírja a listát.
+Zoli használt elektromos autót keres, hogy hétvégente a vidéken élő szüleit is meglátogathassa. A táblázatában egy olcsó típus kapja a legtöbb pontot, amíg a felesége meg nem kérdezi: hazaérsz vele egy töltéssel? A hiányzó minimumfeltétel egy csapásra átrendezi a listát.
 
 **A lényeg:** A kötelező feltételeket a pontozás előtt kell ellenőrizni, mert megsértésüket egy magas összpontszám sem teszi jóvá.
 
@@ -20,10 +20,11 @@ A fejezet végére képes leszel
 - elkülöníteni a haszon-, a költség- és a célértékjellegű kritériumokat;
 - a kötelező korlátokat a pontozás előtt alkalmazni, és az előszűrést visszakereshetően dokumentálni;
 - felismerni a redundanciát, a kettős beszámítást és a preferenciális függést;
-- dominanciát vizsgálni, és a hiányzó adatot külön státuszként kezelni.
+- dominanciát vizsgálni, és a hiányzó adatot külön státuszként kezelni;
+- egy ajánlatkészlet Pareto-frontját meghatározni, a fronton belüli cserearányokat értelmezni, és felismerni, mikor tolja ki a frontot egy innováció.
 :::
 
-A fejezet a célfától a kritériumszótárig vezető úttal kezd. Ezután a mérési skálák és a kritériumok irányának kérdését tárgyalja, majd a kötelező korlátokat és az elfogadhatósági küszöböket. A negyedik szakasz a kritériumok közötti átfedésekkel és függésekkel foglalkozik, az ötödik a teljes értékelési táblázattal, a dominanciával és a hiányzó adatokkal. A fejezet két rövid pozicionálási kerettel zárul, amelyek a szubjektív tengelyek használatának korlátait mutatják meg.
+A fejezet a célfától a kritériumszótárig vezető úttal kezd. Ezután a mérési skálák és a kritériumok irányának kérdését tárgyalja, majd a kötelező korlátokat és az elfogadhatósági küszöböket. A negyedik szakasz a kritériumok közötti átfedésekkel és függésekkel foglalkozik, az ötödik a teljes értékelési táblázattal, a dominanciával és a hiányzó adatokkal. A hatodik szakasz a dominanciából a Pareto-front fogalmához jut el egy ár–minőség–határidő példán, és megmutatja, hogyan tolja el a frontot egy innováció. A fejezet két rövid pozicionálási kerettel zárul, amelyek a szubjektív tengelyek használatának korlátait mutatják meg.
 
 ## A célfától a kritériumszótárig {#sec-kriteriumszotar}
 
@@ -137,6 +138,112 @@ A **hiányzó adat** különleges kezelést kíván. A leggyakoribb hiba, hogy a
 A laptopok billentyűzetét a hallgató 1–5-ös skálán értékeli. Mielőtt a minősítéseket súlyozott összegbe tenné, minden fokozathoz leírást rendel: 1 = egy óránál hosszabb gépelésre alkalmatlan; 3 = egy jegyzetelős előadás végig kényelmes; 5 = egy egész napos írás is kényelmes. Azt is megkérdezi magától, hogy a 3 és a 4 közötti különbség ugyanannyit ér-e neki, mint az 1 és a 2 közötti. Mivel nem, az 1–5-ös értékekhez egy nem egyenletes értékskálát rendel (0, 40, 70, 90, 100), és ezt a választást a döntési naplóba is beírja.
 :::
 
+## Pareto-hatékonyság: ár, minőség és idő {#sec-pareto-hatekonysag}
+
+::: {.kartya kartya="K24" title="Gyorsan, jól vagy olcsón?" demo="h07-kriteriumok#K24"}
+Nóra tavasszal nyitotta meg a kis pékségét, és weboldalt szeretne. Tizenegy ajánlatot kap: van, amelyik olcsó, de két hónapig tart; van, amelyik gyors és gyönyörű, de a havi bevétele felébe kerül. A barátja nevetve idézi a régi mondást: „gyorsan, jól, olcsón – ebből kettőt választhatsz”.
+
+**A lényeg:** Ha egy ajánlat minden szempontból legalább olyan jó, mint egy másik, és valamiben jobb, a gyengébbet nyugodtan elengedhetjük. Ami marad, a Pareto-front, az a valódi választék; a fronton belül már csak cserearányok vannak.
+
+**Kérdés:** A tizenegy ajánlat közül melyeket zárnád ki azonnal, és melyek között kell valóban mérlegelned?
+:::
+
+A projektmenedzsment egyik legrégebbi tapasztalata, hogy a költség, az idő és a minőség egymással ütközik: ez a „vasháromszög” [@atkinson1999]. Az előző szakasz dominanciafogalma ezt a tapasztalatot pontossá teszi. Tekintsünk egy $A$ alternatívakészletet és $k$ kritériumot, amelyeket a $f(a) = (f_1(a), \dots, f_k(a))$ vektor foglal össze; az egyszerűség kedvéért mindegyiket maximalizálni szeretnénk (a költségjellegű kritériumot ellentett előjellel vesszük).
+
+::: {.fogalom title="Pareto-hatékonyság és Pareto-front"}
+Az $a$ alternatíva **dominálja** a $b$-t ($a \succ b$), ha $f_i(a) \ge f_i(b)$ minden $i$-re, és legalább egy $j$-re $f_j(a) > f_j(b)$. Az $a \in A$ alternatíva **Pareto-hatékony** (nem dominált), ha nincs olyan $b \in A$, amely dominálja. A Pareto-hatékony alternatívák halmaza
+$$
+P = \{\, a \in A : \nexists\, b \in A,\; b \succ a \,\},
+$$
+a képük a kritériumok terében, $f(P)$, a **Pareto-front**. Az **ideálpont** kritériumonként a legjobb elérhető értékekből áll; általában nem valósítható meg, mert a kritériumok ütköznek.
+:::
+
+A fogalom Vilfredo Pareto olasz közgazdász nevét viseli, aki a gazdasági jólét olyan állapotát vizsgálta, amelyben senki helyzete nem javítható anélkül, hogy másé ne romlana [@pareto1906]. A többcélú optimalizálás ugyanezt a gondolatot alkalmazza a kritériumokra: a fronton egy kritérium csak egy másik rovására javítható [@ehrgott2005].
+
+::: {.pelda title="Tizenegy ajánlat egy weboldalra"}
+Nóra tizenegy ajánlata három kritérium szerint:
+
+| Ajánlat | A | B | C | D | E | F | G | H | I | J | K |
+|:--|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|
+| ár (ezer Ft) ↓ | 450 | 600 | 380 | 520 | 700 | 400 | 650 | 480 | 550 | 820 | 590 |
+| minőség (pont) ↑ | 70 | 85 | 55 | 68 | 92 | 52 | 80 | 78 | 75 | 95 | 74 |
+| határidő (munkanap) ↓ | 30 | 25 | 40 | 35 | 20 | 45 | 30 | 28 | 40 | 15 | 18 |
+
+: Weboldal-ajánlatok ár, minőség és határidő szerint (szemléltető adatok) {#tbl-pareto-ajanlatok}
+
+A páronkénti összevetés négy dominált ajánlatot talál. D-t A és H is dominálja (mindkettő olcsóbb, jobb és gyorsabb), F-et C, G-t B, I-t H. A maradék hét ajánlat – A, B, C, E, H, J és K – alkotja a háromdimenziós Pareto-frontot: közülük bármelyik javítása valamelyik szempontban egy másik szempont romlásával jár.
+:::
+
+A [-@fig-pareto]. ábra az ár és a minőség síkjában mutatja az ajánlatokat. Két tanulság olvasható le róla. Az első a **cserearány**: a fronton haladva egy minőségpont egyre többe kerül. C-ből A-ba lépve 70 ezer forintért 15 pontot nyerünk (pontonként kb. 4,7 ezer forint), B-ből E-be 100 ezerért 7 pontot (kb. 14 ezer), E-ből J-be 120 ezerért már csak 3 pontot (40 ezer forint pontonként). A front tehát *csökkenő hozadékot* mutat, és a döntés ezen a ponton már arról szól, mennyit ér nekünk egy további minőségpont; ezt a kérdést a [-@sec-ertekfuggvenyek]. fejezet értékfüggvényei és súlyai teszik mérhetővé. A második tanulság a K ajánlaté: az ár–minőség síkban H dominálja, a háromdimenziós fronton mégis rajta van, mert ez a második leggyorsabb ajánlat. Ugyanaz a figyelmeztetés ez, mint a [-@fig-dominancia]. ábránál: egy szempont elhagyása hamis kizáráshoz vezet.
+
+![A weboldal-ajánlatok az ár és a minőség síkjában. A kék lépcsős vonal a Pareto-front; tőle jobbra és lefelé a dominált terület, ahol minden ajánlatnál van olcsóbb *és* jobb. Az új munkamódszerrel készült L és M ajánlat kitolja a frontot (narancs szaggatott vonal), és négy korábbi frontpontot (A, B, H, K) dominálttá tesz.](../abrak/gen/f07-pareto.svg){#fig-pareto width=94%}
+
+**Az innováció a frontot tolja el.** A fronton belüli választás mindig lemondással jár: a jobb minőséget idővel vagy pénzzel fizetjük meg. A valódi előrelépés az, ha a front maga mozdul el az ideálpont felé. Tegyük fel, hogy két ügynökség egy új, sablonokra és automatizált tesztelésre épülő munkamódszerrel ad ajánlatot: L 420 ezer forintért, 80 pontos minőséggel, 20 nap alatt; M 520 ezerért, 90 ponttal, 15 nap alatt. Az új front C, L, M, E és J lesz: L dominálja A-t és H-t, M pedig B-t és K-t. Négy korábban hatékony ajánlat egyetlen lépésben elveszíti az értelmét, miközben senki sem lett rosszabb, csak megjelent egy jobb lehetőség. Michael Porter ugyanezt írja le a vállalatok **termelékenységi határáról**: a működési hatékonyság javítása a határt tolja ki, a stratégia viszont arról szól, hol helyezkedik el valaki rajta [@porter1996]. Az értékinnováció gondolata szerint a legsikeresebb új ajánlatok éppen a megszokott cserearányt törik meg, egyszerre csökkentik a költséget és növelik a vevő értékét [@kim2005]. A [-@sec-alternativak]. fejezet alternatívakeresési módszerei tehát nemcsak a fronton belül keresnek, hanem a front eltolását is célozhatják; a [-@sec-idobeli-kovetkezmenyek]. fejezet Solow-modellje a gazdaság egészére mutatja meg ugyanezt.
+
+::: {.hiba title="A dominált alternatíva is befolyásolhatja a választást"}
+A dominált ajánlatot elvileg nyugodtan elhagyhatjuk, a viselkedési kísérletek mégis azt mutatják, hogy jelenléte eltolja a választást. Ha egy ajánlat mellé egy nála kicsit rosszabb, általa egyértelműen dominált „csali” kerül, többen választják a domináló ajánlatot, mint nélküle; ez a *csalihatás* (*decoy effect*) [@huber1982]. Ezért érdemes a Pareto-szűrést a döntés elején, írásban elvégezni, és a kizárt ajánlatokat indoklással naplózni: a táblázatból eltűnő csali már nem keretezi az összehasonlítást (vö. [-@sec-keretezes]. szakasz).
+:::
+
+::: {.demo app="h07-kriteriumok" nezet="K24" magassag="1150" title="Próbáld ki: a Pareto-front és eltolása"}
+Előbb tippeld meg, hány ajánlat marad a háromdimenziós fronton. Ezután válts tengelyt (ár–minőség, ár–határidő, minőség–határidő), és figyeld, mely pontok kerülnek a frontra a vetületben. Végül kapcsold be az innovációt: az alkalmazás megmutatja, mely korábbi frontpontok válnak dominálttá.
+:::
+
+::: {.pydemo title="Pareto-szűrés és a front eltolása"}
+A kód a dominanciát a definíció szerint ellenőrzi: minden ajánlatot összevet minden másikkal. Az `irany` vektor jelzi, melyik kritériumnál jobb a kisebb érték; ilyenkor a kód ellentett előjellel számol, így mindent maximalizálhat.
+
+```python
+import numpy as np
+import matplotlib.pyplot as plt
+
+nevek = list("ABCDEFGHIJK")
+# ár (ezer Ft), minőség (pont), határidő (munkanap)
+X = np.array([[450, 70, 30], [600, 85, 25], [380, 55, 40],
+              [520, 68, 35], [700, 92, 20], [400, 52, 45],
+              [650, 80, 30], [480, 78, 28], [550, 75, 40],
+              [820, 95, 15], [590, 74, 18]], dtype=float)
+irany = np.array([-1, 1, -1])   # -1: kisebb a jobb
+
+def dominalja(a, b, ir):
+    """Igaz, ha a minden szempontból legalább olyan jó,
+    mint b, és legalább egyben szigorúan jobb nála."""
+    a, b = a * ir, b * ir          # így mindent maximalizálunk
+    return np.all(a >= b) and np.any(a > b)
+
+def pareto(X, ir):
+    return [i for i in range(len(X))
+            if not any(dominalja(X[j], X[i], ir)
+                       for j in range(len(X)) if j != i)]
+
+front = pareto(X, irany)
+print("Pareto-front:", " ".join(nevek[i] for i in front))
+for i in range(len(X)):
+    ki = [nevek[j] for j in range(len(X))
+          if dominalja(X[j], X[i], irany)]
+    if ki:
+        print(f"  {nevek[i]} dominált, domináló: {ki}")
+
+# Innováció: két új ajánlat egy új munkamódszerrel
+X2 = np.vstack([X, [[420, 80, 20], [520, 90, 15]]])
+nevek2 = nevek + ["L", "M"]
+front2 = pareto(X2, irany)
+print("Új front:", " ".join(nevek2[i] for i in front2))
+
+# Az ár–minőség sík frontja az innováció előtt és után
+fig, ax = plt.subplots(figsize=(6, 4))
+ax.scatter(X2[:, 0], X2[:, 1], color="lightgray")
+for Y, nv, szin in [(X, nevek, "C0"), (X2, nevek2, "C1")]:
+    f2 = sorted(pareto(Y[:, :2], irany[:2]), key=lambda i: Y[i, 0])
+    ax.step(Y[f2, 0], Y[f2, 1], where="post", color=szin)
+    for i in f2:
+        ax.annotate(nv[i], Y[i, :2], xytext=(4, 4),
+                    textcoords="offset points")
+ax.set_xlabel("ár (ezer Ft)"); ax.set_ylabel("minőség (pont)")
+plt.show()
+```
+
+A futás eredménye: a front A, B, C, E, H, J és K; D-t A és H, F-et C, G-t B, I-t H dominálja. Az innováció után a front C, E, J, L és M.
+:::
+
 ## Szubjektív tengelyek és kategorizálás {#sec-szubjektiv-tengelyek}
 
 Két, a *The Decision Book*-ban szereplő keret jól mutatja, milyen nehéz szubjektív szempontokat skálára tenni. Mindkettő *szemléltető pozicionálás*, nem mérőeszköz.
@@ -185,6 +292,7 @@ Egy táblázatban gyakran látni, hogy a millió forintot, a kilométert és az 
 - A kettős beszámítás ugyanazt a következményt kétszer számolja el; a redundancia és a preferenciális függés az additív modell feltételeit veszélyezteti.
 - A dominanciát a teljes kritériumkészleten kell vizsgálni; a CASE02 négy jelöltje között nincs dominancia, így a végső sorrendet a preferenciák döntik el.
 - A hiányzó adat külön státusz, nem nulla.
+- A nem dominált alternatívák alkotják a Pareto-frontot; a fronton belül csak cserearányok vannak, a valódi előrelépés a front eltolása, amelyet egy új megoldás (innováció) hozhat.
 :::
 
 ::: {.onell}
@@ -193,6 +301,7 @@ Egy táblázatban gyakran látni, hogy a millió forintot, a kilométert és az 
 3. Egy új jelölt, F: költség 11, kibocsátás 80, hatótáv 440, kiesés 4, szervizpont 8, komfort 75. Dominálja-e valamelyik CASE02-jelölt?
 4. Egy elemző a „fogyasztás” és a „ötéves költség” kritériumot is felvenné. Mikor jelent ez kettős beszámítást, és mikor nem?
 5. Egy táblázatkezelő a hiányzó kiesési adatot nullának veszi. Milyen irányban torzítja ez az eredményt, és mit kellene tenni helyette?
+6. Nóra kap egy tizenkettedik ajánlatot: 500 ezer forint, 72 pont, 26 munkanap. Rákerül-e a Pareto-frontra (az innováció előtti tizenegy ajánlat mellett), és ha igen, melyik ajánlatot teszi dominálttá?
 
 ::: {.megoldas}
 1. A kötelező korlát olyan feltétel, amelyet minden elfogadható jelöltnek teljesítenie kell; a megsértését semmi sem kompenzálja. A kritérium kompenzálható: egy rossz eredményt másutt elért előny ellensúlyozhat. Egy akármilyen nagy súlyú kritérium is kompenzálható, így egy elég olcsó és tiszta, de a feladatot nem teljesítő jelölt is nyerhetne.
@@ -200,6 +309,7 @@ Egy táblázatban gyakran látni, hogy a millió forintot, a kilométert és az 
 3. D dominálja F-et: D költsége 11 (egyenlő), kibocsátása 70 (jobb), hatótávja 450 (jobb), kiesése 3 (jobb), szervizpontja 9 (jobb), komfortja 80 (jobb). F így kizárható.
 4. Kettős beszámítás, ha a fogyasztást a pénzügyi hatása miatt vesszük fel, mert az energia ára már a teljes birtoklási költség része. Nem az, ha a fogyasztás más értéket képvisel, amely a költségben nem jelenik meg, például az energiaellátás bizonytalanságát; ezt azonban külön meg kell indokolni.
 5. A kiesés költségjellegű kritérium, ezért a nulla a legjobb érték: a hiányzó adat a jelöltet indokolatlanul előnyhöz juttatja. Helyette az adatot be kell szerezni, vagy a számítást meg kell állítani, vagy egy dokumentált pótlási forgatókönyvvel kell megvizsgálni a rangsor érzékenységét.
+6. Rákerül, mert egyik ajánlat sem dominálja: H olcsóbb és jobb, de lassabb (28 > 26 nap); A olcsóbb, de rosszabb és lassabb; a nála gyorsabb ajánlatok (B, E, J, K) mind drágábbak. Az új ajánlat D-t (520; 68; 35) dominálja, amely azonban már korábban is dominált volt, így frontpontot nem szorít ki.
 :::
 :::
 
@@ -208,8 +318,10 @@ Egy táblázatban gyakran látni, hogy a millió forintot, a kilométert és az 
 - Keeney, R. L., Raiffa, H. (1976): *Decisions with Multiple Objectives* – a preferenciális függetlenség [@keeney1976].
 - Dodgson, J. S. és mtsai (2009): *Multi-Criteria Analysis: A Manual* – a teljesítménytáblázat és a kritériumok gyakorlati kezelése [@dodgson2009].
 - HM Treasury és DESNZ (2024) – a többkritériumos elemzés hivatalos brit útmutatója [@hmt2024mcda].
+- Ehrgott, M. (2005): *Multicriteria Optimization* – a Pareto-hatékonyság és a front matematikai kezelése [@ehrgott2005].
+- Porter, M. E. (1996): What is strategy? – a termelékenységi határ és a stratégiai pozíció [@porter1996].
 :::
 
 ::: {.labor}
-A Döntési műhely 7. műhelyében a kritériumszerkesztővel (H07) elkészítheted a CASE02 vagy egy saját döntés kritériumszótárát, alkalmazhatod a kötelező korlátokat, és vizsgálhatod a dominanciát. Az E07 munkafüzet a kritériumszótárt, az adatminőségi táblát és a szűrési naplót tartalmazza; az üres cellák nem válnak nullává, hanem külön jelzést kapnak.
+A Döntési műhely 7. műhelyében a kritériumszerkesztővel (H07) elkészítheted a CASE02 vagy egy saját döntés kritériumszótárát, alkalmazhatod a kötelező korlátokat, és vizsgálhatod a dominanciát; a K24 nézetben a Pareto-frontot és annak eltolását is kipróbálhatod. Az E07 munkafüzet a kritériumszótárt, az adatminőségi táblát és a szűrési naplót tartalmazza; az üres cellák nem válnak nullává, hanem külön jelzést kapnak. Az N07 notebook a fejezet Python-demóját futtatja.
 :::

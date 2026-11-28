@@ -3,7 +3,7 @@
 ![](../abrak/gen/terkep-21.svg){width=100%}
 
 ::: {.kartya kartya="F21" title="Melyik lépéstől kezd el terjedni?" demo="h21-terjedes#K18"}
-Az új digitális szolgáltatás hónapokig alig terjed. Amikor egy közösségi csomópont csatlakozik, sokan egyszerre kezdik használni, és a csapat azt keresi, mi változott.
+Petra hónapok óta népszerűsíti a falu új telekocsi-alkalmazását, de alig valaki használja. Aztán beszáll a sportegyesület népszerű edzője, és egy hét alatt több tucatnyian regisztrálnak. Petra azt próbálja megérteni, mi változott valójában.
 
 **A lényeg:** A terjedés ütemét a kapcsolatok, az elfogadási küszöbök és a korábbi lépések együtt alakíthatják.
 
@@ -16,14 +16,14 @@ Egy új szolgáltatás, technológia vagy gyakorlat elterjedése ritkán egyenle
 A fejezet végére képes leszel
 
 - megkülönböztetni a gyors növekedést a valódi rezsimváltástól (fordulóponttól);
-- leírni a kontaktuson alapuló terjedést (diffúzió, SIS-modell) és a perkoláció küszöbét;
-- megmagyarázni az egyéni elfogadási küszöbök és a társas hatás szerepét egy kaszkádban;
+- leírni a kontaktuson alapuló terjedést (diffúzió, SIS- és SIR-modell), az alap reprodukciós számot és a perkoláció küszöbét;
+- megmagyarázni az egyéni elfogadási küszöbök, a láthatóság és a társas hatás szerepét egy kaszkádban, és elkülöníteni a társas hatást a szelekciótól;
 - elkülöníteni az elfogadói csoportok üzleti keretét a formális diffúziós modelltől;
 - a Pólya-urna példáján megmutatni a megerősítést és a bezáródást;
 - korai jelzőszámokat és egy kísérletet javasolni a kritikus feltevés mérésére.
 :::
 
-A fejezet a perkolációval és a kontaktuson alapuló terjedéssel kezd. Ezután az egyszerű diffúziót és a SIS-modellt, majd az elfogadási küszöböket tárgyalja. A negyedik szakasz az elfogadói csoportok és a szakadék keretét, az ötödik a Pólya-urnát és a bezáródást mutatja be. A fejezet a bevezetési stratégiával és a korai jelzőszámokkal zárul.
+A fejezet a perkolációval és a kontaktuson alapuló terjedéssel kezd. Ezután az egyszerű diffúziót, a SIS- és a SIR-modellt, majd az elfogadási küszöböket és az álló ováció modelljét tárgyalja. A negyedik szakasz az elfogadói csoportok és a szakadék keretét, az ötödik a Pólya-urnát és a bezáródást mutatja be. A fejezet a bevezetési stratégiával és a korai jelzőszámokkal zárul.
 
 ::: {.eset eset="7" title="CASE07 – Digitális szolgáltatás bevezetése"}
 Az egyetem a vállalati képzéshez egy online gyakorló- és mentorplatformot indít. A célközönség néhány ezer szakember a régió cégeinél. A felhasználók egy része akkor csatlakozik, ha a kollégái közül már néhányan használják, más részük akkor, ha a szakmai közösségük ismert alakjai ajánlják. A csapat azt mérlegeli, kiket érdemes elsőként megnyerni. A számértékek szemléltetők.
@@ -65,6 +65,38 @@ Két szolgáltatás ugyanannyi felhasználót ér el egy év alatt. Az egyiknél
 
 A Bass-modell két paramétere két különböző beavatkozást sugall. Ha $p$ (a külső hatás) a meghatározó, a hirdetés és a közvetlen megkeresés gyorsít. Ha $q$ (az utánzás) a meghatározó, az ajánlási programok, a közösségi jelenlét és a korai elfogadók láthatósága hatékonyabb. A **SIS-modell** (*susceptible–infected–susceptible*) a járványtanból ismert változat, amelyben az elfogadók egy idő után fel is hagyhatnak a használattal: az elfogadók aránya akkor marad fenn tartósan, ha a terjedési ráta és a felhagyási ráta aránya meghalad egy küszöböt, különben a használat kihal [@pastorsatorras2015]. Egy előfizetéses szolgáltatásnál ez a lemorzsolódás szerepére figyelmeztet: hiába a gyors terjedés, ha a felhasználók gyorsabban hagyják el, mint ahogy újak érkeznek.
 
+A járványtan klasszikus modellje, a **SIR-modell** (*susceptible–infected–recovered*) William Kermack és Anderson McKendrick 1927-es munkájára megy vissza [@kermack1927]. A népesség fogékony ($S$), fertőző ($I$) és már nem fertőző, védett ($R$) részre oszlik; egy fertőző $\beta$ rátával adja tovább a fertőzést a fogékonyaknak, és $\gamma$ rátával gyógyul meg:
+$$
+\dot S = -\beta S I, \qquad \dot I = \beta S I - \gamma I, \qquad \dot R = \gamma I .
+$$ {#eq-sir}
+A kulcsmennyiség az **alap reprodukciós szám**, $R_0 = \beta/\gamma$: ennyi új esetet okoz egy fertőző egy teljesen fogékony népességben. Ha $R_0 < 1$, a terjedés elhal; ha $R_0 > 1$, járvány tör ki. Ez a perkolációhoz hasonló küszöb: $R_0 = 1$ körül egy kis változás dönti el, helyi marad-e a terjedés. A járvány akkor kezd lecsengeni, amikor a fogékonyak aránya $1/R_0$ alá esik, ezért a **nyájimmunitás** küszöbe $1 - 1/R_0$, $R_0 = 2{,}5$ mellett 60%. A modell kevésbé ismert következménye, hogy a járvány nem fertőz meg mindenkit: a végül megfertőződöttek $z$ aránya a $z = 1 - e^{-R_0 z}$ egyenlet megoldása, $R_0 = 2{,}5$-nél 89%, $R_0 = 1{,}5$-nél 58%, a csúcson pedig egyszerre 23%, illetve 6% fertőző. A beavatkozások (távolságtartás, oltás, egy hír esetén a forrás ellenőrzése) a tényleges reprodukciós számot szorítják le: egy járvány vagy egy álhír terjedésének megfékezéséhez nem kell mindenkit elérni, elég a terjedést a küszöb alá vinni [@pastorsatorras2015].
+
+::: {.pydemo title="SIR-modell: csúcs, végső méret és nyájimmunitás"}
+A differenciálegyenlet-rendszert a `solve_ivp` numerikusan oldja meg; a végső méretet a $z = 1 - e^{-R_0 z}$ egyenlet gyöke is megadja, a kettőnek egyeznie kell.
+
+```python
+import numpy as np
+from scipy.integrate import solve_ivp
+from scipy.optimize import brentq
+
+def sir(t, y, beta, gamma):
+    S, I, R = y
+    return [-beta * S * I, beta * S * I - gamma * I, gamma * I]
+
+gamma = 0.2                      # átlagosan 5 napig fertőző
+for R0 in [1.5, 2.5]:
+    meg = solve_ivp(sir, (0, 400), [0.999, 0.001, 0.0],
+                    args=(R0 * gamma, gamma), max_step=0.5)
+    S, I, R = meg.y
+    z = brentq(lambda z: z - (1 - np.exp(-R0 * z)), 1e-6, 1)
+    print(f"R0 = {R0}: csúcs {I.max():.1%} a "
+          f"{meg.t[I.argmax()]:.0f}. napon; végül {R[-1]:.1%} "
+          f"(egyenletből {z:.1%}); nyájimmunitás {1 - 1/R0:.0%}")
+```
+
+A futás eredménye: $R_0 = 1{,}5$-nél a csúcs 6,4% az 57. napon, végül a népesség 58,4%-a fertőződik meg (az egyenlet szerint 58,3%), a nyájimmunitás küszöbe 33%; $R_0 = 2{,}5$-nél a csúcs 23,4% a 24. napon, a végső arány 89,3%, a küszöb 60%.
+:::
+
 ::: {.demo app="h21-terjedes" nezet="D40b" magassag="860" title="Próbáld ki: diffúziós görbék"}
 Változtasd a külső hatás és az utánzás paraméterét, és figyeld meg külön görbén a napi új és a kumulált elfogadókat. Keresd meg azt a beállítást, amelynél a csúcs a leghamarabb jön.
 :::
@@ -76,6 +108,74 @@ Mark Granovetter **küszöbmodellje** szerint minden ember egy saját küszöbbe
 ![A Granovetter-féle küszöbmodell. A kék lépcső (küszöbök 0, 1, 2, …) végig a vonal fölött marad: teljes kaszkád. A narancs lépcsőben egyetlen küszöb 1 helyett 2, a lépcső 1-nél eléri a vonalat, és a kaszkád megáll.](../abrak/gen/f21-kuszob.svg){#fig-kuszob width=74%}
 
 A két csoport átlagos küszöbe szinte azonos, a kimenetel mégis gyökeresen eltér. A tanulság kettős. Az egyéni preferenciák *eloszlása* és nem az átlaga dönti el a kollektív eredményt. Ráadásul egy kis változás a küszöbök eloszlásában fordulópontot okozhat. A CASE07-ben ez azt jelenti, hogy nem elég az átlagos felhasználót meggyőzni: a terjedés azon múlik, vannak-e elég alacsony küszöbű felhasználók minden lépcsőfokon, és ha valahol hiányzik egy fok, azt célzott beavatkozással (például egy kísérleti csoport bevonásával) lehet pótolni.
+
+### Álló ováció: láthatóság és társas hatás {#sec-allo-ovacio}
+
+::: {.kartya kartya="K37" title="Kik döntik el, hogy feláll-e a közönség?" demo="h21-terjedes#K37"}
+Panni egy bemutató végén lelkesen tapsol, de ülve marad: az előadás jó volt, nem kiemelkedő. Az első sor közepén néhányan felállnak, aztán egyre többen a mögöttük ülők közül; fél perc múlva Panni is áll. Hazafelé a villamoson azon gondolkodik, hogy tulajdonképpen mikor döntött így, és vajon egy másik estén, ugyanettől az előadástól is felállt volna-e.
+
+**A lényeg:** A társas kaszkád nemcsak a küszöbökön, hanem azon is múlik, ki kit lát. Akit sokan látnak, annak a döntése aránytalanul sokat számít; ugyanaz az előadás a nézők elhelyezkedésétől függően kaphat álló ovációt vagy maradhat langyos.
+
+**Kérdés:** Mi befolyásolja jobban, hogy kialakul-e álló ováció: az előadás minősége vagy az, hogy kik ülnek elöl?
+:::
+
+John Miller és Scott Page **álló ováció** modellje a küszöbmodellt térbe helyezi [@miller2004]. Minden néző saját benyomást szerez az előadásról (a minőség plusz egyéni zaj), és feláll, ha ez egy küszöböt meghalad. Ezután mindenki körülnéz: ha az általa látott nézők többsége áll, ő is feláll, ha többségük ül, leül. A nézők az előttük ülők egy kúp alakú csoportját látják, így a modell két jelenséget is láthatóvá tesz. Az egyik az információ aszimmetriája: az elöl ülők senkit sem látnak, őket viszont mindenki látja, ezért a döntésük aránytalanul sokat számít. A másik, hogy a végeredmény nemcsak az előadás minőségén, hanem a nézők elhelyezkedésén és a láthatóság szerkezetén is múlik.
+
+Egy 12 soros, soronként 20 fős nézőtéren a nézők benyomása a 0,55-ös minőség körül 0,15 szórással ingadozik, és aki 0,6 fölötti benyomást szerez, azonnal feláll; ez a nézők 36%-a. Ha mindenki a legfeljebb négy sorral előtte ülők többségét követi, negyven véletlen közönség átlagában a végén 32% áll: az ováció elhal. Ha viszont az első sor közepén nyolc díszvendég azonnal feláll – a közönség mindössze 4%-a –, a végén átlagosan 66% áll ([-@fig-ovacio]. ábra). Ugyanaz az előadás, ugyanazok a nézők, csak a láthatóság szerkezete más.
+
+![Az álló ováció modellje egy 12 × 20-as nézőtéren (fent a színpad). Bal oldalon a nézők saját benyomás alapján hozott első döntése, jobb oldalon a végállapot, miután mindenki az előtte látottak többségét követte. Felső sor: díszvendégek nélkül; alsó sor: ugyanaz a közönség, de az első sor közepén nyolc díszvendég azonnal feláll.](../abrak/gen/f21-ovacio.svg){#fig-ovacio width=100%}
+
+A modell egy módszertani csapdára is figyelmeztet, amelyet Page az **azonosítási problémának** nevez [@page2018]: ha az adatokban az egymás mellett ülők együtt állnak fel, ez lehet társas hatás (egymást követik), de lehet **szelekció** is (a lelkes rajongók eleve együtt ültek). A két mechanizmus ugyanazt a mintázatot adja, de más beavatkozást kíván; elválasztásukhoz kísérlet vagy időben rendezett, egyéni szintű adat kell ([-@sec-oksag]. szakasz). A CASE07-ben ez azt jelenti, hogy ha egy-egy csapatban mindenki használja a platformot, nem biztos, hogy egymást győzték meg: lehet, hogy a digitálisan nyitottabb kollégák eleve egy csapatba kerültek.
+
+::: {.demo app="h21-terjedes" nezet="K37" magassag="1100" title="Próbáld ki: álló ováció"}
+Előbb tippeld meg, mi számít többet: a minőség vagy az, hogy kik ülnek elöl. Ezután indíts tapsot különböző minőségek, küszöbök és látótávolságok mellett, ültess díszvendégeket az első sorba, és futtass negyven véletlen közönséget egyszerre: az alkalmazás összeveti a kezdeti és a végső állók arányát.
+:::
+
+::: {.pydemo title="Az álló ováció modellje"}
+Minden néző a legfeljebb `mely` sorral előtte ülők kúp alakú csoportját látja (soronként egy-egy széksorral szélesebben), és a többséghez igazodik. A kód negyven véletlen közönségen hasonlítja össze a díszvendégek nélküli és a díszvendégekkel induló estét.
+
+```python
+import numpy as np
+
+def ovacio(q, vip=0, sorok=12, oszl=20, sd=0.15, kuszob=0.6,
+           mely=4, mag=0):
+    """Álló ováció; a 0. sor van a színpadnál. A kezdeti és a
+    végső állók arányát adja vissza."""
+    rng = np.random.default_rng(mag)
+    benyomas = q + sd * rng.standard_normal((sorok, oszl))
+    all_ = benyomas > kuszob
+    if vip:                          # díszvendégek az első sorban
+        k = (oszl - vip) // 2
+        all_[0, k:k + vip] = True
+    kezdo = all_.mean()
+    for _ in range(50):
+        uj = all_.copy()
+        for r in range(1, sorok):
+            for c in range(oszl):
+                # látott nézők: legfeljebb `mely` sorral előrébb,
+                # soronként eggyel szélesebb kúpban
+                latott = [all_[rr, cc]
+                          for rr in range(max(0, r - mely), r)
+                          for cc in range(oszl)
+                          if abs(cc - c) <= r - rr]
+                arany = np.mean(latott)
+                if arany > 0.5:
+                    uj[r, c] = True
+                elif arany < 0.5:
+                    uj[r, c] = False
+        if (uj == all_).all():
+            break
+        all_ = uj
+    return kezdo, all_.mean()
+
+for vip in [0, 8]:
+    e = np.array([ovacio(0.55, vip, mag=m) for m in range(40)])
+    print(f"{vip} díszvendég: kezdetben {e[:, 0].mean():.0%}, "
+          f"a végén {e[:, 1].mean():.0%} áll")
+```
+
+A futás eredménye: díszvendégek nélkül a nézők 36%-a áll fel elsőre, a végén 32% áll; nyolc díszvendéggel kezdetben 38%, a végén 66%.
+:::
 
 ## A szakadékmodell és a célcsoportok {#sec-szakadek}
 
@@ -124,8 +224,9 @@ Egy egyetemen két oktatásszervezési rendszer közül választanak. Az egyiket
 ::: {.osszefoglalo}
 - A fordulópont egy paraméter kis változására bekövetkező rezsimváltás; nem azonos a folytonos, gyors növekedéssel.
 - A perkolációnak éles küszöbe van, amely alatt a terjedés helyi, fölötte átfogó.
-- A Bass-modell a külső hatás és az utánzás kombinációjából S alakú elfogadási görbét ad; a két paraméter más beavatkozást sugall. A SIS-modellben a terjedés és a felhagyás aránya dönti el, fennmarad-e a használat.
+- A Bass-modell a külső hatás és az utánzás kombinációjából S alakú elfogadási görbét ad; a két paraméter más beavatkozást sugall. A SIS-modellben a terjedés és a felhagyás aránya dönti el, fennmarad-e a használat; a SIR-modellben az $R_0 > 1$ küszöb dönti el, kitör-e a járvány, és a nyájimmunitás küszöbe $1 - 1/R_0$.
 - A küszöbmodellben a küszöbök eloszlása, nem az átlaga dönti el a kaszkádot; egy kis változás fordulópontot okozhat.
+- Az álló ováció modelljében a láthatóság szerkezete is számít: a sokak által látott kevesek döntése a kaszkád kimenetelét is megfordíthatja. Az együtt mozgó szomszédok mintázata társas hatásból és szelekcióból is eredhet.
 - Rogers csoportjai leíró kategorizálás, Moore szakadéka üzleti keret, a Bass-modell mechanizmus; a hármat külön kell kezelni.
 - A Pólya-urna megerősítés révén útfüggőséghez és bezáródáshoz vezet: a korai, véletlen események tartósan meghatározzák a végeredményt.
 - Egy S alakú görbe nem azonosítja az okot; a mechanizmust kísérlettel és egyéni szintű jelzőszámokkal kell ellenőrizni.
@@ -137,6 +238,8 @@ Egy egyetemen két oktatásszervezési rendszer közül választanak. Az egyiket
 3. A Granovetter-példában miért áll meg a kaszkád, ha egyetlen ember küszöbe 1 helyett 2?
 4. Mit jelent, hogy a Pólya-urnában a határérték minden futásban más? Milyen döntési tanulsága van?
 5. Egy csapat a szolgáltatás S alakú elfogadási görbéjéből arra következtet, hogy a szájhagyomány hajtja a terjedést. Mit vetnél ellen?
+6. Egy fertőző betegségnél $\beta = 0{,}3$ naponta, és a betegek átlagosan 5 napig fertőzőek. Mekkora $R_0$, és a népesség hány százalékát kellene beoltani a nyájimmunitáshoz?
+7. Egy cégnél azt látják, hogy az új eszközt egy-egy csapaton belül vagy mindenki, vagy senki sem használja. Miért nem bizonyítja ez önmagában, hogy a kollégák egymást győzik meg?
 
 ::: {.megoldas}
 1. A fordulópontnál egy paraméter kis változása a rendszert egy másik rezsimbe viszi (például helyi helyett átfogó terjedés); az exponenciális növekedés gyorsuló szakasza folytonos, előre jelezhető változás, rezsimváltás nélkül.
@@ -144,6 +247,8 @@ Egy egyetemen két oktatásszervezési rendszer közül választanak. Az egyiket
 3. Mert az első (0-s küszöbű) ember csatlakozása után senki sem csatlakozik, akinek a küszöbe 1, hiszen ilyen ember már nincs; a 2-es küszöbűek két csatlakozott embert várnának.
 4. A piros golyók aránya minden futásban egy határértékhez tart, de a határérték a korai, véletlen húzásoktól függ, és futásonként más. A döntési tanulság: a korai lépések értéke aránytalanul nagy, és egy kedvező kimenetel szerencsés korai sorozat eredménye is lehet.
 5. Egy S alakú görbe sokféle mechanizmusból kijöhet (külső hatás, küszöbkaszkád, normális eloszlású bevezetési időpontok). A szájhagyomány szerepét egyéni szintű adatokkal (meghívásból érkezők aránya) vagy kísérlettel kell igazolni.
+6. $\gamma = 1/5 = 0{,}2$, így $R_0 = 0{,}3/0{,}2 = 1{,}5$; a nyájimmunitáshoz $1 - 1/1{,}5 \approx 33\%$-os védettség kell.
+7. Mert a mintázatot szelekció is okozhatja: a hasonló beállítottságú (például digitálisan nyitott) kollégák eleve egy csapatba kerülhettek. A társas hatás és a szelekció elválasztásához kísérlet vagy időben rendezett, egyéni szintű adat kell (ki mikor kezdte használni, kinek a csatlakozása után).
 :::
 :::
 
@@ -151,10 +256,12 @@ Egy egyetemen két oktatásszervezési rendszer közül választanak. Az egyiket
 - Rogers, E. M. (2003): *Diffusion of Innovations* – az elfogadói csoportok és az innovációk terjedése [@rogers2003].
 - Bass, F. M. (1969) – a diffúziós modell [@bass1969].
 - Granovetter, M. (1978): Threshold models of collective behavior [@granovetter1978].
+- Miller, J. H., Page, S. E. (2004): The standing ovation problem – társas hatás térbeli láthatósággal [@miller2004].
+- Kermack, W. O., McKendrick, A. G. (1927) – a SIR-modell és a járványküszöb [@kermack1927].
 - Arthur, W. B. (1989) – megerősítés és technológiai bezáródás [@arthur1989].
 - Page, S. E. (2018): *The Model Thinker* – fordulópontok, perkoláció és útfüggőség [@page2018].
 :::
 
 ::: {.labor}
-A Döntési műhely 21. műhelyében a terjedési alkalmazással (H21) a perkolációt, a SIS-modellt, a küszöbkaszkádot és a Pólya-urnát próbálhatod ki, ismételt futásokkal. Az N21 notebook a Bass-modellt és a Pólya-urnát szimulálja; a determinisztikus és a sztochasztikus eredmény külön jelölést kap, és azonos paraméterek mellett több futás is látható.
+A Döntési műhely 21. műhelyében a terjedési alkalmazással (H21) a perkolációt, a SIS-modellt, a küszöbkaszkádot, a Pólya-urnát és az álló ováció modelljét próbálhatod ki, ismételt futásokkal. Az N21 notebook a Bass-modellt és a Pólya-urnát szimulálja; a determinisztikus és a sztochasztikus eredmény külön jelölést kap, és azonos paraméterek mellett több futás is látható.
 :::

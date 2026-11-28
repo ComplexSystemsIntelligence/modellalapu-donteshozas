@@ -40,7 +40,7 @@ def egyezik(nev, ertek, ref, tol=1e-3):
 def nb(cim, cel, cellak):
     return [("md", f"# {cim}\n\n{cel}"), ("code", ALAP)] + cellak
 
-C2 = '''# CASE02 adatai (a tankönyv C. függeléke)
+C2 = '''# CASE02 adatai (a tankönyv D. függeléke)
 ALT = ["A", "B", "C", "D", "E"]; KRIT = ["C1 költség", "C2 kibocsátás", "C3 hatótáv", "C4 kiesés", "C5 szerviz", "C6 komfort"]
 IRANY = ["min", "min", "max", "min", "max", "max"]
 L = np.array([8, 0, 200, 0, 0, 0.]); U = np.array([18, 200, 600, 20, 10, 100.])
@@ -394,6 +394,31 @@ eredm = [egyezik(f"additív {a}", E["additiv"][a], ref["additiv"][a]) for a in E
 eredm += [egyezik("költségsúly-küszöb", E["kuszob_koltsegsuly_A_D"], 0.44086), egyezik("P(D<A)", M["P(D<A)"], refmc["fuggo"]["P(D<A)"])]
 print("Minden ellenőrzés megfelel:", all(eredm))'''),
 ])
+
+# --- A tankönyv Python-demói: a fejezetek pydemo-dobozaiból, változtatás nélkül (egyetlen forrás) ---
+sys.path.insert(0, str(HERE.parents[1] / "_shared" / "scripts"))
+from demok import fejezet_demok
+import re as _re
+
+def _fejezetcim(n):
+    f = sorted((HERE.parents[1] / "kezikonyv/fejezetek").glob(f"{n:02d}-*.qmd"))[0]
+    return _re.match(r"# (.+?) \{", f.read_text(encoding="utf-8").splitlines()[0]).group(1)
+
+def demo_cellak(n):
+    d = fejezet_demok(n)
+    if not d: return []
+    c = [("md", f"## A tankönyv Python-demói ({n}. fejezet)\n\nAz alábbi cellák a kézikönyv {n}. fejezetének Python-demói, "
+                "változtatás nélkül. A paraméterek átírásával saját kísérletet futtathatsz; a kód magyarázatát a kézikönyv "
+                "B. függeléke (rövid Python-útmutató) adja.")]
+    for cim, kod in d: c += [("md", f"### {cim}"), ("code", kod)]
+    return c
+
+for _nev in list(NB): NB[_nev] = NB[_nev] + demo_cellak(int(_nev[1:3]))
+for _n in range(1, 29):
+    _nev = f"N{_n:02d}.ipynb"
+    if _nev not in NB and fejezet_demok(_n):
+        NB[_nev] = nb(f"{_n}. műhely – {_fejezetcim(_n)}", f"A notebook a kézikönyv {_n}. fejezetének Python-demóit futtatja; a cellák a könyv kódjával azonosak.", []) + demo_cellak(_n)
+NB = dict(sorted(NB.items()))
 
 def keszit(nev, cellak, futtat=True):
     nb_ = nbf.v4.new_notebook()

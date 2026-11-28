@@ -1,11 +1,12 @@
-# Markov-állapotok {#sec-muhely-20}
+# Markov-állapotok és sorok {#sec-muhely-20}
 
 ::: {.cel}
 A műhely végére képes leszel
 
 - Markov-lánc átmenetmátrixát felírni és állapoteloszlást számítani;
 - rendelkezésre állást, elnyelési időt és költséget számítani;
-- politikákat (halasztás és karbantartás) összevetni.
+- politikákat (halasztás és karbantartás) összevetni;
+- várakozási sort születési–halálozási folyamatként modellezni és a Little-törvényt alkalmazni.
 :::
 
 **Háttér:** [20. fejezet – Állapotváltások és szekvenciális döntések](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/kezikonyv/fejezetek/20-allapotvaltasok.html). A műhely a fejezet kártyáihoz tartozó interaktív nézeteket, a munkafüzetet, a notebookot és a feladatokat fogja össze.
@@ -14,13 +15,14 @@ A műhely végére képes leszel
 
 ::: {.content-visible when-format="html"}
 ```{=html}
-<iframe class="alkalmazas" src="../alkalmazasok/h20-markov.html" title="Markov-állapotok" loading="lazy" style="width:100%;height:1150px;border:1px solid #d8dee6;border-radius:4px"></iframe>
+<iframe class="alkalmazas" src="../alkalmazasok/h20-markov.html" title="Markov-állapotok és sorok" loading="lazy" style="width:100%;height:1150px;border:1px solid #d8dee6;border-radius:4px"></iframe>
 ```
 :::
 
 [Az alkalmazás megnyitása külön lapon](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h20-markov.html). A nézetek közvetlenül is elérhetők:
 
 - [K17 – Állapotok és politikák](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h20-markov.html#K17)
+- [K36 – Várakozási sorok](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h20-markov.html#K36)
 
 Minden nézet ugyanazt az ívet követi: előbb rögzíted a tippedet, aztán kísérletezel, végül egy mondatban leírod, melyik feltevésen múlik a következtetés. A bevitt adatok csak a saját böngésződben maradnak.
 
@@ -30,12 +32,14 @@ Minden nézet ugyanazt az ívet követi: előbb rögzíted a tippedet, aztán k�
 2. Hasonlítsd össze a két politika 12 havi rendelkezésre állását és költségét (68,4% és 83,1%; 1,39 és 1,11 M Ft).
 3. Rontsd el egy sor összegét: mit jelez az alkalmazás?
 4. Kapcsold be a csere utáni újraindulást: mi a stacionárius eloszlás?
-5. Az **E20** munkafüzetben és az **N20** notebookban számold ki az elnyelésig várható időt (30,2 és 72 hónap).
+5. A **K36** nézetben tippeld meg két külön sor átlagos idejét (30 perc), majd szimulálj egy munkahetet külön és közös sorral. Mekkora a különbség, és hogyan változik 18 hallgató/óra mellett?
+6. Állíts be egy harmadik ablakot: mennyivel csökken az átlagos idő (7,2 perc)? Ellenőrizd a Little-törvényt az alkalmazás táblázatában (L = λW).
+7. Az **E20** munkafüzetben és az **N20** notebookban számold ki az elnyelésig várható időt (30,2 és 72 hónap).
 
 ## Munkafüzet és notebook {.unnumbered}
 
 - **E20.xlsx** – [letöltés](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/munkafuzetek/E20.xlsx). Makró nélküli Excel-munkafüzet látható képletekkel; az *Ellenőrzés* lap a kézikönyv referenciaértékeivel veti össze az eredményt.
-- **N20.ipynb** – [megnyitás Google Colabban](https://colab.research.google.com/github/ComplexSystemsIntelligence/modellalapu-donteshozas/blob/main/gyakorlat/notebookok/N20.ipynb). A notebook a tárolóból tölti be az adatokat, és az utolsó cellája ellenőrzi a kézikönyv számait.
+- **N20.ipynb** – [megnyitás Google Colabban](https://colab.research.google.com/github/ComplexSystemsIntelligence/modellalapu-donteshozas/blob/main/gyakorlat/notebookok/N20.ipynb). A notebook a kézikönyv számait reprodukálja és ellenőrzi; a végén a fejezet Python-demói következnek, változtatás nélkül.
 
 ## Mintapromptok {.unnumbered}
 
@@ -49,21 +53,30 @@ Egy berendezés állapotai és havi átmenetei: [mátrix]. Ellenőrizd, hogy min
 Magyarázd el legfeljebb 100 szóban egy üzemeltetési vezetőnek, mit jelent a Markov-feltevés, és mikor nem teljesül.
 :::
 
+::: {.prompt title="3. mintaprompt"}
+Egy ügyfélszolgálat adatait adom meg [érkezések óránként, átlagos ügyintézési idő, ügyintézők száma]. Számold ki M/M/c modellel az átlagos várakozási időt, és mutasd meg, mennyit változtatna egy további ügyintéző vagy egy közös sor. Nevezd meg, mely feltevések a legkevésbé reálisak (például az érkezések napi ingadozása), és ne találj ki adatot.
+:::
+
 ## Ellenőrző szempontok {.unnumbered}
 
 - Az átmenetmátrix sorösszegei 1.
 - Az állapoteloszlás számítása helyes.
 - A politikák összevetése rendelkezésre állás és költség szerint is megtörtént.
 - A Markov-feltevés érvényessége megvitatott.
+- A sorbanállási modell feltevései (véletlen érkezés, exponenciális kiszolgálás, stacionárius állapot) meg vannak nevezve, és ρ < 1 ellenőrzött.
 
 ::: {.onell}
 1. Mit jelent a Markov-feltevés?
 2. Mi az elnyelő állapot?
 3. Miért lehet a drágább karbantartás összességében olcsóbb?
+4. Mit jelent, ha ρ ≥ 1 egy sorbanállási rendszerben?
+5. Mire jó a Little-törvény a gyakorlatban?
 
 ::: {.megoldas}
 1. Hogy a következő állapot valószínűsége csak a jelenlegi állapottól függ, a korábbi előzményektől nem.
 2. Olyan állapot, amelyből nincs kilépés (itt a cserére váró állapot, csere nélkül).
 3. Mert ritkábban kerül a jármű javításra és cserére, és ezek költsége nagyobb a karbantartás havi díjánál.
+4. Hogy hosszú távon több ügyfél érkezik, mint amennyit a kiszolgálók el tudnak látni: a sor korlátlanul nő, és nincs stacionárius állapot.
+5. A rendszerben lévők átlagos számából és az érkezési rátából részletes modell nélkül kiszámítható az átlagos átfutási idő, és fordítva.
 :::
 :::

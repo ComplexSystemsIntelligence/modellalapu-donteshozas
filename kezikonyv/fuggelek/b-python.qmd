@@ -1,0 +1,176 @@
+# Rövid Python-útmutató {#sec-python}
+
+A könyv Python-demói rövid, önálló programok: néhány sorban kiszámolják egy modell eredményét, és ahol hasznos, ábrát is rajzolnak. Ez a függelék nem programozási tankönyv. Annyit mutat be a Python nyelvből és a használt csomagokból, amennyi a demók elolvasásához, futtatásához és bátor átírásához kell. Először a futtatás módját, majd a nyelv alapelemeit, végül a négy tudományos csomagot (NumPy, pandas, Matplotlib, SciPy) tekintjük át; a függelék a demók módosításának menetével, a leggyakoribb hibákkal és néhány mintaprompttal zárul. Aki mélyebben szeretne elmerülni a nyelvben, a Python hivatalos oktatóanyagával [@python_tutorial] és Jake VanderPlas szabadon olvasható adattudományi kézikönyvével [@vanderplas2016] folytathatja.
+
+## A demók futtatása {#sec-py-futtatas}
+
+A demók kétféleképpen futtathatók. A **legegyszerűbb** a Google Colab: a *Döntési műhely* minden fejezethez tartozó notebookja a kézikönyv adott fejezetének összes Python-demóját változtatás nélkül tartalmazza, így a műhelyoldal Colab-linkjére kattintva, telepítés nélkül, böngészőből futtathatók (Futtatási környezet → Az összes futtatása). Egy kézikönyvbeli demó egy új kódcellába másolva is azonnal fut. **Saját gépen** Python 3.10 vagy újabb változat kell, és a négy csomag egyetlen paranccsal telepíthető:
+
+```bash
+pip install numpy scipy pandas matplotlib
+```
+
+Ezután a demó egy `.py` fájlba mentve a `python demo.py` paranccsal, vagy egy Jupyter-notebook cellájában futtatható. A tároló `requirements.txt` fájlja a notebookok újragenerálásához szükséges teljes csomaglistát tartalmazza.
+
+## Értékek, változók és adatszerkezetek {#sec-py-alapok}
+
+A Pythonban egy értéknek az egyenlőségjellel adunk nevet; a név ezután a kódban bárhol használható. A `#` utáni szöveg megjegyzés, a gép nem veszi figyelembe.
+
+```python
+ar = 450_000            # egész szám (int); az _ csak tagolás
+suly = 0.35             # tizedestört (float): a kódban PONT!
+nev = "Bori"            # szöveg (str)
+jeloltek = ["A", "B", "C"]          # lista
+koltseg = {"A": 12.0, "B": 9.5}     # szótár: kulcs -> érték
+print(jeloltek[0], jeloltek[-1], len(jeloltek))   # A C 3
+print(f"{nev}: súly {suly:.0%}, A ára {koltseg['A']:.1f} M Ft")
+```
+
+A lista elemeit 0-tól számozzuk: `jeloltek[0]` az első, `jeloltek[-1]` az utolsó elem. A szótár kulcs szerint ad vissza értéket. Az `f"..."` alakú **formázott szöveg** kapcsos zárójelei közé tett kifejezés értéke kerül a szövegbe; a kettőspont után a formátum áll: `.1f` egy tizedesjegy, `.0%` százalék tizedesjegy nélkül, `,` ezres tagolás. A kimenet itt: `Bori: súly 35%, A ára 12.0 M Ft`. A kódban és a kimenetben a tizedesjel pont; a könyv szövege a magyar helyesírás szerint vesszőt használ.
+
+## Elágazás, ciklus és függvény {#sec-py-vezerles}
+
+A Python a **behúzással** jelöli, mely sorok tartoznak egy függvényhez, ciklushoz vagy elágazáshoz; a sor végi kettőspont nyit egy ilyen blokkot. A gazdaságos rendelési tételt ([-@sec-keszletezes]. szakasz) függvénybe írva:
+
+```python
+def eoq(D, S, h):
+    """Gazdaságos rendelési tétel: Q* = gyök(2DS/h)."""
+    return (2 * D * S / h) ** 0.5
+
+for h in [100, 200, 400]:          # tartási költség, Ft/db/év
+    Q = eoq(D=3600, S=5000, h=h)
+    if Q >= 500:
+        print(h, "nagy tétel:", round(Q))
+    else:
+        print(h, "kis tétel:", round(Q))
+```
+
+A kimenet három sor: `100 nagy tétel: 600`, `200 kis tétel: 424`, `400 kis tétel: 300`. A hatványozás jele a `**` (a `^` mást jelent!), a `def` új függvényt vezet be, a `return` adja vissza az eredményt. Ugyanez egy sorban, **listaértelmezéssel**: `[round(eoq(3600, 5000, h)) for h in (100, 200, 400)]`, amely a `[600, 424, 300]` listát adja.
+
+## NumPy: számolás tömbökkel {#sec-py-numpy}
+
+A NumPy a vektorok és mátrixok csomagja. A műveletek a teljes tömbre egyszerre vonatkoznak, ezért a legtöbb képlet ciklus nélkül, a matematikai alakjához közel írható le. Egy súlyozott összeg ([-@sec-ertekfuggvenyek]. fejezet):
+
+```python
+import numpy as np
+
+w = np.array([0.35, 0.40, 0.25])        # súlyok
+V = np.array([[80, 60, 70],             # sorok: alternatívák
+              [65, 90, 50]])            # oszlopok: kritériumok
+pont = V @ w                            # mátrix-vektor szorzat
+print(pont, pont.argmax())              # [69.5  71.25] 1
+print(V.mean(axis=0), V.max(axis=1))   # oszlopátlag, sormaximum
+```
+
+A `@` a mátrixszorzás, a `*` elemenkénti szorzás. Az `axis=0` oszloponként, az `axis=1` soronként számol. Az indexelés itt is 0-tól indul: `V[1, 0]` a második alternatíva első kritériuma (65), `V[:, 2]` a teljes harmadik oszlop. A könyvben gyakori további függvények: `np.linspace` (egyenletes rács), `np.cumsum` (halmozott összeg), `np.where` (feltételes választás), `np.roll` (eltolás, az életjátékban), `np.linalg.eigvals` (sajátértékek, az AHP-ban és a stabilitásvizsgálatban).
+
+## Véletlen számok és szimuláció {#sec-py-veletlen}
+
+A szimulációk ([-@sec-monte-carlo]. fejezet) véletlenszám-generátort használnak. A **rögzített mag** (*seed*) miatt a futás megismételhető: ugyanaz a mag mindig ugyanazt a sorozatot adja, ezért a könyv számai újra előállíthatók.
+
+```python
+rng = np.random.default_rng(42)          # rögzített mag
+k = rng.normal(10, 1.5, size=100_000)    # 100 ezer költség
+print(round(k.mean(), 2), round(np.quantile(k, 0.95), 2))
+print((k > 13).mean())                   # túllépési esély
+```
+
+A kimenet: `9.99 12.47`, majd `0.02326`. A `k > 13` logikai tömböt ad (igaz/hamis minden elemre); ennek átlaga az igaz értékek aránya, vagyis a túllépés becsült valószínűsége (az elméleti érték 2,28%). Ha a magot megváltoztatod, a harmadik-negyedik tizedesjegy ingadozik: így látható a szimulációs hiba. További gyakori eloszlások: `rng.integers`, `rng.exponential`, `rng.lognormal`, `rng.permutation`.
+
+## Táblázatok: pandas {#sec-py-pandas}
+
+A pandas a címkézett táblázatok (*DataFrame*) csomagja: a sorok és az oszlopok névvel érhetők el, ami az értékelési táblázatoknál ([-@sec-ertekelesi-tablazat]. szakasz) kényelmes.
+
+```python
+import pandas as pd
+
+df = pd.DataFrame({"ar": [12.0, 9.5, 11.0],
+                   "hatotav": [420, 300, 380]},
+                  index=["A", "B", "C"])
+lo, hi = df["ar"].min(), df["ar"].max()
+df["ar_pont"] = 100 * (hi - df["ar"]) / (hi - lo)
+print(df.sort_values("ar_pont", ascending=False))
+print(df["hatotav"].rank(ascending=False))   # rangszámok
+```
+
+Az új oszlop egy egész oszlopra felírt képlettel jön létre: itt a csökkenő irányú ár lineáris értékfüggvénye (B 100, C 40, A 0 pont). A `rank` a rangszámokat adja, holtversenynél átlagos ranggal, ahogy a rangkorreláció és az SRD megkívánja ([-@sec-srd]. szakasz). Adat fájlból a `pd.read_csv("adat.csv")` hívással tölthető be.
+
+## Ábrák: Matplotlib {#sec-py-abrak}
+
+```python
+import matplotlib.pyplot as plt
+
+Q = np.linspace(100, 2000, 200)
+K = 3600 / Q * 5000 + Q / 2 * 200        # EOQ-összköltség
+plt.plot(Q, K, label="éves összköltség")
+plt.axvline(eoq(3600, 5000, 200), ls="--", label="Q*")
+plt.xlabel("rendelési tétel (db)")
+plt.ylabel("Ft/év")
+plt.legend()
+plt.show()
+```
+
+A `plt.plot` vonaldiagramot, a `plt.scatter` pontdiagramot, a `plt.hist` hisztogramot, a `plt.imshow` képet (például sejtautomatát vagy a Mandelbrot-halmazt) rajzol. Több panelhez a `fig, ax = plt.subplots(1, 2)` alak kell; ekkor az `ax[0].plot(...)` az első panelre rajzol.
+
+## SciPy: optimalizálás, eloszlások és egyenletek {#sec-py-scipy}
+
+A SciPy a tudományos számítások gyűjteménye. A könyv a következő függvényeit használja:
+
+| Feladat | Modul | Függvény | Fejezet |
+|:--|:--|:--|:--|
+| normális eloszlásfüggvény és inverze | `scipy.stats` | `norm.cdf`, `norm.ppf` | [-@sec-monte-carlo]., [-@sec-idobeli-kovetkezmenyek]. |
+| rangszámok és rangkorreláció | `scipy.stats` | `rankdata`, `spearmanr` | [-@sec-csoport]. |
+| lineáris program | `scipy.optimize` | `linprog` | [-@sec-portfolio]. |
+| hozzárendelés (magyar módszer) | `scipy.optimize` | `linear_sum_assignment` | [-@sec-portfolio]. |
+| egyenlet gyöke egy intervallumban | `scipy.optimize` | `brentq` | [-@sec-diffuzio]. |
+| differenciálegyenlet-rendszer | `scipy.integrate` | `solve_ivp` | [-@sec-diffuzio]. |
+
+: A könyvben használt SciPy-függvények {#tbl-scipy}
+
+Két példa a [-@sec-portfolio]. fejezetből. A `linprog` mindig *minimalizál*, ezért maximalizálásnál a célfüggvény együtthatóinak ellentettjét adjuk meg; a hozzárendelésnél a költségmátrixot adjuk át, és a függvény a sor- és oszlopindexeket adja vissza.
+
+```python
+from scipy.optimize import linear_sum_assignment, linprog
+
+C = np.array([[3, 8, 7, 4], [5, 7, 5, 3],    # munkaidők
+              [2, 6, 6, 8], [3, 2, 7, 7]])
+sor, osz = linear_sum_assignment(C)
+print(osz, C[sor, osz].sum())                # [3 2 0 1] 13
+
+# max 3x + 2y,  x + y <= 4,  x + 3y <= 6,  x, y >= 0
+r = linprog(c=[-3, -2], A_ub=[[1, 1], [1, 3]], b_ub=[4, 6])
+print(r.x, -r.fun)                           # [4. 0.] 12.0
+```
+
+Az első eredmény a 13 órás optimális kiosztás: Anna a hívásokat, Bence az adatelemzést, Csilla a honlapot, Dani a hírlevelet kapja ([-@sec-magyar-modszer]. szakasz).
+
+## Hogyan olvass és módosíts egy demót? {#sec-py-modositas}
+
+A demók felépítése egységes. Az elején az importok, utána a **paraméterek** (a modell bemenetei, többnyire rövid, beszédes nevű változók megjegyzéssel), majd a számítás és a kiírás vagy az ábra. A kísérletezés legjobb módja, ha egyszerre egyetlen paramétert változtatunk, és a futtatás előtt megtippeljük az eredményt ([-@fig-python-folyamat]. ábra): ugyanaz a ciklus, amelyet a könyv interaktív nézetei is követnek.
+
+![Egy Python-demó módosításának menete. Először változtatás nélkül futtatjuk, és összevetjük a könyv számaival; utána egyszerre egy paramétert változtatunk, előtte megtippelve az eredményt, végül megfogalmazzuk, melyik feltevésen múlt a különbség.](../abrak/gen/fb-python.svg){#fig-python-folyamat width=100%}
+
+::: {.hiba title="Gyakori hibák"}
+- **Tizedesvessző.** A `suly = 0,35` nem hibaüzenetet ad, hanem egy kételemű párt (`(0, 35)`) hoz létre; a kódban mindig pont kell.
+- **Hatványozás.** A `2 ^ 3` nem 8, hanem bitenkénti művelet (eredménye 1); a hatvány jele a `**`.
+- **Behúzás.** A ciklus vagy függvény törzsének egységesen, négy szóközzel beljebb kell kezdődnie, különben `IndentationError` a válasz.
+- **Cellasorrend.** Colabban a `NameError` többnyire azt jelzi, hogy egy korábbi cella (például az importokat tartalmazó) nem futott le; az Összes futtatása parancs megoldja.
+- **Tömb másolása.** A `b = a` nem másol, csak új nevet ad ugyanannak a tömbnek; ha `b`-t módosítjuk, `a` is változik. Másoláshoz `b = a.copy()` kell.
+- **Mag nélküli véletlen.** Mag nélkül minden futás más számokat ad; ez nem hiba, de a könyv számaival csak a megadott maggal egyezik az eredmény.
+:::
+
+## Mintapromptok MI-asszisztenshez {#sec-py-promptok}
+
+Egy nyelvi modell jó társ a kód megértésében és átírásában, ha pontosan megmondjuk, mit várunk, és az eredményt futtatással ellenőrizzük ([-@sec-mi]. fejezet).
+
+::: {.prompt}
+Magyarázd el soronként, egy programozásban kezdő olvasónak, mit csinál az alábbi Python-kód. Minden változónál mondd meg, milyen modellbeli mennyiséget jelöl és milyen mértékegységű. Ha valamelyik sor szerepét nem tudod biztosan megállapítani, jelezd. [kód]
+:::
+
+::: {.prompt}
+Módosítsd az alábbi demót úgy, hogy a tartási költséget 100 és 800 között változtassa, és ábrázolja az optimális rendelési tételt a tartási költség függvényében. A kód többi részét ne írd át, a változtatásokat jelöld megjegyzéssel, és adj meg egy kézzel ellenőrizhető értéket, amellyel meggyőződhetek a helyességéről. [kód]
+:::
+
+::: {.prompt}
+Az alábbi kód ezt a hibaüzenetet adja: [hibaüzenet]. Magyarázd el, mi a hiba oka, és csak a hibás sort javítsd. Ne találj ki nem létező függvényt vagy csomagot; ha bizonytalan vagy egy függvény paramétereiben, mondd meg, hol nézzek utána a hivatalos dokumentációban. [kód]
+:::

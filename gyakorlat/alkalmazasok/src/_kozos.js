@@ -121,6 +121,29 @@ function grafrajz(tarolo, csucsok, elek, o = {}) {
   csucsok.forEach(c => { s += `<circle cx="${X(c.x)}" cy="${Y(c.y)}" r="${c.r || 13}" fill="${c.szin || '#285780'}" stroke="#fff" stroke-width="2"/><text x="${X(c.x)}" y="${Y(c.y) + 4}" font-size="11" text-anchor="middle" fill="#fff" font-weight="600">${c.nev ?? ''}</text>`; });
   tarolo.innerHTML = s + '</svg>'; }
 // Az alkalmazás indítása. cfg: {kulcs, cim, leiras, fejezet, nezetek: {ID: {cim, tipp?: {kerdes, opciok?|egyseg?, valasz: () => szöveg}, fn: (tarolo, S, frissit) => void, alap: {}}}}
+// --- Animáció és vászon (nézetváltáskor az animáció automatikusan leáll) ---
+let __anim = null;
+function animacioLeallit() { if (__anim) { clearInterval(__anim); __anim = null; } }
+function animacio(lepes, ms = 120) { animacioLeallit(); __anim = setInterval(() => { try { lepes(); } catch (e) { animacioLeallit(); throw e; } }, ms); return animacioLeallit; }
+function fut() { return __anim !== null; }
+function vaszon(p, w, h, osztaly = 'vaszon') { const c = el('canvas', {width: w, height: h, class: osztaly}); p.append(c); return c; }
+function gomb(p, felirat, fv, osztaly = 'gomb') { const b = el('button', {class: osztaly, type: 'button'}, felirat); b.addEventListener('click', fv); p.append(b); return b; }
+// Hisztogram: ertekek tömb, o = {min, max, n, szin, gorbe: x => sűrűség, xcimke, mag, jelolok: [{x, szin, felirat}]}
+function hisztogram(tarolo, ertekek, o = {}) {
+  const W = o.szel || 640, H = o.mag || 260, m = {b: 48, j: 14, f: 14, a: 40};
+  const lo = o.min ?? Math.min(...ertekek), hi = o.max ?? Math.max(...ertekek), n = o.n || 30, d = (hi - lo) / n || 1;
+  const db = new Array(n).fill(0); ertekek.forEach(v => { const k = Math.floor((v - lo) / d); if (k >= 0 && k < n) db[k]++; else if (v === hi) db[n - 1]++; });
+  const sur = db.map(c => c / (ertekek.length * d));
+  let ymax = Math.max(...sur, 1e-9); if (o.gorbe) for (let i = 0; i <= 100; i++) ymax = Math.max(ymax, o.gorbe(lo + (hi - lo) * i / 100));
+  ymax *= 1.08;
+  const X = x => m.b + (x - lo) / (hi - lo) * (W - m.b - m.j), Y = y => H - m.a - y / ymax * (H - m.a - m.f);
+  let s = `<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:${W}px" role="img">`;
+  for (const t of tengelyLepes(lo, hi, 6)) s += `<text x="${X(t)}" y="${H - m.a + 15}" font-size="11" text-anchor="middle" fill="#4b5563">${fmt(t, 3)}</text>`;
+  sur.forEach((v, k) => { s += `<rect x="${X(lo + k * d) + 0.5}" y="${Y(v)}" width="${Math.max(0, X(lo + (k + 1) * d) - X(lo + k * d) - 1)}" height="${H - m.a - Y(v)}" fill="${o.szin || '#A9C4DE'}"/>`; });
+  if (o.gorbe) { let p = ''; for (let i = 0; i <= 160; i++) { const x = lo + (hi - lo) * i / 160; p += (i ? 'L' : 'M') + X(x).toFixed(1) + ',' + Y(o.gorbe(x)).toFixed(1); } s += `<path d="${p}" fill="none" stroke="#E07B39" stroke-width="2"/>`; }
+  (o.jelolok || []).forEach(j => { s += `<line x1="${X(j.x)}" x2="${X(j.x)}" y1="${m.f}" y2="${H - m.a}" stroke="${j.szin || '#B83A3A'}" stroke-width="2" stroke-dasharray="5 3"/><text x="${X(j.x) + 4}" y="${m.f + 12}" font-size="11" fill="${j.szin || '#B83A3A'}">${j.felirat || ''}</text>`; });
+  s += `<line x1="${m.b}" x2="${W - m.j}" y1="${H - m.a}" y2="${H - m.a}" stroke="#1B3A57"/><text x="${(W + m.b) / 2}" y="${H - 8}" font-size="12" text-anchor="middle" fill="#1B3A57">${o.xcimke || ''}</text>`;
+  tarolo.innerHTML = s + '</svg>'; }
 function inditas(cfg) {
   document.title = cfg.cim + ' – Döntési műhely';
   const fej = el('header', {class: 'app'}); const sz = el('div', {class: 'szoveg'}, el('h1', {}, cfg.cim), el('p', {}, cfg.leiras));
@@ -132,6 +155,7 @@ function inditas(cfg) {
   const ids = Object.keys(cfg.nezetek);
   ids.forEach(id => { const b = el('button', {class: 'nezetgomb', 'data-id': id}, id + ' · ' + cfg.nezetek[id].cim); b.addEventListener('click', () => { location.hash = id; }); nav.append(b); });
   function mutat() {
+    animacioLeallit();
     let id = decodeURIComponent(location.hash.slice(1)); if (!cfg.nezetek[id]) id = ids[0];
     nav.querySelectorAll('button').forEach(b => b.classList.toggle('aktiv', b.dataset.id === id));
     const N = cfg.nezetek[id], k = KARTYAK[id], kulcs = cfg.kulcs + '-' + id;

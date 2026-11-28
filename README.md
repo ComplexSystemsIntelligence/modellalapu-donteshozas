@@ -10,7 +10,7 @@
 **Gondolkodási eszközök, többkritériumos módszerek és interaktív döntési műhelyek**  
 Abonyi János · Pannon Egyetem, Veszprém, 2026
 
-Nyílt hozzáférésű tankönyv arról, hogyan válasszunk és használjunk modelleket egy döntési helyzetben: a probléma megfogalmazásától és a lehetőségek feltárásától a többkritériumos értékelésen, a bizonytalanság kezelésén és a dinamikus és társas rendszerek modelljein át az ellenőrizhető, felülvizsgálható döntési javaslatig. A *Döntési műhely* kötet minden fejezethez böngészőben futó alkalmazást, és ahol a téma indokolja, Excel-munkafüzetet és Google Colab-notebookot kínál. A könyv a [www.abonyilab.com](https://www.abonyilab.com) kutatócsoport nyílt tankönyvsorozatának része.
+Nyílt hozzáférésű tankönyv arról, hogyan válasszunk és használjunk modelleket egy döntési helyzetben: a probléma megfogalmazásától és a lehetőségek feltárásától a többkritériumos értékelésen és rangsoroláson, az elemi operációkutatási modelleken (erőforrás-elosztás, hozzárendelés, készletezés, várakozási sorok), a bizonytalanság kezelésén és a dinamikus, kaotikus és társas rendszerek modelljein át az ellenőrizhető, felülvizsgálható döntési javaslatig. A *Döntési műhely* kötet minden fejezethez böngészőben futó alkalmazást, és ahol a téma indokolja, Excel-munkafüzetet és Google Colab-notebookot kínál. A könyv a [www.abonyilab.com](https://www.abonyilab.com) kutatócsoport nyílt tankönyvsorozatának része.
 
 | Olvasás és gyakorlás | |
 |:--|:--|
@@ -20,20 +20,20 @@ Nyílt hozzáférésű tankönyv arról, hogyan válasszunk és használjunk mod
 | Tankönyv – EPUB | [modellalapu-donteshozas.epub](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/kezikonyv/modellalapu-donteshozas.epub) |
 | Döntési műhely – webkönyv | <https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/> |
 | Döntési műhely – PDF | [modellalapu-donteshozas-gyakorlat.pdf](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/modellalapu-donteshozas-gyakorlat.pdf) |
-| Kártyalapozó (107 nyitókártya) | <https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/kartyak.html> |
-| Böngészős alkalmazások (28, 83 nézet) | [gyakorlat/alkalmazasok/](gyakorlat/alkalmazasok/README.md) – telepítés és internetkapcsolat nélkül |
+| Kártyalapozó (124 nyitókártya) | <https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/kartyak.html> |
+| Böngészős alkalmazások (28, 101 nézet) | [gyakorlat/alkalmazasok/](gyakorlat/alkalmazasok/README.md) – telepítés és internetkapcsolat nélkül |
 | Excel-munkafüzetek (21) | [gyakorlat/munkafuzetek/](gyakorlat/munkafuzetek/README.md) – makró nélkül, látható képletekkel |
-| Colab-notebookok (20) | [gyakorlat/notebookok/](gyakorlat/notebookok/README.md) – egy kattintással futtathatók |
+| Colab-notebookok (21) | [gyakorlat/notebookok/](gyakorlat/notebookok/README.md) – egy kattintással futtathatók |
 
 <p><a href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/kezikonyv/"><img src="kezikonyv/abrak/gen/borito.png" width="230" alt="A tankönyv borítója"></a>&nbsp;&nbsp;&nbsp;<a href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/"><img src="gyakorlat/abrak/gen/borito.png" width="230" alt="A Döntési műhely borítója"></a></p>
 
 ## Kinek szól a könyv?
 
-Egyetemi hallgatóknak a modellalapú döntéstámogatás alapozó és haladó kurzusaihoz, valamint gyakorló szakembereknek – vezetőknek, elemzőknek, projektmenedzsereknek. A könyv három olvasási réteget kínál: a **megértés** rétegét (nyitókártyák, magyarázatok, ábrák, interaktív kísérletek), az **alkalmazás** rétegét (kidolgozott számítások, munkafüzetek, döntési feljegyzések) és az **elemzés** rétegét (képletek, levezetések, notebookok). A képletek kihagyhatók anélkül, hogy a gondolatmenet megszakadna.
+Egyetemi hallgatóknak a modellalapú döntéstámogatás alapozó és haladó kurzusaihoz, valamint gyakorló szakembereknek – vezetőknek, elemzőknek, projektmenedzsereknek. A könyv három olvasási réteget kínál: a **megértés** rétegét (nyitókártyák, magyarázatok, ábrák, interaktív kísérletek), az **alkalmazás** rétegét (kidolgozott számítások, munkafüzetek, döntési feljegyzések) és az **elemzés** rétegét (képletek, levezetések, a fejezetekbe bemásolt Python-demók és notebookok). A képletek kihagyhatók anélkül, hogy a gondolatmenet megszakadna.
 
 ## Nyitókártyák és interaktív nézetek
 
-Minden téma egy rövid **nyitókártyával** indul (helyzet, „a lényeg”, kérdés), amelyhez egy interaktív nézet tartozik: előbb tippelsz, aztán kísérletezel, végül megfogalmazod, melyik feltevésen múlik a következtetés. A 107 kártya: 28 fejezetnyitó (F01–F28), Mikael Krogerus és Roman Tschäppeler *The Decision Book* című kötete 52 modelljének 56 kártyája (D01–D52) és 23 kiegészítő módszercsalád (K01–K23). A kártyák jegyzéke a tankönyv [D. függelékében](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/kezikonyv/fuggelek/d-modelltar.html) található.
+Minden téma egy rövid **nyitókártyával** indul (helyzet, „a lényeg”, kérdés), amelyhez egy interaktív nézet tartozik: előbb tippelsz, aztán kísérletezel, végül megfogalmazod, melyik feltevésen múlik a következtetés. A 124 kártya: 28 fejezetnyitó (F01–F28), Mikael Krogerus és Roman Tschäppeler *The Decision Book* című kötete 52 modelljének 56 kártyája (D01–D52) és 40 kiegészítő módszerkártya (K01–K41). A kártyák jegyzéke a tankönyv [E. függelékében](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/kezikonyv/fuggelek/e-modelltar.html) található.
 
 ## Hét végigvitt eset
 
@@ -62,7 +62,7 @@ Minden adat szintetikus; a könyv minden számát a [`_shared/esetek`](_shared/e
 | 5. | [Személyes célok, figyelem és prioritások](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/kezikonyv/fejezetek/05-prioritasok.html) | [Prioritás és heti kapacitás](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/muhelyek/05.html) | E05 | – |
 | 6. | [Stratégiai helyzetkép és portfóliógondolkodás](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/kezikonyv/fejezetek/06-strategia.html) | [Portfóliótérkép](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/muhelyek/06.html) | E06 | – |
 | **III. Többkritériumos döntéstámogatás** | | | | |
-| 7. | [Kritériumok, mérési skálák és kizáró feltételek](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/kezikonyv/fejezetek/07-kriteriumok.html) | [Kritériumszerkesztő](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/muhelyek/07.html) | E07 | – |
+| 7. | [Kritériumok, mérési skálák és kizáró feltételek](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/kezikonyv/fejezetek/07-kriteriumok.html) | [Kritériumszerkesztő](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/muhelyek/07.html) | E07 | [N07](https://colab.research.google.com/github/ComplexSystemsIntelligence/modellalapu-donteshozas/blob/main/gyakorlat/notebookok/N07.ipynb) |
 | 8. | [Értékfüggvények, súlyok és additív értékelés](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/kezikonyv/fejezetek/08-ertekfuggvenyek.html) | [Súlyozott értékelő](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/muhelyek/08.html) | E08 | [N08](https://colab.research.google.com/github/ComplexSystemsIntelligence/modellalapu-donteshozas/blob/main/gyakorlat/notebookok/N08.ipynb) |
 | 9. | [AHP: páronkénti összehasonlítás](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/kezikonyv/fejezetek/09-ahp.html) | [AHP-ítéletek](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/muhelyek/09.html) | E09 | [N09](https://colab.research.google.com/github/ComplexSystemsIntelligence/modellalapu-donteshozas/blob/main/gyakorlat/notebookok/N09.ipynb) |
 | 10. | [TOPSIS és az ideális megoldás közelsége](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/kezikonyv/fejezetek/10-topsis.html) | [TOPSIS-geometria](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/muhelyek/10.html) | E10 | [N10](https://colab.research.google.com/github/ComplexSystemsIntelligence/modellalapu-donteshozas/blob/main/gyakorlat/notebookok/N10.ipynb) |
@@ -76,8 +76,8 @@ Minden adat szintetikus; a könyv minden számát a [`_shared/esetek`](_shared/e
 | 17. | [Mély bizonytalanság, ritka esemény és robusztus döntés](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/kezikonyv/fejezetek/17-mely-bizonytalansag.html) | [Stresszteszt és megbánás](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/muhelyek/17.html) | E17 | [N17](https://colab.research.google.com/github/ComplexSystemsIntelligence/modellalapu-donteshozas/blob/main/gyakorlat/notebookok/N17.ipynb) |
 | **V. Adatok, idő és összetett rendszerek** | | | | |
 | 18. | [Adatok, előrejelzés, okság és modellvalidálás](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/kezikonyv/fejezetek/18-adatok-oksag.html) | [Előrejelzés-ellenőrző](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/muhelyek/18.html) | – | [N18](https://colab.research.google.com/github/ComplexSystemsIntelligence/modellalapu-donteshozas/blob/main/gyakorlat/notebookok/N18.ipynb) |
-| 19. | [Időbeli következmények: készletek, növekedés és stabilitás](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/kezikonyv/fejezetek/19-idobeli-kovetkezmenyek.html) | [Készlet és visszacsatolás](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/muhelyek/19.html) | E19 | [N19](https://colab.research.google.com/github/ComplexSystemsIntelligence/modellalapu-donteshozas/blob/main/gyakorlat/notebookok/N19.ipynb) |
-| 20. | [Állapotváltások és szekvenciális döntések](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/kezikonyv/fejezetek/20-allapotvaltasok.html) | [Markov-állapotok](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/muhelyek/20.html) | E20 | [N20](https://colab.research.google.com/github/ComplexSystemsIntelligence/modellalapu-donteshozas/blob/main/gyakorlat/notebookok/N20.ipynb) |
+| 19. | [Időbeli következmények: készletek, növekedés és stabilitás](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/kezikonyv/fejezetek/19-idobeli-kovetkezmenyek.html) | [Készletek, stabilitás és káosz](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/muhelyek/19.html) | E19 | [N19](https://colab.research.google.com/github/ComplexSystemsIntelligence/modellalapu-donteshozas/blob/main/gyakorlat/notebookok/N19.ipynb) |
+| 20. | [Állapotváltások és szekvenciális döntések](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/kezikonyv/fejezetek/20-allapotvaltasok.html) | [Markov-állapotok és sorok](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/muhelyek/20.html) | E20 | [N20](https://colab.research.google.com/github/ComplexSystemsIntelligence/modellalapu-donteshozas/blob/main/gyakorlat/notebookok/N20.ipynb) |
 | 21. | [Fordulópontok, diffúzió és útfüggőség](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/kezikonyv/fejezetek/21-diffuzio.html) | [Terjedés és megerősítés](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/muhelyek/21.html) | – | [N21](https://colab.research.google.com/github/ComplexSystemsIntelligence/modellalapu-donteshozas/blob/main/gyakorlat/notebookok/N21.ipynb) |
 | 22. | [Hálózatok, aggregáció és emergens következmények](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/kezikonyv/fejezetek/22-halozatok.html) | [Hálózati és ágensműhely](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/muhelyek/22.html) | – | [N22](https://colab.research.google.com/github/ComplexSystemsIntelligence/modellalapu-donteshozas/blob/main/gyakorlat/notebookok/N22.ipynb) |
 | **VI. Más szereplők, együttműködés és tanulás** | | | | |
@@ -89,14 +89,14 @@ Minden adat szintetikus; a könyv minden számát a [`_shared/esetek`](_shared/e
 | 27. | [MI-támogatás a döntési folyamatban](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/kezikonyv/fejezetek/27-mi-tamogatas.html) | [MI-válaszok ellenőrzése](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/muhelyek/27.html) | – | [N27](https://colab.research.google.com/github/ComplexSystemsIntelligence/modellalapu-donteshozas/blob/main/gyakorlat/notebookok/N27.ipynb) |
 | 28. | [Integrált döntési műhely és saját projekt](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/kezikonyv/fejezetek/28-integralt-muhely.html) | [Integrált döntési feljegyzés](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/muhelyek/28.html) | E28 | [N28](https://colab.research.google.com/github/ComplexSystemsIntelligence/modellalapu-donteshozas/blob/main/gyakorlat/notebookok/N28.ipynb) |
 
-Függelékek: A. Matematikai alapok · B. Digitális eszközök · C. Esetek és adatok · D. Modelltár · E. Fogalomtár.
+Függelékek: A. Matematikai alapok · B. Rövid Python-útmutató · C. Digitális eszközök · D. Esetek és adatok · E. Modelltár · F. Fogalomtár.
 
 ## A tároló szerkezete
 
 ```
 kezikonyv/                 a tankönyv (Quarto-könyv): fejezetek, függelékek, TikZ-ábrák (abrak/tikz → abrak/gen)
 gyakorlat/                 a Döntési műhely: muhelyek/ (28 oldal), alkalmazasok/ (src → önálló HTML),
-                           munkafuzetek/ (21 xlsx + generátor), notebookok/ (20 ipynb + generátor)
+                           munkafuzetek/ (21 xlsx + generátor), notebookok/ (21 ipynb + generátor)
 _shared/esetek/            az esetek Python-szkriptjei és referenciaértékei (JSON, CSV)
 _shared/scripts/           ábrafordítás, kártyagyűjtés, műhelyoldal-generálás, kereszthivatkozás-javítás
 _shared/                   közös LaTeX-preambulum, SCSS, Lua-szűrők (dobozok, kártyák, demók), betűk, logók, irodalom

@@ -1,0 +1,20 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{peabra}
+\begin{document}
+\begin{tikzpicture}[every node/.append style={font=\footnotesize}]
+  \node[cim, anchor=south] at (0,1.15) {VUCA};
+  \node[alcim, anchor=south] at (6.2,1.15) {modellek};
+  \node[cim, anchor=south, text=peZold] at (12.4,1.15) {VUCA Prime};
+  \foreach \y/\a/\ad/\m/\f/\b/\bd in {
+    0/Változékonyság/{gyors, nagy, váratlan\\változások}/{célfa, értékek, kritériumok,\\stratégiai helyzetkép}/{2., 5–7. fejezet}/Vízió/{kifejezett, közösen\\vállalt célok},
+    -2.15/Bizonytalanság/{nem tudjuk, mi fog\\történni}/{valószínűség, Bayes-frissítés,\\előrejelzés, dinamikus modellek}/{14–16., 18–22. fejezet}/Megértés/{mechanizmusok és\\esélyek ismerete},
+    -4.3/Komplexitás/{sok, egymásra ható\\elem}/{többkritériumos értékelés,\\döntési fa, optimalizálás}/{7–14. fejezet}/Tisztánlátás/{a lényeg és az\\átváltások vállalása},
+    -6.45/Kétértelműség/{a kérdés és a jelek\\sem egyértelműek}/{forgatókönyv, robusztus döntés,\\kísérlet, tanulás, csapat}/{17., 23–28. fejezet}/Mozgékonyság/{gyors, de megalapozott\\alkalmazkodás}} {
+    \node[pirosdoboz=34mm, minimum height=15mm] (v) at (0,\y) {\textbf{\a}\\[1pt]{\scriptsize\ad}};
+    \node[doboz=48mm, minimum height=15mm] (m) at (6.2,\y) {\m\\[2pt]{\scriptsize\textcolor{peKozep}{\f}}};
+    \node[zolddoboz=34mm, minimum height=15mm] (p) at (12.4,\y) {\textbf{\b}\\[1pt]{\scriptsize\bd}};
+    \draw[nyil] (v) -- (m); \draw[nyil] (m) -- (p);
+  }
+  \node[felirat, anchor=north] at (6.2,-7.55) {A párosítás Johansen VUCA Prime keretét követi; a modellcsaládok és a fejezetek hozzárendelése a könyv saját értelmezése.};
+\end{tikzpicture}
+\end{document}

@@ -3,7 +3,7 @@
 ![](../abrak/gen/terkep-16.svg){width=100%}
 
 ::: {.kartya kartya="F16" title="Elég összehasonlítani a két átlagot?" demo="h16-szimulacio#D38"}
-Két ajánlat átlagos éves költsége hasonló. Az egyiknél ritkán, de előfordulhat egy nagy javítási tétel, a másiknál egyenletesebb a kiadás.
+Imre két ajánlat közül választ a kis cég járműveinek fenntartására. Az átlagos éves költség szinte azonos, de az egyiknél ritkán előfordulhat egy nagy javítási tétel, a másiknál egyenletesebb a kiadás. Imre tudja, hogy egyetlen rossz év a cég teljes tartalékát elvinné.
 
 **A lényeg:** Az átlag mellett az eredmények eloszlása és a nagy veszteségek lehetősége is számít.
 
@@ -20,10 +20,13 @@ A fejezet végére képes leszel
 - felírni és futtatni egy egyszerű szimulációs modellt, rögzített véletlenmaggal;
 - összegezni az eredményeloszlást (átlag, szórás, kvantilisek, túllépési valószínűség);
 - megkülönböztetni a bemeneti bizonytalanságot a Monte Carlo-becslés saját hibájától;
+- megmagyarázni a centrális határeloszlás-tételt és alkalmazási feltételeit;
+- folyamatképességi mutatókat ($C_p$, $C_{pk}$) és selejtarányt számolni, és értelmezni a hat szigma célértékét és feltevéseit;
+- felismerni a véletlen bolyongás jellegzetességeit, és a sikersorozatokat a próbálkozók számához viszonyítani;
 - a szimuláció eredményét egy többkritériumos értékeléshez kapcsolni.
 :::
 
-A fejezet a bizonytalan bemenetekkel és az eloszlások választásával kezd. Ezután a függőségek és a közös kockázati tényezők szerepét tárgyalja, majd a mintavételt, az ismételhetőséget és a szimulációs hibát. A negyedik szakasz az eredmények összegzését, az ötödik az érzékenységet, a hatodik pedig a szimuláció és az értékelés kapcsolatát mutatja be.
+A fejezet a bizonytalan bemenetekkel és az eloszlások választásával kezd. Ezután a függőségek és a közös kockázati tényezők szerepét tárgyalja, majd a mintavételt, az ismételhetőséget és a szimulációs hibát. A negyedik szakasz a centrális határeloszlás-tételt mutatja be: miért közel normális sok kis hatás összege, és mikor nem. Ezt az eredmények összegzése, majd a folyamatképesség és a hat szigma követi, amely a normális eloszlás farkait a minőségügy nyelvére fordítja. A fejezet az érzékenységgel, a véletlen bolyongással (szerencse és képesség) és végül a szimuláció és az értékelés kapcsolatával zárul.
 
 ## Bizonytalan bemenetek és eloszlások {#sec-eloszlasok}
 
@@ -70,6 +73,80 @@ Fontos különbséget tenni a kétféle bizonytalanság között. A **bemeneti b
 
 Az **ismételhetőséghez** rögzített véletlenmag (*seed*) kell: ugyanazzal a maggal ugyanaz az eredmény jön ki. A véletlenszám-mag azonban nem garantál azonos mintákat különböző programok és platformok között (az Excel, a Python és a böngésző más véletlenszám-generátort használ). Ezért a könyv a formátumok közötti ellenőrzéshez egy **rögzített mintatáblát** használ: 1000 előre legenerált mintát, amelyet a H16 alkalmazás, az E16 munkafüzet és az N16 notebook egyaránt beolvas, és amelyen pontosan ugyanazt az eredményt kell adniuk. A „natív” futtatás, saját véletlenszámokkal, külön mód, amelynek eredményét statisztikai tűréshatárral vizsgáljuk.
 
+## Sok kis hatás összege: a centrális határeloszlás-tétel {#sec-clt}
+
+::: {.kartya kartya="K28" title="Miért harang alakú a sok kis hatás összege?" demo="h16-szimulacio#K28"}
+Vasárnap délután társasjáték. Bálint három kockával dob, és a nagymamája, aki ötven éve játszik, megjegyzi: „tíz vagy tizenegy, az jön a legtöbbször; tizennyolcat még sosem láttam.” Bálint először cinkes kockára gyanakszik, aztán papírt vesz elő, és elkezdi összeszámolni a lehetőségeket.
+
+**A lényeg:** Sok független, kis hatás összege közel normális (harang alakú) eloszlású, akármilyen is az egyes hatások eloszlása; az összeg szórása csak a tagok számának négyzetgyökével nő.
+
+**Kérdés:** Milyen alakú lesz harminc kocka összegének eloszlása, és milyen egy húszezer mintás szimuláció átlagáé?
+:::
+
+Az előző szakasz standard hibája, $s/\sqrt N$, egy mélyebb törvényszerűség következménye. Ha $X_1, X_2, \dots, X_n$ független, azonos eloszlású, $\mu$ várható értékű és véges $\sigma^2$ szórásnégyzetű valószínűségi változók, akkor összegük várható értéke $n\mu$, szórása $\sigma\sqrt n$, és a **centrális határeloszlás-tétel** szerint a standardizált összeg eloszlása $n$ növekedtével a standard normális eloszláshoz tart:
+$$
+\frac{X_1 + \dots + X_n - n\mu}{\sigma\sqrt{n}} \;\xrightarrow{\;n \to \infty\;}\; \mathcal N(0, 1) .
+$$ {#eq-clt}
+A tétel azonos eloszlás nélkül is érvényes, ha a tagok függetlenek, és egyik sem uralja az összeget [@feller1968]. Ezért normális közelítéssel írható le sok mérési hiba, egy termék tömegének ingadozása vagy egy portfólió sok kis tételből álló költsége: mindegyik sok apró, egymástól független hatás összege [@page2018].
+
+::: {.pelda title="Bálint kockái"}
+Egy kocka várható értéke 3,5, szórásnégyzete $35/12 \approx 2{,}92$. Három kocka összegének 216 kimenetele közül 27–27 adja a tízet és a tizenegyet, így ezek együttes esélye 25%; a három és a tizennyolc együttes esélye csak 0,9%. Nagymamának tehát igaza volt, és a kockák rendben vannak. Harminc kocka összegének várható értéke 105, szórása $\sqrt{30 \cdot 35/12} \approx 9{,}35$. Annak esélye, hogy az összeg legfeljebb 87, a pontos számítás szerint 3,05%, a normális közelítés szerint 3,07% – a különbség elhanyagolható ([-@fig-clt]. ábra).
+:::
+
+![A centrális határeloszlás-tétel működés közben. Felső sor: egy, kettő, öt és harminc kocka összegének pontos eloszlása (oszlopok) és a normális közelítés (narancs görbe). Alsó sor: ugyanez erősen ferde, exponenciális eloszlású tagokra; a ferdeség az összegzéssel fokozatosan eltűnik.](../abrak/gen/f16-clt.svg){#fig-clt width=100%}
+
+A tétel döntéshozatali tanulsága kettős. Egyrészt megmagyarázza, miért elég sokszor az átlag és a szórás: sok kis, független hatás összegét ez a két szám jól leírja. Másrészt megmutatja, mikor *nem* elég. Ha egy-egy tag uralja az összeget (mint a CASE02 ritka, de nagy akkumulátorcseréje), ha a tagok egy közös tényezőn keresztül együtt mozognak ([-@sec-fuggoseg]. szakasz), vagy ha az egyes tagok eloszlása nehézfarkú, végtelen szórású, a normális közelítés alábecsüli a szélsőséges kimenetelek esélyét. Ilyenkor a szimulált eloszlás kvantiliseire kell támaszkodni, ahogy a következő szakasz teszi.
+
+::: {.pydemo title="Kockák összege: pontos eloszlás, normális közelítés és szimuláció"}
+A pontos eloszlást ismételt konvolúció adja: két független változó összegének eloszlása az eloszlásaik konvolúciója. A normális közelítésnél a folytonossági korrekció ($87{,}5$) a diszkrét és a folytonos eloszlás különbségét veszi figyelembe.
+
+```python
+import numpy as np
+import matplotlib.pyplot as plt
+from scipy.stats import norm
+
+kocka = np.ones(6) / 6                  # egy kocka: 1..6 egyenletesen
+mu, var = 3.5, 35 / 12                  # várható érték és szórásnégyzet
+
+def osszeg_eloszlas(n):
+    """n kocka összegének pontos eloszlása konvolúcióval."""
+    p = np.array([1.0])
+    for _ in range(n):
+        p = np.convolve(p, kocka)
+    return np.arange(n, 6 * n + 1), p    # értékek és valószínűségek
+
+ert, p = osszeg_eloszlas(3)
+p10_11 = p[ert == 10][0] + p[ert == 11][0]
+p3_18 = p[ert == 3][0] + p[ert == 18][0]
+print(f"3 kocka: P(10 vagy 11) = {p10_11:.3f}, "
+      f"P(3 vagy 18) = {p3_18:.4f}")
+
+n = 30
+ert, p = osszeg_eloszlas(n)
+m, s = n * mu, np.sqrt(n * var)
+pontos = p[ert <= 87].sum()
+kozelito = norm.cdf((87.5 - m) / s)      # folytonossági korrekcióval
+print(f"30 kocka: átlag {m:.0f}, szórás {s:.2f}; P(összeg <= 87): "
+      f"pontos {pontos:.4f}, normális közelítés {kozelito:.4f}")
+
+# Ugyanez szimulációval: 20 ezer dobássorozat
+rng = np.random.default_rng(7)
+minta = rng.integers(1, 7, size=(20000, n)).sum(axis=1)
+print(f"szimuláció: átlag {minta.mean():.2f}, szórás {minta.std():.2f}")
+
+fig, axs = plt.subplots(1, 4, figsize=(9, 2.4))
+for ax, k in zip(axs, [1, 2, 5, 30]):
+    e, q = osszeg_eloszlas(k)
+    ax.bar(e, q, color="lightsteelblue")
+    x = np.linspace(e[0], e[-1], 200)
+    ax.plot(x, norm.pdf(x, k * mu, np.sqrt(k * var)), color="C1")
+    ax.set_title(f"{k} kocka összege"); ax.set_yticks([])
+plt.tight_layout(); plt.show()
+```
+
+A futás eredménye: három kockánál $P(10 \text{ vagy } 11) = 0{,}250$, $P(3 \text{ vagy } 18) = 0{,}0093$; harminc kockánál a pontos valószínűség 0,0305, a normális közelítés 0,0307, a szimuláció átlaga 105,08, szórása 9,37.
+:::
+
 ## Kvantilis, veszteségküszöb és túllépési esély {#sec-kvantilis}
 
 A szimuláció eredménye egy eloszlás, amelyet néhány mutatóval összegzünk:
@@ -95,11 +172,141 @@ A táblázat a nyitókártya kérdésére felel ([-@fig-hisztogram]. ábra). D �
 Előbb tippeld meg, melyik jelöltnél nagyobb az esélye a 13 millió forintos keret túllépésének. Ezután változtasd a mintaelemszámot, a bemeneti eloszlások szélességét, a korrelációt és a javítási kockázatot. Az alkalmazás kirajzolja az eloszlásokat, kiszámítja a kvantiliseket és a túllépési esélyt, és a rögzített mintatábla módban a könyv referenciaértékeit adja.
 :::
 
+## Folyamatképesség és hat szigma {#sec-hat-szigma}
+
+::: {.kartya kartya="K29" title="Hány selejt jut egymillió szeletre?" demo="h16-szimulacio#K29"}
+Évi egy kis veszprémi édességüzem minőségügyi munkatársa. A nagy áruházlánc 48 és 52 gramm közötti csokoládészeletet kér, a csomagológép átlagosan 50,3 grammot ad, 0,6 gramm szórással. A beszerző szerint „hat szigmát várnak el”; Évi azon gondolkodik, mit jelent ez a gépükre lefordítva, és mi a jobb első lépés: a gép középre állítása vagy a szórás csökkentése.
+
+**A lényeg:** A folyamatképesség azt méri, hányszor fér el a folyamat természetes szórása a vevő által megadott tűrésben. A hat szigma ennek egy szigorú célértéke: a tűréshatár hat szórásnyira legyen az átlagtól.
+
+**Kérdés:** Melyik lépés csökkenti jobban a selejtet: ha a gépet középre állítjuk, vagy ha a szórását csökkentjük?
+:::
+
+A minőségügyben a vevő a termék egy jellemzőjére **tűréshatárokat** ad meg: alsó (LSL) és felső (USL) határt. A folyamatnak saját, természetes szórása van, amelyet sok kis, független hatás alakít; a centrális határeloszlás-tétel miatt ezt gyakran normális eloszlással írjuk le. A két leggyakoribb **folyamatképességi mutató** [@kane1986; @montgomery2020]:
+$$
+C_p = \frac{\text{USL} - \text{LSL}}{6\sigma}, \qquad
+C_{pk} = \frac{\min(\text{USL} - \mu,\; \mu - \text{LSL})}{3\sigma} .
+$$ {#eq-cpk}
+A $C_p$ azt mutatja, elférne-e a folyamat $\pm 3\sigma$-s sávja a tűrésben, ha középen lenne; a $C_{pk}$ az átlag tényleges helyét is figyelembe veszi. $C_{pk} \ge 1{,}33$ a szokásos ipari elvárás, $C_{pk} = 2$ felel meg a hat szigmának.
+
+::: {.pelda title="Évi csomagológépe"}
+A jelenlegi gépnél $C_p = 4/(6\cdot0{,}6) = 1{,}11$, de mivel az átlag a felső határhoz közelebb van, $C_{pk} = \min(1{,}7;\, 2{,}3)/(3\cdot 0{,}6) = 0{,}94$. A normális eloszlás szerint egymillió szeletből kb. 2370 esik a tűrésen kívül, szinte mind a felső határ fölé. Ha a gépet középre állítják ($\mu = 50$), $C_p = C_{pk} = 1{,}11$, és a selejt kb. 860 ppm-re csökken. Ha a szórást is 0,4 grammra csökkentik, $C_p = C_{pk} = 1{,}67$, és a selejt kb. 0,6 ppm ([-@fig-sigma]. ábra). A középre állítás olcsó és gyors, de a nagy javulást a szórás csökkentése hozza.
+:::
+
+![Folyamatképesség a csomagológép példáján. A jelenlegi gép átlaga a felső tűréshatár felé tolódott, és a szórása nagy: a piros farok a selejt. A középre állított, kisebb szórású gép eloszlása kényelmesen elfér a tűrésben.](../abrak/gen/f16-sigma.svg){#fig-sigma width=96%}
+
+A **hat szigma** (*Six Sigma*) a Motorolánál az 1980-as években kialakult minőségfejlesztési program, amelyet később a General Electric tett világszerte ismertté [@harry2000]. A név a célt fejezi ki: a tűréshatár hat szórásnyira legyen a folyamat átlagától. Középre állított folyamatnál ez egymilliárd darabonként mindössze két selejtet jelentene. A program azonban azzal számol, hogy hosszú távon a folyamat átlaga másfél szórásnyit elvándorolhat; ezzel a feltevéssel adódik az ismert **3,4 hiba egymillió lehetőségenként** (DPMO) célérték. A másfél szórásnyi eltolás tapasztalati konvenció, nem természeti állandó, és a szakirodalomban vitatott [@montgomery2020]; döntéshozóként elég tudni, hogy a „hat szigma” mögötti 3,4 ppm egy feltevésen nyugszik.
+
+A program módszertani magja egy ötlépéses fejlesztési ciklus, a **DMAIC** ([-@fig-dmaic]. ábra): a probléma és a vevői elvárás meghatározása, a jelenlegi teljesítmény megbízható mérése, a szórás forrásainak elemzése, a fejlesztés és végül a javult állapot szabályozása. Az utolsó lépés eszköze a Walter Shewhart által bevezetett **szabályozási kártya**, amely a folyamat mért értékeit $\pm 3\sigma$-s beavatkozási határokkal ábrázolja [@shewhart1931]. A kártya a *közönséges* (sok kis okból eredő, a rendszerhez tartozó) és a *különleges* (azonosítható, egyedi) okból eredő ingadozást választja szét: az elsőn csak a rendszer megváltoztatása segít, a második okát meg kell keresni. A modellek monitorozásánál ([-@sec-monitorozas]. szakasz) ugyanez a gondolat tér vissza.
+
+![A DMAIC-ciklus, a hat szigma fejlesztési folyamata. Minden lépésnek mérhető kimenete van; a szabályozási szakasz után új hiba vagy új vevői igény esetén a ciklus újraindul.](../abrak/gen/f16-dmaic.svg){#fig-dmaic width=100%}
+
+::: {.hiba title="A folyamatképesség csak stabil folyamatra értelmezhető"}
+A $C_p$ és a $C_{pk}$ azt feltételezi, hogy a folyamat statisztikailag stabil (a szabályozási kártyán nincs különleges ok), és hogy a jellemző eloszlása jól közelíthető normálissal. Egy elvándorló vagy két műszak között ingadozó folyamat mutatója félrevezető: egy szép szám a múlt egy szakaszát írja le, nem a jövőt. Változó környezetben a szórás csökkentése önmagában nem is mindig cél: a [-@sec-tanulas]. fejezet szerint a tanuló rendszereknek a változatosság a nyersanyaga.
+:::
+
+::: {.demo app="h16-szimulacio" nezet="K29" magassag="1150" title="Próbáld ki: folyamatképesség és hat szigma"}
+Előbb tippeld meg, hány selejt jut egymillió szeletre a jelenlegi gépnél. Ezután mozgasd az átlagot és a szórást, kapcsold be a hosszú távú, másfél szórásnyi eltolást, és figyeld, hogyan változik a $C_p$, a $C_{pk}$ és a selejtarány.
+:::
+
+::: {.pydemo title="Folyamatképességi mutatók és selejtarány"}
+A selejtarány a normális eloszlás két farka: `norm.cdf` az alsó, `norm.sf` (1 − eloszlásfüggvény) a felső határon túli valószínűséget adja.
+
+```python
+import numpy as np
+from scipy.stats import norm
+
+def kepesseg(also, felso, atlag, szoras):
+    """Folyamatképességi mutatók és a selejt ppm-ben."""
+    cp = (felso - also) / (6 * szoras)
+    cpk = min(felso - atlag, atlag - also) / (3 * szoras)
+    selejt = norm.cdf(also, atlag, szoras) + norm.sf(felso, atlag, szoras)
+    return cp, cpk, 1e6 * selejt
+
+# Csokoládészelet: a vevő 48–52 g-ot kér
+also, felso = 48.0, 52.0
+for nev, atlag, szoras in [("jelenlegi gép", 50.3, 0.6),
+                           ("középre állítva", 50.0, 0.6),
+                           ("kisebb szórás", 50.0, 0.4)]:
+    cp, cpk, ppm = kepesseg(also, felso, atlag, szoras)
+    print(f"{nev:16s} Cp = {cp:.2f}  Cpk = {cpk:.2f}  "
+          f"selejt = {ppm:7.1f} ppm")
+
+# Hat szigma: a tűréshatár hat szórásnyira van az átlagtól
+print(f"±6σ, középen:       {2e6 * norm.sf(6):.4f} ppm")
+print(f"±6σ, 1,5σ eltolás:  {1e6 * (norm.sf(4.5) + norm.cdf(-7.5)):.2f} ppm")
+```
+
+A futás eredménye: a jelenlegi gépnél $C_p = 1{,}11$, $C_{pk} = 0{,}94$, a selejt 2366,5 ppm; középre állítva 858,1 ppm; kisebb szórással 0,6 ppm. Hat szigmánál középre állított folyamattal 0,002 ppm, másfél szórásnyi eltolással 3,4 ppm.
+:::
+
 ## Bemeneti és szerkezeti érzékenység {#sec-mc-erzekenyseg}
 
 A szimuláció után érdemes megnézni, *melyik* bemenet bizonytalansága adja az eredmény bizonytalanságának nagyobb részét. A legegyszerűbb eljárás, hogy a bemeneteket egyenként rögzítjük a várható értékükön, és megnézzük, mennyivel csökken az eredmény szórása. A CASE02-ben D-nél a szórás legnagyobb része a ritka akkumulátorcseréből ered; ha ezt rögzítenénk, a szórás nagyjából a felére csökkenne. Ez azt jelzi, hogy D kockázatát leginkább egy garanciális vagy biztosítási megállapodás csökkentené. Az ilyen vizsgálatok formális kiterjesztései a globális érzékenységvizsgálat módszerei, amelyek a teljes bemeneti térben bontják fel a szórást [@saltelli2008].
 
 A **szerkezeti érzékenység** a modell felépítésére vonatkozik: mi történik, ha más eloszlást választunk, vagy egy mechanizmust másként írunk le? Ha például az akkumulátorcsere esélye nem 8, hanem 15%, vagy a villamosenergia-ár nem lognormális, hanem egy sokkal szélesebb eloszlást követ, a következtetés változhat. A szerkezeti bizonytalanságot nem lehet több mintával csökkenteni; forgatókönyvekkel és a modell feltevéseinek vitájával kell kezelni ([-@sec-mely-bizonytalansag]. fejezet).
+
+## Véletlen bolyongás: szerencse, árfolyam és verseny {#sec-bolyongas}
+
+::: {.kartya kartya="K30" title="Ügyes vagy szerencsés?" demo="h16-szimulacio#K30"}
+Karácsonykor Dávid nagybátyja büszkén meséli, hogy a befektetési alapja öt éve egymás után veri a piacot, és ez a kezelő zsenialitását bizonyítja. Dávid, aki most tanul statisztikát, csendben fejben számol: ezer alapkezelő közül hánynak sikerülne ugyanez puszta szerencséből?
+
+**A lényeg:** Ha sokan próbálkoznak, a véletlen is produkál hosszú sikerszériákat. A múltbeli eredmény önmagában gyenge bizonyíték a képességre, különösen ha a győztest utólag választjuk ki.
+
+**Kérdés:** Ezer, semmilyen különleges képességgel nem rendelkező alapkezelő közül hány verné a piacot öt évig egymás után?
+:::
+
+A **véletlen bolyongás** a legegyszerűbb dinamikus valószínűségi modell: egy mennyiség minden lépésben egy független véletlen lökéssel változik, $S_t = S_{t-1} + \varepsilon_t$. Ha a lökések várható értéke nulla és szórása $\sigma$, akkor $t$ lépés után a várható érték is nulla, a szórás viszont $\sigma\sqrt t$: a bolyongás nem tér vissza egy „normális” szinthez, hanem egyre szélesebb sávban kalandozik [@feller1968]. A meglepő tulajdonságok közé tartozik, hogy a bolyongás hosszú időszakokat tölthet a nulla egyik oldalán, és ezeket a szakaszokat könnyű egy rejtett ok, egy „trend” jeleként értelmezni.
+
+A pénzügyekben a **hatékony piacok hipotézise** szerint az árak minden elérhető információt tükröznek, ezért a jövőbeli árváltozás az új, előre nem látható információn múlik, és jó közelítéssel véletlen bolyongást követ [@fama1970; @malkiel2019]. Ebből következik a kártya tanulsága: ha ezer alapkezelő mindegyike évente 50% eséllyel veri a piacot, öt egymást követő győztes évre átlagosan $1000/2^5 \approx 31$ kezelő számíthat. Egy ezer kezelős, tízéves szimulációban 28 kezelő nyerte meg az első öt évet, és 106-nak volt valahol legalább ötéves győzelmi sorozata ([-@fig-bolyongas]. ábra) – mind pusztán szerencséből.
+
+![Ezer, képesség nélküli alapkezelő győzelmi többlete tíz év alatt (60 véletlenszerűen kiválasztott pálya). A kék pályák öt év sorozatos győzelmet mutatnak; a narancs szaggatott vonal a véletlen bolyongás $\pm 2\sqrt t$-s sávja.](../abrak/gen/f16-bolyongas.svg){#fig-bolyongas width=94%}
+
+Michael Mauboussin a teljesítményt a képesség és a szerencse keverékeként írja le, és egy kevéssé intuitív következményre figyelmeztet: minél egyformábban képzettek a versenyzők, annál nagyobb a szerencse szerepe a különbségekben (*a képesség paradoxona*) [@mauboussin2012]. A döntéshozó számára ez három gyakorlati szabályt jelent. A sikert a próbálkozók számához kell viszonyítani: a „legjobb tíz” listája egy nagy mezőnyből szerencsés véletlenekkel is megtelik. A képesség jele a tartósság sok, független próbán, nem egy látványos sorozat. Végül a szélsőséges eredmények után **regresszió az átlaghoz** várható: egy kiugróan jó év után a következő gyakran gyengébb, ha a kiugrás részben szerencse volt. A [-@sec-kepesseg-szerencse]. szakasz ugyanezt a jelenséget a személyes döntések felől mutatta be.
+
+::: {.demo app="h16-szimulacio" nezet="K30" magassag="1100" title="Próbáld ki: szerencse és képesség a versenyben"}
+Előbb tippeld meg, ezer alapkezelőből hánynak lesz öt egymást követő győztes éve pusztán szerencséből. Ezután add hozzá a képességet egy kis csoportnak, és figyeld, mennyi idő kell ahhoz, hogy a képességesek valóban elváljanak a szerencsésektől.
+:::
+
+::: {.pydemo title="Sikersorozatok és véletlen bolyongás"}
+A kód ezer kezelő tíz évét szimulálja; minden évben pénzfeldobás dönti el, ki veri a piacot. A halmozott győzelmi többlet ($+1$ győzelem, $-1$ vereség) véletlen bolyongás.
+
+```python
+import numpy as np
+import matplotlib.pyplot as plt
+
+rng = np.random.default_rng(2026)
+alapok, evek = 1000, 10
+# Minden alapkezelő minden évben 50% eséllyel veri a piacot,
+# vagyis senkinek sincs különleges képessége
+gyoz = rng.random((alapok, evek)) < 0.5
+
+def leghosszabb_sorozat(sor):
+    hossz = best = 0
+    for g in sor:
+        hossz = hossz + 1 if g else 0
+        best = max(best, hossz)
+    return best
+
+sorozat = np.array([leghosszabb_sorozat(s) for s in gyoz])
+print("legalább 5 egymást követő győztes év:",
+      (sorozat >= 5).sum(), "alapkezelő a", alapok, "közül")
+print("az első öt év mindegyikében győztes:",
+      gyoz[:, :5].all(axis=1).sum(), "(várható: 1000/32 = 31,25)")
+
+# Véletlen bolyongás: halmozott többlethozam (+1 / -1 évente)
+utak = np.cumsum(np.where(gyoz, 1, -1), axis=1)
+print("a 10. év után a többlet szórása:", utak[:, -1].std().round(2),
+      "(elméleti: gyök(10) = 3,16)")
+plt.plot(range(1, evek + 1), utak[:40].T, color="gray", lw=0.7)
+t = np.arange(1, evek + 1)
+plt.plot(t, 2 * np.sqrt(t), "C1--", t, -2 * np.sqrt(t), "C1--")
+plt.xlabel("év"); plt.ylabel("halmozott győzelmi többlet")
+plt.show()
+```
+
+A futás eredménye: 106 kezelőnek volt legalább ötéves győzelmi sorozata, 28 nyerte meg az első öt évet (várható érték 31,25), a tizedik év utáni többlet szórása 3,23 (elméleti érték $\sqrt{10} \approx 3{,}16$).
+:::
 
 ## A szimuláció összekapcsolása az értékeléssel {#sec-mc-mcda}
 
@@ -117,6 +324,9 @@ Egy ügyfélszolgálat napi kereslete bizonytalan: átlagosan 400 megkeresés, d
 - A függő bemeneteket közös tényezővel, a jelöltek összevetését közös mintákkal kell modellezni.
 - A Monte Carlo-hiba $s/\sqrt N$ ütemben csökken; a bemeneti bizonytalanság nem csökken több mintával. A formátumok közötti ellenőrzéshez rögzített mintatábla kell.
 - Az eredményt átlaggal, szórással, kvantilisekkel és túllépési valószínűséggel összegezzük; a CASE02-ben D átlaga alig nagyobb A-énál, de a P95-értéke és a keret túllépésének esélye lényegesen nagyobb.
+- Sok független, kis hatás összege a centrális határeloszlás-tétel szerint közel normális eloszlású; a közelítés domináns tag, közös tényező vagy nehézfarkú tagok esetén alábecsüli a szélsőségeket.
+- A $C_p$ a tűrés és a természetes szórás viszonyát, a $C_{pk}$ az átlag helyét is méri; a hat szigma 3,4 ppm-es célértéke egy másfél szórásnyi hosszú távú eltolás feltevésén nyugszik. A DMAIC-ciklus és a szabályozási kártya a fejlesztés és a stabil állapot eszköze.
+- A véletlen bolyongás szórása a lépések számának gyökével nő; sok próbálkozó között a szerencse is produkál hosszú sikersorozatot, ezért a teljesítményt a mezőny méretéhez és sok független próbához kell viszonyítani.
 - A szimuláció az értékelésbe is beépíthető: a költségbizonytalanság mellett D 74,8% eséllyel marad az első az additív modellben.
 :::
 
@@ -126,6 +336,8 @@ Egy ügyfélszolgálat napi kereslete bizonytalan: átlagosan 400 megkeresés, d
 3. Miért fontos, hogy minden jelöltet ugyanazokkal a mintákkal szimuláljunk?
 4. Miért nagyobb D P95-értéke A-énál, ha az átlaguk alig különbözik?
 5. Egy elemző az energiaárakat függetlennek tekinti, mert „így egyszerűbb”. Milyen irányban torzíthatja ez a jelöltek összevetését?
+6. Egy folyamat tűrése 10 ± 0,3 mm, átlaga 10,1 mm, szórása 0,05 mm. Mennyi a $C_p$ és a $C_{pk}$, és melyik határnál várható a selejt?
+7. Egy hírlevél „a tíz legjobb befektetési alapot” mutatja be, amelyek három éve folyamatosan verik a piacot, ötszáz alap közül. Mit kérdeznél, mielőtt pénzt tennél bármelyikbe?
 
 ::: {.megoldas}
 1. A bemeneti bizonytalanság a világ tulajdonsága, a szimuláció leírja, de nem csökkenti; a Monte Carlo-hiba a becslés pontatlansága, amely több mintával csökken.
@@ -133,6 +345,8 @@ Egy ügyfélszolgálat napi kereslete bizonytalan: átlagosan 400 megkeresés, d
 3. Mert így a jelöltek ugyanabban a jövőben (ugyanazzal a futással és energiapiaci helyzettel) kerülnek összevetésre, és a különbségük nem keveredik a minták közötti véletlen eltéréssel.
 4. Mert D-nél a ritka, de nagy akkumulátorcsere (8%, 3 millió Ft) hosszú jobb oldali farkat ad az eloszlásnak, amely az átlagot keveset, a felső kvantilist sokat növeli.
 5. A független árak mellett a jelöltek energiaköltsége kevésbé mozog együtt, így a különbségük jobban szóródik; az elemző túlbecsüli annak esélyét, hogy a drágább jelölt olcsóbb lesz (a CASE02-ben 16,4% helyett 18,6%).
+6. $C_p = 0{,}6/(6\cdot0{,}05) = 2{,}0$; $C_{pk} = \min(10{,}3-10{,}1;\; 10{,}1-9{,}7)/(3\cdot0{,}05) = 0{,}2/0{,}15 = 1{,}33$. A felső határ van közelebb (négy szórás), ott várható a selejt; középre állítással a $C_{pk}$ is 2 lenne.
+7. Ötszáz alapból három év sorozatos győzelem 50%-os éves eséllyel átlagosan $500/8 \approx 62$ alapnak sikerülne puszta szerencséből is, tehát tíz ilyen alap léte semmit sem bizonyít. Azt kérdezném, hosszabb távon és független időszakokban is jobbak-e, mekkora a költségük, és hogy a lista nem utólag kiválasztott győztesekből áll-e.
 :::
 :::
 
@@ -140,8 +354,11 @@ Egy ügyfélszolgálat napi kereslete bizonytalan: átlagosan 400 megkeresés, d
 - Metropolis, N., Ulam, S. (1949): The Monte Carlo method [@metropolis1949].
 - Vose, D. (2008): *Risk Analysis: A Quantitative Guide* – eloszlások választása, függőségek, eredmények összegzése [@vose2008].
 - Saltelli, A. és mtsai (2008): *Global Sensitivity Analysis: The Primer* – a bemeneti bizonytalanság felbontása [@saltelli2008].
+- Feller, W. (1968): *An Introduction to Probability Theory and Its Applications* – a centrális határeloszlás-tétel és a véletlen bolyongás [@feller1968].
+- Montgomery, D. C. (2020): *Introduction to Statistical Quality Control* – folyamatképesség, szabályozási kártyák, hat szigma [@montgomery2020].
+- Mauboussin, M. J. (2012): *The Success Equation* – képesség és szerencse [@mauboussin2012].
 :::
 
 ::: {.labor}
-A Döntési műhely 16. műhelyében a szimulációs alkalmazással (H16) a CASE02 költségeloszlását vizsgálhatod különböző bemeneti feltevések mellett. Az E16 munkafüzetben „rögzített példa” és „új kísérlet” mód van; az N16 notebook a rögzített mintatáblán ellenőrzi a három eszköz egyezését, és konvergenciavizsgálatot is végez.
+A Döntési műhely 16. műhelyében a szimulációs alkalmazással (H16) a CASE02 költségeloszlását vizsgálhatod különböző bemeneti feltevések mellett; a K28 nézet animációval mutatja a centrális határeloszlás-tételt, a K29 a folyamatképességet és a hat szigmát, a K30 a szerencse és a képesség viszonyát. Az E16 munkafüzetben „rögzített példa” és „új kísérlet” mód van; az N16 notebook a rögzített mintatáblán ellenőrzi a három eszköz egyezését, és konvergenciavizsgálatot is végez; a fejezet Python-demóit is futtatja.
 :::

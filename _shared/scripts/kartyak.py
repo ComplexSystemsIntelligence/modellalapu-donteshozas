@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Nyitókártyák kigyűjtése a kézikönyv fejezeteiből.
-Kimenet: gyakorlat/alkalmazasok/src/kartyak.json (kártyalapozó) és kezikonyv/fuggelek/_modelltar.md (D függelék).
+Kimenet: gyakorlat/alkalmazasok/src/kartyak.json (kártyalapozó) és kezikonyv/fuggelek/_modelltar.md (E függelék).
 Futtatás a tároló gyökeréből: python3 _shared/scripts/kartyak.py"""
 import json, re
 from pathlib import Path

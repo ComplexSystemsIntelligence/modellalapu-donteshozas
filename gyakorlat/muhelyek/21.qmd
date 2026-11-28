@@ -5,7 +5,9 @@ A műhely végére képes leszel
 
 - perkolációs és fertőzési modellekben küszöbjelenséget felismerni;
 - küszöbmodellel és Pólya-urnával az útfüggőséget bemutatni;
-- diffúziós görbét és elfogadói csoportokat értelmezni.
+- diffúziós görbét és elfogadói csoportokat értelmezni;
+- a SIR-modell alap reprodukciós számát és a nyájimmunitás küszöbét értelmezni;
+- az álló ováció modelljén megmutatni a láthatóság szerepét egy társas kaszkádban, és elkülöníteni a társas hatást a szelekciótól.
 :::
 
 **Háttér:** [21. fejezet – Fordulópontok, diffúzió és útfüggőség](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/kezikonyv/fejezetek/21-diffuzio.html). A műhely a fejezet kártyáihoz tartozó interaktív nézeteket, a notebookot és a feladatokat fogja össze.
@@ -24,6 +26,7 @@ A műhely végére képes leszel
 - [D40b – Diffúziós görbék](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h21-terjedes.html#D40b)
 - [D40a – Elfogadói csoportok](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h21-terjedes.html#D40a)
 - [D26 – Várakozás és használat](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h21-terjedes.html#D26)
+- [K37 – Álló ováció](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h21-terjedes.html#K37)
 
 Minden nézet ugyanazt az ívet követi: előbb rögzíted a tippedet, aztán kísérletezel, végül egy mondatban leírod, melyik feltevésen múlik a következtetés. A bevitt adatok csak a saját böngésződben maradnak.
 
@@ -34,11 +37,13 @@ Minden nézet ugyanazt az ívet követi: előbb rögzíted a tippedet, aztán k�
 3. A küszöbnézetben vesd össze a két küszöbeloszlást: miért áll meg a kaszkád?
 4. Az urnanézetben indíts több futást: mit jelent az útfüggőség?
 5. A **D40b** nézetben keresd meg a leghamarabbi csúcsot adó beállítást; a **D40a** nézetben azt a feltételt, amellyel a terjedés átlép a korai többséghez.
-6. Az **N21** notebookban futtass többször azonos beállítással, és hasonlítsd össze a kimeneteket.
+6. A **K37** nézetben tippeld meg, mennyit számít nyolc díszvendég az első sorban. Futtass negyven véletlen közönséget díszvendégekkel és nélkülük, majd csökkentsd a látótávolságot egy sorra: mi változik?
+7. Keress olyan minőséget, amelynél díszvendégek nélkül is kialakul az álló ováció. Mennyivel kell jobbnak lennie az előadásnak, mint az alapbeállításban?
+8. Az **N21** notebookban futtass többször azonos beállítással, és hasonlítsd össze a kimeneteket.
 
 ## Munkafüzet és notebook {.unnumbered}
 
-- **N21.ipynb** – [megnyitás Google Colabban](https://colab.research.google.com/github/ComplexSystemsIntelligence/modellalapu-donteshozas/blob/main/gyakorlat/notebookok/N21.ipynb). A notebook a tárolóból tölti be az adatokat, és az utolsó cellája ellenőrzi a kézikönyv számait.
+- **N21.ipynb** – [megnyitás Google Colabban](https://colab.research.google.com/github/ComplexSystemsIntelligence/modellalapu-donteshozas/blob/main/gyakorlat/notebookok/N21.ipynb). A notebook a kézikönyv számait reprodukálja és ellenőrzi; a végén a fejezet Python-demói következnek, változtatás nélkül.
 
 ## Mintapromptok {.unnumbered}
 
@@ -58,15 +63,20 @@ Magyarázd el legfeljebb 100 szóban, miért lehet két, átlagban szinte azonos
 - Az útfüggőség több futással igazolt.
 - A diffúziós paraméterek értelmezése helyes.
 - Az elfogadói csoportok feltételei indokoltak.
+- A társas hatás és a szelekció mint lehetséges magyarázat külön meg van nevezve, és az elválasztásukhoz szükséges adat is.
 
 ::: {.onell}
 1. Mit jelent a perkolációs küszöb?
 2. Miért áll meg a Granovetter-kaszkád, ha egyetlen küszöb 1-ről 2-re változik?
 3. Mit mutat a Pólya-urna?
+4. Miért 1 a járványküszöb az alap reprodukciós számban?
+5. Miért számít aránytalanul sokat az első sorban ülők döntése?
 
 ::: {.megoldas}
 1. Azt a sűrűséget, amely felett a terjedés nagy valószínűséggel átér a rendszeren; a küszöb körül a viselkedés hirtelen változik.
 2. Mert a láncreakció minden lépése az előzőn múlik; ha egy láncszem hiányzik, a kaszkád elakad.
 3. Hogy önerősítő folyamatban a korai véletlen események tartósan meghatározzák a végállapotot.
+4. Mert ha egy fertőző átlagosan egynél kevesebb új esetet okoz, az esetek száma generációról generációra csökken; egynél több esetén nő.
+5. Mert ők senkit sem látnak, így a saját benyomásuk alapján döntenek, őket viszont szinte mindenki látja: az ő döntésük a többiek döntésének bemenete.
 :::
 :::

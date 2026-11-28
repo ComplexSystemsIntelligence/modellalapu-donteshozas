@@ -11,7 +11,7 @@ function mcFut(S) { const vkm = MC.evek * (MC.km[0] + MC.km[1] + MC.km[2]) / 3; 
       MC.alt.forEach((_, k) => T[k].push(fix[k] + km * (MC.fogy[k][0] * pu + MC.fogy[k][1] * pv) / 1e6 + (r() < MC.jav[k][0] * S.javszorzo ? MC.jav[k][1] : 0))); } }
   return T; }
 function kv(v, q) { const s = v.slice().sort((a, b) => a - b), h = (s.length - 1) * q, l = Math.floor(h); return s[l] + (s[Math.min(l + 1, s.length - 1)] - s[l]) * (h - l); }
-inditas({kulcs: 'h16', cim: 'Szimulációs eloszlás', leiras: 'Az ötéves teljes birtoklási költség Monte Carlo-modellje: eloszlás, kvantilisek, túllépési esély, konvergencia (16. fejezet).',
+inditas({kulcs: 'h16', cim: 'Szimulációs eloszlás', leiras: 'Monte Carlo-modell a CASE02 költségére (eloszlás, kvantilisek, túllépési esély, konvergencia), a centrális határeloszlás-tétel animálva, folyamatképesség és hat szigma, szerencse és képesség (16. fejezet).',
   nezetek: {
     D38: {cim: 'Monte Carlo-költségmodell', alap: {n: 5000, szel: 1, rho: 0.6, javszorzo: 1, keret: 13, rogzitett: false, mag: 20261122},
       tipp: {kerdes: 'A, B és D közül melyiknél legnagyobb a 13 millió Ft-os keret túllépésének esélye?', opciok: ['A', 'B', 'D'], valasz: () => 'D-nél (kb. 7,7%), de B is közel van (kb. 7,6%); A-nál csak 0,3%. D átlaga kisebb, mint B-é, de a ritka, nagy javítási tétel miatt a farka vastagabb. (C átlaga 14 M Ft, szinte mindig a keret fölött van.)'},
@@ -29,5 +29,101 @@ inditas({kulcs: 'h16', cim: 'Szimulációs eloszlás', leiras: 'Az ötéves telj
           vonaldiagram(dg, {sorok: MC.alt.map((a, k) => ({nev: a, pontok: h[k].map((c, b) => [lo + (b + 0.5) * (hi - lo) / nb, c / n])})).concat([{nev: 'keret', pontok: [[S.keret, 0], [S.keret, 0.3]], szaggatott: true, szin: '#B83A3A'}]), xcimke: 'ötéves költség (M Ft)', ycimke: 'relatív gyakoriság', ymin: 0, mag: 280});
           const d = T[3].map((x, i) => x - T[0][i]); const pts = []; for (let m = 50; m <= n; m = Math.ceil(m * 1.3)) { const s = d.slice(0, m), mm = s.reduce((a, b) => a + b, 0) / m; pts.push([m, mm]); }
           vonaldiagram(kon, {sorok: [{nev: 'D − A átlagos különbség', pontok: pts}], xcimke: 'mintaelemszám', ycimke: 'M Ft', mag: 220}); }
+        rajz(); }},
+    K28: {cim: 'Centrális határeloszlás-tétel', alap: {eloszlas: 'kocka', n: 3},
+      tipp: {kerdes: 'Bálint három kockával dob. Mekkora az esélye, hogy az összeg 10 vagy 11?', egyseg: '%',
+        valasz: () => '25%: a 216 egyformán valószínű kimenetelből 27–27 adja a 10-et és a 11-et. A 3 vagy 18 együttes esélye csak 0,9%.'},
+      fn(t, S, ment) {
+        const vez = el('div', {class: 'racs'}), gs = el('div', {class: 'gombsor'}), ki = el('div', {class: 'diagram'}), m = el('div'); t.append(vez, gs, ki, m);
+        const EL = {kocka: {nev: 'egy kocka (1–6, egyenletes)', mu: 3.5, s2: 35 / 12, h: r => 1 + Math.floor(r() * 6)},
+          exp: {nev: 'exponenciális (erősen ferde)', mu: 1, s2: 1, h: r => -Math.log(1 - r())},
+          bimod: {nev: 'kétcsúcsú (−2 és +2 körül)', mu: 0, s2: 4.25, h: r => (r() < 0.5 ? -2 : 2) + 0.5 * normalis(r)},
+          nehez: {nev: 'nehézfarkú (Cauchy – nincs véges szórása)', mu: NaN, s2: NaN, h: r => Math.tan(Math.PI * (r() - 0.5))}};
+        valaszto(vez, 'Az összeadott tagok eloszlása', Object.entries(EL).map(([k, v]) => [k, v.nev]), S.eloszlas, v => { S.eloszlas = v; ment(); torol(); });
+        csuszka(vez, 'Hány tagot adunk össze (n)?', 1, 50, 1, S.n, v => { S.n = v; ment(); torol(); });
+        let minta = [], r = rng(7);
+        const ind = gomb(gs, '▶ Indítás', () => { if (fut()) { animacioLeallit(); ind.textContent = '▶ Indítás'; } else { ind.textContent = '❚❚ Megállítás'; animacio(lepes, 90); } });
+        gomb(gs, '+ 5000 minta egyszerre', () => { for (let k = 0; k < 100; k++) adag(); rajz(); }, 'masodlagos');
+        gomb(gs, 'Törlés', () => torol(), 'masodlagos');
+        function adag() { const E = EL[S.eloszlas]; for (let k = 0; k < 50; k++) { let s = 0; for (let i = 0; i < S.n; i++) s += E.h(r); minta.push(S.eloszlas === 'nehez' ? s / S.n : s); } }
+        function lepes() { adag(); rajz(); if (minta.length >= 20000) { animacioLeallit(); ind.textContent = '▶ Indítás'; } }
+        function torol() { animacioLeallit(); ind.textContent = '▶ Indítás'; minta = []; r = rng(7); rajz(); }
+        function rajz() {
+          const E = EL[S.eloszlas], n = S.n;
+          if (!minta.length) { ki.innerHTML = '<p class="megj">Indítsd el az animációt: minden lépés 50 új összeget ad a hisztogramhoz.</p>'; m.innerHTML = ''; return; }
+          let lo, hi, gorbe = null;
+          if (S.eloszlas === 'nehez') { lo = -10; hi = 10; }
+          else { const mu = n * E.mu, sd = Math.sqrt(n * E.s2); lo = mu - 4.2 * sd; hi = mu + 4.2 * sd; if (S.eloszlas === 'kocka') { lo = Math.max(n - 0.5, lo); hi = Math.min(6 * n + 0.5, hi); }
+            gorbe = x => Math.exp(-0.5 * ((x - mu) / sd) ** 2) / (sd * Math.sqrt(2 * Math.PI)); }
+          const nb = S.eloszlas === 'kocka' ? Math.min(60, Math.round(hi - lo)) : 40;
+          hisztogram(ki, minta, {min: lo, max: hi, n: nb, gorbe, xcimke: S.eloszlas === 'nehez' ? n + ' tag átlaga' : n + ' tag összege', mag: 300});
+          const atl = minta.reduce((a, b) => a + b, 0) / minta.length, sz = Math.sqrt(minta.reduce((a, b) => a + (b - atl) ** 2, 0) / Math.max(1, minta.length - 1));
+          m.innerHTML = `<p>Minták száma: <b>${minta.length}</b> · mintaátlag ${f2(atl, 2)} · mintaszórás ${f2(sz, 2)}` +
+            (S.eloszlas === 'nehez' ? '</p><p class="hiba">A Cauchy-eloszlásnak nincs véges szórása: n tag átlaga ugyanolyan széles marad, mint egyetlen tag, és a hisztogram nem simul normálissá. A centrális határeloszlás-tétel feltétele sérül.</p>'
+              : ` · elmélet: átlag ${f2(n * E.mu, 2)}, szórás ${f2(Math.sqrt(n * E.s2), 2)}</p><p class="megj">A narancs görbe a normális közelítés. Kis n-nél (különösen ferde tagoknál) látszik az eltérés; n növelésével a hisztogram egyre jobban illeszkedik.</p>`);
+        }
+        rajz(); }},
+    K29: {cim: 'Folyamatképesség és hat szigma', alap: {lsl: 48, usl: 52, mu: 50.3, sd: 0.6, eltolas: false},
+      tipp: {kerdes: 'A csomagológép átlaga 50,3 g, szórása 0,6 g; a tűrés 48–52 g. Hány selejt jut egymillió szeletre?', egyseg: 'ppm',
+        valasz: () => 'Kb. 2370 ppm (Cp = 1,11, Cpk = 0,94), szinte mind a felső határ fölött. Középre állítva kb. 860 ppm, 0,4 g szórással kb. 0,6 ppm.'},
+      fn(t, S, ment) {
+        const vez = el('div', {class: 'racs'}), ki = el('div', {class: 'diagram'}), m = el('div'); t.append(vez, ki, m);
+        csuszka(vez, 'Alsó tűréshatár (g)', 45, 50, 0.1, S.lsl, v => { S.lsl = v; ment(); rajz(); }, v => f2(v, 1));
+        csuszka(vez, 'Felső tűréshatár (g)', 50, 55, 0.1, S.usl, v => { S.usl = v; ment(); rajz(); }, v => f2(v, 1));
+        csuszka(vez, 'A folyamat átlaga (g)', 48, 52, 0.05, S.mu, v => { S.mu = v; ment(); rajz(); }, v => f2(v, 2));
+        csuszka(vez, 'A folyamat szórása (g)', 0.1, 1.5, 0.01, S.sd, v => { S.sd = v; ment(); rajz(); }, v => f2(v, 2));
+        jelolo(vez, 'Hosszú távú eltolás: az átlag 1,5 szórásnyit elvándorol (a rosszabb irányba)', S.eltolas, v => { S.eltolas = v; ment(); rajz(); });
+        const erfc = x => { const z = Math.abs(x), tt = 1 / (1 + 0.5 * z); const r = tt * Math.exp(-z * z - 1.26551223 + tt * (1.00002368 + tt * (0.37409196 + tt * (0.09678418 + tt * (-0.18628806 + tt * (0.27886807 + tt * (-1.13520398 + tt * (1.48851587 + tt * (-0.82215223 + tt * 0.17087277)))))))));
+          return x >= 0 ? r : 2 - r; };
+        const Phi = z => 0.5 * erfc(-z / Math.SQRT2), sf = z => 0.5 * erfc(z / Math.SQRT2);
+        function rajz() {
+          const {lsl, usl, sd} = S; let mu = S.mu; if (S.eltolas) mu += (usl - S.mu < S.mu - lsl ? 1 : -1) * 1.5 * sd;
+          const cp = (usl - lsl) / (6 * sd), cpk = Math.min(usl - mu, mu - lsl) / (3 * sd), pa = Phi((lsl - mu) / sd), pf = sf((usl - mu) / sd), ppm = 1e6 * (pa + pf);
+          const lo = Math.min(lsl, mu - 4.5 * sd) - 0.3, hi = Math.max(usl, mu + 4.5 * sd) + 0.3, W = 640, H = 300, mg = {b: 20, j: 20, f: 20, a: 40};
+          const X = x => mg.b + (x - lo) / (hi - lo) * (W - mg.b - mg.j), f = x => Math.exp(-0.5 * ((x - mu) / sd) ** 2) / (sd * Math.sqrt(2 * Math.PI)), ymax = f(mu) * 1.15, Y = y => H - mg.a - y / ymax * (H - mg.a - mg.f);
+          let s = `<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:${W}px">`;
+          const terulet = (a, b) => { let p = `M${X(a)},${Y(0)}`; for (let i = 0; i <= 80; i++) { const x = a + (b - a) * i / 80; p += `L${X(x).toFixed(1)},${Y(f(x)).toFixed(1)}`; } return p + `L${X(b)},${Y(0)}Z`; };
+          s += `<path d="${terulet(lo, lsl)}" fill="#F6DEDE"/><path d="${terulet(usl, hi)}" fill="#F6DEDE"/>`;
+          let p = ''; for (let i = 0; i <= 200; i++) { const x = lo + (hi - lo) * i / 200; p += (i ? 'L' : 'M') + X(x).toFixed(1) + ',' + Y(f(x)).toFixed(1); }
+          s += `<path d="${p}" fill="none" stroke="#285780" stroke-width="2.2"/>`;
+          [[lsl, 'LSL'], [usl, 'USL']].forEach(([x, n]) => { s += `<line x1="${X(x)}" x2="${X(x)}" y1="${mg.f}" y2="${H - mg.a}" stroke="#B83A3A" stroke-width="2"/><text x="${X(x)}" y="${mg.f - 4}" font-size="12" text-anchor="middle" fill="#B83A3A">${n} = ${f2(x, 1)}</text>`; });
+          s += `<line x1="${X(mu)}" x2="${X(mu)}" y1="${Y(f(mu))}" y2="${H - mg.a}" stroke="#E07B39" stroke-dasharray="5 3"/><text x="${X(mu) + 4}" y="${Y(f(mu)) + 14}" font-size="11" fill="#E07B39">μ = ${f2(mu, 2)}</text>`;
+          for (const tv of tengelyLepes(lo, hi, 8)) s += `<text x="${X(tv)}" y="${H - mg.a + 15}" font-size="11" text-anchor="middle" fill="#4b5563">${fmt(tv)}</text>`;
+          s += `<line x1="${mg.b}" x2="${W - mg.j}" y1="${H - mg.a}" y2="${H - mg.a}" stroke="#1B3A57"/><text x="${W / 2}" y="${H - 6}" font-size="12" text-anchor="middle" fill="#1B3A57">a mért jellemző (g)</text>`;
+          ki.innerHTML = s + '</svg>';
+          const z = Math.min(usl - mu, mu - lsl) / sd, ert = cpk >= 2 ? 'hat szigma szint (Cpk ≥ 2)' : cpk >= 1.33 ? 'megfelel a szokásos ipari elvárásnak (Cpk ≥ 1,33)' : cpk >= 1 ? 'határeset: a ±3σ sáv épp elfér' : 'nem képes: a ±3σ sáv kilóg a tűrésből';
+          m.innerHTML = tablaHTML(['Mutató', 'Érték'], [['C<sub>p</sub> = (USL − LSL)/(6σ)', f2(cp, 2)], ['C<sub>pk</sub> = min(USL − μ, μ − LSL)/(3σ)', f2(cpk, 2)], ['legközelebbi határ távolsága', f2(z, 2) + ' σ'],
+            ['selejt az alsó határ alatt', f2(1e6 * pa, ppm < 1 ? 4 : 1) + ' ppm'], ['selejt a felső határ fölött', f2(1e6 * pf, ppm < 1 ? 4 : 1) + ' ppm'], ['összes selejt', '<b>' + f2(ppm, ppm < 1 ? 4 : 1) + ' ppm</b> (' + szazalek(ppm / 1e6, 3) + ')']], {szam: [1]}) +
+            `<p class="${cpk >= 1.33 ? 'ok' : 'hiba'}">Értékelés: ${ert}.</p>` + (S.eltolas ? '<p class="megj">Az eltolás a hat szigma konvenciója: hosszú távon az átlag másfél szórásnyit elvándorolhat. ±6σ-s tűrésnél ezzel adódik a 3,4 ppm.</p>' : '');
+        }
+        rajz(); }},
+    K30: {cim: 'Szerencse és képesség', alap: {N: 1000, T: 10, arany: 0, elony: 0.6, mag: 2026},
+      tipp: {kerdes: 'Ezer alapkezelő mindegyike évente 50% eséllyel veri a piacot (senkinek nincs különleges képessége). Hányan verik a piacot az első öt év mindegyikében?', egyseg: 'kezelő',
+        valasz: () => 'Átlagosan 1000/2⁵ ≈ 31 kezelő – pusztán szerencséből. A tankönyv szimulációjában 28 kezelő nyerte meg az első öt évet, és 106-nak volt valahol legalább ötéves sorozata.'},
+      fn(t, S, ment) {
+        const vez = el('div', {class: 'racs'}), gs = el('div', {class: 'gombsor'}), ki = el('div', {class: 'diagram'}), h = el('div', {class: 'diagram'}), m = el('div'); t.append(vez, gs, ki, m, h);
+        csuszka(vez, 'Kezelők száma', 100, 2000, 100, S.N, v => { S.N = v; ment(); rajz(); });
+        csuszka(vez, 'Évek száma', 5, 30, 1, S.T, v => { S.T = v; ment(); rajz(); });
+        csuszka(vez, 'Képességes kezelők aránya', 0, 0.2, 0.01, S.arany, v => { S.arany = v; ment(); rajz(); }, v => szazalek(v, 0));
+        csuszka(vez, 'A képességesek éves győzelmi esélye', 0.5, 0.75, 0.01, S.elony, v => { S.elony = v; ment(); rajz(); }, v => szazalek(v, 0));
+        gomb(gs, 'Új futás (más véletlen)', () => { S.mag = (S.mag * 7 + 13) % 100000; ment(); rajz(); }, 'masodlagos');
+        function rajz() {
+          const r = rng(S.mag), N = S.N, T = S.T, kk = Math.round(S.arany * N), G = [];
+          for (let i = 0; i < N; i++) { const p = i < kk ? S.elony : 0.5, sor = []; for (let y = 0; y < T; y++) sor.push(r() < p); G.push(sor); }
+          const sorozat = G.map(s => { let l = 0, b = 0; s.forEach(g => { l = g ? l + 1 : 0; b = Math.max(b, l); }); return b; });
+          const ot = G.filter(s => s.slice(0, 5).every(x => x)).length, otlegalabb = sorozat.filter(x => x >= 5).length;
+          const ossz = G.map(s => s.filter(x => x).length), rend = [...Array(N).keys()].sort((a, b) => ossz[b] - ossz[a]), top = rend.slice(0, 10), topk = top.filter(i => i < kk).length;
+          const sorok = []; const minta = [...Array(Math.min(N, 40)).keys()].map(k => Math.floor(k * N / Math.min(N, 40)));
+          if (kk) for (let i = 0; i < Math.min(kk, 8); i++) if (!minta.includes(i)) minta.push(i);
+          minta.forEach(i => { let c = 0; sorok.push({pontok: [[0, 0]].concat(G[i].map((g, y) => [y + 1, (c += g ? 1 : -1)])), szin: i < kk ? '#3E8E63' : (G[i].slice(0, 5).every(x => x) ? '#285780' : '#C3C9D2'), vastag: i < kk ? 1.8 : 1}); });
+          const sav = [...Array(T + 1).keys()].map(y => [y, 2 * Math.sqrt(y)]);
+          sorok.push({nev: '±2√t sáv', pontok: sav, szin: '#E07B39', szaggatott: true}, {pontok: sav.map(p => [p[0], -p[1]]), szin: '#E07B39', szaggatott: true});
+          vonaldiagram(ki, {sorok, xcimke: 'év', ycimke: 'győzelmi többlet', mag: 300});
+          m.innerHTML = `<p>Az első öt év mindegyikében győztes: <b>${ot}</b> kezelő (képesség nélkül várható: ${f2(N / 32, 1)}). Legalább ötéves sorozat valahol: <b>${otlegalabb}</b>.</p>` +
+            (kk ? `<p>A ${T} év összesített győzelmei szerinti első tíz kezelőből <b>${topk}</b> a valóban képességes (${kk} fő, ${szazalek(S.elony, 0)} éves eséllyel). ${topk < 5 ? 'A szerencsés átlagosak még elfedik a képességeseket: hosszabb idő vagy kevesebb versenyző kell a megkülönböztetéshez.' : 'Elég hosszú idő alatt a képesség kezd elkülönülni a szerencsétől.'}</p>`
+                : '<p class="megj">Senkinek nincs különleges képessége, a kék pályák mégis hosszú sikersorozatot mutatnak. Kapcsolj be egy kis képességes csoportot (zöld), és figyeld, hány év kell az elkülönüléshez.</p>');
+          const binom = k => { let c = 1; for (let i = 0; i < k; i++) c = c * (T - i) / (i + 1); return c * Math.pow(0.5, T); };
+          oszlopdiagram(h, [...Array(T + 1).keys()].reverse().map(k => ({nev: k + ' győztes év', ertek: Math.max(0.001, ossz.filter(x => x === k).length), felirat: ossz.filter(x => x === k).length + ' (binomiális: ' + f2(N * binom(k), 1) + ')'})), {balmargo: 110});
+        }
         rajz(); }},
   }});

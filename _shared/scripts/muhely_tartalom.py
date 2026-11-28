@@ -337,3 +337,102 @@ T[28] = dict(cel=["a teljes döntési folyamatot egy saját vagy a CASE02 eseten
  onell=[("Miért feltételes az ajánlás?", "Mert az eredmény feltevéseken (súlyok, forgatókönyvek) áll; a feltételek és az újranyitási jelek kimondják, meddig érvényes."),
         ("Hogyan oldjuk fel két módszer eltérő eredményét?", "Visszatérünk a feltevésekhez: melyik feltevés okozza az eltérést, és melyik illik jobban a helyzethez."),
         ("Mi a három munkaciklus előnye?", "Minden kör végén van átadható eredmény, és az alapvető hibák korán kiderülnek.")])
+
+# --- Bővítés (2026. november): a tankönyv új szakaszaihoz tartozó nézetek (K24–K36) ---
+def _bovit(n, cel=(), feladat=(), szemp=(), onell=(), prompt=()):
+    t = T[n]
+    t["cel"].extend(cel)
+    t["feladat"][-1:-1] = list(feladat)          # a munkafüzet/notebook feladata maradjon az utolsó
+    t["szemp"].extend(szemp)
+    t["onell"].extend(onell)
+    t["prompt"].extend(prompt)
+
+_bovit(7,
+ cel=["a Pareto-frontot három kritérium mellett meghatározni, és az innováció frontot eltoló hatását értelmezni"],
+ feladat=["A **K24** nézetben tippeld meg, Nóra tizenegy ajánlata közül hány nem dominált (hét: A, B, C, E, H, J, K), majd kapcsold be az L és az M innovatív ajánlatot. Melyik korábbi front-ajánlatok esnek ki (A, B, H, K)?",
+          "Add meg saját ajánlatként a 500 ezer Ft, 72 pont, 26 nap kombinációt. A fronton van-e, és melyik ajánlatot dominálja?"],
+ szemp=["A dominancia mindhárom kritérium irányát figyelembe veszi, és a front ajánlatai helyesen azonosítottak."],
+ onell=[("Mit jelent, hogy egy innovatív ajánlat eltolja a frontot?", "Hogy legalább egy korábbi front-ajánlatot dominál: a korábbi átváltások egy része érvényét veszti, és a választás egy új, kedvezőbb frontról történik.")])
+
+_bovit(12,
+ cel=["rangsorokat a rangsorkülönbségek összegével (SRD) összevetni, és az eredményt permutációs teszttel validálni"],
+ feladat=["A **K25** nézetben tippeld meg, melyik bíráló áll legközelebb a konszenzushoz (B3). Melyik bíráló rangsora nem különböztethető meg a véletlentől (B5, p ≈ 0,23), és melyik rangsorol szinte fordítva (B4)?",
+          "Válts referenciát (átlag, medián, kihagyásos átlag, maximum). Változik-e a bírálók sorrendje, és mit tanulsz ebből a referencia választásáról?"],
+ szemp=["Az SRD referenciája indokolt, és a véletlen rangsorokkal való összevetés (CRRN) megtörtént."],
+ onell=[("Mit jelent, ha egy rangsor SRD-értéke a véletlen rangsorok 5%-os kvantilise fölött van?", "Hogy a referenciához viszonyítva nem különböztethető meg egy véletlen rangsortól, ezért önmagában nem tekinthető informatívnak.")])
+
+_bovit(13,
+ cel=["lineáris programozási feladatot grafikusan megoldani és az árnyékárakat értelmezni", "hozzárendelési feladatot a magyar módszerrel megoldani"],
+ feladat=["A **K27** nézetben keresd meg Nóra optimális termelési programját (20 kenyér, 60 csiga, 180 ezer Ft), és olvasd le az árnyékárakat. Mennyivel nő a nyereség, ha a munkaidő-korlát 80-ról 81-re nő?",
+          "A **K26** nézetben futtasd lépésenként a magyar módszert Gergő csapatára. Mennyivel jobb az optimum (13 óra) a mohó hozzárendelésnél (19 óra)?"],
+ szemp=["Az LP célfüggvénye és korlátai helyesen felírtak, és az optimum a megengedett tartomány egy csúcspontjában van.", "A hozzárendelés összköltsége ellenőrzött, a mohó megoldás eltérése kimutatott."],
+ onell=[("Mit mutat egy korlát árnyékára?", "Mennyivel javulna az optimális célfüggvényérték, ha a korlát jobb oldala egységnyivel nőne; a nem szoros korlát árnyékára nulla."),
+        ("Miért marad el a mohó hozzárendelés az optimumtól?", "Mert minden lépésben a pillanatnyilag legolcsóbb párt választja, és ezzel összességében jobb párosításokat zárhat ki; a magyar módszer a teljes költséget optimalizálja.")])
+
+_bovit(16,
+ cel=["a centrális határeloszlás-tételt szimulációval szemléltetni és feltételét felismerni", "folyamatképességi mutatókat (Cp, Cpk) és selejtarányt számítani", "sikersorozatok szerencse által magyarázható gyakoriságát becsülni"],
+ feladat=["A **K28** nézetben futtasd az animációt kockával, exponenciális és Cauchy-eloszlással. Melyiknél nem simul a hisztogram normálissá, és miért?",
+          "A **K29** nézetben számold ki Évi gépének Cp- és Cpk-értékét (1,11 és 0,94), majd hasonlítsd össze a középre állítás és a szóráscsökkentés hatását a selejtre.",
+          "A **K30** nézetben becsüld meg, ezer kezelőből hánynak lesz öt győztes éve pusztán szerencséből (kb. 31). Mennyi idő kell, hogy a képességes kis csoport elváljon a szerencsésektől?"],
+ szemp=["A folyamatképesség csak stabil folyamatra értelmezett, és a hat szigma eltolási feltevése meg van nevezve.", "A sikersorozatok értékelése a próbálkozók számát is figyelembe veszi."],
+ onell=[("Miért nem simul normálissá a Cauchy-eloszlású tagok átlaga?", "Mert a Cauchy-eloszlásnak nincs véges várható értéke és szórása, így a centrális határeloszlás-tétel feltétele nem teljesül."),
+        ("Mit jelent a hat szigma 3,4 ppm-es célértéke?", "A ±6σ-s tűrés melletti selejtarányt arra az esetre, ha a folyamat átlaga hosszú távon 1,5σ-t elvándorol; középre állított folyamatnál a selejt kb. 0,002 ppm lenne.")])
+
+_bovit(19,
+ cel=["gazdaságos tételnagyságot, biztonsági készletet és az újságárus-modell optimumát számítani", "állapottér-modell stabilitását sajátértékekkel megítélni", "bifurkációt és kaotikus viselkedést felismerni és jellemezni"],
+ feladat=["A **K31** nézetben tippeld meg Lili gazdaságos tételnagyságát (100 kg), majd állítsd be a képlet szerinti értékeket. Hány kifogyás történik egy szimulált évben, és mi változik, ha az igény szórását megduplázod?",
+          "A **K32** nézetben keresd meg Kinga optimális rendelését (133 csokor). Hogyan változik, ha a maradék semmit sem ér (kb. 128), illetve ha a beszerzési ár 5000 Ft (kb. 124)?",
+          "A **K33** nézetben keresd meg azt a lebontási időt, amelynél a heti döntésekkel működő rendszer elveszíti stabilitását (τ = 1 hét). Kapcsold be a folytonos összevetést: miért stabil az minden τ mellett?",
+          "A **K34** nézetben emeld a megtakarítási rátát 25%-ról 50%-ra, majd állítsd az aranyszabály szerinti s = α értékre. Mi történik az egyensúlyi fogyasztással? Adj egy 20%-os innovációs lökést a 80. évben.",
+          "A **K35** nézetben lépkedj végig az R = 2,8; 3,2; 3,5; 3,83 és 3,9 értékeken. Hány érték ismétlődik hosszú távon, mekkora a Ljapunov-exponens, és hány lépés után válik el a két közeli pálya?"],
+ szemp=["A készletezési modellekben a költségek mértékegysége (Ft/év, Ft/darab) következetes, és a kiszolgálási szint jelentése meg van nevezve.",
+        "A stabilitás megítélése a sajátértékeken alapul, és a döntési ritmus hatása meg van vizsgálva.",
+        "A kaotikus viselkedés megállapítása a Ljapunov-exponensen vagy a közeli pályák széttartásán alapul, nem egyetlen szabálytalannak látszó idősoron."],
+ onell=[("Miért lapos a költséggörbe a gazdaságos tételnagyság körül, és mi ennek a gyakorlati haszna?", "Mert az optimumban a rendelési és a tartási költség változása kiegyenlíti egymást; ezért egy kerekített vagy kényelmes rendelési ritmus (például havi) csak kis többletköltséggel jár."),
+        ("Mi okozza a hátralékmodell instabilitását τ < 1 hét esetén?", "A heti döntési ritmus: a folytonos változat minden τ mellett stabil, a heti igazítás viszont túlkorrigál, ha a vezető egy hétnél rövidebb idő alatt akarja ledolgozni a többletet."),
+        ("Mit jelent a pozitív Ljapunov-exponens?", "Hogy a közeli pályák átlagosan exponenciálisan távolodnak egymástól: a rendszer kaotikus, és a pontos előrejelzés horizontja véges.")],
+ prompt=["Egy készletezési helyzetet írok le [termék, éves igény, rendelési és tartási költség, átfutási idő, heti igényingadozás]. Számold ki a gazdaságos tételnagyságot és a 95%-os kiszolgálási szinthez tartozó újrarendelési pontot, és sorold fel, mely feltevések (egyenletes igény, független heti igények, állandó átfutási idő) nem teljesülnek valószínűleg ebben a helyzetben. Jelöld, ha egy adatot becsültél, és ne találj ki hivatkozást."])
+
+_bovit(20,
+ cel=["várakozási sort születési–halálozási folyamatként modellezni és a Little-törvényt alkalmazni"],
+ feladat=["A **K36** nézetben tippeld meg két külön sor átlagos idejét (30 perc), majd szimulálj egy munkahetet külön és közös sorral. Mekkora a különbség, és hogyan változik 18 hallgató/óra mellett?",
+          "Állíts be egy harmadik ablakot: mennyivel csökken az átlagos idő (7,2 perc)? Ellenőrizd a Little-törvényt az alkalmazás táblázatában (L = λW)."],
+ szemp=["A sorbanállási modell feltevései (véletlen érkezés, exponenciális kiszolgálás, stacionárius állapot) meg vannak nevezve, és ρ < 1 ellenőrzött."],
+ onell=[("Mit jelent, ha ρ ≥ 1 egy sorbanállási rendszerben?", "Hogy hosszú távon több ügyfél érkezik, mint amennyit a kiszolgálók el tudnak látni: a sor korlátlanul nő, és nincs stacionárius állapot."),
+        ("Mire jó a Little-törvény a gyakorlatban?", "A rendszerben lévők átlagos számából és az érkezési rátából részletes modell nélkül kiszámítható az átlagos átfutási idő, és fordítva.")],
+ prompt=["Egy ügyfélszolgálat adatait adom meg [érkezések óránként, átlagos ügyintézési idő, ügyintézők száma]. Számold ki M/M/c modellel az átlagos várakozási időt, és mutasd meg, mennyit változtatna egy további ügyintéző vagy egy közös sor. Nevezd meg, mely feltevések a legkevésbé reálisak (például az érkezések napi ingadozása), és ne találj ki adatot."])
+
+_bovit(21,
+ cel=["a SIR-modell alap reprodukciós számát és a nyájimmunitás küszöbét értelmezni", "az álló ováció modelljén megmutatni a láthatóság szerepét egy társas kaszkádban, és elkülöníteni a társas hatást a szelekciótól"],
+ feladat=["A **K37** nézetben tippeld meg, mennyit számít nyolc díszvendég az első sorban. Futtass negyven véletlen közönséget díszvendégekkel és nélkülük, majd csökkentsd a látótávolságot egy sorra: mi változik?",
+          "Keress olyan minőséget, amelynél díszvendégek nélkül is kialakul az álló ováció. Mennyivel kell jobbnak lennie az előadásnak, mint az alapbeállításban?"],
+ szemp=["A társas hatás és a szelekció mint lehetséges magyarázat külön meg van nevezve, és az elválasztásukhoz szükséges adat is."],
+ onell=[("Miért 1 a járványküszöb az alap reprodukciós számban?", "Mert ha egy fertőző átlagosan egynél kevesebb új esetet okoz, az esetek száma generációról generációra csökken; egynél több esetén nő."),
+        ("Miért számít aránytalanul sokat az első sorban ülők döntése?", "Mert ők senkit sem látnak, így a saját benyomásuk alapján döntenek, őket viszont szinte mindenki látja: az ő döntésük a többiek döntésének bemenete.")])
+
+_bovit(22,
+ cel=["az Életjáték, az elemi sejtautomaták és a fraktálok példáján bemutatni, hogyan jönnek létre egyszerű helyi szabályokból komplex mintázatok"],
+ feladat=["A **K38** nézetben tippeld meg, hány lépés után ismétlődik a sikló (4). Indítsd el a siklóágyút és az R-pentominót: mitől nő korlátlanul az egyik, és mitől áll be a másik?",
+          "A **K39** nézetben hasonlítsd össze a 30-as, 90-es, 110-es és 184-es szabályt egyetlen sejtből és véletlen kezdőállapotból. Melyik Wolfram-osztályba sorolnád őket?",
+          "A káoszjátékban becsüld meg a Sierpiński-háromszög dimenzióját dobozszámlálással (elméleti érték: 1,585). Mi történik négyzettel és 0,5-ös aránnyal, és miért?"],
+ szemp=["A mintázat leírása megkülönbözteti a szabályt és a belőle kialakuló viselkedést, és megnevezi, mit lehet csak szimulációval megtudni."],
+ onell=[("Mit jelent, hogy az Életjáték univerzális számítógép?", "Hogy alkalmas kezdőállapottal bármely algoritmus végrehajtható benne; ezért viselkedése általában nem jelezhető előre rövidítéssel, csak szimulációval."),
+        ("Mekkora a Koch-görbe hasonlósági dimenziója?", "Négy, harmadára kicsinyített másolatból áll, így D = log 4 / log 3 ≈ 1,262.")])
+
+_bovit(23,
+ cel=["a szépségverseny-játékon megmutatni, hogyan függ a legjobb döntés a többiek gondolkodási mélységétől", "a koordinációs játékokat és a kultúrát mint koordinációs egyensúlyt értelmezni"],
+ feladat=["A **K40** nézetben tippeld meg az első kör nyerő számát (kb. 22), majd add meg a saját tippedet: hányadik helyen végeznél? Hogyan változik a nyerő szám, ha a gondolkodási mélység 0,5, illetve 3?",
+          "Játssz le tíz kört p = 2/3 és p = 1,2 mellett. Merre csúsznak a tippek, és mi a Nash-egyensúly a két esetben?"],
+ szemp=["A legjobb válasz a többiek tényleges viselkedésének becslésén alapul, nem csak az egyensúlyon."],
+ onell=[("Miért veszít biztosan az, aki a szépségverseny-játékban 0-t választ egy átlagos csoportban?", "Mert a többiek átlagosan csak egy-két lépést gondolnak előre, így az átlag 30 körül van, a cél 20 körül; a 0 messze esik ettől."),
+        ("Mi a különbség a koordinációs és az antikoordinációs játék között?", "A koordinációs játékban az a jó, ha ugyanazt választjuk (például ugyanazt a szoftvert), az antikoordinációsban az, ha mást (például különböző pályázatot).")],
+ prompt=["Versenytársaink várható lépését szeretném végiggondolni [helyzet]. Írd le a helyzetet egy 0., 1. és 2. szintű gondolkodó szemszögéből: mit tenne mindegyik, és melyik lépés lenne a legjobb válasz egy vegyes csoportra? Jelöld, mely feltevések bizonytalanok, és ne állíts tényként a versenytársakról semmit, ami nem szerepel a leírásban."])
+
+_bovit(24,
+ cel=["externáliát felismerni, és az egyéni döntések egyensúlyát a közösségi optimummal összevetni", "díj, kvóta és megállapodás hatását egy externáliával terhelt helyzetben értékelni"],
+ feladat=["A **K41** nézetben tippeld meg, hányan lesznek bent hosszú távon (kb. 61). Mekkora a csapat többlete az egyéni egyensúlyban és a közösségi optimumban (0 és 177 pont)?",
+          "Állítsd be a Pigou-díjat, majd a kezdő létszámot 20 főre. Mi történik, és miért? Hasonlítsd össze a díjat a 42 asztalos kvótával."],
+ szemp=["Az egyéni egyensúly és a közösségi optimum számszerűen el van különítve, és a beavatkozás mellékhatása (például a billenési pont eltolódása) meg van nevezve."],
+ onell=[("Miért nulla a bejárók többlete az egyéni egyensúlyban?", "Mert az egyensúlyban a következő belépő éppen közömbös: az irodai nap annyit ér, mint az otthoni, vagyis a zsúfoltság az iroda minden előnyét felemészti."),
+        ("Miért lehet a kvóta jobb a díjnál?", "Mert a kvóta nem csökkenti az irodai nap értékét, így a billenési pontot sem emeli; a díj viszont alacsony kezdő létszámnál az iroda kiürüléséhez vezethet.")],
+ prompt=["Egy döntésünk másokra is hatással van [helyzet]. Segíts azonosítani, kiket érint a döntés a döntéshozókon kívül, pozitív vagy negatív-e a hatás, és milyen eszközzel (díj, kvóta, megállapodás, tájékoztatás) lehetne az egyéni döntéseket a közösségi optimum felé terelni. Minden eszköznél nevezz meg egy lehetséges mellékhatást vagy kijátszást, és jelöld a bizonytalan feltevéseket."])

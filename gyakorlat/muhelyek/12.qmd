@@ -5,7 +5,8 @@ A műhely végére képes leszel
 
 - érintetti profilok rangsorait szavazási szabályokkal összesíteni;
 - a Condorcet-paradoxont felismerni;
-- rangelfogadottsággal a súlybizonytalanság hatását mérni.
+- rangelfogadottsággal a súlybizonytalanság hatását mérni;
+- rangsorokat a rangsorkülönbségek összegével (SRD) összevetni, és az eredményt permutációs teszttel validálni.
 :::
 
 **Háttér:** [12. fejezet – Csoportos döntés, érzékenység és robusztusság](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/kezikonyv/fejezetek/12-csoport-robusztussag.html). A műhely a fejezet kártyáihoz tartozó interaktív nézeteket, a munkafüzetet, a notebookot és a feladatokat fogja össze.
@@ -22,6 +23,7 @@ A műhely végére képes leszel
 
 - [K09 – Szavazási szabályok](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h12-stabilitas.html#K09)
 - [K10 – Rangelfogadottság](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h12-stabilitas.html#K10)
+- [K25 – Rangsorok összevetése (SRD)](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h12-stabilitas.html#K25)
 
 Minden nézet ugyanazt az ívet követi: előbb rögzíted a tippedet, aztán kísérletezel, végül egy mondatban leírod, melyik feltevésen múlik a következtetés. A bevitt adatok csak a saját böngésződben maradnak.
 
@@ -30,12 +32,14 @@ Minden nézet ugyanazt az ívet követi: előbb rögzíted a tippedet, aztán k�
 1. Tippeld meg, ugyanazt adja-e a Borda és a Condorcet a három profilra, majd ellenőrizd a **K09** nézetben.
 2. Keress olyan rangsor-elrendezést, amelyben a páronkénti többség körbe fut.
 3. A **K10** nézetben futtasd a mintavételt ±30%-os és egyenletes súlyokkal. Mennyire robusztus D első helye?
-4. Az **E12** munkafüzetben és az **N12** notebookban számold újra a profilok rangsorát és a rangelfogadottságot (±30%: D első 83,2%).
+4. A **K25** nézetben tippeld meg, melyik bíráló áll legközelebb a konszenzushoz (B3). Melyik bíráló rangsora nem különböztethető meg a véletlentől (B5, p ≈ 0,23), és melyik rangsorol szinte fordítva (B4)?
+5. Válts referenciát (átlag, medián, kihagyásos átlag, maximum). Változik-e a bírálók sorrendje, és mit tanulsz ebből a referencia választásáról?
+6. Az **E12** munkafüzetben és az **N12** notebookban számold újra a profilok rangsorát és a rangelfogadottságot (±30%: D első 83,2%).
 
 ## Munkafüzet és notebook {.unnumbered}
 
 - **E12.xlsx** – [letöltés](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/munkafuzetek/E12.xlsx). Makró nélküli Excel-munkafüzet látható képletekkel; az *Ellenőrzés* lap a kézikönyv referenciaértékeivel veti össze az eredményt.
-- **N12.ipynb** – [megnyitás Google Colabban](https://colab.research.google.com/github/ComplexSystemsIntelligence/modellalapu-donteshozas/blob/main/gyakorlat/notebookok/N12.ipynb). A notebook a tárolóból tölti be az adatokat, és az utolsó cellája ellenőrzi a kézikönyv számait.
+- **N12.ipynb** – [megnyitás Google Colabban](https://colab.research.google.com/github/ComplexSystemsIntelligence/modellalapu-donteshozas/blob/main/gyakorlat/notebookok/N12.ipynb). A notebook a kézikönyv számait reprodukálja és ellenőrzi; a végén a fejezet Python-demói következnek, változtatás nélkül.
 
 ## Mintapromptok {.unnumbered}
 
@@ -55,15 +59,18 @@ Egy döntési elemzés rangelfogadottsági eredményét kaptuk [eredmény]. Foga
 - A ciklus felismert és értelmezett.
 - A rangelfogadottság mintavételi beállításai dokumentáltak.
 - Az ajánlás feltételes, és a robusztusság mértékét is közli.
+- Az SRD referenciája indokolt, és a véletlen rangsorokkal való összevetés (CRRN) megtörtént.
 
 ::: {.onell}
 1. Miért adhat a Borda és a Condorcet eltérő győztest?
 2. Mi a Condorcet-paradoxon?
 3. Mit mér a rangelfogadottság?
+4. Mit jelent, ha egy rangsor SRD-értéke a véletlen rangsorok 5%-os kvantilise fölött van?
 
 ::: {.megoldas}
 1. Mert a Borda a teljes rangsor pozícióit pontozza, a Condorcet csak a páronkénti többséget nézi; a CASE02-ben D a Borda, A a Condorcet szerint nyer.
 2. A páronkénti többségek körbe futnak (A > B, B > C, C > A), így a csoport preferenciája nem tranzitív, és nincs Condorcet-győztes.
 3. Annak valószínűségét, hogy egy jelölt a súlyok bizonytalansága mellett egy adott helyre kerül.
+4. Hogy a referenciához viszonyítva nem különböztethető meg egy véletlen rangsortól, ezért önmagában nem tekinthető informatívnak.
 :::
 :::

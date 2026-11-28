@@ -5,7 +5,9 @@ A műhely végére képes leszel
 
 - kifizetési táblázatban legjobb válaszokat és Nash-egyensúlyt keresni;
 - kevert egyensúlyt közömbösségi feltétellel számítani;
-- erőforrás-elosztási versenyben a kiszámíthatóság hátrányát felismerni.
+- erőforrás-elosztási versenyben a kiszámíthatóság hátrányát felismerni;
+- a szépségverseny-játékon megmutatni, hogyan függ a legjobb döntés a többiek gondolkodási mélységétől;
+- a koordinációs játékokat és a kultúrát mint koordinációs egyensúlyt értelmezni.
 :::
 
 **Háttér:** [23. fejezet – Stratégiai kölcsönhatások](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/kezikonyv/fejezetek/23-strategiai-kolcsonhatas.html). A műhely a fejezet kártyáihoz tartozó interaktív nézeteket, a munkafüzetet, a notebookot és a feladatokat fogja össze.
@@ -21,6 +23,7 @@ A műhely végére képes leszel
 [Az alkalmazás megnyitása külön lapon](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h23-strategia.html). A nézetek közvetlenül is elérhetők:
 
 - [K20 – Pályázati verseny és Blotto](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h23-strategia.html#K20)
+- [K40 – Szépségverseny-játék](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h23-strategia.html#K40)
 
 Minden nézet ugyanazt az ívet követi: előbb rögzíted a tippedet, aztán kísérletezel, végül egy mondatban leírod, melyik feltevésen múlik a következtetés. A bevitt adatok csak a saját böngésződben maradnak.
 
@@ -29,12 +32,14 @@ Minden nézet ugyanazt az ívet követi: előbb rögzíted a tippedet, aztán k�
 1. Tippeld meg a legerősebb Blotto-elosztást, majd játssz a **K20** nézetben a gép ellen legalább öt kört.
 2. A pályázati nézetben keresd meg azt a keretarányt, amelynél megszűnik a kevert egyensúly.
 3. Mutasd meg, hogy az egyenletes (2; 2; 2) elosztást mi győzi le, és azt mi győzi le.
-4. Az **E23** munkafüzetben számold ki a közömbösségi pontot, az **N23** notebookban lineáris programozással a Blotto kevert egyensúlyát.
+4. A **K40** nézetben tippeld meg az első kör nyerő számát (kb. 22), majd add meg a saját tippedet: hányadik helyen végeznél? Hogyan változik a nyerő szám, ha a gondolkodási mélység 0,5, illetve 3?
+5. Játssz le tíz kört p = 2/3 és p = 1,2 mellett. Merre csúsznak a tippek, és mi a Nash-egyensúly a két esetben?
+6. Az **E23** munkafüzetben számold ki a közömbösségi pontot, az **N23** notebookban lineáris programozással a Blotto kevert egyensúlyát.
 
 ## Munkafüzet és notebook {.unnumbered}
 
 - **E23.xlsx** – [letöltés](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/munkafuzetek/E23.xlsx). Makró nélküli Excel-munkafüzet látható képletekkel; az *Ellenőrzés* lap a kézikönyv referenciaértékeivel veti össze az eredményt.
-- **N23.ipynb** – [megnyitás Google Colabban](https://colab.research.google.com/github/ComplexSystemsIntelligence/modellalapu-donteshozas/blob/main/gyakorlat/notebookok/N23.ipynb). A notebook a tárolóból tölti be az adatokat, és az utolsó cellája ellenőrzi a kézikönyv számait.
+- **N23.ipynb** – [megnyitás Google Colabban](https://colab.research.google.com/github/ComplexSystemsIntelligence/modellalapu-donteshozas/blob/main/gyakorlat/notebookok/N23.ipynb). A notebook a kézikönyv számait reprodukálja és ellenőrzi; a végén a fejezet Python-demói következnek, változtatás nélkül.
 
 ## Mintapromptok {.unnumbered}
 
@@ -48,21 +53,30 @@ Két szereplő stratégiai helyzetét írom le [leírás]. Írd fel a kifizetés
 Egy versenytárs bejelentette, hogy [bejelentés]. Elemezd, hihető-e ez az elköteleződés (látható, költséges, nehezen visszafordítható?), és hogyan változtatja meg a mi legjobb válaszunkat.
 :::
 
+::: {.prompt title="3. mintaprompt"}
+Versenytársaink várható lépését szeretném végiggondolni [helyzet]. Írd le a helyzetet egy 0., 1. és 2. szintű gondolkodó szemszögéből: mit tenne mindegyik, és melyik lépés lenne a legjobb válasz egy vegyes csoportra? Jelöld, mely feltevések bizonytalanok, és ne állíts tényként a versenytársakról semmit, ami nem szerepel a leírásban.
+:::
+
 ## Ellenőrző szempontok {.unnumbered}
 
 - A kifizetési táblázat és a legjobb válaszok helyesek.
 - A kevert egyensúly közömbösségi számítása helyes.
 - A Blotto-elosztás az erőforráskeretet betartja.
 - Az elköteleződés hihetőségének megítélése indokolt.
+- A legjobb válasz a többiek tényleges viselkedésének becslésén alapul, nem csak az egyensúlyon.
 
 ::: {.onell}
 1. Mi a Nash-egyensúly?
 2. Miért nincs legjobb tiszta elosztás a Blotto-játékban?
 3. Mit jelent a q* = 0,8 a pályázati versenyben?
+4. Miért veszít biztosan az, aki a szépségverseny-játékban 0-t választ egy átlagos csoportban?
+5. Mi a különbség a koordinációs és az antikoordinációs játék között?
 
 ::: {.megoldas}
 1. Olyan stratégiakombináció, amelyben egyik szereplő sem jár jobban, ha egyedül változtat a stratégiáján.
 2. Mert a nyerés nem tranzitív: minden kiszámítható elosztásnak van ellenszere.
 3. Ha a versenytárs 0,8 valószínűséggel célozza a nagy pályázatot, nekünk a két pályázat egyenértékű; a kevert egyensúlyban mindketten így választanak.
+4. Mert a többiek átlagosan csak egy-két lépést gondolnak előre, így az átlag 30 körül van, a cél 20 körül; a 0 messze esik ettől.
+5. A koordinációs játékban az a jó, ha ugyanazt választjuk (például ugyanazt a szoftvert), az antikoordinációsban az, ha mást (például különböző pályázatot).
 :::
 :::

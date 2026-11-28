@@ -5,7 +5,10 @@ A műhely végére képes leszel
 
 - Monte Carlo-szimulációt bemeneti eloszlásokkal és függőséggel felépíteni;
 - kvantiliseket, túllépési esélyt és szimulációs hibát értelmezni;
-- a korreláció hatását a döntésre kimutatni.
+- a korreláció hatását a döntésre kimutatni;
+- a centrális határeloszlás-tételt szimulációval szemléltetni és feltételét felismerni;
+- folyamatképességi mutatókat (Cp, Cpk) és selejtarányt számítani;
+- sikersorozatok szerencse által magyarázható gyakoriságát becsülni.
 :::
 
 **Háttér:** [16. fejezet – Monte Carlo-szimuláció és bizonytalan következmények](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/kezikonyv/fejezetek/16-monte-carlo.html). A műhely a fejezet kártyáihoz tartozó interaktív nézeteket, a munkafüzetet, a notebookot és a feladatokat fogja össze.
@@ -21,6 +24,9 @@ A műhely végére képes leszel
 [Az alkalmazás megnyitása külön lapon](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h16-szimulacio.html). A nézetek közvetlenül is elérhetők:
 
 - [D38 – Monte Carlo-költségmodell](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h16-szimulacio.html#D38)
+- [K28 – Centrális határeloszlás-tétel](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h16-szimulacio.html#K28)
+- [K29 – Folyamatképesség és hat szigma](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h16-szimulacio.html#K29)
+- [K30 – Szerencse és képesség](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h16-szimulacio.html#K30)
 
 Minden nézet ugyanazt az ívet követi: előbb rögzíted a tippedet, aztán kísérletezel, végül egy mondatban leírod, melyik feltevésen múlik a következtetés. A bevitt adatok csak a saját böngésződben maradnak.
 
@@ -31,12 +37,15 @@ Minden nézet ugyanazt az ívet követi: előbb rögzíted a tippedet, aztán k�
 3. Állítsd a korrelációt 0-ra: hogyan változik a P(D olcsóbb, mint A)? (16,4% helyett 18,6%)
 4. Növeld a javítási esélyt: melyik jelölt kockázata nő a legjobban?
 5. Figyeld a konvergenciagörbét: hány minta kell ahhoz, hogy az A–D különbség becslése stabil legyen?
-6. Az **E16** munkafüzetben a rögzített mintatáblán, az **N16** notebookban 20 000 mintán számold újra az eredményeket.
+6. A **K28** nézetben futtasd az animációt kockával, exponenciális és Cauchy-eloszlással. Melyiknél nem simul a hisztogram normálissá, és miért?
+7. A **K29** nézetben számold ki Évi gépének Cp- és Cpk-értékét (1,11 és 0,94), majd hasonlítsd össze a középre állítás és a szóráscsökkentés hatását a selejtre.
+8. A **K30** nézetben becsüld meg, ezer kezelőből hánynak lesz öt győztes éve pusztán szerencséből (kb. 31). Mennyi idő kell, hogy a képességes kis csoport elváljon a szerencsésektől?
+9. Az **E16** munkafüzetben a rögzített mintatáblán, az **N16** notebookban 20 000 mintán számold újra az eredményeket.
 
 ## Munkafüzet és notebook {.unnumbered}
 
 - **E16.xlsx** – [letöltés](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/munkafuzetek/E16.xlsx). Makró nélküli Excel-munkafüzet látható képletekkel; az *Ellenőrzés* lap a kézikönyv referenciaértékeivel veti össze az eredményt.
-- **N16.ipynb** – [megnyitás Google Colabban](https://colab.research.google.com/github/ComplexSystemsIntelligence/modellalapu-donteshozas/blob/main/gyakorlat/notebookok/N16.ipynb). A notebook a tárolóból tölti be az adatokat, és az utolsó cellája ellenőrzi a kézikönyv számait.
+- **N16.ipynb** – [megnyitás Google Colabban](https://colab.research.google.com/github/ComplexSystemsIntelligence/modellalapu-donteshozas/blob/main/gyakorlat/notebookok/N16.ipynb). A notebook a kézikönyv számait reprodukálja és ellenőrzi; a végén a fejezet Python-demói következnek, változtatás nélkül.
 
 ## Mintapromptok {.unnumbered}
 
@@ -56,15 +65,21 @@ Ez egy szimuláció eredménye [táblázat]. Írj belőle legfeljebb 120 szavas 
 - A függőség kezelése dokumentált.
 - A kvantilisek és a túllépési esély helyesen számoltak.
 - A szimulációs hiba (mintaszám) megítélt.
+- A folyamatképesség csak stabil folyamatra értelmezett, és a hat szigma eltolási feltevése meg van nevezve.
+- A sikersorozatok értékelése a próbálkozók számát is figyelembe veszi.
 
 ::: {.onell}
 1. Miért változik a P(D < A) a korrelációval?
 2. Mi a szimulációs hiba, és hogyan csökkenthető?
 3. Miért nagyobb D túllépési esélye, mint B-é, bár D átlaga kisebb?
+4. Miért nem simul normálissá a Cauchy-eloszlású tagok átlaga?
+5. Mit jelent a hat szigma 3,4 ppm-es célértéke?
 
 ::: {.megoldas}
 1. Mert az energiaár közös tényezője mindkét jelölt költségét együtt mozgatja; korrelált bemeneteknél a különbség szórása kisebb.
 2. A véges mintaszám miatti ingadozás; a standard hiba a minták számának négyzetgyökével arányosan csökken.
 3. Mert D-nél a ritka, nagy javítási tétel vastagabb jobb oldali farkat ad.
+4. Mert a Cauchy-eloszlásnak nincs véges várható értéke és szórása, így a centrális határeloszlás-tétel feltétele nem teljesül.
+5. A ±6σ-s tűrés melletti selejtarányt arra az esetre, ha a folyamat átlaga hosszú távon 1,5σ-t elvándorol; középre állított folyamatnál a selejt kb. 0,002 ppm lenne.
 :::
 :::

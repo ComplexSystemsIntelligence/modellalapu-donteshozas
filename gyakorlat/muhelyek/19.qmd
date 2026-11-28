@@ -1,11 +1,14 @@
-# Készlet és visszacsatolás {#sec-muhely-19}
+# Készletek, stabilitás és káosz {#sec-muhely-19}
 
 ::: {.cel}
 A műhely végére képes leszel
 
 - készlet–áram modellt felírni mértékegységekkel;
 - egyszeri és tartós beavatkozás hatását megkülönböztetni;
-- a késleltetett visszacsatolás lengéseit felismerni.
+- a késleltetett visszacsatolás lengéseit felismerni;
+- gazdaságos tételnagyságot, biztonsági készletet és az újságárus-modell optimumát számítani;
+- állapottér-modell stabilitását sajátértékekkel megítélni;
+- bifurkációt és kaotikus viselkedést felismerni és jellemezni.
 :::
 
 **Háttér:** [19. fejezet – Időbeli következmények: készletek, növekedés és stabilitás](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/kezikonyv/fejezetek/19-idobeli-kovetkezmenyek.html). A műhely a fejezet kártyáihoz tartozó interaktív nézeteket, a munkafüzetet, a notebookot és a feladatokat fogja össze.
@@ -14,13 +17,18 @@ A műhely végére képes leszel
 
 ::: {.content-visible when-format="html"}
 ```{=html}
-<iframe class="alkalmazas" src="../alkalmazasok/h19-keszlet.html" title="Készlet és visszacsatolás" loading="lazy" style="width:100%;height:1150px;border:1px solid #d8dee6;border-radius:4px"></iframe>
+<iframe class="alkalmazas" src="../alkalmazasok/h19-keszlet.html" title="Készletek, stabilitás és káosz" loading="lazy" style="width:100%;height:1150px;border:1px solid #d8dee6;border-radius:4px"></iframe>
 ```
 :::
 
 [Az alkalmazás megnyitása külön lapon](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h19-keszlet.html). A nézetek közvetlenül is elérhetők:
 
 - [K16 – Hátralékpálya](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h19-keszlet.html#K16)
+- [K31 – Rendelési politika és biztonsági készlet](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h19-keszlet.html#K31)
+- [K32 – Újságárus-modell](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h19-keszlet.html#K32)
+- [K33 – Állapottér és stabilitás](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h19-keszlet.html#K33)
+- [K34 – Solow-modell](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h19-keszlet.html#K34)
+- [K35 – Bifurkáció és káosz](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h19-keszlet.html#K35)
 
 Minden nézet ugyanazt az ívet követi: előbb rögzíted a tippedet, aztán kísérletezel, végül egy mondatban leírod, melyik feltevésen múlik a következtetés. A bevitt adatok csak a saját böngésződben maradnak.
 
@@ -29,12 +37,17 @@ Minden nézet ugyanazt az ívet követi: előbb rögzíted a tippedet, aztán k�
 1. Tippeld meg a hátralékot a 20. héten egyszeri pluszhét után, majd ellenőrizd a **K16** nézetben (550).
 2. Válts tartós többletkapacitásra 2 hetes késleltetéssel: mikor és mekkora a csúcs (6. hét, 420)?
 3. Válts visszacsatolásra, és növeld a késleltetést és az erősséget: mikor kezd lengeni a rendszer?
-4. Az **E19** munkafüzetben és az **N19** notebookban ellenőrizd a mértékegységek és az időlépés következetességét.
+4. A **K31** nézetben tippeld meg Lili gazdaságos tételnagyságát (100 kg), majd állítsd be a képlet szerinti értékeket. Hány kifogyás történik egy szimulált évben, és mi változik, ha az igény szórását megduplázod?
+5. A **K32** nézetben keresd meg Kinga optimális rendelését (133 csokor). Hogyan változik, ha a maradék semmit sem ér (kb. 128), illetve ha a beszerzési ár 5000 Ft (kb. 124)?
+6. A **K33** nézetben keresd meg azt a lebontási időt, amelynél a heti döntésekkel működő rendszer elveszíti stabilitását (τ = 1 hét). Kapcsold be a folytonos összevetést: miért stabil az minden τ mellett?
+7. A **K34** nézetben emeld a megtakarítási rátát 25%-ról 50%-ra, majd állítsd az aranyszabály szerinti s = α értékre. Mi történik az egyensúlyi fogyasztással? Adj egy 20%-os innovációs lökést a 80. évben.
+8. A **K35** nézetben lépkedj végig az R = 2,8; 3,2; 3,5; 3,83 és 3,9 értékeken. Hány érték ismétlődik hosszú távon, mekkora a Ljapunov-exponens, és hány lépés után válik el a két közeli pálya?
+9. Az **E19** munkafüzetben és az **N19** notebookban ellenőrizd a mértékegységek és az időlépés következetességét.
 
 ## Munkafüzet és notebook {.unnumbered}
 
 - **E19.xlsx** – [letöltés](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/munkafuzetek/E19.xlsx). Makró nélküli Excel-munkafüzet látható képletekkel; az *Ellenőrzés* lap a kézikönyv referenciaértékeivel veti össze az eredményt.
-- **N19.ipynb** – [megnyitás Google Colabban](https://colab.research.google.com/github/ComplexSystemsIntelligence/modellalapu-donteshozas/blob/main/gyakorlat/notebookok/N19.ipynb). A notebook a tárolóból tölti be az adatokat, és az utolsó cellája ellenőrzi a kézikönyv számait.
+- **N19.ipynb** – [megnyitás Google Colabban](https://colab.research.google.com/github/ComplexSystemsIntelligence/modellalapu-donteshozas/blob/main/gyakorlat/notebookok/N19.ipynb). A notebook a kézikönyv számait reprodukálja és ellenőrzi; a végén a fejezet Python-demói következnek, változtatás nélkül.
 
 ## Mintapromptok {.unnumbered}
 
@@ -48,21 +61,34 @@ Egy hátralékrendszer adatai: heti beérkezés, kapacitás, kezdő hátralék [
 Egy szervezet a hátralék növekedésére késleltetve reagál [leírás]. Magyarázd el legfeljebb 100 szóban, miért alakulhat ki túllövés, és mit javasolnál a visszacsatolás hangolására.
 :::
 
+::: {.prompt title="3. mintaprompt"}
+Egy készletezési helyzetet írok le [termék, éves igény, rendelési és tartási költség, átfutási idő, heti igényingadozás]. Számold ki a gazdaságos tételnagyságot és a 95%-os kiszolgálási szinthez tartozó újrarendelési pontot, és sorold fel, mely feltevések (egyenletes igény, független heti igények, állandó átfutási idő) nem teljesülnek valószínűleg ebben a helyzetben. Jelöld, ha egy adatot becsültél, és ne találj ki hivatkozást.
+:::
+
 ## Ellenőrző szempontok {.unnumbered}
 
 - A készlet és az áram mértékegysége megkülönböztetett.
 - Az egyszeri és a tartós beavatkozás hatása helyesen értelmezett.
 - A késleltetés hatása kimutatott.
 - A stabilitás megítélése indokolt.
+- A készletezési modellekben a költségek mértékegysége (Ft/év, Ft/darab) következetes, és a kiszolgálási szint jelentése meg van nevezve.
+- A stabilitás megítélése a sajátértékeken alapul, és a döntési ritmus hatása meg van vizsgálva.
+- A kaotikus viselkedés megállapítása a Ljapunov-exponensen vagy a közeli pályák széttartásán alapul, nem egyetlen szabálytalannak látszó idősoron.
 
 ::: {.onell}
 1. Miért nem oldja meg a hátralékot egy egyszeri pluszhét?
 2. Mi a különbség a készlet és az áram között?
 3. Miért okozhat a késleltetett visszacsatolás lengést?
+4. Miért lapos a költséggörbe a gazdaságos tételnagyság körül, és mi ennek a gyakorlati haszna?
+5. Mi okozza a hátralékmodell instabilitását τ < 1 hét esetén?
+6. Mit jelent a pozitív Ljapunov-exponens?
 
 ::: {.megoldas}
 1. Mert a nettó áram (beérkezés − kapacitás) utána is pozitív marad, így a hátralék tovább nő.
 2. A készlet egy időpontban mért mennyiség (ügy), az áram időegységre jutó változás (ügy/hét).
 3. Mert a beavatkozás a már elavult állapotra reagál, és túllövést okoz, mielőtt a hatása látszana.
+4. Mert az optimumban a rendelési és a tartási költség változása kiegyenlíti egymást; ezért egy kerekített vagy kényelmes rendelési ritmus (például havi) csak kis többletköltséggel jár.
+5. A heti döntési ritmus: a folytonos változat minden τ mellett stabil, a heti igazítás viszont túlkorrigál, ha a vezető egy hétnél rövidebb idő alatt akarja ledolgozni a többletet.
+6. Hogy a közeli pályák átlagosan exponenciálisan távolodnak egymástól: a rendszer kaotikus, és a pontos előrejelzés horizontja véges.
 :::
 :::

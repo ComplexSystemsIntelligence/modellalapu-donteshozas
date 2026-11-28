@@ -3,7 +3,7 @@
 ![](../abrak/gen/terkep-13.svg){width=100%}
 
 ::: {.kartya kartya="F13" title="A legjobb projektből lesz a legjobb csomag?" demo="h13-portfolio#K11"}
-A legjobb pontszámú projekt majdnem az egész éves keretet felemésztené. Három kisebb projekt együtt nagyobb eredményt hozhat, csak más kockázattal.
+Kristóf egy családsegítő alapítvány kuratóriumában ül. A legjobb pontszámú pályázat majdnem az egész éves keretet felemésztené, pedig három kisebb együtt több családnak segíthetne, igaz, más kockázattal. Kristóf azon gondolkodik, hogyan lehetne a két csomagot tisztességesen összehasonlítani.
 
 **A lényeg:** A portfólió eredménye a projektek kombinációjától és a közös erőforráskorlátoktól is függ.
 
@@ -20,10 +20,12 @@ A fejezet végére képes leszel
 - felismerni a hátizsákfeladatot, és tudni, mikor oldható meg teljes felsorolással;
 - megmutatni egy dominált csomagot, és összevetni két nem dominált csomagot;
 - megkülönböztetni a Pareto-front támogatott és nem támogatott pontjait, és megmagyarázni a súlyozott összeg és az epszilon-korlát különbségét;
+- felírni és grafikusan megoldani egy kétváltozós lineáris programozási feladatot, és értelmezni az árnyékárakat;
+- felírni egy szállítási és egy hozzárendelési feladatot, és a magyar módszerrel megoldani egy kis hozzárendelési feladatot;
 - kiválasztani egy végrehajtható csomagot, és megindokolni a kompromisszumot.
 :::
 
-A fejezet a portfólióválasztás és az egyszeres kiválasztás különbségével kezd. Ezután a modell elemeit (döntési változók, célfüggvény, korlátok) írja fel, majd a hátizsákfeladatot és a teljes felsorolást mutatja be. A negyedik szakasz a két- és többcélú optimalizálást, a Pareto-frontot, a súlyozott összeget és az epszilon-korlátot tárgyalja. A fejezet a végrehajtható csomag kiválasztásával zárul.
+A fejezet a portfólióválasztás és az egyszeres kiválasztás különbségével kezd. Ezután a modell elemeit (döntési változók, célfüggvény, korlátok) írja fel, majd a hátizsákfeladatot és a teljes felsorolást mutatja be. A negyedik szakasz a két- és többcélú optimalizálást, a Pareto-frontot, a súlyozott összeget és az epszilon-korlátot tárgyalja. Az ötödik és a hatodik szakasz két elemi operációkutatási feladatcsaládot mutat be: a folytonos erőforrás-elosztást (lineáris programozás, szállítási feladat) és a hozzárendelést a magyar módszerrel. A fejezet a végrehajtható csomag kiválasztásával zárul.
 
 ## Egy alternatíva kiválasztása és portfólióválasztás {#sec-portfolio-vs-egy}
 
@@ -109,6 +111,191 @@ Ha a költséget nem célként, hanem korlátként kezeljük (legfeljebb 12), é
 Előbb tippeld meg, hány csomag megengedett a 256-ból. Ezután jelöld ki a projekteket, változtasd a kereteket, és kapcsold ki-be a függőségi és a kizárási szabályt. Az alkalmazás felsorolja a megengedett csomagokat, megrajzolja a Pareto-frontot, és megmutatja, mit talál meg a súlyozott összeg és mit az epszilon-korlát.
 :::
 
+## Folytonos erőforrás-elosztás: lineáris programozás {#sec-lp}
+
+::: {.kartya kartya="K27" title="Hány kenyér és hány csiga?" demo="h13-portfolio#K27"}
+Nóra pékségében hajnalban két termék készül: kovászos kenyér és fahéjas csiga. A kenyér többet hoz, de kétszer annyi helyet foglal a sütőben, a két pék munkaideje véges, és kovászból is csak negyven kenyérre való jut. Nóra eddig érzésre döntött; most egy ceruzával és egy kockás füzettel ül le a pult mögé.
+
+**A lényeg:** Ha a cél és a korlátok lineárisak, a megengedett programok halmaza egy sokszög, és a legjobb program mindig egy csúcsán van. Az árnyékár megmutatja, mennyit érne egy szűk erőforrás egy további egysége.
+
+**Kérdés:** Melyik erőforrás egy további egységéért fizetnél, és melyikért nem érdemes semmit?
+:::
+
+A hátizsákfeladatban a projektek oszthatatlanok: egy projektet vagy megvalósítunk, vagy nem. Sok erőforrás-elosztási kérdésben azonban a mennyiség folytonosan változhat: hány tételt gyártsunk, hány órát osszunk egy feladatra, mennyit szállítsunk egy útvonalon. Ha a célfüggvény és a korlátok is a döntési változók lineáris függvényei, **lineáris programozási** (LP) feladatról beszélünk:
+$$
+\max_{x} \; c^{\top}x \quad \text{feltéve, hogy} \quad Ax \le b, \; x \ge 0 .
+$$ {#eq-lp}
+A módszer a második világháború körüli tervezési problémákból nőtt ki. Leonyid Kantorovics már 1939-ben megfogalmazta a termelés tervezésének lineáris modelljeit [@kantorovich1960], George Dantzig pedig 1947-ben kidolgozta a megoldásukra máig használt szimplex módszert [@dantzig1963]. Kantorovics és Tjalling Koopmans 1975-ben az erőforrások optimális elosztásának elméletéért közgazdasági Nobel-emlékdíjat kapott.
+
+::: {.pelda title="Nóra termelési programja"}
+Legyen $x_1$ a kenyér-, $x_2$ a csigatételek napi száma. Egy kenyértétel 3, egy csigatétel 2 ezer forint fedezetet hoz. A sütő naponta 100 sütési egységet bír (a kenyér 2, a csiga 1 egységet foglal), a két pék 80 munkaórát dolgozik (tételenként egy óra), kovász pedig legfeljebb 40 kenyértételre jut:
+$$
+\max\; z = 3x_1 + 2x_2, \qquad 2x_1 + x_2 \le 100,\quad x_1 + x_2 \le 80,\quad x_1 \le 40,\quad x_1, x_2 \ge 0 .
+$$
+A megengedett tartomány ötszög ([-@fig-lp]. ábra), csúcsai és a hozzájuk tartozó fedezet: (0; 0) → 0, (40; 0) → 120, (40; 20) → 160, (20; 60) → 180, (0; 80) → 160 ezer forint. Az optimum a (20; 60) csúcs: húsz kenyér- és hatvan csigatétel, napi 180 ezer forint fedezettel.
+:::
+
+![Nóra termelési programja grafikusan. A megengedett programok ötszöget alkotnak; az azonos fedezetű pontok egyenesei (narancs) párhuzamosak, és a legnagyobb még megengedett fedezet a (20; 60) csúcsban érhető el. A kovászkorlát itt nem szűk: az optimumban 20 tételnyi tartalék marad.](../abrak/gen/f13-lp.svg){#fig-lp width=82%}
+
+A grafikus megoldás a lineáris programozás **alaptételét** szemlélteti: ha a feladatnak van véges optimuma, akkor van optimális csúcspont is. A szimplex módszer ezért csúcsról csúcsra halad, mindig egy jobb szomszédos csúcsra lépve, és sok ezer változós feladatot is gyorsan megold [@hillier2021].
+
+Döntési szempontból a legértékesebb mellékterméke az **árnyékár** (duális változó). Az árnyékár azt mutatja meg, mennyivel nőne az optimális célérték, ha egy korlát jobb oldala egy egységgel bővülne. Nóra esetében a sütő és a munkaidő árnyékára egyaránt 1 ezer forint, a kovászé 0: egy további munkaóra legfeljebb ezer forintot ér, és felesleges több kovászt vásárolni, amíg az optimumban amúgy is 20 tételnyi tartalék marad. Az árnyékár csak egy *érzékenységi tartományon* belül érvényes; ha a bővítés átrendezi, mely korlátok szűkek, újra kell számolni.
+
+::: {.hiba title="Egészértékű feladat folytonos megoldása"}
+Ha a döntési változók csak egész értékűek lehetnek (projekt, jármű, munkatárs), a folytonos LP-megoldás kerekítése sérthet korlátot, vagy messze lehet az egészértékű optimumtól. A folytonos megoldás ilyenkor csak *korlátot* ad a célértékre; a valódi megoldáshoz egészértékű programozás vagy, kis feladatnál, teljes felsorolás kell ([-@sec-hatizsak]. szakasz). Kivétel a szállítási és a hozzárendelési feladat, amelyeknél – a korlátok különleges szerkezete miatt – az LP-megoldás magától egész értékű.
+:::
+
+### A szállítási feladat {#sec-szallitasi}
+
+A lineáris programozás egyik első alkalmazása a **szállítási feladat** volt: több telephely kínálatát kell több felhasználási pont igényéhez rendelni a legkisebb szállítási költséggel [@hitchcock1941]. Nóra két pékségéből (P1: napi 50, P2: 70 rekesz) három kávézót lát el (K1: 30, K2: 40, K3: 50 rekesz). A szállítási költség rekeszenként, száz forintban:
+
+| | K1 | K2 | K3 | kínálat |
+|:--|--:|--:|--:|--:|
+| P1 | 4 | 6 | 9 | 50 |
+| P2 | 5 | 3 | 7 | 70 |
+| kereslet | 30 | 40 | 50 | 120 |
+
+: A szállítási feladat költségei (száz Ft/rekesz) {#tbl-szallitasi}
+
+A döntési változó $x_{ij}$, a P$i$ pékségből a K$j$ kávézóba vitt rekeszek száma; a korlátok szerint minden pékség a teljes kínálatát elküldi, és minden kávézó igénye teljesül. Az optimális terv: P1 30 rekeszt visz K1-be és 20-at K3-ba, P2 40-et K2-be és 30-at K3-ba; a napi költség 630 (száz forint), azaz 63 ezer forint. A terv nem a legolcsóbb útvonalak mohó kiosztása: K3-nak mindkét pékségből jut, mert P1 kapacitásának maradékát máshol drágábban lehetne csak elhelyezni.
+
+::: {.pydemo title="Lineáris programozás és szállítási feladat"}
+A `scipy.optimize.linprog` minimalizál, ezért a fedezetet negatív előjellel adjuk meg. A HiGHS-megoldó a duális változókat (árnyékárakat) is visszaadja.
+
+```python
+import numpy as np
+from scipy.optimize import linprog
+
+# Termelési program: x1 kenyér, x2 csiga (tétel/nap)
+c = [-3, -2]               # nyereség ezer Ft/tétel (linprog minimalizál)
+A = [[2, 1],               # sütő: 2 és 1 sütési egység, legfeljebb 100
+     [1, 1],               # munka: 1-1 munkaóra, legfeljebb 80
+     [1, 0]]               # kovász: legfeljebb 40 tétel kenyér
+b = [100, 80, 40]
+res = linprog(c, A_ub=A, b_ub=b, method="highs")
+x1, x2 = res.x
+print(f"optimum: x1 = {x1:.0f}, x2 = {x2:.0f}, "
+      f"nyereség = {-res.fun:.0f} ezer Ft/nap")
+arnyek = -res.ineqlin.marginals    # árnyékárak (duális változók)
+for nev, y in zip(["sütő", "munka", "kovász"], arnyek):
+    print(f"  árnyékár – {nev}: {y:.2f} ezer Ft / egység")
+
+# Szállítási feladat: 2 pékségből 3 kávézóba (rekesz/nap)
+kinal = [50, 70]
+kereslet = [30, 40, 50]
+kolts = np.array([[4, 6, 9],       # Ft-ban, rekeszenként
+                  [5, 3, 7]])
+m, n = kolts.shape
+A_eq, b_eq = [], []
+for i in range(m):                 # minden pékség mindent elküld
+    sor = np.zeros(m * n); sor[i * n:(i + 1) * n] = 1
+    A_eq.append(sor); b_eq.append(kinal[i])
+for j in range(n):                 # minden kávézó igénye teljesül
+    sor = np.zeros(m * n); sor[j::n] = 1
+    A_eq.append(sor); b_eq.append(kereslet[j])
+res = linprog(kolts.ravel(), A_eq=A_eq, b_eq=b_eq, method="highs")
+print("szállítási terv (rekesz):")
+print(res.x.reshape(m, n).round().astype(int))
+print(f"összköltség: {res.fun:.0f} Ft")
+```
+
+A futás eredménye: az optimum $x_1 = 20$, $x_2 = 60$, 180 ezer forint; a sütő és a munka árnyékára 1, a kovászé 0; a szállítási terv költsége 630 (száz forint).
+:::
+
+## Hozzárendelés és a magyar módszer {#sec-magyar-modszer}
+
+::: {.kartya kartya="K26" title="Ki melyik feladatot vigye?" demo="h13-portfolio#K26"}
+Hétfő reggel Gergő, a kis csapat vezetője négy feladatot oszt ki négy kollégának: a honlap frissítését, a hírlevelet, egy adatelemzést és egy sor ügyfélhívást. Mindenki máshoz ért jobban. Gergő először úgy osztja ki, hogy sorban mindenki a neki legrövidebb, még szabad feladatot kapja – aztán elgondolkodik, nem lehetne-e jobban.
+
+**A lényeg:** A hozzárendelési feladatnál a sorra hozott, külön-külön jó döntések rossz egészet adhatnak. A magyar módszer garantáltan megtalálja a legkisebb összköltségű párosítást, és nem kell hozzá minden lehetőséget végignézni.
+
+**Kérdés:** Mennyivel lehet jobb egy átgondolt kiosztás a „mindenki a neki legjobbat” szabálynál?
+:::
+
+A **hozzárendelési feladatban** $n$ személyhez $n$ feladatot kell rendelni úgy, hogy mindenki pontosan egy feladatot kapjon, és az összköltség (idő, pénz) a lehető legkisebb legyen. Bináris változókkal ($x_{ij} = 1$, ha az $i$-edik személy a $j$-edik feladatot kapja):
+$$
+\min \sum_{i=1}^{n}\sum_{j=1}^{n} c_{ij}\,x_{ij}, \qquad \sum_{j} x_{ij} = 1 \;\;\forall i, \qquad \sum_{i} x_{ij} = 1 \;\;\forall j, \qquad x_{ij} \in \{0, 1\} .
+$$
+A lehetséges kiosztások száma $n!$: négy személynél 24, tíznél már 3,6 millió, húsznál több mint $2 \cdot 10^{18}$. A teljes felsorolás tehát hamar reménytelen, és a „mindenki a neki legjobbat” mohó szabály sem megbízható.
+
+::: {.pelda title="Négy kolléga, négy feladat"}
+A becsült munkaidők órában:
+
+| | honlap | hírlevél | adatok | hívások |
+|:--|--:|--:|--:|--:|
+| Anna | 3 | 8 | 7 | 4 |
+| Bence | 5 | 7 | 5 | 3 |
+| Csilla | 2 | 6 | 6 | 8 |
+| Dani | 3 | 2 | 7 | 7 |
+
+: A hozzárendelési feladat munkaidő-mátrixa (óra) {#tbl-hozzarendeles}
+
+A mohó szabály szerint Anna a honlapot kapja (3 óra), Bence az ügyfélhívásokat (3), Csilla a maradékból a hírlevelet (6), Dani az adatelemzést (7): összesen 19 óra. Az optimális kiosztás: Anna – hívások (4), Bence – adatok (5), Csilla – honlap (2), Dani – hírlevél (2), összesen 13 óra. Hat órát takarítunk meg úgy, hogy egyetlen kolléga sem kapja a számára legrövidebb feladatot, kivéve Csillát és Danit.
+:::
+
+A **magyar módszert** Harold Kuhn közölte 1955-ben, és két magyar matematikus, Kőnig Dénes és Egerváry Jenő 1931-es eredményei előtt tisztelegve nevezte el így [@kuhn1955; @konig1931; @egervary1931]. Két egyszerű megfigyelésen alapul. Az első: ha a mátrix egy sorának vagy oszlopának minden eleméből ugyanazt a számot vonjuk le, minden lehetséges kiosztás költsége ugyanannyival változik, ezért az optimális kiosztás nem változik. A második Kőnig tétele: egy mátrix nulláit lefedő vonalak (sorok és oszlopok) legkisebb száma egyenlő a független (különböző sorban és oszlopban álló) nullák legnagyobb számával. Az eljárás ([-@fig-magyar]. ábra):
+
+1. **Sorredukció:** minden sorból kivonjuk a sor legkisebb elemét; **oszlopredukció:** minden oszlopból az oszlop legkisebb elemét.
+2. **Lefedés:** a nullákat a lehető legkevesebb vonallal lefedjük. Ha a vonalak száma $n$, van $n$ független nulla, és ezek adják az optimális kiosztást.
+3. **Kiigazítás:** ha kevesebb vonal elég, a fedetlen elemek legkisebbikét kivonjuk a fedetlen elemekből, és hozzáadjuk a kétszer fedett elemekhez; majd visszatérünk a 2. lépéshez.
+
+A példában a redukció után három vonal (Bence és Dani sora, a honlap oszlopa) lefedi a nullákat, ezért egy kiigazítás kell; a fedetlen minimum 1. Ezután négy független nulla van, ezek a 13 órás kiosztást adják. Az eljárás polinomiális, $n^3$-nal arányos idejű [@munkres1957], így több száz szereplős feladatokra is használható.
+
+![A magyar módszer lépései a négy kolléga példáján. A sor- és oszlopredukció után három vonal fedi le a nullákat (balra), a kiigazítás után négy független nulla adja az optimális, 13 órás kiosztást (jobbra).](../abrak/gen/f13-magyar.svg){#fig-magyar width=100%}
+
+A hozzárendelési modell rugalmasan bővíthető. Ha maximalizálni akarunk (például a kollégák elégedettségét), minden elemet kivonunk a mátrix legnagyobb eleméből. Ha több a feladat, mint a személy, fiktív személyeket veszünk fel nulla költséggel; egy tiltott párosításhoz nagyon nagy költséget írunk. A modell a műszakbeosztástól a járművek és fuvarok párosításán át a vizsgabizottságok összeállításáig sok helyen visszaköszön.
+
+::: {.kitekintes title="Párosítás preferenciákkal: a stabil párosítás"}
+A hozzárendelési feladat egyetlen összköltséget minimalizál. Más helyzetekben mindkét oldalnak saját preferenciái vannak: hallgatók és témavezetők, rezidensek és kórházak, iskolák és jelentkezők. Itt a **stabil párosítás** a cél: ne legyen olyan pár, amely mindkét tagja inkább egymással lenne, mint a kiosztott párjával. David Gale és Lloyd Shapley 1962-es algoritmusa ilyen párosítást mindig talál [@gale1962]; Shapley és Alvin Roth 2012-ben közgazdasági Nobel-emlékdíjat kapott a stabil párosítások elméletéért és gyakorlati alkalmazásáért.
+:::
+
+::: {.demo app="h13-portfolio" nezet="K26" magassag="1150" title="Próbáld ki: a magyar módszer lépésről lépésre"}
+Előbb tippeld meg, mennyi a legkisebb összes munkaidő. Ezután lépésenként kövesd a sor- és oszlopredukciót, a lefedést és a kiigazítást. Írd át a mátrixot, és hasonlítsd össze az optimumot a mohó kiosztással és a teljes felsorolással.
+:::
+
+::: {.pydemo title="Hozzárendelés: magyar módszer, mohó szabály és teljes felsorolás"}
+A `scipy.optimize.linear_sum_assignment` a magyar módszer egy hatékony változatát valósítja meg. Kis feladatnál a teljes felsorolás ellenőrzésként is szolgál.
+
+```python
+import itertools
+import numpy as np
+from scipy.optimize import linear_sum_assignment
+
+kollegak = ["Anna", "Bence", "Csilla", "Dani"]
+feladatok = ["honlap", "hírlevél", "adatok", "hívások"]
+C = np.array([[3, 8, 7, 4],          # becsült munkaidő (óra)
+              [5, 7, 5, 3],
+              [2, 6, 6, 8],
+              [3, 2, 7, 7]])
+
+sor, osz = linear_sum_assignment(C)  # a magyar módszer egy változata
+for i, j in zip(sor, osz):
+    print(f"{kollegak[i]:7s} -> {feladatok[j]:9s} {C[i, j]} óra")
+print("optimum:", C[sor, osz].sum(), "óra")
+
+# Ellenőrzés teljes felsorolással (4! = 24 lehetőség)
+perm = min(itertools.permutations(range(4)),
+           key=lambda p: sum(C[i, p[i]] for i in range(4)))
+print("teljes felsorolás:", sum(C[i, perm[i]] for i in range(4)))
+
+# Mohó szabály: sorban mindenki a legrövidebb szabad feladatot
+szabad, moho = set(range(4)), 0
+for i in range(4):
+    j = min(szabad, key=lambda j: C[i, j])
+    szabad.remove(j)
+    moho += C[i, j]
+print("mohó szabály:", moho, "óra")
+
+# A magyar módszer első lépése: sor-, majd oszlopredukció
+R = C - C.min(axis=1, keepdims=True)
+R = R - R.min(axis=0, keepdims=True)
+print("redukált mátrix:")
+print(R)
+```
+
+A futás eredménye: Anna – hívások, Bence – adatok, Csilla – honlap, Dani – hírlevél, összesen 13 óra (a teljes felsorolás is 13); a mohó szabály 19 órát ad. A redukált mátrix megegyezik a [-@fig-magyar]. ábra középső mátrixával.
+:::
+
 ## A végrehajtható projektcsomag kiválasztása {#sec-vegrehajthato}
 
 Az optimalizálás eredménye nem egy döntés, hanem egy *szűkített választék*: a Pareto-front csomagjai, amelyek közül a döntéshozó választ. A választás négy szempontot mérlegel.
@@ -130,6 +317,8 @@ Egy ügyfélszolgálat négy csatorna (telefon, chat, e-mail, személyes) közö
 - A hátizsákfeladat általános esetben nehéz, de kis feladatnál a teljes felsorolás garantáltan megoldja, és ellenőrzési út; a CASE03 256 csomagjából 92 megengedett, az eredményoptimum P2 + P3 + P4 + P5 (33).
 - A mohó szabályok nem veszik figyelembe a függőségeket és a kombinációkat, ezért rosszabb csomagot adhatnak.
 - A Pareto-front a nem dominált csomagok halmaza; a súlyozott összeg csak a támogatott pontokat találja meg, az epszilon-korlát a nem támogatottakat is.
+- A lineáris programozás folytonos változókkal, lineáris céllal és korlátokkal dolgozik; az optimum a megengedett tartomány egy csúcsában van, az árnyékár egy szűk erőforrás további egységének értékét mutatja.
+- A szállítási és a hozzárendelési feladat LP-megoldása egész értékű; a hozzárendelést a magyar módszer (sor- és oszlopredukció, lefedés, kiigazítás) polinomiális időben oldja meg, és a mohó kiosztásnál lényegesen jobb lehet.
 - Az optimalizálás szűkített választékot ad; a végső csomag kiválasztása a célok közötti átváltás, a tartalék, a kockázat és a megvalósíthatóság mérlegelése.
 :::
 
@@ -139,6 +328,8 @@ Egy ügyfélszolgálat négy csatorna (telefon, chat, e-mail, személyes) közö
 3. Megengedett-e a P1 + P2 + P4 csomag? Ha igen, mennyi az eredményértéke?
 4. Miért nem találja meg a súlyozott összeg a P1 + P3 csomagot, bár az a Pareto-fronton van?
 5. Egy vezető a rangsor első négy projektjét akarja finanszírozni (P4, P7, P2, P1). Milyen problémába ütközik?
+6. Nóra pékségében a munkaidő 80-ról 81 órára nő. Mennyivel változik a napi fedezet, és miért nem változna, ha a kovászkeret nőne 40-ről 41 tételre?
+7. A hozzárendelési példában Dani megbetegszik, és helyette Erika jön, akinek munkaideje mind a négy feladatra 4 óra. Változik-e Anna, Bence és Csilla feladata?
 
 ::: {.megoldas}
 1. Az egyszeres kiválasztásnál a jelöltek kizárják egymást, egyet választunk; a portfólióválasztásnál több lehetőség valósulhat meg egyszerre, és a döntés tárgya a csomag, amelynek megengedettsége a projektek együttes erőforrásigényétől és kapcsolataitól függ.
@@ -146,6 +337,8 @@ Egy ügyfélszolgálat négy csatorna (telefon, chat, e-mail, személyes) közö
 3. Költség $3 + 4 + 5 = 12$, munkaóra $5 + 4 + 6 = 15$; a függőség teljesül (P2 benne van), P7 nincs benne. Megengedett, eredményértéke $8 + 10 + 14 = 32$.
 4. Mert a P1 + P3 pont (5 egység, 14) a támogatott pontok konvex burka alatt fekszik: a 3 és a 7 egységes támogatott pontot összekötő szakaszon 5 egységnél $9 + (20-9)\cdot2/4 = 14{,}5$ lenne az érték, a 14 ennél kisebb. Így semmilyen súlyozás mellett nem lesz ez a csomag a legjobb, bár nem dominált.
 5. A négy projekt költsége $5 + 4 + 4 + 3 = 16$, a keret 12; ráadásul P1 és P7 kizárja egymást. A csomag kétszeresen sem megengedett.
+6. A munkaidő árnyékára 1 ezer forint, így a fedezet kb. 1 ezer forinttal nő (az új optimum $x_1 = 19$, $x_2 = 62$, $z = 181$). A kovászkorlát nem szűk (az optimumban 20 tételnyi tartalék van), árnyékára 0, bővítése nem változtat.
+7. Nem változik. Erika bármelyik feladatot 4 óra alatt végzi, és a teljes felsorolás szerint az egyetlen optimum: Anna – hívások (4), Bence – adatok (5), Csilla – honlap (2), Erika – hírlevél (4), összesen 15 óra. Erika tehát Dani helyét veszi át; a többiek kiosztása azért marad, mert az ő munkaidejük nem változott, és a hírlevél Erikának sem drágább, mint bármelyik más feladat.
 :::
 :::
 
@@ -153,8 +346,10 @@ Egy ügyfélszolgálat négy csatorna (telefon, chat, e-mail, személyes) közö
 - Kellerer, H., Pferschy, U., Pisinger, D. (2004): *Knapsack Problems.* Springer – a hátizsákfeladat és változatai [@kellerer2004].
 - Ehrgott, M. (2005): *Multicriteria Optimization* – a Pareto-optimalitás, a támogatott és nem támogatott pontok [@ehrgott2005].
 - Haimes, Y. Y., Lasdon, L. S., Wismer, D. A. (1971) – az epszilon-korlát módszer [@haimes1971].
+- Hillier, F. S., Lieberman, G. J. (2021): *Introduction to Operations Research* – lineáris programozás, szállítási és hozzárendelési feladat [@hillier2021].
+- Kuhn, H. W. (1955): The Hungarian method for the assignment problem – a magyar módszer [@kuhn1955].
 :::
 
 ::: {.labor}
-A Döntési műhely 13. műhelyében a portfólióválasztóval (H13) mind a 256 csomagot megvizsgálhatod, és összevetheted a súlyozott összeg és az epszilon-korlát eredményét. Az E13 munkafüzet a teljes felsorolást képletekkel, Solver nélkül végzi; az N13 notebook ugyanezt Pythonban számolja, és ellenőrzi a dominanciavizsgálatot a célirányok figyelembevételével.
+A Döntési műhely 13. műhelyében a portfólióválasztóval (H13) mind a 256 csomagot megvizsgálhatod, és összevetheted a súlyozott összeg és az epszilon-korlát eredményét. A K27 nézetben a termelési program lineáris programozási feladatát grafikusan, a K26 nézetben a magyar módszert lépésenként követheted. Az E13 munkafüzet a teljes felsorolást képletekkel, Solver nélkül végzi; az N13 notebook ugyanezt Pythonban számolja, és ellenőrzi a dominanciavizsgálatot a célirányok figyelembevételével; a fejezet LP- és hozzárendelési demóit is futtatja.
 :::

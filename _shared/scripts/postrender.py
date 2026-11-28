@@ -12,7 +12,7 @@ import tempfile
 import zipfile
 from pathlib import Path
 
-FELIRAT = re.compile(r"(ábra|táblázat|kódrészlet)(?:&nbsp;| |\s)(\d+(?:\.\d+)*)(?::|&nbsp;:)\s*")
+FELIRAT = re.compile(r"(ábra|táblázat|kódrészlet)(?:&nbsp;| |\s)([0-9A-Z]+(?:\.\d+)*)(?::|&nbsp;:)\s*")
 FEJSZAM = re.compile(r'(<span class="chapter-number">)([0-9A-Z]+)(</span>)')
 XREFCIM = re.compile(r'(class="quarto-xref"><span>)([0-9A-Z]+(?:\.[0-9]+)*)&nbsp;[^<]*(</span>)')
 SZAKSZAM = re.compile(r'(<span class="header-section-number">)([0-9A-Z]+(?:\.[0-9]+)*)(</span>)')

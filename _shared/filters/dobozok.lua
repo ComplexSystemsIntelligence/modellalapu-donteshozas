@@ -8,7 +8,7 @@ Markdownban:
   :::
 
 Típusok: cel, fogalom, eset, pelda, kitekintes, hiba, onell, projekt, prompt,
-         osszefoglalo, forras, labor, baleset, eszkoz, kartya (nyitókártya), demo (beágyazott alkalmazás).
+         osszefoglalo, forras, labor, baleset, eszkoz, pydemo (Python-kód), kartya (nyitókártya), demo (beágyazott alkalmazás).
 
 Nyitókártya:
   ::: {.kartya kartya="K04" title="Ugyanazok az adatok, másik győztes" demo="h08-ertekelo#K04"}
@@ -40,10 +40,11 @@ local alapcim = {
   labor = "Gyakorlat",
   baleset = "Esettanulmány egy balesetből",
   eszkoz = "Eszközök a témához",
+  pydemo = "Python-demó",
 }
 
 local sorrend = { "cel", "fogalom", "eset", "pelda", "kitekintes", "hiba", "onell",
-  "projekt", "prompt", "osszefoglalo", "forras", "labor", "baleset", "eszkoz" }
+  "projekt", "prompt", "osszefoglalo", "forras", "labor", "baleset", "eszkoz", "pydemo" }
 
 -- a könyvenkénti beállítások (_quarto.yml): pe-gyakorlat-web, pe-demo-relativ
 local GYWEB = "https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/"

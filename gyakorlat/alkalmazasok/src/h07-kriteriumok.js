@@ -1,5 +1,5 @@
 // H07 – Kritériumszerkesztő (F07)
-inditas({kulcs: 'h07', cim: 'Kritériumszerkesztő', leiras: 'Kritériumok iránya és skálája, kötelező korlát, előszűrés és dominancia; szubjektív tengelyek (7. fejezet).',
+inditas({kulcs: 'h07', cim: 'Kritériumszerkesztő', leiras: 'Kritériumok iránya és skálája, kötelező korlát, előszűrés, dominancia és Pareto-front; szubjektív tengelyek (7. fejezet).',
   nezetek: {
     K02: {cim: 'Előszűrés és dominancia', alap: {min: 250, irany: ['min', 'min', 'max', 'min', 'max', 'max'], hiany: false},
       tipp: {kerdes: 'Hány jelölt marad 300 km-es minimum-hatótáv mellett?', egyseg: 'darab', valasz: () => '4: A (600), B (550), C (400) és D (450) is legalább 300 km; csak E (180) esik ki.'},
@@ -32,5 +32,45 @@ inditas({kulcs: 'h07', cim: 'Kritériumszerkesztő', leiras: 'Kritériumok irán
         function rajz() { const eltol = S.ert === 'gazdasagi' ? [1.5, -1.5] : [0, 0]; const A = [S.a[0] + eltol[0], S.a[1] + eltol[1]], B = [S.b[0], S.b[1]];
           pontdiagram(ki, {xmin: 0, xmax: 12, ymin: 0, ymax: 12, xcimke: 'gazdasági dimenzió', ycimke: 'társadalmi dimenzió', mag: 320, vonalak: [{x1: A[0], y1: A[1], x2: B[0], y2: B[1], szaggatott: true}], pontok: [{x: A[0], y: A[1], nev: '1. válaszadó'}, {x: B[0], y: B[1], nev: '2. válaszadó', szin: '#E07B39'}]});
           const dx = A[0] - B[0], dy = A[1] - B[1]; m.innerHTML = `<p>Euklideszi távolság: <b>${f2(Math.hypot(dx, dy), 2)}</b> (gazdasági eltérés ${f2(Math.abs(dx), 1)}, társadalmi ${f2(Math.abs(dy), 1)}). A nagyobb eltérést a ${Math.abs(dx) > Math.abs(dy) ? 'gazdasági' : 'társadalmi'} dimenzió adja.</p>` + (S.ert === 'gazdasagi' ? '<p class="hiba">A kérdés átértelmezése az 1. válaszadó helyét is eltolta: a távolság egy része a kérdés értelmezéséből ered.</p>' : ''); }
+        rajz(); }},
+    K24: {cim: 'Pareto-front és eltolása', alap: {tengely: 'ar-min', innov: false, sajat: false, N: [500, 72, 26]},
+      tipp: {kerdes: 'Nóra tizenegy weboldal-ajánlatot kapott (ár, minőség, határidő). Hány ajánlat marad a háromdimenziós Pareto-fronton?', egyseg: 'ajánlat',
+        valasz: () => '7: A, B, C, E, H, J és K. D-t A és H, F-et C, G-t B, I-t H dominálja; a fronton belül már csak cserearányok vannak.'},
+      fn(t, S, ment) {
+        const ALAP = [['A', 450, 70, 30], ['B', 600, 85, 25], ['C', 380, 55, 40], ['D', 520, 68, 35], ['E', 700, 92, 20], ['F', 400, 52, 45],
+          ['G', 650, 80, 30], ['H', 480, 78, 28], ['I', 550, 75, 40], ['J', 820, 95, 15], ['K', 590, 74, 18]];
+        const UJ = [['L', 420, 80, 20], ['M', 520, 90, 15]], IR = [-1, 1, -1], KR = ['ár (ezer Ft)', 'minőség (pont)', 'határidő (munkanap)'];
+        const vez = el('div', {class: 'racs'}), ki = el('div', {class: 'diagram'}), tb = el('div'), m = el('div'); t.append(vez, ki, m, tb);
+        valaszto(vez, 'Tengelyek', [['ar-min', 'ár – minőség'], ['ar-hat', 'ár – határidő'], ['min-hat', 'minőség – határidő']], S.tengely, v => { S.tengely = v; ment(); rajz(); });
+        jelolo(vez, 'Innováció: az L és az M ajánlat megjelenik', S.innov, v => { S.innov = v; ment(); rajz(); });
+        jelolo(vez, 'Saját ajánlat (N) hozzáadása', S.sajat, v => { S.sajat = v; ment(); rajz(); });
+        csuszka(vez, 'N ára (ezer Ft)', 350, 850, 10, S.N[0], v => { S.N[0] = v; ment(); rajz(); });
+        csuszka(vez, 'N minősége (pont)', 40, 100, 1, S.N[1], v => { S.N[1] = v; ment(); rajz(); });
+        csuszka(vez, 'N határideje (munkanap)', 10, 50, 1, S.N[2], v => { S.N[2] = v; ment(); rajz(); });
+        const dom = (a, b, idx) => idx.every(k => a[k + 1] * IR[k] >= b[k + 1] * IR[k]) && idx.some(k => a[k + 1] * IR[k] > b[k + 1] * IR[k]);
+        function rajz() {
+          const L = ALAP.concat(S.innov ? UJ : [], S.sajat ? [['N', ...S.N]] : []);
+          const tg = {'ar-min': [0, 1], 'ar-hat': [0, 2], 'min-hat': [1, 2]}[S.tengely];
+          const dom3 = L.map(b => L.filter(a => a !== b && dom(a, b, [0, 1, 2])).map(a => a[0]));
+          const dom2 = L.map(b => L.some(a => a !== b && dom(a, b, tg)));
+          const regi = ALAP.filter(b => !ALAP.some(a => a !== b && dom(a, b, [0, 1, 2]))).map(b => b[0]);
+          const front3 = L.filter((b, i) => !dom3[i].length).map(b => b[0]);
+          const pts = L.map((b, i) => ({x: b[tg[0] + 1], y: b[tg[1] + 1], nev: b[0], r: dom2[i] ? 5 : 7,
+            szin: (b[0] === 'L' || b[0] === 'M' || b[0] === 'N') ? '#E07B39' : (dom2[i] ? '#B8BFC9' : '#285780')}));
+          const fr = L.filter((b, i) => !dom2[i]).sort((a, b) => (a[tg[0] + 1] - b[tg[0] + 1]) * (IR[tg[0]] < 0 ? 1 : -1));
+          const vonalak = []; for (let i = 0; i + 1 < fr.length; i++) { const a = fr[i], b = fr[i + 1];
+            vonalak.push({x1: a[tg[0] + 1], y1: a[tg[1] + 1], x2: b[tg[0] + 1], y2: a[tg[1] + 1], szin: '#285780', v: 2});
+            vonalak.push({x1: b[tg[0] + 1], y1: a[tg[1] + 1], x2: b[tg[0] + 1], y2: b[tg[1] + 1], szin: '#285780', v: 2}); }
+          const rng = k => [Math.min(...L.map(b => b[k + 1])), Math.max(...L.map(b => b[k + 1]))];
+          const [x0, x1] = rng(tg[0]), [y0, y1] = rng(tg[1]), px = (x1 - x0) * 0.08 || 1, py = (y1 - y0) * 0.1 || 1;
+          pontdiagram(ki, {xmin: x0 - px, xmax: x1 + px, ymin: y0 - py, ymax: y1 + py, xcimke: KR[tg[0]] + (IR[tg[0]] < 0 ? ' – kisebb a jobb' : ' – nagyobb a jobb'),
+            ycimke: KR[tg[1]] + (IR[tg[1]] < 0 ? ' (kisebb a jobb)' : ' (nagyobb a jobb)'), pontok: pts, vonalak, mag: 400, szel: 640});
+          const kiesett = regi.filter(n => !front3.includes(n));
+          m.innerHTML = `<p>Háromdimenziós Pareto-front: <b>${front3.join(', ')}</b> (${front3.length} ajánlat a ${L.length}-ből). A vetületben (${KR[tg[0]]} – ${KR[tg[1]]}) a kék lépcső a kétdimenziós front; a halvány pontok ebben a síkban dominált ajánlatok.</p>` +
+            (L.some((b, i) => dom2[i] && !dom3[i].length) ? `<p class="hiba">Figyelem: ${L.filter((b, i) => dom2[i] && !dom3[i].length).map(b => b[0]).join(', ')} ebben a síkban dominált, a három szempont együttes vizsgálatakor mégis a fronton van – a harmadik szempont elhagyása hamis kizáráshoz vezetne.</p>` : '') +
+            (kiesett.length ? `<p class="ok">Az új ajánlat(ok) kitolták a frontot: ${kiesett.join(', ')} korábban hatékony volt, most dominált.</p>` : '');
+          tb.innerHTML = tablaHTML(['Ajánlat', 'Ár', 'Minőség', 'Határidő', 'Állapot (3 szempont)'],
+            L.map((b, i) => [b[0], b[1], b[2], b[3], dom3[i].length ? 'dominált – domináló: ' + dom3[i].join(', ') : '<b>Pareto-hatékony</b>']));
+        }
         rajz(); }},
   }});

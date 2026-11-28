@@ -5,7 +5,9 @@ A műhely végére képes leszel
 
 - a fogolydilemma feltételeit ellenőrizni és az ismétlődés hatását számítani;
 - közös erőforrás készletmérlegét felírni, és a készletet és a hasznot külön követni;
-- egy szabályt részvételi, finanszírozási és ösztönzési szempontból értékelni.
+- egy szabályt részvételi, finanszírozási és ösztönzési szempontból értékelni;
+- externáliát felismerni, és az egyéni döntések egyensúlyát a közösségi optimummal összevetni;
+- díj, kvóta és megállapodás hatását egy externáliával terhelt helyzetben értékelni.
 :::
 
 **Háttér:** [24. fejezet – Együttműködés, közös erőforrás és mechanizmustervezés](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/kezikonyv/fejezetek/24-egyuttmukodes.html). A műhely a fejezet kártyáihoz tartozó interaktív nézeteket, a munkafüzetet, a notebookot és a feladatokat fogja össze.
@@ -22,6 +24,7 @@ A műhely végére képes leszel
 
 - [D43 – Fogolydilemma és ismétlődés](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h24-kozos-eroforras.html#D43)
 - [K21 – Közös víztartály és közjószág](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h24-kozos-eroforras.html#K21)
+- [K41 – Externália az irodában](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h24-kozos-eroforras.html#K41)
 
 Minden nézet ugyanazt az ívet követi: előbb rögzíted a tippedet, aztán kísérletezel, végül egy mondatban leírod, melyik feltevésen múlik a következtetés. A bevitt adatok csak a saját böngésződben maradnak.
 
@@ -31,12 +34,14 @@ Minden nézet ugyanazt az ívet követi: előbb rögzíted a tippedet, aztán k�
 2. A **K21** nézetben hasonlítsd össze a három szabályt (650, 840, 780 pont); ellenőrizd, hogy a készletmérleg minden esetben bezárul.
 3. Adj hozzá egy csalót: mennyit nyer ő, és mennyit veszít a közösség?
 4. A közjószág-nézetben keresd meg azt a szorzót, amelynél a befizetés egyénileg is megéri.
-5. Az **E24** munkafüzetben és az **N24** notebookban számold újra a tartály heti mérlegét, és tervezz egy saját szabályt egy lehetséges kijátszással.
+5. A **K41** nézetben tippeld meg, hányan lesznek bent hosszú távon (kb. 61). Mekkora a csapat többlete az egyéni egyensúlyban és a közösségi optimumban (0 és 177 pont)?
+6. Állítsd be a Pigou-díjat, majd a kezdő létszámot 20 főre. Mi történik, és miért? Hasonlítsd össze a díjat a 42 asztalos kvótával.
+7. Az **E24** munkafüzetben és az **N24** notebookban számold újra a tartály heti mérlegét, és tervezz egy saját szabályt egy lehetséges kijátszással.
 
 ## Munkafüzet és notebook {.unnumbered}
 
 - **E24.xlsx** – [letöltés](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/munkafuzetek/E24.xlsx). Makró nélküli Excel-munkafüzet látható képletekkel; az *Ellenőrzés* lap a kézikönyv referenciaértékeivel veti össze az eredményt.
-- **N24.ipynb** – [megnyitás Google Colabban](https://colab.research.google.com/github/ComplexSystemsIntelligence/modellalapu-donteshozas/blob/main/gyakorlat/notebookok/N24.ipynb). A notebook a tárolóból tölti be az adatokat, és az utolsó cellája ellenőrzi a kézikönyv számait.
+- **N24.ipynb** – [megnyitás Google Colabban](https://colab.research.google.com/github/ComplexSystemsIntelligence/modellalapu-donteshozas/blob/main/gyakorlat/notebookok/N24.ipynb). A notebook a kézikönyv számait reprodukálja és ellenőrzi; a végén a fejezet Python-demói következnek, változtatás nélkül.
 
 ## Mintapromptok {.unnumbered}
 
@@ -50,21 +55,30 @@ Egy közösen használt erőforrás szabályát tervezzük [leírás]. Értékel
 Egy közös beruházás költsége és az érintettek becsült értékei: [adatok]. Ellenőrizd a hatékonysági és a részvételi feltételt egyenlő és arányos költségmegosztásnál, és mutasd meg, mi ösztönöz alulbecslésre.
 :::
 
+::: {.prompt title="3. mintaprompt"}
+Egy döntésünk másokra is hatással van [helyzet]. Segíts azonosítani, kiket érint a döntés a döntéshozókon kívül, pozitív vagy negatív-e a hatás, és milyen eszközzel (díj, kvóta, megállapodás, tájékoztatás) lehetne az egyéni döntéseket a közösségi optimum felé terelni. Minden eszköznél nevezz meg egy lehetséges mellékhatást vagy kijátszást, és jelöld a bizonytalan feltevéseket.
+:::
+
 ## Ellenőrző szempontok {.unnumbered}
 
 - A fogolydilemma feltételei ellenőrzöttek.
 - A készletmérleg bezárul.
 - A készlet és a használók haszna külön szerepel.
 - A szabály kijátszása és fenntarthatósági korlátja meg van nevezve.
+- Az egyéni egyensúly és a közösségi optimum számszerűen el van különítve, és a beavatkozás mellékhatása (például a billenési pont eltolódása) meg van nevezve.
 
 ::: {.onell}
 1. Miért nem elég egy jó szabály kihirdetése?
 2. Mi a különbség a hatékonysági és a részvételi feltétel között?
 3. Mikor tartható fenn az együttműködés az ismételt fogolydilemmában?
+4. Miért nulla a bejárók többlete az egyéni egyensúlyban?
+5. Miért lehet a kvóta jobb a díjnál?
 
 ::: {.megoldas}
 1. Mert az egyéni ösztönző a megszegése felé húz; mérés és következmény kell.
 2. Az előbbi a közösség egészére (értékek összege ≥ költség), az utóbbi minden egyes szereplőre (a rá eső költség ≤ értéke) vonatkozik.
 3. Ha a folytatás valószínűsége legalább (T − R)/(T − P).
+4. Mert az egyensúlyban a következő belépő éppen közömbös: az irodai nap annyit ér, mint az otthoni, vagyis a zsúfoltság az iroda minden előnyét felemészti.
+5. Mert a kvóta nem csökkenti az irodai nap értékét, így a billenési pontot sem emeli; a díj viszont alacsony kezdő létszámnál az iroda kiürüléséhez vezethet.
 :::
 :::

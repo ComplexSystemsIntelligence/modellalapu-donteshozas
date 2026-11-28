@@ -18,6 +18,10 @@ Ez a függelék a könyvben használt matematikai fogalmakat foglalja össze tö
 
 A tizedesvessző a magyar helyesírás szerint vessző, a könyv számai ennek megfelelően szerepelnek; a kódban és a munkafüzetek képleteiben a programok saját jelölése (pont) érvényes.
 
+## Dominancia és Pareto-front {#sec-m-pareto}
+
+Legyen minden kritérium maximalizálandó, és $f(a) = (f_1(a),\dots,f_k(a))$ az $a$ alternatíva kritériumvektora. Az $a$ **dominálja** a $b$-t, ha $f_i(a) \ge f_i(b)$ minden $i$-re, és legalább egy kritériumon szigorúan jobb. A nem dominált alternatívák halmaza a Pareto-halmaz, a képe a kritériumtérben a **Pareto-front** ([-@sec-pareto-hatekonysag]. szakasz) [@pareto1906; @ehrgott2005]. Minimalizálandó kritériumot (költség, idő) előjelváltással vagy a reláció megfordításával kezelünk. Szigorúan pozitív súlyokkal képzett súlyozott összeg maximuma mindig Pareto-hatékony, de fordítva ez nem igaz: a front nem konvex szakaszainak pontjai súlyozott összeggel nem érhetők el, csak például az $\varepsilon$-korlát módszerrel ([-@sec-pareto-front]. szakasz). $m$ alternatíva és $k$ kritérium esetén a nem dominált halmaz páronkénti összevetéssel legfeljebb $k\,m^2$ összehasonlítással meghatározható.
+
 ## Értékfüggvények, normalizálás és additív aggregálás {#sec-m-additiv}
 
 A lineáris részértékfüggvény egy növekvő irányú kritériumra, az $L$ alsó és $U$ felső horgony között:
@@ -48,6 +52,10 @@ $$
 
 ahol $RI_n$ véletlen mátrixok átlagos konzisztenciaindexe ($RI_3 = 0{,}58$, $RI_4 = 0{,}90$, $RI_5 = 1{,}12$ Saaty táblázata szerint). A szokásos elfogadási küszöb $CR \le 0{,}10$ ([-@sec-ahp-konzisztencia]. szakasz).
 
+## Rangsorok távolsága: rangkorreláció és SRD {#sec-m-srd}
+
+Két, $n$ elemű rangsor eltérését a $d_i$ rangkülönbségekkel mérjük. A Spearman-féle együttható $\rho = 1 - 6\sum_i d_i^2/\bigl(n(n^2-1)\bigr)$, a Kendall-féle $\tau = (n_c - n_d)\big/\binom{n}{2}$, ahol $n_c$ az egyező, $n_d$ az ellentétes sorrendű párok száma [@spearman1904; @kendall1938]. A **rangsorkülönbség-összeg** a különbségek abszolút értékének összege, $\mathrm{SRD} = \sum_i |r_i - r_i^{\text{ref}}|$; legnagyobb értéke a fordított sorrendnél áll elő: $n^2/2$ páros és $(n^2-1)/2$ páratlan $n$ esetén ([-@sec-srd]. szakasz) [@heberger2010]. A statisztikában ez a távolság Spearman „lábszabálya” (*Spearman's footrule*) néven is ismert; véletlen permutációk esetén a várható értéke $(n^2-1)/3$, tíz elemnél tehát 33 [@diaconis1977]. A CRRN-validálás a véletlen permutációk SRD-eloszlását kis $n$-re pontos felsorolással, nagyobbra szimulációval adja [@heberger2011].
+
 ## Valószínűség és Bayes-tétel {#sec-m-valoszinuseg}
 
 Események $A$ és $B$, $P(B) > 0$ esetén a **feltételes valószínűség** $P(A \mid B) = P(A \cap B)/P(B)$. A **teljes valószínűség tétele** egy $B_1,\dots,B_k$ teljes eseményrendszerre $P(A) = \sum_i P(A \mid B_i)\,P(B_i)$. A **Bayes-tétel** ([-@sec-prior-poszterior]. szakasz):
@@ -57,6 +65,10 @@ P(B_i \mid A) = \frac{P(A \mid B_i)\, P(B_i)}{\sum_k P(A \mid B_k)\, P(B_k)}.
 $$
 
 Egy $X$ valószínűségi változó **várható értéke** diszkrét esetben $\mathrm{E}[X] = \sum_x x\,P(X=x)$, **szórásnégyzete** $\operatorname{Var}(X) = \mathrm{E}[(X-\mathrm{E}X)^2]$. Független változók összegének szórásnégyzete a szórásnégyzetek összege; korrelált változóknál a kovarianciák kétszeresével bővül. A Monte Carlo-becslés standard hibája $\sigma/\sqrt{N}$, ahol $N$ a minták száma ([-@sec-szimulacios-hiba]. szakasz).
+
+## Normális eloszlás, centrális határeloszlás-tétel és folyamatképesség {#sec-m-normalis}
+
+A $\mathcal N(\mu,\sigma^2)$ normális eloszlás sűrűségfüggvénye $\varphi(x) = \frac{1}{\sigma\sqrt{2\pi}}\exp\bigl(-\frac{(x-\mu)^2}{2\sigma^2}\bigr)$; a standardizált $z = (x-\mu)/\sigma$ változó eloszlásfüggvényét $\Phi(z)$ jelöli. A $\mu \pm \sigma$, $\mu \pm 2\sigma$ és $\mu \pm 3\sigma$ sávba a valószínűség 68,3, 95,4, illetve 99,73%-a esik. A **centrális határeloszlás-tétel** szerint független, azonos eloszlású, véges szórású változók standardizált összege normális eloszláshoz tart ([-@sec-clt]. szakasz) [@feller1968]. A **folyamatképességi indexek** $C_p = (\text{USL}-\text{LSL})/(6\sigma)$ és $C_{pk} = \min(\text{USL}-\mu,\, \mu-\text{LSL})/(3\sigma)$; normális eloszlásnál a tűrésen kívül eső hányad $\Phi\bigl(-(\text{USL}-\mu)/\sigma\bigr) + \Phi\bigl(-(\mu-\text{LSL})/\sigma\bigr)$ ([-@sec-hat-szigma]. szakasz) [@montgomery2020]. A hat szigma közismert, millió darabonként 3,4 hibás értéke egyoldali $4{,}5\sigma$-s távolságnak felel meg: a módszertan a $6\sigma$-s tűréstávolságból a hosszú távú átlageltolódásra $1{,}5\sigma$-t levon, és $1 - \Phi(4{,}5) \approx 3{,}4\cdot10^{-6}$ [@harry2000].
 
 ## Várható érték, hasznosság és az információ értéke {#sec-m-hasznossag}
 
@@ -79,6 +91,8 @@ $$
 $$
 
 Ha a változók csak 0 vagy 1 értéket vehetnek fel, **bináris programozásról** beszélünk; a [-@sec-hatizsak]. szakasz portfólióválasztása (hátizsák-feladat) ilyen [@kellerer2004]. A CASE03 kis mérete miatt mind a $2^8 = 256$ részhalmaz felsorolható, nagyobb feladatnál korlátozás és szétválasztás (*branch and bound*) vagy kereskedelmi és nyílt forrású megoldók kellenek. Két cél esetén az **$\varepsilon$-korlát módszer** az egyik célt korlátként kezeli, és a másikat optimalizálja; a korlát változtatásával a Pareto-front nem támogatott pontjai is elérhetők [@haimes1971; @ehrgott2005].
+
+A **hozzárendelési feladat** ([-@sec-magyar-modszer]. szakasz) bináris változókra felírt lineáris program, amelynek korlátmátrixa teljesen unimoduláris; ezért a folytonos relaxáció ($0 \le x_{ij} \le 1$) optimuma is egészértékű, és a feladat lineáris programként is megoldható. A **magyar módszer** a duális feladatra épül: a költségmátrix soraiból és oszlopaiból levont $u_i$, $v_j$ potenciálokkal ($c_{ij} - u_i - v_j \ge 0$) addig alakítja a mátrixot, amíg a nulla elemek között $n$ független, azaz különböző sorban és oszlopban álló nem található. Kőnig Dénes tétele szerint a nulla elemeket lefedő sorok és oszlopok legkisebb száma egyenlő a független nullák legnagyobb számával; Egerváry Jenő ezt súlyozott mátrixokra általánosította. Harold Kuhn e két eredményre építette az eljárást, és tiszteletükre nevezte magyar módszernek; James Munkres igazolta, hogy lépésszáma polinomiális [@konig1931; @egervary1931; @kuhn1955; @munkres1957]. A **szállítási feladat** a hozzárendelés általánosítása: $m$ forrás $a_i$ kínálatát kell $n$ cél $b_j$ igényéhez rendelni a legkisebb költséggel, $\sum_j x_{ij} \le a_i$, $\sum_i x_{ij} \ge b_j$, $x_{ij} \ge 0$ feltételek mellett ([-@sec-szallitasi]. szakasz) [@hitchcock1941].
 
 A kétszemélyes **zéróösszegű játék** kevert egyensúlya is lineáris programmal számítható ([-@sec-blotto]. szakasz). Ha $M$ a sorjátékos kifizetési táblázata, a sorjátékos optimális kevert stratégiája $x$:
 
@@ -104,7 +118,23 @@ $$
 
 ahol $p$ az innovációs, $q$ az imitációs együttható, $m$ a piaci potenciál; az új elfogadók száma a $t^{*} = \ln(q/p)/(p+q)$ időpontban maximális.
 
+A **SIR-járványmodell** ([-@sec-diffuzios-modell]. szakasz) $\dot S = -\beta SI$, $\dot I = \beta SI - \gamma I$, $\dot R = \gamma I$, ahol $S + I + R = 1$ a fogékonyak, fertőzők és gyógyultak aránya. A járvány akkor indul, ha az alap reprodukciós szám $R_0 = \beta/\gamma > 1$; a végül megfertőződők $z$ aránya a $z = 1 - e^{-R_0 z}$ egyenlet pozitív gyöke, a nyájimmunitási küszöb $1 - 1/R_0$ [@kermack1927].
+
 A **diszkrét replikátordinamika** ([-@sec-replikator]. szakasz): $p_i' = p_i f_i/\bar f$. Állandó sikerességi értékek mellett az átlagos sikeresség egy lépésben pontosan $\operatorname{Var}_p(f)/\bar f$-fel nő.
+
+## Állapottér, stabilitás és káosz {#sec-m-stabilitas}
+
+Az **állapottér-modell** diszkrét időben $x(t+1) = f\bigl(x(t), u(t)\bigr)$, folytonos időben $\dot x = F(x, u)$, ahol $x$ az állapotvektor, $u$ a bemenet ([-@sec-allapotter]. szakasz) [@luenberger1979]. Az $x^*$ pont **egyensúlyi**, ha $f(x^*, u) = x^*$, illetve $F(x^*, u) = 0$. Lineáris rendszernél, $x(t+1) = A\,x(t)$, a megoldás $x(t) = A^t x(0)$; ha $A$ diagonalizálható, $x(t) = \sum_i c_i \lambda_i^t v_i$, ezért az egyensúly akkor és csak akkor aszimptotikusan stabil, ha minden sajátértékre $|\lambda_i| < 1$. Folytonos időben $x(t) = e^{At}x(0) = \sum_i c_i e^{\lambda_i t} v_i$, és a feltétel $\operatorname{Re}\lambda_i < 0$. Nemlineáris rendszert az egyensúly környezetében a Jacobi-mátrixszal, $A = \partial f/\partial x\,|_{x^*}$, linearizálunk; egy változó esetén a stabilitás elégséges feltétele $|f'(x^*)| < 1$ ([-@sec-egyensuly]. szakasz) [@strogatz2015; @astrom2021]. Az Euler-közelítés, $x(t+\Delta t) \approx x(t) + \Delta t\,F\bigl(x(t)\bigr)$, a folytonos modellt diszkrétté alakítja; a $\lambda$ sajátértékből $1 + \Delta t\,\lambda$ lesz, ezért túl nagy lépésköz egy stabil folytonos rendszert is instabil diszkrét modellé tehet.
+
+A **Solow-modell**, $k(t+1) = k(t) + sAk(t)^\alpha - \delta k(t)$, egyensúlya $k^* = (sA/\delta)^{1/(1-\alpha)}$; az egy főre jutó tartós fogyasztást maximalizáló, úgynevezett aranyszabály szerinti megtakarítási ráta Cobb–Douglas-termelési függvénynél $s = \alpha$ ([-@sec-solow]. szakasz) [@solow1956; @phelps1961].
+
+A **logisztikus leképezés**, $y(t+1) = R\,y(t)\bigl(1 - y(t)\bigr)$, nem triviális egyensúlya $y^* = 1 - 1/R$, ahol $f'(y^*) = 2 - R$; ez $1 < R < 3$ esetén stabil. $R = 3$-nál periódus-kettőződési **bifurkáció** következik be, a további kettőződések $R \approx 3{,}449$ és $3{,}544$ értéknél jönnek; a kettőződési értékek közötti távolságok aránya a Feigenbaum-állandóhoz ($\delta \approx 4{,}669$) tart, és $R_\infty \approx 3{,}5699$ fölött – a periodikus ablakokat kivéve – a pályák kaotikusak ([-@sec-bifurkacio]. szakasz) [@may1976; @feigenbaum1978]. A káosz mértéke a **Ljapunov-exponens**, $\lambda = \lim_{n\to\infty} \frac1n\sum_{t=0}^{n-1} \ln|f'(y_t)|$: pozitív értéke azt jelzi, hogy a közeli pályák exponenciálisan távolodnak egymástól, vagyis a rendszer érzékeny a kezdeti feltételekre [@lorenz1963].
+
+## Készletezés és várakozási sorok {#sec-m-keszlet-sor}
+
+Állandó $D$ éves kereslet, $S$ rendelési és $h$ egységnyi éves tartási költség mellett az éves összköltség $K(Q) = DS/Q + hQ/2$; a $K'(Q) = 0$ feltételből adódik a **gazdaságos rendelési tétel**, $Q^* = \sqrt{2DS/h}$, amelynél a rendelési és a tartási költség egyenlő ([-@sec-keszletezes]. szakasz) [@harris1913]. Bizonytalan, $d$ átlagú és $\sigma_d$ szórású napi kereslet és $L$ napos átfutási idő mellett az **újrarendelési pont** $R = dL + z\,\sigma_d\sqrt{L}$, ahol $z = \Phi^{-1}(\text{kiszolgálási szint})$. Az egyszeri rendelésű **újságárus-modell** optimuma a kritikus hányados: $F(Q^*) = c_u/(c_u + c_o)$, ahol $F$ a kereslet eloszlásfüggvénye, $c_u$ egy elmaradt eladás, $c_o$ egy megmaradt darab egységköltsége [@arrow1951opt; @silver2017].
+
+Az **M/M/1 sorban** az érkezések $\lambda$ intenzitású Poisson-folyamatot alkotnak, a kiszolgálási idő $1/\mu$ átlagú exponenciális eloszlású. A születési–halálozási folyamat egyensúlyi egyenleteiből ($\lambda\pi_n = \mu\pi_{n+1}$) a rendszerben lévők számának eloszlása $\pi_n = (1-\rho)\rho^n$, ahol $\rho = \lambda/\mu < 1$; az átlagos átfutási idő $W = 1/(\mu-\lambda)$ ([-@sec-varakozasi-sorok]. szakasz) [@shortle2018]. **Little törvénye**, $L = \lambda W$, eloszlásfeltevés nélkül, minden stabil rendszerre érvényes [@little1961]. $c$ párhuzamos kiszolgálónál a várakozás valószínűségét az Erlang-C képlet adja [@erlang1909]; általános érkezési és kiszolgálási eloszlásnál a Kingman-közelítés $W_q \approx \frac{c_a^2 + c_s^2}{2}\cdot\frac{\rho}{1-\rho}\cdot t_s$, ahol $c_a$ és $c_s$ az érkezések közötti és a kiszolgálási idő relatív szórása, $t_s$ az átlagos kiszolgálási idő [@kingman1961].
 
 ## Hálózati mértékek {#sec-m-halozat}
 
@@ -115,6 +145,10 @@ b(v) = \frac{2}{(n-1)(n-2)} \sum_{s \ne v \ne t} \frac{\sigma_{st}(v)}{\sigma_{s
 $$
 
 ahol $\sigma_{st}$ az $s$ és $t$ közötti legrövidebb utak száma, $\sigma_{st}(v)$ ezek közül a $v$-n áthaladóké ([-@sec-graf]. szakasz) [@newman2018].
+
+## Fraktáldimenzió {#sec-m-fraktal}
+
+Egy önhasonló alakzat, amely $N$ darab, $r$ arányban kicsinyített másolatából áll, **hasonlósági dimenziója** $D = \log N/\log(1/r)$. A Sierpiński-háromszögre $N = 3$, $r = 1/2$, így $D = \log 3/\log 2 \approx 1{,}585$. Ábrákra és mért adatokra a **dobozszámlálási dimenzió** használható: ha $N(\varepsilon)$ az alakzatot lefedő, $\varepsilon$ oldalú négyzetek száma, akkor $D$ a $\log N(\varepsilon)$–$\log(1/\varepsilon)$ egyenes meredeksége kis $\varepsilon$ értékeknél ([-@sec-eletjatek]. szakasz) [@mandelbrot1982].
 
 ## A diverzitás-azonosság levezetése {#sec-m-diverzitas}
 

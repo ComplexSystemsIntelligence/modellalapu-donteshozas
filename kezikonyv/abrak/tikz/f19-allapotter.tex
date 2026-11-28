@@ -1,0 +1,21 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{peabra}
+\begin{document}
+\begin{tikzpicture}[every node/.append style={font=\footnotesize}]
+  \node[doboz=36mm, minimum height=13mm] (f) at (0,0) {\textbf{állapotfrissítés}\\$x(t+1) = f\bigl(x(t), u(t)\bigr)$};
+  \node[szurkedoboz=22mm, minimum height=13mm] (z) at (4.6,0) {\textbf{egy időlépés}\\késleltetés};
+  \node[doboz=32mm, minimum height=13mm] (g) at (9.0,0) {\textbf{megfigyelés}\\$y(t) = g\bigl(x(t)\bigr)$};
+  \node[kiemeltdoboz=40mm, minimum height=11mm] (h) at (4.6,-2.9) {\textbf{döntési szabály}\\$u(t) = h\bigl(y(t)\bigr)$};
+  \draw[nyil] (f) -- node[above] {$x(t+1)$} (z);
+  \draw[nyil] (z) -- node[above, pos=0.42] {$x(t)$} (g);
+  \coordinate (s) at (6.75,0);
+  \fill[peSotet] (s) circle (1.3pt);
+  \draw[nyil] (s) -- (6.75,1.45) -- (0,1.45) -- (f.north);
+  \node[felirat, anchor=south] at (3.4,1.45) {az állapot a következő lépés kiindulópontja};
+  \draw[nyil] (g.east) -- ++(1.0,0) node[right, align=left] {$y(t)$\\mért kimenet};
+  \draw[nyil, peKiemel] (g.south) |- (h.east);
+  \draw[nyil, peKiemel] (h.west) -| node[pos=0.75, left, text=peKiemel, align=right] {beavatkozás\\$u(t)$} (f.south);
+  \draw[nyilv] (-3.2,0) node[left, align=right, text=peSzurke] {külső hatás\\(beérkező igény)} -- (f.west);
+  \node[felirat, anchor=north] at (4.4,-4.1) {Lineáris esetben $x(t+1) = A\,x(t) + B\,u(t)$ és $y(t) = C\,x(t)$; folytonos időben a változás ütemét írjuk fel: $\dot x(t) = f\bigl(x(t), u(t)\bigr)$.\\A narancs hurok a visszacsatolás: a döntéshozó a megfigyelt kimenet alapján avatkozik be.};
+\end{tikzpicture}
+\end{document}

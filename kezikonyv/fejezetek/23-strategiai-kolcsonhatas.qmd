@@ -3,27 +3,29 @@
 ![](../abrak/gen/terkep-23.svg){width=100%}
 
 ::: {.kartya kartya="F23" title="Mi történik, ha a másik is gondolkodik?" demo="h23-strategia#K20"}
-Két szervezet ugyanarra a két pályázatra készül. Ha mindkettő a nagyobbat célozza, osztozniuk kell rajta, és a kisebb pályázat gazdátlan marad.
+Botond kis civil szervezete két pályázat közül csak az egyikre tud alaposan felkészülni, és tudja, hogy a szomszéd város egyesülete ugyanezt mérlegeli. Ha mindketten a nagyobbat célozzák, osztozniuk kell rajta, a kisebb pedig gazdátlan marad.
 
 **A lényeg:** Ha a kimenet a másik fél döntésétől is függ, a saját döntést a másik várható válaszával együtt kell elemezni.
 
 **Kérdés:** Melyik pályázatra készülnél, ha tudnád, hogy a versenytárs ugyanezt a kérdést teszi fel magának?
 :::
 
-Az eddigi fejezetekben a döntéshozó egy „természettel” állt szemben: a bizonytalan körülmények nem reagáltak a döntésére. Sok helyzetben azonban a kimenet más gondolkodó szereplők döntésétől is függ, akik maguk is a mi várható lépéseinket mérlegelik. Ezekkel a helyzetekkel a **játékelmélet** foglalkozik [@vonneumann1944; @osborne2004]. A fejezet a stratégiai kölcsönhatás alapfogalmait mutatja be: a kifizetési táblázatot, a legjobb választ, a Nash-egyensúlyt, a kevert stratégiát, az erőforrás-elosztás Blotto-játékát és a lépések sorrendjének szerepét.
+Az eddigi fejezetekben a döntéshozó egy „természettel” állt szemben: a bizonytalan körülmények nem reagáltak a döntésére. Sok helyzetben azonban a kimenet más gondolkodó szereplők döntésétől is függ, akik maguk is a mi várható lépéseinket mérlegelik. Ezekkel a helyzetekkel a **játékelmélet** foglalkozik [@vonneumann1944; @osborne2004]. A fejezet a stratégiai kölcsönhatás alapfogalmait mutatja be: a kifizetési táblázatot, a legjobb választ, a Nash-egyensúlyt, a koordinációs játékokat, a többiek gondolkodási mélységének szerepét, a kevert stratégiát, az erőforrás-elosztás Blotto-játékát és a lépések sorrendjének szerepét.
 
 ::: {.cel}
 A fejezet végére képes leszel
 
 - egy stratégiai helyzetet szereplőkkel, stratégiákkal és kifizetésekkel leírni;
 - megkeresni a legjobb válaszokat és a tiszta Nash-egyensúlyokat egy kétszereplős játékban;
+- megkülönböztetni a koordinációs és az antikoordinációs játékokat, és értelmezni a kultúrát koordinációs egyensúlyként;
+- a szépségverseny-játékon megmutatni, hogyan tér el a tényleges stratégiai gondolkodás a Nash-egyensúlytól (k-szintű gondolkodás, versenyfutás a mélypont felé);
 - kiszámítani egy egyszerű kevert egyensúlyt, és értelmezni a közömbösségi feltételt;
 - megmagyarázni, miért nincs a Blotto-játékban legjobb tiszta erőforrás-elosztás, és mit jelent ez a gyengébb fél számára;
 - visszagöngyölítéssel megoldani egy egyszerű sorrendi játékot, és megítélni egy fenyegetés hihetőségét;
 - megnevezni a játékelméleti modell feltevéseit és korlátait.
 :::
 
-A fejezet egy kétszereplős pályázati versennyel indul, amelyet a CASE03 portfóliójából bontunk ki. A második szakasz a Nash-egyensúlyt, a harmadik a kevert stratégiákat tárgyalja. A negyedik szakasz a Blotto-játék, az ötödik a sorrendi játékok és az elköteleződés témája. Az utolsó szakasz a modell feltevéseit és határait foglalja össze; az együttműködés és az ismételt játékok kérdése a [-@sec-egyuttmukodes]. fejezetre marad.
+A fejezet egy kétszereplős pályázati versennyel indul, amelyet a CASE03 portfóliójából bontunk ki. A második szakasz a Nash-egyensúlyt és a koordinációs játékokat, a harmadik a szépségverseny-játékot és a korlátozott stratégiai gondolkodást, a negyedik a kevert stratégiákat tárgyalja. Az ötödik szakasz a Blotto-játék, a hatodik a sorrendi játékok és az elköteleződés témája. Az utolsó szakasz a modell feltevéseit és határait foglalja össze; az együttműködés és az ismételt játékok kérdése a [-@sec-egyuttmukodes]. fejezetre marad.
 
 ## A stratégiai helyzet leírása {#sec-jatek-elemei}
 
@@ -49,8 +51,76 @@ Az egyensúly megkeresésének egyszerű eljárása a legjobb válaszok megjelö
 
 A Nash-egyensúly nem jelenti, hogy a kimenet a lehető legjobb a résztvevőknek; csak azt, hogy egyoldalú eltérés nem kifizetődő. Ha egy játéknak több egyensúlya van, a modell önmagában nem mondja meg, melyik valósul meg. Thomas Schelling erre vezette be a **fókuszpont** fogalmát: a szereplők gyakran olyan megoldásban egyeznek meg kimondatlanul, amely valamilyen okból kitűnik, például a korábbi gyakorlat, egy hagyomány vagy egy nyilvános bejelentés miatt [@schelling1960]. A pályázati versenyben egy korai, nyilvános szándéknyilatkozat („mi a nagy kiírásra készülünk”) ilyen fókuszpontot teremthet.
 
+### Koordinációs játékok és kultúra {#sec-koordinacio}
+
+A pályázati verseny **antikoordinációs** játék: mindkét félnek az a jó, ha *mást* választanak. A **koordinációs játékokban** fordítva: az a jó, ha *ugyanazt* választják. Melyik oldalon közlekedünk, melyik szoftvert vagy fájlformátumot használjuk, milyen nyelven és milyen formában tartjuk a megbeszéléseket. Ezeknek is több egyensúlyuk van, és gyakran egyik sem jobb a másiknál; az összehangolás a lényeg. Egy kialakult egyensúlyból egyedül akkor sem érdemes kilépni, ha egy másik egyensúly összességében jobb lenne (például egy elavult, de mindenki által használt rendszer helyett): ez a [-@sec-polya]. szakasz bezáródásának stratégiai oldala.
+
+A sok kérdésben egyszerre kialakuló koordinációs egyensúlyokat **kultúrának** is nevezhetjük: egy közösség tagjai számos, egymástól független kérdésben hasonló választ adnak, mert ugyanazokkal a szereplőkkel kell összehangolódniuk. Robert Axelrod modelljében a szereplők egy rácson élnek, és több kulturális jellemzővel rendelkeznek, mindegyiket több lehetséges értékkel. Két szomszéd annál nagyobb eséllyel lép kölcsönhatásba, minél több jellemzőjük egyezik, és kölcsönhatáskor az egyik átveszi a másik egy eltérő jellemzőjét [@axelrod1997]. A helyi hasonulás meglepő módon tartós globális sokféleséghez vezet: belsőleg egységes, egymástól élesen elváló régiók alakulnak ki, amelyek között már semmilyen kölcsönhatás nincs, mert egyetlen közös jellemzőjük sem maradt. A szimulációk szerint az elkülönülő régiók száma csökken, ha több a jellemző, és nő, ha jellemzőnként több a lehetséges érték. A szervezeti silók ([-@sec-schelling]. szakasz) és a csapatkultúrák ([-@sec-csapat]. fejezet) hasonló logikát követhetnek: a gyakori helyi egyeztetés egységesít, a közös pontok elvesztése elválaszt.
+
 ::: {.hiba title="A Nash-egyensúly nem jóslat"}
 Az egyensúly egy stabil állapot leírása, amelyből senkinek sem éri meg egyedül kilépni. Hogy a szereplők el is jutnak-e oda, az a tanulástól, a kommunikációtól, a korábbi tapasztalattól és attól függ, mennyire racionálisak és mennyire tudják a másik kifizetését. Kísérletekben a résztvevők gyakran eltérnek az egyensúlytól, különösen az első játszmákban.
+:::
+
+## Hány lépést gondolunk előre? A szépségverseny-játék {#sec-szepsegverseny}
+
+::: {.kartya kartya="K40" title="Mennyi az átlag kétharmada?" demo="h23-strategia#K40"}
+Eszter a doktori iskola év végi összejövetelén játékot szervez. Mindenki felír egy cetlire egy 0 és 100 közötti számot, és az nyer egy doboz bonbont, akinek a száma a legközelebb van az összes szám átlagának kétharmadához. A közgazdász Gábor gondolkodás nélkül nullát ír, mondván, „ez az egyensúly”. A matematikus Kata hosszan számolgat, a többiek nevetgélve tippelnek. Eszter kíváncsi, ki nyer majd.
+
+**A lényeg:** Stratégiai helyzetben nem az a kérdés, mi a logikailag helyes válasz, hanem az, milyen mélyen gondolkodnak a többiek. Aki túl kevés lépést gondol előre, ugyanúgy veszít, mint aki túl sokat.
+
+**Kérdés:** Milyen számot írnál fel, és szerinted mennyi lesz a nyerő szám?
+:::
+
+John Maynard Keynes 1936-ban a tőzsdei befektetőket egy újságbeli szépségverseny résztvevőihez hasonlította, ahol az nyer, aki azokat az arcokat választja, amelyeket a legtöbben választanak. Ilyenkor nem az számít, kit tartunk mi szépnek, hanem az, hogy szerintünk mit gondolnak a többiek arról, mit gondolnak a többiek [@keynes1936]. A gondolat legegyszerűbb formalizálása a **p-szépségverseny** (*p-beauty contest*): mindenki választ egy számot 0 és 100 között, és az nyer, akinek a száma a legközelebb van az összes szám átlagának $p$-szereséhez, például kétharmadához [@nagel1995].
+
+A játék egyetlen Nash-egyensúlya, hogy mindenki 0-t választ. Az érvelés lépésről lépésre halad: az átlag legfeljebb 100, így 67-nél nagyobb számot értelmetlen választani; ha ezt mindenki tudja, az átlag legfeljebb 67, így 44 fölé sem érdemes menni, és így tovább, a dominált stratégiák ismételt elhagyásával egészen 0-ig. Kísérletekben azonban szinte senki sem választ 0-t az első körben. Rosemarie Nagel kísérleteiben a tippek az $50\cdot 2/3 \approx 33$ és az $50\cdot(2/3)^2 \approx 22$ érték körül sűrűsödtek: a résztvevők egy-két lépést gondoltak előre [@nagel1995].
+
+Ezt a viselkedést a **k-szintű gondolkodás** (*level-k*) modellje írja le. A 0. szintű játékos véletlenszerűen választ (átlagosan 50-et), az 1. szintű a 0. szintűekre ad legjobb választ (33,3), a 2. szintű az 1. szintűekre (22,2), és így tovább. Colin Camerer, Teck-Hua Ho és Juin-Kuan Chong **kognitív hierarchia** modelljében minden szint az alacsonyabb szintek keverékére válaszol, a szintek pedig Poisson-eloszlásúak; sokféle játék adataira átlagosan másfél lépésnyi gondolkodás illeszkedik [@camerer2004]. Másfél lépés átlagos mélység mellett a modell szerint az átlag 33,5, a nyerő szám kb. 22 ([-@fig-szepsegverseny]. ábra). A tanulság nem az, hogy az emberek irracionálisak, hanem hogy a legjobb döntés a *többiek tényleges* gondolkodási mélységétől függ: Gábor a nullával biztosan veszít egy olyan társaságban, ahol az átlag 30 körül van.
+
+![A kétharmados szépségverseny. a) A gondolkodási szintek tippjei és a kognitív hierarchia modell szerinti átlag (másfél lépés átlagos mélység mellett). b) Ismételt játékban, ha mindenki az előző kör átlagához igazodik, a tippek körről körre a nulla felé csúsznak.](../abrak/gen/f23-szepsegverseny.svg){#fig-szepsegverseny width=100%}
+
+Ha a játékot ugyanaz a csoport többször megismétli, és mindenki az előző kör eredményéhez igazodik, a tippek körről körre csökkennek, és a nulla felé tartanak; Nagel négykörös kísérleteiben jól látszott ez a lecsúszás [@nagel1995]. Page ezt a mintázatot **versenyfutásnak a mélypont felé** (*race to the bottom*) nevezi [@page_modelthinking]. Árversenyek, egymásra licitáló kedvezmények, a határidők vagy a minőségi követelmények fokozatos lazítása követhet hasonló logikát, ahol mindenki a többiek várható lépésénél egy kicsivel „jobbat” akar ajánlani. A döntéshozó számára a modell két kérdést tesz fel: hány lépést gondolnak előre a versenytársaim, és meddig tart a lecsúszás, mielőtt valamilyen korlát (költség, szabály, hírnév) megállítja?
+
+::: {.demo app="h23-strategia" nezet="K40" magassag="1050" title="Próbáld ki: a szépségverseny-játék"}
+Előbb tippeld meg a nyerő számot. Ezután állítsd be a szorzót és a gondolkodási mélységet, játssz le több kört, és figyeld, milyen gyorsan csúsznak a tippek a nulla felé; nézd meg azt is, mi történik, ha a szorzó 1-nél nagyobb.
+:::
+
+::: {.pydemo title="Kognitív hierarchia és versenyfutás a mélypont felé"}
+A kód a kognitív hierarchia modell szerinti tippeket és átlagot számolja, majd egy ötvenfős csoport öt körét szimulálja, amelyben mindenki az előző kör átlagának kétharmadát tippeli, kis egyéni eltéréssel.
+
+```python
+import numpy as np
+from math import exp, factorial
+
+def kognitiv_hierarchia(tau, p=2/3, K=12):
+    """Poisson-eloszlású gondolkodási szintek: a k-adik szint
+    a nála alacsonyabb szintek keverékére ad legjobb választ."""
+    f = np.array([exp(-tau) * tau**k / factorial(k)
+                  for k in range(K)])
+    f /= f.sum()
+    tipp = [50.0]                         # 0. szint: átlagosan 50
+    for k in range(1, K):
+        w = f[:k] / f[:k].sum()
+        tipp.append(p * np.dot(w, tipp))  # legjobb válasz
+    tipp = np.array(tipp)
+    return tipp, np.dot(f, tipp)
+
+tipp, atlag = kognitiv_hierarchia(1.5)
+print("szintenkénti tippek:", np.round(tipp[:5], 1))
+print(f"átlag {atlag:.1f}, nyerő szám {2 / 3 * atlag:.1f}")
+
+# Ismételt játék: mindenki az előző kör átlagának 2/3-át tippeli,
+# kis egyéni eltéréssel -> versenyfutás a nulla felé
+rng = np.random.default_rng(4)
+tippek = np.clip(rng.normal(atlag, 15, 50), 0, 100)
+for kor in range(1, 6):
+    cel = 2 / 3 * tippek.mean()
+    print(f"{kor}. kör: átlag {tippek.mean():5.1f}, "
+          f"nyerő szám {cel:5.1f}")
+    tippek = np.clip(cel * rng.lognormal(0, 0.3, 50), 0, 100)
+```
+
+A futás eredménye: a szintek tippjei 50; 33,3; 26,7; 23,9; 22,8, az átlag 33,5, a nyerő szám 22,3. Az ismételt játékban az átlag öt kör alatt 32,1-ről 8,4-re csökken.
 :::
 
 ## Kevert stratégia és közömbösség {#sec-kevert}
@@ -123,6 +193,8 @@ A modell értéke ezért ritkán a pontos előrejelzés. Sokkal inkább abban á
 ::: {.osszefoglalo}
 - A stratégiai helyzetet szereplők, stratégiák és kifizetések írják le; kétszereplős esetben kifizetési táblázattal.
 - A Nash-egyensúlyban minden stratégia legjobb válasz a többiekére; több egyensúly esetén a fókuszpontok és a kommunikáció döntik el a kimenetet.
+- A koordinációs játékokban az összehangolás a lényeg; a kultúra sok kérdésben kialakult koordinációs egyensúly, és a helyi hasonulás tartós globális sokféleséghez vezethet.
+- A szépségverseny-játékban az egyensúly 0, de az emberek átlagosan egy-két lépést gondolnak előre; a legjobb döntés a többiek tényleges gondolkodási mélységétől függ, ismétléskor pedig a tippek a mélypont felé csúsznak.
 - A kevert egyensúlyban a valószínűségek a másik felet közömbössé teszik; a koordináció hiánya gyakori ütközéshez és veszteséghez vezet (a példában 68%).
 - A Blotto-játékban nincs legjobb tiszta elosztás; a gyengébb fél optimálisan felad frontokat, és a többire koncentrál.
 - A sorrendi játékot visszagöngyölítéssel oldjuk meg; a hiteltelen fenyegetés nem hat, a látható és költséges elköteleződés igen.
@@ -135,6 +207,8 @@ A modell értéke ezért ritkán a pontos előrejelzés. Sokkal inkább abban á
 3. A versenytárs 60% valószínűséggel pályázik a nagyra. Melyik pályázat a legjobb válasz, és mennyi a várható kifizetésünk?
 4. Miért előnytelen a Blotto-játékban az egyenletes, „mindenhová egyformán” elosztás?
 5. Mitől válik hihetővé egy fenyegetés egy sorrendi játékban?
+6. A szépségverseny-játékban a szorzó $p = 1/2$. Mit tippel egy 2. szintű gondolkodó, és mi a Nash-egyensúly?
+7. Miért nem érdemes egyedül áttérni egy jobb, de még senki által nem használt szoftverre egy olyan csapatban, ahol mindenki ugyanazt az elavult rendszert használja?
 
 ::: {.megoldas}
 1. Mert a legjobb választás a másik fél döntésétől függ: a versenytárs nagy pályázatára a kicsi, a kicsire a nagy a legjobb válasz.
@@ -142,6 +216,8 @@ A modell értéke ezért ritkán a pontos előrejelzés. Sokkal inkább abban á
 3. $q = 0{,}6 < 0{,}8$, ezért a nagy pályázat: $4\cdot0{,}6 + 10\cdot0{,}4 = 6{,}4$ millió Ft (a kicsivel $6\cdot0{,}6 + 2\cdot0{,}4 = 4{,}4$ lenne).
 4. Mert kiszámítható: egy olyan elosztás, amely két frontra koncentrál, és a harmadikat feladja, mindig legyőzi.
 5. Attól, hogy a fenyegetés végrehajtása abban a helyzetben, amikor sorra kerül, a fenyegető érdeke is legyen; ezt egy előzetes, látható és költséges elköteleződés (például kapacitásberuházás) teremtheti meg.
+6. A 0. szint átlagosan 50-et, az 1. szint $50/2 = 25$-öt, a 2. szint $25/2 = 12{,}5$-öt tippel. A Nash-egyensúly most is 0.
+7. Mert koordinációs játékról van szó: a rendszer értéke attól is függ, hányan használják ugyanazt. Egyoldalú áttérés esetén az átállónak kell vállalnia az összehangolás költségét (fájlcsere, közös munka), ezért a jobb egyensúlyba csak közös, összehangolt váltással lehet átlépni.
 :::
 :::
 
@@ -149,10 +225,12 @@ A modell értéke ezért ritkán a pontos előrejelzés. Sokkal inkább abban á
 - Osborne, M. J. (2004): *An Introduction to Game Theory* – a játékelmélet bevezető tankönyve [@osborne2004].
 - Nash, J. F. (1950): Equilibrium points in n-person games [@nash1950].
 - Schelling, T. C. (1960): *The Strategy of Conflict* – fókuszpontok és elköteleződés [@schelling1960].
+- Axelrod, R. (1997): The dissemination of culture – helyi hasonulás és globális sokféleség [@axelrod1997].
+- Keynes, J. M. (1936); Nagel, R. (1995); Camerer, C. F., Ho, T.-H., Chong, J.-K. (2004) – a szépségverseny-játék és a kognitív hierarchia [@keynes1936; @nagel1995; @camerer2004].
 - Roberson, B. (2006): The Colonel Blotto game [@roberson2006].
 - Selten, R. (1975) – a részjáték-tökéletes egyensúly [@selten1975].
 :::
 
 ::: {.labor}
-A Döntési műhely 23. műhelyében a stratégiai alkalmazással (H23) a pályázati versenyt és a Blotto-játékot próbálhatod ki, és megkeresheted a közömbösségi pontot más keretek mellett is. Az N23 notebook lineáris programozással számítja ki a Blotto-játék kevert egyensúlyát, és ellenőrzi a fejezet számait.
+A Döntési műhely 23. műhelyében a stratégiai alkalmazással (H23) a pályázati versenyt, a Blotto-játékot és a szépségverseny-játékot próbálhatod ki, és megkeresheted a közömbösségi pontot más keretek mellett is. Az N23 notebook lineáris programozással számítja ki a Blotto-játék kevert egyensúlyát, és ellenőrzi a fejezet számait.
 :::

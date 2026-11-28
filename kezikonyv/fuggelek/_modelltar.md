@@ -79,3 +79,20 @@
 | K21 | Ki fizeti meg a közös szivattyút? | [-@sec-kozos-eroforras] | `h24-kozos-eroforras#K21` |
 | K22 | Mikor okosabb a csoport, mint a tagjai? | [-@sec-diverzitas] | `h25-tanulas#K22` |
 | K23 | Melyik lépést bízod az MI-re, és melyiket nem? | [-@sec-mi-feladatbontas] | `h27-mi-ellenorzes#K23` |
+| K24 | Gyorsan, jól vagy olcsón? | [-@sec-pareto-hatekonysag] | `h07-kriteriumok#K24` |
+| K25 | Ki gondolkodik másképp a bizottságban? | [-@sec-srd] | `h12-stabilitas#K25` |
+| K26 | Ki melyik feladatot vigye? | [-@sec-magyar-modszer] | `h13-portfolio#K26` |
+| K27 | Hány kenyér és hány csiga? | [-@sec-lp] | `h13-portfolio#K27` |
+| K28 | Miért harang alakú a sok kis hatás összege? | [-@sec-clt] | `h16-szimulacio#K28` |
+| K29 | Hány selejt jut egymillió szeletre? | [-@sec-hat-szigma] | `h16-szimulacio#K29` |
+| K30 | Ügyes vagy szerencsés? | [-@sec-bolyongas] | `h16-szimulacio#K30` |
+| K31 | Hány kiló kávét rendeljen egyszerre Lili? | [-@sec-keszletezes] | `h19-keszlet#K31` |
+| K32 | Hány csokrot rendeljen Kinga anyák napjára? | [-@sec-ujsagarus] | `h19-keszlet#K32` |
+| K33 | Miért hullámzik egyre jobban a hátralék? | [-@sec-allapotter] | `h19-keszlet#K33` |
+| K34 | Miért lassult le a gyár növekedése? | [-@sec-solow] | `h19-keszlet#K34` |
+| K35 | Lehet-e egyetlen, egyszerű oka a kiszámíthatatlanságnak? | [-@sec-bifurkacio] | `h19-keszlet#K35` |
+| K36 | Két sor vagy egy közös? | [-@sec-varakozasi-sorok] | `h20-markov#K36` |
+| K37 | Kik döntik el, hogy feláll-e a közönség? | [-@sec-allo-ovacio] | `h21-terjedes#K37` |
+| K38 | Elindult a füzetben! | [-@sec-eletjatek] | `h22-halozat#K38` |
+| K40 | Mennyi az átlag kétharmada? | [-@sec-szepsegverseny] | `h23-strategia#K40` |
+| K41 | Bejöjjek ma az irodába? | [-@sec-externalia] | `h24-kozos-eroforras#K41` |

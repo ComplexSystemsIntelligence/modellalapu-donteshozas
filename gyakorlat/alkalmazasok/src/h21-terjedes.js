@@ -1,5 +1,5 @@
-// H21 – Terjedés és megerősítés (F21): perkoláció, SIS, küszöbmodell, Pólya-urna, Bass-görbe, elfogadói csoportok, hype
-inditas({kulcs: 'h21', cim: 'Terjedés és megerősítés', leiras: 'Perkoláció, fertőzési modellek, küszöbkaszkád, útfüggőség, diffúzió és technológiai várakozások (21. és 6. fejezet).',
+// H21 – Terjedés és megerősítés (F21): perkoláció, SIS, küszöbmodell, álló ováció, Pólya-urna, Bass-görbe, elfogadói csoportok, hype
+inditas({kulcs: 'h21', cim: 'Terjedés és megerősítés', leiras: 'Perkoláció, fertőzési modellek, küszöbkaszkád, álló ováció, útfüggőség, diffúzió és technológiai várakozások (21. és 6. fejezet).',
   nezetek: {
     K18: {cim: 'Perkoláció, SIS, küszöb, urna', alap: {mod: 'perk', s: 0.55, beta: 0.3, gamma: 0.1, kusz: 'egyenletes', mag: 1, futas: 0},
       tipp: {kerdes: 'Egy négyzetrácson mekkora sűrűség felett ér át nagy valószínűséggel a terjedés a rács egyik oldalától a másikig?', egyseg: 'sűrűség (0–1)', valasz: () => 'Kb. 0,59 (a négyzetrácsos csúcsperkoláció kritikus küszöbe ≈ 0,593); a küszöb közelében az átérés valószínűsége hirtelen ugrik.'},
@@ -50,4 +50,42 @@ inditas({kulcs: 'h21', cim: 'Terjedés és megerősítés', leiras: 'Perkoláci�
           vonaldiagram(ki, {sorok: [{nev: 'figyelem (keresések, hírek)', pontok: fig}, {nev: 'tényleges használat (%)', pontok: hasz, szin: '#3E8E63'}], xcimke: 'negyedév', ycimke: 'index', ymin: 0, mag: 260});
           m.innerHTML = '<p>A figyelem csúcsa korán jön, a tényleges használat később és lassabban nő. Megkülönböztető adatok: aktív felhasználók, ismételt használat, megújított szerződések – nem a hírek száma. A figyelem alapján hozott beruházási döntés a csúcson túlzott, a mélyponton túl óvatos lehet.</p><p class="megj">Szemléltető görbék, nem empirikus adat.</p>'; }
         rajz(); }},
+    K37: {cim: 'Álló ováció', alap: {q: 0.55, sd: 0.15, kusz: 0.6, X: 0.5, mely: 4, vip: 0, mag: 1},
+      tipp: {kerdes: 'Ugyanaz az előadás, ugyanaz a 240 fős közönség. Hogyan változik a végén állók aránya, ha az első sor közepén nyolc díszvendég azonnal feláll?', opciok: ['alig változik', 'néhány százalékponttal nő', 'nagyjából a duplájára nő'],
+        valasz: () => 'Nagyjából a duplájára nő: a tankönyv negyven véletlen közönségének átlagában díszvendégek nélkül a végén 32%, nyolc díszvendéggel 66% áll, pedig ők a közönség mindössze 4%-át teszik ki (az alkalmazás saját véletlen közönségeivel hasonló arányt kapsz). Akit sokan látnak, annak a döntése aránytalanul sokat számít.'},
+      fn(t, S, ment) {
+        const vez = el('div', {class: 'racs'}), gs = el('div', {class: 'gombsor'}), cv = el('div'), m = el('div'), m2 = el('div'); t.append(vez, gs, cv, m, m2);
+        csuszka(vez, 'Az előadás minősége, q', 0.3, 0.8, 0.01, S.q, v => { S.q = v; ment(); uj(); }, v => f2(v, 2));
+        csuszka(vez, 'A benyomások szórása', 0, 0.3, 0.01, S.sd, v => { S.sd = v; ment(); uj(); }, v => f2(v, 2));
+        csuszka(vez, 'Felállási küszöb', 0.3, 0.9, 0.01, S.kusz, v => { S.kusz = v; ment(); uj(); }, v => f2(v, 2));
+        csuszka(vez, 'Igazodási küszöb (a látottak hány százaléka)', 0.5, 0.9, 0.05, S.X, v => { S.X = v; ment(); uj(); }, v => szazalek(v, 0));
+        csuszka(vez, 'Látótávolság (ennyi sorral előrébb lát)', 1, 11, 1, S.mely, v => { S.mely = v; ment(); uj(); });
+        csuszka(vez, 'Díszvendégek az első sor közepén', 0, 20, 1, S.vip, v => { S.vip = v; ment(); uj(); });
+        const R = 12, C = 20, W = 640, H = 350, vas = vaszon(cv, W, H), ctx = vas.getContext('2d');
+        let all = [], kezdo = [], lepesek = 0;
+        function kozonseg(mag, vip) { const r = rng(100 + mag), a = []; for (let i = 0; i < R; i++) { const sor = []; for (let j = 0; j < C; j++) sor.push(S.q + S.sd * normalis(r) > S.kusz); a.push(sor); }
+          const k = Math.floor((C - vip) / 2); for (let j = k; j < k + vip; j++) a[0][j] = true; return a; }
+        function lep(a) { const u = a.map(s => s.slice()); let valt = false;
+          for (let r = 1; r < R; r++) for (let c = 0; c < C; c++) { let n = 0, s = 0; for (let rr = Math.max(0, r - S.mely); rr < r; rr++) for (let cc = 0; cc < C; cc++) if (Math.abs(cc - c) <= r - rr) { n++; if (a[rr][cc]) s++; }
+            const f = s / n; if (f > S.X && !a[r][c]) { u[r][c] = true; valt = true; } else if (f < 1 - S.X && a[r][c]) { u[r][c] = false; valt = true; } }
+          return [u, valt]; }
+        const arany = a => a.flat().filter(Boolean).length / (R * C);
+        function uj() { animacioLeallit(); ind.textContent = '▶ Taps!'; all = kozonseg(S.mag, S.vip); kezdo = all.map(s => s.slice()); lepesek = 0; rajz(); szoveg(); }
+        function rajz() {
+          ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, W, H); ctx.fillStyle = '#1B3A57'; ctx.fillRect(120, 6, 400, 16); ctx.fillStyle = '#fff'; ctx.font = '12px sans-serif'; ctx.fillText('SZÍNPAD', 295, 18);
+          const k = Math.floor((C - S.vip) / 2);
+          for (let r = 0; r < R; r++) for (let c = 0; c < C; c++) { const x = 28 + c * 29.5, y = 44 + r * 23.5, vip = r === 0 && c >= k && c < k + S.vip;
+            ctx.fillStyle = vip ? '#E07B39' : all[r][c] ? (kezdo[r][c] ? '#285780' : '#7FA7CF') : (kezdo[r][c] ? '#F4C7A6' : '#E3E7EC');
+            if (all[r][c]) { ctx.fillRect(x - 7, y - 10, 14, 20); } else { ctx.beginPath(); ctx.arc(x, y + 3, 7, 0, 2 * Math.PI); ctx.fill(); } }
+          ctx.fillStyle = '#4b5563'; ctx.font = '11px sans-serif'; ctx.fillText('téglalap: áll · kör: ül · sötétkék: saját benyomása alapján állt fel · világoskék: később állt fel', 8, H - 22); ctx.fillText('halvány narancs: később leült · narancs: díszvendég', 8, H - 7); }
+        function szoveg() { m.innerHTML = `<p>Kezdetben a nézők <b>${szazalek(arany(kezdo), 0)}</b>-a áll, most <b>${szazalek(arany(all), 0)}</b>-a (${lepesek} körülnézés után).</p>`; }
+        const ind = gomb(gs, '▶ Taps!', () => { if (fut()) { animacioLeallit(); ind.textContent = '▶ Taps!'; return; } ind.textContent = '❚❚ Megállítás';
+          animacio(() => { const [u, valt] = lep(all); all = u; lepesek++; rajz(); szoveg(); if (!valt || lepesek > 60) { animacioLeallit(); ind.textContent = '▶ Taps!'; m.insertAdjacentHTML('beforeend', '<p class="megj">A közönség megnyugodott: senki sem vált tovább.</p>'); } }, 450); });
+        gomb(gs, 'Új közönség', () => { S.mag = (S.mag || 1) + 1; ment(); uj(); }, 'masodlagos');
+        gomb(gs, '40 véletlen közönség: díszvendégekkel és nélkülük', () => {
+          const eredm = v => { let k0 = 0, k1 = 0, teljes = 0; for (let mg = 0; mg < 40; mg++) { let a = kozonseg(1000 + mg, v); k0 += arany(a); for (let i = 0; i < 60; i++) { const [u, valt] = lep(a); a = u; if (!valt) break; } const f = arany(a); k1 += f; if (f > 0.9) teljes++; } return [k0 / 40, k1 / 40, teljes]; };
+          const v = Math.max(S.vip, 8), a = eredm(0), b = eredm(v);
+          m2.innerHTML = tablaHTML(['', 'kezdetben áll', 'a végén áll', 'teljes ováció (90% fölött)'], [['díszvendégek nélkül', szazalek(a[0], 0), szazalek(a[1], 0), a[2] + ' / 40'], [v + ' díszvendéggel', szazalek(b[0], 0), szazalek(b[1], 0), b[2] + ' / 40']], {szam: [1, 2, 3]}) +
+            '<p class="megj">Ugyanazok a beállítások, negyven véletlen közönség. A díszvendégek a közönség kis részét teszik ki, de mindenki látja őket.</p>'; }, 'masodlagos');
+        uj(); }},
   }});

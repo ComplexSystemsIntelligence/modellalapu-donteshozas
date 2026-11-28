@@ -1,0 +1,17 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{peabra}
+\begin{document}
+\begin{tikzpicture}[node distance=4mm and 4.5mm, every node/.append style={font=\footnotesize}]
+  \node[sotetdoboz=25mm] (f) {1. futtasd\\változtatás nélkül};
+  \node[doboz=25mm, right=of f] (o) {2. vesd össze\\a könyv számaival};
+  \node[doboz=25mm, right=of o] (p) {3. keresd meg\\a paramétereket};
+  \node[kiemeltdoboz=25mm, right=of p] (t) {4. tippeld meg\\az eredményt};
+  \node[zolddoboz=25mm, right=of t] (v) {5. módosíts egyet,\\futtasd újra};
+  \node[doboz=52mm, below=12mm of p] (e) {6. értelmezd: melyik feltevésen\\múlt a különbség?};
+  \draw[nyil] (f) -- (o); \draw[nyil] (o) -- (p); \draw[nyil] (p) -- (t); \draw[nyil] (t) -- (v);
+  \draw[nyil] (v.south) |- (e.east);
+  \draw[nyil, szaggatott] (e.north) -- (p.south);
+  \node[felirat, anchor=west, text width=30mm, align=left] at ([xshift=2mm, yshift=6mm]e.north) {következő paraméter\\vagy új kérdés};
+  \node[felirat, anchor=north, text width=40mm] at ([yshift=-2mm]o.south) {eltérés esetén: csomagverzió,\\véletlenmag, bemenet};
+\end{tikzpicture}
+\end{document}

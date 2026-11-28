@@ -134,7 +134,7 @@ def e06():
     m.k(ER, 5, 1, "Állapot"); m.k(ER, 5, 2, f'=IF({q(SZ, "B11")}=1,"megengedett csomag","nem megengedett: keret- vagy függőségsértés")')
     m.fej(ERZ, 1, 1, ["Költségkeret", "A kijelölt csomag belefér?"], [14, 26])
     for k, c in enumerate(range(6, 21)): m.k(ERZ, k + 2, 1, c); m.k(ERZ, k + 2, 2, f'=IF({q(SZ, "$B$3")}<=A{k+2},"igen","nem")')
-    m.feltevés("A projektek adatai szintetikusak (tankönyv C. függelék); a teljes optimalizálás az E13 munkafüzetben.")
+    m.feltevés("A projektek adatai szintetikusak (tankönyv D. függelék); a teljes optimalizálás az E13 munkafüzetben.")
     m.feltevés("A BCG-határok (relatív részesedés 1, növekedés 10%) a szokásos konvenciót követik; a besorolás feltevésekre épül, nem mérés.")
     m.forras("Henderson, B. D. (1970): The Product Portfolio. Boston Consulting Group.")
     m.ellenoriz("Költség (P2+P3+P4+P5)", f"={q(SZ, 'B3')}", 12); m.ellenoriz("Eredmény", f"={q(SZ, 'B5')}", 33); m.ellenoriz("Fenntarthatóság", f"={q(SZ, 'B6')}", 16)

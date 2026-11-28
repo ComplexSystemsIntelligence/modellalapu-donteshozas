@@ -3,7 +3,7 @@
 ![](../abrak/gen/terkep-24.svg){width=100%}
 
 ::: {.kartya kartya="F24" title="Mikor működik a közös megállapodás?" demo="h24-kozos-eroforras#K21"}
-A közös esővíztartályból eleinte mindenki annyit vesz ki, amennyit szeretne. Szárazabb időben a jó szándék mellé mérési és elosztási szabály is kell.
+A Fenyő utcai kiskertek közös esővíztartályából eleinte mindenki annyit vesz ki, amennyit szeretne. Aztán jön egy száraz július, és mire Ilona néni sorra kerülne, kiürül a tartály. A jó szándék mellé mérés és elosztási szabály is kell.
 
 **A lényeg:** Az együttműködés tartósságát a mérés, a hozzáférés és a résztvevőket érő következmények is alakítják.
 
@@ -15,6 +15,8 @@ Az előző fejezet versengő szereplőket vizsgált. Sok fontos helyzetben azonb
 ::: {.cel}
 A fejezet végére képes leszel
 
+- felismerni az externáliát egy döntési helyzetben, és megkülönböztetni az egyéni döntések egyensúlyát a közösségi optimumtól;
+- egy díj, egy kvóta vagy egy megállapodás hatását egy externáliával terhelt helyzetben értékelni;
 - felismerni a fogolydilemma szerkezetét, és ellenőrizni a feltételeit;
 - megmagyarázni, hogyan tarthatja fenn az ismétlődés, a hírnév és a hálózati szerkezet az együttműködést;
 - egy közös erőforrás készletmérlegét felírni, és különválasztani a készletet és a használók hasznát;
@@ -23,7 +25,80 @@ A fejezet végére képes leszel
 - egy intézményi szabályt a részvételi, finanszírozási és ösztönzési feltételek szerint értékelni, és megmutatni egy lehetséges kijátszását.
 :::
 
-A fejezet a fogolydilemmával indul, majd az ismétlődés és a hálózat szerepét tárgyalja. A harmadik szakasz a CASE06 közös víztartályán mutatja be a közjószág- és közöserőforrás-problémát. A negyedik szakasz a rejtett cselekvésről és a rejtett információról, az ötödik az aukciókról szól. Az utolsó szakasz az intézményi beavatkozás feltételeit foglalja össze.
+A fejezet az externália fogalmával indul, amely a fejezet minden további helyzetének közös gyökere. Ezután a fogolydilemmát, majd az ismétlődés és a hálózat szerepét tárgyalja. A negyedik szakasz a CASE06 közös víztartályán mutatja be a közjószág- és közöserőforrás-problémát. Az ötödik szakasz a rejtett cselekvésről és a rejtett információról, a hatodik az aukciókról szól. Az utolsó szakasz az intézményi beavatkozás feltételeit foglalja össze.
+
+## Externáliák: amikor mások döntése a mi helyzetünket is alakítja {#sec-externalia}
+
+::: {.kartya kartya="K41" title="Bejöjjek ma az irodába?" demo="h24-kozos-eroforras#K41"}
+Bence egy százfős fejlesztőcég irodavezetője. Mióta szabadon választható az otthoni munka, a kollégák reggelente maguk döntik el, bejönnek-e. Az irodai nap akkor jó, ha bent vannak azok, akikkel egyeztetni lehet; ha viszont túl sokan jönnek, nincs szabad tárgyaló, zajos a nyitott tér, és sorban kell állni a kávéért. Egyes napokon szinte mindenki bejön, és mindenki bosszankodik; máskor alig néhányan, és ők is egyedül ülnek. Bence azon gondolkodik, beavatkozzon-e, és hogyan.
+
+**A lényeg:** Ha a döntésem mások helyzetét is megváltoztatja, de ezt senki sem veszi figyelembe, az egyéni döntések összessége eltér attól, ami a közösségnek a legjobb. Ez az externália, és ugyanaz a helyzet túlhasználatot és koordinációs kudarcot is okozhat.
+
+**Kérdés:** Ha mindenki a saját szempontjai szerint dönt, többen vagy kevesebben lesznek bent, mint amennyi a csapatnak összességében a legjobb?
+:::
+
+Egy döntés **externáliát** (külső hatást) okoz, ha a következményei olyanokat is érintenek, akik a döntésben nem vettek részt, és a döntéshozó ezt nem veszi figyelembe [@pigou1920]. Az externália lehet **negatív** (zsúfoltság, zaj, szennyezés, egy közös erőforrás túlhasználata) vagy **pozitív** (a tudás továbbadása, a védőoltás, egy jó hangulatú csapat, a hálózati hatás). A közgazdaságtan alapvető állítása szerint versenyző piacon az egyéni döntések hatékony kimenetet adnak, de csak akkor, ha minden következményt a döntéshozó fizet meg, illetve élvez. Az externália éppen ezt a feltételt sérti: a negatív hatással járó tevékenységből túl sok, a pozitívból túl kevés lesz.
+
+::: {.fogalom title="Externália és közösségi optimum"}
+Ha egy szereplő döntése mások kifizetését is változtatja, az egyéni döntésnél a **magánhatárhaszon** egyenlő a magánhatárköltséggel, a közösségi optimumban viszont a másokra gyakorolt hatással együtt számolt **társadalmi** határhaszon és határköltség. A kettő különbsége a **külső határhatás**. Ha ezt egy díj vagy támogatás pontosan pótolja (**Pigou-díj**), az egyéni döntések a közösségi optimumot adják.
+:::
+
+Írjuk le Bence csapatát egy egyszerű modellel. Ha egy napon $n$ kolléga van bent, egy irodai nap értéke mindenkinek
+$$
+u(n) = 10 + 0{,}4\,n - 0{,}006\,n^2
+$$ {#eq-iroda}
+pont (a közös munka eleinte növeli, a zsúfoltság később csökkenti), az otthoni nap értéke 12 pont. Mindenki akkor jön be, ha az irodai nap többet ér neki az otthoninál, és senki sem számol azzal, hogyan változtatja meg a jelenléte a többiek napját ([-@fig-iroda]. ábra).
+
+Az egyéni döntések egyensúlya ott van, ahol az irodai nap értéke éppen az otthoniéval egyenlő: $u(n) = 12$, ami a görbe csökkenő ágán kb. 61 kolléga. Ennél többen nem jönnek, mert a következő belépőnek már az otthoni nap lenne jobb; kevesebben sem, mert akkor bejönni érné meg. A meglepő az, hogy ebben az egyensúlyban a bejárók napja *pontosan annyit ér*, mint az otthon maradóké: az iroda minden előnye elvész a zsúfoltságban. A csapat összesített többlete az otthoni naphoz képest $n\,\bigl(u(n) - 12\bigr)$, ami $n^* \approx 42$ főnél a legnagyobb, 177 pont. Az egyéni döntések tehát túl sok bejárót és nulla többletet adnak, mert az utolsóként belépő nem számol azzal, hogy mindenki más napját egy kicsit rontja: ez a negatív externália.
+
+![A bejárás döntése externáliával. a) Az irodai nap értéke a bent lévők számának függvényében: az egyéni döntések egyensúlya ott van, ahol a görbe a csökkenő ágon metszi az otthoni nap értékét (61 fő); az 5,4 fős billenési pont alatt az iroda kiürül. A Pigou-díj a vízszintes vonalat emeli meg. b) A csapat összesített többlete az otthoni naphoz képest: a legnagyobb 42 főnél, az egyéni egyensúlyban nulla.](../abrak/gen/f24-iroda.svg){#fig-iroda width=100%}
+
+Az alsó tartományban az externália pozitív: amíg kevesen vannak bent, minden új belépő *javítja* a többiek napját. Ebből egy második jelenség következik. Kb. 5,4 fő alatt az irodai nap kevesebbet ér az otthoninál, így ha egy reggel nagyon kevesen jönnek be, másnap még kevesebben jönnek, és az iroda kiürül. A 0 fős, „halott iroda” is egyensúly, a két egyensúlyt a kb. 5,4 fős **billenési pont** választja el ([-@sec-diffuzio]. fejezet). Ugyanaz a modell tehát koordinációs kudarcot (senki sem jön be, pedig együtt jó lenne) és túlhasználatot (túl sokan jönnek be) is leír.
+
+Mit tehet Bence? Arthur Pigou klasszikus javaslata, hogy a külső hatást árazzuk be: ha a bejárás napi díja éppen akkora, mint amekkora kárt az utolsó belépő a többieknek okoz, az egyéni döntés a közösségi optimumot adja [@pigou1920]. A példában ez napi 4,24 pont (például egy asztalfoglalási díj formájában), és a díjjal az egyensúly valóban 42 fő. A díjnak azonban ára van: az irodai nap értékét mindenkinek csökkenti, és a billenési pontot 5,4-ről kb. 25 főre emeli, így ha a bevezetéskor kevesen járnak be, az iroda kiürülhet. Egy **foglalási rendszer** (legfeljebb 42 asztal, beosztással) díj nélkül éri el ugyanazt a létszámot, és a billenési pontot sem emeli; cserébe adminisztrációval jár, és rugalmatlanabb. Ronald Coase arra hívta fel a figyelmet, hogy ha az érintettek alacsony költséggel meg tudnak állapodni, az externáliát maguk is rendezhetik (például csapatonként rögzített irodai napokkal), és a szabályozó feladata gyakran éppen ennek a megállapodásnak a megkönnyítése [@coase1960].
+
+W. Brian Arthur El Farol-problémája ugyanezt a helyzetet egy santa fe-i bárral írja le: mindenki akkor megy el csütörtök este, ha arra számít, hogy nem lesz túl tele [@arthur1994]. Ha mindenki ugyanazt a jóslatot követi, a jóslat önmagát cáfolja meg (ha mindenki kevés vendéget vár, sokan mennek el), ezért a látogatottság az egyensúly körül ingadozik; ezt Bence is látja, és az alkalmazásban is kipróbálható. A fejezet további helyzetei – a fogolydilemma, a közjószág és a közös erőforrás – ugyanennek a szerkezetnek további arcai: mindegyikben az egyéni döntés hatásainak egy része másokat ér.
+
+::: {.demo app="h24-kozos-eroforras" nezet="K41" magassag="1150" title="Próbáld ki: externália az irodában"}
+Előbb tippeld meg, hányan lesznek bent, ha mindenki a saját szempontjai szerint dönt. Ezután indítsd el a napokat, változtasd az otthoni nap értékét, a közös munka és a zsúfoltság erősségét, és próbálj ki napi díjat vagy foglalási kvótát; figyeld, mikor ürül ki az iroda.
+:::
+
+::: {.pydemo title="Externália: egyéni egyensúly, közösségi optimum és Pigou-díj"}
+Az egyensúlyokat és az optimumot finom rácson keressük; a Pigou-díj az optimumban az utolsó belépő által a többieknek okozott kár: $-n^*\,u'(n^*)$.
+
+```python
+import numpy as np
+
+N, otthon = 100, 12.0          # létszám, az otthoni nap értéke
+
+def iroda(n):
+    """Egy irodai nap értéke n bent lévő kolléga mellett:
+    eleinte nő (közös munka), aztán csökken (zsúfoltság)."""
+    return 10 + 0.4 * n - 0.006 * n**2
+
+def metszes(dij, felso):
+    """Az iroda(n) - dij = otthon egyenlet gyöke a csúcs
+    utáni (felso=True) vagy előtti ágon."""
+    n = np.linspace(0, N, 100_001)
+    ag = n > 0.4 / 0.012 if felso else n < 0.4 / 0.012
+    return n[ag][np.argmin(abs(iroda(n[ag]) - dij - otthon))]
+
+n = np.linspace(0, N, 100_001)
+tobblet = n * (iroda(n) - otthon)          # a csapat többlete
+n_opt = n[np.argmax(tobblet)]
+print(f"egyéni egyensúly: {metszes(0, True):.0f} fő, "
+      f"billenési pont: {metszes(0, False):.1f} fő")
+print(f"közösségi optimum: {n_opt:.0f} fő, "
+      f"többlet {tobblet.max():.0f} pont")
+
+dij = -n_opt * (0.4 - 0.012 * n_opt)       # Pigou-díj
+print(f"Pigou-díj: {dij:.2f} pont/nap; egyensúly vele "
+      f"{metszes(dij, True):.0f} fő, billenési pont "
+      f"{metszes(dij, False):.1f} fő")
+```
+
+A futás eredménye: az egyéni egyensúly 61 fő, a billenési pont 5,4 fő; a közösségi optimum 42 fő, 177 pont többlettel. A Pigou-díj 4,24 pont naponta; vele az egyensúly 42 fő, de a billenési pont 24,9 főre emelkedik.
+:::
 
 ## Fogolydilemma és közös cselekvés {#sec-fogolydilemma}
 
@@ -136,6 +211,8 @@ Egy irodában a munkatársak közös kávégépet vásárolnának. Az egyenlő b
 :::
 
 ::: {.osszefoglalo}
+- Az externália olyan következmény, amely a döntésben részt nem vevőket éri; negatív externáliánál az egyéni döntések túl sok, pozitívnál túl kevés tevékenységet adnak. Az irodai példában az egyéni egyensúly 61, a közösségi optimum 42 fő, és az egyensúlyban a többlet nulla.
+- A Pigou-díj a külső határhatást árazza be; egy kvóta vagy az érintettek megállapodása (Coase) ugyanazt érheti el, eltérő mellékhatásokkal (például a billenési pont eltolódásával).
 - A fogolydilemmában ($T > R > P > S$, $2R > T + S$) az elhajlás domináns stratégia, pedig a kölcsönös együttműködés mindenkinek jobb.
 - Az ismétlődés ($\delta \ge (T-R)/(T-P)$), a hírnév és a hálózati szerkezet fenntarthatja az együttműködést; a hálózati küszöb a frissítési szabállyal együtt érvényes.
 - A közös erőforrásnál a készletmérleget és a használók hasznát külön kell követni; a CASE06-ban az állapotfüggő kvóta adja a legnagyobb közös hasznot (840 pont), de egyetlen csaló egyénileg nyer vele, közösen veszít.
@@ -150,6 +227,8 @@ Egy irodában a munkatársak közös kávégépet vásárolnának. Az egyenlő b
 3. Miért nem elég a CASE06-ban egy jó szabály kihirdetése?
 4. Miért domináns stratégia a saját érték szerinti ajánlat a második áras aukcióban?
 5. Mi a különbség a hatékonysági és a részvételi feltétel között egy közös beruházásnál?
+6. Az irodai példában az otthoni nap értéke 12 helyett 14 pont. Hány fős lesz az egyéni egyensúly?
+7. Miért lehet egy jó szándékú díj veszélyes, ha a bevezetésekor kevesen járnak be?
 
 ::: {.megoldas}
 1. Igen: $5 > 3 > 1 > 0$, és $2 \cdot 3 = 6 > 5 + 0 = 5$.
@@ -157,10 +236,14 @@ Egy irodában a munkatársak közös kávégépet vásárolnának. Az egyenlő b
 3. Mert az egyéni ösztönző a szabály megszegése felé húz: egy csaló a saját hasznát 168-ról 185,2 pontra növeli, miközben a közös haszon csökken. A szabályhoz mérés (vízóra) és következmény (fokozatos szankció) kell.
 4. Mert az ajánlat csak azt dönti el, nyerünk-e, az árat a második ajánlat határozza meg. Alacsonyabb ajánlattal olyan aukciót veszíthetünk el, amelyet megérte volna megnyerni; magasabbal olyat nyerhetünk meg, amely már veszteséges.
 5. A hatékonysági feltétel a közösségre vonatkozik (az értékek összege meghaladja a költséget), a részvételi feltétel minden egyes szereplőre (a rá eső költség nem nagyobb az értékénél). Egy hatékony projekt is meghiúsulhat, ha a részvételi feltétel valakinél nem teljesül.
+6. $u(n) = 14$, azaz $0{,}006n^2 - 0{,}4n + 4 = 0$; a nagyobbik gyök $n = (0{,}4 + \sqrt{0{,}16 - 0{,}096})/0{,}012 \approx 54{,}4$, tehát kb. 54 fő.
+7. Mert a díj a billenési pontot is megemeli (a példában 5,4-ről kb. 25 főre): ha a bejárók száma ez alatt van, az irodai nap a díjjal együtt kevesebbet ér az otthoninál, és az iroda kiürül. Ilyenkor a díjat magasabb létszámnál, fokozatosan érdemes bevezetni, vagy kvótával helyettesíteni.
 :::
 :::
 
 ::: {.forras}
+- Pigou, A. C. (1920): *The Economics of Welfare*; Coase, R. H. (1960): The problem of social cost – az externália és kezelésének két klasszikus megközelítése [@pigou1920; @coase1960].
+- Arthur, W. B. (1994): Inductive reasoning and bounded rationality – az El Farol-probléma [@arthur1994].
 - Axelrod, R. (1984): *The Evolution of Cooperation* – az ismételt fogolydilemma [@axelrod1984].
 - Nowak, M. A. (2006): Five rules for the evolution of cooperation [@nowak2006].
 - Ostrom, E. (1990): *Governing the Commons* – a közös erőforrások intézményei [@ostrom1990].
@@ -169,5 +252,5 @@ Egy irodában a munkatársak közös kávégépet vásárolnának. Az egyenlő b
 :::
 
 ::: {.labor}
-A Döntési műhely 24. műhelyében a közös erőforrás alkalmazásával (H24) a fogolydilemmát, az ismétlődést, a víztartály szabályait és a közös beruházás finanszírozását próbálhatod ki. Az E24 munkafüzet a víztartály heti készletmérlegét látható képletekkel számolja; az N24 notebook a szabályokat és egy csaló hatását szimulálja, és ellenőrzi, hogy a mérleg minden futásban bezárul.
+A Döntési műhely 24. műhelyében a közös erőforrás alkalmazásával (H24) az irodai externáliát, a fogolydilemmát, az ismétlődést, a víztartály szabályait és a közös beruházás finanszírozását próbálhatod ki. Az E24 munkafüzet a víztartály heti készletmérlegét látható képletekkel számolja; az N24 notebook a szabályokat és egy csaló hatását szimulálja, és ellenőrzi, hogy a mérleg minden futásban bezárul.
 :::

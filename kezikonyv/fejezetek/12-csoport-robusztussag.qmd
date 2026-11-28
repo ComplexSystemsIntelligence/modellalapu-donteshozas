@@ -3,7 +3,7 @@
 ![](../abrak/gen/terkep-12.svg){width=100%}
 
 ::: {.kartya kartya="F12" title="Egy kis változás új győztest hoz?" demo="h12-stabilitas#K10"}
-Három vezető három különböző győztest nevez meg. A vita közepén kiderül, hogy egy kis súlyváltozás is elég lenne ahhoz, hogy két jelölt helyet cseréljen.
+Sára három osztályvezetővel ül le, és mindhárman más győztest neveznek meg. A vita közepén kiderül, hogy egy egészen kis súlyváltozás is elég ahhoz, hogy két jelölt helyet cseréljen. Egy pillanatra csend lesz: talán nincsenek is olyan messze egymástól, mint hitték.
 
 **A lényeg:** Egy ajánlás stabilitását az mutatja meg, hogyan alakul az elfogadható feltevések és preferenciák egész tartományában.
 
@@ -20,10 +20,11 @@ A fejezet végére képes leszel
 - elkülöníteni az ítéletek és a prioritások összesítését;
 - egyparaméteres és több súlyra kiterjedő érzékenységvizsgálattal megadni, hol marad stabil az ajánlás;
 - mintavételes rangelfogadottságot számolni és helyesen értelmezni;
+- a rangsoroló eljárásokat családjuk szerint áttekinteni, két rangsort rangkorrelációval és a rangsorkülönbségek összegével (SRD) összevetni, és az eltérést a véletlen rangsorokhoz viszonyítva értelmezni;
 - dokumentálni a fennmaradó nézetkülönbségeket és a kisebbségi szempontokat.
 :::
 
-A fejezet az egyéni profilokkal és a közös megbeszéléssel kezd. Ezután a szavazási szabályokat, a Borda-módszert és a Condorcet-paradoxont mutatja be. A harmadik szakasz az összesítés módjait foglalja össze. A negyedik és ötödik szakasz az érzékenységgel és a rangelfogadottsággal foglalkozik, az utolsó pedig a megmaradó ellentétek dokumentálásával.
+A fejezet az egyéni profilokkal és a közös megbeszéléssel kezd. Ezután a szavazási szabályokat, a Borda-módszert és a Condorcet-paradoxont mutatja be. A harmadik szakasz az összesítés módjait foglalja össze. A negyedik és ötödik szakasz az érzékenységgel és a rangelfogadottsággal foglalkozik. A hatodik szakasz áttekinti a rangsoroló eljárások családjait, és bemutatja, hogyan mérhető két rangsor távolsága rangkorrelációval és a rangsorkülönbségek összegével (SRD). Az utolsó szakasz a megmaradó ellentétek dokumentálásával foglalkozik.
 
 ## Egyéni preferenciaprofilok és közös megbeszélés {#sec-profilok}
 
@@ -110,6 +111,127 @@ A két eredmény együtt azt mutatja, hogy a javaslat a bázis közelében megle
 A 83%-os első helyi rangelfogadottság nem azt jelenti, hogy D 83% eséllyel a „jó” választás. Azt jelenti, hogy a *választott* súlyeloszlás (a bázis ±30%-a, egyenletesen) mellett a súlyvektorok 83%-ában D kapja a legmagasabb értéket. Más eloszlás más számot adna. A súlyokra felvett eloszlás *modellezési döntés*, amelyet ugyanúgy dokumentálni és indokolni kell, mint a bázissúlyokat. Hasonlóképpen, a különböző módszerek egyetértése (az additív modell és a PROMETHEE II azonos rangsora) sem független bizonyíték: ugyanazokra az adatokra és súlyokra épülnek, így közös hibáik is lehetnek.
 :::
 
+## Rangsorok összevetése: rangkorreláció és a rangsorkülönbségek összege {#sec-srd}
+
+::: {.kartya kartya="K25" title="Ki gondolkodik másképp a bizottságban?" demo="h12-stabilitas#K25"}
+Zsófi egy alapítvány titkáraként öt bíráló pontjait összesíti tíz pályázatra. Este, a táblázat fölött észreveszi, hogy az egyik bíráló sorrendje szinte tükörképe a többiekének, egy másiké pedig mintha kockadobással készült volna. Holnap reggel össze kell foglalnia a kuratóriumnak, mit lát.
+
+**A lényeg:** Két rangsor eltérése egyetlen számmal mérhető. Hogy egy eltérés figyelmet érdemel-e, azt a véletlen rangsorok eloszlásához viszonyítva lehet eldönteni.
+
+**Kérdés:** Mekkora eltérést tulajdonítanál még a véletlennek, és mikor kérdeznél rá a bírálónál a szempontjaira?
+:::
+
+A könyv eddig több rangsoroló eljárást mutatott be. Mielőtt két rangsort összevetnénk, érdemes áttekinteni, milyen elv szerint készülnek ([-@tbl-rangsorcsaladok]. táblázat). A családok nem egyformán érzékenyek a skálákra és a kompenzációra, ezért ugyanazon az adaton eltérő sorrendet adhatnak; ez nem hiba, hanem a modellválasztás következménye.
+
+| Család | Elv | Példák a könyvben | Mire érzékeny? |
+|:--|:--|:--|:--|
+| pontozó, kompenzáló | egy összesített értékszám | súlyozott összeg (8. fej.), AHP (9. fej.) | a súlyokra és az értékfüggvényekre |
+| távolságalapú | távolság egy ideális ponttól | TOPSIS (10. fej.) | a normalizálásra és az alternatívakészletre |
+| páros összevetésen alapuló | páronkénti fölény vagy többség | PROMETHEE, ELECTRE (11. fej.), Condorcet (12. fej.) | a küszöbökre; ciklus is kialakulhat |
+| pozíciós | a helyezésekért járó pontok | Borda (12. fej.) | a többi jelölt jelenlétére |
+| valószínűségi | helyezési gyakoriság egy súlyeloszlás mellett | rangelfogadottság (12. fej.) | a választott súlyeloszlásra |
+
+: A rangsoroló eljárások fő családjai {#tbl-rangsorcsaladok}
+
+Ha több módszer vagy több bíráló más-más rangsort ad, két kérdés merül fel: mennyire hasonlít két rangsor egymáshoz, és melyik áll legközelebb egy elfogadott **referenciához**. Az első kérdésre a klasszikus **rangkorrelációs együtthatók** felelnek. $n$ elem esetén, ha $d_i$ az $i$-edik elem két rangszámának különbsége, a Spearman-féle együttható $\rho = 1 - 6\sum d_i^2 / \big(n(n^2-1)\big)$ [@spearman1904], a Kendall-féle $\tau$ pedig az egyező és az ellentétes sorrendű elempárok számának különbsége, osztva az összes pár számával [@kendall1938]. Mindkettő $+1$ azonos, $-1$ fordított sorrend esetén.
+
+A második kérdésre Héberger Károly **rangsorkülönbség-összeg** (*sum of ranking differences*, SRD) módszere ad egyszerű és jól validálható választ [@heberger2010]. Az adatmátrix sorai az objektumok (pályázatok, jelöltek), oszlopai a megoldások (bírálók, módszerek, modellek). Kijelölünk egy referenciaoszlopot: ez lehet egy elfogadott mérce, vagy az adatokból képzett konszenzus, például a soronkénti átlag vagy medián.
+
+::: {.fogalom title="Rangsorkülönbség-összeg (SRD)"}
+Rangsoroljuk az objektumokat a $j$-edik megoldás és a referencia szerint is (holtverseny esetén az átlagos ranggal); legyen $r_{ij}$ és $r_i^{\text{ref}}$ az $i$-edik objektum két rangszáma. A $j$-edik megoldás távolsága a referenciától
+$$
+\mathrm{SRD}_j = \sum_{i=1}^{n} \bigl| r_{ij} - r_i^{\text{ref}} \bigr| .
+$$
+Az összehasonlíthatóság kedvéért a lehetséges legnagyobb értékkel osztjuk: $\mathrm{SRD}_{\max} = n^2/2$ páros, $(n^2-1)/2$ páratlan $n$ esetén. A kisebb SRD a referenciához közelebb álló megoldást jelenti.
+:::
+
+Egy SRD-érték önmagában még nem mond sokat: tíz objektumnál egy teljesen véletlen rangsor átlagosan is mintegy 33 rangpont távolságra van a referenciától. Ezért a módszer két validálási lépést ír elő [@heberger2011; @kollar2013]. A **véletlen rangsorokkal való összevetés** (*comparison of ranks with random numbers*, CRRN) a referenciát sok véletlen permutációval hasonlítja össze, és megadja az SRD véletlen eloszlását. Ha egy megoldás SRD-je az eloszlás 5%-os kvantilise alatt van, a megoldás szignifikánsan közelebb áll a referenciához, mint egy véletlen rangsor; az 5% és 95% közötti érték a véletlentől nem megkülönböztethető, a 95% fölötti pedig szisztematikusan ellentétes sorrendre utal. A második lépés, a **keresztvalidálás**, azt vizsgálja, hogy két megoldás SRD-je között valódi-e a különbség [@sziklai2021].
+
+::: {.pelda title="Öt bíráló, tíz pályázat"}
+A kártya bizottságában a referencia a tíz pályázat átlagpontja. Tíz objektumnál a véletlen rangsorok SRD-jének 5%-os kvantilise 21, a 95%-os 44 rangpont ($\mathrm{SRD}_{\max} = 50$). Az eredmény ([-@fig-srd]. ábra):
+
+| Bíráló | SRD | normált SRD | véletlen rangsor legalább ilyen közel | Spearman $\rho$ |
+|:--|--:|--:|--:|--:|
+| B3 | 2 | 4% | < 0,1% | +0,99 |
+| B1 | 8 | 16% | < 0,1% | +0,92 |
+| B2 | 10 | 20% | 0,1% | +0,92 |
+| B5 | 27 | 54% | 23% | +0,25 |
+| B4 | 48 | 96% | 99% | −0,86 |
+
+: A bírálók rangsorkülönbség-összege a konszenzustól (CRRN 20 ezer véletlen permutációval) {#tbl-srd-biralok}
+
+B1, B2 és B3 szignifikánsan közel áll a konszenzushoz. B5 sorrendje a véletlentől nem különböztethető meg: a találomra összeállított rangsorok 23%-a is legalább ilyen közel áll a konszenzushoz. B4 sorrendje szisztematikusan ellentétes. Ez nem bizonyítja, hogy B4 téved: lehet, hogy egy olyan szempontot értékelt (például a kockázatot), amelyet a többiek figyelmen kívül hagytak. Zsófi feljegyzésének ezért nem az a helyes következtetése, hogy B4 pontjait el kell hagyni, hanem az, hogy rá kell kérdezni a szempontjaira, és B5 pontozási útmutatóját is tisztázni kell.
+:::
+
+![A bírálók normált SRD-je a véletlen rangsorok eloszlásához viszonyítva. A zöld sáv az 5%-os kvantilis alatti, a piros a 95%-os fölötti tartomány. B1–B3 szignifikánsan közel áll a konszenzushoz, B5 a véletlentől nem különböztethető meg, B4 szisztematikusan ellentétes.](../abrak/gen/f12-srd.svg){#fig-srd width=96%}
+
+Az SRD-t ma a kemometriától a pályázatok és a sportversenyek értékeléséig sokféle területen használják [@sziklai2020]. A Pannon Egyetem Komplex Rendszerek Monitorozása Kutatócsoportja a módszert a többkritériumos döntéstámogatás eszközeként fejlesztette tovább. Az SRD-n alapuló párhuzamos koordináták a sokdimenziós adatok tengelyeit a referenciához való közelségük szerint rendezik, így a hasonlóan rangsoroló változók egymás mellé kerülnek; ezt üvegházhatású gázkibocsátási adatokon mutattuk be [@ipkovich2021]. Egy másik munkában az SRD a PROMETHEE–GAIA eljárást segíti sok, részben átfedő kritérium esetén: a redundáns kritériumok felismerésével a rangsor átláthatóbbá válik [@abonyi2022srd]. A hasznossági függvényeken alapuló általánosítás (uSRD) pedig az indikátorokat előbb hasznossági értékekké alakítja, és így tárja fel negyven kibocsátási és gazdasági indikátor rejtett kapcsolatait és az országok rangsorát [@ipkovich2024].
+
+::: {.hiba title="A referencia megválasztása maga is modellezési döntés"}
+Ha a referencia az összes megoldás átlaga, a szélsőséges megoldások is beleszólnak a konszenzusba: egy nagy, egymással egyetértő, de tévedő csoport elhúzhatja a referenciát. Ezért érdemes a referenciát indokolni és változtatni: medián, kihagyásos átlag (a vizsgált megoldás nélkül), vagy ha létezik, külső mérce. Ha a következtetés a referencia cseréjére megfordul, az eredmény nem robusztus. Kis objektumszámnál (néhány jelöltnél) a véletlen eloszlás durva, és a teszt kevéssé érzékeny; az SRD ezért sok objektum és sok megoldás összevetésére való.
+:::
+
+::: {.demo app="h12-stabilitas" nezet="K25" magassag="1250" title="Próbáld ki: bírálók és módszerek összevetése SRD-vel"}
+Előbb tippeld meg, melyik bíráló áll a legtávolabb a konszenzustól. Ezután változtasd a referencia képzését (átlag, medián, kihagyásos átlag, maximum), írd át a pontokat, és figyeld, hogyan mozognak a bírálók a véletlen rangsorok eloszlásához képest.
+:::
+
+::: {.pydemo title="Rangsorkülönbség-összeg és CRRN-validálás"}
+A rangszámokat a `scipy.stats.rankdata` számolja (holtversenyben átlagos ranggal); a negatív előjel miatt a legnagyobb pontszám kapja az 1-es rangot. A validálás 20 ezer véletlen permutációval közelíti a véletlen rangsorok SRD-eloszlását.
+
+```python
+import numpy as np
+import matplotlib.pyplot as plt
+from scipy.stats import rankdata, spearmanr
+
+# Öt bíráló (B1–B5) pontjai tíz pályázatra (P1–P10), 1–10-ig
+pont = np.array([[9, 8, 9, 4, 6], [8, 9, 7, 5, 4], [8, 7, 8, 3, 7],
+                 [7, 7, 6, 6, 5], [6, 7, 7, 5, 8], [6, 5, 6, 7, 7],
+                 [5, 5, 4, 6, 6], [4, 5, 5, 8, 5], [4, 3, 3, 7, 7],
+                 [2, 3, 2, 9, 4]], dtype=float)
+n, m = pont.shape
+ref = pont.mean(axis=1)          # referencia: a pontszámok átlaga
+
+def rang(x):
+    """A legnagyobb érték kapja az 1-es rangot;
+    holtverseny esetén az érintettek az átlagos rangot."""
+    return rankdata(-x)
+
+def srd(oszlop, ref):
+    return np.abs(rang(oszlop) - rang(ref)).sum()
+
+srd_max = n * n // 2 if n % 2 == 0 else (n * n - 1) // 2
+
+# Validálás: véletlen rangsorok SRD-eloszlása (CRRN)
+rng = np.random.default_rng(2026)
+r_ref = rang(ref)
+veletlen = np.array([np.abs(rng.permutation(n) + 1 - r_ref).sum()
+                     for _ in range(20000)])
+q5, q95 = np.percentile(veletlen, [5, 95])
+print(f"Véletlen rangsorok: 5%-os kvantilis {q5:.0f}, "
+      f"95%-os {q95:.0f}, SRD_max = {srd_max}")
+
+for j in range(m):
+    d = srd(pont[:, j], ref)
+    p = (veletlen <= d).mean()
+    rho = spearmanr(pont[:, j], ref)[0]
+    print(f"B{j+1}: SRD = {d:4.1f} ({100 * d / srd_max:3.0f}%), "
+          f"p = {p:.3f}, Spearman-rho = {rho:+.2f}")
+
+fig, ax = plt.subplots(figsize=(6, 3))
+ax.hist(100 * veletlen / srd_max, bins=30, color="lightsteelblue")
+for x in (q5, q95):
+    ax.axvline(100 * x / srd_max, ls="--", color="gray")
+for j in range(m):
+    x = 100 * srd(pont[:, j], ref) / srd_max
+    ax.axvline(x, color="C1" if x > 100 * q95 / srd_max else "C0")
+    ax.text(x + 1, ax.get_ylim()[1] * 0.9, f"B{j + 1}")
+ax.set_xlabel("SRD (%)"); ax.set_yticks([])
+plt.show()
+```
+
+A futás eredménye: a véletlen rangsorok 5%-os és 95%-os kvantilise 21 és 44; B3 SRD-je 2 (4%), B1-é 8 (16%), B2-é 10 (20%), B5-é 27 (54%, $p \approx 0{,}23$), B4-é 48 (96%).
+:::
+
 ## Ellentétek és kisebbségi szempontok dokumentálása {#sec-ellentetek}
 
 Egy csoportos döntés végén ritkán ért egyet mindenki. A jó döntési feljegyzés ezért nem csak a többségi javaslatot rögzíti, hanem a **megmaradó nézetkülönbségeket** is: ki, milyen szempont miatt és milyen feltevés mellett jutott más eredményre. A CASE02-ben például a feljegyzés így szólhat: „A pénzügy és a felhasználói oldal profilja A-t részesíti előnyben, főként a kisebb költség és a nagyobb hatótáv miatt. A javaslat (D) indoka a profilok közötti stabilitás: D mindhárom profilban az első kettő között van, legrosszabb értéke a legmagasabb. Ha a szervezet fenntarthatósági vállalásai megváltoznak, a döntést újra kell vizsgálni.”
@@ -126,6 +248,7 @@ A CASE03 nyolc projektjét két érintett eltérő súlyokkal rangsorolja. A pé
 - A profilok összevonhatók a súlyok, az ítéletek vagy a prioritások átlagolásával, vagy profilonkénti értékelés után egy döntési szabállyal (például maximin).
 - A rangsorváltási küszöbök az egyparaméteres stabilitás mértékei; a forgatókönyvek és a mintavétel a több súly egyidejű változását vizsgálja.
 - A rangelfogadottság a választott súlyeloszlás mellett mutatja a helyezések gyakoriságát; nem a helyesség valószínűsége, és a súlyeloszlás modellezési döntés.
+- A rangsoroló eljárások (pontozó, távolságalapú, páros összevetésen alapuló, pozíciós, valószínűségi) más-más feltevésre érzékenyek. Két rangsor hasonlósága rangkorrelációval, egy referenciától való távolsága a rangsorkülönbségek összegével (SRD) mérhető; az SRD-t a véletlen rangsorok eloszlásához (CRRN) kell viszonyítani, és a referencia megválasztását indokolni kell.
 - A megmaradó nézetkülönbségeket és kisebbségi szempontokat a döntési feljegyzésben dokumentálni kell.
 :::
 
@@ -135,6 +258,7 @@ A CASE03 nyolc projektjét két érintett eltérő súlyokkal rangsorolja. A pé
 3. Miért ad eltérő győztest a Borda- és a Condorcet-módszer a CASE02 három profiljára?
 4. Egy elemző szerint D 83%-os első helyi rangelfogadottsága azt jelenti, hogy D 83% eséllyel a helyes döntés. Mit vetnél ellen?
 5. Melyik jelöltet választaná a maximin szabály a három érintetti profil alapján, és miért?
+6. Négy objektum rangja a referencia szerint 1, 2, 3, 4, egy megoldás szerint 2, 1, 4, 3. Mennyi az SRD és a normált SRD? Miért nem érdemes ennyi objektumnál szignifikanciát vizsgálni?
 
 ::: {.megoldas}
 1. Négy jelöltnél az első 3, a második 2, a harmadik 1, a negyedik 0 pontot kap. D: $3+3+1 = 7$; A: $2+2+3 = 7$; C: $1+1+0 = 2$; B: $0+0+2 = 2$. D és A holtversenyben áll.
@@ -142,6 +266,7 @@ A CASE03 nyolc projektjét két érintett eltérő súlyokkal rangsorolja. A pé
 3. A Condorcet-módszer csak a páronkénti többséget nézi: A két profilban D előtt áll, ezért 2:1-re nyer. A Borda azt is figyelembe veszi, hogy A a fenntarthatósági profilban az utolsó, D viszont mindhárom profilban az első kettő között van, így D több pontot gyűjt.
 4. A rangelfogadottság a választott súlyeloszlás melletti gyakoriság, nem a helyesség valószínűsége; más súlyeloszlás más számot adna. A súlyeloszlás modellezési döntés, amelyet indokolni kell.
 5. D-t: a legrosszabb profilbeli értékek A 57,5, B 65,75, C 56,75, D 71,75, és ezek közül D-é a legnagyobb.
+6. $\mathrm{SRD} = 1+1+1+1 = 4$, $\mathrm{SRD}_{\max} = 4^2/2 = 8$, a normált érték 50%. Négy objektumnak csak 24 permutációja van, a véletlen eloszlás nagyon durva, így a teszt szinte semmit sem tud kimutatni; az SRD sok objektum összevetésére való.
 :::
 :::
 
@@ -150,8 +275,10 @@ A CASE03 nyolc projektjét két érintett eltérő súlyokkal rangsorolja. A pé
 - Lahdelma, R., Hokkanen, J., Salminen, P. (1998): SMAA – a mintavételes elfogadhatósági elemzés [@lahdelma1998].
 - Belton, V., Stewart, T. J. (2002), 6. és 8. fejezet – érzékenységvizsgálat és csoportos döntéstámogatás [@belton2002].
 - Saltelli, A. és mtsai (2008): *Global Sensitivity Analysis: The Primer* [@saltelli2008].
+- Héberger, K. (2010): Sum of ranking differences compares methods or models fairly; Héberger, K., Kollár-Hunek, K. (2011) – az SRD és a CRRN-validálás [@heberger2010; @heberger2011].
+- Ipkovich, Á., Héberger, K., Abonyi, J. (2021); Abonyi, J. és mtsai (2022); Ipkovich, Á. és mtsai (2024) – az SRD továbbfejlesztései a többkritériumos döntéstámogatásban [@ipkovich2021; @abonyi2022srd; @ipkovich2024].
 :::
 
 ::: {.labor}
-A Döntési műhely 12. műhelyében a stabilitási alkalmazással (H12) összevetheted a három érintetti profilt, kipróbálhatod a Borda- és a Condorcet-szabályt, és mintavételes rangelfogadottságot számolhatsz. Az E12 munkafüzet a profilokat és a rangsorváltási küszöböket, az N12 notebook a mintavételes vizsgálatot rögzített véletlenmaggal végzi; a mintavételi és az újranormalizálási szabályokat mindkettő kiírja.
+A Döntési műhely 12. műhelyében a stabilitási alkalmazással (H12) összevetheted a három érintetti profilt, kipróbálhatod a Borda- és a Condorcet-szabályt, és mintavételes rangelfogadottságot számolhatsz; a K25 nézetben bírálók vagy módszerek rangsorát vetheted össze SRD-vel. Az E12 munkafüzet a profilokat és a rangsorváltási küszöböket, az N12 notebook a mintavételes vizsgálatot rögzített véletlenmaggal végzi; a mintavételi és az újranormalizálási szabályokat mindkettő kiírja. A notebook a fejezet SRD-demóját is futtatja.
 :::

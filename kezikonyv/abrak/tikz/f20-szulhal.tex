@@ -1,0 +1,13 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{peabra}
+\begin{document}
+\begin{tikzpicture}[every node/.append style={font=\footnotesize}]
+  \foreach \i/\n in {0/0, 1/1, 2/2, 3/3} {\node[allapot] (s\i) at (2.6*\i,0) {\n};}
+  \node[font=\large] (s4) at (2.6*4,0) {$\cdots$};
+  \foreach \i/\j in {0/1, 1/2, 2/3, 3/4} {
+    \draw[atmenet, peKek] (s\i) to[bend left=32] node[above, text=peKek] {$\lambda$} (s\j);
+    \draw[atmenet, peKiemel] (s\j) to[bend left=32] node[below, text=peKiemel] {$\mu$} (s\i);}
+  \draw[pePiros, dashed, line width=0.8pt] (4.45,1.25) -- (4.45,-1.25) node[below, text=pePiros, align=center] {vágás: ugyanannyi átlépés\\jobbra, mint balra};
+  \node[felirat, anchor=north] at (5.2,-2.35) {Az állapot a rendszerben lévő ügyfelek száma: érkezéskor eggyel jobbra, távozáskor eggyel balra lép a lánc.\\Egyensúlyban minden vágáson át ugyanannyi átmenet történik: $\pi_n \lambda = \pi_{n+1}\mu$, ezért $\pi_n = (1-\rho)\rho^n$, ahol $\rho = \lambda/\mu$.};
+\end{tikzpicture}
+\end{document}

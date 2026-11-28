@@ -5,7 +5,9 @@ A műhely végére képes leszel
 
 - bináris portfólióválasztási feladatot felírni és teljes felsorolással megoldani;
 - a Pareto-frontot és a támogatott pontokat azonosítani;
-- a súlyozott összeg és az epszilon-korlát különbségét megmutatni.
+- a súlyozott összeg és az epszilon-korlát különbségét megmutatni;
+- lineáris programozási feladatot grafikusan megoldani és az árnyékárakat értelmezni;
+- hozzárendelési feladatot a magyar módszerrel megoldani.
 :::
 
 **Háttér:** [13. fejezet – Erőforrás-elosztás és többcélú optimalizálás](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/kezikonyv/fejezetek/13-portfolio.html). A műhely a fejezet kártyáihoz tartozó interaktív nézeteket, a munkafüzetet, a notebookot és a feladatokat fogja össze.
@@ -21,6 +23,8 @@ A műhely végére képes leszel
 [Az alkalmazás megnyitása külön lapon](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h13-portfolio.html). A nézetek közvetlenül is elérhetők:
 
 - [K11 – Csomagok és Pareto-front](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h13-portfolio.html#K11)
+- [K27 – Lineáris programozás grafikusan](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h13-portfolio.html#K27)
+- [K26 – A magyar módszer lépésenként](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h13-portfolio.html#K26)
 
 Minden nézet ugyanazt az ívet követi: előbb rögzíted a tippedet, aztán kísérletezel, végül egy mondatban leírod, melyik feltevésen múlik a következtetés. A bevitt adatok csak a saját böngésződben maradnak.
 
@@ -30,12 +34,14 @@ Minden nézet ugyanazt az ívet követi: előbb rögzíted a tippedet, aztán k�
 2. Kapcsold ki a függőségi és a kizárási szabályt: hány csomaggal több lesz megengedett, és változik-e az optimum?
 3. Keress olyan Pareto-pontot, amelyet a súlyozott összeg semmilyen súlynál nem talál meg, az epszilon-korlát viszont igen.
 4. Hasonlítsd össze a mohó (eredmény/költség arány szerinti) választást az optimummal.
-5. Az **E13** munkafüzetben és az **N13** notebookban sorold fel a 256 csomagot, és ellenőrizd a P2+P3+P4+P5 optimumot (33; 16).
+5. A **K27** nézetben keresd meg Nóra optimális termelési programját (20 kenyér, 60 csiga, 180 ezer Ft), és olvasd le az árnyékárakat. Mennyivel nő a nyereség, ha a munkaidő-korlát 80-ról 81-re nő?
+6. A **K26** nézetben futtasd lépésenként a magyar módszert Gergő csapatára. Mennyivel jobb az optimum (13 óra) a mohó hozzárendelésnél (19 óra)?
+7. Az **E13** munkafüzetben és az **N13** notebookban sorold fel a 256 csomagot, és ellenőrizd a P2+P3+P4+P5 optimumot (33; 16).
 
 ## Munkafüzet és notebook {.unnumbered}
 
 - **E13.xlsx** – [letöltés](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/munkafuzetek/E13.xlsx). Makró nélküli Excel-munkafüzet látható képletekkel; az *Ellenőrzés* lap a kézikönyv referenciaértékeivel veti össze az eredményt.
-- **N13.ipynb** – [megnyitás Google Colabban](https://colab.research.google.com/github/ComplexSystemsIntelligence/modellalapu-donteshozas/blob/main/gyakorlat/notebookok/N13.ipynb). A notebook a tárolóból tölti be az adatokat, és az utolsó cellája ellenőrzi a kézikönyv számait.
+- **N13.ipynb** – [megnyitás Google Colabban](https://colab.research.google.com/github/ComplexSystemsIntelligence/modellalapu-donteshozas/blob/main/gyakorlat/notebookok/N13.ipynb). A notebook a kézikönyv számait reprodukálja és ellenőrzi; a végén a fejezet Python-demói következnek, változtatás nélkül.
 
 ## Mintapromptok {.unnumbered}
 
@@ -55,15 +61,21 @@ A Pareto-front pontjai: [lista]. Magyarázd el egy pénzügyi döntéshozónak, 
 - A megengedett csomagok száma és az optimum ellenőrzött.
 - A front támogatott és nem támogatott pontjai megkülönböztetettek.
 - A mohó megoldás eltérése az optimumtól ki van mutatva.
+- Az LP célfüggvénye és korlátai helyesen felírtak, és az optimum a megengedett tartomány egy csúcspontjában van.
+- A hozzárendelés összköltsége ellenőrzött, a mohó megoldás eltérése kimutatott.
 
 ::: {.onell}
 1. Miért nem találja meg a súlyozott összeg a nem támogatott Pareto-pontokat?
 2. Mi a mohó heurisztika gyengesége?
 3. Mit fejez ki egy függőségi korlát (x₄ ≤ x₂)?
+4. Mit mutat egy korlát árnyékára?
+5. Miért marad el a mohó hozzárendelés az optimumtól?
 
 ::: {.megoldas}
 1. Mert a súlyozott összeg optimuma mindig a front konvex burkán van; a burkon belül fekvő hatékony pontokat semmilyen súly nem hozza ki.
 2. Az arány szerinti sorrend nem veszi figyelembe a keret kitöltését és a függőségeket, ezért elmaradhat az optimumtól.
 3. Hogy a P4 csak akkor választható, ha a P2-t is választjuk.
+4. Mennyivel javulna az optimális célfüggvényérték, ha a korlát jobb oldala egységnyivel nőne; a nem szoros korlát árnyékára nulla.
+5. Mert minden lépésben a pillanatnyilag legolcsóbb párt választja, és ezzel összességében jobb párosításokat zárhat ki; a magyar módszer a teljes költséget optimalizálja.
 :::
 :::

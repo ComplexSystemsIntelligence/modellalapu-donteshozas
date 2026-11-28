@@ -31,7 +31,7 @@ for n, fajl, app, e, nb, cim in MUHELYEK:
     if e or nb:
         L.append("## Munkafüzet és notebook {.unnumbered}\n")
         if e: L.append(f"- **{munkafuzet(n)}** – [letöltés]({WEB}/gyakorlat/munkafuzetek/{munkafuzet(n)}). Makró nélküli Excel-munkafüzet látható képletekkel; az *Ellenőrzés* lap a kézikönyv referenciaértékeivel veti össze az eredményt.")
-        if nb: L.append(f"- **{notebook(n)}** – [megnyitás Google Colabban]({colab(n)}). A notebook a tárolóból tölti be az adatokat, és az utolsó cellája ellenőrzi a kézikönyv számait.")
+        if nb: L.append(f"- **{notebook(n)}** – [megnyitás Google Colabban]({colab(n)}). A notebook a kézikönyv számait reprodukálja és ellenőrzi; a végén a fejezet Python-demói következnek, változtatás nélkül.")
         L.append("")
     L.append("## Mintapromptok {.unnumbered}\n")
     L.append("A mintapromptok általános nyelvi modellekkel használhatók. A válasz számait mindig vesd össze az alkalmazás, a munkafüzet vagy a notebook eredményével, és a ténybeli állításokat kösd forráshoz (lásd a kézikönyv 27. fejezetét).\n")
