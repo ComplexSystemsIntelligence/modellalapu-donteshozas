@@ -1,0 +1,117 @@
+# 17. Mély bizonytalanság, ritka esemény és robusztus döntés
+
+@ sec-kockazat-vs-melybiz
+E: Mi a különbség a kockázat és a mély bizonytalanság között?
++ kockázatnál a kimenetelek és valószínűségeik ismertek vagy jól becsülhetők; mély bizonytalanságnál a valószínűségek, sőt a hihető jövőképek köre is vitatott
+- kockázatnál nagy a tét, mély bizonytalanságnál kicsi
+- a kettő ugyanaz, csak más szakterület nevezi másként
+- mély bizonytalanságnál nincs döntési helyzet
+= A döntéstámogatásban a különbség fokozatos.
+
+E: Mi a döntéstámogatás célja mély bizonytalanságnál?
++ olyan döntést keresni, amely sok hihető jövőben elfogadhatóan teljesít (robusztus), és módosítható, ha a helyzet változik (adaptív)
+- a várható érték maximalizálása egy becsült eloszlás alapján
+- a legvalószínűbb forgatókönyv optimuma
+- a döntés elhalasztása, amíg a bizonytalanság megszűnik
+= A cél megváltozik: nem a várható értéket maximalizáljuk.
+
+@ sec-forgatokonyv
+E: Mi a forgatókönyv?
++ hihető, belsőleg következetes jövőkép, egy „mi lenne, ha” kérdés kidolgozása, nem előrejelzés
+- a legvalószínűbb jövő előrejelzése
+- a döntéshozó kívánt jövőképe
+- egy véletlenszerű szimulációs minta
+= A stresszteszt a javaslatot kedvezőtlen, de hihető forgatókönyvekkel terheli meg.
+
+E: Mit tárhat fel a stresszteszt a jelöltek sérülékenységén túl?
++ a modell rejtett, eddig nem vitatott feltevéseit (például hogy a hatótáv nem függ a töltőhálózattól)
+- a súlyok helyes értékét
+- a jelöltek pontos valószínűségét
+- semmit, csak a jelöltekről szól
+= Az eredmény nem csak a jelöltekről, hanem a modellről is szól.
+
+I+: A CASE02 stressztesztjében D a bázisban és három forgatókönyvben az első, A az energiaár-ugrás és az infrastruktúra-kiesés forgatókönyvében.
+= Öt forgatókönyvből D háromban nyer.
+
+@ sec-maximin
+E: Mit választ a maximin szabály (Wald, 1950)?
++ azt a jelöltet, amelynek a legrosszabb forgatókönyvbeli értéke a legjobb
+- azt, amelynek a legjobb forgatókönyvbeli értéke a legjobb
+- azt, amelynek az átlagos értéke a legjobb
+- azt, amelyik a legtöbb forgatókönyvben nyer
+= A CASE02-ben a legrosszabb értékek: A 65,6, B 62,3, C 52,0, D 63,1; a maximin-választás A.
+
+S: Egy forgatókönyvben az értékek: A 60, B 66, C 55, D 64. Mekkora C megbánása?
+> 11 ± 0
+= A megbánás r = max V − V(C) = 66 − 55 = 11; A-é 6, B-é 0, D-é 2.
+
+E: Mit választ a minimax megbánás szabálya (Savage, 1951)?
++ azt a jelöltet, amelynek a legnagyobb (forgatókönyvenkénti) megbánása a legkisebb
+- azt, amelynek a megbánása átlagosan a legnagyobb
+- azt, amelyiknél soha nincs megbánás
+- a legrosszabb esetben legjobb értékű jelöltet
+= A CASE02-ben a legnagyobb megbánások: A 4,3, B 5,5, C 17,5, D 6,4; a választás A.
+
+E: Miért választhatja a maximin és a minimax megbánás A-t, holott D a bázisban és három forgatókönyvben a legjobb?
++ mert D egy kedvezőtlen forgatókönyvben (infrastruktúra-kiesés) sokkal rosszabbul teljesít; a robusztus szabályok a legrosszabb esetet vagy a legnagyobb megbánást nézik
+- mert A minden forgatókönyvben a legjobb
+- mert a robusztus szabályok mindig a legolcsóbb jelöltet választják
+- mert D adatai hiányosak
+= Ez fontos eredmény, amely a döntési javaslatban is megjelenik.
+
+E: Miért kell a jelentésben megnevezni a robusztusság definícióját?
++ mert a robusztusság mindig egy választott szabályhoz kötött (maximin, minimax megbánás, küszöbteljesítés a forgatókönyvek adott hányadában), és más szabály más eredményt adhat
+- mert a robusztusság egyértelmű fogalom
+- mert jogszabály írja elő
+- mert csak egy definíció létezik
+= Marchau és mtsai (2019).
+
+@ sec-fekete-hattyu
+E: Mit nevez Taleb fekete hattyúnak?
++ ritka, nagy hatású eseményt, amely a korábbi tapasztalatok alapján váratlan, utólag mégis magyarázhatónak tűnik
+- minden negatív kimenetelt
+- egy gyakori, de kis hatású eseményt
+- egy jól becsülhető valószínűségű kockázatot
+= Az elnevezés arra utal, hogy Európában sokáig minden ismert hattyú fehér volt.
+
+E: Mi a helyes eljárás egy ismeretlen valószínűségű szélsőséges eseménnyel?
++ valószínűség nélkül, stressztesztként kezelni, és megvizsgálni a sérülékenységünket: mit tennénk, ha bekövetkezne
+- önkényesen „egy a tízezerhez” valószínűséget adni neki, hogy beférjen a várható értékes számításba
+- figyelmen kívül hagyni, mert ritka
+- a legrosszabb esetet biztosra venni
+= Az alap nélküli pontos szám önkényes feltevést rejt el, és hamis biztonságot ad.
+
+@ sec-svajci-sajt
+E: Mit ír le James Reason svájcisajt-modellje?
++ a balesetet védelmi rétegek sorozataként: baj akkor történik, ha a rétegek „lyukai” egy vonalba esnek
+- a sajtgyártás minőségbiztosítását
+- egy véletlen bolyongást
+- a döntéshozók kognitív torzításait
+= Reason (1990).
+
+S: Négy független védelmi réteg egyenként 10% eséllyel hibázik. Mekkora az esélye, hogy mind a négy egyszerre hibázik?
+> 0,0001 ± 0,00001
+= 0,1⁴ = 0,0001. Ha egy közös ok több réteget egyszerre gyengít, a független számítás nagyságrendekkel alábecsüli a kockázatot.
+
+E: Mi a CASE02 tartaléktervének gyenge pontja, és mi a robusztusabb megoldás?
++ az elektromos jármű töltése és a tartalék jármű töltése egyaránt az áramellátástól függ; robusztusabb egy más gyenge pontú tartalék, például egy hibrid bérelt jármű
+- a tartalék túl drága; olcsóbbat kell választani
+- nincs gyenge pontja
+- a tartalék túl lassú; gyorsabbat kell választani
+= A tartaléknak más gyenge pontja kell legyen, mint az elsődleges megoldásnak.
+
+@ sec-adaptiv
+T: Mit tartalmaz egy adaptív döntési terv?
++ kezdő döntést
++ figyelendő jelzőszámokat
++ felülvizsgálati küszöböket
++ előre kidolgozott alternatív utat
+- végleges, módosíthatatlan választást
+= Haasnoot és mtsai (2013); a terv kihasználja a legvalószínűbb jövő előnyeit, és véd a kedvezőtlen jövőkkel szemben.
+
+E: Mi a felülvizsgálati küszöb szerepe?
++ előre rögzíti, milyen megfigyelhető változás esetén kell a kezdő döntést felülvizsgálni és az alternatív utat elindítani
+- meghatározza a döntés költségkeretét
+- a súlyok alsó határa
+- a jelzőszámok átlaga
+= Így a döntés alkalmazkodik, és nem kell utólagos indoklást gyártani; a víztartály-példában a második bővítés indul, ha a szint két egymást követő nyáron 20% alá esik.

@@ -1,0 +1,132 @@
+# 9. AHP: páronkénti összehasonlítás
+
+@ sec-ahp-hierarchia
+E: Milyen szintekből áll az AHP-hierarchia?
++ fő cél, célcsoportok, kritériumok, a legalsó szinten az alternatívák
+- alternatívák, kockázatok, költségek, hasznok
+- döntéshozók, érintettek, szakértők, elemzők
+- tények, feltevések, ítéletek, döntések
+= Lényegében a célfa, kiegészítve az alternatívák szintjével.
+
+E: Mi a baj a „mennyivel fontosabb a gazdaságosság a környezeti hatásnál?” kérdéssel?
++ nem mondja meg, mekkora gazdaságossági és környezeti különbségről van szó, így ugyanabba a csapdába esik, mint a tartomány nélküli fontossági kérdés
+- túl hosszú, ezért a válaszadók nem értik
+- csak két elemet hasonlít össze, pedig hármat kellene
+- a környezeti hatást nem lehet számszerűsíteni
+= A jó kérdés megnevezi az összehasonlított különbségeket, különben az ítélet jelentése bizonytalan.
+
+@ sec-ahp-matrix
+S: Hány független páros ítéletet kell megadni egy 6 × 6-os páros összehasonlítási mátrixhoz?
+> 15 ± 0 ítéletet
+= n(n − 1)/2 = 6 · 5 / 2 = 15; a többi elem a reciprok tulajdonságból és az átló egyeseiből következik.
+
+E: Mit jelent, hogy a páros összehasonlítási mátrix pozitív reciprok?
++ minden eleme pozitív, a_ji = 1/a_ij, és az átlón 1 áll
+- minden sorának összege 1
+- szimmetrikus: a_ji = a_ij
+- minden eleme 1 és 9 közötti egész szám
+= Ezért elég a főátló feletti elemeket megadni.
+
+S: Egy mátrixban a₁₂ = 2 és a₂₃ = 3. Mekkora a₁₃ tenné a mátrixot konzisztenssé?
+> 6 ± 0
+= Konzisztencia: a₁₃ = a₁₂ · a₂₃ = 2 · 3 = 6. Ha a megadott érték 5, a mátrix nem konzisztens.
+
+E: Mit jelent Saaty skáláján az 5-ös ítélet?
++ az egyik elem erősen fontosabb a másiknál
+- a két elem azonos fontosságú
+- az egyik elem valamivel fontosabb
+- az egyik elem abszolút mértékben fontosabb
+= 1: azonos, 3: valamivel, 5: erősen, 7: nagyon erősen, 9: abszolút; a páros számok köztes fokozatok.
+
+S: Az A = (1, 2, 4; 1/2, 1, 2; 1/4, 1/2, 1) konzisztens mátrix prioritásvektorának első eleme (három tizedesre)?
+> 0,571 ± 0,002
+= Konzisztens mátrixnál bármely oszlop normálva adja a prioritásokat: (1; 1/2; 1/4) → (4/7; 2/7; 1/7) ≈ (0,571; 0,286; 0,143).
+
+@ sec-ahp-sajatvektor
+E: Mi biztosítja, hogy egy pozitív páros összehasonlítási mátrixnak van egyértelmű, pozitív prioritásvektora?
++ a Perron–Frobenius-tétel: pozitív mátrixnak van egyértelmű legnagyobb pozitív sajátértéke és pozitív sajátvektora
+- a Bayes-tétel
+- a központi határeloszlás-tétel
+- a Neumann–Morgenstern-tétel
+= A prioritásokat a fő jobb sajátvektor adja: A w = λ_max w, a komponensek összege 1.
+
+I+: Konzisztens n × n-es mátrix legnagyobb sajátértéke pontosan n.
+= Ezért mérhető a konzisztenciától való eltérés λ_max − n nagyságával.
+
+@ sec-ahp-konzisztencia
+S: Egy 4 × 4-es mátrix legnagyobb sajátértéke 4,24. Mekkora a konzisztenciaindex (CI)?
+> 0,08 ± 0,002
+= CI = (λ_max − n)/(n − 1) = (4,24 − 4)/3 = 0,08.
+
+S: Az előző mátrixra (CI = 0,08, n = 4) mekkora a konzisztenciaarány Saaty RI-táblázatával (RI₄ = 0,90)? (három tizedesre)
+> 0,089 ± 0,002
+= CR = CI / RI₄ = 0,08 / 0,90 ≈ 0,089, a 0,10-es gyakorlati határ alatt.
+
+E: Mit mutat a körbe futó ítéletsor (a gazdaságosság háromszor fontosabb a környezetnél, a környezet háromszor a használhatóságnál, a használhatóság kétszer a gazdaságosságnál)?
++ erős ellentmondást: CR ≈ 0,86, messze a 0,10-es jelzőszám fölött
+- tökéletes konzisztenciát
+- hogy a három elem egyformán fontos
+- hogy a mátrix nem reciprok
+= λ_max = 4,002, CI = 0,501, CR = 0,501 / 0,58 ≈ 0,864. A CR jelzi az ellentmondást, de nem mondja meg, melyik ítéletet kell módosítani.
+
+E: Egy elemző szerint a CR = 0,03 bizonyítja, hogy a csoport súlyai helyesek. Mi a helyes ellenvetés?
++ a CR csak az ítéletek belső következetességét méri, a helyességüket nem: következetesen téves ítéletsor is lehet konzisztens
+- a 0,03 túl alacsony, ezért gyanús
+- a CR csak 3 × 3-as mátrixnál értelmes
+- a CR-nek pontosan 0-nak kell lennie
+= Az átváltásokat külön ellenőrizni kell a döntéshozóval; a magas CR viszont beszélgetésre hív.
+
+I+: A konzisztenciaarány számításához használt véletlenindex-táblázatot meg kell nevezni.
+= Az RI-értékek a szimuláció módjától függően kissé eltérnek; a 0,10-es határ gyakorlati jelzőszám.
+
+@ sec-ahp-geom
+E: Hogyan számolja a prioritásokat a geometriai átlagos eljárás?
++ minden sor elemeit összeszorozzuk, n-edik gyököt vonunk, majd a kapott értékeket egy összegre normáljuk
+- minden oszlop elemeit összeadjuk és normáljuk
+- a mátrix átlójának elemeit normáljuk
+- az ítéletek számtani átlagát vesszük
+= Crawford és Williams (1985) eljárása; egyszerűbb, mint a sajátvektor.
+
+I+: 3 × 3-as mátrixnál a geometriai átlagos eljárás és a sajátvektoros eljárás mindig ugyanazt a prioritásvektort adja, még inkonzisztens mátrixnál is.
+= Nagyobb inkonzisztens mátrixnál a kettő általában kissé eltér; konzisztens mátrixnál mindig egyezik.
+
+@ sec-ahp-vs-mavt
+E: Mi a különbség a teljes AHP és az AHP-val súlyozott értékmodell között?
++ a teljes AHP az alternatívákat is páronként hasonlítja össze; a súlyozott értékmodell csak a kritériumsúlyokat határozza meg így, az alternatívákat rögzített horgonyú értékfüggvényekkel értékeli
+- a teljes AHP nem használ hierarchiát
+- az AHP-val súlyozott értékmodell nem számol konzisztenciát
+- a kettő ugyanaz, csak más néven
+= Fontos megnevezni, melyiket használjuk.
+
+E: Melyik eljárásban fordulhat elő rangsorfordulás (rank reversal), és mi az oka?
++ a teljes AHP-ban, mert az alternatívák prioritásait normáljuk, így egy új alternatíva megváltoztathatja a meglévők sorrendjét
+- az AHP-val súlyozott értékmodellben, mert a horgonyok rögzítettek
+- mindkettőben, a konzisztenciaarány miatt
+- egyikben sem
+= Belton és Gear (1983) mutatott rá elsőként; rögzített horgonyokkal az alternatívák értékei nem függnek egymástól.
+
+S: A CASE02-ben a használhatóság célcsoport súlya 0,429, és ezen belül a hatótáv kétszer olyan fontos, mint a szervizpont, illetve a komfort. Mekkora a hatótáv globális súlya? (három tizedesre)
+> 0,214 ± 0,002
+= A helyi prioritások (2; 1; 1)/4 = (0,5; 0,25; 0,25); globális súly 0,429 · 0,5 ≈ 0,214.
+
+E: Mi történik a CASE02 rangsorával az AHP-ból kapott súlyokkal?
++ A kerül az élre, alig megelőzve D-t (73,39 és 73,04 pont)
+- D marad az élen nagy előnnyel
+- C kerül az élre
+- a rangsor nem változik
+= Az ok: a páros ítéletek a hatótávnak a bázisnál nagyobb súlyt adnak (0,1855 fölötti hatótávsúlynál A kerül előre), és az AHP-kérdések nem hivatkoztak a tartományokra.
+
+@ sec-ahp-csoport
+P: Párosítsd a csoportos összesítés módját a leírásával!
+~ AIJ :: az ítéletek elemenkénti geometriai átlagából egyetlen mátrixot képezünk
+~ AIP :: a résztvevők külön számított prioritásvektorait átlagoljuk
+~ körbe futó ítéletek :: magas konzisztenciaarány jelzi
+~ konzisztens mátrix :: minden ítélet következik a többiből
+= Forman és Peniwati (1998) szerint az összesítés módját mindig meg kell nevezni.
+
+E: Miért geometriai (és nem számtani) átlaggal összesítjük az egyéni ítéleteket az AIJ-ban?
++ mert a geometriai átlag megőrzi a reciprok tulajdonságot: az átlagolt mátrix is pozitív reciprok marad
+- mert a geometriai átlag mindig nagyobb
+- mert így a konzisztenciaarány nulla lesz
+- mert a számtani átlag nem értelmezhető pozitív számokra
+= A 3 és az 1/3 számtani átlaga 1,67, reciprokaiké is 1,67 — ez ellentmondás; a geometriai átlag mindkét irányban 1.

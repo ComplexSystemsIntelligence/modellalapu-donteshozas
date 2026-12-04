@@ -1,0 +1,169 @@
+# 7. Kritériumok, mérési skálák és kizáró feltételek
+
+@ sec-kriteriumszotar
+E: Mit rögzít a kritériumszótár egy kritériumnál a definíción kívül?
++ az irányt, a mértékegységet, a tartományt és a horgonyokat, az adatforrást és a felelőst
+- csak a kritérium súlyát és a jelöltek rangsorát
+- a döntéshozó végső választását és annak indoklását
+- a jelöltek nyers adatait és azok átlagát
+= A kritériumszótár minden kritériumnál rögzíti a definíciót, az irányt, a mértékegységet, a tartományt és a horgonyokat, az adatforrást és a felelőst; így mindenki ugyanazt érti a kritériumon.
+
+E: A CASE02-ben az ötéves költség (C1) horgonyai 8 és 18 millió Ft. Mit fejeznek ki ezek?
++ egy előre rögzített, reálisnak tartott tartományt, amely nem az aktuális jelöltekből adódik
+- a jelöltek közül a legolcsóbb és a legdrágább ajánlat értékét
+- a költségkritérium súlyát a többi kritériumhoz képest
+- a kötelező korlát alsó és felső határát
+= A horgonyok nem a jelöltek minimuma és maximuma, hanem egy előre rögzített tartomány; így egy új jelölt felvétele nem rendezi át a skálát.
+
+@ sec-skalak
+P: Párosítsd a mérési skálákat a rajtuk értelmes műveletekkel!
+~ névleges skála :: csak az egyezés vagy az eltérés
+~ ordinális skála :: a sorrend, de a különbségek nagysága nem
+~ intervallumskála :: a különbségek, de az arányok nem
+~ arányskála :: a különbségek és az arányok is
+= A skála típusa szabja meg a megengedett műveleteket; a súlyozott összegzéshez legalább intervallumskálán mért, közös skálára transzformált értékek kellenek.
+
+I-: Az 1–5-ös osztályzatokat gondolkodás nélkül átlagolhatjuk és súlyozva összeadhatjuk, hiszen számok.
+= Az osztályzatok ordinális skálán állnak, így az eredmény attól függ, milyen számokat rendeltünk a fokozatokhoz. Pontozás előtt a fokozatokat megfigyelhető leírással le kell horgonyozni.
+
+E: Melyik CASE02-kritérium költségjellegű, vagyis melyiknél jobb a kisebb érték?
++ a kibocsátás (g CO₂e/km)
+- a hatótáv (km)
+- a szervizpontok száma
+- a komfortpontszám
+= A költségjellegű kritériumnál a kisebb érték a jobb (költség, kibocsátás, kiesés); a hatótáv és a szervizpontok száma haszonjellegű.
+
+E: Mit jelent, hogy egy kritérium célértékjellegű?
++ egy adott értékhez közeli eredmény a legjobb, attól mindkét irányban romlik az értékelés
+- minél nagyobb az érték, annál jobb
+- minél kisebb az érték, annál jobb
+- a kritérium csak kötelező korlátként használható
+= A célértékes kritériumnál a legjobb érték a tartomány belsejében van, ezért az értékfüggvénye nem monoton.
+
+@ sec-kotelezo-korlat
+E: Miért nem elég a hatótávot egy nagy súlyú kritériumként kezelni, ha a heti hosszú út 240 km?
++ mert a súlyozott összegzés kompenzáló, így elég nagy előny máshol ellensúlyozhatná a feladatra alkalmatlan hatótávot
+- mert a hatótáv ordinális skálán mérhető
+- mert a súlyok összege nem lehet nagyobb egynél
+- mert a hatótáv adatai mindig hiányosak
+= A kötelező korlát nem kompenzálható: a határ alatt semmilyen más előny nem számít. Egy akármilyen nagy súlyú kritérium kompenzálható, így egy olcsó, de a feladatot nem teljesítő jelölt is nyerhetne.
+
+E: Hol a helye a kötelező korlátnak az értékelés folyamatában?
++ a pontozás előtt: a kizárt jelölt nem kap rangsorpozíciót, a kizárás oka a naplóba kerül
+- a súlyozás után, a végső rangsor ellenőrzésekor
+- az érzékenységvizsgálatban, választható lépésként
+- csak akkor, ha két jelölt holtversenyben van
+= Az előszűrés a pontozás előtt történik; a lehetőségkészlet naplója rögzíti a kizárás okát, és azt is, milyen változás esetén kell a jelöltet újra vizsgálni.
+
+T: Melyik három tulajdonság jellemzi a jó kötelező korlátot?
++ indokolt: valódi követelmény áll mögötte
++ mérhető: egyértelműen eldönthető, ki felel meg neki
++ minimális: nem szűr a szükségesnél többet
+- kompenzálható: más előny ellensúlyozhatja
+- a jelöltek átlagához igazított
+= Minden korlát erős értékítélet, ezért indokoltnak, mérhetőnek és minimálisnak kell lennie.
+
+E: A CASE02-ben az E jelölt a legolcsóbb és a legtisztább, de a hatótávja 180 km. Mi történik vele?
++ a 250 km-es kötelező korlát miatt az előszűrés kizárja, és ennek oka a naplóba kerül
+- mivel a legolcsóbb, a rangsorban biztosan első lesz
+- a hatótáv súlyának növelésével rangsoroljuk a többiek közé
+- hiányzó adatként külön státuszt kap
+= A kötelező korlát nem kompenzálható: az E jelölt a pontozás előtt kiesik, akármilyen jó más szempontból.
+
+@ sec-redundancia-kettos
+E: Mikor beszélünk kettős beszámításról?
++ ha ugyanaz a következmény két kritériumban is megjelenik, például a fogyasztás pénzügyi hatása a költségben és külön kritériumként is
+- ha két kritérium mértékegysége azonos
+- ha két döntéshozó ugyanazt a súlyt adja egy kritériumnak
+- ha egy jelölt két kritériumban is a legjobb
+= Az energiafogyasztás pénzügyi hatása az ötéves költségben már szerepel, külön kritériumként kétszer kerülne a pontszámba. A környezeti hatás más érték, az önálló kritérium lehet.
+
+I+: A redundancia nem feltétlenül hiba, de megnöveli a mögöttes tulajdonság tényleges súlyát.
+= Ha két kritérium ugyanannak a tulajdonságnak a két megnyilvánulása (például motorteljesítmény és gyorsulás), az a tulajdonság kétszer kap súlyt.
+
+E: Mit feltételez az additív értékelés a preferenciális függetlenségről?
++ hogy egy kritérium értékelése nem függ attól, milyen szinten áll a többi kritérium
+- hogy a kritériumok értékei statisztikailag függetlenek
+- hogy minden kritérium súlya egyenlő
+- hogy a kritériumok mértékegysége azonos
+= Az additív modell csak akkor érvényes, ha az egyik kritériumon belüli preferencia nem függ a többi kritérium szintjétől; ez finomabb feltétel a redundancia hiányánál.
+
+@ sec-ertekelesi-tablazat
+E: Mikor dominálja az a alternatíva a b alternatívát?
++ ha minden kritérium szerint legalább olyan jó, és legalább egy szerint szigorúan jobb
+- ha a súlyozott összpontszáma nagyobb
+- ha a kritériumok többségében jobb
+- ha a legfontosabb kritériumban jobb
+= Ez a dominancia definíciója. A dominált alternatíva bármely nemnegatív súlyozás mellett legfeljebb holtversenyben lehet első, ezért a rangsorolás előtt kizárható.
+
+E: Új jelölt, F: költség 11, kibocsátás 80, hatótáv 440, kiesés 4, szervizpont 8, komfort 75. A D jelölt értékei: 11; 70; 450; 3; 9; 80. Mi igaz?
++ D dominálja F-et
+- F dominálja D-t
+- egyik sem dominálja a másikat
+- súlyok nélkül nem dönthető el
+= D költsége azonos, minden más kritériumban (kibocsátás, hatótáv, kiesés, szervizpont, komfort) jobb, így D dominálja F-et.
+
+I-: A CASE02 négy jelöltje között van dominált jelölt, ezért a rangsorolás előtt legalább egy kizárható.
+= A CASE02 négy jelöltje között nincs dominancia: mindegyik jobb a másiknál legalább egy kritériumban, így a végső sorrendet a preferenciák, vagyis a súlyok és az értékfüggvények döntik el.
+
+E: Egy táblázatkezelő a hiányzó kiesési adatot nullának veszi. Mi a következmény?
++ a jelölt a legjobb értéket (0 nap kiesés) kapja, ami indokolatlan előnyhöz juttatja
+- a jelölt automatikusan kiesik az értékelésből
+- semmi, mert a nulla semleges érték
+- a kiesés kritérium súlya nullára csökken
+= A hiányzó adat külön státusz, nem nulla: kiesésnél a nulla a legjobb, hatótávnál a legrosszabb értéket jelentené. Jelölni, pótolni vagy érzékenységvizsgálattal kell kezelni.
+
+E: Miért félrevezető a dominanciát csak két kritérium (például költség és kiesés) alapján vizsgálni?
++ mert a többi kritériumban a „dominált” jelölt jobb lehet, így a teljes kritériumkészleten nem dominált
+- mert két kritériumnál a dominancia nem értelmezhető
+- mert a dominancia csak arányskálán értelmes
+- mert két kritériumnál minden jelölt dominált
+= A két kiválasztott dimenzióban egy jelölt a dominált területre eshet, mégsem dominált, ha a többi kritériumban jobb. A dominanciát a teljes kritériumkészleten kell vizsgálni.
+
+@ sec-pareto-hatekonysag
+E: Mi a Pareto-front?
++ a nem dominált alternatívák képe a kritériumok terében
+- a legnagyobb súlyozott összpontszámú alternatíva
+- a kritériumonként legjobb értékekből álló pont
+- a dominált alternatívák halmaza
+= A Pareto-hatékony alternatívák képe a kritériumtérben a Pareto-front; a kritériumonként legjobb értékekből álló pont az ideálpont.
+
+I-: Az ideálpont, amely minden kritériumban a legjobb elérhető értéket egyesíti, rendszerint megvalósítható.
+= Az ideálpont általában nem valósítható meg, mert a kritériumok ütköznek; ezért van szükség a fronton belüli mérlegelésre.
+
+S: Nóra tizenegy weboldal-ajánlata közül négy dominált. Hány ajánlat alkotja a háromdimenziós Pareto-frontot?
+> 7 ± 0 ajánlat
+= A páronkénti összevetés négy dominált ajánlatot talál (D, F, G, I); a maradék hét (A, B, C, E, H, J, K) alkotja a frontot.
+
+S: A fronton C-ből A-ba lépve 70 ezer forintért 15 minőségpontot nyerünk. Hány ezer forintba kerül egy minőségpont? (Egy tizedesre kerekítve.)
+> 4,7 ± 0,1 ezer Ft/pont
+= 70 / 15 ≈ 4,7 ezer forint pontonként; ez a fronton belüli cserearány.
+
+E: Mit jelent, hogy „az innováció a frontot tolja el”?
++ egy új megoldás olyan ajánlatot hoz, amely a korábbi front pontjait dominálja, így a front az ideálpont felé mozdul
+- a fronton belül olcsóbb ajánlatot választunk
+- a dominált ajánlatokat töröljük a táblázatból
+- a kritériumok súlyait változtatjuk meg
+= A fronton belüli választás mindig lemondással jár; valódi előrelépés az, ha új módszer vagy technológia magát a frontot mozdítja el.
+
+E: Mi a csalihatás (decoy effect)?
++ egy dominált „csali” ajánlat jelenléte a domináló ajánlat felé tolja a választást
+- a legolcsóbb ajánlat mindig vonzóbb a drágábbnál
+- a döntéshozó a legutoljára látott ajánlatot választja
+- a sok ajánlat miatt a döntéshozó egyiket sem választja
+= Huber és munkatársai (1982) kísérletei szerint a dominált csali növeli a domináló ajánlat választásának arányát; ezért érdemes a Pareto-szűrést a döntés elején, írásban elvégezni.
+
+@ sec-szubjektiv-tengelyek
+E: Mi a zenei mátrix (két szubjektív tengely) fő módszertani tanulsága?
++ egy szubjektív tengelyen az elhelyezés mögött eltérő definíciók húzódhatnak meg
+- a zenei ízlés két tengelyen pontosan mérhető
+- szubjektív szempontokat nem lehet modellezni
+- a két tengely mindig független egymástól
+= A keret szemléltető pozicionálás, nem mérőeszköz; pontos tengelydefiníció nélkül az elhelyezések nem vethetők össze.
+
+E: Mi a helyes teendő, ha egy táblázatban millió forintot, kilométert és 1–5-ös osztályzatot kellene összegezni?
++ előbb minden kritériumot közös, értelmezett skálára kell transzformálni, és ezt az értékítéletet dokumentálni
+- elég a nyers számokat összeadni, ha a súlyok összege egy
+- a legnagyobb számokat tartalmazó oszlopot el kell hagyni
+- minden értéket ezer forintra kell átváltani
+= A nyers összeg a mértékegységtől függ, ezért értelmetlen; a közös skálára transzformálás maga is értékítélet, erről szól a 8. fejezet.

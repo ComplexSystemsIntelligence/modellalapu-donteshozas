@@ -1,0 +1,123 @@
+# 20. Állapotváltások és szekvenciális döntések
+
+@ sec-markov-feltetel
+E: Mit mond ki a Markov-feltevés?
++ a következő állapot valószínűsége csak a jelenlegi állapottól függ, attól nem, hogyan jutott ide a rendszer
+- a rendszer minden állapota egyformán valószínű
+- az átmeneti valószínűségek időben változnak
+- a rendszer mindig visszatér a kezdőállapotba
+= P(Xₜ₊₁ = j | Xₜ = i, Xₜ₋₁, …) = pᵢⱼ.
+
+E: Miért lehet a CASE02 háromállapotú járműmodelljének Markov-feltevése egyszerűsítés?
++ mert a meghibásodás esélye valószínűleg függ a jármű életkorától és a korábbi javítások számától, amit a modell elhanyagol
+- mert három állapot túl sok
+- mert a cserére váró állapot nem létezik
+- mert a valószínűségek összege nem 1
+= A Markov-feltevést mindig meg kell vizsgálni.
+
+@ sec-atmeneti-matrix
+E: Mi igaz egy átmeneti mátrix minden sorára?
++ az elemek összege 1, mert a rendszernek valahová el kell jutnia
+- az elemek összege 0
+- a főátló eleme mindig a legnagyobb
+- a sor elemei egyenlők
+= pᵢⱼ annak esélye, hogy az i állapotból egy lépésben a j állapotba jut.
+
+S: Egy működő jármű a következő hónapban 0,85 eséllyel működik, 0,12 eséllyel javításra kerül; a javítás alatti 0,60 eséllyel tér vissza a működéshez. Mekkora a valószínűsége, hogy egy ma működő jármű két hónap múlva működik? (négy tizedesre)
+> 0,7945 ± 0,001
+= 0,85 · 0,85 + 0,12 · 0,60 = 0,7225 + 0,072 = 0,7945.
+
+E: Hogyan kapjuk meg a t lépés utáni állapoteloszlást?
++ p(t) = p(0) Pᵗ: a kezdőeloszlást az átmeneti mátrix t-edik hatványával szorozzuk
+- p(t) = t · P
+- p(t) = p(0) + t · P
+- a mátrix főátlójából
+= Tizenkét hónap után a halasztásos politikában a jármű már csak 56% eséllyel működik.
+
+@ sec-stacionarius
+E: Mikor tart egy Markov-lánc eloszlása egy kezdőállapottól független stacionárius eloszláshoz?
++ ha a lánc irreducibilis (minden állapotból minden más elérhető) és aperiodikus
+- ha van elnyelő állapota
+- mindig
+- ha az átmeneti mátrix szimmetrikus
+= A stacionárius eloszlás a π = πP, Σπᵢ = 1 egyenletrendszer megoldása.
+
+E: Miért nem irreducibilis a CASE02 eredeti lánca?
++ mert a cserére váró állapotból nincs visszaút: elnyelő állapot, és hosszú távon minden jármű ide jut
+- mert három állapota van
+- mert a működő állapotból nem lehet javításra kerülni
+- mert periodikus
+= Ha a modellt kiegészítjük azzal, hogy a csere után új, működő jármű érkezik, a lánc irreducibilissé válik.
+
+E: A P = (0, 1; 1, 0) lánc stacionárius eloszlása (0,5; 0,5). Miért nem tart hozzá az első állapotból induló eloszlás?
++ mert a lánc periodikus: az eloszlás (1, 0) és (0, 1) között váltakozik
+- mert a láncnak nincs stacionárius eloszlása
+- mert a lánc nem irreducibilis
+- mert elnyelő állapota van
+= A stacionárius eloszlás létezése és a hozzá való konvergencia két külön kérdés.
+
+@ sec-elnyelesi-ido
+E: Mit ad meg az N = (I − Q)⁻¹ alapmátrix egy elnyelő láncban?
++ hány időszakot tölt várhatóan a rendszer az egyes átmeneti állapotokban az elnyelés előtt
+- az elnyelés valószínűségét egy lépésben
+- a stacionárius eloszlást
+- az átmeneti mátrix sajátértékeit
+= Q az átmeneti állapotokra szűkített mátrix.
+
+E: Mennyivel változik a CASE02-ben a cserére szorulásig várható idő rendszeres karbantartással?
++ több mint kétszeresére nő: 30,2 hónapról 72 hónapra
+- csökken
+- nem változik
+- pontosan kétszeresére nő
+= Az első év várható költsége is csökken: 1,39 helyett 1,11 millió forint.
+
+I+: A CASE02-ben a rendszeres karbantartás nemcsak a rendelkezésre állást javítja, hanem olcsóbb is.
+= A megelőzött javítások és cserék többet érnek a karbantartás díjánál.
+
+@ sec-varakozasi-sorok
+S: M/M/1 sor: λ = 8 ügyfél/óra, μ = 10 ügyfél/óra. Hány perc az átlagos rendszerben töltött idő?
+> 30 ± 0 perc
+= W = 1/(μ − λ) = 1/2 óra = 30 perc, ebből 24 perc várakozás.
+
+E: Mit állít a Little-törvény?
++ L = λW: a rendszerben lévők átlagos száma az érkezési ráta és az átlagos rendszerben töltött idő szorzata
+- L = μ − λ
+- W = λ/μ
+- a sor hossza mindig a kiszolgálók száma
+= Bármely stacionárius rendszerre érvényes, az eloszlásoktól és a kiszolgálás sorrendjétől függetlenül (Little, 1961).
+
+S: A közös sornál óránként 16 hallgató érkezik, az átlagos rendszerben töltött idő 16,7 perc. Hány hallgató van átlagosan az irodában? (két tizedesre)
+> 4,45 ± 0,03
+= Little-törvény: L = λW = 16 · 16,7/60 ≈ 4,45 (a pontos érték 4,44).
+
+E: Miért csökkenti a közös sor (M/M/2) csaknem felére az átlagos időt ugyanazzal a két ügyintézővel?
++ mert nem fordulhat elő, hogy az egyik ablak üresen áll, miközben a másiknál sorban állnak (összevonás, pooling)
+- mert az ügyintézők gyorsabban dolgoznak
+- mert kevesebb hallgató érkezik
+- mert a közös sorban senkinek sem kell várnia
+= Külön sorokkal 30, közös sorral 16,7 perc; a hallgatók 71%-ának közös sornál is várnia kell.
+
+E: Mi következik Kingman közelítő képletéből?
++ a várakozást a kihasználtság mellett a változékonyság (az érkezési és kiszolgálási idők relatív szórása) is növeli
+- a várakozás csak a kihasználtságtól függ
+- a változékonyság csökkenti a várakozást
+- a kiszolgálási idő nem befolyásolja a várakozást
+= Fele akkora relatív szórás a várakozást 24-ről 15 percre csökkenti.
+
+I-: Egy kiszolgáló rendszerben a teljes kihasználtság (senki ne álljon üresen) hatékony cél.
+= Véletlen érkezések mellett ρ → 1 esetén a várakozás minden határon túl nő; a tartalék kapacitás a változékonyság ára.
+
+@ sec-mdp
+E: Mi a Markov-döntési folyamat (MDP)?
++ olyan modell, amelyben minden állapotban a döntéshozó cselekvést választ, és a cselekvés határozza meg az átmeneti valószínűségeket és a költségeket
+- egy Markov-lánc döntés nélkül
+- egy döntési fa valószínűségek nélkül
+- egy determinisztikus optimalizálási feladat
+= Az optimális politika dinamikus programozással (érték- vagy politikaiterációval) számítható.
+
+T: Milyen gyakori hibák fordulnak elő a Markov-modellek használatakor?
++ a múltfüggés elhanyagolása, például ha a meghibásodás esélye az életkorral nő
++ a stacionárius eloszlás alkalmazása a rövid távú viselkedésre
+- az átmeneti mátrix sorösszegének 1-re állítása
+- az elnyelő állapot azonosítása
+= Egy állandó átmeneti mátrix alábecsülheti a későbbi meghibásodásokat; a stacionárius eloszlás csak hosszú távon érvényes.

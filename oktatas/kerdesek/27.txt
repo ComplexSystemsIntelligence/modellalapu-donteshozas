@@ -1,0 +1,100 @@
+# 27. MI-támogatás a döntési folyamatban
+
+@ sec-mi-feladatbontas
+E: Mi az MI-támogatás első kérdése a könyv szerint?
++ a döntési folyamat melyik lépésében milyen MI-hozzájárulás ellenőrizhető
+- mit tud az eszköz
+- melyik a legújabb MI-modell
+- mennyibe kerül az eszköz
+= A kérdés és a döntés az ember felelőssége.
+
+E: Mi az automatizálási torzítás (automation bias)?
++ az a hajlam, hogy egy automatizált rendszer javaslatát kritika nélkül elfogadjuk, és kevésbé figyelünk az ellentmondó jelekre
+- az automatizált rendszerek elutasítása
+- a gépek számolási hibája
+- a túl sok automatizálás költsége
+= Ez az emberi felelősség hangsúlyozásának empirikus oka.
+
+T: Milyen státuszt kaphat egy MI-állítás a könyv munkafolyamatában?
++ generált
++ igazolt (forrással vagy tesztelt számítással alátámasztott)
++ elutasított
+- automatikusan elfogadott
+= A „forrásra vár” állítás még nem kerülhet a döntési dokumentumba.
+
+@ sec-mi-generalas
+E: Miért utasították el az MI-nek azt az állítását, hogy a CASE02-ben az E megoldás az első?
++ mert E a 180 km-es hatótávja miatt nem teljesíti a 250 km-es kötelező korlátot, ezért nem szerepelhet a rangsorban
+- mert E a legdrágább
+- mert az MI nem ismerte az adatokat
+- mert E-t nem lehet bérelni
+= A generált jelölteket ugyanazokkal a korlátokkal kell szűrni, mint bármely más javaslatot.
+
+E: Mire érdemes az MI-t a 4. fejezet alternatívagenerálási módszerei mellett használni?
++ további alternatívák és kritériumjelöltek gyors, széles körű felvetésére, amelyeket utána a szűrőkkel értékelünk
+- a végső döntés meghozatalára
+- a súlyok meghatározására a döntéshozó helyett
+- a korlátok elhagyására
+= Az MI a töltési időt is javasolta új kritériumként.
+
+@ sec-mi-forras
+E: Mi a hallucináció a nyelvi modelleknél?
++ folyékony, hihető, de a forrásanyaggal ellentétes vagy kitalált tartalom, akár nem létező hivatkozás generálása
+- a modell lassú válasza
+- a modell elutasítja a kérdést
+- a modell túl rövid választ ad
+= Ji és mtsai (2023); minden ténybeli MI-állítást forráshoz kell kötni.
+
+E: Miért egyszerű az ellenőrzés, ha az MI meglévő adatokat strukturál (például ajánlatokat táblázatba rendez)?
++ mert a táblázat minden cellája visszakereshető az eredeti dokumentumban
+- mert az MI ilyenkor sosem téved
+- mert a táblázat automatikusan helyes
+- mert nincs szükség ellenőrzésre
+= Ez az MI egyik jól ellenőrizhető felhasználása.
+
+@ sec-mi-szamitas
+E: Miért nem a nyelvi modell adja a számszerű eredményt a javasolt munkafolyamatban?
++ mert a nyelvi modellek a számolásban is tévedhetnek, és a hibát nem mindig jelzik; a tesztelt számítás reprodukálható és ellenőrizhető
+- mert a nyelvi modellek nem tudnak számokat kiírni
+- mert a számítás túl lassú lenne
+- mert a nyelvi modell drága
+= A munkamegosztás: tesztelt számítás adja a számot, a nyelvi modell a magyarázatot.
+
+I-: Egy magabiztos MI-válasz kalibrált valószínűségi becslésnek tekinthető.
+= A modern neurális hálózatok gyakran rosszul kalibráltak, általában túl magabiztosak (Guo és mtsai, 2017); a valószínűséget modellből, adatból vagy kalibrált szakértői becslésből kell származtatni.
+
+@ sec-mi-kritika
+E: Mi az MI egyik leghasznosabb szerepe a döntési folyamatban?
++ kritikus partnerként ellenérvek, hiányzó szempontok és rejtett feltevések felvetése
+- a döntés átvétele
+- a döntéshozó véleményének megerősítése
+- a vita lezárása
+= Ez a többnézőpontú gondolkodás gyakorlati alkalmazása.
+
+E: Miért utasították el az MI-nek azt az állítását, hogy „a D első helye biztos”?
++ mert a rangelfogadottsági elemzés szerint ±30%-os súlyváltozásnál D csak az esetek 83,2%-ában első, a maradékban A: a rangsor robusztus, de nem biztos
+- mert D valójában utolsó
+- mert az MI nem számolt
+- mert D nem teljesíti a korlátokat
+= Az érzékenységi állításokat számítással kell ellenőrizni.
+
+@ sec-mi-naplo
+T: Mit kell rögzíteni egy MI-napló bejegyzésében?
++ a kérdést (promptot), az eszközt és annak változatát, a dátumot
++ a választ szó szerint
++ az elvégzett ellenőrzéseket és az állítások státuszát
+- csak a végső döntést
+= Az MI-támogatott döntés akkor vállalható, ha utólag visszakövethető.
+
+P: Párosítsd a szabályozási keretet a jellemzőjével!
+~ NIST AI RMF :: négy funkció: irányítás, feltérképezés, mérés, kezelés
+~ EU MI-rendelet :: kockázatalapú uniós szabályozás
+~ ISO/IEC 42001 :: MI-irányítási rendszer szabványa
+= A szabályozási keretek a naplózott, felülvizsgálható MI-használatot várják el.
+
+E: Mi a különbség egy „forrásra vár” és egy „elutasított” státuszú állítás között?
++ a „forrásra vár” lehet igaz, de még nincs alátámasztva; az „elutasított” állításról kiderült, hogy hibás, ellenőrizhetetlen vagy korlátot sért
+- a kettő ugyanaz
+- az elutasított később automatikusan igazolt lesz
+- a forrásra váró állítás bekerülhet a döntési dokumentumba
+= Csak igazolt állítás kerülhet a döntési dokumentumba.

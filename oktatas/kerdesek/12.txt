@@ -1,0 +1,125 @@
+# 12. Csoportos döntés, érzékenység és robusztusság
+
+@ sec-profilok
+E: Mi a közös megbeszélés legjobb előkészítése a könyv szerint, ha több érintett súlyoz?
++ az egyéni súlyprofilok felvétele és összevetése: miben térnek el, és ez milyen eltéréshez vezet a rangsorban
+- azonnal egyetlen közös súlyvektor kiszámítása átlagolással
+- a legmagasabb beosztású résztvevő súlyainak elfogadása
+- a súlyozás elhagyása
+= Az átlag elrejtené, hogy a résztvevők között nagy lehet az eltérés.
+
+E: Mi derül ki a CASE02 három érintetti profiljából?
++ a pénzügy és a felhasználói oldal A-t, a fenntarthatósági felelős D-t választaná; D legrosszabb értéke magasabb bármely más jelölt legrosszabb értékénél
+- mindhárom profil D-t választaná
+- mindhárom profil A-t választaná
+- egyik profil sem ad egyértelmű győztest
+= A bázisprofil (a gazdasági igazgató és a szervizvezető közös ítélete) szintén D-t választja.
+
+@ sec-szavazas
+S: Négy jelölt, Borda-módszer. Két résztvevő rangsora A > D > B > C, egyé D > C > B > A. Hány Borda-pontot kap D?
+> 7 ± 0 pont
+= Az első 3, a második 2, a harmadik 1, a negyedik 0 pontot kap: D 2 + 2 + 3 = 7, A 3 + 3 + 0 = 6. A Borda-győztes D.
+
+E: Ki a Condorcet-győztes a CASE02-ben (két rangsor A > D > B > C, egy D > C > B > A)?
++ A, mert két szavazattal egy ellenében minden másik jelöltet legyőz páronkénti többségi szavazással
+- D, mert a legtöbb Borda-pontot kapja
+- nincs Condorcet-győztes
+- B, mert mindig a középmezőnyben van
+= A Borda- és a Condorcet-módszer itt eltérő győztest ad: D, illetve A.
+
+E: Mi a Condorcet-paradoxon?
++ következetes egyéni rangsorokból a páronkénti többségi szavazás körbe futó, nem tranzitív csoportpreferenciát adhat
+- a többség mindig a legrosszabb jelöltet választja
+- a Borda-pontok összege mindig páratlan
+- a szavazók nem tudnak rangsorolni
+= Például X > Y > Z, Y > Z > X és Z > X > Y esetén nincs Condorcet-győztes.
+
+I+: Arrow lehetetlenségi tétele szerint három vagy több jelöltnél nincs olyan szavazási szabály, amely minden lehetséges egyéni rangsorra egyszerre teljesít néhány ésszerű követelményt.
+= A követelmények között van a Pareto-elv, a független alternatívák függetlensége és a diktátor hiánya.
+
+@ sec-aggregalas
+E: Mit választ a maximin szabály, ha minden jelöltet minden profil szerint értékelünk?
++ azt a jelöltet, amelynek a legrosszabb profilbeli értéke a legnagyobb
+- azt, amelynek az átlagos értéke a legnagyobb
+- azt, amelyet a legtöbb profil első helyre tesz
+- azt, amelynek a legjobb profilbeli értéke a legnagyobb
+= A CASE02-ben ez D (legrosszabb értéke 71,75).
+
+T: Milyen módokon vonhatók össze több résztvevő profiljai a könyv szerint?
++ a súlyok átlagolásával
++ az ítéletek vagy a prioritások összesítésével
++ profilonkénti értékelés után egy döntési szabállyal (például maximin)
+- a legelégedetlenebb résztvevő kizárásával
+= A harmadik, gyakran informatívabb lehetőség nem vonja össze a profilokat.
+
+@ sec-sulytartomanyok
+E: Mit mutat a CASE02 egyparaméteres érzékenységvizsgálata D első helyéről?
++ D első marad, ha a költségsúly 0,4409 alatt, a kibocsátás súlya 0,1145 fölött, a hatótáv súlya 0,1855 alatt, a kiesés súlya 0,047 fölött marad
+- D minden súlyozásnál első
+- D csak a bázissúlyoknál első
+- D első helye egyik súlytól sem függ
+= Az egyenkénti vizsgálat nem mutatja meg, mi történik, ha több súly egyszerre változik.
+
+E: Mi a rangelfogadottsági index?
++ annak a gyakorisága, hogy egy jelölt az r-edik helyre kerül, ha a súlyokat egy előre megadott eloszlásból mintavételezzük
+- annak a valószínűsége, hogy a jelölt a helyes választás
+- a jelöltek páronkénti preferenciájának összege
+- a rangsor és a referencia távolsága
+= Az SMAA (sztochasztikus többkritériumos elfogadhatósági elemzés) alapgondolata (Lahdelma és mtsai, 1998).
+
+@ sec-rangelfogadottsag
+E: A CASE02-ben ±30%-os egyenletes súlyperturbációval D az esetek 83%-ában első. Mit jelent ez?
++ a választott súlyeloszlás mellett a súlyvektorok 83%-ában D kapja a legmagasabb értéket
+- D 83% valószínűséggel a jó választás
+- a döntéshozók 83%-a D-t választaná
+- D értéke 83 pont
+= Más súlyeloszlás más számot adna; a súlyokra felvett eloszlás modellezési döntés, amelyet dokumentálni és indokolni kell.
+
+E: Mit mutat a teljes súlytér egyenletes mintavétele a CASE02-ben?
++ ha a preferenciákról semmit sem tudnánk, akár C is nyerhetne (D 57,5%, A 22,7%, C 12,7%, B 7,2% eséllyel első)
+- D mindig első
+- a súlyok nem befolyásolják a rangsort
+- C mindig utolsó
+= A preferenciák felvétele tehát nem formalitás: ez szűkíti le a lehetséges eredményeket.
+
+@ sec-srd
+S: Egy rangsor szerint négy objektum rangja (2; 1; 3; 4), a referencia szerint (1; 2; 3; 4). Mekkora a rangsorkülönbség-összeg (SRD)?
+> 2 ± 0
+= SRD = |2 − 1| + |1 − 2| + 0 + 0 = 2. Négy objektumnál SRD_max = 4²/2 = 8, így a normált SRD 25%.
+
+S: Tíz objektumnál mekkora a lehetséges legnagyobb SRD?
+> 50 ± 0
+= Páros n esetén SRD_max = n²/2 = 100/2 = 50.
+
+E: Miért kell az SRD-t a véletlen rangsorok eloszlásához (CRRN) viszonyítani?
++ mert egy SRD-érték önmagában keveset mond: tíz objektumnál egy véletlen rangsor is átlagosan mintegy 33 rangpontra van a referenciától
+- mert az SRD mindig nulla
+- mert a referencia mindig véletlen
+- mert az SRD negatív is lehet
+= Az 5%-os kvantilis alatti érték szignifikánsan közeli, a 95%-os fölötti szisztematikusan ellentétes sorrendre utal.
+
+E: A bírálói példában B4 SRD-je 48 (96%), Spearman ρ = −0,86. Mi a helyes következtetés?
++ B4 sorrendje szisztematikusan ellentétes; rá kell kérdezni a szempontjaira, mert lehet, hogy a többiek által figyelmen kívül hagyott szempontot (például a kockázatot) értékelt
+- B4 pontjait el kell hagyni
+- B4 téved, ezt az SRD bizonyítja
+- B4 a legjobb bíráló, mert a legeredetibb
+= Az SRD az eltérést méri, nem a tévedést.
+
+I+: Ha a következtetés a referencia cseréjére (például átlag helyett medián) megfordul, az eredmény nem robusztus.
+= A referencia megválasztása maga is modellezési döntés; egy nagy, egymással egyetértő, de tévedő csoport elhúzhatja az átlagot.
+
+P: Párosítsd a rangsoroló eljárás családját a példájával!
+~ pontozó, kompenzáló :: súlyozott összeg
+~ távolságalapú :: TOPSIS
+~ páros összevetésen alapuló :: PROMETHEE, ELECTRE
+~ pozíciós :: Borda
+~ valószínűségi :: rangelfogadottság
+= Mindegyik család más-más feltevésre érzékeny.
+
+@ sec-ellentetek
+T: Mi a kisebbségi szempontok dokumentálásának haszna a könyv szerint?
++ láthatóvá teszi, hogy a döntés nem egyhangú, ezért a megvalósításnál figyelmet kíván
++ megőrzi azokat az érveket, amelyek a körülmények változásakor fontossá válhatnak
++ tiszteletben tartja a résztvevőket, ami a későbbi együttműködés feltétele
+- jogi felelősséget hárít a kisebbségre
+= A jó döntési feljegyzés a megmaradó nézetkülönbségeket is rögzíti: ki, milyen szempont miatt, milyen feltevés mellett jutott más eredményre.

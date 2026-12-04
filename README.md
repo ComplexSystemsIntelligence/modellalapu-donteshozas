@@ -24,6 +24,7 @@ Nyílt hozzáférésű tankönyv arról, hogyan válasszunk és használjunk mod
 | Böngészős alkalmazások (28, 101 nézet) | [gyakorlat/alkalmazasok/](gyakorlat/alkalmazasok/README.md) – telepítés és internetkapcsolat nélkül |
 | Excel-munkafüzetek (21) | [gyakorlat/munkafuzetek/](gyakorlat/munkafuzetek/README.md) – makró nélkül, látható képletekkel |
 | Colab-notebookok (21) | [gyakorlat/notebookok/](gyakorlat/notebookok/README.md) – egy kattintással futtathatók |
+| Órai anyagok: diasorok (28) és önellenőrző tesztek | <https://complexsystemsintelligence.github.io/modellalapu-donteshozas/oktatas/> – leírás: [oktatas/](oktatas/README.md) |
 
 <p><a href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/kezikonyv/"><img src="kezikonyv/abrak/gen/borito.png" width="230" alt="A tankönyv borítója"></a>&nbsp;&nbsp;&nbsp;<a href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/"><img src="gyakorlat/abrak/gen/borito.png" width="230" alt="A Döntési műhely borítója"></a></p>
 

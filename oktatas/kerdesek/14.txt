@@ -1,0 +1,105 @@
+# 14. Döntési fák, valószínűség és hasznosság
+
+@ sec-fa-elemei
+P: Párosítsd a döntési fa csomóponttípusát a szerepével!
+~ döntési csomópont (négyzet) :: itt a döntéshozó választ az alternatívák közül
+~ véletlen csomópont (kör) :: itt a környezet „választ”, az ágak valószínűségekkel
+~ végpont (háromszög) :: a teljes út következménye áll itt
+= A fa balról jobbra a döntés és a bizonytalanság időbeli sorrendjét ábrázolja.
+
+E: Miért lényeges a csomópontok sorrendje a döntési fában?
++ mert ami egy döntési csomóponttól balra van, azt a döntéshozó a döntés pillanatában már tudja, ami jobbra, azt még nem
+- mert a bal oldali ágak mindig valószínűbbek
+- mert a sorrend határozza meg a költségek előjelét
+- nem lényeges, a fa bármilyen sorrendben kiértékelhető
+= Ha egy információ a döntés előtt érkezik, a véletlen csomópont a döntési csomópont elé kerül.
+
+@ sec-valoszinuseg
+E: Egy véletlen csomópontnak három ága van, 0,5, 0,3 és 0,25 valószínűséggel. Mi a probléma?
++ a valószínűségek összege 1,05, nem 1, ezért a csomópont hibás
+- semmi, a valószínűségek tetszőlegesek
+- túl sok ág van
+- a legnagyobb valószínűség nem lehet 0,5
+= Egy véletlen csomópont ágainak valószínűsége együtt pontosan 1.
+
+E: Mire feltételesek a döntési fa egy véletlen csomópontjának valószínűségei?
++ az odáig vezető út eseményeire és döntéseire
+- a végpontok értékére
+- a döntéshozó kockázati attitűdjére
+- semmire, mindig feltétel nélküliek
+= Egy második véletlen csomópont esélyei a fa korábbi eseményeitől függhetnek.
+
+S: Egy véletlen csomópont kimenetelei 200 és 600 ezer Ft, 0,6 és 0,4 valószínűséggel. Mekkora a várható érték?
+> 360 ± 0 ezer Ft
+= E[X] = 0,6 · 200 + 0,4 · 600 = 120 + 240 = 360.
+
+I+: A szubjektív (szakértői becslésen alapuló) valószínűség a döntéselméletben teljes értékű valószínűség.
+= A gyakoriságon alapuló és a szubjektív valószínűség egyaránt használható a döntési fában, ha következetesen kezeljük.
+
+@ sec-elojelek
+E: Mit kell a döntési fa végpontjára írni?
++ az egész út összes költségének és hasznának nettó eredményét, egyszer
+- csak az utolsó ág költségét
+- a valószínűségek szorzatát
+- a csomópont várható értékét
+= A vonatjegy példájában a lekésés útjának végpontján 200 + 400 = 600 ezer Ft áll.
+
+T: Mely szabályok segítenek elkerülni a döntési fák könyvelési hibáit?
++ egységes előjel és cél: vagy költséget minimalizálunk, vagy hasznot maximalizálunk
++ a végpontra a teljes út nettó következményét írjuk
+- minden költséget kétszer könyvelünk a biztonság kedvéért
+- a valószínűségeket a végpontokra írjuk
+= A legtöbb hiba nem a valószínűségekben, hanem a következmények könyvelésében történik.
+
+@ sec-visszagongyolites
+E: Hogyan halad a visszagöngyölítés (rollback)?
++ a végpontoktól visszafelé: véletlen csomópontban várható értéket számolunk, döntési csomópontban a cél szerint legjobb ágat választjuk
+- a gyökértől előre: minden döntésnél a legolcsóbb ágat választjuk
+- a legvalószínűbb úton haladva
+- az ágak átlagával minden csomópontban
+= Raiffa (1968) eljárása; a nem választott ágakat levágjuk.
+
+S: A vonatjegy példájában a korai jegy várható költsége 200 + 400p, a későbbi jegy 400 ezer Ft. Mekkora lekésési valószínűség alatt jobb a korai jegy?
+> 0,5 ± 0,005
+= 200 + 400p < 400 ⇔ p < 0,5; a döntési fa eredménye feltételes döntési szabály.
+
+S: A lekésés esélye 0,3, az új jegy ára 500 ezer Ft, a korai jegy 200 ezer Ft. Mekkora a korai jegy várható költsége?
+> 350 ± 0 ezer Ft
+= 0,7 · 200 + 0,3 · (200 + 500) = 140 + 210 = 350 < 400, tehát a kockázatsemleges döntéshozó a korai jegyet választja.
+
+@ sec-hasznossag
+E: Mikor indokolt a várható érték szerinti döntés?
++ ha a döntéshozó kockázatsemleges: egy bizonytalan kimenetel ugyanannyit ér neki, mint a várható értéke
+- mindig, mert a várható érték objektív
+- csak akkor, ha a valószínűségek gyakoriságon alapulnak
+- csak egyszeri, nagy tétű döntéseknél
+= Kockázatkerülő vagy kockázatvállaló döntéshozónál a várható hasznosság elve a helyes mérce.
+
+E: Mi a biztos egyenérték?
++ az a biztos összeg, amelyet a döntéshozó egyformán értékel a bizonytalan lehetőséggel
+- a bizonytalan lehetőség várható értéke
+- a legrosszabb kimenetel
+- a kockázattűrés paramétere
+= Kockázatkerülő döntéshozónál költségek esetén a biztos egyenérték nagyobb a várható költségnél.
+
+S: A korai jegy várható költsége 360, biztos egyenértéke (R = 300 ezer Ft kockázattűréssel) 425 ezer Ft. Mekkora a kockázati prémium?
+> 65 ± 0 ezer Ft
+= 425 − 360 = 65; ennyit hajlandó fizetni a döntéshozó a bizonytalanság elkerüléséért, ezért a biztos 400 ezres későbbi jegyet választja.
+
+E: Ki alapozta meg axiomatikusan a várható hasznosság elvét?
++ Neumann János és Oskar Morgenstern (1944)
+- Daniel Kahneman és Amos Tversky
+- Howard Raiffa
+- Kenneth Arrow
+= Kahneman és Tversky kilátáselmélete azt mutatja, hogy a valódi döntések gyakran eltérnek ettől.
+
+I-: A 360 ezer forintos várható költséget a társaság ténylegesen kifizeti.
+= A várható érték hosszú távú átlag, nem számla: a társaság vagy 200-at, vagy 600-at fizet. Egyszeri, nagy tétű döntésnél a legrosszabb eset külön figyelmet érdemel.
+
+@ sec-kimenetel-ujra
+E: A társaság a korai jegyet választotta, és lekéste a vonatot. Mit mondhatunk a döntésről?
++ egyetlen kedvezőtlen kimenetel nem bizonyítja, hogy a döntés rossz volt; azt kell vizsgálni, helyes volt-e a valószínűségi becslés és a döntés logikája
+- a döntés rossz volt, mert a kimenetel rossz
+- a döntés jó volt, mert a várható érték kisebb volt
+- a döntést nem lehet értékelni
+= Ha a lekésés gyakrabban fordul elő 0,4-es esélynél, a becslést kell javítani; ehhez a döntési napló ad alapot.

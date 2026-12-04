@@ -1,0 +1,119 @@
+# 21. Fordulópontok, diffúzió és útfüggőség
+
+@ sec-perkolacio
+E: Mit jelent a perkoláció kritikus valószínűsége (p_c)?
++ azt a küszöböt, amely alatt a nyitott elemek kis, elszigetelt csoportokat alkotnak, fölötte pedig hirtelen kialakul egy az egész rendszert átfogó összefüggő csoport
+- a terjedés átlagos sebességét
+- annak valószínűségét, hogy egy elem nyitott
+- a hálózat csomópontjainak számát
+= Négyzetrácson, nyitott csomópontokkal p_c ≈ 0,593.
+
+E: Mi a különbség egy fordulópont és egy exponenciális növekedés gyorsuló szakasza között?
++ a fordulópontnál egy paraméter kis változása a rendszert másik rezsimbe viszi; a gyorsuló szakasz folytonos, előre jelezhető változás rezsimváltás nélkül
+- a kettő ugyanaz
+- a fordulópont mindig lassú változás
+- az exponenciális növekedés mindig rezsimváltással jár
+= Page (2018) hangsúlyozza ezt a megkülönböztetést.
+
+@ sec-diffuzios-modell
+E: Milyen két okból csatlakoznak az új elfogadók a Bass-modellben?
++ külső hatás (hirdetés, ajánlat) miatt p rátával, és a már elfogadókkal való kapcsolat (utánzás) miatt q rátával
+- ár és minőség miatt
+- véletlenül és kényszerből
+- a termék kora és a piac mérete miatt
+= Bass (1969); a modell S alakú kumulált és harang alakú új elfogadói görbét ad.
+
+S: Bass-modell, p = 0,02, q = 0,5. Mikor tetőzik az új elfogadók száma? (t* = ln(q/p)/(p + q), egy tizedesre)
+> 6,2 ± 0,1 időszak
+= t* = ln 25 / 0,52 ≈ 3,219 / 0,52 ≈ 6,2.
+
+E: Ha a Bass-modellben az utánzás (q) a meghatározó, milyen beavatkozás gyorsít leginkább?
++ ajánlási programok, közösségi jelenlét és a korai elfogadók láthatósága
+- több hirdetés és közvetlen megkeresés
+- az ár emelése
+- a termék elrejtése a nyilvánosság elől
+= Ha a külső hatás (p) a meghatározó, a hirdetés és a közvetlen megkeresés a hatékonyabb.
+
+S: Egy fertőző betegségnél β = 0,3 naponta, a betegek átlagosan 5 napig fertőzőek. Mekkora R₀?
+> 1,5 ± 0,01
+= γ = 1/5 = 0,2; R₀ = β/γ = 0,3/0,2 = 1,5 > 1, tehát járvány tör ki.
+
+S: R₀ = 1,5 esetén a népesség hány százalékának védettsége kell a nyájimmunitáshoz? (egészre kerekítve)
+> 33 ± 1 százalék
+= 1 − 1/R₀ = 1 − 1/1,5 ≈ 0,33.
+
+E: Mire figyelmeztet a SIS-modell egy előfizetéses szolgáltatásnál?
++ a lemorzsolódás szerepére: a használat csak akkor marad fenn, ha a terjedési és a felhagyási ráta aránya meghalad egy küszöböt
+- a hirdetés fontosságára
+- az ár csökkentésére
+- arra, hogy a gyors terjedés mindig elegendő
+= Hiába a gyors terjedés, ha a felhasználók gyorsabban hagyják el, mint ahogy újak érkeznek.
+
+@ sec-kuszobmodell
+E: Miért áll meg a Granovetter-féle kaszkád, ha a 0, 1, 2, …, 99 küszöbű csoportban egyetlen ember küszöbe 1 helyett 2?
++ mert az első, 0-s küszöbű ember csatlakozása után nincs olyan, akinek a küszöbe 1, a 2-es küszöbűek pedig két csatlakozottat várnak
+- mert a csoport túl nagy
+- mert az átlagos küszöb sokkal magasabb lett
+- mert a 0-s küszöbű ember sem csatlakozik
+= A két csoport átlagos küszöbe szinte azonos; a kaszkádot a küszöbök eloszlása, nem az átlaga dönti el.
+
+E: Mit mutat az álló ováció modellje díszvendégekkel?
++ ha az első sor közepén nyolc díszvendég (a közönség 4%-a) azonnal feláll, a végén átlagosan 66% áll a 32% helyett: a láthatóság szerkezete is számít
+- a minőség egyedül dönti el, hányan állnak fel
+- a díszvendégek nem befolyásolják a többieket
+- mindig mindenki feláll
+= Miller és Page (2004); ugyanaz az előadás, ugyanazok a nézők, csak a láthatóság más.
+
+E: Egy cégnél az új eszközt egy-egy csapaton belül vagy mindenki, vagy senki sem használja. Miért nem bizonyítja ez a társas hatást?
++ mert a mintázatot szelekció is okozhatja: a hasonló beállítottságú kollégák eleve egy csapatba kerülhettek
+- mert a csapatok túl kicsik
+- mert a társas hatás nem létezik
+- mert az eszköz rossz
+= Az elválasztáshoz kísérlet vagy időben rendezett, egyéni szintű adat kell (azonosítási probléma).
+
+@ sec-szakadek
+P: Párosítsd az elfogadói csoportot Rogers szerinti arányával!
+~ újítók :: 2,5%
+~ korai elfogadók :: 13,5%
+~ korai többség :: 34%
+~ lemaradók :: 16%
+= A késői többség is 34%; az arányok a normális eloszlás szórásaihoz kötött felosztásból erednek.
+
+E: Hogyan viszonyul egymáshoz Rogers csoportosítása, Moore szakadéka és a Bass-modell?
++ Rogers csoportjai leíró kategorizálás, Moore szakadéka tapasztalatokra épülő üzleti keret, a Bass-modell formális mechanizmus
+- mindhárom formális matematikai modell
+- mindhárom ugyanazt állítja
+- Moore szakadéka a Bass-modell egyik paramétere
+= A hármat külön kell kezelni.
+
+@ sec-polya
+E: Mi történik a Pólya-urnában?
++ minden húzás után a kihúzott golyót egy azonos színűvel együtt tesszük vissza, így a népszerű szín egyre valószínűbb (megerősítés)
+- a kihúzott golyót eldobjuk
+- mindig a piros golyó nyer
+- a színek aránya mindig 50–50% marad
+= Eggenberger és Pólya (1923).
+
+E: Mit jelent, hogy a Pólya-urnában a piros arány határértéke minden futásban más?
++ a korai, véletlen húzások döntik el, hol stabilizálódik az arány: a végeredmény útfüggő
+- a modell hibás
+- a határérték mindig 0,5
+- az arány soha nem stabilizálódik
+= A határérték 0 és 1 között egyenletes eloszlású; W. Brian Arthur ezzel magyarázta a technológiai bezáródást.
+
+I-: Egy S alakú elfogadási görbe bizonyítja, hogy a szájhagyomány hajtja a terjedést.
+= Az S alak sokféle mechanizmusból kijöhet (külső hatás, küszöbkaszkád, normális eloszlású bevezetési időpontok); a mechanizmust kísérlettel vagy egyéni szintű adatokkal kell azonosítani.
+
+@ sec-bevezetesi-strategia
+E: Mi a korai jelzőszám szerepe egy bevezetési stratégiában?
++ a kritikus feltevés ellenőrzése mérhető mennyiséggel, például a meghívásból érkezett új felhasználók arányával (az utánzás erőssége)
+- a bevétel előrejelzése
+- a hirdetési költség csökkentése
+- a végeredmény garantálása
+= További jelzőszámok: a második hónapban is aktív felhasználók aránya (lemorzsolódás), a csatlakozás ideje a kollégák csatlakozásához képest.
+
+T: Milyen kérdéseket kell tisztázni a CASE07 bevezetési stratégiájához?
++ Melyik mechanizmus a meghatározó (utánzás vagy külső hatás)?
++ Hol van a küszöbök eloszlásában rés?
+- Mekkora a hirdetési költségvetés felső határa?
+= A terjedési modellek nem írnak elő stratégiát, de segítenek megfogalmazni és kijelölik, mit kell mérni.

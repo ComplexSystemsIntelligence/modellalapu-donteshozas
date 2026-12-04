@@ -1,0 +1,120 @@
+# 8. Értékfüggvények, súlyok és additív értékelés
+
+@ sec-ertekfuggveny
+E: Mit csinál az értékfüggvény?
++ a nyers teljesítményt egy közös, értelmezett (0–100-as) skálára képezi le rögzített horgonyok között
+- a kritériumok fontosságát határozza meg
+- a jelöltek közül kiválasztja a legjobbat
+- a hiányzó adatokat pótolja
+= A 0 a rögzített alsó (legrosszabb), a 100 a felső (legjobb) horgonyt jelenti.
+
+S: Költségjellegű kritérium, lineáris értékfüggvény, horgonyok: L = 8, U = 18 millió Ft. Mennyi az értéke egy 11 millió forintos jelöltnek?
+> 70 ± 0,5 pont
+= v(x) = 100 · (U − x)/(U − L) = 100 · (18 − 11)/10 = 70.
+
+S: Haszonjellegű kritérium (hatótáv), lineáris értékfüggvény, horgonyok: 200 és 600 km. Mennyi az értéke egy 450 km-es jelöltnek?
+> 62,5 ± 0,5 pont
+= v(x) = 100 · (x − L)/(U − L) = 100 · (450 − 200)/400 = 62,5.
+
+E: Miért rögzítjük a horgonyokat a döntés előtt, a jelöltektől függetlenül?
++ hogy egy új jelölt felvétele ne írja át a többiek pontszámát, és a skála jelentése stabil maradjon
+- hogy a legjobb jelölt mindig 100 pontot kapjon
+- hogy a súlyok összege egy legyen
+- mert a jogszabályok előírják
+= Ha a horgonyok a jelöltek minimuma és maximuma lennének, minden új jelölt megváltoztatná a skálát és vele az átváltásokat.
+
+I-: A lineáris értékfüggvény mindig helyes, mert a tartomány minden egységnyi javulása ugyanannyit ér.
+= A lineáris forma feltevés; gyakran csökkenő határértékű (például a 250 km fölötti hatótáv kevesebbet ér) vagy célértékes alak illik jobban.
+
+E: Mire való a felezési eljárás (bisection)?
++ az értékfüggvény alakjának meghatározására: megkérdezzük, melyik érték van „félúton” értékben a két horgony között
+- a súlyok normalizálására
+- a dominált jelöltek kiszűrésére
+- a hiányzó adatok becslésére
+= Ha a 200 és 600 km közötti értékbeli felezőpont nem 400 km, az értékfüggvény nem lineáris.
+
+@ sec-swing
+E: Mit fejez ki a swing-súly?
++ azt, hogy mennyit ér a döntéshozónak, ha a kritérium a legrosszabb horgonyáról a legjobbra ugrik, a többi ugráshoz képest
+- azt, hogy a kritérium általában mennyire fontos
+- a kritérium adatainak megbízhatóságát
+- a kritérium mértékegységét
+= A „mennyire fontos a költség a kényelemhez képest?” kérdés a tartomány megadása nélkül értelmetlen.
+
+E: Miért nem lehet a súlyt a kritérium tartományától függetlenül megadni?
++ mert szűkebb tartományhoz ugyanaz a súly erősebb átváltást jelent: a súly a teljes tartomány bejárásának értékét méri
+- mert a súlyoknak egész számoknak kell lenniük
+- mert a tartomány a súlyok összegét befolyásolja
+- mert a tartomány csak a költségkritériumnál számít
+= Ha a C1 horgonyait 8–18 helyett 10–14 millió forintra szűkítenénk, de a súlyt meghagynánk, egymillió forint 3,5 helyett 8,75 végső pontot érne.
+
+S: A költség súlya 0,35, horgonyai 8 és 18 millió Ft (lineáris). Hány végső pontot ér egymillió forint?
+> 3,5 ± 0,05 pont
+= A teljes ugrás (10 millió Ft) 100 értékpont, súlyozva 0,35 · 100 = 35 végső pont; egymillió forint így 3,5 végső pont.
+
+E: Hogyan kezdődik a swing-eljárás?
++ egy olyan elképzelt alternatívával, amely minden kritériumban a legrosszabb horgonyon áll; utána megkérdezzük, melyik kritériumot emelnénk elsőként a legjobb horgonyra
+- a kritériumok fontossági sorrendjének szavazásával
+- a súlyok egyenlő elosztásával
+- a legjobb jelölt kiválasztásával
+= A legértékesebb ugrás kap 100 pontot, a többi ugrást ehhez mérjük, majd a pontokat egyre összegre normalizáljuk.
+
+@ sec-sulyozott-osszeg
+S: A CASE02 B jelöltjének értékei: 60, 55, 87,5, 75, 80, 75; a súlyok 0,35, 0,15, 0,15, 0,15, 0,10, 0,10. Mennyi az additív értéke?
+> 69,125 ± 0,05 pont
+= 21 + 8,25 + 13,125 + 11,25 + 8 + 7,5 = 69,125.
+
+E: Mi a CASE02 bázisrangsora az additív modellel?
++ D > A > B > C
+- A > D > B > C
+- D > B > A > C
+- C > B > A > D
+= D 73,375, A 71,75, B 69,125, C 61,75 pont; az E jelölt az előszűrésen kiesett.
+
+T: Milyen feltételeken nyugszik az additív értékelés?
++ kölcsönös preferenciális függetlenség
++ teljes kompenzáció: bármely hátrány ellensúlyozható elég nagy előnnyel
+- a kritériumok azonos mértékegysége
+- a kritériumok statisztikai függetlensége
+= A nem kompenzálható követelményeket ezért kötelező korlátként kell kezelni.
+
+@ sec-erzekenyseg-additiv
+E: Mit jelent az arányos újranormalizálás az egyparaméteres érzékenységvizsgálatban?
++ ha a k-adik súlyt t-re állítjuk, a többi súly egymáshoz viszonyított aránya megmarad, és összegük 1 − t lesz
+- minden súlyt t-vel szorzunk
+- a többi súlyt egyenlően osztjuk el
+- a k-adik súlyt nullára állítjuk
+= w_j(t) = w_j⁰ · (1 − t)/(1 − w_k⁰); így minden jelölt értéke t lineáris függvénye.
+
+S: Mekkora költségsúly fölött előzi meg A a D jelöltet (három tizedesre kerekítve)?
+> 0,441 ± 0,002
+= A különbség 10t − 7,8846 (1 − t), amely t* = 7,8846 / 17,8846 ≈ 0,4409-nél nulla.
+
+E: Miért nem értelmezzük erős fölényként D 1,625 pontos előnyét A-val szemben?
++ mert kisebb, mint amekkorát egy bemenet ésszerű bizonytalansága okozhat (például D költségének 0,5 millió forintos tévedése 1,75 pontot jelent)
+- mert a pontszámok mindig egész számok
+- mert A a költségben jobb
+- mert a súlyok összege nem pontosan 1
+= D első helye több irányban is megváltozhat kis súlyváltozásra; a javaslatnak ezt jeleznie kell.
+
+S: A bázissúlyok mellett 100 km többlethatótáv 25 értékpont a C3 skáláján (súly 0,15), egymillió forint pedig 3,5 végső pontot ér. Hány millió forintot ér a 100 km? (két tizedesre)
+> 1,07 ± 0,02 millió Ft
+= 0,15 · 25 = 3,75 végső pont; 3,75 / 3,5 ≈ 1,07 millió forint.
+
+@ sec-javaslat-additiv
+E: Mi az additív értékelés helyes kimenete?
++ feltételes javaslat: mit javaslunk, milyen preferenciák mellett, és mi változtatná meg
+- egyetlen pontszám, amely eldönti a kérdést
+- a súlyok listája indoklás nélkül
+- a győztes jelölt, a többiek megemlítése nélkül
+= A dokumentáció rögzíti a horgonyokat, az értékfüggvényeket, a swing-eljárást, a kapott átváltásokat és a rangsorváltási küszöböket.
+
+I-: Ha a végeredmény nem tetszik, a súlyokat utólag addig érdemes módosítani, amíg a kívánt jelölt nyer, hiszen a súlyok úgyis szubjektívek.
+= Ez a modellt érvekből díszletté változtatja; a súlyokat a jelöltek ismerete előtt, a horgonyokhoz kötve kell meghatározni.
+
+E: Egy kolléga szerint a TOPSIS és az additív modell eltérő rangsora bizonyítja, hogy valamelyik számítás hibás. Mi a helyes válasz?
++ nem feltétlenül: a két módszer más feltevésekre épül, és az azonos súlyszámok jelentése sem ugyanaz bennük
+- igen, az egyik biztosan hibás
+- a TOPSIS mindig pontosabb
+- az additív modell mindig pontosabb
+= Mindkét számítást ellenőrizni kell, és ha helyesek, meg kell vizsgálni, melyik feltevéscsomag illik a helyzethez.

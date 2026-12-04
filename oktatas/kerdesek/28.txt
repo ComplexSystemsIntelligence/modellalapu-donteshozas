@@ -1,0 +1,118 @@
+# 28. Integrált döntési műhely és saját projekt
+
+@ sec-dontesi-folyamat
+E: Milyen a könyv döntési folyamata?
++ körfolyamat, amelynek minden szakasza átadandó dokumentummal zárul, és bármely szakaszból vissza lehet lépni egy korábbiba
+- szigorúan lineáris, visszalépés nélkül
+- egyetlen lépésből áll
+- véletlenszerű sorrendű
+= Az érzékenységvizsgálat gyakran a kritériumok vagy az adatok újragondolásához vezet, a követés pedig újranyithatja a döntést.
+
+@ sec-specifikacio
+P: Párosítsd a CASE02 problémajellemzőjét a választott módszerrel!
+~ kötelező hatótáv :: előszűrés
+~ hat, eltérő mértékegységű kritérium, értelmezhető átváltások :: additív értékmodell
+~ három érintetti csoport eltérő prioritásai :: profilok és rangelfogadottság
+~ a költség bizonytalansága :: Monte Carlo-szimuláció
+~ a karbantartási stratégia megválasztása :: Markov-modell
+= A modellválasztást a probléma szerkezete indokolja, nem a módszerek népszerűsége.
+
+E: Mi a teendő, ha két módszer eltérő eredményt ad?
++ meg kell érteni, melyik feltevés okozza az eltérést, és melyik illik jobban a helyzethez
+- többségi szavazással kell dönteni a módszerek között
+- a bonyolultabb módszer eredményét kell elfogadni
+- mindkét eredményt el kell vetni
+= Egy elemzés nem attól jó, hogy tíz módszert alkalmaz; minden módszernek olyan kérdésre kell felelnie, amelyre a többi nem.
+
+@ sec-adat-preferencia
+T: Mit rögzít az adatlap minden értéknél?
++ a forrást
++ a mérés módját
++ a dátumot
++ a bizonytalanságot
+- a döntéshozó véleményét az értékről
+= A CASE02 adatai szintetikusak; egy valódi döntésnél ajánlatok, műszaki adatlapok és saját flottaadatok lennének a források.
+
+E: Hogyan vesszük fel a preferenciákat a könyv integrált műhelyében?
++ dokumentált eljárással: értékfüggvények a horgonyokkal, súlyok a swing-módszerrel, az érintetti csoportoktól külön-külön
+- a csoport közös, gyors becslésével
+- az elemző saját ítéletével
+- a korábbi döntések átlagával
+= A preferenciafelvétel jegyzőkönyve rögzíti, kik vettek részt, és milyen kérdésekre válaszoltak.
+
+@ sec-modellek-osszekapcsolasa
+E: Melyik alternatívát zárja ki az előszűrés a CASE02-ben, és miért?
++ az E megoldást, mert hatótávja 180 km a kötelező 250 km helyett
+- az A-t, mert a legolcsóbb
+- a D-t, mert elektromos
+- a C-t, mert bérelt
+= A modellek egymásra épülnek: az előszűrés után következik az értékelés.
+
+@ sec-modszerek-osszevetese
+E: Mely elemzések teszik A-t az élre a CASE02-ben?
++ az AHP-hierarchia súlyai, a Condorcet-összevetés és a legrosszabb esetre figyelő szabályok (maximin, minimax megbánás)
+- az additív modell a bázissúlyokkal
+- a PROMETHEE II
+- a Borda-összesítés
+= A legtöbb elemzés D-t teszi az élre; a kép nem egyértelmű, de értelmezhető.
+
+E: Mely két feltevésre vezethetők vissza a CASE02 elemzéseinek eltérései?
++ mekkora a költség súlya, és mennyire akarunk a kedvezőtlen külső forgatókönyvek ellen védekezni
+- mennyi adat áll rendelkezésre, és milyen programot használtunk
+- hány érintett van, és milyen a jármű színe
+- a módszerek népszerűsége és kora
+= Ez a két kérdés a döntéshozó felelőssége, nem a módszereké.
+
+E: Hogyan számszerűsíthető, melyik módszer áll legközelebb a többihez?
++ a rangsorkülönbségek összegével (SRD), a módszerek konszenzusát (például az átlagos rangot) referenciának véve, és a véletlen rangsorokkal validálva
+- a módszerek számával
+- a legbonyolultabb módszer kiválasztásával
+- a futási idővel
+= Héberger SRD-módszere (12.6. szakasz).
+
+@ sec-feljegyzes
+E: Mi az elemzés helyes eredménye?
++ feltételes ajánlás: a javasolt alternatíva, a feltételek, amelyek mellett javasolt, és az újranyitás jelei
+- egyetlen, feltétel nélküli győztes
+- a módszerek eredményeinek listája értelmezés nélkül
+- a döntés elhalasztása
+= A CASE02 ajánlása D, megelőző karbantartási szerződéssel, ha a költség súlya nem haladja meg a 0,44-et.
+
+E: Mi a Gary Klein-féle előzetes hibafeltárás (pre-mortem)?
++ a csapat elképzeli, hogy a döntés kudarcot vallott, és megkeresi a lehetséges okokat még a végrehajtás előtt
+- a döntés utáni hibakeresés
+- a döntéshozók felelősségre vonása
+- a projekt lezárásának ünnepsége
+= A végrehajtási és követési tervet erősíti.
+
+@ sec-ujranyitas
+E: Milyen kérdést tesz fel a döntés utáni kéthurkú tanulás?
++ jók voltak-e a feltevéseink (a célok, a becslések, a modell szerkezete)
+- jól hajtottuk-e végre a döntést
+- ki a felelős a hibáért
+- mennyibe került az elemzés
+= Az egyhurkú tanulás a végrehajtást, a kéthurkú a feltevéseket vizsgálja (25.2. szakasz).
+
+@ sec-eredmenyoptimalizalas
+E: Mit javasol az eredményoptimalizálási modell?
++ egy munkát három teljes, egymásra épülő körben végezzünk: durva, de teljes változat, majd tartalmi javítás, végül finomítás
+- egyetlen hosszú nekifutást a tökéletes eredményért
+- a munka véletlenszerű felosztását
+- a munka elhalasztását az utolsó pillanatig
+= Mindhárom kör átadható eredménnyel zárul; az ábra szemléltetés, nem ütemterv.
+
+@ sec-sajat-projekt
+S: A saját projekt egyik értékelési szempontjának súlya 15, a teljesítés szintje 2 (a 0–3 skálán). Mekkora a súlyozott pontszám?
+> 10 ± 0
+= Súlyozott pontszám = súly × szint / 3 = 15 · 2 / 3 = 10.
+
+I+: A hibás alapmodell javítása akkor is szükséges, ha a többi szempont alapján magas pontszám adódna.
+= Az értékelés nem kompenzálhatja az anyagi hibát.
+
+T: Mely szempontok szerepelnek a saját döntési projekt értékelésében?
++ probléma és alternatívák
++ számítás és modellhelyesség
++ bizonytalanság és érzékenység
++ következtetés és kommunikáció
+- a projekt terjedelme oldalszámban
+= További szempontok: kritériumok és preferencia, modellválasztás.

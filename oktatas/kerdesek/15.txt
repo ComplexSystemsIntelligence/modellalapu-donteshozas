@@ -1,0 +1,93 @@
+# 15. Bayes-frissítés és az információ értéke
+
+@ sec-prior-poszterior
+E: Mi a különbség a prior és a poszterior valószínűség között?
++ a prior a jelzés előtti, a poszterior a jelzés ismeretében vett valószínűség; a Bayes-tétel kapcsolja össze őket
+- a prior objektív, a poszterior szubjektív
+- a prior mindig nagyobb a poszteriornál
+- a prior a téves riasztás, a poszterior a találat valószínűsége
+= P(H | E) = P(E | H) P(H) / P(E).
+
+E: Mit jelent a Bayes-tételben a P(E | ¬H) mennyiség?
++ a téves riasztás valószínűségét: a jelzés akkor is megjelenik, ha a hipotézis nem igaz
+- a hipotézis priorját
+- a poszteriort
+- a jelzés hiányának valószínűségét, ha a hipotézis igaz
+= A P(E | H) a találati valószínűség (a jelzés megbízhatósága).
+
+@ sec-alaprata
+E: Mi az alapráta elhanyagolása (base rate neglect)?
++ a jelzés megbízhatóságát összetévesztjük a pozitív jelzés utáni siker valószínűségével, és figyelmen kívül hagyjuk a priort
+- túl sok adatot gyűjtünk
+- a priort túlbecsüljük
+- a téves riasztást nullának vesszük
+= Tversky és Kahneman (1974); a CASE07-ben a „80%-os” felmérés után a siker valószínűsége 0,727.
+
+I-: Ha a felmérés sikeres piac esetén 80% eséllyel pozitív, akkor pozitív felmérés után 80% a siker esélye.
+= P(pozitív | siker) és P(siker | pozitív) két különböző mennyiség; a második az alaprátától is függ (10%-os priornál csak 0,31).
+
+@ sec-termeszetes-gyakorisag
+S: CASE07: prior 0,4, találati valószínűség 0,8, téves riasztás 0,2. Mekkora a pozitív felmérés valószínűsége?
+> 0,44 ± 0,005
+= P(pozitív) = 0,4 · 0,8 + 0,6 · 0,2 = 0,32 + 0,12 = 0,44; ezer helyzetből 440-ben pozitív a jelzés.
+
+S: Ugyanebben a helyzetben mekkora a siker valószínűsége pozitív felmérés után? (három tizedesre)
+> 0,727 ± 0,002
+= 0,32 / 0,44 ≈ 0,727; a 440 pozitív esetből 320-ban sikeres a piac.
+
+S: Prior 0,2, találati valószínűség 0,8, téves riasztás 0,2. Mekkora a siker valószínűsége pozitív jelzés után?
+> 0,5 ± 0,005
+= P(pozitív) = 0,2 · 0,8 + 0,8 · 0,2 = 0,32; P(siker | pozitív) = 0,16 / 0,32 = 0,5.
+
+S: CASE07, negatív felmérés után mekkora a siker valószínűsége? (három tizedesre)
+> 0,143 ± 0,002
+= 0,4 · 0,2 / 0,56 = 0,08 / 0,56 ≈ 0,143.
+
+E: Miért segítenek a természetes gyakoriságok a Bayes-feladatokban?
++ Gigerenzer és Hoffrage kísérletei szerint így sokkal többen oldják meg helyesen a feladatot, mert a számítás darabszámokon követhető
+- mert pontosabb eredményt adnak a Bayes-tételnél
+- mert nincs szükség priorra
+- mert a téves riasztás eltűnik
+= Például: „ezer hasonló helyzetből 440-ben pozitív a jelzés, és ebből 320-ban sikeres a piac”.
+
+@ sec-evpi-evsi
+S: CASE07: siker esetén +60, kudarc esetén −30 millió Ft, prior 0,4. Mekkora a bevezetés várható értéke információ nélkül?
+> 6 ± 0 millió Ft
+= 0,4 · 60 + 0,6 · (−30) = 24 − 18 = 6; az elállásé 0, tehát a kockázatsemleges döntés a bevezetés.
+
+S: Mekkora a CASE07-ben a tökéletes információ várható értéke (EVPI)?
+> 18 ± 0 millió Ft
+= Tökéletes információval 0,4 · 60 + 0,6 · 0 = 24; EVPI = 24 − 6 = 18, vagyis a sikertelen eset 0,6 · 30 = 18 millió forintos veszteségének elkerülése.
+
+E: Miért felső határ az EVPI?
++ mert semmilyen információ nem lehet jobb a tökéletesnél, ezért egyetlen információért sem érdemes többet fizetni
+- mert a legrosszabb esetet adja
+- mert mindig nagyobb a felmérés díjánál
+- mert a priortól független
+= Kockázatsemleges, pénzben értékelő modellben 0 ≤ EVSI ≤ EVPI.
+
+S: A CASE07-ben a felméréssel újraoptimalizált döntés várható értéke 15,6, információ nélkül 6 millió Ft; a felmérés díja 2 millió Ft. Mekkora a nettó információérték?
+> 7,6 ± 0,05 millió Ft
+= EVSI = 15,6 − 6 = 9,6; nettó 9,6 − 2 = 7,6 millió forint, tehát a felmérést érdemes megrendelni.
+
+E: Egy kolléga az információ értékét úgy számolja, hogy a jelzés után is mindig bevezetést feltételez. Mit kap, és miért hibás?
++ nulla információértéket, mert a döntés nem változik; pedig az információ éppen azért ér valamit, mert bizonyos jelzéseknél megváltoztatja a döntést
+- túl nagy értéket, mert kétszer számol
+- negatív értéket
+- helyes értéket, a módszer elfogadható
+= A jelzés után minden ágon újra kell optimalizálni a döntést.
+
+@ sec-mikor-adat
+E: Mikor ér a legtöbbet az információ?
++ amikor a döntés a legbizonytalanabb, vagyis a két alternatíva várható értéke közel azonos
+- amikor a prior 0 vagy 1
+- amikor a felmérés a legolcsóbb
+- mindig ugyanannyit ér
+= A CASE07-ben az EVPI a p = 1/3 priornál a legnagyobb (20 millió forint).
+
+I+: Ha az információ semmilyen kimenetelénél nem változtatna a döntésen, akkor az értéke nulla.
+= A CASE07-ben a felmérés EVSI-je p < 0,11 és p > 0,67 esetén nulla.
+
+S: Mekkora az EVPI a CASE07-ben, ha a sikeres piac priorja 0,5?
+> 15 ± 0 millió Ft
+= Információ nélkül 0,5 · 60 − 0,5 · 30 = 15; tökéletes információval 0,5 · 60 = 30; EVPI = 30 − 15 = 15.

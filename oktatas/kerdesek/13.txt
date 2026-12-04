@@ -1,0 +1,133 @@
+# 13. Erőforrás-elosztás és többcélú optimalizálás
+
+@ sec-portfolio-vs-egy
+E: Mi a portfólióválasztás lényegi különbsége az egyszeres kiválasztáshoz képest?
++ a lehetőségek egymás mellett valósulhatnak meg, a döntés tárgya a csomag, amelynek értéke és megengedettsége a projektek együttes jellemzőitől függ
+- a portfólióban mindig csak egy projektet választunk
+- a portfólióválasztásnál nincs költségkorlát
+- az egyszeres kiválasztás mindig több célt vesz figyelembe
+= A legjobb egyedi projekt nem feltétlenül része a legjobb csomagnak.
+
+S: Hány lehetséges csomag van nyolc projekt esetén?
+> 256 ± 0 csomag
+= Minden projekt vagy bekerül, vagy nem: 2⁸ = 256.
+
+@ sec-portfolio-modell
+P: Párosítsd a portfóliókorlát típusát a képletével!
+~ költségvetés :: Σ kᵢ xᵢ ≤ K
+~ kölcsönös kizárás :: x₁ + x₇ ≤ 1
+~ függőség :: x₄ ≤ x₂
+~ bináris döntés :: xᵢ ∈ {0, 1}
+= A függőség azt fejezi ki, hogy P4 csak P2-vel együtt valósulhat meg.
+
+E: Mit fejez ki az x₄ ≤ x₂ korlát?
++ P4 csak akkor valósulhat meg, ha P2 is megvalósul
+- P2 csak P4-gyel együtt valósulhat meg
+- P2 és P4 közül legfeljebb egy valósulhat meg
+- P4 költsége kisebb P2-énél
+= Ha x₂ = 0, akkor x₄ is csak 0 lehet; ha x₂ = 1, x₄ szabad.
+
+@ sec-hatizsak
+E: Melyik csomag maximalizálja a CASE03-ban egyedül az eredményértéket?
++ P2 + P3 + P4 + P5: költsége 12, munkaórája 15, eredményértéke 33
+- P2 + P5 + P6 + P7: eredménye 31
+- P2 + P3 + P5 + P7: eredménye 30
+- P1 + P3: eredménye 14
+= A csomag mindkét keretet pontosan kimeríti, és a P4 miatt P2-t is tartalmazza.
+
+E: Miért nem optimális a projektek egyéni pontszám szerinti sorban finanszírozása?
++ mert nem veszi figyelembe a függőségeket, a kizárásokat és a kombinációkat; a CASE03-ban a mohó szabály 31-es eredményt ad a 33-as optimum helyett
+- mert túl lassú
+- mert mindig a legolcsóbb projekteket választja
+- mert csak egy célt vesz figyelembe, holott mindig kettő van
+= Az optimum a legkisebb eredményű P5-öt is tartalmazza, mert az éppen kitölti a keret maradékát. A csomagokat kell összevetni, nem a projekteket.
+
+I+: Kis feladatnál a teljes felsorolás a legbiztosabb megoldási eljárás.
+= A CASE03 256 csomagjából 92 megengedett; mindegyik kiértékelhető.
+
+@ sec-pareto-front
+E: Mikor Pareto-optimális (nem dominált) egy megengedett csomag?
++ ha nincs olyan másik megengedett csomag, amely minden célban legalább olyan jó, és legalább egyben szigorúan jobb
+- ha a legnagyobb az eredményértéke
+- ha a legolcsóbb
+- ha minden célban jobb minden más csomagnál
+= A Pareto-optimális csomagok célértékeinek halmaza a Pareto-front; a CASE03-ban 13 pontból áll.
+
+E: Mit talál meg a súlyozott összeg módszere a Pareto-frontból?
++ csak a támogatott pontokat, amelyek a front konvex burkán fekszenek
+- a front minden pontját
+- csak a dominált pontokat
+- csak a front két végpontját
+= A CASE03 13 frontpontjából csak hat támogatott; a P2 + P3 + P4 (11 egység, 30) például semmilyen súlyozással nem lesz optimális.
+
+E: Miért előnyös az epszilon-korlát módszere?
++ a nem támogatott frontpontokat is megtalálja, és a döntéshozónak természetesebb kérdést tesz fel („mennyi a legtöbb eredmény 9 egységből?”)
+- mert nem kell hozzá korlát
+- mert mindig egyetlen megoldást ad
+- mert gyorsabb a teljes felsorolásnál
+= Haimes és mtsai (1971); ε-t 0-tól 12-ig változtatva a front minden pontja előáll.
+
+S: Ha a költség legfeljebb 12, a P2 + P3 + P4 + P5 csomag 33-as eredményt és 16-os fenntarthatósági hozzájárulást, a P3 + P5 + P6 + P7 + P8 csomag 32-t és 19-et ad. Hány egység fenntarthatósági hozzájárulás nyerhető egy egység eredményről lemondva?
+> 3 ± 0
+= 19 − 16 = 3 egység 33 − 32 = 1 egység eredményért; ez már nem optimalizálási, hanem értékítéleti kérdés.
+
+@ sec-lp
+E: Mit mond ki a lineáris programozás alaptétele?
++ ha a feladatnak van véges optimuma, akkor van optimális csúcspont is
+- minden LP-feladatnak egyetlen optimuma van
+- az optimum mindig a megengedett tartomány belsejében van
+- a megengedett tartomány mindig háromszög
+= Ezért halad a szimplex módszer (Dantzig, 1947) csúcsról csúcsra.
+
+S: Nóra termelési programja: max 3x₁ + 2x₂, feltéve 2x₁ + x₂ ≤ 100, x₁ + x₂ ≤ 80, x₁ ≤ 40. Mekkora a napi maximális fedezet ezer forintban?
+> 180 ± 0 ezer Ft
+= Az optimum a (20; 60) csúcs: 3 · 20 + 2 · 60 = 180.
+
+E: Mit mutat meg az árnyékár (duális változó)?
++ mennyivel nőne az optimális célérték, ha egy korlát jobb oldala egy egységgel bővülne (érzékenységi tartományon belül)
+- egy termék eladási árát
+- a változók alsó korlátját
+- a szimplex lépések számát
+= Nóránál a sütő és a munkaidő árnyékára 1 ezer Ft, a kovászé 0, mert az optimumban 20 tételnyi kovásztartalék marad.
+
+I-: Egészértékű döntési változóknál (projekt, jármű, munkatárs) a folytonos LP-megoldás kerekítése mindig az egészértékű optimumot adja.
+= Sérthet korlátot, vagy messze lehet az optimumtól; a folytonos megoldás csak korlátot ad. Kivétel a szállítási és a hozzárendelési feladat, ahol az LP-megoldás egész értékű.
+
+E: Miért jut a szállítási feladat optimális tervében K3-nak mindkét pékségből?
++ mert P1 kapacitásának maradékát máshol csak drágábban lehetne elhelyezni; az optimum nem a legolcsóbb útvonalak mohó kiosztása
+- mert K3 a legközelebbi kávézó
+- mert a korlátok ezt előírják
+- mert K3 igénye a legkisebb
+= Az optimális terv napi költsége 630 száz forint, azaz 63 ezer forint.
+
+@ sec-magyar-modszer
+S: Hány lehetséges kiosztás van egy négyszemélyes hozzárendelési feladatban?
+> 24 ± 0
+= n! = 4! = 24; tíz személynél már 3,6 millió.
+
+E: Melyik két megfigyelésen alapul a magyar módszer?
++ egy sor vagy oszlop minden eleméből ugyanazt a számot levonva az optimális kiosztás nem változik; és Kőnig tétele: a nullákat lefedő vonalak legkisebb száma egyenlő a független nullák legnagyobb számával
+- a mohó kiosztás mindig optimális, és a sorok cserélhetők
+- a mátrix determinánsa és nyoma
+- a legkisebb elem mindig a megoldás része
+= Harold Kuhn közölte 1955-ben, Kőnig Dénes és Egerváry Jenő 1931-es eredményei előtt tisztelegve.
+
+S: A négy kolléga példájában a mohó kiosztás 19 órát ad. Hány órát takarít meg az optimális, magyar módszerrel kapott kiosztás?
+> 6 ± 0 órát
+= Az optimum 13 óra (Anna – hívások, Bence – adatok, Csilla – honlap, Dani – hírlevél); 19 − 13 = 6.
+
+E: Mi a stabil párosítás célja?
++ ne legyen olyan pár, amelynek mindkét tagja inkább egymással lenne, mint a kiosztott párjával
+- az összköltség minimalizálása
+- hogy mindenki az első választását kapja
+- hogy a párok véletlenszerűek legyenek
+= Gale és Shapley 1962-es algoritmusa mindig talál ilyen párosítást.
+
+@ sec-vegrehajthato
+T: Milyen szempontokat mérlegel a döntéshozó a Pareto-front csomagjai közötti választáskor?
++ a célok közötti átváltást
++ a tartalékot
++ a kockázatot
++ a megvalósíthatóságot
+- a legtöbb projektet tartalmazó csomag automatikus választását
+= Az optimalizálás eredménye nem döntés, hanem szűkített választék.

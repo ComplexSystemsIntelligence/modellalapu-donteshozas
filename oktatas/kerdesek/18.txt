@@ -1,0 +1,113 @@
+# 18. Adatok, előrejelzés, okság és modellvalidálás
+
+@ sec-adatminoseg
+T: Milyen kérdéseket kell feltenni egy adatkészletről, mielőtt modellt illesztünk rá?
++ Mit mér pontosan az adat?
++ Reprezentatív-e a döntési helyzetre?
++ Mekkora a mérési hiba, és van-e szisztematikus torzítás?
+- Hány oszlopa van a táblázatnak?
+= Egy adatmodell nem lehet jobb az adatainál.
+
+E: Miért lehet félrevezető a „kereslet” adata egy túlterhelt ügyfélszolgálaton?
++ mert a beérkezett és a kiszolgált megkeresések száma eltér, ha a túlterhelt napokon sokan feladják
+- mert a kereslet mindig pontosan mérhető
+- mert a kereslet nem függ a naptól
+- mert a keresletet csak becsülni lehet
+= Tisztázni kell, mit mér pontosan az adat.
+
+@ sec-regresszio
+E: Mikor jó egy kategóriamodell kategóriarendszere Page szerint?
++ ha a csoportokon belüli szóródás kicsi a csoportok közöttihez képest
+- ha minél több kategória van
+- ha minden kategóriában azonos számú megfigyelés van
+- ha a kategóriák ábécérendben vannak
+= Minden csoportra a csoport átlagát jósoljuk (például a hét napjai szerint).
+
+E: Mi a túlillesztés?
++ a modell a tanulóadat zaját is megtanulja, és új adatokon rosszabbul teljesít
+- a modell túl egyszerű, és semmit sem tanul meg
+- a modellt túl sok tesztadaton értékeljük
+- a modell együtthatói túl kicsik
+= Ezért kell a modelleket a tanulóadattól független adatokon ellenőrizni.
+
+@ sec-idorendi-felosztas
+E: Miért nem szabad idősornál véletlenszerűen felosztani az adatokat tanuló- és tesztadatra?
++ mert a modell így a jövőbeli adatokból is tanulna, ami a valóságos előrejelzésnél nem lehetséges, és a teszthiba túl optimista lenne
+- mert az idősorok túl rövidek
+- mert a véletlen felosztás lassú
+- mert az idősorban nincs zaj
+= A CASE04-ben az első 18 hónap a tanulóadat, az utolsó hat hónap a tesztadat.
+
+E: Mit jósol a szezonális naiv modell a CASE04 napi igényére?
++ a múlt heti, azonos napi értéket ismétli
+- a tanulóadat teljes átlagát
+- a tegnapi értéket
+- a lineáris trend értékét
+= Egyszerű alapmodell, amelyhez minden összetettebb modellt mérni kell.
+
+@ sec-hibamertek
+S: Három teszthiba 10, −20 és 30. Mekkora a MAE?
+> 20 ± 0
+= MAE = (10 + 20 + 30)/3 = 20.
+
+S: Ugyanerre a három hibára mekkora az RMSE? (egy tizedesre)
+> 21,6 ± 0,1
+= RMSE = √((100 + 400 + 900)/3) = √466,7 ≈ 21,6; a nagy hibákat erősebben bünteti.
+
+E: Mi a CASE04 teszthibáinak fő tanulsága?
++ a regresszió (MAE 23,5) csak valamivel jobb a szezonális naiv modellnél (27,3), az átlagmodell (124,0) nagyon gyenge
+- a regresszió sokszor jobb minden alapmodellnél
+- az átlagmodell a legjobb
+- a modellek egyformán teljesítenek
+= Minden összetettebb modellt alapmodellekhez kell mérni.
+
+E: Miért mutat kisebb hibát (MAE 22,0) a „regresszió adatszivárgással” sor?
++ mert a regressziót a teljes adaton, a tesztadatot is felhasználva illesztették, így a hiba túl optimista
+- mert jobb modell
+- mert több változót használ
+- mert a tesztadat rövidebb
+= Az adatszivárgás a valóságban nem elérhető információt csempész a modellbe.
+
+S: A regresszió teszt-RMSE-je 28,2. Normális hibákat feltételezve mekkora körülbelül a 95%-os bizonytalansági tartomány félszélessége? (egészre)
+> 56 ± 1
+= Az RMSE kétszerese: 2 · 28,2 ≈ 56; egy 450-es előrejelzés mellé ±56-os tartomány tartozik.
+
+E: Egy elemző a normalizálás átlagát és szórását a teljes adatból számolja, majd időrendben bontja tanuló- és tesztadatra. Mi a probléma?
++ adatszivárgás: a tesztadat információja a normalizálás paraméterein keresztül bekerül a modellbe
+- semmi, a normalizálás nem befolyásolja a modellt
+- a modell túl egyszerű lesz
+- a tesztadat elveszik
+= A paramétereket csak a tanulóadatból szabad számolni, és a tesztadatra ugyanazokkal kell transzformálni.
+
+@ sec-oksag
+E: Miért pozitív a CASE04-ben a létszám és a várakozás nyers együttjárása, ha a létszám valódi hatása negatív?
++ mert a kereslet közös ok: a forgalmas napokon több az ügyintéző és hosszabb a sor is
+- mert a több ügyintéző lassabban dolgozik
+- mert az adatok hibásak
+- mert a várakozást rosszul mérték
+= A keresletre kiigazított hatás negatív: több ügyintéző rövidebb várakozást jelent.
+
+E: Mi a különbség P(Y | X = x) és P(Y | do(X = x)) között Pearl keretrendszerében?
++ az első azt írja le, mit figyelünk meg, ha X = x volt; a második azt, mi történne, ha X-et beavatkozással x-re állítanánk
+- a kettő mindig egyenlő
+- az első a beavatkozás, a második a megfigyelés
+- a második csak kísérletben értelmezhető, az első sosem
+= Közös ok esetén a kettő eltér (Pearl, 2009).
+
+I-: Ha egy modell kiváló tesztpontossággal jelzi előre a várakozást a létszámból, akkor beavatkozásnál is helyesen jelzi előre a létszámnövelés hatását.
+= A jó előrejelző nem feltétlenül jó beavatkozási modell: itt a létszám a keresletet jelzi. Az oksági következtetéshez az oksági szerkezetről kell állítást tenni és alátámasztani.
+
+E: Mire figyelmeztet a fekete doboz modell?
++ két, a múltbeli adatokon azonos pontosságú modell egy beavatkozás után ellentétes előrejelzést adhat, mert más a belső feltevésük
+- a fekete doboz modellek mindig pontatlanok
+- a belső működés ismerete felesleges
+- a fekete doboz modellek nem használhatók előrejelzésre
+= Nagy tétnél az értelmezhető modell előnyös.
+
+@ sec-monitorozas
+P: Párosítsd a jelenséget a leírásával!
+~ visszacsatolás :: a modell alapján hozott döntés megváltoztatja a jövőbeli adatokat
+~ adateltolódás :: a kereslet szerkezete változik, és a modell egyre többet téved
+~ monitorozás :: a modell hibájának rendszeres követése a használat során
+~ adatszivárgás :: a tesztidőszak információja bekerül a tanulásba
+= A használatban lévő modellt a visszacsatolás és az adateltolódás miatt monitorozni kell.

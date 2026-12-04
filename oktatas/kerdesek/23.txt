@@ -1,0 +1,119 @@
+# 23. Stratégiai kölcsönhatások
+
+@ sec-jatek-elemei
+T: Mely elemek határoznak meg egy játékot?
++ a szereplők (játékosok)
++ a szereplők stratégiái
++ a kifizetések minden stratégiakombinációra
+- a játék időtartama
+= A kifizetés lehet pénz, de lehet bármilyen, a szereplő számára értelmes érték is.
+
+S: A pályázati versenyben, ha mindkét szervezet a 10 millió forintos nagy pályázatot választja, megosztják a keretet, és mindkettőnek 1 millió Ft többletköltsége van. Mennyit kap egy szervezet?
+> 4 ± 0 millió Ft
+= 10/2 − 1 = 4; ha mindketten a kicsit (6 millió) választják, 6/2 − 1 = 2.
+
+E: Mi a domináns stratégia?
++ olyan stratégia, amely a másik fél bármely választására legalább olyan jó, mint bármely más stratégia
+- a legtöbb kifizetést adó stratégia egy adott helyzetben
+- az erősebb szereplő stratégiája
+- a Nash-egyensúlyban választott stratégia
+= Ha van ilyen, a döntés egyszerű; a pályázati versenyben nincs.
+
+@ sec-nash
+E: Mikor Nash-egyensúly egy stratégiakombináció?
++ ha egyik szereplő sem tudja a saját kifizetését növelni úgy, hogy egyedül változtat a stratégiáján
+- ha a kifizetések összege a legnagyobb
+- ha mindkét szereplő ugyanazt választja
+- ha a szereplők megegyeznek
+= Nash (1950); minden szereplő stratégiája legjobb válasz a többiekére.
+
+E: Hány tiszta Nash-egyensúlya van a pályázati versenynek, és melyek ezek?
++ kettő: a két szervezet szétválik, és mindegyik más pályázatot céloz
+- egy: mindketten a nagyot választják
+- egy: mindketten a kicsit választják
+- nincs tiszta egyensúly
+= Antikoordinációs játék: mindkét félnek az a jó, ha mást választanak.
+
+I-: A Nash-egyensúly a lehető legjobb kimenetet adja a résztvevőknek, és pontosan megjósolja, mi fog történni.
+= Csak azt jelenti, hogy egyoldalú eltérés nem kifizetődő; több egyensúlynál a modell nem mondja meg, melyik valósul meg, és a résztvevők gyakran eltérnek tőle.
+
+E: Mit mutat Axelrod kultúramodellje?
++ a helyi hasonulás tartós globális sokféleséghez vezet: belsőleg egységes, élesen elváló régiók alakulnak ki
+- a helyi hasonulás végül teljes egységességet hoz
+- a kultúra véletlenszerűen változik
+- a szomszédok soha nem hatnak egymásra
+= A koordinációs egyensúlyok sok kérdésben egyszerre kultúraként értelmezhetők.
+
+@ sec-szepsegverseny
+S: Kétharmados szépségverseny: a 0. szintű játékos átlagosan 50-et tippel. Mit tippel a 2. szintű játékos? (egy tizedesre)
+> 22,2 ± 0,1
+= Az 1. szintű 50 · 2/3 ≈ 33,3-at, a 2. szintű 33,3 · 2/3 ≈ 22,2-t tippel.
+
+E: Mi a kétharmados szépségverseny egyetlen Nash-egyensúlya?
++ mindenki 0-t választ
+- mindenki 33-at választ
+- mindenki 50-et választ
+- mindenki 67-et választ
+= Az ismételt kiküszöbölés (67, 44, …) a nullához vezet; a valódi játékosok azonban ritkán gondolkodnak ilyen mélyen.
+
+E: Miért nem nyer feltétlenül az, aki az egyensúlyi 0-t tippeli egy valódi csoportban?
++ mert a nyerő tipp a többiek tényleges gondolkodási mélységétől függ, és a legtöbben csak egy-két lépést gondolnak előre
+- mert a 0 nem megengedett tipp
+- mert a játék véletlenszerű
+- mert a 0 mindig nyer
+= A k-szintű gondolkodás modellje; ismételt játékban a tippek körről körre a nulla felé csúsznak (Nagel, 1995).
+
+@ sec-kevert
+S: A saját várható kifizetés a nagy pályázattal 4q + 10(1 − q), a kicsivel 6q + 2(1 − q). Mekkora q mellett közömbös a döntés?
+> 0,8 ± 0,005
+= 4q + 10 − 10q = 6q + 2 − 2q ⇒ 8 = 10q ⇒ q* = 0,8.
+
+S: A szimmetrikus kevert egyensúlyban mindkét szervezet 0,8 valószínűséggel pályázik a nagyra. Mekkora valószínűséggel választják ugyanazt?
+> 0,68 ± 0,005
+= 0,8² + 0,2² = 0,64 + 0,04 = 0,68; a várható kifizetés 5,2 millió Ft, rosszabb bármelyik tiszta egyensúlynál.
+
+E: Hogyan értelmezhető a kevert stratégia egy szervezet számára, amely ritkán dob fel érmét?
++ úgy, hogy a versenytárs nem tudja előre megjósolni a döntést, vagy hogy egy sok hasonló szervezetből álló sokaságban adott arányuk választja az egyik lehetőséget
+- úgy, hogy a szervezet valóban érmét dob
+- úgy, hogy a szervezet mindkét pályázatot beadja
+- nem értelmezhető
+= A modell azt az arányt adja meg, amelynél már senkinek sem éri meg változtatni.
+
+@ sec-blotto
+E: Miért nincs a Blotto-játékban legjobb tiszta erőforrás-elosztás?
++ mert a nyerés nem tranzitív: minden tiszta elosztásra van legyőző válasz
+- mert az erőforrások végtelenek
+- mert a frontok száma változik
+- mert mindig döntetlen az eredmény
+= Három front, 6–6 egység: (2; 2; 2)-t legyőzi (3; 3; 0), azt (4; 0; 2), azt (0; 1; 5), amelyet viszont (2; 2; 2) győz le.
+
+E: Mi a gyengébb fél optimális stratégiája a Blotto-játékban (például 7–8 egység a 10 ellen)?
++ felad egy frontot, és a maradékra koncentrál, véletlenszerűen választva, melyiket adja fel
+- egyenletesen osztja el az erőforrásait
+- mindent egy frontra tesz
+- feladja a játékot
+= Roberson (2006); 6 vagy kevesebb egységgel a gyengébb fél 10 ellen mindig veszít.
+
+@ sec-sorrendi
+E: Miért nem hihető az inkumbens árháborúval való fenyegetése a belépési játékban?
++ mert ha a belépő már a piacon van, az inkumbensnek az alkalmazkodás a jobb; visszagöngyölítéssel a belépő ezt előre látja, és belép
+- mert az árháború tilos
+- mert a belépő erősebb
+- mert az inkumbens nem tud árat csökkenteni
+= A sorrendi játékot játékfával és visszagöngyölítéssel oldjuk meg.
+
+T: Mitől lesz hiteles egy elköteleződés (Schelling, 1960)?
++ a másik fél látja
++ költséges
++ nehezen visszafordítható
+- olcsón visszavonható bejelentés
+= Például előzetes kapacitásberuházás, amely mellett az árháború valóban jobb lenne az inkumbensnek.
+
+@ sec-jatek-hatarok
+T: Mely feltevéseket kell megvizsgálni egy játékelméleti modell alkalmazásakor?
++ ismertek-e a szereplők és a stratégiák
++ ismertek-e a kifizetések
++ racionalitás és a racionalitás közös tudása
++ egyszeri vagy ismételt játék
+- a játék neve
+= A modell értéke ritkán a pontos előrejelzés; inkább a másik fél nézőpontjának végiggondolására kényszerít.

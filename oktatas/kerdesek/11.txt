@@ -1,0 +1,116 @@
+# 11. Outranking: PROMETHEE és ELECTRE
+
+@ sec-osszehasonlithatatlansag
+E: Mi a különbség a közömbösség és az összehasonlíthatatlanság között?
++ közömbösségnél a két jelölt nagyjából egyformán jó; összehasonlíthatatlanságnál nem tudjuk megmondani, melyik a jobb, mert az egyik bizonyos szempontokban, a másik másokban jobb, és nincs elfogadott átváltás
+- a kettő ugyanaz, csak más módszerben
+- közömbösségnél hiányoznak az adatok, összehasonlíthatatlanságnál nem
+- összehasonlíthatatlanságnál a két jelölt minden kritériumban egyenlő
+= Az outranking-módszerek három viszonyt különböztetnek meg: preferencia, közömbösség, összehasonlíthatatlanság.
+
+I+: Egy részleges rangsor, amelyben néhány pár nincs összevetve, kevesebbet állít, de amit állít, azt jobban alátámasztja.
+= Az összehasonlíthatatlanság nem figyelmetlenség, hanem a helyzet őszinte jele.
+
+@ sec-paros-folény
+S: Lineáris preferenciafüggvény a kiesésre: q = 1 nap, p = 4 nap. Mekkora a preferencia 2,5 napos különbségnél?
+> 0,5 ± 0,005
+= P = (d − q)/(p − q) = (2,5 − 1)/(4 − 1) = 0,5.
+
+S: A költség küszöbei q = 0,5 és p = 2 millió Ft. Mekkora A preferenciája D-vel szemben, ha A egymillió forinttal olcsóbb? (három tizedesre)
+> 0,333 ± 0,002
+= (1 − 0,5)/(2 − 0,5) = 0,333.
+
+E: Mit jelent a q közömbösségi és a p preferenciaküszöb a PROMETHEE-ben?
++ q alatt a különbség nem számít, p fölött teljes a preferencia, köztük fokozatosan erősödik
+- q a minimális elfogadható érték, p a cél
+- q a súly alsó, p a felső határa
+- q és p a kritérium horgonyai
+= Követelmény: 0 ≤ q < p, és a küszöböket a nyers mértékegységben adjuk meg.
+
+E: Miért 0 a D preferenciája A-val szemben a szervizpontokban, holott D-nek eggyel több szervizpontja van?
++ mert az egy darab különbség éppen a közömbösségi küszöbön (q = 1) van, és q-ig a különbség nem számít
+- mert a szervizpontok súlya nulla
+- mert a szervizpont költségjellegű kritérium
+- mert D-nek valójában kevesebb szervizpontja van
+= P(d) = 0, ha d ≤ q.
+
+S: π(D, A) = 0,15 · 1 + 0,15 · 0,667 + 0,10 · 0,667. Mekkora a páros preferenciaindex? (három tizedesre)
+> 0,317 ± 0,002
+= 0,15 + 0,100 + 0,067 ≈ 0,317; fordítva π(A, D) = 0,35 · 0,333 + 0,15 · 1 ≈ 0,267.
+
+@ sec-promethee-aramok
+E: Mit mér a pozitív áram (φ⁺) a PROMETHEE-ben?
++ azt, hogy a jelölt átlagosan mennyire szárnyalja túl a többit
+- azt, hogy a jelöltet mennyire szárnyalják túl
+- a jelölt súlyozott összegét
+- a jelölt távolságát az ideálponttól
+= A negatív áram (φ⁻) azt méri, mennyire szárnyalják túl őt; a nettó áram φ = φ⁺ − φ⁻.
+
+I+: A PROMETHEE II nettó áramainak összege nulla.
+= Minden páros index egyszer a pozitív, egyszer a negatív áramba kerül.
+
+E: Mi a CASE02 PROMETHEE II-rangsora?
++ D > A > B > C, ugyanaz, mint az additív modellé
+- D > C > B > A, ugyanaz, mint a TOPSIS-é
+- A > D > B > C
+- B > D > A > C
+= D nettó árama 0,1493, A-é 0,1243, B-é 0,0132, C-é −0,2868.
+
+E: Miért összehasonlíthatatlan D és A a PROMETHEE I szerint?
++ mert A pozitív árama nagyobb, D negatív árama viszont kisebb, így a két áram ellentmond egymásnak
+- mert nettó áramuk pontosan egyenlő
+- mert hiányoznak az adataik
+- mert mindkettő túlszárnyalja C-t
+= A PROMETHEE I csak akkor mondja egy jelöltet jobbnak, ha mindkét áram szerint az.
+
+@ sec-kuszobok
+T: Milyen forrásokból eredhet a küszöbök megválasztása a könyv szerint?
++ a mérési pontosság
++ a döntési jelentőség
++ a döntéshozó megítélése
+- a jelöltek eredményének ismerete után a kívánt sorrend
+= Jó gyakorlat a küszöböket a döntéshozóval közösen, a jelöltek ismerete előtt rögzíteni, és dokumentálni a forrásukat.
+
+E: Mit veszít el a PROMETHEE II nettó árama a PROMETHEE I részleges relációjához képest?
++ azt az információt, hogy két hasonló nettó áramú jelölt közül az egyik sokat szárnyal túl és őt is sokan, a másik keveset és őt is kevesen
+- a súlyok hatását
+- a küszöbök hatását
+- semmit, a kettő egyenértékű
+= Ha a két eredmény eltér, a részleges reláció a megbízhatóbb jelzés arra, hol nincs egyértelmű fölény.
+
+@ sec-electre
+E: Milyen két feltételnek kell teljesülnie ahhoz, hogy az ELECTRE I-ben a túlszárnyalja b-t?
++ a konkordancia elérje a konkordanciaküszöböt, és a diszkordancia ne haladja meg a diszkordanciaküszöböt
+- a súlyozott összeg nagyobb legyen, és a költség kisebb
+- a pozitív áram nagyobb legyen, és a negatív kisebb
+- minden kritériumban jobb legyen
+= c(a, b) ≥ ĉ és D(a, b) ≤ d̂; a diszkordanciafeltétel a vétó gondolatát hordozza.
+
+S: A CASE02-ben A ott legalább olyan jó, mint C, ahol a súlyok 0,35, 0,15 és 0,10. Mekkora a c(A, C) konkordancia?
+> 0,60 ± 0,005
+= c(A, C) = 0,35 + 0,15 + 0,10 = 0,60, ami a 0,65-ös küszöb alatt van.
+
+E: Mi a CASE02 ELECTRE I-relációjának magja (ĉ = 0,65, d̂ = 0,40)?
++ {A, D}: D túlszárnyalja B-t és C-t, A-t pedig senki sem szárnyalja túl
+- {D}
+- {A, B, C, D}
+- {B, C}
+= Az ELECTRE I tehát azt mondja: a választás A és D között dől el; ez kevesebbet állít, mint egy rangsor, de őszintén.
+
+I-: Az ELECTRE I eredménye mindig teljes rangsor.
+= Részleges relációt ad; ebből a magot szokás meghatározni.
+
+@ sec-electre-valtozatok
+P: Párosítsd a módszert a jellemző kimenetével!
+~ PROMETHEE II :: teljes rangsor a nettó áram szerint
+~ PROMETHEE I :: részleges rangsor a két áram alapján
+~ ELECTRE I :: részleges reláció kiválasztási problémára, éles küszöbökkel
+~ ELECTRE III :: rangsorolás kritériumonkénti, fokozatos vétóval
+= A konstrukciók különböznek; képleteiket nem szabad keverni.
+
+E: Miért probléma, ha valaki az ELECTRE III vétóküszöbét az ELECTRE I diszkordanciaképletébe építi?
++ mert az ELECTRE III vétója kritériumonként, nyers mértékegységben adott és fokozatosan gyengít, az ELECTRE I diszkordanciája egyetlen maximum a közös értékskálán, éles küszöbbel
+- mert az ELECTRE III nem használ küszöböket
+- mert az ELECTRE I nem ismeri a súlyokat
+- nem probléma, a két konstrukció azonos
+= A keverés olyan eljárást ad, amelyre egyik eredeti módszer tulajdonságai sem érvényesek.

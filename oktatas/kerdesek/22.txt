@@ -1,0 +1,117 @@
+# 22. Hálózatok, aggregáció és emergens következmények
+
+@ sec-graf
+E: Mit mér a közöttiségi központiság (betweenness)?
++ a csomópontpárok közötti legrövidebb utak mekkora része halad át egy adott csomóponton, vagyis a közvetítő szerepet
+- a csomópont közvetlen kapcsolatainak számát
+- a szomszédok egymás közötti kapcsolódását
+- a csomópont távolságát a hálózat közepétől
+= A 22.1. ábrán a 2–7. csomópont fokszáma azonos, de a híd két végének (4., 5.) közöttisége 0,571, a többieké legfeljebb 0,119.
+
+E: Mit mér a csoportosulási együttható?
++ azt, hogy egy csomópont szomszédai milyen arányban kapcsolódnak egymáshoz is („a barátaim barátai egymás barátai-e”)
+- a legrövidebb utak átlagos hosszát
+- a kapcsolatok számát
+- a hálózat csomópontjainak számát
+= Az átlagos úthossz (L) és a csoportosulás (C) a kicsi világ jelenség két mérőszáma.
+
+@ sec-kicsi-vilag
+E: Miért csökkenti két távoli kapcsolat erősen az átlagos úthosszt, miközben a csoportosulás alig változik?
++ mert egy távoli kapcsolat sok csomópontpár útját rövidíti le egyszerre, a csoportosulást viszont csak a két végpont helyi szerkezetében módosítja
+- mert a távoli kapcsolatok erősebbek
+- mert a csoportosulás nem függ a kapcsolatoktól
+- mert az úthossz mindig a kapcsolatok számával arányos
+= A húszcsomópontos gyűrűben az úthossz 2,90-ről 2,35-re, a csoportosulás csak 0,50-ről 0,46-ra csökken.
+
+E: Mi Granovetter „gyenge kapcsolatok ereje” tételének lényege?
++ az új információ gyakran gyenge kapcsolatokon (ismerősökön) érkezik, mert ezek hidalják át a szoros csoportok közötti távolságot
+- a gyenge kapcsolatok mindig megbízhatatlanok
+- csak az erős kapcsolatok közvetítenek információt
+- a gyenge kapcsolatokat meg kell szüntetni
+= A szoros csoporton belül mindenki ugyanazt tudja; a hidak hoznak újat.
+
+I-: Egy kicsi világ hálózatban a rövid átlagos úthossz garantálja, hogy az információ gyorsan mindenkihez eljut.
+= Az információ elakadhat, torzulhat; ha a hídszerepű emberek túlterheltek vagy nem érdekeltek, a terjedés lassú lehet.
+
+@ sec-preferencialis
+E: Mit állít Barabási és Albert preferenciális kapcsolódási modellje?
++ az új csomópontok nagyobb eséllyel kapcsolódnak a már sok kapcsolattal rendelkezőkhöz, ezért a fokszámok nagyon egyenetlenek lesznek
+- minden csomópont azonos számú kapcsolatot kap
+- a kapcsolatok véletlenszerűek és egyenletesek
+- a régi csomópontok elveszítik a kapcsolataikat
+= Ez magyarázza, miért van sok valódi hálózatban néhány nagyon központi csomópont.
+
+E: Hogyan viszonyul egymáshoz a hosszú farok és a Pareto-elv?
++ ugyanannak a koncentrált eloszlásnak két nézőpontja: a Pareto-elv a fejre, a hosszú farok a sok kicsi együttes értékére figyelmeztet
+- ellentmondanak egymásnak
+- a hosszú farok csak kis piacokon érvényes
+- a Pareto-elv a farokra, a hosszú farok a fejre figyel
+= A szemléltető példában a 20 legnépszerűbb tétel a kereslet 47%-át, a többi 180 az 53%-át adja.
+
+@ sec-schelling
+E: Mit mutat a Schelling-modell?
++ enyhe egyéni preferenciák (1/3-os hasonlósági küszöb) a kölcsönhatások révén erős elkülönüléshez vezethetnek (a hasonló szomszédok aránya 49%-ról 80%-ra nő)
+- az erős elkülönülés mindig erős egyéni előítéletből ered
+- a szereplők véletlenszerűen költöznek
+- a rendszerszintű minta mindig megegyezik az egyéni szándékkal
+= A rendszerszintű kimenet nem következik közvetlenül az egyéni szándékokból.
+
+I-: A Schelling-modell bizonyítja, hogy egy konkrét város elkülönülését enyhe egyéni preferenciák okozzák.
+= A szimuláció szemléltetés, nem empirikus bizonyítás; az eredmény a frissítés sorrendjétől, a szomszédság definíciójától és a rács széleitől is függ.
+
+@ sec-eletjatek
+P: Párosítsd az Életjáték helyzetét a következményével!
+~ halott sejt, pontosan három élő szomszéd :: életre kel
+~ élő sejt, két vagy három élő szomszéd :: életben marad
+~ élő sejt, négy élő szomszéd :: meghal (túlnépesedés)
+~ élő sejt, egy élő szomszéd :: meghal (elszigeteltség)
+= Conway három szabályából csendéletek, oszcillátorok és siklók születnek.
+
+E: Miért nincs általános rövidítés az Életjáték jövőjének előrejelzésére?
++ mert az Életjáték univerzális számítógép, így a kihalás kérdése a megállási problémával rokon
+- mert a szabályok véletlenszerűek
+- mert a rács végtelen
+- mert a sejtek száma állandó
+= Berlekamp és mtsai (1982); csak a lépésenkénti szimuláció adja meg a választ.
+
+S: Hány elemi sejtautomata-szabály létezik Wolfram rendszerében (három cella, két állapot)?
+> 256 ± 0
+= A három cella 2³ = 8 állapotához egy-egy új állapotot rendelve 2⁸ = 256 szabály adódik.
+
+S: A Sierpiński-háromszög három, felére kicsinyített másolatból áll. Mekkora a hasonlósági dimenziója? (három tizedesre)
+> 1,585 ± 0,002
+= D = log N / log(1/r) = log 3 / log 2 ≈ 1,585: több, mint egy vonal, kevesebb, mint egy felület.
+
+S: A Koch-görbe négy, harmadára kicsinyített másolatból áll. Mekkora a hasonlósági dimenziója? (három tizedesre)
+> 1,262 ± 0,002
+= D = log 4 / log 3 ≈ 1,262.
+
+E: Mi a káoszjáték?
++ egy háromszög csúcsai közül véletlenszerűen választunk egyet, és félúton lépünk felé; néhány ezer lépés után a pontfelhő a Sierpiński-háromszöget rajzolja ki
+- egy kaotikus differenciálegyenlet-rendszer
+- a 30-as szabályú sejtautomata
+- egy véletlen bolyongás egy rácson
+= Barnsley (1988): véletlen lépésekből szabályos fraktál.
+
+@ sec-kapcsolati-terkep
+E: Mit mutat meg az ajánlások családfája (eredetfája)?
++ mennyire függ a tevékenység néhány közvetítőtől, akiken keresztül az ügyfelek érkeztek
+- a cég szervezeti felépítését
+- az ügyfelek elégedettségét
+- a bevételek időbeli alakulását
+= A The Decision Book egyik kerete (Krogerus és Tschäppeler, 2011).
+
+@ sec-halozati-beavatkozas
+T: Milyen hálózati beavatkozásokat mérlegel a CASE06 koordinátora?
++ híd építését két elkülönült csoport között
++ a nagy közöttiségű hidak tehermentesítését egy második csatornával
++ a helyi továbbítási szabály megváltoztatását
+- a legtöbb kapcsolattal rendelkező szereplő kizárását
+= A beavatkozást a szerkezetre és a szabályokra kell irányítani.
+
+E: Két hálózat átlagos fokszáma azonos. Következik-e ebből, hogy hasonlóan terjed bennük az információ?
++ nem: az átlag elrejti a szerkezetet; az egyik lehet összefüggő, kicsi világ jellegű, a másik két elszigetelt részre eshet
+- igen, az átlagos fokszám meghatározza a terjedést
+- igen, ha a csomópontok száma is azonos
+- csak akkor nem, ha az egyik hálózat irányított
+= Az aggregáció korlátja: a döntéshez a szerkezetet magát kell megvizsgálni.

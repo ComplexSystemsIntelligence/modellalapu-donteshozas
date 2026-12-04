@@ -1,0 +1,111 @@
+# 10. TOPSIS és az ideális megoldás közelsége
+
+@ sec-idealpont
+E: Mi a pozitív ideál a TOPSIS-ban?
++ egy elképzelt jelölt, amely minden kritériumban a jelöltek legjobb értékét veszi fel
+- a legtöbb pontot elérő valódi jelölt
+- a döntéshozó által megadott célérték-vektor
+- a jelöltek átlaga
+= A negatív ideál ennek ellentéte: minden kritériumban a legrosszabb érték.
+
+E: Miben különbözik az euklideszi távolságra épülő TOPSIS az additív modelltől a hátrányok kezelésében?
++ az euklideszi távolságban a nagy egyedi eltérések négyzetesen számítanak, így egy nagy hátrány erősebben ront, mint több kisebb
+- a TOPSIS a hátrányokat figyelmen kívül hagyja
+- a TOPSIS a hátrányokat lineárisan összegzi, az additív modell négyzetesen
+- semmiben, a két módszer mindig azonos rangsort ad
+= Az additív modellben a hátrányok lineárisan összegződnek, és teljes kompenzáció érvényesül.
+
+I+: A TOPSIS normalizálással kezd, mert a távolság csak közös skálán értelmezhető.
+= Különböző mértékegységű kritériumok (Ft, km, g/km) távolsága normalizálás nélkül értelmetlen lenne.
+
+@ sec-topsis-lepesek
+E: Mi a TOPSIS négy lépésének helyes sorrendje?
++ vektornormalizálás → súlyozás → ideálok meghatározása → távolságok és relatív közelség
+- súlyozás → ideálok → normalizálás → rangsor
+- ideálok → távolságok → normalizálás → súlyozás
+- normalizálás → távolságok → súlyozás → ideálok
+= Hwang és Yoon (1981) eljárása.
+
+S: A kézi példában a költség három értéke 10, 14 és 11 millió Ft. Mekkora a vektornormalizálás nevezője (két tizedesre)?
+> 20,42 ± 0,02
+= √(10² + 14² + 11²) = √417 ≈ 20,42.
+
+E: Költségjellegű kritériumnál mi a pozitív és mi a negatív ideál?
++ a pozitív ideál a súlyozott normált oszlop legkisebb, a negatív ideál a legnagyobb értéke
+- a pozitív ideál a legnagyobb, a negatív a legkisebb érték
+- mindkettő az oszlop átlaga
+- a pozitív ideál nulla, a negatív ideál egy
+= Haszonkritériumnál fordítva: a pozitív ideál a maximum.
+
+S: A kézi példában D távolsága a pozitív ideáltól d⁺ = 0,0916, a negatívtól d⁻ = 0,0791. Mekkora D relatív közelsége? (három tizedesre)
+> 0,464 ± 0,002
+= C = d⁻/(d⁺ + d⁻) = 0,0791 / (0,0916 + 0,0791) ≈ 0,464.
+
+E: Mekkora a relatív közelség, ha a jelölt egybeesik a pozitív ideállal?
++ 1
+- 0
+- 0,5
+- nem értelmezhető
+= Ekkor d⁺ = 0, így C = d⁻/d⁻ = 1; a negatív ideállal egybeeső jelöltnél C = 0.
+
+@ sec-topsis-case02
+E: Mi a CASE02 TOPSIS-rangsora a bázissúlyokkal?
++ D > C > B > A
+- D > A > B > C
+- A > D > C > B
+- C > D > B > A
+= Az additív rangsor D > A > B > C; D mindkét módszer szerint első, A és C helyet cserél.
+
+E: Miért kerül A a TOPSIS-rangsor végére, holott az additív modellben második?
++ mert a kibocsátásban nagyon messze esik a legjobb értéktől (150 g/km a 30 g/km-rel szemben), és ez a nagy eltérés a távolságban négyzetesen számít
+- mert A a legdrágább jelölt
+- mert a TOPSIS a hatótávot nem veszi figyelembe
+- mert számolási hiba történt
+= Az additív modellben ugyanezt a hátrányt a költségben és a hatótávban elért előnye lineárisan kompenzálja.
+
+@ sec-topsis-normalizalas
+E: Miért változhat meg egy meglévő jelölt TOPSIS-pontszáma egy új jelölt felvételekor?
++ mert a normalizálás és az ideálok a jelöltekből számolódnak
+- mert a súlyokat újra kell számolni
+- mert az új jelölt mindig a pozitív ideál lesz
+- mert a TOPSIS véletlenszerű
+= A CASE01-ben egy minden szempontból rosszabb hatodik laptop felvétele L1 közelségét 0,634-ről 0,698-ra emeli, mert a negatív ideál távolabb kerül.
+
+I-: Ha a felvett új jelölt minden szempontból rosszabb a meglévőknél, a meglévők TOPSIS-pontszáma nem változik.
+= Változik: a dominált jelölt a negatív ideált tolja el, így a meglévők pontszáma módosul, szoros helyzetben a sorrendjük is.
+
+T: Mely hibákat kell elkerülni a TOPSIS alkalmazásakor?
++ a súlyok kétszeri alkalmazását (a normált mátrixra és a távolságképletben is)
++ a nullával való osztást, ha egy oszlop minden eleme nulla
+- a vektornormalizálást
+- a negatív ideál kiszámítását
+= A kétszeres súlyozás a súlyok négyzetét alkalmazná; a csupa nulla oszlop nem különbözteti meg a jelölteket, ezért ki kell hagyni.
+
+E: Mi a hatása, ha valaki a súlyokat a normált mátrixra és a távolságképletben is alkalmazza?
++ a súlyok négyzete érvényesül, ami a nagy súlyú kritériumokat aránytalanul felerősíti
+- semmi, mert a súlyok összege 1
+- a rangsor megfordul
+- a relatív közelség 1 fölé nő
+= A súlyokat csak egyszer szabad alkalmazni.
+
+@ sec-topsis-vs-additiv
+T: Mely források magyarázzák a TOPSIS és az additív modell eltérő rangsorát?
++ a geometria: lineáris összegzés vagy euklideszi távolság
++ a skálázás: rögzített horgonyok vagy a jelöltekből számolt vektornormalizálás
++ a súlyok jelentése: ugyanaz a súlyszám más skálához kötődik
+- számolási hiba az egyik módszerben
+= Az azonos súlyszámok különböző módszerekben nem azonos preferenciát jelentenek.
+
+E: Melyik eredmény a „helyes”, ha a TOPSIS és az additív modell eltérő rangsort ad?
++ egyik sem modellfüggetlen igazság; azt kell eldönteni, melyik módszer feltevései illenek a döntéshozó preferenciáihoz
+- mindig a TOPSIS, mert matematikailag kifinomultabb
+- mindig az additív modell, mert egyszerűbb
+- a két rangsor átlaga
+= A CASE02-ben D mindhárom vizsgált módszerrel (additív, TOPSIS, PROMETHEE II) első, ami erősíti a javaslatot.
+
+P: Párosítsd a fogalmat a TOPSIS-beli szerepével!
+~ vektornormalizálás :: közös skálára hozza a kritériumokat
+~ pozitív ideál :: minden kritériumban a legjobb érték
+~ negatív ideál :: minden kritériumban a legrosszabb érték
+~ relatív közelség :: d⁻/(d⁺ + d⁻), a rangsorolás alapja
+= A rangsor a relatív közelség csökkenő sorrendje.

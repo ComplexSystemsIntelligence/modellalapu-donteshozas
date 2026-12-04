@@ -1,0 +1,134 @@
+# 19. Időbeli következmények: készletek, növekedés és stabilitás
+
+@ sec-keszlet-aram
+E: Hogyan különíthető el a készlet és az áram a mértékegység alapján?
++ a készlet egy pillanatban mérhető mennyiség (például ügy), az áram időegységre vett ütem (például ügy/hét)
+- a készlet mindig pénzben, az áram darabban mérendő
+- a kettő mértékegysége azonos
+- az áram mindig negatív, a készlet pozitív
+= Forrester (1961), Sterman (2000).
+
+S: A hátralék 300 ügy, hetente 500 ügy érkezik, a kapacitás heti 480 ügy. Mekkora a hátralék két hét múlva?
+> 340 ± 0 ügy
+= B(t+1) = B(t) + beérkezés − teljesítés: 300 + 20 + 20 = 340.
+
+E: Miért csak ideiglenesen csökkenti a hátralékot az egyszeri pluszhét a CASE04-ben?
++ mert utána a beérkezés (500) továbbra is meghaladja a teljesítést (480), így a hátralék ismét heti 20 üggyel nő
+- mert a pluszhéten több ügy érkezik
+- mert a munkatársak a pluszhét után lassabban dolgoznak
+- mert a pluszhét hatása késleltetett
+= A huszadik hétre 550-re emelkedik, többre, mint a beavatkozás előtt; tartós hatás csak a be- és kiáramlás viszonyának megváltoztatásától várható.
+
+@ sec-keszletezes
+S: Lili kávézója: éves igény D = 1000 kg, rendelési költség S = 20 000 Ft, tartási költség h = 4000 Ft/kg/év. Mekkora a gazdaságos tételnagyság?
+> 100 ± 0 kg
+= Q* = √(2DS/h) = √(2 · 1000 · 20 000 / 4000) = 100 kg; évente tízszer érdemes rendelni.
+
+E: Mi igaz az optimális (EOQ) tételnagyságra?
++ a rendelési és a tartási költség éppen egyenlő, és a költséggörbe a minimum körül lapos
+- a tartási költség nulla
+- a rendelési költség a legkisebb lehetséges
+- egy kis eltérés is nagy költségnövekedést okoz
+= Havi rendelésnél (kb. 83 kg) Lili csak 1,7%-kal fizet többet, heti rendelésnél viszont 2,7-szer annyit.
+
+S: Heti igény átlaga 20 kg, szórása 5 kg, az átfutási idő 1 hét, a 95%-os szinthez z = 1,645. Mekkora a biztonsági készlet? (egy tizedesre)
+> 8,2 ± 0,1 kg
+= z · σ · √L = 1,645 · 5 · 1 ≈ 8,2 kg; az újrarendelési pont 20 + 8,2 = 28,2 kg.
+
+S: Az újságárus-modellben a hiány költsége cᵤ = 6000 Ft, a többlet költsége cₒ = 3000 Ft. Mekkora a kritikus hányados? (három tizedesre)
+> 0,667 ± 0,002
+= cᵤ/(cᵤ + cₒ) = 6000/9000 ≈ 0,667; normális igénynél (120, szórás 30) Q* ≈ 120 + 0,43 · 30 ≈ 133 csokor.
+
+E: Mi az „átlagok hibája” (Savage) a készletezésben?
++ ha a bizonytalan igény helyére a várható értékét írjuk, és arra optimalizálunk, a terv szisztematikusan téved
+- az átlag számításában elkövetett kerekítési hiba
+- a medián használata az átlag helyett
+- túl sok adat átlagolása
+= A várható igényre méretezett készlet a ciklusok nagyjából felében kifogy; a helyes kérdés, mennyibe kerül a túl sok vagy túl kevés.
+
+@ sec-novekedes-tipusai
+S: 10%-os időszakonkénti kamatos növekedésnél hány időszak alatt duplázódik meg a készlet? (egy tizedesre)
+> 7,3 ± 0,1 időszak
+= ln 2 / ln 1,1 ≈ 7,3; harminc időszak alatt tizenhétszeresére nő.
+
+I+: Az exponenciális növekedés a pozitív visszacsatolás jele, de a valóságban előbb-utóbb egy erőforrás korlátozza.
+= Kezdetben lassúnak tűnik, aztán egyre gyorsul; a korlát telítődést okoz.
+
+@ sec-kesleltetes
+E: Hogyan okozhat a késleltetés ingadozást egy negatív visszacsatolású rendszerben?
++ ha a döntés a jelenlegi állapot alapján születik, de csak később hat, a döntéshozó könnyen túlreagál, és a rendszer a célszint körül leng
+- a késleltetés mindig stabilizál
+- a késleltetés csak pozitív visszacsatolásnál számít
+- a késleltetés megszünteti a visszacsatolást
+= Forrester ipari dinamikai modelljei az ellátási láncokban mutatták meg ezt.
+
+E: Mi történik a várakozással egy egyszerű sorbanállási rendszerben, ha a kihasználtság 80%-ról 90%-ra nő?
++ megduplázódik, mert W = 1/(μ − λ) a kihasználtsággal egyre meredekebben nő
+- 10%-kal nő
+- nem változik
+- felére csökken
+= 95%-nál megnégyszereződik; kis többletkapacitás egy közel teljesen kihasznált rendszerben aránytalanul sokat javít.
+
+@ sec-allapotter
+E: Mit ír le az állapottér-modell?
++ az állapotvektor időbeli változását a bemenetek függvényében, differencia- vagy differenciálegyenlettel
+- csak a rendszer egyensúlyát
+- a rendszer kimenetét az állapot nélkül
+- a bemenetek valószínűségeloszlását
+= x(t+1) = f(x(t), u(t)) diszkrét, ẋ = F(x, u) folytonos időben; a kimenet y = g(x).
+
+@ sec-egyensuly
+E: Mikor aszimptotikusan stabil egy diszkrét idejű lineáris rendszer egyensúlya?
++ ha a mátrix minden sajátértékének abszolút értéke 1-nél kisebb
+- ha a sajátértékek valós része pozitív
+- ha a mátrix determinánsa 1
+- ha van egyensúly
+= Folytonos időben a feltétel: minden sajátérték valós része negatív. A komplex sajátértékek lengést jeleznek.
+
+S: A hátralékmodell sajátértékei λ = 0,75 ± 0,43i. Mekkora az abszolút értékük? (két tizedesre)
+> 0,87 ± 0,01
+= √(0,75² + 0,43²) ≈ 0,86–0,87 < 1: csillapodó lengéssel áll vissza a célszintre. τ = 0,8 hétnél |λ| = 1,06: erősödő lengés.
+
+E: Miért stabilizálná a folytonosan igazító vezető a hátralékot bármilyen τ mellett, a heti ritmusú viszont nem?
++ mert a folytonos rendszer mátrixának nyoma negatív, determinánsa pozitív, így a sajátértékek valós része mindig negatív; az instabilitást a szabály és a heti döntési ritmus találkozása okozza
+- mert a folytonos vezető gyorsabban dolgozik
+- mert a heti vezető rossz szabályt használ
+- mert a folytonos rendszerben nincs hátralék
+= A döntési ritmus maga is a rendszer része.
+
+@ sec-ljapunov
+E: Mi a Ljapunov-függvény gondolata?
++ egy energiaszerű függvény, amely az egyensúlyban a legkisebb, és a rendszer mozgása során mindig csökken; létezése konvergenciát bizonyít a pálya kiszámítása nélkül
+- a rendszer sajátértékeinek összege
+- a pálya pontos képlete
+- a kezdőfeltételek valószínűsége
+= Page példája: ha minden lépés legalább egy rögzített minimummal csökkent egy korlátos mennyiséget, a folyamat véges sok lépés után megáll.
+
+I-: Ha egy modellben megtaláltuk az egyensúlyi állapotot, a rendszer biztosan oda is jut.
+= A konvergenciához stabilitás kell, amely a szabálytól, a késleltetéstől, a döntési ritmustól és a paraméterektől függ.
+
+@ sec-logisztikus
+E: Mi a Solow-modell első döntéshozói tanulsága?
++ a megtakarítási ráta emelése csak a kibocsátás szintjét emeli, a tartós növekedési ütemet nem
+- a megtakarítás növelése mindig növeli a fogyasztást
+- a tőke határhozadéka növekvő
+- a tartós növekedés forrása a tőkefelhalmozás
+= Kétszeres megtakarításnál a kibocsátás csak √2 ≈ 1,41-szeresére nő, a fogyasztás pedig csökken; a tartós növekedés forrása az innováció.
+
+@ sec-bifurkacio
+E: Milyen R értékekre stabil a logisztikus leképezés x* = 1 − 1/R egyensúlya?
++ 1 < R < 3
+- R > 3
+- 0 < R < 1
+- minden R-re
+= f′(x*) = 2 − R, és a stabilitás feltétele |f′(x*)| < 1. R = 3-nál kétlépéses ciklus jelenik meg (periódus-kettőződés).
+
+E: Mit jelent a pozitív Ljapunov-exponens?
++ a közeli pályák átlagosan exponenciálisan széttartanak: a viselkedés kaotikus, érzékenyen függ a kezdőfeltételektől
+- a rendszer egyensúlyhoz tart
+- a rendszer periodikus
+- a rendszer véletlen zajt tartalmaz
+= R = 3,9-nél λ ≈ 0,50, a kezdeti hiba lépésenként átlagosan kb. 1,6-szorosára nő.
+
+I+: Egy egyszerű, véletlent nem tartalmazó determinisztikus szabály is lehet a gyakorlatban előrejelezhetetlen.
+= Robert May (1976) a logisztikus leképezésen, Lorenz (1963) a légköri modellen mutatta meg ezt.
