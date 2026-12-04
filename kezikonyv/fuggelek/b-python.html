@@ -1,0 +1,1266 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="hu" xml:lang="hu"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="Nyílt hozzáférésű tankönyv arról, hogyan válasszunk és használjunk modelleket egy döntési helyzetben: a probléma megfogalmazásától a többkritériumos értékelésen, a bizonytalanság, a dinamika és a stratégiai kölcsönhatás modellezésén át az ellenőrizhető, felülvizsgálható döntési javaslatig.">
+
+<title>függelék B — Rövid Python-útmutató – Modellalapú döntéshozatal</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../fuggelek/c-eszkozok.html" rel="next">
+<link href="../fuggelek/a-matematika.html" rel="prev">
+<link href="../assets/logo/pe-favicon.png" rel="icon" type="image/png">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-18038207a4bfd50187eff2b2f0526436.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-2f20d450b8e303f17f50077d50f84fd3.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Nincs találat",
+    "search-matching-documents-text": "találat",
+    "search-copy-link-title": "Keresési hivatkozás másolása",
+    "search-hide-matches-text": "További találatok elrejtése",
+    "search-more-match-text": "további találat ebben a fejezetben",
+    "search-more-matches-text": "további találat ebben a fejezetben",
+    "search-clear-button-title": "Törlés",
+    "search-text-placeholder": "Keresés a könyvben",
+    "search-detached-cancel-button-title": "Mégse",
+    "search-submit-button-title": "Keresés",
+    "search-label": "Keresés"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+
+<meta property="og:title" content="függelék B — Rövid Python-útmutató – Modellalapú döntéshozatal">
+<meta property="og:description" content="Nyílt hozzáférésű tankönyv arról, hogyan válasszunk és használjunk modelleket egy döntési helyzetben: a probléma megfogalmazásától a többkritériumos értékelésen, a bizonytalanság, a dinamika és a stratégiai kölcsönhatás modellezésén át az ellenőrizhető, felülvizsgálható döntési javaslatig.">
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/kezikonyv/abrak/gen/fb-python.svg">
+<meta property="og:site_name" content="Modellalapú döntéshozatal">
+</head>
+
+<body class="nav-sidebar docked nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/">
+    <span class="navbar-title">Modellalapú döntéshozatal</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Navigáció ki/be" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link active" href="../index.html" aria-current="page"> 
+<span class="menu-text">Tankönyv</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/"> 
+<span class="menu-text">Döntési műhely</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="https://complexsystemsintelligence.github.io/#textbooks"> 
+<span class="menu-text">Összes tankönyv</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+    <a href="https://github.com/ComplexSystemsIntelligence/modellalapu-donteshozas/tree/main/kezikonyv/" title="Forráskód" class="quarto-navigation-tool px-1" aria-label="Forráskód"><i class="bi bi-github"></i></a>
+    <div class="dropdown">
+      <a href="" title="Letöltés" id="quarto-navigation-tool-dropdown-0" class="quarto-navigation-tool dropdown-toggle px-1" data-bs-toggle="dropdown" aria-expanded="false" role="link" aria-label="Letöltés"><i class="bi bi-download"></i></a>
+      <ul class="dropdown-menu" aria-labelledby="quarto-navigation-tool-dropdown-0">
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="../modellalapu-donteshozas.pdf">
+              <i class="bi bi-file-pdf pe-1"></i>
+            Letöltés PDF
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="../modellalapu-donteshozas.epub">
+              <i class="bi bi-journal pe-1"></i>
+            Letöltés ePub
+            </a>
+          </li>
+      </ul>
+    </div>
+</div>
+            <div id="quarto-search" class="" title="Keresés"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Oldalsáv ki/be" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../fuggelek/a-matematika.html">Függelékek</a></li><li class="breadcrumb-item"><a href="../fuggelek/b-python.html"><span class="chapter-number">B.</span>&nbsp; <span class="chapter-title">Rövid Python-útmutató</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Section">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/" class="sidebar-logo-link">
+      <img src="../assets/logo/pe-cimer-nevjel-fekvo-kek.svg" alt="Pannon Egyetem" class="sidebar-logo light-content py-0 d-lg-inline d-none">
+      <img src="../assets/logo/pe-cimer-nevjel-fekvo-kek.svg" alt="Pannon Egyetem" class="sidebar-logo dark-content py-0 d-lg-inline d-none">
+      </a>
+      </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Előszó</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">I. rész – A döntési helyzet megértése</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/01-modellek.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1.</span>&nbsp; <span class="chapter-title">Miért és hogyan gondolkodunk modellekkel?</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/02-problema.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2.</span>&nbsp; <span class="chapter-title">A döntési probléma megfogalmazása</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/03-itelet.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3.</span>&nbsp; <span class="chapter-title">Emberi ítélet, önismeret és döntési torzítások</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/04-alternativak.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4.</span>&nbsp; <span class="chapter-title">Alternatívák előállítása és kreatív problémamegoldás</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">II. rész – Személyes és stratégiai áttekintés</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/05-prioritasok.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5.</span>&nbsp; <span class="chapter-title">Személyes célok, figyelem és prioritások</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/06-strategia.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6.</span>&nbsp; <span class="chapter-title">Stratégiai helyzetkép és portfóliógondolkodás</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">III. rész – Többkritériumos döntéstámogatás</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/07-kriteriumok.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7.</span>&nbsp; <span class="chapter-title">Kritériumok, mérési skálák és kizáró feltételek</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/08-ertekfuggvenyek.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8.</span>&nbsp; <span class="chapter-title">Értékfüggvények, súlyok és additív értékelés</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/09-ahp.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9.</span>&nbsp; <span class="chapter-title">AHP: páronkénti összehasonlítás</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/10-topsis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10.</span>&nbsp; <span class="chapter-title">TOPSIS és az ideális megoldás közelsége</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/11-outranking.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11.</span>&nbsp; <span class="chapter-title">Outranking: PROMETHEE és ELECTRE</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/12-csoport-robusztussag.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12.</span>&nbsp; <span class="chapter-title">Csoportos döntés, érzékenység és robusztusság</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/13-portfolio.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13.</span>&nbsp; <span class="chapter-title">Erőforrás-elosztás és többcélú optimalizálás</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">IV. rész – Bizonytalanság és információ</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/14-dontesi-fak.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14.</span>&nbsp; <span class="chapter-title">Döntési fák, valószínűség és hasznosság</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/15-bayes-informacio.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15.</span>&nbsp; <span class="chapter-title">Bayes-frissítés és az információ értéke</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/16-monte-carlo.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16.</span>&nbsp; <span class="chapter-title">Monte Carlo-szimuláció és bizonytalan következmények</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/17-mely-bizonytalansag.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17.</span>&nbsp; <span class="chapter-title">Mély bizonytalanság, ritka esemény és robusztus döntés</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">V. rész – Adatok, idő és összetett rendszerek</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/18-adatok-oksag.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18.</span>&nbsp; <span class="chapter-title">Adatok, előrejelzés, okság és modellvalidálás</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/19-idobeli-kovetkezmenyek.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19.</span>&nbsp; <span class="chapter-title">Időbeli következmények: készletek, növekedés és stabilitás</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/20-allapotvaltasok.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20.</span>&nbsp; <span class="chapter-title">Állapotváltások és szekvenciális döntések</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/21-diffuzio.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21.</span>&nbsp; <span class="chapter-title">Fordulópontok, diffúzió és útfüggőség</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/22-halozatok.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22.</span>&nbsp; <span class="chapter-title">Hálózatok, aggregáció és emergens következmények</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">VI. rész – Más szereplők, együttműködés és tanulás</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/23-strategiai-kolcsonhatas.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23.</span>&nbsp; <span class="chapter-title">Stratégiai kölcsönhatások</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/24-egyuttmukodes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24.</span>&nbsp; <span class="chapter-title">Együttműködés, közös erőforrás és mechanizmustervezés</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/25-tanulas.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25.</span>&nbsp; <span class="chapter-title">Tanulás, közös előrejelzés és többmodellű gondolkodás</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/26-csapat.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26.</span>&nbsp; <span class="chapter-title">Csapat, motiváció, konfliktus és vezetői döntés</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-7-label">VII. rész – MI-támogatás és integrált döntési gyakorlat</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/27-mi-tamogatas.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">27.</span>&nbsp; <span class="chapter-title">MI-támogatás a döntési folyamatban</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/28-integralt-muhely.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">28.</span>&nbsp; <span class="chapter-title">Integrált döntési műhely és saját projekt</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../irodalom.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Irodalom</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" aria-controls="quarto-sidebar-section-8" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-8-label">Függelékek</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-8" aria-labelledby="quarto-sidebar-section-8-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fuggelek/a-matematika.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A.</span>&nbsp; <span class="chapter-title">Matematikai alapok</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fuggelek/b-python.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">B.</span>&nbsp; <span class="chapter-title">Rövid Python-útmutató</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fuggelek/c-eszkozok.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">C.</span>&nbsp; <span class="chapter-title">Digitális eszközök: alkalmazások, munkafüzetek és notebookok</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fuggelek/d-esetek.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">D.</span>&nbsp; <span class="chapter-title">A könyv esetei és adatai</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fuggelek/e-modelltar.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">E.</span>&nbsp; <span class="chapter-title">Modelltár</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fuggelek/f-fogalomtar.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">F.</span>&nbsp; <span class="chapter-title">Fogalomtár</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Ezen az oldalon</h2>
+   
+  <ul>
+  <li><a href="#sec-py-futtatas" id="toc-sec-py-futtatas" class="nav-link active" data-scroll-target="#sec-py-futtatas"><span class="header-section-number">B.1.</span> A demók futtatása</a></li>
+  <li><a href="#sec-py-alapok" id="toc-sec-py-alapok" class="nav-link" data-scroll-target="#sec-py-alapok"><span class="header-section-number">B.2.</span> Értékek, változók és adatszerkezetek</a></li>
+  <li><a href="#sec-py-vezerles" id="toc-sec-py-vezerles" class="nav-link" data-scroll-target="#sec-py-vezerles"><span class="header-section-number">B.3.</span> Elágazás, ciklus és függvény</a></li>
+  <li><a href="#sec-py-numpy" id="toc-sec-py-numpy" class="nav-link" data-scroll-target="#sec-py-numpy"><span class="header-section-number">B.4.</span> NumPy: számolás tömbökkel</a></li>
+  <li><a href="#sec-py-veletlen" id="toc-sec-py-veletlen" class="nav-link" data-scroll-target="#sec-py-veletlen"><span class="header-section-number">B.5.</span> Véletlen számok és szimuláció</a></li>
+  <li><a href="#sec-py-pandas" id="toc-sec-py-pandas" class="nav-link" data-scroll-target="#sec-py-pandas"><span class="header-section-number">B.6.</span> Táblázatok: pandas</a></li>
+  <li><a href="#sec-py-abrak" id="toc-sec-py-abrak" class="nav-link" data-scroll-target="#sec-py-abrak"><span class="header-section-number">B.7.</span> Ábrák: Matplotlib</a></li>
+  <li><a href="#sec-py-scipy" id="toc-sec-py-scipy" class="nav-link" data-scroll-target="#sec-py-scipy"><span class="header-section-number">B.8.</span> SciPy: optimalizálás, eloszlások és egyenletek</a></li>
+  <li><a href="#sec-py-modositas" id="toc-sec-py-modositas" class="nav-link" data-scroll-target="#sec-py-modositas"><span class="header-section-number">B.9.</span> Hogyan olvass és módosíts egy demót?</a></li>
+  <li><a href="#sec-py-promptok" id="toc-sec-py-promptok" class="nav-link" data-scroll-target="#sec-py-promptok"><span class="header-section-number">B.10.</span> Mintapromptok MI-asszisztenshez</a></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/ComplexSystemsIntelligence/modellalapu-donteshozas/edit/main/kezikonyv/fuggelek/b-python.qmd" class="toc-action"><i class="bi bi-github"></i>Oldal szerkesztése</a></li><li><a href="https://github.com/ComplexSystemsIntelligence/modellalapu-donteshozas/issues/new" class="toc-action"><i class="bi empty"></i>Hiba vagy javaslat bejelentése</a></li><li><a href="https://github.com/ComplexSystemsIntelligence/modellalapu-donteshozas/blob/main/kezikonyv/fuggelek/b-python.qmd" class="toc-action"><i class="bi empty"></i>Forrás megtekintése</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../fuggelek/a-matematika.html">Függelékek</a></li><li class="breadcrumb-item"><a href="../fuggelek/b-python.html"><span class="chapter-number">B.</span>&nbsp; <span class="chapter-title">Rövid Python-útmutató</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-python" class="quarto-section-identifier">függelék B — Rövid Python-útmutató</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>A könyv Python-demói rövid, önálló programok: néhány sorban kiszámolják egy modell eredményét, és ahol hasznos, ábrát is rajzolnak. Ez a függelék nem programozási tankönyv. Annyit mutat be a Python nyelvből és a használt csomagokból, amennyi a demók elolvasásához, futtatásához és bátor átírásához kell. Először a futtatás módját, majd a nyelv alapelemeit, végül a négy tudományos csomagot (NumPy, pandas, Matplotlib, SciPy) tekintjük át; a függelék a demók módosításának menetével, a leggyakoribb hibákkal és néhány mintaprompttal zárul. Aki mélyebben szeretne elmerülni a nyelvben, a Python hivatalos oktatóanyagával <span class="citation" data-cites="python_tutorial">(<a href="../irodalom.html#ref-python_tutorial" role="doc-biblioref">Python Software Foundation 2025</a>)</span> és Jake VanderPlas szabadon olvasható adattudományi kézikönyvével <span class="citation" data-cites="vanderplas2016">(<a href="../irodalom.html#ref-vanderplas2016" role="doc-biblioref">VanderPlas 2016</a>)</span> folytathatja.</p>
+<section id="sec-py-futtatas" class="level2" data-number="B.1">
+<h2 data-number="B.1" class="anchored" data-anchor-id="sec-py-futtatas"><span class="header-section-number">B.1.</span> A demók futtatása</h2>
+<p>A demók kétféleképpen futtathatók. A <strong>legegyszerűbb</strong> a Google Colab: a <em>Döntési műhely</em> minden fejezethez tartozó notebookja a kézikönyv adott fejezetének összes Python-demóját változtatás nélkül tartalmazza, így a műhelyoldal Colab-linkjére kattintva, telepítés nélkül, böngészőből futtathatók (Futtatási környezet → Az összes futtatása). Egy kézikönyvbeli demó egy új kódcellába másolva is azonnal fut. <strong>Saját gépen</strong> Python 3.10 vagy újabb változat kell, és a négy csomag egyetlen paranccsal telepíthető:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">pip</span> install numpy scipy pandas matplotlib</span></code></pre></div><button title="Másolás a vágólapra" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Ezután a demó egy <code>.py</code> fájlba mentve a <code>python demo.py</code> paranccsal, vagy egy Jupyter-notebook cellájában futtatható. A tároló <code>requirements.txt</code> fájlja a notebookok újragenerálásához szükséges teljes csomaglistát tartalmazza.</p>
+</section>
+<section id="sec-py-alapok" class="level2" data-number="B.2">
+<h2 data-number="B.2" class="anchored" data-anchor-id="sec-py-alapok"><span class="header-section-number">B.2.</span> Értékek, változók és adatszerkezetek</h2>
+<p>A Pythonban egy értéknek az egyenlőségjellel adunk nevet; a név ezután a kódban bárhol használható. A <code>#</code> utáni szöveg megjegyzés, a gép nem veszi figyelembe.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>ar <span class="op">=</span> <span class="dv">450_000</span>            <span class="co"># egész szám (int); az _ csak tagolás</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>suly <span class="op">=</span> <span class="fl">0.35</span>             <span class="co"># tizedestört (float): a kódban PONT!</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>nev <span class="op">=</span> <span class="st">"Bori"</span>            <span class="co"># szöveg (str)</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>jeloltek <span class="op">=</span> [<span class="st">"A"</span>, <span class="st">"B"</span>, <span class="st">"C"</span>]          <span class="co"># lista</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>koltseg <span class="op">=</span> {<span class="st">"A"</span>: <span class="fl">12.0</span>, <span class="st">"B"</span>: <span class="fl">9.5</span>}     <span class="co"># szótár: kulcs -&gt; érték</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(jeloltek[<span class="dv">0</span>], jeloltek[<span class="op">-</span><span class="dv">1</span>], <span class="bu">len</span>(jeloltek))   <span class="co"># A C 3</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>nev<span class="sc">}</span><span class="ss">: súly </span><span class="sc">{</span>suly<span class="sc">:.0%}</span><span class="ss">, A ára </span><span class="sc">{</span>koltseg[<span class="st">'A'</span>]<span class="sc">:.1f}</span><span class="ss"> M Ft"</span>)</span></code></pre></div><button title="Másolás a vágólapra" class="code-copy-button"><i class="bi"></i></button></div>
+<p>A lista elemeit 0-tól számozzuk: <code>jeloltek[0]</code> az első, <code>jeloltek[-1]</code> az utolsó elem. A szótár kulcs szerint ad vissza értéket. Az <code>f"..."</code> alakú <strong>formázott szöveg</strong> kapcsos zárójelei közé tett kifejezés értéke kerül a szövegbe; a kettőspont után a formátum áll: <code>.1f</code> egy tizedesjegy, <code>.0%</code> százalék tizedesjegy nélkül, <code>,</code> ezres tagolás. A kimenet itt: <code>Bori: súly 35%, A ára 12.0 M Ft</code>. A kódban és a kimenetben a tizedesjel pont; a könyv szövege a magyar helyesírás szerint vesszőt használ.</p>
+</section>
+<section id="sec-py-vezerles" class="level2" data-number="B.3">
+<h2 data-number="B.3" class="anchored" data-anchor-id="sec-py-vezerles"><span class="header-section-number">B.3.</span> Elágazás, ciklus és függvény</h2>
+<p>A Python a <strong>behúzással</strong> jelöli, mely sorok tartoznak egy függvényhez, ciklushoz vagy elágazáshoz; a sor végi kettőspont nyit egy ilyen blokkot. A gazdaságos rendelési tételt (<a href="../fejezetek/19-idobeli-kovetkezmenyek.html#sec-keszletezes" class="quarto-xref"><span>19.2</span></a>. szakasz) függvénybe írva:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> eoq(D, S, h):</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Gazdaságos rendelési tétel: Q* = gyök(2DS/h)."""</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> (<span class="dv">2</span> <span class="op">*</span> D <span class="op">*</span> S <span class="op">/</span> h) <span class="op">**</span> <span class="fl">0.5</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> h <span class="kw">in</span> [<span class="dv">100</span>, <span class="dv">200</span>, <span class="dv">400</span>]:          <span class="co"># tartási költség, Ft/db/év</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>    Q <span class="op">=</span> eoq(D<span class="op">=</span><span class="dv">3600</span>, S<span class="op">=</span><span class="dv">5000</span>, h<span class="op">=</span>h)</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> Q <span class="op">&gt;=</span> <span class="dv">500</span>:</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(h, <span class="st">"nagy tétel:"</span>, <span class="bu">round</span>(Q))</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>    <span class="cf">else</span>:</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(h, <span class="st">"kis tétel:"</span>, <span class="bu">round</span>(Q))</span></code></pre></div><button title="Másolás a vágólapra" class="code-copy-button"><i class="bi"></i></button></div>
+<p>A kimenet három sor: <code>100 nagy tétel: 600</code>, <code>200 kis tétel: 424</code>, <code>400 kis tétel: 300</code>. A hatványozás jele a <code>**</code> (a <code>^</code> mást jelent!), a <code>def</code> új függvényt vezet be, a <code>return</code> adja vissza az eredményt. Ugyanez egy sorban, <strong>listaértelmezéssel</strong>: <code>[round(eoq(3600, 5000, h)) for h in (100, 200, 400)]</code>, amely a <code>[600, 424, 300]</code> listát adja.</p>
+</section>
+<section id="sec-py-numpy" class="level2" data-number="B.4">
+<h2 data-number="B.4" class="anchored" data-anchor-id="sec-py-numpy"><span class="header-section-number">B.4.</span> NumPy: számolás tömbökkel</h2>
+<p>A NumPy a vektorok és mátrixok csomagja. A műveletek a teljes tömbre egyszerre vonatkoznak, ezért a legtöbb képlet ciklus nélkül, a matematikai alakjához közel írható le. Egy súlyozott összeg (<a href="../fejezetek/08-ertekfuggvenyek.html" class="quarto-xref"><span>8</span></a>. fejezet):</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>w <span class="op">=</span> np.array([<span class="fl">0.35</span>, <span class="fl">0.40</span>, <span class="fl">0.25</span>])        <span class="co"># súlyok</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>V <span class="op">=</span> np.array([[<span class="dv">80</span>, <span class="dv">60</span>, <span class="dv">70</span>],             <span class="co"># sorok: alternatívák</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>              [<span class="dv">65</span>, <span class="dv">90</span>, <span class="dv">50</span>]])            <span class="co"># oszlopok: kritériumok</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>pont <span class="op">=</span> V <span class="op">@</span> w                            <span class="co"># mátrix-vektor szorzat</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(pont, pont.argmax())              <span class="co"># [69.5  71.25] 1</span></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(V.mean(axis<span class="op">=</span><span class="dv">0</span>), V.<span class="bu">max</span>(axis<span class="op">=</span><span class="dv">1</span>))   <span class="co"># oszlopátlag, sormaximum</span></span></code></pre></div><button title="Másolás a vágólapra" class="code-copy-button"><i class="bi"></i></button></div>
+<p>A <code>@</code> a mátrixszorzás, a <code>*</code> elemenkénti szorzás. Az <code>axis=0</code> oszloponként, az <code>axis=1</code> soronként számol. Az indexelés itt is 0-tól indul: <code>V[1, 0]</code> a második alternatíva első kritériuma (65), <code>V[:, 2]</code> a teljes harmadik oszlop. A könyvben gyakori további függvények: <code>np.linspace</code> (egyenletes rács), <code>np.cumsum</code> (halmozott összeg), <code>np.where</code> (feltételes választás), <code>np.roll</code> (eltolás, az életjátékban), <code>np.linalg.eigvals</code> (sajátértékek, az AHP-ban és a stabilitásvizsgálatban).</p>
+</section>
+<section id="sec-py-veletlen" class="level2" data-number="B.5">
+<h2 data-number="B.5" class="anchored" data-anchor-id="sec-py-veletlen"><span class="header-section-number">B.5.</span> Véletlen számok és szimuláció</h2>
+<p>A szimulációk (<a href="../fejezetek/16-monte-carlo.html" class="quarto-xref"><span>16</span></a>. fejezet) véletlenszám-generátort használnak. A <strong>rögzített mag</strong> (<em>seed</em>) miatt a futás megismételhető: ugyanaz a mag mindig ugyanazt a sorozatot adja, ezért a könyv számai újra előállíthatók.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(<span class="dv">42</span>)          <span class="co"># rögzített mag</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>k <span class="op">=</span> rng.normal(<span class="dv">10</span>, <span class="fl">1.5</span>, size<span class="op">=</span><span class="dv">100_000</span>)    <span class="co"># 100 ezer költség</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">round</span>(k.mean(), <span class="dv">2</span>), <span class="bu">round</span>(np.quantile(k, <span class="fl">0.95</span>), <span class="dv">2</span>))</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>((k <span class="op">&gt;</span> <span class="dv">13</span>).mean())                   <span class="co"># túllépési esély</span></span></code></pre></div><button title="Másolás a vágólapra" class="code-copy-button"><i class="bi"></i></button></div>
+<p>A kimenet: <code>9.99 12.47</code>, majd <code>0.02326</code>. A <code>k &gt; 13</code> logikai tömböt ad (igaz/hamis minden elemre); ennek átlaga az igaz értékek aránya, vagyis a túllépés becsült valószínűsége (az elméleti érték 2,28%). Ha a magot megváltoztatod, a harmadik-negyedik tizedesjegy ingadozik: így látható a szimulációs hiba. További gyakori eloszlások: <code>rng.integers</code>, <code>rng.exponential</code>, <code>rng.lognormal</code>, <code>rng.permutation</code>.</p>
+</section>
+<section id="sec-py-pandas" class="level2" data-number="B.6">
+<h2 data-number="B.6" class="anchored" data-anchor-id="sec-py-pandas"><span class="header-section-number">B.6.</span> Táblázatok: pandas</h2>
+<p>A pandas a címkézett táblázatok (<em>DataFrame</em>) csomagja: a sorok és az oszlopok névvel érhetők el, ami az értékelési táblázatoknál (<a href="../fejezetek/07-kriteriumok.html#sec-ertekelesi-tablazat" class="quarto-xref"><span>7.5</span></a>. szakasz) kényelmes.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> pd.DataFrame({<span class="st">"ar"</span>: [<span class="fl">12.0</span>, <span class="fl">9.5</span>, <span class="fl">11.0</span>],</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>                   <span class="st">"hatotav"</span>: [<span class="dv">420</span>, <span class="dv">300</span>, <span class="dv">380</span>]},</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>                  index<span class="op">=</span>[<span class="st">"A"</span>, <span class="st">"B"</span>, <span class="st">"C"</span>])</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>lo, hi <span class="op">=</span> df[<span class="st">"ar"</span>].<span class="bu">min</span>(), df[<span class="st">"ar"</span>].<span class="bu">max</span>()</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>df[<span class="st">"ar_pont"</span>] <span class="op">=</span> <span class="dv">100</span> <span class="op">*</span> (hi <span class="op">-</span> df[<span class="st">"ar"</span>]) <span class="op">/</span> (hi <span class="op">-</span> lo)</span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(df.sort_values(<span class="st">"ar_pont"</span>, ascending<span class="op">=</span><span class="va">False</span>))</span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(df[<span class="st">"hatotav"</span>].rank(ascending<span class="op">=</span><span class="va">False</span>))   <span class="co"># rangszámok</span></span></code></pre></div><button title="Másolás a vágólapra" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Az új oszlop egy egész oszlopra felírt képlettel jön létre: itt a csökkenő irányú ár lineáris értékfüggvénye (B 100, C 40, A 0 pont). A <code>rank</code> a rangszámokat adja, holtversenynél átlagos ranggal, ahogy a rangkorreláció és az SRD megkívánja (<a href="../fejezetek/12-csoport-robusztussag.html#sec-srd" class="quarto-xref"><span>12.6</span></a>. szakasz). Adat fájlból a <code>pd.read_csv("adat.csv")</code> hívással tölthető be.</p>
+</section>
+<section id="sec-py-abrak" class="level2" data-number="B.7">
+<h2 data-number="B.7" class="anchored" data-anchor-id="sec-py-abrak"><span class="header-section-number">B.7.</span> Ábrák: Matplotlib</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>Q <span class="op">=</span> np.linspace(<span class="dv">100</span>, <span class="dv">2000</span>, <span class="dv">200</span>)</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>K <span class="op">=</span> <span class="dv">3600</span> <span class="op">/</span> Q <span class="op">*</span> <span class="dv">5000</span> <span class="op">+</span> Q <span class="op">/</span> <span class="dv">2</span> <span class="op">*</span> <span class="dv">200</span>        <span class="co"># EOQ-összköltség</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>plt.plot(Q, K, label<span class="op">=</span><span class="st">"éves összköltség"</span>)</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>plt.axvline(eoq(<span class="dv">3600</span>, <span class="dv">5000</span>, <span class="dv">200</span>), ls<span class="op">=</span><span class="st">"--"</span>, label<span class="op">=</span><span class="st">"Q*"</span>)</span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">"rendelési tétel (db)"</span>)</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="st">"Ft/év"</span>)</span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>plt.legend()</span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Másolás a vágólapra" class="code-copy-button"><i class="bi"></i></button></div>
+<p>A <code>plt.plot</code> vonaldiagramot, a <code>plt.scatter</code> pontdiagramot, a <code>plt.hist</code> hisztogramot, a <code>plt.imshow</code> képet (például sejtautomatát vagy a Mandelbrot-halmazt) rajzol. Több panelhez a <code>fig, ax = plt.subplots(1, 2)</code> alak kell; ekkor az <code>ax[0].plot(...)</code> az első panelre rajzol.</p>
+</section>
+<section id="sec-py-scipy" class="level2" data-number="B.8">
+<h2 data-number="B.8" class="anchored" data-anchor-id="sec-py-scipy"><span class="header-section-number">B.8.</span> SciPy: optimalizálás, eloszlások és egyenletek</h2>
+<p>A SciPy a tudományos számítások gyűjteménye. A könyv a következő függvényeit használja:</p>
+<div id="tbl-scipy" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-scipy-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<span class="abraszam">B.1. táblázat.</span> A könyvben használt SciPy-függvények
+</figcaption>
+<div aria-describedby="tbl-scipy-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Feladat</th>
+<th style="text-align: left;">Modul</th>
+<th style="text-align: left;">Függvény</th>
+<th style="text-align: left;">Fejezet</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">normális eloszlásfüggvény és inverze</td>
+<td style="text-align: left;"><code>scipy.stats</code></td>
+<td style="text-align: left;"><code>norm.cdf</code>, <code>norm.ppf</code></td>
+<td style="text-align: left;"><a href="../fejezetek/16-monte-carlo.html" class="quarto-xref"><span>16</span></a>., <a href="../fejezetek/19-idobeli-kovetkezmenyek.html" class="quarto-xref"><span>19</span></a>.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">rangszámok és rangkorreláció</td>
+<td style="text-align: left;"><code>scipy.stats</code></td>
+<td style="text-align: left;"><code>rankdata</code>, <code>spearmanr</code></td>
+<td style="text-align: left;"><a href="../fejezetek/12-csoport-robusztussag.html" class="quarto-xref"><span>12</span></a>.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">lineáris program</td>
+<td style="text-align: left;"><code>scipy.optimize</code></td>
+<td style="text-align: left;"><code>linprog</code></td>
+<td style="text-align: left;"><a href="../fejezetek/13-portfolio.html" class="quarto-xref"><span>13</span></a>.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">hozzárendelés (magyar módszer)</td>
+<td style="text-align: left;"><code>scipy.optimize</code></td>
+<td style="text-align: left;"><code>linear_sum_assignment</code></td>
+<td style="text-align: left;"><a href="../fejezetek/13-portfolio.html" class="quarto-xref"><span>13</span></a>.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">egyenlet gyöke egy intervallumban</td>
+<td style="text-align: left;"><code>scipy.optimize</code></td>
+<td style="text-align: left;"><code>brentq</code></td>
+<td style="text-align: left;"><a href="../fejezetek/21-diffuzio.html" class="quarto-xref"><span>21</span></a>.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">differenciálegyenlet-rendszer</td>
+<td style="text-align: left;"><code>scipy.integrate</code></td>
+<td style="text-align: left;"><code>solve_ivp</code></td>
+<td style="text-align: left;"><a href="../fejezetek/21-diffuzio.html" class="quarto-xref"><span>21</span></a>.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>Két példa a <a href="../fejezetek/13-portfolio.html" class="quarto-xref"><span>13</span></a>. fejezetből. A <code>linprog</code> mindig <em>minimalizál</em>, ezért maximalizálásnál a célfüggvény együtthatóinak ellentettjét adjuk meg; a hozzárendelésnél a költségmátrixot adjuk át, és a függvény a sor- és oszlopindexeket adja vissza.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy.optimize <span class="im">import</span> linear_sum_assignment, linprog</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>C <span class="op">=</span> np.array([[<span class="dv">3</span>, <span class="dv">8</span>, <span class="dv">7</span>, <span class="dv">4</span>], [<span class="dv">5</span>, <span class="dv">7</span>, <span class="dv">5</span>, <span class="dv">3</span>],    <span class="co"># munkaidők</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>              [<span class="dv">2</span>, <span class="dv">6</span>, <span class="dv">6</span>, <span class="dv">8</span>], [<span class="dv">3</span>, <span class="dv">2</span>, <span class="dv">7</span>, <span class="dv">7</span>]])</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>sor, osz <span class="op">=</span> linear_sum_assignment(C)</span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(osz, C[sor, osz].<span class="bu">sum</span>())                <span class="co"># [3 2 0 1] 13</span></span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a><span class="co"># max 3x + 2y,  x + y &lt;= 4,  x + 3y &lt;= 6,  x, y &gt;= 0</span></span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>r <span class="op">=</span> linprog(c<span class="op">=</span>[<span class="op">-</span><span class="dv">3</span>, <span class="op">-</span><span class="dv">2</span>], A_ub<span class="op">=</span>[[<span class="dv">1</span>, <span class="dv">1</span>], [<span class="dv">1</span>, <span class="dv">3</span>]], b_ub<span class="op">=</span>[<span class="dv">4</span>, <span class="dv">6</span>])</span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(r.x, <span class="op">-</span>r.fun)                           <span class="co"># [4. 0.] 12.0</span></span></code></pre></div><button title="Másolás a vágólapra" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Az első eredmény a 13 órás optimális kiosztás: Anna a hívásokat, Bence az adatelemzést, Csilla a honlapot, Dani a hírlevelet kapja (<a href="../fejezetek/13-portfolio.html#sec-magyar-modszer" class="quarto-xref"><span>13.6</span></a>. szakasz).</p>
+</section>
+<section id="sec-py-modositas" class="level2" data-number="B.9">
+<h2 data-number="B.9" class="anchored" data-anchor-id="sec-py-modositas"><span class="header-section-number">B.9.</span> Hogyan olvass és módosíts egy demót?</h2>
+<p>A demók felépítése egységes. Az elején az importok, utána a <strong>paraméterek</strong> (a modell bemenetei, többnyire rövid, beszédes nevű változók megjegyzéssel), majd a számítás és a kiírás vagy az ábra. A kísérletezés legjobb módja, ha egyszerre egyetlen paramétert változtatunk, és a futtatás előtt megtippeljük az eredményt (<a href="#fig-python-folyamat" class="quarto-xref"><span>B.1</span></a>. ábra): ugyanaz a ciklus, amelyet a könyv interaktív nézetei is követnek.</p>
+<div id="fig-python-folyamat" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-python-folyamat-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/fb-python.svg" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-python-folyamat-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<span class="abraszam">B.1. ábra.</span> Egy Python-demó módosításának menete. Először változtatás nélkül futtatjuk, és összevetjük a könyv számaival; utána egyszerre egy paramétert változtatunk, előtte megtippelve az eredményt, végül megfogalmazzuk, melyik feltevésen múlt a különbség.
+</figcaption>
+</figure>
+</div>
+<div class="doboz doboz-hiba"><div class="doboz-cim">Gyakori hibák</div><div class="doboz-tartalom">
+<ul>
+<li><strong>Tizedesvessző.</strong> A <code>suly = 0,35</code> nem hibaüzenetet ad, hanem egy kételemű párt (<code>(0, 35)</code>) hoz létre; a kódban mindig pont kell.</li>
+<li><strong>Hatványozás.</strong> A <code>2 ^ 3</code> nem 8, hanem bitenkénti művelet (eredménye 1); a hatvány jele a <code>**</code>.</li>
+<li><strong>Behúzás.</strong> A ciklus vagy függvény törzsének egységesen, négy szóközzel beljebb kell kezdődnie, különben <code>IndentationError</code> a válasz.</li>
+<li><strong>Cellasorrend.</strong> Colabban a <code>NameError</code> többnyire azt jelzi, hogy egy korábbi cella (például az importokat tartalmazó) nem futott le; az Összes futtatása parancs megoldja.</li>
+<li><strong>Tömb másolása.</strong> A <code>b = a</code> nem másol, csak új nevet ad ugyanannak a tömbnek; ha <code>b</code>-t módosítjuk, <code>a</code> is változik. Másoláshoz <code>b = a.copy()</code> kell.</li>
+<li><strong>Mag nélküli véletlen.</strong> Mag nélkül minden futás más számokat ad; ez nem hiba, de a könyv számaival csak a megadott maggal egyezik az eredmény.</li>
+</ul>
+</div></div>
+</section>
+<section id="sec-py-promptok" class="level2" data-number="B.10">
+<h2 data-number="B.10" class="anchored" data-anchor-id="sec-py-promptok"><span class="header-section-number">B.10.</span> Mintapromptok MI-asszisztenshez</h2>
+<p>Egy nyelvi modell jó társ a kód megértésében és átírásában, ha pontosan megmondjuk, mit várunk, és az eredményt futtatással ellenőrizzük (<a href="../fejezetek/27-mi-tamogatas.html" class="quarto-xref"><span>27</span></a>. fejezet).</p>
+<div class="doboz doboz-prompt"><div class="doboz-cim">Mintaprompt</div><div class="doboz-tartalom">
+<p>Magyarázd el soronként, egy programozásban kezdő olvasónak, mit csinál az alábbi Python-kód. Minden változónál mondd meg, milyen modellbeli mennyiséget jelöl és milyen mértékegységű. Ha valamelyik sor szerepét nem tudod biztosan megállapítani, jelezd. [kód]</p>
+</div></div>
+<div class="doboz doboz-prompt"><div class="doboz-cim">Mintaprompt</div><div class="doboz-tartalom">
+<p>Módosítsd az alábbi demót úgy, hogy a tartási költséget 100 és 800 között változtassa, és ábrázolja az optimális rendelési tételt a tartási költség függvényében. A kód többi részét ne írd át, a változtatásokat jelöld megjegyzéssel, és adj meg egy kézzel ellenőrizhető értéket, amellyel meggyőződhetek a helyességéről. [kód]</p>
+</div></div>
+<div class="doboz doboz-prompt"><div class="doboz-cim">Mintaprompt</div><div class="doboz-tartalom">
+<p>Az alábbi kód ezt a hibaüzenetet adja: [hibaüzenet]. Magyarázd el, mi a hiba oka, és csak a hibás sort javítsd. Ne találj ki nem létező függvényt vagy csomagot; ha bizonytalan vagy egy függvény paramétereiben, mondd meg, hol nézzek utána a hivatalos dokumentációban. [kód]</p>
+</div></div>
+
+
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-python_tutorial" class="csl-entry" role="listitem">
+Python Software Foundation. 2025. <em>The Python Tutorial</em>. <a href="https://docs.python.org/3/tutorial/" class="uri">Https://docs.python.org/3/tutorial/</a>.
+</div>
+<div id="ref-vanderplas2016" class="csl-entry" role="listitem">
+VanderPlas, Jake. 2016. <em>Python Data Science Handbook: Essential Tools for Working with Data</em>. O’Reilly Media. <a href="https://jakevdp.github.io/PythonDataScienceHandbook/">https://jakevdp.github.io/PythonDataScienceHandbook/</a>.
+</div>
+</div>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Kimásolva!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Kimásolva!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/complexsystemsintelligence\.github\.io\/modellalapu-donteshozas\/kezikonyv\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../fuggelek/a-matematika.html" class="pagination-link" aria-label="Matematikai alapok">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">A.</span>&nbsp; <span class="chapter-title">Matematikai alapok</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../fuggelek/c-eszkozok.html" class="pagination-link" aria-label="Digitális eszközök: alkalmazások, munkafüzetek és notebookok">
+        <span class="nav-page-text"><span class="chapter-number">C.</span>&nbsp; <span class="chapter-title">Digitális eszközök: alkalmazások, munkafüzetek és notebookok</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>© 2026 Abonyi János · Pannon Egyetem · CC BY-NC-SA 4.0</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/ComplexSystemsIntelligence/modellalapu-donteshozas/edit/main/kezikonyv/fuggelek/b-python.qmd" class="toc-action"><i class="bi bi-github"></i>Oldal szerkesztése</a></li><li><a href="https://github.com/ComplexSystemsIntelligence/modellalapu-donteshozas/issues/new" class="toc-action"><i class="bi empty"></i>Hiba vagy javaslat bejelentése</a></li><li><a href="https://github.com/ComplexSystemsIntelligence/modellalapu-donteshozas/blob/main/kezikonyv/fuggelek/b-python.qmd" class="toc-action"><i class="bi empty"></i>Forrás megtekintése</a></li></ul></div></div>
+    <div class="nav-footer-right">
+<p><a href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/">Döntési műhely</a> · <a href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/kartyak.html" target="_blank" rel="noopener">Kártyalapozó</a></p>
+</div>
+  </div>
+</footer>
+
+
+
+
+<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

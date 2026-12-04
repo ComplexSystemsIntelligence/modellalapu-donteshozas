@@ -1,0 +1,1242 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="hu" xml:lang="hu"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="Nyílt hozzáférésű tankönyv arról, hogyan válasszunk és használjunk modelleket egy döntési helyzetben: a probléma megfogalmazásától a többkritériumos értékelésen, a bizonytalanság, a dinamika és a stratégiai kölcsönhatás modellezésén át az ellenőrizhető, felülvizsgálható döntési javaslatig.">
+
+<title>9&nbsp; AHP: páronkénti összehasonlítás – Modellalapú döntéshozatal</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../fejezetek/10-topsis.html" rel="next">
+<link href="../fejezetek/08-ertekfuggvenyek.html" rel="prev">
+<link href="../assets/logo/pe-favicon.png" rel="icon" type="image/png">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-18038207a4bfd50187eff2b2f0526436.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-2f20d450b8e303f17f50077d50f84fd3.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Nincs találat",
+    "search-matching-documents-text": "találat",
+    "search-copy-link-title": "Keresési hivatkozás másolása",
+    "search-hide-matches-text": "További találatok elrejtése",
+    "search-more-match-text": "további találat ebben a fejezetben",
+    "search-more-matches-text": "további találat ebben a fejezetben",
+    "search-clear-button-title": "Törlés",
+    "search-text-placeholder": "Keresés a könyvben",
+    "search-detached-cancel-button-title": "Mégse",
+    "search-submit-button-title": "Keresés",
+    "search-label": "Keresés"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<meta property="og:title" content="9&nbsp; AHP: páronkénti összehasonlítás – Modellalapú döntéshozatal">
+<meta property="og:description" content="Nyílt hozzáférésű tankönyv arról, hogyan válasszunk és használjunk modelleket egy döntési helyzetben: a probléma megfogalmazásától a többkritériumos értékelésen, a bizonytalanság, a dinamika és a stratégiai kölcsönhatás modellezésén át az ellenőrizhető, felülvizsgálható döntési javaslatig.">
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/kezikonyv/abrak/gen/terkep-09.svg">
+<meta property="og:site_name" content="Modellalapú döntéshozatal">
+</head>
+
+<body class="nav-sidebar docked nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/">
+    <span class="navbar-title">Modellalapú döntéshozatal</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Navigáció ki/be" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link active" href="../index.html" aria-current="page"> 
+<span class="menu-text">Tankönyv</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/"> 
+<span class="menu-text">Döntési műhely</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="https://complexsystemsintelligence.github.io/#textbooks"> 
+<span class="menu-text">Összes tankönyv</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+    <a href="https://github.com/ComplexSystemsIntelligence/modellalapu-donteshozas/tree/main/kezikonyv/" title="Forráskód" class="quarto-navigation-tool px-1" aria-label="Forráskód"><i class="bi bi-github"></i></a>
+    <div class="dropdown">
+      <a href="" title="Letöltés" id="quarto-navigation-tool-dropdown-0" class="quarto-navigation-tool dropdown-toggle px-1" data-bs-toggle="dropdown" aria-expanded="false" role="link" aria-label="Letöltés"><i class="bi bi-download"></i></a>
+      <ul class="dropdown-menu" aria-labelledby="quarto-navigation-tool-dropdown-0">
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="../modellalapu-donteshozas.pdf">
+              <i class="bi bi-file-pdf pe-1"></i>
+            Letöltés PDF
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="../modellalapu-donteshozas.epub">
+              <i class="bi bi-journal pe-1"></i>
+            Letöltés ePub
+            </a>
+          </li>
+      </ul>
+    </div>
+</div>
+            <div id="quarto-search" class="" title="Keresés"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Oldalsáv ki/be" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../fejezetek/07-kriteriumok.html">III. rész – Többkritériumos döntéstámogatás</a></li><li class="breadcrumb-item"><a href="../fejezetek/09-ahp.html"><span class="chapter-number">9.</span>&nbsp; <span class="chapter-title">AHP: páronkénti összehasonlítás</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Section">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/" class="sidebar-logo-link">
+      <img src="../assets/logo/pe-cimer-nevjel-fekvo-kek.svg" alt="Pannon Egyetem" class="sidebar-logo light-content py-0 d-lg-inline d-none">
+      <img src="../assets/logo/pe-cimer-nevjel-fekvo-kek.svg" alt="Pannon Egyetem" class="sidebar-logo dark-content py-0 d-lg-inline d-none">
+      </a>
+      </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Előszó</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">I. rész – A döntési helyzet megértése</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/01-modellek.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1.</span>&nbsp; <span class="chapter-title">Miért és hogyan gondolkodunk modellekkel?</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/02-problema.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2.</span>&nbsp; <span class="chapter-title">A döntési probléma megfogalmazása</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/03-itelet.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3.</span>&nbsp; <span class="chapter-title">Emberi ítélet, önismeret és döntési torzítások</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/04-alternativak.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4.</span>&nbsp; <span class="chapter-title">Alternatívák előállítása és kreatív problémamegoldás</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">II. rész – Személyes és stratégiai áttekintés</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/05-prioritasok.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5.</span>&nbsp; <span class="chapter-title">Személyes célok, figyelem és prioritások</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/06-strategia.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6.</span>&nbsp; <span class="chapter-title">Stratégiai helyzetkép és portfóliógondolkodás</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">III. rész – Többkritériumos döntéstámogatás</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/07-kriteriumok.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7.</span>&nbsp; <span class="chapter-title">Kritériumok, mérési skálák és kizáró feltételek</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/08-ertekfuggvenyek.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8.</span>&nbsp; <span class="chapter-title">Értékfüggvények, súlyok és additív értékelés</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/09-ahp.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">9.</span>&nbsp; <span class="chapter-title">AHP: páronkénti összehasonlítás</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/10-topsis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10.</span>&nbsp; <span class="chapter-title">TOPSIS és az ideális megoldás közelsége</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/11-outranking.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11.</span>&nbsp; <span class="chapter-title">Outranking: PROMETHEE és ELECTRE</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/12-csoport-robusztussag.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12.</span>&nbsp; <span class="chapter-title">Csoportos döntés, érzékenység és robusztusság</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/13-portfolio.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13.</span>&nbsp; <span class="chapter-title">Erőforrás-elosztás és többcélú optimalizálás</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">IV. rész – Bizonytalanság és információ</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/14-dontesi-fak.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14.</span>&nbsp; <span class="chapter-title">Döntési fák, valószínűség és hasznosság</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/15-bayes-informacio.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15.</span>&nbsp; <span class="chapter-title">Bayes-frissítés és az információ értéke</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/16-monte-carlo.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16.</span>&nbsp; <span class="chapter-title">Monte Carlo-szimuláció és bizonytalan következmények</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/17-mely-bizonytalansag.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17.</span>&nbsp; <span class="chapter-title">Mély bizonytalanság, ritka esemény és robusztus döntés</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">V. rész – Adatok, idő és összetett rendszerek</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/18-adatok-oksag.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18.</span>&nbsp; <span class="chapter-title">Adatok, előrejelzés, okság és modellvalidálás</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/19-idobeli-kovetkezmenyek.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19.</span>&nbsp; <span class="chapter-title">Időbeli következmények: készletek, növekedés és stabilitás</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/20-allapotvaltasok.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20.</span>&nbsp; <span class="chapter-title">Állapotváltások és szekvenciális döntések</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/21-diffuzio.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21.</span>&nbsp; <span class="chapter-title">Fordulópontok, diffúzió és útfüggőség</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/22-halozatok.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22.</span>&nbsp; <span class="chapter-title">Hálózatok, aggregáció és emergens következmények</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">VI. rész – Más szereplők, együttműködés és tanulás</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/23-strategiai-kolcsonhatas.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23.</span>&nbsp; <span class="chapter-title">Stratégiai kölcsönhatások</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/24-egyuttmukodes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24.</span>&nbsp; <span class="chapter-title">Együttműködés, közös erőforrás és mechanizmustervezés</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/25-tanulas.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25.</span>&nbsp; <span class="chapter-title">Tanulás, közös előrejelzés és többmodellű gondolkodás</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/26-csapat.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26.</span>&nbsp; <span class="chapter-title">Csapat, motiváció, konfliktus és vezetői döntés</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-7-label">VII. rész – MI-támogatás és integrált döntési gyakorlat</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/27-mi-tamogatas.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">27.</span>&nbsp; <span class="chapter-title">MI-támogatás a döntési folyamatban</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/28-integralt-muhely.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">28.</span>&nbsp; <span class="chapter-title">Integrált döntési műhely és saját projekt</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../irodalom.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Irodalom</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" aria-controls="quarto-sidebar-section-8" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-8-label">Függelékek</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-8" aria-labelledby="quarto-sidebar-section-8-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fuggelek/a-matematika.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A.</span>&nbsp; <span class="chapter-title">Matematikai alapok</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fuggelek/b-python.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B.</span>&nbsp; <span class="chapter-title">Rövid Python-útmutató</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fuggelek/c-eszkozok.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">C.</span>&nbsp; <span class="chapter-title">Digitális eszközök: alkalmazások, munkafüzetek és notebookok</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fuggelek/d-esetek.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">D.</span>&nbsp; <span class="chapter-title">A könyv esetei és adatai</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fuggelek/e-modelltar.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">E.</span>&nbsp; <span class="chapter-title">Modelltár</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fuggelek/f-fogalomtar.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">F.</span>&nbsp; <span class="chapter-title">Fogalomtár</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Ezen az oldalon</h2>
+   
+  <ul>
+  <li><a href="#sec-ahp-hierarchia" id="toc-sec-ahp-hierarchia" class="nav-link active" data-scroll-target="#sec-ahp-hierarchia"><span class="header-section-number">9.1.</span> Hierarchia és összehasonlítási kérdés</a></li>
+  <li><a href="#sec-ahp-matrix" id="toc-sec-ahp-matrix" class="nav-link" data-scroll-target="#sec-ahp-matrix"><span class="header-section-number">9.2.</span> A pozitív reciprok mátrix és az ítéleti skála</a></li>
+  <li><a href="#sec-ahp-sajatvektor" id="toc-sec-ahp-sajatvektor" class="nav-link" data-scroll-target="#sec-ahp-sajatvektor"><span class="header-section-number">9.3.</span> Prioritások a fő sajátvektorból</a></li>
+  <li><a href="#sec-ahp-konzisztencia" id="toc-sec-ahp-konzisztencia" class="nav-link" data-scroll-target="#sec-ahp-konzisztencia"><span class="header-section-number">9.4.</span> Konzisztenciaindex és konzisztenciaarány</a></li>
+  <li><a href="#sec-ahp-geom" id="toc-sec-ahp-geom" class="nav-link" data-scroll-target="#sec-ahp-geom"><span class="header-section-number">9.5.</span> Sajátvektor és geometriai átlag</a></li>
+  <li><a href="#sec-ahp-vs-mavt" id="toc-sec-ahp-vs-mavt" class="nav-link" data-scroll-target="#sec-ahp-vs-mavt"><span class="header-section-number">9.6.</span> Teljes AHP és AHP-val súlyozott értékmodell</a></li>
+  <li><a href="#sec-ahp-csoport" id="toc-sec-ahp-csoport" class="nav-link" data-scroll-target="#sec-ahp-csoport"><span class="header-section-number">9.7.</span> Csoportos ítélet és érzékenység</a></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/ComplexSystemsIntelligence/modellalapu-donteshozas/edit/main/kezikonyv/fejezetek/09-ahp.qmd" class="toc-action"><i class="bi bi-github"></i>Oldal szerkesztése</a></li><li><a href="https://github.com/ComplexSystemsIntelligence/modellalapu-donteshozas/issues/new" class="toc-action"><i class="bi empty"></i>Hiba vagy javaslat bejelentése</a></li><li><a href="https://github.com/ComplexSystemsIntelligence/modellalapu-donteshozas/blob/main/kezikonyv/fejezetek/09-ahp.qmd" class="toc-action"><i class="bi empty"></i>Forrás megtekintése</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../fejezetek/07-kriteriumok.html">III. rész – Többkritériumos döntéstámogatás</a></li><li class="breadcrumb-item"><a href="../fejezetek/09-ahp.html"><span class="chapter-number">9.</span>&nbsp; <span class="chapter-title">AHP: páronkénti összehasonlítás</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-ahp" class="quarto-section-identifier"><span class="chapter-number">9.</span>&nbsp; <span class="chapter-title">AHP: páronkénti összehasonlítás</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><img src="../abrak/gen/terkep-09.svg" class="img-fluid" style="width:100.0%"></p>
+<div class="nyitokartya" id="kartya-F09"><div class="nk-cim">Mennyire illenek össze az ítéleteid?</div><div class="nk-tartalom">
+<p>Misi három albérlet közül választ, és páronként mondja ki, melyik szempont fontosabb neki. A közelség kétszer fontosabb az árnál, az ár kétszer a méretnél, aztán a méretet mégis fontosabbnak mondja a közelségnél. Amikor a nővére egymás mellé írja a három ítéletet, Misi elneveti magát, és újragondolja őket.</p>
+<p><strong>A lényeg:</strong> Ha a páronkénti ítéleteket együtt vizsgáljuk, észrevehetjük a tisztázásra szoruló ellentmondásokat.</p>
+<p><strong>Kérdés:</strong> Melyik összehasonlítást gondolnád újra, ha a három ítéletet egyszerre látnád?</p>
+</div><div class="nk-lab"><span class="nk-statusz">Szemléltető, kitalált helyzet</span><a class="nk-gomb" href="../../gyakorlat/alkalmazasok/h09-ahp.html#K05" target="_blank" rel="noopener">Próbáld ki</a></div></div>
+<p>Sokan könnyebben mondják meg két dolog közül, melyik a fontosabb és mennyivel, mint hogy hat szempontnak egyszerre adjanak súlyt. Az <strong>analitikus hierarchia eljárás</strong> (<em>analytic hierarchy process</em>, AHP) erre a képességre épít. Thomas Saaty az 1970-es években dolgozta ki <span class="citation" data-cites="saaty1980 saaty1990">(<a href="../irodalom.html#ref-saaty1980" role="doc-biblioref">Saaty 1980</a>, <a href="../irodalom.html#ref-saaty1990" role="doc-biblioref">1990</a>)</span>, és azóta a legszélesebb körben alkalmazott többkritériumos módszerek közé tartozik. Az AHP három dolgot tesz: hierarchiába rendezi a döntési problémát, páronkénti ítéletekből prioritásokat számol, és méri, mennyire következetesek ezek az ítéletek. Ez a fejezet mindhárom lépést bemutatja, és azt is, mire kell figyelni, ha az AHP-val kapott súlyokat egy additív értékmodellben használjuk.</p>
+<div class="doboz doboz-cel"><div class="doboz-cim">Tanulási eredmények</div><div class="doboz-tartalom">
+<p>A fejezet végére képes leszel</p>
+<ul>
+<li>egy döntési problémát hierarchiába rendezni, és helyesen megfogalmazni az összehasonlítási kérdést;</li>
+<li>felépíteni egy pozitív reciprok páros összehasonlítási mátrixot, és ellenőrizni a reciprok tulajdonságot;</li>
+<li>kiszámítani a prioritásokat a fő sajátvektorral és a geometriai átlaggal, és megmagyarázni a kettő különbségét;</li>
+<li>kiszámítani és értelmezni a konzisztenciaindexet és a konzisztenciaarányt;</li>
+<li>elkülöníteni a teljes AHP-t és az AHP-val súlyozott értékmodellt;</li>
+<li>csoportos ítéleteket összesíteni, és megnevezni az összesítés két módját.</li>
+</ul>
+</div></div>
+<p>A fejezet a hierarchiával és az összehasonlítási kérdéssel kezd, mert a jó kérdés itt is a helyes eredmény előfeltétele. Ezután a páros összehasonlítási mátrixot, a prioritások számítását és a konzisztencia mérését tárgyalja. A negyedik szakasz a sajátvektoros és a geometriai átlagos eljárást veti össze, az ötödik az AHP-súlyok és a swing-súlyok kapcsolatát vizsgálja, az utolsó pedig a csoportos ítéleteket.</p>
+<section id="sec-ahp-hierarchia" class="level2" data-number="9.1">
+<h2 data-number="9.1" class="anchored" data-anchor-id="sec-ahp-hierarchia"><span class="header-section-number">9.1.</span> Hierarchia és összehasonlítási kérdés</h2>
+<p>Az AHP első lépése a döntési probléma <strong>hierarchiába</strong> rendezése: legfelül a fő cél, alatta a célcsoportok, alattuk a kritériumok, a legalsó szinten pedig az alternatívák. Ez lényegében a <a href="02-problema.html#sec-celfa" class="quarto-xref"><span>2.2.2</span></a>. szakasz célfája, kiegészítve az alternatívák szintjével. Minden szinten az azonos szülőhöz tartozó elemeket hasonlítjuk össze páronként a szülőre való tekintettel: a három célcsoportot a fő célra, a gazdaságosság két kritériumát a gazdaságosságra nézve, és így tovább.</p>
+<p>A kérdés megfogalmazása kulcsfontosságú. A „mennyivel fontosabb a gazdaságosság a környezeti hatásnál?” kérdés ugyanabban a csapdában van, mint a <a href="08-ertekfuggvenyek.html#sec-swing" class="quarto-xref"><span>8.2</span></a>. szakaszban a tartomány nélküli fontossági kérdés: nem mondja meg, <em>mekkora</em> gazdaságossági és környezeti különbségről van szó. A jól megfogalmazott kérdés a tartományokra hivatkozik: „a mi döntésünkben a jelöltek közötti költségkülönbség (8–18 millió Ft) mennyivel fontosabb, mint a kibocsátási különbség (0–200 g/km)?” Ezzel az AHP-ítélet közel kerül a swing-ítélethez.</p>
+</section>
+<section id="sec-ahp-matrix" class="level2" data-number="9.2">
+<h2 data-number="9.2" class="anchored" data-anchor-id="sec-ahp-matrix"><span class="header-section-number">9.2.</span> A pozitív reciprok mátrix és az ítéleti skála</h2>
+<div class="nyitokartya" id="kartya-K05"><div class="nk-cim">Mennyivel fontosabb?</div><div class="nk-tartalom">
+<p>Három célcsoport közül kell súlyt adni: gazdaságosság, környezet, használhatóság. Hármat egyszerre nehéz összevetni, de két-két szempontról könnyen megmondod, melyik a fontosabb, és nagyjából mennyivel.</p>
+<p><strong>A lényeg:</strong> A páronkénti ítéletekből súlyok számolhatók, és az ítéletek következetessége is mérhető.</p>
+<p><strong>Kérdés:</strong> Hányszor fontosabb neked a gazdaságosság a környezeti hatásnál ebben a döntésben?</p>
+</div><div class="nk-lab"><span class="nk-statusz">Szemléltető, kitalált helyzet</span><a class="nk-gomb" href="../../gyakorlat/alkalmazasok/h09-ahp.html#K05" target="_blank" rel="noopener">Próbáld ki</a></div></div>
+<p>A páronkénti ítéleteket egy <span class="math inline">\(n\times n\)</span>-es <strong>páros összehasonlítási mátrixba</strong> gyűjtjük. Az <span class="math inline">\(a_{ij}\)</span> elem azt fejezi ki, hányszor fontosabb az <span class="math inline">\(i\)</span>-edik elem a <span class="math inline">\(j\)</span>-ediknél. Saaty 1–9-es <strong>ítéleti skálát</strong> javasolt (<a href="#fig-ahp-skala" class="quarto-xref"><span>9.1</span></a>. ábra): az 1 azonos fontosságot, a 3 valamivel, az 5 erősen, a 7 nagyon erősen, a 9 rendkívül fontosabbat jelent, a páros számok a köztes fokozatok <span class="citation" data-cites="saaty1980">(<a href="../irodalom.html#ref-saaty1980" role="doc-biblioref">Saaty 1980</a>)</span>.</p>
+<div id="fig-ahp-skala" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ahp-skala-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/f09-skala.svg" class="img-fluid figure-img" style="width:92.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ahp-skala-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<span class="abraszam">9.1. ábra.</span> Saaty ítéleti skálája. A páros értékek a köztes fokozatok, a fordított összehasonlítás reciprok értéket kap.
+</figcaption>
+</figure>
+</div>
+<div class="doboz doboz-fogalom"><div class="doboz-cim">Pozitív reciprok mátrix</div><div class="doboz-tartalom">
+<p>Az <span class="math inline">\(A = (a_{ij})\)</span> mátrix <strong>pozitív reciprok</strong>, ha minden eleme pozitív, és <span class="math inline">\(a_{ji} = 1/a_{ij}\)</span>, <span class="math inline">\(a_{ii} = 1\)</span>. Egy <span class="math inline">\(n\times n\)</span>-es mátrixhoz így elég <span class="math inline">\(n(n-1)/2\)</span> ítéletet megadni; három elemhez hármat, hat elemhez tizenötöt. A mátrix <strong>konzisztens</strong>, ha minden <span class="math inline">\(i, j, k\)</span>-ra <span class="math inline">\(a_{ik} = a_{ij}\,a_{jk}\)</span>: ha A kétszer fontosabb B-nél, B kétszer C-nél, akkor A négyszer fontosabb C-nél.</p>
+</div></div>
+<div class="doboz doboz-pelda"><div class="doboz-cim">Egy konzisztens mátrix</div><div class="doboz-tartalom">
+<p>Az <span class="math display">\[
+A = \begin{pmatrix} 1 &amp; 2 &amp; 4 \\ 1/2 &amp; 1 &amp; 2 \\ 1/4 &amp; 1/2 &amp; 1 \end{pmatrix}
+\]</span> mátrix konzisztens: <span class="math inline">\(a_{13} = 4 = a_{12}\,a_{23} = 2\cdot2\)</span>. Konzisztens mátrixnál minden oszlop arányos ugyanazzal a súlyvektorral; itt az első oszlop <span class="math inline">\((1;\ 1/2;\ 1/4)\)</span>, normálva <span class="math inline">\((4/7;\ 2/7;\ 1/7) \approx (0{,}571;\ 0{,}286;\ 0{,}143)\)</span>. Ez a prioritásvektor.</p>
+</div></div>
+</section>
+<section id="sec-ahp-sajatvektor" class="level2" data-number="9.3">
+<h2 data-number="9.3" class="anchored" data-anchor-id="sec-ahp-sajatvektor"><span class="header-section-number">9.3.</span> Prioritások a fő sajátvektorból</h2>
+<p>A valódi ítéletek ritkán teljesen konzisztensek. Saaty ezért azt javasolta, hogy a prioritásokat a mátrix <strong>fő jobb sajátvektorából</strong> számoljuk:</p>
+<p><span id="eq-ahp-sajat"><span class="math display">\[
+A\,w = \lambda_{\max}\,w, \qquad \sum_i w_i = 1 ,
+\tag{9.1}\]</span></span></p>
+<p>ahol <span class="math inline">\(\lambda_{\max}\)</span> a legnagyobb sajátérték. Pozitív mátrixnak a Perron–Frobenius-tétel szerint van egyértelmű legnagyobb pozitív sajátértéke és pozitív sajátvektora. Konzisztens mátrixnál <span class="math inline">\(\lambda_{\max} = n\)</span>, és a sajátvektor a fenti súlyvektor; minél kevésbé konzisztens a mátrix, annál nagyobb <span class="math inline">\(\lambda_{\max}\)</span> az <span class="math inline">\(n\)</span>-nél. A sajátvektor egyszerű közelítő számítása a <strong>hatványiteráció</strong>: egy tetszőleges pozitív kiinduló vektort ismételten megszorzunk <span class="math inline">\(A\)</span>-val és normálunk, amíg a változás egy rögzített küszöb alá nem esik. Az E09 munkafüzet makró nélkül ezt az eljárást használja.</p>
+<div class="doboz doboz-eset2"><div class="doboz-cim">CASE02 – A célcsoportok súlyozása AHP-val</div><div class="doboz-tartalom">
+<p>A gazdasági igazgató a három célcsoportot hasonlítja össze. Ítélete szerint a gazdaságosság háromszor fontosabb a környezetnél, a használhatóság szintén háromszor, a gazdaságosság és a használhatóság pedig egyformán fontos. A mátrix <span class="math display">\[
+\begin{pmatrix} 1 &amp; 3 &amp; 1 \\ 1/3 &amp; 1 &amp; 1/3 \\ 1 &amp; 3 &amp; 1 \end{pmatrix}
+\]</span> konzisztens (<span class="math inline">\(a_{13} = 1 = a_{12}\,a_{23} = 3\cdot\tfrac13\)</span>), a prioritásvektor <span class="math inline">\((3/7;\ 1/7;\ 3/7) \approx (0{,}429;\ 0{,}143;\ 0{,}429)\)</span>, <span class="math inline">\(\lambda_{\max} = 3\)</span> (<a href="#fig-ahp-paros" class="quarto-xref"><span>9.2</span></a>. ábra, bal oldal).</p>
+</div></div>
+</section>
+<section id="sec-ahp-konzisztencia" class="level2" data-number="9.4">
+<h2 data-number="9.4" class="anchored" data-anchor-id="sec-ahp-konzisztencia"><span class="header-section-number">9.4.</span> Konzisztenciaindex és konzisztenciaarány</h2>
+<p>Az ítéletek következetességét Saaty két mutatóval méri:</p>
+<p><span id="eq-ahp-ci"><span class="math display">\[
+\text{CI} = \frac{\lambda_{\max} - n}{n - 1}, \qquad \text{CR} = \frac{\text{CI}}{\text{RI}_n} ,
+\tag{9.2}\]</span></span></p>
+<p>ahol <span class="math inline">\(\text{RI}_n\)</span> a <strong>véletlen index</strong>: véletlenszerűen kitöltött <span class="math inline">\(n\times n\)</span>-es reciprok mátrixok átlagos CI-értéke. Saaty eredeti táblázata szerint <span class="math inline">\(\text{RI}_3 = 0{,}58\)</span>, <span class="math inline">\(\text{RI}_4 = 0{,}90\)</span>, <span class="math inline">\(\text{RI}_5 = 1{,}12\)</span>, <span class="math inline">\(\text{RI}_6 = 1{,}24\)</span> <span class="citation" data-cites="saaty1980">(<a href="../irodalom.html#ref-saaty1980" role="doc-biblioref">Saaty 1980</a>)</span>. Más szerzők kissé eltérő táblázatokat közöltek, ezért a használt táblázatot mindig meg kell nevezni. A gyakran idézett <span class="math inline">\(\text{CR} \le 0{,}10\)</span> határ <em>gyakorlati jelzőszám</em>, nem statisztikai próba. Egy- és kételemű mátrixnál a CR nem értelmezett: egyetlen ítélet nem lehet következetlen önmagával.</p>
+<div class="doboz doboz-pelda"><div class="doboz-cim">Körbe futó ítéletek</div><div class="doboz-tartalom">
+<p>Egy másik résztvevő szerint a gazdaságosság háromszor fontosabb a környezetnél, a környezet háromszor a használhatóságnál, de a használhatóság kétszer fontosabb a gazdaságosságnál. Az ítéletek körbe futnak (<a href="#fig-ahp-paros" class="quarto-xref"><span>9.2</span></a>. ábra, jobb oldal). A mátrix <span class="math display">\[
+\begin{pmatrix} 1 &amp; 3 &amp; 1/2 \\ 1/3 &amp; 1 &amp; 3 \\ 2 &amp; 1/3 &amp; 1 \end{pmatrix},
+\]</span> amelyre <span class="math inline">\(\lambda_{\max} = 4{,}002\)</span>, <span class="math inline">\(\text{CI} = (4{,}002 - 3)/2 = 0{,}501\)</span> és <span class="math inline">\(\text{CR} = 0{,}501/0{,}58 = 0{,}864\)</span>. A prioritásvektor <span class="math inline">\((0{,}379;\ 0{,}331;\ 0{,}289)\)</span> szinte egyenletes: a körbe futó ítéletek kioltják egymást. A magas CR jelzi, hogy az ítéleteket újra kell gondolni.</p>
+</div></div>
+<div id="fig-ahp-paros" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ahp-paros-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/f09-paros.svg" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ahp-paros-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<span class="abraszam">9.2. ábra.</span> Következetes és körbe futó páros ítéletek. A nyíl a fontosabb elem felé mutat, a szám az ítélet erőssége. A konzisztenciaarány jelzi az ellentmondást, de nem mondja meg, melyik ítéletet kell módosítani.
+</figcaption>
+</figure>
+</div>
+<div class="doboz doboz-hiba"><div class="doboz-cim">Az alacsony CR nem bizonyítja a helyességet</div><div class="doboz-tartalom">
+<p>A konzisztenciaarány csak azt méri, hogy az ítéletek <em>egymással</em> összhangban vannak-e. Egy teljesen konzisztens mátrix is lehet téves, ha a döntéshozó következetesen rosszul ítél, vagy ha a kérdést tartomány nélkül tette fel. Fordítva, egy kissé magasabb CR nem feltétlenül baj: négy-öt elemnél a valódi ítéletek ritkán teljesen konzisztensek. A magas CR beszélgetésre hív: melyik ítéletben a legnagyobb az eltérés, és miért?</p>
+</div></div>
+<div class="doboz doboz-demo"><div class="doboz-cim">Próbáld ki: AHP-ítéletek</div><div class="doboz-tartalom">
+<p>Előbb tippeld meg, mekkora lesz a CR, ha a harmadik ítéletet megfordítod. Ezután állítsd be a három páros ítéletet a csúszkákkal. Az alkalmazás kiszámítja a sajátvektoros és a geometriai átlagos prioritásokat, a <span class="math inline">\(\lambda_{\max}\)</span>-ot, a CI-t és a CR-t, és megmutatja, melyik ítélet tér el leginkább a többiből következő értéktől.</p>
+</div><iframe class="beagyazott-demo" src="../../gyakorlat/alkalmazasok/h09-ahp.html#K05" title="Próbáld ki: AHP-ítéletek" loading="lazy" style="width:100%;height:1020px;border:1px solid #d8dee6;border-radius:4px;background:#fff"></iframe><p class="demo-lab"><a href="../../gyakorlat/alkalmazasok/h09-ahp.html#K05" target="_blank" rel="noopener">Megnyitás külön lapon</a></p></div>
+</section>
+<section id="sec-ahp-geom" class="level2" data-number="9.5">
+<h2 data-number="9.5" class="anchored" data-anchor-id="sec-ahp-geom"><span class="header-section-number">9.5.</span> Sajátvektor és geometriai átlag</h2>
+<p>A sajátvektor mellett a prioritások számításának másik elterjedt módja a <strong>sorok geometriai átlaga</strong>: minden sor elemeit összeszorozzuk, <span class="math inline">\(n\)</span>-edik gyököt vonunk, majd normálunk <span class="citation" data-cites="crawford1985">(<a href="../irodalom.html#ref-crawford1985" role="doc-biblioref">Crawford és Williams 1985</a>)</span>:</p>
+<p><span id="eq-ahp-geom"><span class="math display">\[
+w_i = \frac{\left(\prod_{j=1}^n a_{ij}\right)^{1/n}}{\sum_k \left(\prod_{j=1}^n a_{kj}\right)^{1/n}} .
+\tag{9.3}\]</span></span></p>
+<p>Konzisztens mátrixnál a két eljárás azonos eredményt ad. Inkonzisztens mátrixnál általában kissé eltérnek; <span class="math inline">\(3\times 3\)</span>-as mátrixnál azonban a kettő mindig egybeesik, amit a fenti körbe futó példa is mutat. A geometriai átlagnak két előnye van: egyszerűen számolható (egy táblázatkezelőben egyetlen képlet), és a logaritmikus legkisebb négyzetek módszerének megoldása, így statisztikailag is értelmezhető. A sajátvektor Saaty eredeti javaslata, és a konzisztenciaindex is rá épül. A könyv alapeljárása a fő sajátvektor; a geometriai átlagot összehasonlító eljárásként mutatjuk be, és az N09 notebook mindkettőt kiszámolja.</p>
+</section>
+<section id="sec-ahp-vs-mavt" class="level2" data-number="9.6">
+<h2 data-number="9.6" class="anchored" data-anchor-id="sec-ahp-vs-mavt"><span class="header-section-number">9.6.</span> Teljes AHP és AHP-val súlyozott értékmodell</h2>
+<p>Az AHP-t kétféleképpen szokás alkalmazni, és fontos, hogy megnevezzük, melyiket használjuk.</p>
+<ul>
+<li>A <strong>teljes AHP</strong> a hierarchia minden szintjén páronként hasonlít össze, az alternatívákat is: „a mobilitási döntésben A mennyivel jobb B-nél a költség szempontjából?” Az alternatívák prioritásait a kritériumok súlyaival összegezzük.</li>
+<li>Az <strong>AHP-val súlyozott értékmodell</strong> csak a kritériumok súlyait határozza meg páros összehasonlítással, az alternatívákat pedig értékfüggvényekkel értékeli, ahogy a <a href="08-ertekfuggvenyek.html" class="quarto-xref"><span>8</span></a>. fejezetben.</li>
+</ul>
+<p>A teljes AHP egyik ismert, vitatott tulajdonsága, hogy egy új, akár irreleváns alternatíva felvétele megváltoztathatja a meglévők sorrendjét (<em>rangsorfordulás</em>, <em>rank reversal</em>). Belton és Gear mutatott rá elsőként, hogy ez a prioritások normálásának módjából ered <span class="citation" data-cites="belton1983">(<a href="../irodalom.html#ref-belton1983" role="doc-biblioref">Belton és Gear 1983</a>)</span>. Az AHP-val súlyozott értékmodellben, rögzített horgonyokkal, ez a jelenség nem fordul elő, mert az alternatívák értékei nem függnek egymástól.</p>
+<div id="fig-ahp-hierarchia" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ahp-hierarchia-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/f09-hierarchia.svg" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ahp-hierarchia-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<span class="abraszam">9.3. ábra.</span> A CASE02 hierarchiája AHP-val kapott helyi prioritásokkal és a belőlük számított globális súlyokkal. A globális súly a célcsoport prioritásának és a helyi prioritásnak a szorzata.
+</figcaption>
+</figure>
+</div>
+<p>A CASE02-ben a célcsoportok súlya <span class="math inline">\((0{,}429;\ 0{,}143;\ 0{,}429)\)</span>. Ha a gazdasági igazgató a gazdaságosságon belül a költséget kétszer olyan fontosnak tartja, mint a kiesést, a használhatóságon belül pedig a hatótávot kétszer olyan fontosnak, mint a szervizpontokat és a komfortot, a globális súlyok: költség 0,286, kiesés 0,143, kibocsátás 0,143, hatótáv 0,214, szervizpont és komfort 0,107 (<a href="#fig-ahp-hierarchia" class="quarto-xref"><span>9.3</span></a>. ábra). Ezekkel a súlyokkal az additív értékek: A 73,39, D 73,04, B 71,07, C 62,32, vagyis <strong>A kerül az élre</strong>, alig megelőzve D-t.</p>
+<p>Az eltérés a bázissúlyoktól (költség 0,35, hatótáv 0,15) két forrásból ered. Az egyik, hogy a páros ítéletek a hatótávnak a bázisnál nagyobb súlyt adnak; a <a href="08-ertekfuggvenyek.html#sec-erzekenyseg-additiv" class="quarto-xref"><span>8.4</span></a>. szakaszban láttuk, hogy 0,1855 fölötti hatótávsúlynál A kerül előre. A másik, hogy az AHP-kérdések nem hivatkoztak a tartományokra, így nem világos, hogy az ítéletek ugyanazt az átváltást fejezik-e ki, mint a swing-súlyok. A tanulság nem az, hogy az egyik eljárás jó, a másik rossz, hanem az, hogy az eltérést a döntéshozóval tisztázni kell: melyik ítélet tükrözi jobban a valódi átváltásait?</p>
+</section>
+<section id="sec-ahp-csoport" class="level2" data-number="9.7">
+<h2 data-number="9.7" class="anchored" data-anchor-id="sec-ahp-csoport"><span class="header-section-number">9.7.</span> Csoportos ítélet és érzékenység</h2>
+<p>Ha több résztvevő ad páros ítéleteket, kétféleképpen lehet összesíteni őket <span class="citation" data-cites="forman1998">(<a href="../irodalom.html#ref-forman1998" role="doc-biblioref">Forman és Peniwati 1998</a>)</span>. Az <strong>ítéletek összesítésekor</strong> (<em>aggregation of individual judgments</em>, AIJ) a résztvevők ítéleteinek elemenkénti geometriai átlagából egyetlen mátrixot képezünk, és abból számolunk prioritásokat. A geometriai átlag az egyetlen olyan átlag, amely megőrzi a reciprok tulajdonságot <span class="citation" data-cites="aczel1983">(<a href="../irodalom.html#ref-aczel1983" role="doc-biblioref">Aczél és Saaty 1983</a>)</span>. A <strong>prioritások összesítésekor</strong> (<em>aggregation of individual priorities</em>, AIP) mindenki saját prioritásvektort kap, és ezeket átlagoljuk. Az AIJ akkor indokolt, ha a csoport egyetlen közös döntéshozóként működik; az AIP akkor, ha az egyének külön-külön döntéshozók, akiknek a nézeteit össze akarjuk vetni.</p>
+<div class="doboz doboz-pelda"><div class="doboz-cim">Két résztvevő összesítése</div><div class="doboz-tartalom">
+<p>A gazdasági igazgató prioritásai <span class="math inline">\((0{,}429;\ 0{,}143;\ 0{,}429)\)</span>. A fenntarthatósági felelős szerint a gazdaságosság és a környezet egyformán fontos, a használhatóság mindkettőnél kétszer fontosabb; prioritásai <span class="math inline">\((0{,}25;\ 0{,}25;\ 0{,}50)\)</span>. Az ítéletek geometriai átlagából (AIJ) <span class="math inline">\((0{,}334;\ 0{,}193;\ 0{,}473)\)</span>, a prioritások számtani átlagából (AIP) <span class="math inline">\((0{,}339;\ 0{,}196;\ 0{,}464)\)</span> adódik. A különbség itt kicsi, de az összesítés módját mindig meg kell nevezni. A súlyok összevonása helyett gyakran informatívabb, ha az egyéni profilokat külön is megvizsgáljuk; a <a href="12-csoport-robusztussag.html" class="quarto-xref"><span>12</span></a>. fejezet ezt teszi.</p>
+</div></div>
+<div class="doboz doboz-kitekintes"><div class="doboz-cim">Átviteli példa: projektprioritások két érintetti profillal (CASE03)</div><div class="doboz-tartalom">
+<p>A CASE03 nyolc projektjének értékelésekor a pénzügyi vezető és a fenntarthatósági felelős két célcsoportot, az eredményértéket és a fenntarthatósági hozzájárulást hasonlítja össze. A pénzügyi vezető szerint az eredmény háromszor fontosabb (<span class="math inline">\(0{,}75\)</span>; <span class="math inline">\(0{,}25\)</span>), a fenntarthatósági felelős szerint a kettő egyformán fontos (<span class="math inline">\(0{,}5\)</span>; <span class="math inline">\(0{,}5\)</span>). A két profil eltérő projektsorrendet ad. A <a href="13-portfolio.html" class="quarto-xref"><span>13</span></a>. fejezetben látni fogjuk, hogy a projektek sorrendje és a ténylegesen finanszírozható csomag eltérhet, ezért a végső döntéshez a csomagokat kell összevetni.</p>
+</div></div>
+<div class="doboz doboz-osszefoglalo"><div class="doboz-cim">Összefoglalás</div><div class="doboz-tartalom">
+<ul>
+<li>Az AHP a problémát hierarchiába rendezi, páronkénti ítéletekből prioritásokat számol, és méri az ítéletek következetességét.</li>
+<li>A páros összehasonlítási mátrix pozitív reciprok; konzisztens, ha minden ítélet következik a többiből (<span class="math inline">\(a_{ik} = a_{ij}a_{jk}\)</span>).</li>
+<li>A prioritásokat a fő jobb sajátvektor adja; konzisztens mátrixnál <span class="math inline">\(\lambda_{\max} = n\)</span>, és <span class="math inline">\(\text{CI} = (\lambda_{\max}-n)/(n-1)\)</span>, <span class="math inline">\(\text{CR} = \text{CI}/\text{RI}_n\)</span>; a 0,10-es határ gyakorlati jelzőszám, a használt RI-táblázatot meg kell nevezni.</li>
+<li>Az alacsony CR nem bizonyítja az ítéletek helyességét, a magas CR beszélgetésre hív.</li>
+<li>A geometriai átlagos eljárás egyszerűbb, <span class="math inline">\(3\times3\)</span>-as mátrixnál egybeesik a sajátvektorral.</li>
+<li>A teljes AHP és az AHP-val súlyozott értékmodell különböző eljárás; a teljes AHP-ban rangsorfordulás léphet fel.</li>
+<li>A tartomány nélküli AHP-ítéletek más átváltást fejezhetnek ki, mint a swing-súlyok; a CASE02-ben az AHP-súlyokkal A kerül az élre.</li>
+<li>A csoportos ítéletek összesíthetők az ítéletek geometriai átlagával (AIJ) vagy a prioritások átlagával (AIP); a módot meg kell nevezni.</li>
+</ul>
+</div></div>
+<div class="doboz doboz-onell"><div class="doboz-cim">Önellenőrzés</div><div class="doboz-tartalom">
+<ol type="1">
+<li>Hány független ítéletet kell megadni egy 5×5-ös páros összehasonlítási mátrixhoz?</li>
+<li>Konzisztens-e a következő mátrix: <span class="math inline">\(a_{12} = 2\)</span>, <span class="math inline">\(a_{23} = 3\)</span>, <span class="math inline">\(a_{13} = 5\)</span>? Ha nem, mekkora <span class="math inline">\(a_{13}\)</span> tenné azzá?</li>
+<li>Egy 4×4-es mátrix legnagyobb sajátértéke 4,24. Mekkora a CI és a CR Saaty táblázatával?</li>
+<li>Mi a különbség a teljes AHP és az AHP-val súlyozott értékmodell között, és melyikben fordulhat elő rangsorfordulás?</li>
+<li>Egy elemző szerint a CR = 0,03 bizonyítja, hogy a csoport súlyai helyesek. Mit vetnél ellen?</li>
+</ol>
+<details class="megoldas"><summary>Megoldás</summary>
+<ol type="1">
+<li><span class="math inline">\(n(n-1)/2 = 5\cdot4/2 = 10\)</span> ítéletet.</li>
+<li>Nem, mert <span class="math inline">\(a_{12}\,a_{23} = 6 \ne 5\)</span>. Konzisztens akkor lenne, ha <span class="math inline">\(a_{13} = 6\)</span>.</li>
+<li><span class="math inline">\(\text{CI} = (4{,}24 - 4)/3 = 0{,}08\)</span>; <span class="math inline">\(\text{CR} = 0{,}08/0{,}90 \approx 0{,}089\)</span>, a 0,10-es gyakorlati határ alatt.</li>
+<li>A teljes AHP az alternatívákat is páronként hasonlítja össze, és az alternatívák prioritásait normálja; az AHP-val súlyozott értékmodell csak a kritériumsúlyokat határozza meg páros összehasonlítással, az alternatívákat rögzített horgonyú értékfüggvényekkel értékeli. A rangsorfordulás a teljes AHP-ban fordulhat elő.</li>
+<li>A CR csak az ítéletek belső következetességét méri, a helyességüket nem. Egy következetesen téves vagy tartomány nélkül feltett kérdésre adott ítéletsor is lehet konzisztens. Az átváltásokat külön ellenőrizni kell a döntéshozóval.</li>
+</ol>
+</details>
+</div></div>
+<div class="doboz doboz-forras"><div class="doboz-cim">Továbbolvasás</div><div class="doboz-tartalom">
+<ul>
+<li>Saaty, T. L. (1980): <em>The Analytic Hierarchy Process</em>; Saaty, T. L. (1990): How to make a decision – az eljárás eredeti leírásai <span class="citation" data-cites="saaty1980 saaty1990">(<a href="../irodalom.html#ref-saaty1980" role="doc-biblioref">Saaty 1980</a>, <a href="../irodalom.html#ref-saaty1990" role="doc-biblioref">1990</a>)</span>.</li>
+<li>Crawford, G., Williams, C. (1985) – a geometriai átlagos eljárás <span class="citation" data-cites="crawford1985">(<a href="../irodalom.html#ref-crawford1985" role="doc-biblioref">Crawford és Williams 1985</a>)</span>.</li>
+<li>Aczél, J., Saaty, T. L. (1983); Forman, E., Peniwati, K. (1998) – a csoportos ítéletek összesítése <span class="citation" data-cites="aczel1983 forman1998">(<a href="../irodalom.html#ref-aczel1983" role="doc-biblioref">Aczél és Saaty 1983</a>; <a href="../irodalom.html#ref-forman1998" role="doc-biblioref">Forman és Peniwati 1998</a>)</span>.</li>
+<li>Belton, V., Gear, T. (1983) – a rangsorfordulás problémája <span class="citation" data-cites="belton1983">(<a href="../irodalom.html#ref-belton1983" role="doc-biblioref">Belton és Gear 1983</a>)</span>.</li>
+</ul>
+</div></div>
+<div class="doboz doboz-labor"><div class="doboz-cim">Gyakorlat</div><div class="doboz-tartalom">
+<p>A Döntési műhely 9. műhelyében az AHP-alkalmazással (H09) páros ítéleteket adhatsz meg, és vizsgálhatod a prioritásokat és a konzisztenciát. Az E09 munkafüzet hatványiterációval, makró nélkül számolja a sajátvektort, az N09 notebook pedig a sajátvektoros és a geometriai átlagos eljárást veti össze, és ellenőrzi a munkafüzet eredményét.</p>
+</div></div>
+
+
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-aczel1983" class="csl-entry" role="listitem">
+Aczél, János, és Thomas L. Saaty. 1983. <span>„Procedures for Synthesizing Ratio Judgements”</span>. <em>Journal of Mathematical Psychology</em> 27 (1): 93–102. <a href="https://doi.org/10.1016/0022-2496(83)90028-7">https://doi.org/10.1016/0022-2496(83)90028-7</a>.
+</div>
+<div id="ref-belton1983" class="csl-entry" role="listitem">
+Belton, Valerie, és Tony Gear. 1983. <span>„On a Short-Coming of Saaty’s Method of Analytic Hierarchies”</span>. <em>Omega</em> 11 (3): 228–30. <a href="https://doi.org/10.1016/0305-0483(83)90047-6">https://doi.org/10.1016/0305-0483(83)90047-6</a>.
+</div>
+<div id="ref-crawford1985" class="csl-entry" role="listitem">
+Crawford, Gordon, és Cindy Williams. 1985. <span>„A Note on the Analysis of Subjective Judgment Matrices”</span>. <em>Journal of Mathematical Psychology</em> 29 (4): 387–405. <a href="https://doi.org/10.1016/0022-2496(85)90002-1">https://doi.org/10.1016/0022-2496(85)90002-1</a>.
+</div>
+<div id="ref-forman1998" class="csl-entry" role="listitem">
+Forman, Ernest, és Kirti Peniwati. 1998. <span>„Aggregating Individual Judgments and Priorities with the Analytic Hierarchy Process”</span>. <em>European Journal of Operational Research</em> 108 (1): 165–69. <a href="https://doi.org/10.1016/S0377-2217(97)00244-0">https://doi.org/10.1016/S0377-2217(97)00244-0</a>.
+</div>
+<div id="ref-saaty1980" class="csl-entry" role="listitem">
+Saaty, Thomas L. 1980. <em>The Analytic Hierarchy Process</em>. McGraw-Hill.
+</div>
+<div id="ref-saaty1990" class="csl-entry" role="listitem">
+Saaty, Thomas L. 1990. <span>„How to Make a Decision: The Analytic Hierarchy Process”</span>. <em>European Journal of Operational Research</em> 48 (1): 9–26. <a href="https://doi.org/10.1016/0377-2217(90)90057-I">https://doi.org/10.1016/0377-2217(90)90057-I</a>.
+</div>
+</div>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Kimásolva!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Kimásolva!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/complexsystemsintelligence\.github\.io\/modellalapu-donteshozas\/kezikonyv\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../fejezetek/08-ertekfuggvenyek.html" class="pagination-link" aria-label="Értékfüggvények, súlyok és additív értékelés">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">8.</span>&nbsp; <span class="chapter-title">Értékfüggvények, súlyok és additív értékelés</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../fejezetek/10-topsis.html" class="pagination-link" aria-label="TOPSIS és az ideális megoldás közelsége">
+        <span class="nav-page-text"><span class="chapter-number">10.</span>&nbsp; <span class="chapter-title">TOPSIS és az ideális megoldás közelsége</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>© 2026 Abonyi János · Pannon Egyetem · CC BY-NC-SA 4.0</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/ComplexSystemsIntelligence/modellalapu-donteshozas/edit/main/kezikonyv/fejezetek/09-ahp.qmd" class="toc-action"><i class="bi bi-github"></i>Oldal szerkesztése</a></li><li><a href="https://github.com/ComplexSystemsIntelligence/modellalapu-donteshozas/issues/new" class="toc-action"><i class="bi empty"></i>Hiba vagy javaslat bejelentése</a></li><li><a href="https://github.com/ComplexSystemsIntelligence/modellalapu-donteshozas/blob/main/kezikonyv/fejezetek/09-ahp.qmd" class="toc-action"><i class="bi empty"></i>Forrás megtekintése</a></li></ul></div></div>
+    <div class="nav-footer-right">
+<p><a href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/">Döntési műhely</a> · <a href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/kartyak.html" target="_blank" rel="noopener">Kártyalapozó</a></p>
+</div>
+  </div>
+</footer>
+
+
+
+
+<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

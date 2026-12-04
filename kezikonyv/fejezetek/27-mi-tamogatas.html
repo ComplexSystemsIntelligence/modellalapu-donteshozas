@@ -1,0 +1,1186 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="hu" xml:lang="hu"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="Nyílt hozzáférésű tankönyv arról, hogyan válasszunk és használjunk modelleket egy döntési helyzetben: a probléma megfogalmazásától a többkritériumos értékelésen, a bizonytalanság, a dinamika és a stratégiai kölcsönhatás modellezésén át az ellenőrizhető, felülvizsgálható döntési javaslatig.">
+
+<title>27&nbsp; MI-támogatás a döntési folyamatban – Modellalapú döntéshozatal</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../fejezetek/28-integralt-muhely.html" rel="next">
+<link href="../fejezetek/26-csapat.html" rel="prev">
+<link href="../assets/logo/pe-favicon.png" rel="icon" type="image/png">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-18038207a4bfd50187eff2b2f0526436.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-2f20d450b8e303f17f50077d50f84fd3.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Nincs találat",
+    "search-matching-documents-text": "találat",
+    "search-copy-link-title": "Keresési hivatkozás másolása",
+    "search-hide-matches-text": "További találatok elrejtése",
+    "search-more-match-text": "további találat ebben a fejezetben",
+    "search-more-matches-text": "további találat ebben a fejezetben",
+    "search-clear-button-title": "Törlés",
+    "search-text-placeholder": "Keresés a könyvben",
+    "search-detached-cancel-button-title": "Mégse",
+    "search-submit-button-title": "Keresés",
+    "search-label": "Keresés"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+
+<meta property="og:title" content="27&nbsp; MI-támogatás a döntési folyamatban – Modellalapú döntéshozatal">
+<meta property="og:description" content="Nyílt hozzáférésű tankönyv arról, hogyan válasszunk és használjunk modelleket egy döntési helyzetben: a probléma megfogalmazásától a többkritériumos értékelésen, a bizonytalanság, a dinamika és a stratégiai kölcsönhatás modellezésén át az ellenőrizhető, felülvizsgálható döntési javaslatig.">
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/kezikonyv/abrak/gen/terkep-27.svg">
+<meta property="og:site_name" content="Modellalapú döntéshozatal">
+</head>
+
+<body class="nav-sidebar docked nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/">
+    <span class="navbar-title">Modellalapú döntéshozatal</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Navigáció ki/be" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link active" href="../index.html" aria-current="page"> 
+<span class="menu-text">Tankönyv</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/"> 
+<span class="menu-text">Döntési műhely</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="https://complexsystemsintelligence.github.io/#textbooks"> 
+<span class="menu-text">Összes tankönyv</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+    <a href="https://github.com/ComplexSystemsIntelligence/modellalapu-donteshozas/tree/main/kezikonyv/" title="Forráskód" class="quarto-navigation-tool px-1" aria-label="Forráskód"><i class="bi bi-github"></i></a>
+    <div class="dropdown">
+      <a href="" title="Letöltés" id="quarto-navigation-tool-dropdown-0" class="quarto-navigation-tool dropdown-toggle px-1" data-bs-toggle="dropdown" aria-expanded="false" role="link" aria-label="Letöltés"><i class="bi bi-download"></i></a>
+      <ul class="dropdown-menu" aria-labelledby="quarto-navigation-tool-dropdown-0">
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="../modellalapu-donteshozas.pdf">
+              <i class="bi bi-file-pdf pe-1"></i>
+            Letöltés PDF
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="../modellalapu-donteshozas.epub">
+              <i class="bi bi-journal pe-1"></i>
+            Letöltés ePub
+            </a>
+          </li>
+      </ul>
+    </div>
+</div>
+            <div id="quarto-search" class="" title="Keresés"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Oldalsáv ki/be" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../fejezetek/27-mi-tamogatas.html">VII. rész – MI-támogatás és integrált döntési gyakorlat</a></li><li class="breadcrumb-item"><a href="../fejezetek/27-mi-tamogatas.html"><span class="chapter-number">27.</span>&nbsp; <span class="chapter-title">MI-támogatás a döntési folyamatban</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Section">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/" class="sidebar-logo-link">
+      <img src="../assets/logo/pe-cimer-nevjel-fekvo-kek.svg" alt="Pannon Egyetem" class="sidebar-logo light-content py-0 d-lg-inline d-none">
+      <img src="../assets/logo/pe-cimer-nevjel-fekvo-kek.svg" alt="Pannon Egyetem" class="sidebar-logo dark-content py-0 d-lg-inline d-none">
+      </a>
+      </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Előszó</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">I. rész – A döntési helyzet megértése</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/01-modellek.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1.</span>&nbsp; <span class="chapter-title">Miért és hogyan gondolkodunk modellekkel?</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/02-problema.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2.</span>&nbsp; <span class="chapter-title">A döntési probléma megfogalmazása</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/03-itelet.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3.</span>&nbsp; <span class="chapter-title">Emberi ítélet, önismeret és döntési torzítások</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/04-alternativak.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4.</span>&nbsp; <span class="chapter-title">Alternatívák előállítása és kreatív problémamegoldás</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">II. rész – Személyes és stratégiai áttekintés</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/05-prioritasok.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5.</span>&nbsp; <span class="chapter-title">Személyes célok, figyelem és prioritások</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/06-strategia.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6.</span>&nbsp; <span class="chapter-title">Stratégiai helyzetkép és portfóliógondolkodás</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">III. rész – Többkritériumos döntéstámogatás</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/07-kriteriumok.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7.</span>&nbsp; <span class="chapter-title">Kritériumok, mérési skálák és kizáró feltételek</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/08-ertekfuggvenyek.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8.</span>&nbsp; <span class="chapter-title">Értékfüggvények, súlyok és additív értékelés</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/09-ahp.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9.</span>&nbsp; <span class="chapter-title">AHP: páronkénti összehasonlítás</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/10-topsis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10.</span>&nbsp; <span class="chapter-title">TOPSIS és az ideális megoldás közelsége</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/11-outranking.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11.</span>&nbsp; <span class="chapter-title">Outranking: PROMETHEE és ELECTRE</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/12-csoport-robusztussag.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12.</span>&nbsp; <span class="chapter-title">Csoportos döntés, érzékenység és robusztusság</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/13-portfolio.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13.</span>&nbsp; <span class="chapter-title">Erőforrás-elosztás és többcélú optimalizálás</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">IV. rész – Bizonytalanság és információ</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/14-dontesi-fak.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14.</span>&nbsp; <span class="chapter-title">Döntési fák, valószínűség és hasznosság</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/15-bayes-informacio.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15.</span>&nbsp; <span class="chapter-title">Bayes-frissítés és az információ értéke</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/16-monte-carlo.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16.</span>&nbsp; <span class="chapter-title">Monte Carlo-szimuláció és bizonytalan következmények</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/17-mely-bizonytalansag.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17.</span>&nbsp; <span class="chapter-title">Mély bizonytalanság, ritka esemény és robusztus döntés</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">V. rész – Adatok, idő és összetett rendszerek</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/18-adatok-oksag.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18.</span>&nbsp; <span class="chapter-title">Adatok, előrejelzés, okság és modellvalidálás</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/19-idobeli-kovetkezmenyek.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19.</span>&nbsp; <span class="chapter-title">Időbeli következmények: készletek, növekedés és stabilitás</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/20-allapotvaltasok.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20.</span>&nbsp; <span class="chapter-title">Állapotváltások és szekvenciális döntések</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/21-diffuzio.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21.</span>&nbsp; <span class="chapter-title">Fordulópontok, diffúzió és útfüggőség</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/22-halozatok.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22.</span>&nbsp; <span class="chapter-title">Hálózatok, aggregáció és emergens következmények</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">VI. rész – Más szereplők, együttműködés és tanulás</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/23-strategiai-kolcsonhatas.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23.</span>&nbsp; <span class="chapter-title">Stratégiai kölcsönhatások</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/24-egyuttmukodes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24.</span>&nbsp; <span class="chapter-title">Együttműködés, közös erőforrás és mechanizmustervezés</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/25-tanulas.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25.</span>&nbsp; <span class="chapter-title">Tanulás, közös előrejelzés és többmodellű gondolkodás</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/26-csapat.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26.</span>&nbsp; <span class="chapter-title">Csapat, motiváció, konfliktus és vezetői döntés</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-7-label">VII. rész – MI-támogatás és integrált döntési gyakorlat</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/27-mi-tamogatas.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">27.</span>&nbsp; <span class="chapter-title">MI-támogatás a döntési folyamatban</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/28-integralt-muhely.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">28.</span>&nbsp; <span class="chapter-title">Integrált döntési műhely és saját projekt</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../irodalom.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Irodalom</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" aria-controls="quarto-sidebar-section-8" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-8-label">Függelékek</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-8" aria-labelledby="quarto-sidebar-section-8-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fuggelek/a-matematika.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A.</span>&nbsp; <span class="chapter-title">Matematikai alapok</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fuggelek/b-python.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B.</span>&nbsp; <span class="chapter-title">Rövid Python-útmutató</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fuggelek/c-eszkozok.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">C.</span>&nbsp; <span class="chapter-title">Digitális eszközök: alkalmazások, munkafüzetek és notebookok</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fuggelek/d-esetek.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">D.</span>&nbsp; <span class="chapter-title">A könyv esetei és adatai</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fuggelek/e-modelltar.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">E.</span>&nbsp; <span class="chapter-title">Modelltár</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fuggelek/f-fogalomtar.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">F.</span>&nbsp; <span class="chapter-title">Fogalomtár</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Ezen az oldalon</h2>
+   
+  <ul>
+  <li><a href="#sec-mi-feladatbontas" id="toc-sec-mi-feladatbontas" class="nav-link active" data-scroll-target="#sec-mi-feladatbontas"><span class="header-section-number">27.1.</span> Feladatbontás és emberi döntési felelősség</a></li>
+  <li><a href="#sec-mi-generalas" id="toc-sec-mi-generalas" class="nav-link" data-scroll-target="#sec-mi-generalas"><span class="header-section-number">27.2.</span> Alternatívák és kritériumok generálása</a></li>
+  <li><a href="#sec-mi-forras" id="toc-sec-mi-forras" class="nav-link" data-scroll-target="#sec-mi-forras"><span class="header-section-number">27.3.</span> Adatok strukturálása és forrásellenőrzés</a></li>
+  <li><a href="#sec-mi-szamitas" id="toc-sec-mi-szamitas" class="nav-link" data-scroll-target="#sec-mi-szamitas"><span class="header-section-number">27.4.</span> Számításos eszköz és nyelvi magyarázat összekapcsolása</a></li>
+  <li><a href="#sec-mi-kritika" id="toc-sec-mi-kritika" class="nav-link" data-scroll-target="#sec-mi-kritika"><span class="header-section-number">27.5.</span> Érzékenység, ellenérvek és feltevéskritika</a></li>
+  <li><a href="#sec-mi-naplo" id="toc-sec-mi-naplo" class="nav-link" data-scroll-target="#sec-mi-naplo"><span class="header-section-number">27.6.</span> Naplózás, reprodukálhatóság és felülvizsgálat</a></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/ComplexSystemsIntelligence/modellalapu-donteshozas/edit/main/kezikonyv/fejezetek/27-mi-tamogatas.qmd" class="toc-action"><i class="bi bi-github"></i>Oldal szerkesztése</a></li><li><a href="https://github.com/ComplexSystemsIntelligence/modellalapu-donteshozas/issues/new" class="toc-action"><i class="bi empty"></i>Hiba vagy javaslat bejelentése</a></li><li><a href="https://github.com/ComplexSystemsIntelligence/modellalapu-donteshozas/blob/main/kezikonyv/fejezetek/27-mi-tamogatas.qmd" class="toc-action"><i class="bi empty"></i>Forrás megtekintése</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../fejezetek/27-mi-tamogatas.html">VII. rész – MI-támogatás és integrált döntési gyakorlat</a></li><li class="breadcrumb-item"><a href="../fejezetek/27-mi-tamogatas.html"><span class="chapter-number">27.</span>&nbsp; <span class="chapter-title">MI-támogatás a döntési folyamatban</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-mi" class="quarto-section-identifier"><span class="chapter-number">27.</span>&nbsp; <span class="chapter-title">MI-támogatás a döntési folyamatban</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><img src="../abrak/gen/terkep-27.svg" class="img-fluid" style="width:100.0%"></p>
+<div class="nyitokartya" id="kartya-F27"><div class="nk-cim">A magabiztos javaslatot is ellenőrzöd?</div><div class="nk-tartalom">
+<p>Mira késő este kéri meg a nyelvi modellt, hogy rangsorolja a beérkezett ajánlatokat. A válasz gyors és magabiztos, Mira már továbbküldené. Reggel, a táblázat újraszámításakor derül ki, hogy a modell egy kizárt ajánlatot tett az első helyre.</p>
+<p><strong>A lényeg:</strong> Az MI javaslatát a felhasznált adatokhoz, korlátokhoz és ellenőrizhető számításokhoz kell kapcsolni.</p>
+<p><strong>Kérdés:</strong> Melyik három ellenőrzést végeznéd el a javaslat elfogadása előtt?</p>
+</div><div class="nk-lab"><span class="nk-statusz">Szemléltető, kitalált helyzet</span><a class="nk-gomb" href="../../gyakorlat/alkalmazasok/h27-mi-ellenorzes.html#K23" target="_blank" rel="noopener">Próbáld ki</a></div></div>
+<p>A nagy nyelvi modellek és más mesterségesintelligencia-eszközök (MI) a döntési folyamat sok lépésében gyorsan és jól használhatók: alternatívákat és kritériumokat javasolnak, adatokat strukturálnak, ellenérveket fogalmaznak meg, és érthető magyarázatot írnak egy számítás eredményéről. Ugyanakkor folyékony, magabiztos szöveget akkor is adnak, ha a tartalom hibás vagy kitalált. Ez a fejezet azt mutatja be, hogyan illeszthető az MI a könyvben eddig felépített döntési folyamatba úgy, hogy a <strong>döntési felelősség az embernél maradjon</strong>, és minden állításnak ellenőrizhető státusza legyen.</p>
+<div class="doboz doboz-hiba"><div class="doboz-cim">Két „AI” a könyvben</div><div class="doboz-tartalom">
+<p>A <a href="26-csapat.html" class="quarto-xref"><span>26</span></a>. fejezetben szereplő AI-modell az <em>Appreciative Inquiry</em> (erősségekre építő kérdezés) rövidítése. Ez a fejezet a mesterséges intelligenciáról szól, és következetesen az MI rövidítést használja.</p>
+</div></div>
+<div class="doboz doboz-cel"><div class="doboz-cim">Tanulási eredmények</div><div class="doboz-tartalom">
+<p>A fejezet végére képes leszel</p>
+<ul>
+<li>egy döntési feladatot MI-vel támogatható és emberi felelősségű lépésekre bontani;</li>
+<li>MI-eszköztől alternatíva- és kritériumjelölteket kérni, és ezeket a korábbi fejezetek szűrőivel értékelni;</li>
+<li>az MI tény- és számállításait forráshoz és tesztelt számításhoz kötni;</li>
+<li>elkülöníteni a generált javaslatot az igazolt eredménytől, és minden állításhoz státuszt rendelni;</li>
+<li>az MI-t ellenérvek és feltevéskritika megfogalmazására használni;</li>
+<li>reprodukálható, naplózott, felülvizsgálható MI-támogatott munkafolyamatot összeállítani.</li>
+</ul>
+</div></div>
+<p>A fejezet a feladatbontással és a felelősség kérdésével kezd. Ezután sorra veszi a döntési folyamat azon lépéseit, ahol az MI segíthet: a jelöltek generálását, az adatok strukturálását, a számítás és a magyarázat összekapcsolását és a feltevéskritikát. Az utolsó szakasz a naplózásról, a reprodukálhatóságról és a szabályozási keretről szól.</p>
+<section id="sec-mi-feladatbontas" class="level2" data-number="27.1">
+<h2 data-number="27.1" class="anchored" data-anchor-id="sec-mi-feladatbontas"><span class="header-section-number">27.1.</span> Feladatbontás és emberi döntési felelősség</h2>
+<div class="nyitokartya" id="kartya-K23"><div class="nk-cim">Melyik lépést bízod az MI-re, és melyiket nem?</div><div class="nk-tartalom">
+<p>Egy beszerzési döntést készítesz elő. Az MI-től kérhetsz ötleteket, összefoglalót, számítást és ajánlást is. Ha minden lépést rábízol, már nem tudod megmondani, melyik állítás honnan származik.</p>
+<p><strong>A lényeg:</strong> Az MI-támogatás ott hasznos, ahol a hozzájárulása ellenőrizhető; a döntésért és az ellenőrzésért az ember felel.</p>
+<p><strong>Kérdés:</strong> A te döntési folyamatodban melyik lépés eredményét tudnád a legkönnyebben ellenőrizni?</p>
+</div><div class="nk-lab"><span class="nk-statusz">Szemléltető, kitalált helyzet</span><a class="nk-gomb" href="../../gyakorlat/alkalmazasok/h27-mi-ellenorzes.html#K23" target="_blank" rel="noopener">Próbáld ki</a></div></div>
+<p>Az MI-támogatás első kérdése nem az, hogy mit tud az eszköz, hanem az, hogy a döntési folyamat melyik lépésében milyen hozzájárulás <strong>ellenőrizhető</strong>. A <a href="#fig-mi-folyamat" class="quarto-xref"><span>27.1</span></a>. ábra egy ilyen munkafolyamatot mutat. A kérdés megfogalmazása és a döntés az ember feladata; a jelöltek generálása és a magyarázat megírása jól támogatható MI-vel; a számszerű eredményt viszont egy <strong>tesztelt számítás</strong> (kód vagy munkafüzet) adja, nem a nyelvi modell.</p>
+<div id="fig-mi-folyamat" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-mi-folyamat-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/f27-folyamat.svg" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-mi-folyamat-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<span class="abraszam">27.1. ábra.</span> MI-támogatott döntési munkafolyamat. Az MI jelölteket és magyarázatot ad, a számszerű eredményt tesztelt számítás állítja elő; minden állításnak státusza van: generált, igazolt vagy elutasított.
+</figcaption>
+</figure>
+</div>
+<p>Az emberi felelősség hangsúlyozásának empirikus oka is van. Az <strong>automatizálási torzítás</strong> (<em>automation bias</em>) azt jelenti, hogy az emberek hajlamosak egy automatizált rendszer javaslatát kritika nélkül elfogadni, és kevésbé figyelni az ellentmondó jelekre; a jelenség szakértőknél is megfigyelhető <span class="citation" data-cites="parasuraman2010">(<a href="../irodalom.html#ref-parasuraman2010" role="doc-biblioref">Parasuraman és Manzey 2010</a>)</span>. Dell’Acqua és szerzőtársai terepkísérletében tanácsadók az MI képességein belül eső feladatokban gyorsabban és jobb minőségben dolgoztak MI-vel, egy azon kívül eső feladatban viszont az MI-t használók gyakrabban jutottak hibás következtetésre, mint a nélküle dolgozók <span class="citation" data-cites="dellacqua2023">(<a href="../irodalom.html#ref-dellacqua2023" role="doc-biblioref">Dell’Acqua és mtsai. 2023</a>)</span>. Az MI képességeinek határa tehát egyenetlen, és nem mindig látható.</p>
+</section>
+<section id="sec-mi-generalas" class="level2" data-number="27.2">
+<h2 data-number="27.2" class="anchored" data-anchor-id="sec-mi-generalas"><span class="header-section-number">27.2.</span> Alternatívák és kritériumok generálása</h2>
+<p>Az MI erőssége a gyors, széles körű ötletgenerálás. A <a href="04-alternativak.html" class="quarto-xref"><span>4</span></a>. fejezet módszerei (morfológiai tábla, SCAMPER, nézőpontváltás) jól kiegészíthetők azzal, hogy az MI-től további alternatívákat vagy kritériumjelölteket kérünk. A generált jelölteket azonban ugyanazokkal a szűrőkkel kell értékelni, mint bármely más javaslatot: teljesítik-e a kötelező korlátokat (<a href="07-kriteriumok.html#sec-kotelezo-korlat" class="quarto-xref"><span>7.3</span></a>. szakasz), és megfelelnek-e a kritériumokkal szemben támasztott követelményeknek (teljesség, redundanciamentesség, mérhetőség, preferenciafüggetlenség; <a href="07-kriteriumok.html" class="quarto-xref"><span>7</span></a>. fejezet).</p>
+<div class="doboz doboz-prompt"><div class="doboz-cim">Mintaprompt: kritériumjelöltek kérése</div><div class="doboz-tartalom">
+<p>„Egy szervezet flottájába új járművet választunk öt alternatíva közül. Jelenlegi kritériumaink: teljes birtoklási költség, CO₂-kibocsátás, hatótáv, kiesési idő. Javasolj legfeljebb öt további kritériumjelöltet. Mindegyiknél add meg: mit mér, hogyan lehetne mérni, és átfed-e valamelyik meglévő kritériummal. Ne találj ki számszerű adatot vagy hivatkozást; ha egy állítás bizonytalan, jelöld.”</p>
+</div></div>
+<div class="doboz doboz-eset2"><div class="doboz-cim">CASE02 – Az MI kritériumot és rangsort javasol</div><div class="doboz-tartalom">
+<p>A CASE02 mobilitási döntésénél a csapat az MI-től kritériumjelölteket és egy előzetes rangsort kért. Az MI javasolta a töltési időt mint új kritériumot, és az E megoldást (kis városi elektromos megosztott autó + heti bérelt autó) tette első helyre a legalacsonyabb költsége miatt.</p>
+</div></div>
+<p>A <a href="#fig-mi-allitasok" class="quarto-xref"><span>27.2</span></a>. ábra az MI öt állítását és ellenőrzésük eredményét mutatja. Az E megoldás első helye <strong>elutasított</strong>: E a 180 km-es hatótávja miatt nem teljesíti a 250 km-es kötelező korlátot (<a href="04-alternativak.html#sec-eloszures" class="quarto-xref"><span>4.6</span></a>. szakasz), ezért nem szerepelhet a rangsorban. A töltési idő <strong>jelölt</strong> marad: releváns, de átfedhet a kiesési idővel, és a csapatnak kell eldöntenie, felveszi-e. Ez a kiinduló kártya helyzete: egy magabiztos, folyékony javaslat, amely egy alapvető korlátot figyelmen kívül hagyott.</p>
+<div id="fig-mi-allitasok" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-mi-allitasok-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/f27-allitasok.svg" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-mi-allitasok-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<span class="abraszam">27.2. ábra.</span> Az MI öt állítása a CASE02-ben és ellenőrzésük. Az állítások egy része igazolt, más része elutasított vagy forrásra vár.
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="sec-mi-forras" class="level2" data-number="27.3">
+<h2 data-number="27.3" class="anchored" data-anchor-id="sec-mi-forras"><span class="header-section-number">27.3.</span> Adatok strukturálása és forrásellenőrzés</h2>
+<p>A nyelvi modellek <strong>hallucinációra</strong> hajlamosak: folyékony, hihető, de a forrásanyaggal ellentétes vagy kitalált tartalmat generálnak, beleértve a nem létező hivatkozásokat is <span class="citation" data-cites="ji2023">(<a href="../irodalom.html#ref-ji2023" role="doc-biblioref">Ji és mtsai. 2023</a>)</span>. Ezért az MI által adott minden ténybeli állítást forráshoz kell kötni. Ha a forrás nem adható meg, az állítás <strong>forrásra vár</strong> státuszú, és nem kerülhet a döntési dokumentumba. A <a href="#fig-mi-allitasok" class="quarto-xref"><span>27.2</span></a>. ábrán az „elektromos autó karbantartása feleannyiba kerül” állítás ilyen: lehet, hogy igaz, de a saját adatainkban nem szerepel, és az MI nem adott forrást.</p>
+<p>Az MI jól használható viszont <strong>meglévő adatok strukturálására</strong>: ajánlatok, szerződések, e-mailek adatainak táblázatba rendezésére. Ilyenkor az ellenőrzés egyszerű: a táblázat minden cellája visszakereshető az eredeti dokumentumban. Egy szúrópróbaszerű ellenőrzés (például minden tizedik cella) és a teljes táblázat összegeinek összevetése a forrással jó gyakorlat.</p>
+</section>
+<section id="sec-mi-szamitas" class="level2" data-number="27.4">
+<h2 data-number="27.4" class="anchored" data-anchor-id="sec-mi-szamitas"><span class="header-section-number">27.4.</span> Számításos eszköz és nyelvi magyarázat összekapcsolása</h2>
+<p>A nyelvi modellek a számolásban is tévedhetnek, és egy számítás eredményét nem mindig jelzik bizonytalannak. A megbízható megoldás a <strong>munkamegosztás</strong>: a számszerű eredményt egy tesztelt számítás adja (a könyv <code>_shared/esetek</code> mappájának Python-szkriptjei, a Döntési műhely munkafüzetei vagy az alkalmazások), a nyelvi modell pedig a számítás eredményéből magyarázatot ír. A CASE02-ben a „D értéke 73,4, az A-é 71,8” állítás <strong>igazolt</strong>, mert egyezik a tesztelt számítás eredményével (73,375 és 71,75).</p>
+<p>A modell magabiztossága és a helyesség közötti kapcsolatot <strong>kalibrációnak</strong> nevezzük (<a href="03-itelet.html#sec-ellenorzo-eszkozok" class="quarto-xref"><span>3.6</span></a>. szakasz). A modern neurális hálózatok gyakran rosszul kalibráltak, általában túl magabiztosak <span class="citation" data-cites="guo2017">(<a href="../irodalom.html#ref-guo2017" role="doc-biblioref">Guo és mtsai. 2017</a>)</span>. A nyelvi modellek bizonyos feltételek mellett képesek jelezni, mennyire biztosak egy válaszban <span class="citation" data-cites="kadavath2022">(<a href="../irodalom.html#ref-kadavath2022" role="doc-biblioref"><span class="nocase">Kadavath és mtsai.</span> 2022</a>)</span>, de egy magabiztosan megfogalmazott szöveg <strong>nem kalibrált döntési valószínűség</strong>. Ha valószínűségre van szükség, azt modellből, adatból vagy kalibrált szakértői becslésből kell származtatni.</p>
+<div class="doboz doboz-prompt"><div class="doboz-cim">Mintaprompt: magyarázat a számítás eredményéből</div><div class="doboz-tartalom">
+<p>„Az alábbi táblázat egy tesztelt additív értékmodell eredménye (alternatívák, súlyok, részpontszámok, összpontszám). Írj belőle legfeljebb 150 szavas magyarázatot egy vezetői összefoglalóhoz. Csak a táblázatban szereplő számokat használd; ne számolj újra, és ne adj hozzá új állítást. A végén sorold fel, mely feltevésektől függ leginkább az eredmény.”</p>
+</div></div>
+</section>
+<section id="sec-mi-kritika" class="level2" data-number="27.5">
+<h2 data-number="27.5" class="anchored" data-anchor-id="sec-mi-kritika"><span class="header-section-number">27.5.</span> Érzékenység, ellenérvek és feltevéskritika</h2>
+<p>Az MI egyik leghasznosabb szerepe a <strong>kritikus partner</strong>: ellenérvek, hiányzó szempontok és rejtett feltevések felvetése. Ez az <a href="01-modellek.html#sec-tobb-nezopont" class="quarto-xref"><span>1.3</span></a>. szakasz többnézőpontú gondolkodásának és a <a href="25-tanulas.html#sec-korrelalt" class="quarto-xref"><span>25.5</span></a>. szakasz figyelmeztetésének gyakorlati alkalmazása: az MI egy további, független „becslő” lehet, ha nem a saját véleményünket kérjük vissza tőle.</p>
+<p>A <a href="#fig-mi-allitasok" class="quarto-xref"><span>27.2</span></a>. ábra utolsó állítása („a D első helye biztos”) <strong>elutasított</strong>, mert a <a href="12-csoport-robusztussag.html#sec-rangelfogadottsag" class="quarto-xref"><span>12.5</span></a>. szakasz rangelfogadottsági elemzése szerint ±30%-os súlyváltozásnál a D csak az esetek 83,2%-ában első, a maradékban az A. A rangsor tehát robusztus, de nem biztos. Az MI-től kérhetünk érzékenységi kérdéseket („milyen súlyoknál változna a sorrend?”), de a választ a számítással kell ellenőrizni.</p>
+<div class="doboz doboz-prompt"><div class="doboz-cim">Mintaprompt: feltevéskritika</div><div class="doboz-tartalom">
+<p>„Az alábbi döntési javaslatot kaptam [javaslat]. Sorold fel azt az öt feltevést, amelytől a javaslat leginkább függ. Mindegyikhez írd le, milyen adat vagy megfigyelés cáfolná, és mi történne a döntéssel, ha a feltevés nem teljesülne. Ne értékeld a javaslatot összességében; csak a feltevéseket vizsgáld.”</p>
+</div></div>
+<div class="doboz doboz-kitekintes"><div class="doboz-cim">Átviteli példa: túl magabiztos bevezetési javaslat</div><div class="doboz-tartalom">
+<p>A CASE07 új szolgáltatásának bevezetéséről az MI határozott, „azonnali, teljes körű bevezetést” javasolt. A <a href="15-bayes-informacio.html" class="quarto-xref"><span>15</span></a>. fejezet döntési fája szerint a felmérés várható értéke (EVSI = 9,6) meghaladja a költségét, a <a href="25-tanulas.html" class="quarto-xref"><span>25</span></a>. fejezet replikátormodellje pedig arra figyelmeztet, hogy a környezet változásakor a korábban sikeres stratégia gyorsan visszaszorulhat. Több modell együttesen tehát óvatosabb, lépcsőzetes bevezetést indokol; az MI magabiztossága nem helyettesíti ezt az elemzést.</p>
+</div></div>
+</section>
+<section id="sec-mi-naplo" class="level2" data-number="27.6">
+<h2 data-number="27.6" class="anchored" data-anchor-id="sec-mi-naplo"><span class="header-section-number">27.6.</span> Naplózás, reprodukálhatóság és felülvizsgálat</h2>
+<p>Az MI-támogatott döntés akkor vállalható, ha utólag <strong>visszakövethető</strong>: milyen kérdést tettünk fel, milyen eszközzel (és milyen változattal), mit válaszolt, mit ellenőriztünk, és mi lett az állítások státusza. Az <a href="01-modellek.html#sec-dontesi-naplo" class="quarto-xref"><span>1.5</span></a>. szakasz döntési naplója ezzel az MI-naplóval egészül ki. A reprodukálhatóság érdekében a számítások kódja és adatai verziókövetett formában maradnak meg, a nyelvi modell válaszai pedig szó szerint, dátummal.</p>
+<p>A szabályozási keretek ugyanezt az irányt követik. Az amerikai NIST MI-kockázatkezelési keretrendszere négy funkciót (irányítás, feltérképezés, mérés, kezelés) határoz meg a megbízható MI-hez <span class="citation" data-cites="nist2023airmf">(<a href="../irodalom.html#ref-nist2023airmf" role="doc-biblioref">National Institute of Standards and Technology 2023</a>)</span>, a generatív MI-re vonatkozó kiegészítő profilja pedig külön kezeli a konfabulációt, vagyis a magabiztosan előadott hamis tartalmat <span class="citation" data-cites="nist2024genai">(<a href="../irodalom.html#ref-nist2024genai" role="doc-biblioref">National Institute of Standards and Technology 2024</a>)</span>. Az európai uniós MI-rendelet (2024/1689) kockázatalapú szabályozást vezetett be <span class="citation" data-cites="euaiact2024">(<a href="../irodalom.html#ref-euaiact2024" role="doc-biblioref">Európai Parlament és Tanács 2024</a>)</span>; a 2026 júliusában elfogadott „Digital Omnibus” módosítás a III. melléklet szerinti nagy kockázatú rendszerekre (köztük az oktatási és a munkaerő-felvételi alkalmazásokra) vonatkozó kötelezettségek alkalmazását 2027. december 2-ra halasztotta <span class="citation" data-cites="euomnibus2026">(<a href="../irodalom.html#ref-euomnibus2026" role="doc-biblioref">European Commission 2026</a>)</span>. Szervezeti szinten az ISO/IEC 42001 szabvány ad keretet az MI-irányítási rendszerhez <span class="citation" data-cites="iso42001">(<a href="../irodalom.html#ref-iso42001" role="doc-biblioref">ISO/IEC 2023</a>)</span>. A szabályozási részleteket az alkalmazás idején mindig a hatályos szöveg alapján kell ellenőrizni.</p>
+<div class="doboz doboz-demo"><div class="doboz-cim">Próbáld ki: MI-javaslatok ellenőrzése</div><div class="doboz-tartalom">
+<p>Az alkalmazás előre rögzített MI-válaszokkal dolgozik, külső szolgáltatás és kulcs nélkül. Előbb jelöld meg, melyik állítást fogadnád el, majd futtasd az ellenőrzéseket (korlátok, újraszámítás, forrás, érzékenység). Az alkalmazás minden állításhoz státuszt rendel, és hibajavítási naplót készít. A két további nézetben alternatívagenerálást és feltevéskritikát próbálhatsz ki.</p>
+</div><iframe class="beagyazott-demo" src="../../gyakorlat/alkalmazasok/h27-mi-ellenorzes.html#K23" title="Próbáld ki: MI-javaslatok ellenőrzése" loading="lazy" style="width:100%;height:980px;border:1px solid #d8dee6;border-radius:4px;background:#fff"></iframe><p class="demo-lab"><a href="../../gyakorlat/alkalmazasok/h27-mi-ellenorzes.html#K23" target="_blank" rel="noopener">Megnyitás külön lapon</a></p></div>
+<div class="doboz doboz-osszefoglalo"><div class="doboz-cim">Összefoglalás</div><div class="doboz-tartalom">
+<ul>
+<li>Az MI a döntési folyamat ellenőrizhető lépéseiben hasznos: jelöltek generálása, adatok strukturálása, magyarázat, ellenérvek; a kérdés és a döntés az ember felelőssége.</li>
+<li>Minden MI-állításnak státusza van: generált, igazolt (forrással vagy tesztelt számítással alátámasztott) vagy elutasított.</li>
+<li>A generált jelölteket ugyanazokkal a korlátokkal és kritériumkövetelményekkel kell szűrni, mint bármely más javaslatot.</li>
+<li>A számszerű eredményt tesztelt számítás adja, a nyelvi modell a magyarázatot írja; a magabiztos szöveg nem kalibrált valószínűség.</li>
+<li>Az MI kritikus partnerként ellenérveket és feltevéseket vethet fel, de az érzékenységi állításokat számítással kell ellenőrizni.</li>
+<li>Az MI-támogatott döntés naplózott, reprodukálható és felülvizsgálható; a szabályozási keretek (NIST AI RMF, EU MI-rendelet, ISO/IEC 42001) ugyanezt várják el.</li>
+</ul>
+</div></div>
+<div class="doboz doboz-onell"><div class="doboz-cim">Önellenőrzés</div><div class="doboz-tartalom">
+<ol type="1">
+<li>Miért nem a nyelvi modell adja a számszerű eredményt a javasolt munkafolyamatban?</li>
+<li>Milyen ellenőrzéssel szűrhető ki az a hiba, hogy az MI egy kizárt alternatívát tett első helyre?</li>
+<li>Mi a különbség egy „forrásra vár” és egy „elutasított” státuszú állítás között?</li>
+<li>Miért nem helyettesíti egy magabiztos MI-válasz a valószínűségi becslést?</li>
+<li>Mit kell rögzíteni egy MI-napló bejegyzésében?</li>
+</ol>
+<details class="megoldas"><summary>Megoldás</summary>
+<ol type="1">
+<li>Mert a nyelvi modellek a számolásban is tévedhetnek, és a hibát nem mindig jelzik; a tesztelt számítás reprodukálható és ellenőrizhető.</li>
+<li>A kötelező korlátok ellenőrzésével (előszűrés): az E megoldás hatótávja (180 km) nem éri el a 250 km-es korlátot.</li>
+<li>A „forrásra vár” állítás lehet igaz, de még nincs alátámasztva, ezért nem kerülhet a döntési dokumentumba; az „elutasított” állításról kiderült, hogy hibás, ellenőrizhetetlen vagy korlátot sért.</li>
+<li>Mert a nyelvi modellek magabiztossága gyakran rosszul kalibrált; a döntési valószínűséget modellből, adatból vagy kalibrált szakértői becslésből kell származtatni.</li>
+<li>A kérdést (promptot), az eszközt és változatát, a dátumot, a választ szó szerint, az elvégzett ellenőrzéseket és az állítások státuszát, valamint azt, hogy mi került be a döntésbe.</li>
+</ol>
+</details>
+</div></div>
+<div class="doboz doboz-forras"><div class="doboz-cim">Továbbolvasás</div><div class="doboz-tartalom">
+<ul>
+<li>Ji, Z. és mtsai (2023): Survey of hallucination in natural language generation <span class="citation" data-cites="ji2023">(<a href="../irodalom.html#ref-ji2023" role="doc-biblioref">Ji és mtsai. 2023</a>)</span>.</li>
+<li>Parasuraman, R., Manzey, D. H. (2010) – automatizálási torzítás <span class="citation" data-cites="parasuraman2010">(<a href="../irodalom.html#ref-parasuraman2010" role="doc-biblioref">Parasuraman és Manzey 2010</a>)</span>.</li>
+<li>Dell’Acqua, F. és mtsai (2023) – az MI egyenetlen képességhatára tudásmunkában <span class="citation" data-cites="dellacqua2023">(<a href="../irodalom.html#ref-dellacqua2023" role="doc-biblioref">Dell’Acqua és mtsai. 2023</a>)</span>.</li>
+<li>NIST (2023, 2024): AI RMF 1.0 és a generatív MI profil <span class="citation" data-cites="nist2023airmf nist2024genai">(<a href="../irodalom.html#ref-nist2023airmf" role="doc-biblioref">National Institute of Standards and Technology 2023</a>, <a href="../irodalom.html#ref-nist2024genai" role="doc-biblioref">2024</a>)</span>.</li>
+<li>Az (EU) 2024/1689 rendelet és a 2026-os módosítás <span class="citation" data-cites="euaiact2024 euomnibus2026">(<a href="../irodalom.html#ref-euaiact2024" role="doc-biblioref">Európai Parlament és Tanács 2024</a>; <a href="../irodalom.html#ref-euomnibus2026" role="doc-biblioref">European Commission 2026</a>)</span>.</li>
+</ul>
+</div></div>
+<div class="doboz doboz-labor"><div class="doboz-cim">Gyakorlat</div><div class="doboz-tartalom">
+<p>A Döntési műhely 27. műhelyében az MI-ellenőrző alkalmazással (H27) előre rögzített MI-válaszokat ellenőrizhetsz, és hibajavítási naplót készíthetsz. Az N27 notebook a CASE02 számításait futtatja, és egy opcionális (alaphelyzetben kikapcsolt) külső MI-hívás válaszát veti össze velük. A műhely produktuma egy ellenőrzött munkafolyamat, egy hibajavítási napló és egy elutasított MI-javaslat indoklással.</p>
+</div></div>
+
+
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-dellacqua2023" class="csl-entry" role="listitem">
+Dell’Acqua, Fabrizio, Edward McFowland, Ethan R. Mollick, és mtsai. 2023. <em>Navigating the Jagged Technological Frontier: Field Experimental Evidence of the Effects of <span>AI</span> on Knowledge Worker Productivity and Quality</em>. Working Paper Nos. 24-013. Harvard Business School. <a href="https://doi.org/10.2139/ssrn.4573321">https://doi.org/10.2139/ssrn.4573321</a>.
+</div>
+<div id="ref-euaiact2024" class="csl-entry" role="listitem">
+Európai Parlament és Tanács. 2024. <em>Az (EU) 2024/1689 rendelet a mesterséges intelligenciára vonatkozó harmonizált szabályok megállapításáról (a mesterséges intelligenciáról szóló jogszabály)</em>. Az Európai Unió Hivatalos Lapja, L sorozat, 2024. július 12. <a href="https://eur-lex.europa.eu/eli/reg/2024/1689/oj">https://eur-lex.europa.eu/eli/reg/2024/1689/oj</a>.
+</div>
+<div id="ref-euomnibus2026" class="csl-entry" role="listitem">
+European Commission. 2026. <em>Digital Omnibus on <span>AI</span>: amendments to Regulation (<span>EU</span>) 2024/1689 – questions and answers on the Digital Package</em>. Az Európai Bizottság digitális stratégiai oldala. <a href="https://digital-strategy.ec.europa.eu/en/faqs/digital-package">https://digital-strategy.ec.europa.eu/en/faqs/digital-package</a>.
+</div>
+<div id="ref-guo2017" class="csl-entry" role="listitem">
+Guo, Chuan, Geoff Pleiss, Yu Sun, és Kilian Q. Weinberger. 2017. <span>„On Calibration of Modern Neural Networks”</span>. <em>Proceedings of the 34th International Conference on Machine Learning, PMLR</em> 70: 1321–30.
+</div>
+<div id="ref-iso42001" class="csl-entry" role="listitem">
+ISO/IEC. 2023. <em><span>ISO/IEC</span> 42001:2023 Information technology – Artificial intelligence – Management system</em>. International Organization for Standardization.
+</div>
+<div id="ref-ji2023" class="csl-entry" role="listitem">
+Ji, Ziwei, Nayeon Lee, Rita Frieske, és mtsai. 2023. <span>„Survey of Hallucination in Natural Language Generation”</span>. <em>ACM Computing Surveys</em> 55 (12): 248:1–38. <a href="https://doi.org/10.1145/3571730">https://doi.org/10.1145/3571730</a>.
+</div>
+<div id="ref-kadavath2022" class="csl-entry" role="listitem">
+<span class="nocase">Kadavath, Saurav, Tom Conerly, Amanda Askell, és mtsai.</span> 2022. <em>Language Models (Mostly) Know What They Know</em>. arXiv:2207.05221. <a href="https://doi.org/10.48550/arXiv.2207.05221">https://doi.org/10.48550/arXiv.2207.05221</a>.
+</div>
+<div id="ref-nist2023airmf" class="csl-entry" role="listitem">
+National Institute of Standards and Technology. 2023. <em>Artificial Intelligence Risk Management Framework (AI RMF 1.0)</em>. NIST AI 100-1. NIST. <a href="https://doi.org/10.6028/NIST.AI.100-1">https://doi.org/10.6028/NIST.AI.100-1</a>.
+</div>
+<div id="ref-nist2024genai" class="csl-entry" role="listitem">
+National Institute of Standards and Technology. 2024. <em>Artificial Intelligence Risk Management Framework: Generative Artificial Intelligence Profile</em>. NIST AI 600-1. NIST. <a href="https://doi.org/10.6028/NIST.AI.600-1">https://doi.org/10.6028/NIST.AI.600-1</a>.
+</div>
+<div id="ref-parasuraman2010" class="csl-entry" role="listitem">
+Parasuraman, Raja, és Dietrich H. Manzey. 2010. <span>„Complacency and Bias in Human Use of Automation: An Attentional Integration”</span>. <em>Human Factors</em> 52 (3): 381–410. <a href="https://doi.org/10.1177/0018720810376055">https://doi.org/10.1177/0018720810376055</a>.
+</div>
+</div>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Kimásolva!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Kimásolva!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/complexsystemsintelligence\.github\.io\/modellalapu-donteshozas\/kezikonyv\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../fejezetek/26-csapat.html" class="pagination-link" aria-label="Csapat, motiváció, konfliktus és vezetői döntés">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">26.</span>&nbsp; <span class="chapter-title">Csapat, motiváció, konfliktus és vezetői döntés</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../fejezetek/28-integralt-muhely.html" class="pagination-link" aria-label="Integrált döntési műhely és saját projekt">
+        <span class="nav-page-text"><span class="chapter-number">28.</span>&nbsp; <span class="chapter-title">Integrált döntési műhely és saját projekt</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>© 2026 Abonyi János · Pannon Egyetem · CC BY-NC-SA 4.0</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/ComplexSystemsIntelligence/modellalapu-donteshozas/edit/main/kezikonyv/fejezetek/27-mi-tamogatas.qmd" class="toc-action"><i class="bi bi-github"></i>Oldal szerkesztése</a></li><li><a href="https://github.com/ComplexSystemsIntelligence/modellalapu-donteshozas/issues/new" class="toc-action"><i class="bi empty"></i>Hiba vagy javaslat bejelentése</a></li><li><a href="https://github.com/ComplexSystemsIntelligence/modellalapu-donteshozas/blob/main/kezikonyv/fejezetek/27-mi-tamogatas.qmd" class="toc-action"><i class="bi empty"></i>Forrás megtekintése</a></li></ul></div></div>
+    <div class="nav-footer-right">
+<p><a href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/">Döntési műhely</a> · <a href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/kartyak.html" target="_blank" rel="noopener">Kártyalapozó</a></p>
+</div>
+  </div>
+</footer>
+
+
+
+
+<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

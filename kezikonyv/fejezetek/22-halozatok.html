@@ -1,0 +1,1537 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="hu" xml:lang="hu"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="Nyílt hozzáférésű tankönyv arról, hogyan válasszunk és használjunk modelleket egy döntési helyzetben: a probléma megfogalmazásától a többkritériumos értékelésen, a bizonytalanság, a dinamika és a stratégiai kölcsönhatás modellezésén át az ellenőrizhető, felülvizsgálható döntési javaslatig.">
+
+<title>22&nbsp; Hálózatok, aggregáció és emergens következmények – Modellalapú döntéshozatal</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../fejezetek/23-strategiai-kolcsonhatas.html" rel="next">
+<link href="../fejezetek/21-diffuzio.html" rel="prev">
+<link href="../assets/logo/pe-favicon.png" rel="icon" type="image/png">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-18038207a4bfd50187eff2b2f0526436.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-2f20d450b8e303f17f50077d50f84fd3.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Nincs találat",
+    "search-matching-documents-text": "találat",
+    "search-copy-link-title": "Keresési hivatkozás másolása",
+    "search-hide-matches-text": "További találatok elrejtése",
+    "search-more-match-text": "további találat ebben a fejezetben",
+    "search-more-matches-text": "további találat ebben a fejezetben",
+    "search-clear-button-title": "Törlés",
+    "search-text-placeholder": "Keresés a könyvben",
+    "search-detached-cancel-button-title": "Mégse",
+    "search-submit-button-title": "Keresés",
+    "search-label": "Keresés"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<meta property="og:title" content="22&nbsp; Hálózatok, aggregáció és emergens következmények – Modellalapú döntéshozatal">
+<meta property="og:description" content="Nyílt hozzáférésű tankönyv arról, hogyan válasszunk és használjunk modelleket egy döntési helyzetben: a probléma megfogalmazásától a többkritériumos értékelésen, a bizonytalanság, a dinamika és a stratégiai kölcsönhatás modellezésén át az ellenőrizhető, felülvizsgálható döntési javaslatig.">
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/kezikonyv/abrak/gen/terkep-22.svg">
+<meta property="og:site_name" content="Modellalapú döntéshozatal">
+</head>
+
+<body class="nav-sidebar docked nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/">
+    <span class="navbar-title">Modellalapú döntéshozatal</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Navigáció ki/be" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link active" href="../index.html" aria-current="page"> 
+<span class="menu-text">Tankönyv</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/"> 
+<span class="menu-text">Döntési műhely</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="https://complexsystemsintelligence.github.io/#textbooks"> 
+<span class="menu-text">Összes tankönyv</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+    <a href="https://github.com/ComplexSystemsIntelligence/modellalapu-donteshozas/tree/main/kezikonyv/" title="Forráskód" class="quarto-navigation-tool px-1" aria-label="Forráskód"><i class="bi bi-github"></i></a>
+    <div class="dropdown">
+      <a href="" title="Letöltés" id="quarto-navigation-tool-dropdown-0" class="quarto-navigation-tool dropdown-toggle px-1" data-bs-toggle="dropdown" aria-expanded="false" role="link" aria-label="Letöltés"><i class="bi bi-download"></i></a>
+      <ul class="dropdown-menu" aria-labelledby="quarto-navigation-tool-dropdown-0">
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="../modellalapu-donteshozas.pdf">
+              <i class="bi bi-file-pdf pe-1"></i>
+            Letöltés PDF
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="../modellalapu-donteshozas.epub">
+              <i class="bi bi-journal pe-1"></i>
+            Letöltés ePub
+            </a>
+          </li>
+      </ul>
+    </div>
+</div>
+            <div id="quarto-search" class="" title="Keresés"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Oldalsáv ki/be" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../fejezetek/18-adatok-oksag.html">V. rész – Adatok, idő és összetett rendszerek</a></li><li class="breadcrumb-item"><a href="../fejezetek/22-halozatok.html"><span class="chapter-number">22.</span>&nbsp; <span class="chapter-title">Hálózatok, aggregáció és emergens következmények</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Section">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/" class="sidebar-logo-link">
+      <img src="../assets/logo/pe-cimer-nevjel-fekvo-kek.svg" alt="Pannon Egyetem" class="sidebar-logo light-content py-0 d-lg-inline d-none">
+      <img src="../assets/logo/pe-cimer-nevjel-fekvo-kek.svg" alt="Pannon Egyetem" class="sidebar-logo dark-content py-0 d-lg-inline d-none">
+      </a>
+      </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Előszó</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">I. rész – A döntési helyzet megértése</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/01-modellek.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1.</span>&nbsp; <span class="chapter-title">Miért és hogyan gondolkodunk modellekkel?</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/02-problema.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2.</span>&nbsp; <span class="chapter-title">A döntési probléma megfogalmazása</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/03-itelet.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3.</span>&nbsp; <span class="chapter-title">Emberi ítélet, önismeret és döntési torzítások</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/04-alternativak.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4.</span>&nbsp; <span class="chapter-title">Alternatívák előállítása és kreatív problémamegoldás</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">II. rész – Személyes és stratégiai áttekintés</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/05-prioritasok.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5.</span>&nbsp; <span class="chapter-title">Személyes célok, figyelem és prioritások</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/06-strategia.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6.</span>&nbsp; <span class="chapter-title">Stratégiai helyzetkép és portfóliógondolkodás</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">III. rész – Többkritériumos döntéstámogatás</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/07-kriteriumok.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7.</span>&nbsp; <span class="chapter-title">Kritériumok, mérési skálák és kizáró feltételek</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/08-ertekfuggvenyek.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8.</span>&nbsp; <span class="chapter-title">Értékfüggvények, súlyok és additív értékelés</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/09-ahp.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9.</span>&nbsp; <span class="chapter-title">AHP: páronkénti összehasonlítás</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/10-topsis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10.</span>&nbsp; <span class="chapter-title">TOPSIS és az ideális megoldás közelsége</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/11-outranking.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11.</span>&nbsp; <span class="chapter-title">Outranking: PROMETHEE és ELECTRE</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/12-csoport-robusztussag.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12.</span>&nbsp; <span class="chapter-title">Csoportos döntés, érzékenység és robusztusság</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/13-portfolio.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13.</span>&nbsp; <span class="chapter-title">Erőforrás-elosztás és többcélú optimalizálás</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">IV. rész – Bizonytalanság és információ</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/14-dontesi-fak.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14.</span>&nbsp; <span class="chapter-title">Döntési fák, valószínűség és hasznosság</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/15-bayes-informacio.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15.</span>&nbsp; <span class="chapter-title">Bayes-frissítés és az információ értéke</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/16-monte-carlo.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16.</span>&nbsp; <span class="chapter-title">Monte Carlo-szimuláció és bizonytalan következmények</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/17-mely-bizonytalansag.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17.</span>&nbsp; <span class="chapter-title">Mély bizonytalanság, ritka esemény és robusztus döntés</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">V. rész – Adatok, idő és összetett rendszerek</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/18-adatok-oksag.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18.</span>&nbsp; <span class="chapter-title">Adatok, előrejelzés, okság és modellvalidálás</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/19-idobeli-kovetkezmenyek.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19.</span>&nbsp; <span class="chapter-title">Időbeli következmények: készletek, növekedés és stabilitás</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/20-allapotvaltasok.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20.</span>&nbsp; <span class="chapter-title">Állapotváltások és szekvenciális döntések</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/21-diffuzio.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21.</span>&nbsp; <span class="chapter-title">Fordulópontok, diffúzió és útfüggőség</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/22-halozatok.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">22.</span>&nbsp; <span class="chapter-title">Hálózatok, aggregáció és emergens következmények</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">VI. rész – Más szereplők, együttműködés és tanulás</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/23-strategiai-kolcsonhatas.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23.</span>&nbsp; <span class="chapter-title">Stratégiai kölcsönhatások</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/24-egyuttmukodes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24.</span>&nbsp; <span class="chapter-title">Együttműködés, közös erőforrás és mechanizmustervezés</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/25-tanulas.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25.</span>&nbsp; <span class="chapter-title">Tanulás, közös előrejelzés és többmodellű gondolkodás</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/26-csapat.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26.</span>&nbsp; <span class="chapter-title">Csapat, motiváció, konfliktus és vezetői döntés</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-7-label">VII. rész – MI-támogatás és integrált döntési gyakorlat</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/27-mi-tamogatas.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">27.</span>&nbsp; <span class="chapter-title">MI-támogatás a döntési folyamatban</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/28-integralt-muhely.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">28.</span>&nbsp; <span class="chapter-title">Integrált döntési műhely és saját projekt</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../irodalom.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Irodalom</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" aria-controls="quarto-sidebar-section-8" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-8-label">Függelékek</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-8" aria-labelledby="quarto-sidebar-section-8-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fuggelek/a-matematika.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A.</span>&nbsp; <span class="chapter-title">Matematikai alapok</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fuggelek/b-python.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B.</span>&nbsp; <span class="chapter-title">Rövid Python-útmutató</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fuggelek/c-eszkozok.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">C.</span>&nbsp; <span class="chapter-title">Digitális eszközök: alkalmazások, munkafüzetek és notebookok</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fuggelek/d-esetek.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">D.</span>&nbsp; <span class="chapter-title">A könyv esetei és adatai</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fuggelek/e-modelltar.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">E.</span>&nbsp; <span class="chapter-title">Modelltár</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fuggelek/f-fogalomtar.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">F.</span>&nbsp; <span class="chapter-title">Fogalomtár</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Ezen az oldalon</h2>
+   
+  <ul>
+  <li><a href="#sec-graf" id="toc-sec-graf" class="nav-link active" data-scroll-target="#sec-graf"><span class="header-section-number">22.1.</span> Gráf, fokszám, út és központiság</a></li>
+  <li><a href="#sec-kicsi-vilag" id="toc-sec-kicsi-vilag" class="nav-link" data-scroll-target="#sec-kicsi-vilag"><span class="header-section-number">22.2.</span> Kicsi világ és gyenge kapcsolatok</a></li>
+  <li><a href="#sec-preferencialis" id="toc-sec-preferencialis" class="nav-link" data-scroll-target="#sec-preferencialis"><span class="header-section-number">22.3.</span> Preferenciális kapcsolódás és koncentráció</a>
+  <ul class="collapse">
+  <li><a href="#sec-hosszu-farok" id="toc-sec-hosszu-farok" class="nav-link" data-scroll-target="#sec-hosszu-farok"><span class="header-section-number">22.3.1.</span> A hosszú farok</a></li>
+  </ul></li>
+  <li><a href="#sec-schelling" id="toc-sec-schelling" class="nav-link" data-scroll-target="#sec-schelling"><span class="header-section-number">22.4.</span> Helyi szabályok: a Schelling-modell és a sejtautomaták</a></li>
+  <li><a href="#sec-eletjatek" id="toc-sec-eletjatek" class="nav-link" data-scroll-target="#sec-eletjatek"><span class="header-section-number">22.5.</span> Életjáték, elemi sejtautomaták és fraktálok</a></li>
+  <li><a href="#sec-kapcsolati-terkep" id="toc-sec-kapcsolati-terkep" class="nav-link" data-scroll-target="#sec-kapcsolati-terkep"><span class="header-section-number">22.6.</span> Kapcsolati térkép és tudásáramlás</a>
+  <ul class="collapse">
+  <li><a href="#sec-csaladfa" id="toc-sec-csaladfa" class="nav-link" data-scroll-target="#sec-csaladfa"><span class="header-section-number">22.6.1.</span> Az ajánlások családfája</a></li>
+  <li><a href="#sec-kapcsolati-celabra" id="toc-sec-kapcsolati-celabra" class="nav-link" data-scroll-target="#sec-kapcsolati-celabra"><span class="header-section-number">22.6.2.</span> Kapcsolati célábra</a></li>
+  </ul></li>
+  <li><a href="#sec-halozati-beavatkozas" id="toc-sec-halozati-beavatkozas" class="nav-link" data-scroll-target="#sec-halozati-beavatkozas"><span class="header-section-number">22.7.</span> Hálózati beavatkozás és aggregációs korlátok</a></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/ComplexSystemsIntelligence/modellalapu-donteshozas/edit/main/kezikonyv/fejezetek/22-halozatok.qmd" class="toc-action"><i class="bi bi-github"></i>Oldal szerkesztése</a></li><li><a href="https://github.com/ComplexSystemsIntelligence/modellalapu-donteshozas/issues/new" class="toc-action"><i class="bi empty"></i>Hiba vagy javaslat bejelentése</a></li><li><a href="https://github.com/ComplexSystemsIntelligence/modellalapu-donteshozas/blob/main/kezikonyv/fejezetek/22-halozatok.qmd" class="toc-action"><i class="bi empty"></i>Forrás megtekintése</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../fejezetek/18-adatok-oksag.html">V. rész – Adatok, idő és összetett rendszerek</a></li><li class="breadcrumb-item"><a href="../fejezetek/22-halozatok.html"><span class="chapter-number">22.</span>&nbsp; <span class="chapter-title">Hálózatok, aggregáció és emergens következmények</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-halozatok" class="quarto-section-identifier"><span class="chapter-number">22.</span>&nbsp; <span class="chapter-title">Hálózatok, aggregáció és emergens következmények</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><img src="../abrak/gen/terkep-22.svg" class="img-fluid" style="width:100.0%"></p>
+<div class="nyitokartya" id="kartya-F22"><div class="nk-cim">Honnan keletkeznek az információs szigetek?</div><div class="nk-tartalom">
+<p>Noémi új munkatársként azt veszi észre, hogy mindenki csak a szomszéd asztalnál ülőkkel egyeztet. Senki sem akar szervezeti silókat, mégis elkülönülő információs szigetek alakultak ki, és a jó ötletek ritkán jutnak át egyikből a másikba.</p>
+<p><strong>A lényeg:</strong> A helyi kapcsolatok egyszerű szabályaiból olyan közös minta is kialakulhat, amelyet senki sem tervezett.</p>
+<p><strong>Kérdés:</strong> Melyik két csoport közé építenél új kapcsolatot, és miért éppen oda?</p>
+</div><div class="nk-lab"><span class="nk-statusz">Szemléltető, kitalált helyzet</span><a class="nk-gomb" href="../../gyakorlat/alkalmazasok/h22-halozat.html#K19" target="_blank" rel="noopener">Próbáld ki</a></div></div>
+<p>Egy szervezet, egy piac vagy egy közösség viselkedése nem egyszerűen a benne lévő egyének viselkedésének összege. Az egyének kapcsolatokon keresztül hatnak egymásra, és a kapcsolatok szerkezete gyakran többet számít, mint az egyének tulajdonságai. Ez a fejezet a hálózatok alapfogalmait és a helyi szabályokból kialakuló rendszerszintű mintákat, az <strong>emergens</strong> jelenségeket mutatja be. Ugyanaz a helyi szabály két különböző kapcsolati hálón egészen más eredményt adhat; és olyan közös minta is kialakulhat, amelyet egyetlen résztvevő sem akart <span class="citation" data-cites="newman2018 page2018">(<a href="../irodalom.html#ref-newman2018" role="doc-biblioref">Newman 2018</a>; <a href="../irodalom.html#ref-page2018" role="doc-biblioref">Page 2018</a>)</span>.</p>
+<div class="doboz doboz-cel"><div class="doboz-cim">Tanulási eredmények</div><div class="doboz-tartalom">
+<p>A fejezet végére képes leszel</p>
+<ul>
+<li>felrajzolni egy kis hálózatot, és kiszámítani a fokszámot, az úthosszt és két központisági mértéket;</li>
+<li>megmagyarázni a kicsi világ jelenséget és a gyenge kapcsolatok szerepét;</li>
+<li>felismerni a preferenciális kapcsolódás és a koncentráció összefüggését;</li>
+<li>bemutatni egy olyan rendszermintát (Schelling-modell, sejtautomata), amely nem következik közvetlenül az egyéni szándékokból;</li>
+<li>az Életjáték, az elemi sejtautomaták és a fraktálok példáján megmutatni, hogyan jönnek létre egyszerű helyi szabályokból komplex, önhasonló mintázatok, és mit jelent ez az előrejelezhetőségre;</li>
+<li>kapcsolati és tudástérképet készíteni, és ebből hálózati beavatkozást javasolni;</li>
+<li>megnevezni az aggregáció korlátait és a szimulációs szemléltetés határait.</li>
+</ul>
+</div></div>
+<p>A fejezet a gráfok alapfogalmaival kezd, majd a kicsi világ jelenséget és a gyenge kapcsolatokat tárgyalja. A harmadik szakasz a preferenciális kapcsolódást és a hosszú farok modelljét, a negyedik a helyi szabályokból kialakuló mintákat, az ötödik az Életjátékot, az elemi sejtautomatákat és a fraktálokat mutatja be. A hatodik szakasz a kapcsolati és a tudásáramlási térképekkel foglalkozik, az utolsó a hálózati beavatkozásokkal és az aggregáció korlátaival.</p>
+<div class="doboz doboz-eset6"><div class="doboz-cim">CASE06 – Együttműködő szereplők információhálózata</div><div class="doboz-tartalom">
+<p>Egy kistérség településeinek vízügyi felelősei, gazdálkodói és civil szervezetei közösen használnak egy víztartályt. Az információ (a vízszint, a tervezett kivételek, a szárazsági előrejelzés) a szereplők közötti kapcsolatokon terjed. A koordinátor azt keresi, hogyan juthat el az információ gyorsan mindenkihez, és hol van a hálózatnak gyenge pontja. A számértékek szemléltetők.</p>
+</div></div>
+<section id="sec-graf" class="level2" data-number="22.1">
+<h2 data-number="22.1" class="anchored" data-anchor-id="sec-graf"><span class="header-section-number">22.1.</span> Gráf, fokszám, út és központiság</h2>
+<div class="nyitokartya" id="kartya-K19"><div class="nk-cim">Ki köti össze a két csoportot?</div><div class="nk-tartalom">
+<p>Egy hálózatban mindenkinek ugyanannyi kapcsolata van. Mégis két ember kiemelkedik: rajtuk keresztül fut minden információ, amely a két csoport között áramlik.</p>
+<p><strong>A lényeg:</strong> A kapcsolatok száma és a hálózatban betöltött szerep két különböző dolog; a központiságot többféleképpen kell mérni.</p>
+<p><strong>Kérdés:</strong> Kit hívnál meg először egy egyeztetésre, ha a két csoportot össze akarnád kötni?</p>
+</div><div class="nk-lab"><span class="nk-statusz">Szemléltető, kitalált helyzet</span><a class="nk-gomb" href="../../gyakorlat/alkalmazasok/h22-halozat.html#K19" target="_blank" rel="noopener">Próbáld ki</a></div></div>
+<p>A <strong>hálózat</strong> (gráf) csomópontokból és a közöttük lévő élekből áll. A csomópontok lehetnek emberek, szervezetek vagy települések, az élek kapcsolatok, információáramlás vagy kereskedelem. Néhány alapmérték <span class="citation" data-cites="newman2018">(<a href="../irodalom.html#ref-newman2018" role="doc-biblioref">Newman 2018</a>)</span>:</p>
+<ul>
+<li>a <strong>fokszám</strong> egy csomópont kapcsolatainak száma;</li>
+<li>az <strong>úthossz</strong> két csomópont között a legrövidebb összekötő út éleinek száma; az <strong>átlagos úthossz</strong> (<span class="math inline">\(L\)</span>) ennek átlaga minden csomópontpárra;</li>
+<li>a <strong>csoportosulási együttható</strong> (<span class="math inline">\(C\)</span>) azt méri, egy csomópont szomszédai milyen arányban kapcsolódnak egymáshoz is („a barátaim barátai egymásnak is barátai”);</li>
+<li>a <strong>közöttiségi központiság</strong> (<em>betweenness</em>) azt méri, a csomópontpárok közötti legrövidebb utak mekkora része halad át egy adott csomóponton.</li>
+</ul>
+<div id="fig-kozpontisag" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-kozpontisag-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/f22-kozpontisag.svg" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-kozpontisag-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<span class="abraszam">22.1. ábra.</span> Egy kis hálózat két háromszöges csoporttal és egy híddal. A 2–7. csomópont fokszáma azonos, de a 4. és az 5. közöttisége sokszorosa a többiének: rajtuk keresztül fut a csoportok közötti összes legrövidebb út.
+</figcaption>
+</figure>
+</div>
+<p>A <a href="#fig-kozpontisag" class="quarto-xref"><span>22.1</span></a>. ábra hálózatában a 2–7. csomópont mind három kapcsolattal rendelkezik: fokszám szerint egyformák. A közöttiség azonban egészen mást mutat: a 4. és az 5. csomópont 0,571-es értéke sokszorosa a többiének (legfeljebb 0,119), mert minden, a két csoport közötti legrövidebb út rajtuk halad át. Ők a hálózat hídjai, és egyben a gyenge pontjai is: ha a 4–5 kapcsolat megszűnik, a hálózat két szigetre esik. A központiság mértékének megválasztása tehát a kérdéstől függ: a fokszám a helyi befolyást, a közöttiség a közvetítő szerepet méri.</p>
+<div class="doboz doboz-demo"><div class="doboz-cim">Próbáld ki: hálózati és ágensműhely</div><div class="doboz-tartalom">
+<p>Előbb tippeld meg, melyik csomópontnak legnagyobb a közöttisége. Ezután adj hozzá és törölj kapcsolatokat, és figyeld a mutatók változását. A Schelling- és a sejtautomata-nézetben a helyi szabályokat és a frissítési sorrendet is változtathatod.</p>
+</div><iframe class="beagyazott-demo" src="../../gyakorlat/alkalmazasok/h22-halozat.html#K19" title="Próbáld ki: hálózati és ágensműhely" loading="lazy" style="width:100%;height:1040px;border:1px solid #d8dee6;border-radius:4px;background:#fff"></iframe><p class="demo-lab"><a href="../../gyakorlat/alkalmazasok/h22-halozat.html#K19" target="_blank" rel="noopener">Megnyitás külön lapon</a></p></div>
+</section>
+<section id="sec-kicsi-vilag" class="level2" data-number="22.2">
+<h2 data-number="22.2" class="anchored" data-anchor-id="sec-kicsi-vilag"><span class="header-section-number">22.2.</span> Kicsi világ és gyenge kapcsolatok</h2>
+<div class="nyitokartya" id="kartya-D35"><div class="nk-cim">Hány lépésre vagy bárkitől?</div><div class="nk-tartalom">
+<p>A munkatársak mind csak a közvetlen szomszédaikkal beszélnek, ezért egy hír lassan jut el az épület másik végébe. Két kolléga véletlenül egy közös projektbe kerül, és a hírek hirtelen sokkal gyorsabban terjednek.</p>
+<p><strong>A lényeg:</strong> Néhány távoli kapcsolat drámaian lerövidítheti az átlagos utat egy egyébként helyi hálózatban.</p>
+<p><strong>Kérdés:</strong> Hol lenne az a két ember a szervezetedben, akiket érdemes lenne összekötni?</p>
+</div><div class="nk-lab"><span class="nk-statusz">Szemléltető, kitalált helyzet</span><a class="nk-gomb" href="../../gyakorlat/alkalmazasok/h22-halozat.html#D35" target="_blank" rel="noopener">Próbáld ki</a></div></div>
+<p>Stanley Milgram híres kísérletében a résztvevőknek egy levelet kellett eljuttatniuk egy ismeretlen célszemélyhez, csak személyes ismerősökön keresztül; a célba ért levelek átlagosan körülbelül hat lépésben értek oda <span class="citation" data-cites="milgram1967 travers1969">(<a href="../irodalom.html#ref-milgram1967" role="doc-biblioref">Milgram 1967</a>; <a href="../irodalom.html#ref-travers1969" role="doc-biblioref">Travers és Milgram 1969</a>)</span>. Innen ered a „hat lépés távolság” kifejezés. Duncan Watts és Steven Strogatz megmutatta, hogy ehhez nem kell véletlenszerű hálózat: egy szabályos, helyi kapcsolatokból álló gyűrűben néhány véletlen, távoli kapcsolat elég ahhoz, hogy az átlagos úthossz drámaian csökkenjen, miközben a csoportosulás magas marad. Ezt nevezték <strong>kicsi világ</strong> (<em>small world</em>) hálózatnak <span class="citation" data-cites="watts1998">(<a href="../irodalom.html#ref-watts1998" role="doc-biblioref">Watts és Strogatz 1998</a>)</span>.</p>
+<div id="fig-kicsivilag" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-kicsivilag-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/f22-kicsivilag.svg" class="img-fluid figure-img" style="width:96.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-kicsivilag-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<span class="abraszam">22.2. ábra.</span> Egy szabályos gyűrű (minden csomópont a két-két legközelebbi szomszédjával kapcsolódik) és ugyanez két távoli kapcsolattal. Az átlagos úthossz 2,90-ről 2,35-re csökken, a csoportosulás alig változik.
+</figcaption>
+</figure>
+</div>
+<p>A <a href="#fig-kicsivilag" class="quarto-xref"><span>22.2</span></a>. ábra húszcsomópontos gyűrűjében két távoli kapcsolat az átlagos úthosszt 2,90-ről 2,35-re, mintegy 19%-kal csökkenti, a csoportosulási együttható pedig csak 0,50-ről 0,46-ra. Mark Granovetter már korábban rámutatott a <strong>gyenge kapcsolatok</strong> erejére: az új információ (például egy álláslehetőség) gyakran nem a szoros baráti körből, hanem a távolabbi ismerősöktől érkezik, mert ők más körökbe látnak bele <span class="citation" data-cites="granovetter1973">(<a href="../irodalom.html#ref-granovetter1973" role="doc-biblioref">Granovetter 1973</a>)</span>.</p>
+<div class="doboz doboz-hiba"><div class="doboz-cim">A rövid átlagos úthossz nem jelent gyors, mindenkihez eljutó kommunikációt</div><div class="doboz-tartalom">
+<p>Az átlagos úthossz azt mondja meg, milyen közel <em>lehetne</em> az információ mindenkihez, ha mindenki továbbadná. A valóságban az információ elakadhat, torzulhat, és a kapcsolatok nem egyformán aktívak. Egy kicsi világ hálózatban is lehet lassú a terjedés, ha a hídszerepű emberek túlterheltek vagy nem érdekeltek a továbbadásban.</p>
+</div></div>
+<div class="doboz doboz-demo"><div class="doboz-cim">Próbáld ki: kicsi világ</div><div class="doboz-tartalom">
+<p>Indulj egy szabályos gyűrűből, és adj hozzá egyenként távoli kapcsolatokat. Figyeld meg, hogyan változik az átlagos úthossz és a csoportosulás, és hány új kapcsolat kell az úthossz felezéséhez.</p>
+</div><iframe class="beagyazott-demo" src="../../gyakorlat/alkalmazasok/h22-halozat.html#D35" title="Próbáld ki: kicsi világ" loading="lazy" style="width:100%;height:820px;border:1px solid #d8dee6;border-radius:4px;background:#fff"></iframe><p class="demo-lab"><a href="../../gyakorlat/alkalmazasok/h22-halozat.html#D35" target="_blank" rel="noopener">Megnyitás külön lapon</a></p></div>
+</section>
+<section id="sec-preferencialis" class="level2" data-number="22.3">
+<h2 data-number="22.3" class="anchored" data-anchor-id="sec-preferencialis"><span class="header-section-number">22.3.</span> Preferenciális kapcsolódás és koncentráció</h2>
+<p>Sok valódi hálózatban a fokszámok nagyon egyenetlenek: néhány csomópontnak rengeteg kapcsolata van, a legtöbbnek kevés. Albert-László Barabási és Réka Albert modellje szerint ez a <strong>preferenciális kapcsolódásból</strong> ered: az új csomópontok nagyobb eséllyel kapcsolódnak a már sok kapcsolattal rendelkezőkhöz („a gazdag még gazdagabb lesz”) <span class="citation" data-cites="barabasi1999">(<a href="../irodalom.html#ref-barabasi1999" role="doc-biblioref">Barabási és Albert 1999</a>)</span>. A mechanizmus a <a href="21-diffuzio.html#sec-polya" class="quarto-xref"><span>21.5</span></a>. szakasz Pólya-urnájának hálózati rokona, és erősen koncentrált, gyakran hatványfüggvényhez hasonló fokszám-eloszlást ad.</p>
+<section id="sec-hosszu-farok" class="level3" data-number="22.3.1">
+<h3 data-number="22.3.1" class="anchored" data-anchor-id="sec-hosszu-farok"><span class="header-section-number">22.3.1.</span> A hosszú farok</h3>
+<div class="nyitokartya" id="kartya-D37"><div class="nk-cim">Sok kicsi többet ér, mint néhány nagy?</div><div class="nk-tartalom">
+<p>Egy online könyvesbolt eladásainak nagy része a legnépszerűbb könyvekből jön. A sok, egyenként ritkán keresett könyv együtt mégis jelentős forgalmat ad, ha a raktározásuk és a megtalálásuk szinte semmibe sem kerül.</p>
+<p><strong>A lényeg:</strong> Egy koncentrált eloszlás „farka” is jelentős lehet, ha a kis tételek elérésének költsége kicsi.</p>
+<p><strong>Kérdés:</strong> Melyik kis tételek összessége jelentős a te tevékenységedben?</p>
+</div><div class="nk-lab"><span class="nk-statusz">Szemléltető, kitalált helyzet</span><a class="nk-gomb" href="../../gyakorlat/alkalmazasok/h22-halozat.html#D37" target="_blank" rel="noopener">Próbáld ki</a></div></div>
+<p>Chris Anderson a <strong>hosszú farok</strong> (<em>long tail</em>) kifejezéssel írta le, hogy az online kereskedelemben a ritkán keresett termékek összessége jelentős keresletet adhat, mert a polc nélküli bolt alacsony költséggel tudja kínálni őket <span class="citation" data-cites="anderson2006">(<a href="../irodalom.html#ref-anderson2006" role="doc-biblioref">Anderson 2006</a>)</span>. Brynjolfsson, Hu és Smith becslése szerint az online könyvkereskedelemben a hagyományos boltokban nem kapható könyvek jelentős fogyasztói többletet teremtettek <span class="citation" data-cites="brynjolfsson2003">(<a href="../irodalom.html#ref-brynjolfsson2003" role="doc-biblioref">Brynjolfsson és mtsai. 2003</a>)</span>. A <a href="#fig-hosszufarok" class="quarto-xref"><span>22.3</span></a>. ábra szemléltető eloszlásában a 200 tételből a 20 legnépszerűbb a kereslet 47%-át, a többi 180 a 53%-át adja.</p>
+<div id="fig-hosszufarok" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-hosszufarok-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/f22-hosszufarok.svg" class="img-fluid figure-img" style="width:88.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-hosszufarok-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<span class="abraszam">22.3. ábra.</span> Egy szemléltető, koncentrált kereslet-eloszlás. A 20 legnépszerűbb tétel („fej”) a kereslet 47%-át, a többi 180 tétel („farok”) az 53%-át adja.
+</figcaption>
+</figure>
+</div>
+<p>A hosszú farok és a Pareto-elv (<a href="05-prioritasok.html#sec-pareto" class="quarto-xref"><span>5.5</span></a>. szakasz) ugyanannak az eloszlásnak két nézőpontja. A Pareto-elv a fejre figyelmeztet („néhány tétel adja az eredmény nagy részét”), a hosszú farok a farokra („a sok kicsi együtt sokat ér”). Hogy melyik a fontosabb, az a kis tételek elérésének költségétől függ. Ha minden tétel kezelése azonos fix költséggel jár, a farok veszteséges lehet; ha a kezelés szinte ingyenes, a farok értékes. A portfólióválasztásnál (<a href="13-portfolio.html" class="quarto-xref"><span>13</span></a>. fejezet) ugyanezt láttuk: a kis projektek (P5) gyakran éppen a keret kitöltésében hasznosak.</p>
+<div class="doboz doboz-demo"><div class="doboz-cim">Próbáld ki: hosszú farok</div><div class="doboz-tartalom">
+<p>Változtasd az eloszlás koncentrációját és a tételenkénti kiszolgálási költséget. Az alkalmazás kiszámítja a fej és a farok hozzájárulását és megtérülését, és megmutatja, hol fordul át a farok veszteségessé.</p>
+</div><iframe class="beagyazott-demo" src="../../gyakorlat/alkalmazasok/h22-halozat.html#D37" title="Próbáld ki: hosszú farok" loading="lazy" style="width:100%;height:800px;border:1px solid #d8dee6;border-radius:4px;background:#fff"></iframe><p class="demo-lab"><a href="../../gyakorlat/alkalmazasok/h22-halozat.html#D37" target="_blank" rel="noopener">Megnyitás külön lapon</a></p></div>
+</section>
+</section>
+<section id="sec-schelling" class="level2" data-number="22.4">
+<h2 data-number="22.4" class="anchored" data-anchor-id="sec-schelling"><span class="header-section-number">22.4.</span> Helyi szabályok: a Schelling-modell és a sejtautomaták</h2>
+<p>Thomas Schelling 1971-es modellje az emergencia talán leghíresebb példája <span class="citation" data-cites="schelling1971">(<a href="../irodalom.html#ref-schelling1971" role="doc-biblioref">Schelling 1971</a>)</span>. Egy rácson kétféle szereplő él, néhány üres hellyel. Minden szereplő akkor elégedett, ha a szomszédai legalább egy bizonyos hányada hozzá hasonló; ha nem elégedett, egy véletlenszerű üres helyre költözik. Schelling meglepő felismerése az volt, hogy már enyhe preferencia (például legalább a szomszédok harmada legyen hasonló) is erős elkülönüléshez vezet (<a href="#fig-schelling" class="quarto-xref"><span>22.4</span></a>. ábra). A szimulációnkban a hasonló szomszédok átlagos aránya a kiinduló 49%-ról 80%-ra nő, pedig senki sem kívánt 33%-nál többet.</p>
+<div id="fig-schelling" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-schelling-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/f22-schelling.svg" class="img-fluid figure-img" style="width:94.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-schelling-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<span class="abraszam">22.4. ábra.</span> A Schelling-modell egy 20 × 20-as rácson, 10% üres hellyel és 1/3-os elégedettségi küszöbbel. A hasonló szomszédok aránya 49%-ról 80%-ra nő.
+</figcaption>
+</figure>
+</div>
+<p>A <strong>sejtautomaták</strong> még egyszerűbb helyi szabályokból mutatnak bonyolult mintákat: John Conway Életjátékában és Stephen Wolfram egydimenziós automatáiban néhány szomszéd állapota alapján működő szabályok is a szabályostól a kaotikusig sokféle viselkedést adnak <span class="citation" data-cites="gardner1970 wolfram2002">(<a href="../irodalom.html#ref-gardner1970" role="doc-biblioref">Gardner 1970</a>; <a href="../irodalom.html#ref-wolfram2002" role="doc-biblioref">Wolfram 2002</a>)</span>. Ezeket a <a href="#sec-eletjatek" class="quarto-xref"><span>22.5</span></a>. szakasz mutatja be részletesen.</p>
+<p>A modellek tanulsága a döntéshozó számára: <strong>a helyi szabály és a rendszerszintű kimenet között nem mindig van egyszerű kapcsolat</strong>. Egy szervezetben a helyi, ésszerű döntések (mindenki a hozzá közel állókkal egyeztet) olyan közös mintát hozhatnak létre (silók), amelyet senki sem akart. A beavatkozást ezért a szerkezetre kell irányítani, nem az egyének szándékára.</p>
+<div class="doboz doboz-hiba"><div class="doboz-cim">A szimuláció szemléltetés, nem empirikus bizonyítás</div><div class="doboz-tartalom">
+<p>A Schelling-modell megmutatja, hogy enyhe egyéni preferenciák <em>elvileg</em> erős elkülönüléshez vezethetnek. Azt nem bizonyítja, hogy egy konkrét városban vagy szervezetben ez a mechanizmus működik; ehhez empirikus vizsgálat kell. A szimuláció eredménye a részletektől is függ: a frissítés sorrendjétől (egyszerre vagy egymás után lépnek-e a szereplők), a szomszédság definíciójától és a rács széleinek kezelésétől. Ezeket mindig dokumentálni kell.</p>
+</div></div>
+</section>
+<section id="sec-eletjatek" class="level2" data-number="22.5">
+<h2 data-number="22.5" class="anchored" data-anchor-id="sec-eletjatek"><span class="header-section-number">22.5.</span> Életjáték, elemi sejtautomaták és fraktálok</h2>
+<div class="nyitokartya" id="kartya-K38"><div class="nk-cim">Elindult a füzetben!</div><div class="nk-tartalom">
+<p>Luca informatikus hallgató egy esős vasárnap délután kockás füzetben próbálja ki az Életjáték szabályait, amelyekről előző nap hallott. Öt sejtből álló kis alakzatot rajzol, és lépésről lépésre, ceruzával számolja ki a következő állapotot. A negyedik lépés után meglepődve látja, hogy az alakzat ugyanolyan, mint az elején, csak egy kockával arrébb került: „elindult”. Pedig a szabályok csak a szomszédokat számolják, mozgásról egy szó sincs bennük.</p>
+<p><strong>A lényeg:</strong> Egyszerű, helyi és determinisztikus szabályokból mozgó, növekvő vagy önmagát ismétlő mintázatok emelkedhetnek ki. A rendszerszintű viselkedés nem olvasható ki közvetlenül a szabályokból, gyakran csak szimulációval ismerhető meg.</p>
+<p><strong>Kérdés:</strong> Hány lépés után veszi fel újra a „sikló” az eredeti alakját, és merre mozdul el közben?</p>
+</div><div class="nk-lab"><span class="nk-statusz">Szemléltető, kitalált helyzet</span><a class="nk-gomb" href="../../gyakorlat/alkalmazasok/h22-halozat.html#K38" target="_blank" rel="noopener">Próbáld ki</a></div></div>
+<p>A <strong>sejtautomata</strong> a helyi szabályokból kialakuló mintázatok legtisztább modellje: egy rács minden cellája véges sok állapot egyikében van, és minden lépésben a saját és a szomszédai állapota alapján, mindenhol ugyanazzal a szabállyal frissül. A gondolat Neumann Jánostól ered, aki az 1940-es években önmagukat reprodukáló gépek elméleti modelljeként vezette be <span class="citation" data-cites="vonneumann1966">(<a href="../irodalom.html#ref-vonneumann1966" role="doc-biblioref">Neumann 1966</a>)</span>. A legismertebb sejtautomata John Conway 1970-es <strong>Életjátéka</strong> (<em>Game of Life</em>): egy négyzetrácson minden sejt élő vagy halott, és a következő lépés a nyolc szomszéd alapján dől el <span class="citation" data-cites="gardner1970">(<a href="../irodalom.html#ref-gardner1970" role="doc-biblioref">Gardner 1970</a>)</span>:</p>
+<ul>
+<li>egy halott sejt életre kel, ha pontosan három élő szomszédja van;</li>
+<li>egy élő sejt életben marad, ha két vagy három élő szomszédja van;</li>
+<li>minden más esetben a sejt meghal, illetve halott marad.</li>
+</ul>
+<p>A három szabályból meglepően gazdag világ születik (<a href="#fig-eletjatek" class="quarto-xref"><span>22.5</span></a>. ábra). Vannak <strong>csendéletek</strong>, amelyek nem változnak (például a 2 × 2-es blokk), <strong>oszcillátorok</strong>, amelyek periodikusan ismétlődnek (a három sejtből álló villogó), és <strong>siklók</strong>, amelyek négy lépésenként ugyanazt az alakot veszik fel, de közben átlósan egy cellával arrébb kerülnek – ez a kártya kérdésére adott válasz. Bill Gosper még 1970-ben olyan alakzatot talált, amely harminc lépésenként egy új siklót bocsát ki (siklóágyú), így egy véges kezdőállapotból korlátlanul nő a népesség. Az öt sejtből álló <strong>R-pentominó</strong> 1103 lépésen át változik: népessége a 821. lépésben 319 sejttel tetőzik, és csak ezután áll be 116 élő sejtre.</p>
+<div id="fig-eletjatek" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-eletjatek-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/f22-eletjatek.svg" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-eletjatek-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<span class="abraszam">22.5. ábra.</span> Az Életjáték két jellegzetes viselkedése. a) A sikló négy lépés után ugyanazt az alakot veszi fel, átlósan egy cellával eltolva. b) Az öt sejtből induló R-pentominó népessége: több mint ezer lépésnyi szabálytalan fejlődés után áll be.
+</figcaption>
+</figure>
+</div>
+<p>Az Életjáték legmélyebb tulajdonsága, hogy <strong>univerzális számítógép</strong>: alkalmas kezdőállapottal bármilyen algoritmus végrehajtható benne <span class="citation" data-cites="berlekamp1982">(<a href="../irodalom.html#ref-berlekamp1982" role="doc-biblioref">Berlekamp és mtsai. 1982</a>)</span>. Ebből az is következik, hogy nincs általános rövidítés a jövőjének előrejelzésére: arra a kérdésre, hogy egy kezdőállapot valaha kihal-e, nem létezik minden esetben működő eljárás, a viselkedést sokszor csak lépésről lépésre szimulálva ismerhetjük meg. Stephen Wolfram ezt a tulajdonságot <strong>számítási visszavezethetetlenségnek</strong> nevezi <span class="citation" data-cites="wolfram2002">(<a href="../irodalom.html#ref-wolfram2002" role="doc-biblioref">Wolfram 2002</a>)</span>.</p>
+<p>Wolfram az <strong>elemi sejtautomatákat</strong> vizsgálta: egy egydimenziós sorban minden cella 0 vagy 1, és a következő állapota a saját és a két szomszédja állapotától függ <span class="citation" data-cites="wolfram2002">(<a href="../irodalom.html#ref-wolfram2002" role="doc-biblioref">Wolfram 2002</a>)</span>. A három cella <span class="math inline">\(2^3 = 8\)</span> lehetséges állapotához egy-egy új állapotot rendelve <span class="math inline">\(2^8 = 256\)</span> szabály adódik, amelyeket a nyolc kimenetből képzett bináris szám nevez meg; a 30-as szabály például a 00011110 kimenetsor. Wolfram a szabályokat négy osztályba sorolta <span class="citation" data-cites="wolfram1984">(<a href="../irodalom.html#ref-wolfram1984" role="doc-biblioref">Wolfram 1984</a>)</span>. Az első osztályban szinte minden kezdőállapotból egyforma végállapot alakul ki, a másodikban stabil vagy periodikus szerkezetek, a harmadikban kaotikus, véletlenszerűnek látszó mintázat, a negyedikben pedig egymással kölcsönható, helyhez kötött és vándorló szerkezetek: ez a komplexitás a rend és a káosz határán.</p>
+<p>A <a href="#fig-wolfram" class="quarto-xref"><span>22.6</span></a>. ábra négy jellegzetes szabályt mutat. A 30-as szabály egyetlen sejtből kaotikus mintázatot hoz létre, amelyet véletlenszám-előállításra is használtak. A 90-es szabály egyetlen sejtből a Sierpiński-háromszöget rajzolja: a mintázat önhasonló, és minden <span class="math inline">\((2^k - 1)\)</span>-edik sorában pontosan <span class="math inline">\(2^k\)</span> élő sejt van. A 110-es szabály a negyedik osztályba tartozik; Matthew Cook bebizonyította, hogy az Életjátékhoz hasonlóan univerzális számításra képes <span class="citation" data-cites="cook2004">(<a href="../irodalom.html#ref-cook2004" role="doc-biblioref">Cook 2004</a>)</span>. A 184-es szabály a közúti forgalom legegyszerűbb modellje: minden „autó” akkor lép előre, ha előtte üres a hely, és ha az autók sűrűsége meghaladja a felet, visszafelé haladó torlódási hullámok alakulnak ki. Ennek valószínűségi kiterjesztése, a Nagel–Schreckenberg-modell a látszólag ok nélkül kialakuló dugók klasszikus magyarázata <span class="citation" data-cites="nagel1992">(<a href="../irodalom.html#ref-nagel1992" role="doc-biblioref">Nagel és Schreckenberg 1992</a>)</span>.</p>
+<div id="fig-wolfram" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-wolfram-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/f22-wolfram.svg" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-wolfram-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<span class="abraszam">22.6. ábra.</span> Négy elemi sejtautomata téridő-ábrája; az idő lefelé halad. A 30-as szabály egyetlen sejtből kaotikus, a 90-es önhasonló (Sierpiński-háromszög) mintázatot hoz létre; a 110-es szabályban véletlen kezdőállapotból kölcsönható, vándorló szerkezetek, a 184-esben visszafelé haladó torlódási hullámok jelennek meg.
+</figcaption>
+</figure>
+</div>
+<p>Az önhasonló mintázatokat Benoît Mandelbrot nevezte <strong>fraktáloknak</strong> <span class="citation" data-cites="mandelbrot1982">(<a href="../irodalom.html#ref-mandelbrot1982" role="doc-biblioref">Mandelbrot 1982</a>)</span>. A fraktál részei kicsiben az egészre hasonlítanak, ezért nem jellemezhetők a megszokott egész dimenzióval. Ha egy alakzat <span class="math inline">\(N\)</span> darab, <span class="math inline">\(r\)</span>-szeresére kicsinyített másolatából áll, <strong>hasonlósági dimenziója</strong> <span id="eq-fraktaldimenzio"><span class="math display">\[
+D = \frac{\log N}{\log (1/r)} .
+\tag{22.1}\]</span></span> A Sierpiński-háromszög három, felére kicsinyített másolatból áll, így <span class="math inline">\(D = \log 3/\log 2 \approx 1{,}585\)</span>: több, mint egy vonal, de kevesebb, mint egy felület. A dimenzió adatokból <strong>dobozszámlálással</strong> is becsülhető: megszámoljuk, hány <span class="math inline">\(\varepsilon\)</span> oldalú négyzet kell az alakzat lefedéséhez, és kihasználjuk, hogy <span class="math inline">\(N(\varepsilon) \sim \varepsilon^{-D}\)</span>. Mandelbrot híres kérdése, hogy milyen hosszú Nagy-Britannia partvonala, éppen erre mutatott rá: a mért hossz a mérőpálca hosszától függ, mert a part minden léptékben újabb öblöket és kiszögelléseket mutat <span class="citation" data-cites="mandelbrot1967">(<a href="../irodalom.html#ref-mandelbrot1967" role="doc-biblioref">Mandelbrot 1967</a>)</span>.</p>
+<p>A fraktálok véletlen eljárással is előállíthatók. A <strong>káoszjátékban</strong> egy háromszög csúcsai közül véletlenszerűen választunk egyet, és a jelenlegi pontból félúton lépünk felé; a pontfelhő néhány ezer lépés után a Sierpiński-háromszöget rajzolja ki <span class="citation" data-cites="barnsley1988">(<a href="../irodalom.html#ref-barnsley1988" role="doc-biblioref">Barnsley 1988</a>)</span>. A <strong>Mandelbrot-halmaz</strong> azoknak a <span class="math inline">\(c\)</span> komplex számoknak a halmaza, amelyekre a <span class="math inline">\(z \mapsto z^2 + c\)</span> leképezés a nulláról indulva korlátos marad (<a href="#fig-fraktal" class="quarto-xref"><span>22.7</span></a>. ábra). A halmaz valós tengelyre eső része a <a href="19-idobeli-kovetkezmenyek.html#sec-bifurkacio" class="quarto-xref"><span>19.9</span></a>. szakasz logisztikus leképezésével rokon: a valós tengely mentén ugyanaz a periódus-kettőződési kaszkád jelenik meg, ugyanazokkal a Feigenbaum-arányokkal.</p>
+<div id="fig-fraktal" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-fraktal-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/f22-fraktal.svg" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-fraktal-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<span class="abraszam">22.7. ábra.</span> Fraktálok. a) A káoszjáték 60 000 pontja: véletlen lépésekből szabályos Sierpiński-háromszög. b) Dobozszámlálás: a lefedő négyzetek száma és a négyzetméret logaritmusa között egyenes kapcsolat van, a meredekség (1,61) a fraktáldimenzió becslése (elméleti értéke 1,585). c) A Mandelbrot-halmaz; a színárnyalat azt mutatja, hány lépés után lép ki a pálya a 2 sugarú körből.
+</figcaption>
+</figure>
+</div>
+<p>A döntéshozó számára három tanulság adódik. Először: egyszerű helyi szabályokból gazdag, előre nehezen látható mintázatok emelkedhetnek ki; ha egy szervezetben vagy egy piacon meglepő minta jelenik meg, nem feltétlenül kell mögötte bonyolult okot vagy tervezőt keresni. Másodszor: egyes rendszerek viselkedését csak szimulációval ismerhetjük meg, ezért az ágensalapú modellek és a szimuláció nem a pontos előrejelzés, hanem a lehetséges kimenetek feltárásának eszközei. Harmadszor: a fraktálszerkezet léptékfüggő mérést jelent; egy fraktálszerű jelenségnél (partvonal, hálózat, erősen ingadozó idősor) a mért mennyiség a felbontástól függ, ezért mindig meg kell adni, milyen léptékben mérünk.</p>
+<div class="doboz doboz-demo"><div class="doboz-cim">Próbáld ki: az Életjáték</div><div class="doboz-tartalom">
+<p>Előbb tippeld meg, hány lépés után ismétlődik a sikló alakja. Ezután válassz kezdőalakzatot (sikló, villogó, siklóágyú, R-pentominó vagy véletlen), rajzolj saját mintát kattintással, és indítsd el az animációt; a grafikon a népesség alakulását mutatja.</p>
+</div><iframe class="beagyazott-demo" src="../../gyakorlat/alkalmazasok/h22-halozat.html#K38" title="Próbáld ki: az Életjáték" loading="lazy" style="width:100%;height:1150px;border:1px solid #d8dee6;border-radius:4px;background:#fff"></iframe><p class="demo-lab"><a href="../../gyakorlat/alkalmazasok/h22-halozat.html#K38" target="_blank" rel="noopener">Megnyitás külön lapon</a></p></div>
+<div class="doboz doboz-demo"><div class="doboz-cim">Próbáld ki: elemi sejtautomaták és fraktálok</div><div class="doboz-tartalom">
+<p>Válassz Wolfram-szabályt, és figyeld, melyik osztályba tartozik; játszd le a káoszjátékot különböző sokszögekkel és lépésarányokkal, és becsüld meg a kirajzolódó alakzat dimenzióját; nagyíts bele a Mandelbrot-halmaz határába.</p>
+</div><iframe class="beagyazott-demo" src="../../gyakorlat/alkalmazasok/h22-halozat.html#K39" title="Próbáld ki: elemi sejtautomaták és fraktálok" loading="lazy" style="width:100%;height:1200px;border:1px solid #d8dee6;border-radius:4px;background:#fff"></iframe><p class="demo-lab"><a href="../../gyakorlat/alkalmazasok/h22-halozat.html#K39" target="_blank" rel="noopener">Megnyitás külön lapon</a></p></div>
+<div class="doboz doboz-pydemo"><div class="doboz-cim">Az Életjáték: sikló és R-pentominó</div><div class="doboz-tartalom">
+<p>A szomszédok számát a rács nyolc irányba eltolt másolatainak összege adja (<code>np.roll</code>); a rács széle körbeér, ezért elég nagy rácsot választunk, hogy a távolodó siklók ne érjenek vissza.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> lepes(G):</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Az Életjáték egy lépése (körbeérő szélű rácson)."""</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>    N <span class="op">=</span> <span class="bu">sum</span>(np.roll(np.roll(G, i, <span class="dv">0</span>), j, <span class="dv">1</span>)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>            <span class="cf">for</span> i <span class="kw">in</span> (<span class="op">-</span><span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">1</span>) <span class="cf">for</span> j <span class="kw">in</span> (<span class="op">-</span><span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">1</span>)</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>            <span class="cf">if</span> (i, j) <span class="op">!=</span> (<span class="dv">0</span>, <span class="dv">0</span>))</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> ((N <span class="op">==</span> <span class="dv">3</span>) <span class="op">|</span> ((G <span class="op">==</span> <span class="dv">1</span>) <span class="op">&amp;</span> (N <span class="op">==</span> <span class="dv">2</span>))).astype(np.uint8)</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="co"># Sikló: négy lépés után ugyanaz az alakzat, átlósan eltolva</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>G <span class="op">=</span> np.zeros((<span class="dv">10</span>, <span class="dv">10</span>), np.uint8)</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> r, c <span class="kw">in</span> [(<span class="dv">0</span>, <span class="dv">1</span>), (<span class="dv">1</span>, <span class="dv">2</span>), (<span class="dv">2</span>, <span class="dv">0</span>), (<span class="dv">2</span>, <span class="dv">1</span>), (<span class="dv">2</span>, <span class="dv">2</span>)]:</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>    G[r, c] <span class="op">=</span> <span class="dv">1</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>H <span class="op">=</span> G.copy()</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">4</span>):</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>    H <span class="op">=</span> lepes(H)</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"4 lépés után eltolt sikló:"</span>,</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>      np.array_equal(H, np.roll(np.roll(G, <span class="dv">1</span>, <span class="dv">0</span>), <span class="dv">1</span>, <span class="dv">1</span>)))</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a><span class="co"># R-pentominó: öt sejtből több mint ezer lépésnyi fejlődés</span></span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>n <span class="op">=</span> <span class="dv">900</span></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>G <span class="op">=</span> np.zeros((n, n), np.uint8)</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> r, c <span class="kw">in</span> [(<span class="dv">0</span>, <span class="dv">1</span>), (<span class="dv">0</span>, <span class="dv">2</span>), (<span class="dv">1</span>, <span class="dv">0</span>), (<span class="dv">1</span>, <span class="dv">1</span>), (<span class="dv">2</span>, <span class="dv">1</span>)]:</span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>    G[n <span class="op">//</span> <span class="dv">2</span> <span class="op">+</span> r, n <span class="op">//</span> <span class="dv">2</span> <span class="op">+</span> c] <span class="op">=</span> <span class="dv">1</span></span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>nepesseg <span class="op">=</span> [<span class="bu">int</span>(G.<span class="bu">sum</span>())]</span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> t <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1200</span>):</span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>    G <span class="op">=</span> lepes(G)</span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>    nepesseg.append(<span class="bu">int</span>(G.<span class="bu">sum</span>()))</span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>nep <span class="op">=</span> np.array(nepesseg)</span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>utolso <span class="op">=</span> np.nonzero(np.diff(nep))[<span class="dv">0</span>].<span class="bu">max</span>() <span class="op">+</span> <span class="dv">1</span></span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"legnagyobb népesség: </span><span class="sc">{</span>nep<span class="sc">.</span><span class="bu">max</span>()<span class="sc">}</span><span class="ss"> "</span></span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a>      <span class="ss">f"a </span><span class="sc">{</span>nep<span class="sc">.</span>argmax()<span class="sc">}</span><span class="ss">. lépésben"</span>)</span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"a népesség utoljára a </span><span class="sc">{</span>utolso<span class="sc">}</span><span class="ss">. lépésben változik; "</span></span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a>      <span class="ss">f"végső népesség: </span><span class="sc">{</span>nep[<span class="op">-</span><span class="dv">1</span>]<span class="sc">}</span><span class="ss">"</span>)</span></code></pre></div><button title="Másolás a vágólapra" class="code-copy-button"><i class="bi"></i></button></div>
+<p>A futás eredménye: a sikló négy lépés után eltolva visszatér; az R-pentominó népessége a 821. lépésben 319-cel tetőzik, utoljára az 1103. lépésben változik, a végső népesség 116.</p>
+</div></div>
+<div class="doboz doboz-pydemo"><div class="doboz-cim">Elemi sejtautomaták</div><div class="doboz-tartalom">
+<p>A szabály számának bináris jegyei adják meg a nyolc szomszédsági esethez tartozó új állapotot; az eset sorszáma a három cella bináris értéke (bal · 4 + közép · 2 + jobb).</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> elemi(szabaly, szelesseg<span class="op">=</span><span class="dv">201</span>, lepesek<span class="op">=</span><span class="dv">100</span>, veletlen<span class="op">=</span><span class="va">False</span>):</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Wolfram-féle elemi sejtautomata téridő-ábrája."""</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>    tabla <span class="op">=</span> np.array([(szabaly <span class="op">&gt;&gt;</span> k) <span class="op">&amp;</span> <span class="dv">1</span> <span class="cf">for</span> k <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">8</span>)])</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> veletlen:</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>        x <span class="op">=</span> np.random.default_rng(<span class="dv">1</span>).integers(<span class="dv">0</span>, <span class="dv">2</span>, szelesseg)</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>    <span class="cf">else</span>:</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>        x <span class="op">=</span> np.zeros(szelesseg, <span class="bu">int</span>)</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>        x[szelesseg <span class="op">//</span> <span class="dv">2</span>] <span class="op">=</span> <span class="dv">1</span>       <span class="co"># egyetlen élő sejt középen</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>    sorok <span class="op">=</span> [x]</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(lepesek <span class="op">-</span> <span class="dv">1</span>):</span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>        bal, jobb <span class="op">=</span> np.roll(x, <span class="dv">1</span>), np.roll(x, <span class="op">-</span><span class="dv">1</span>)</span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>        x <span class="op">=</span> tabla[<span class="dv">4</span> <span class="op">*</span> bal <span class="op">+</span> <span class="dv">2</span> <span class="op">*</span> x <span class="op">+</span> jobb]</span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>        sorok.append(x)</span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> np.array(sorok)</span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>fig, axs <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">4</span>, figsize<span class="op">=</span>(<span class="dv">12</span>, <span class="fl">3.2</span>))</span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> ax, (sz, vel) <span class="kw">in</span> <span class="bu">zip</span>(axs, [(<span class="dv">30</span>, <span class="va">False</span>), (<span class="dv">90</span>, <span class="va">False</span>),</span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>                               (<span class="dv">110</span>, <span class="va">True</span>), (<span class="dv">184</span>, <span class="va">True</span>)]):</span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a>    ax.imshow(elemi(sz, veletlen<span class="op">=</span>vel), cmap<span class="op">=</span><span class="st">"Blues"</span>,</span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a>              interpolation<span class="op">=</span><span class="st">"nearest"</span>)</span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a>    ax.set_title(<span class="ss">f"</span><span class="sc">{</span>sz<span class="sc">}</span><span class="ss">-es szabály"</span>)<span class="op">;</span> ax.axis(<span class="st">"off"</span>)</span>
+<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a>plt.show()</span>
+<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a><span class="co"># 90-es szabály: a (2^k - 1)-edik sorban 2^k élő sejt van</span></span>
+<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a>D <span class="op">=</span> elemi(<span class="dv">90</span>, szelesseg<span class="op">=</span><span class="dv">257</span>, lepesek<span class="op">=</span><span class="dv">129</span>)</span>
+<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>([<span class="bu">int</span>(D[<span class="dv">2</span><span class="op">**</span>k <span class="op">-</span> <span class="dv">1</span>].<span class="bu">sum</span>()) <span class="cf">for</span> k <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">8</span>)])</span></code></pre></div><button title="Másolás a vágólapra" class="code-copy-button"><i class="bi"></i></button></div>
+<p>A futás eredménye a négy téridő-ábra és a 90-es szabály sejtszámai: 1, 2, 4, 8, 16, 32, 64, 128.</p>
+</div></div>
+<div class="doboz doboz-pydemo"><div class="doboz-cim">Káoszjáték, dobozszámlálás és Mandelbrot-halmaz</div><div class="doboz-tartalom">
+<p>A dobozszámlálásnál a pontokat <span class="math inline">\(\varepsilon\)</span> oldalú négyzetekbe soroljuk, megszámoljuk a nem üres négyzeteket, és a log-log egyenes meredekségéből becsüljük a dimenziót.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Káoszjáték: véletlen lépésekből szabályos fraktál</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(<span class="dv">0</span>)</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>csucs <span class="op">=</span> np.array([[<span class="dv">0</span>, <span class="dv">0</span>], [<span class="dv">1</span>, <span class="dv">0</span>], [<span class="fl">0.5</span>, np.sqrt(<span class="dv">3</span>) <span class="op">/</span> <span class="dv">2</span>]])</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>p <span class="op">=</span> np.array([<span class="fl">0.3</span>, <span class="fl">0.3</span>])</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>pontok <span class="op">=</span> np.empty((<span class="dv">60_000</span>, <span class="dv">2</span>))</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="bu">len</span>(pontok)):</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>    p <span class="op">=</span> (p <span class="op">+</span> csucs[rng.integers(<span class="dv">3</span>)]) <span class="op">/</span> <span class="dv">2</span>   <span class="co"># félúton egy csúcshoz</span></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>    pontok[i] <span class="op">=</span> p</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a><span class="co"># Dobozszámlálás: N(eps) ~ eps^(-D)</span></span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>meretek <span class="op">=</span> np.array([<span class="dv">1</span><span class="op">/</span><span class="dv">8</span>, <span class="dv">1</span><span class="op">/</span><span class="dv">16</span>, <span class="dv">1</span><span class="op">/</span><span class="dv">32</span>, <span class="dv">1</span><span class="op">/</span><span class="dv">64</span>, <span class="dv">1</span><span class="op">/</span><span class="dv">128</span>])</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>db <span class="op">=</span> [<span class="bu">len</span>(np.unique(np.floor(pontok[<span class="dv">100</span>:] <span class="op">/</span> e), axis<span class="op">=</span><span class="dv">0</span>))</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>      <span class="cf">for</span> e <span class="kw">in</span> meretek]</span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>D <span class="op">=</span> <span class="op">-</span>np.polyfit(np.log(meretek), np.log(db), <span class="dv">1</span>)[<span class="dv">0</span>]</span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"dobozszámlálással becsült dimenzió: </span><span class="sc">{</span>D<span class="sc">:.3f}</span><span class="ss"> "</span></span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>      <span class="ss">f"(elmélet: log 3 / log 2 = </span><span class="sc">{</span>np<span class="sc">.</span>log(<span class="dv">3</span>) <span class="op">/</span> np<span class="sc">.</span>log(<span class="dv">2</span>)<span class="sc">:.3f}</span><span class="ss">)"</span>)</span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a><span class="co"># Mandelbrot-halmaz: c, amelyre z -&gt; z^2 + c korlátos marad</span></span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a>x, y <span class="op">=</span> np.meshgrid(np.linspace(<span class="op">-</span><span class="fl">2.2</span>, <span class="fl">0.8</span>, <span class="dv">600</span>),</span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a>                   np.linspace(<span class="op">-</span><span class="fl">1.3</span>, <span class="fl">1.3</span>, <span class="dv">520</span>))</span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a>c <span class="op">=</span> x <span class="op">+</span> <span class="ot">1j</span> <span class="op">*</span> y</span>
+<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a>z <span class="op">=</span> np.zeros_like(c)</span>
+<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a>lepes <span class="op">=</span> np.zeros(c.shape, <span class="bu">int</span>)</span>
+<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> k <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">80</span>):</span>
+<span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a>    belul <span class="op">=</span> np.<span class="bu">abs</span>(z) <span class="op">&lt;=</span> <span class="dv">2</span></span>
+<span id="cb3-29"><a href="#cb3-29" aria-hidden="true" tabindex="-1"></a>    z[belul] <span class="op">=</span> z[belul] <span class="op">**</span> <span class="dv">2</span> <span class="op">+</span> c[belul]</span>
+<span id="cb3-30"><a href="#cb3-30" aria-hidden="true" tabindex="-1"></a>    lepes[belul] <span class="op">+=</span> <span class="dv">1</span></span>
+<span id="cb3-31"><a href="#cb3-31" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-32"><a href="#cb3-32" aria-hidden="true" tabindex="-1"></a>fig, (a1, a2) <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="dv">10</span>, <span class="fl">4.2</span>))</span>
+<span id="cb3-33"><a href="#cb3-33" aria-hidden="true" tabindex="-1"></a>a1.scatter(<span class="op">*</span>pontok[<span class="dv">100</span>:].T, s<span class="op">=</span><span class="fl">0.1</span>, color<span class="op">=</span><span class="st">"navy"</span>)</span>
+<span id="cb3-34"><a href="#cb3-34" aria-hidden="true" tabindex="-1"></a>a1.set_aspect(<span class="st">"equal"</span>)<span class="op">;</span> a1.axis(<span class="st">"off"</span>)</span>
+<span id="cb3-35"><a href="#cb3-35" aria-hidden="true" tabindex="-1"></a>a2.imshow(lepes, cmap<span class="op">=</span><span class="st">"Blues_r"</span>, extent<span class="op">=</span>(<span class="op">-</span><span class="fl">2.2</span>, <span class="fl">0.8</span>, <span class="op">-</span><span class="fl">1.3</span>, <span class="fl">1.3</span>))</span>
+<span id="cb3-36"><a href="#cb3-36" aria-hidden="true" tabindex="-1"></a>a2.set_xlabel(<span class="st">"Re c"</span>)<span class="op">;</span> a2.set_ylabel(<span class="st">"Im c"</span>)</span>
+<span id="cb3-37"><a href="#cb3-37" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Másolás a vágólapra" class="code-copy-button"><i class="bi"></i></button></div>
+<p>A futás eredménye: a dobozszámlálással becsült dimenzió 1,610, az elméleti érték 1,585; mellette a két ábra.</p>
+</div></div>
+</section>
+<section id="sec-kapcsolati-terkep" class="level2" data-number="22.6">
+<h2 data-number="22.6" class="anchored" data-anchor-id="sec-kapcsolati-terkep"><span class="header-section-number">22.6.</span> Kapcsolati térkép és tudásáramlás</h2>
+<p>A hálózati gondolkodás a döntéshozó saját kapcsolataira is alkalmazható. A <em>The Decision Book</em> két egyszerű keretet kínál erre <span class="citation" data-cites="krogerus2011">(<a href="../irodalom.html#ref-krogerus2011" role="doc-biblioref">Krogerus és Tschäppeler 2011</a>)</span>.</p>
+<section id="sec-csaladfa" class="level3" data-number="22.6.1">
+<h3 data-number="22.6.1" class="anchored" data-anchor-id="sec-csaladfa"><span class="header-section-number">22.6.1.</span> Az ajánlások családfája</h3>
+<div class="nyitokartya" id="kartya-D07"><div class="nk-cim">Honnan jönnek az ügyfeleid?</div><div class="nk-tartalom">
+<p>Egy tanácsadó végiggondolja, hogyan találták meg őt a megbízói. Kiderül, hogy a mostani ügyfelek többsége egyetlen korábbi megbízó ajánlásával érkezett, közvetve vagy közvetlenül.</p>
+<p><strong>A lényeg:</strong> Az ajánlási kapcsolatok eredetfája megmutatja, mennyire függ a tevékenységed néhány közvetítőtől.</p>
+<p><strong>Kérdés:</strong> Ki az a közvetítő, akin a legtöbb kapcsolatod múlik?</p>
+</div><div class="nk-lab"><span class="nk-statusz">Szemléltető, kitalált helyzet</span><a class="nk-gomb" href="../../gyakorlat/alkalmazasok/h22-halozat.html#D07" target="_blank" rel="noopener">Próbáld ki</a></div></div>
+<p>A <strong>családfamodell</strong> azt javasolja, hogy rajzoljuk fel, kitől származnak az ügyfeleink, ötleteink vagy kapcsolataink, mintha egy családfát rajzolnánk <span class="citation" data-cites="krogerus2011">(<a href="../irodalom.html#ref-krogerus2011" role="doc-biblioref">Krogerus és Tschäppeler 2011</a>)</span>. A fa megmutatja a <strong>koncentrációt</strong>: ha a kapcsolatok nagy része egyetlen közvetítőtől ered, a tevékenység sérülékeny, mert ennek a közvetítőnek a kiesése sok későbbi kapcsolatot is elvág. Ez a közöttiségi központiság személyes léptékű változata.</p>
+<div class="doboz doboz-demo"><div class="doboz-cim">Próbáld ki: ajánlási eredetfa</div><div class="doboz-tartalom">
+<p>Adj hozzá ajánlási kapcsolatokat a fához, és figyeld meg, mekkora hányad múlik egyetlen közvetítőn. Az alkalmazás kiemeli a legnagyobb koncentrációt.</p>
+</div><iframe class="beagyazott-demo" src="../../gyakorlat/alkalmazasok/h22-halozat.html#D07" title="Próbáld ki: ajánlási eredetfa" loading="lazy" style="width:100%;height:780px;border:1px solid #d8dee6;border-radius:4px;background:#fff"></iframe><p class="demo-lab"><a href="../../gyakorlat/alkalmazasok/h22-halozat.html#D07" target="_blank" rel="noopener">Megnyitás külön lapon</a></p></div>
+</section>
+<section id="sec-kapcsolati-celabra" class="level3" data-number="22.6.2">
+<h3 data-number="22.6.2" class="anchored" data-anchor-id="sec-kapcsolati-celabra"><span class="header-section-number">22.6.2.</span> Kapcsolati célábra</h3>
+<div class="nyitokartya" id="kartya-D28"><div class="nk-cim">Kivel tartod a kapcsolatot, és milyen gyakran?</div><div class="nk-tartalom">
+<p>Végignézed a naptáradat: a hét nagy részében ugyanazzal a néhány emberrel egyeztetsz. Azokkal, akik új nézőpontot hoznának, fél éve nem beszéltél.</p>
+<p><strong>A lényeg:</strong> A kapcsolatok típusa és gyakorisága egy egyszerű térképen láthatóvá teszi, hol szűkül be a hálózatod.</p>
+<p><strong>Kérdés:</strong> Melyik kapcsolatodat erősítenéd, hogy új információhoz juss?</p>
+</div><div class="nk-lab"><span class="nk-statusz">Szemléltető, kitalált helyzet</span><a class="nk-gomb" href="../../gyakorlat/alkalmazasok/h22-halozat.html#D28" target="_blank" rel="noopener">Próbáld ki</a></div></div>
+<p>A <strong>kapcsolati célábra</strong> (<em>network target</em>) koncentrikus körökben helyezi el a kapcsolatainkat aszerint, milyen gyakran tartjuk velük a kapcsolatot, és kategóriákba sorolja őket (szakmai, személyes, tanácsadó) <span class="citation" data-cites="krogerus2011">(<a href="../irodalom.html#ref-krogerus2011" role="doc-biblioref">Krogerus és Tschäppeler 2011</a>)</span>. A gyenge kapcsolatok elmélete <span class="citation" data-cites="granovetter1973">(<a href="../irodalom.html#ref-granovetter1973" role="doc-biblioref">Granovetter 1973</a>)</span> szerint a külső körök kapcsolatai az új információ forrásai; ha ezek elhalványulnak, a hálózatunk beszűkül. A célábra egy reflektív eszköz, amely egy konkrét lépést javasol: melyik kapcsolatot érdemes tudatosan erősíteni.</p>
+<div class="doboz doboz-demo"><div class="doboz-cim">Próbáld ki: kapcsolati célábra</div><div class="doboz-tartalom">
+<p>Helyezd el a kapcsolataidat kategória és gyakoriság szerint. Az alkalmazás újrarajzolja a célábrát, és megmutatja, melyik kategóriában vagy körben ritkult meg a hálózatod.</p>
+</div><iframe class="beagyazott-demo" src="../../gyakorlat/alkalmazasok/h22-halozat.html#D28" title="Próbáld ki: kapcsolati célábra" loading="lazy" style="width:100%;height:780px;border:1px solid #d8dee6;border-radius:4px;background:#fff"></iframe><p class="demo-lab"><a href="../../gyakorlat/alkalmazasok/h22-halozat.html#D28" target="_blank" rel="noopener">Megnyitás külön lapon</a></p></div>
+</section>
+</section>
+<section id="sec-halozati-beavatkozas" class="level2" data-number="22.7">
+<h2 data-number="22.7" class="anchored" data-anchor-id="sec-halozati-beavatkozas"><span class="header-section-number">22.7.</span> Hálózati beavatkozás és aggregációs korlátok</h2>
+<p>A hálózati elemzés beavatkozási javaslatokhoz vezet. A CASE06-ban a koordinátor három lehetőséget mérlegel. <strong>Híd építése:</strong> egy új kapcsolat két, egymástól elkülönült csoport között (például a gazdálkodók és a civil szervezetek között) csökkenti az úthosszt, és megszünteti a hálózat egyetlen hídtól való függését. <strong>A hidak tehermentesítése:</strong> a nagy közöttiségű szereplők túlterheltek lehetnek; egy második összekötő csatorna (közös üzenőfelület) csökkenti a sérülékenységet. <strong>A helyi szabály megváltoztatása:</strong> ha a szereplők csak a közvetlen szomszédaiknak adják tovább az információt, egy egyszerű szabály („a szárazsági riasztást mindenki két, nem szomszédos szereplőnek is továbbítja”) a teljes hálózat szerkezetét megváltoztathatja anélkül, hogy új kapcsolatokat kellene létrehozni.</p>
+<p>Az aggregációnak is vannak korlátai. Egy átlagos mutató (átlagos fokszám, átlagos úthossz) elrejtheti a szerkezet fontos részleteit: két hálózatnak lehet azonos az átlagos fokszáma, mégis az egyik összefüggő, a másik két részre esik. Ugyanígy az egyéni tulajdonságok átlaga sem jelzi előre a csoport viselkedését, ahogy a <a href="21-diffuzio.html#sec-kuszobmodell" class="quarto-xref"><span>21.3</span></a>. szakasz küszöbmodellje mutatta. A döntéshez a szerkezetet magát kell megvizsgálni.</p>
+<div class="doboz doboz-kitekintes"><div class="doboz-cim">Átviteli példa: Schelling és az Életjáték külön műhelyben</div><div class="doboz-tartalom">
+<p>A Döntési műhely 22. műhelye két külön előbeállítást kínál. A Schelling-modellben az elégedettségi küszöböt és a frissítési sorrendet változtathatod, és megfigyelheted, milyen küszöbnél fordul át a rendszer gyenge keveredésből erős elkülönülésbe. Az Életjátékban néhány egyszerű kezdőalakzat sorsát követheted. Mindkét példa azt mutatja, hogy a lokális szabály és a kimenet kapcsolatát csak a szabály <em>és</em> a szerkezet együttes vizsgálatával lehet megérteni.</p>
+</div></div>
+<div class="doboz doboz-osszefoglalo"><div class="doboz-cim">Összefoglalás</div><div class="doboz-tartalom">
+<ul>
+<li>A hálózat csomópontokból és élekből áll; a fokszám a helyi kapcsolatokat, a közöttiség a közvetítő szerepet méri, és a kettő eltérhet.</li>
+<li>Néhány távoli kapcsolat egy helyi hálózatban drámaian csökkenti az átlagos úthosszt (kicsi világ); a gyenge kapcsolatok az új információ forrásai.</li>
+<li>A preferenciális kapcsolódás koncentrált fokszám-eloszlást ad; a hosszú farok a sok kis tétel együttes jelentőségére figyelmeztet, ha az elérésük olcsó.</li>
+<li>A Schelling-modell és a sejtautomaták szerint a helyi szabályokból olyan rendszerszintű minta is kialakulhat, amelyet senki sem akart; a szimuláció szemléltetés, nem empirikus bizonyítás.</li>
+<li>Az Életjáték és a 110-es elemi szabály univerzális számításra képes, ezért viselkedésük általában csak szimulációval ismerhető meg. A fraktálok önhasonlók, nem egész dimenziójúak, és rajtuk a mért mennyiség a mérés léptékétől függ.</li>
+<li>A családfa és a kapcsolati célábra a személyes hálózat koncentrációját és beszűkülését teszi láthatóvá.</li>
+<li>A hálózati beavatkozás a szerkezetre irányul: hidak építése, a hidak tehermentesítése vagy a helyi szabály megváltoztatása; az átlagos mutatók elrejthetik a szerkezet lényegét.</li>
+</ul>
+</div></div>
+<div class="doboz doboz-onell"><div class="doboz-cim">Önellenőrzés</div><div class="doboz-tartalom">
+<ol type="1">
+<li>Mi a különbség a fokszám és a közöttiségi központiság között?</li>
+<li>Miért csökkenti néhány távoli kapcsolat az átlagos úthosszt sokkal jobban, mint a csoportosulást?</li>
+<li>A hosszú farok és a Pareto-elv ugyanannak az eloszlásnak két nézőpontja. Mitől függ, melyik fontosabb egy döntésben?</li>
+<li>A Schelling-modellben mindenki csak a szomszédai harmadának hasonlóságát kívánja, a végeredmény mégis 80%. Mit tanít ez az egyéni szándékok és a rendszerszintű kimenet kapcsolatáról?</li>
+<li>Két hálózat átlagos fokszáma azonos. Következik-e ebből, hogy az információ ugyanolyan gyorsan terjed bennük?</li>
+<li>Az Életjátékban egy halott sejtnek három élő szomszédja van, egy élő sejtnek négy. Mi lesz velük a következő lépésben?</li>
+<li>Egy alakzat négy, harmadára kicsinyített másolatából áll (Koch-görbe). Mekkora a hasonlósági dimenziója?</li>
+<li>Miért nem lehet az Életjáték minden kezdőállapotáról szimuláció nélkül megmondani, hogy kihal-e?</li>
+</ol>
+<details class="megoldas"><summary>Megoldás</summary>
+<ol type="1">
+<li>A fokszám a közvetlen kapcsolatok száma; a közöttiség azt méri, a legrövidebb utak mekkora része halad át a csomóponton, vagyis a közvetítő szerepet.</li>
+<li>Mert egy távoli kapcsolat sok csomópontpár útját rövidíti le egyszerre (minden olyan párét, amely a kapcsolat két végének közelében van), a csoportosulást viszont csak a két végpont helyi szerkezetében változtatja meg.</li>
+<li>A kis tételek elérésének költségétől: ha minden tétel kezelése jelentős fix költséggel jár, a fej a fontosabb; ha a kezelés szinte ingyenes, a farok együttes értéke jelentős lehet.</li>
+<li>Hogy a rendszerszintű kimenet nem következik közvetlenül az egyéni szándékokból: enyhe egyéni preferenciák a kölcsönhatások révén erős közös mintát hozhatnak létre. A beavatkozást ezért a szerkezetre és a szabályokra kell irányítani.</li>
+<li>Nem. Az átlagos fokszám elrejti a szerkezetet: az egyik hálózat lehet összefüggő és kicsi világ jellegű, a másik két, egymástól elszigetelt részre eshet.</li>
+<li>A halott sejt életre kel (pontosan három élő szomszéd), az élő sejt meghal (négy szomszéd: túlnépesedés).</li>
+<li><span class="math inline">\(D = \log 4/\log 3 \approx 1{,}262\)</span>.</li>
+<li>Mert az Életjáték univerzális számítógép: a kihalás kérdése a megállási problémával rokon, ezért nincs olyan általános eljárás, amely minden kezdőállapotra véges idő alatt helyes választ adna.</li>
+</ol>
+</details>
+</div></div>
+<div class="doboz doboz-forras"><div class="doboz-cim">Továbbolvasás</div><div class="doboz-tartalom">
+<ul>
+<li>Newman, M. (2018): <em>Networks</em> – a hálózatelmélet átfogó tankönyve <span class="citation" data-cites="newman2018">(<a href="../irodalom.html#ref-newman2018" role="doc-biblioref">Newman 2018</a>)</span>.</li>
+<li>Watts, D. J., Strogatz, S. H. (1998) – a kicsi világ hálózatok <span class="citation" data-cites="watts1998">(<a href="../irodalom.html#ref-watts1998" role="doc-biblioref">Watts és Strogatz 1998</a>)</span>.</li>
+<li>Granovetter, M. S. (1973): The strength of weak ties <span class="citation" data-cites="granovetter1973">(<a href="../irodalom.html#ref-granovetter1973" role="doc-biblioref">Granovetter 1973</a>)</span>.</li>
+<li>Barabási, A.-L., Albert, R. (1999) – a preferenciális kapcsolódás <span class="citation" data-cites="barabasi1999">(<a href="../irodalom.html#ref-barabasi1999" role="doc-biblioref">Barabási és Albert 1999</a>)</span>.</li>
+<li>Schelling, T. C. (1971): Dynamic models of segregation <span class="citation" data-cites="schelling1971">(<a href="../irodalom.html#ref-schelling1971" role="doc-biblioref">Schelling 1971</a>)</span>.</li>
+<li>Gardner, M. (1970); Berlekamp, E. R., Conway, J. H., Guy, R. K. (1982) – az Életjáték és univerzalitása <span class="citation" data-cites="gardner1970 berlekamp1982">(<a href="../irodalom.html#ref-gardner1970" role="doc-biblioref">Gardner 1970</a>; <a href="../irodalom.html#ref-berlekamp1982" role="doc-biblioref">Berlekamp és mtsai. 1982</a>)</span>.</li>
+<li>Wolfram, S. (1984; 2002); Cook, M. (2004) – az elemi sejtautomaták osztályai és a 110-es szabály univerzalitása <span class="citation" data-cites="wolfram1984 wolfram2002 cook2004">(<a href="../irodalom.html#ref-wolfram1984" role="doc-biblioref">Wolfram 1984</a>, <a href="../irodalom.html#ref-wolfram2002" role="doc-biblioref">2002</a>; <a href="../irodalom.html#ref-cook2004" role="doc-biblioref">Cook 2004</a>)</span>.</li>
+<li>Mandelbrot, B. B. (1982): <em>The Fractal Geometry of Nature</em>; Barnsley, M. (1988): <em>Fractals Everywhere</em> – fraktálok és fraktáldimenzió <span class="citation" data-cites="mandelbrot1982 barnsley1988">(<a href="../irodalom.html#ref-mandelbrot1982" role="doc-biblioref">Mandelbrot 1982</a>; <a href="../irodalom.html#ref-barnsley1988" role="doc-biblioref">Barnsley 1988</a>)</span>.</li>
+</ul>
+</div></div>
+<div class="doboz doboz-labor"><div class="doboz-cim">Gyakorlat</div><div class="doboz-tartalom">
+<p>A Döntési műhely 22. műhelyében a hálózati alkalmazással (H22) a központisági mértékeket, a kicsi világot, a hosszú farkat, a Schelling-modellt, az Életjátékot, az elemi sejtautomatákat és a fraktálokat próbálhatod ki, és egy új kapcsolatot javasolhatsz a CASE06 hálózatába. Az N22 notebook a hálózatot a szomszédsági táblából építi fel, és dokumentálja a frissítés sorrendjét és a peremfeltételt.</p>
+</div></div>
+
+
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-anderson2006" class="csl-entry" role="listitem">
+Anderson, Chris. 2006. <em>The Long Tail: Why the Future of Business Is Selling Less of More</em>. Hyperion.
+</div>
+<div id="ref-barabasi1999" class="csl-entry" role="listitem">
+Barabási, Albert-László, és Réka Albert. 1999. <span>„Emergence of Scaling in Random Networks”</span>. <em>Science</em> 286 (5439): 509–12. <a href="https://doi.org/10.1126/science.286.5439.509">https://doi.org/10.1126/science.286.5439.509</a>.
+</div>
+<div id="ref-barnsley1988" class="csl-entry" role="listitem">
+Barnsley, Michael F. 1988. <em>Fractals Everywhere</em>. Academic Press.
+</div>
+<div id="ref-berlekamp1982" class="csl-entry" role="listitem">
+Berlekamp, Elwyn R., John H. Conway, és Richard K. Guy. 1982. <em>Winning Ways for Your Mathematical Plays</em>. Köt. 2. Academic Press.
+</div>
+<div id="ref-brynjolfsson2003" class="csl-entry" role="listitem">
+Brynjolfsson, Erik, Yu Jeffrey Hu, és Michael D. Smith. 2003. <span>„Consumer Surplus in the Digital Economy: Estimating the Value of Increased Product Variety at Online Booksellers”</span>. <em>Management Science</em> 49 (11): 1580–96. <a href="https://doi.org/10.1287/mnsc.49.11.1580.20580">https://doi.org/10.1287/mnsc.49.11.1580.20580</a>.
+</div>
+<div id="ref-cook2004" class="csl-entry" role="listitem">
+Cook, Matthew. 2004. <span>„Universality in Elementary Cellular Automata”</span>. <em>Complex Systems</em> 15 (1): 1–40.
+</div>
+<div id="ref-gardner1970" class="csl-entry" role="listitem">
+Gardner, Martin. 1970. <span>„Mathematical Games: The Fantastic Combinations of John Conway’s New Solitaire Game <span>»Life«</span>”</span>. <em>Scientific American</em> 223 (4): 120–23.
+</div>
+<div id="ref-granovetter1973" class="csl-entry" role="listitem">
+Granovetter, Mark S. 1973. <span>„The Strength of Weak Ties”</span>. <em>American Journal of Sociology</em> 78 (6): 1360–80. <a href="https://doi.org/10.1086/225469">https://doi.org/10.1086/225469</a>.
+</div>
+<div id="ref-krogerus2011" class="csl-entry" role="listitem">
+Krogerus, Mikael, és Roman Tschäppeler. 2011. <em>The Decision Book: Fifty Models for Strategic Thinking</em>. Fordította Jenny Piening. Profile Books.
+</div>
+<div id="ref-mandelbrot1967" class="csl-entry" role="listitem">
+Mandelbrot, Benoit B. 1967. <span>„How Long Is the Coast of Britain? Statistical Self-Similarity and Fractional Dimension”</span>. <em>Science</em> 156 (3775): 636–38. <a href="https://doi.org/10.1126/science.156.3775.636">https://doi.org/10.1126/science.156.3775.636</a>.
+</div>
+<div id="ref-mandelbrot1982" class="csl-entry" role="listitem">
+Mandelbrot, Benoit B. 1982. <em>The Fractal Geometry of Nature</em>. W. H. Freeman.
+</div>
+<div id="ref-milgram1967" class="csl-entry" role="listitem">
+Milgram, Stanley. 1967. <span>„The Small World Problem”</span>. <em>Psychology Today</em> 1 (1): 61–67.
+</div>
+<div id="ref-nagel1992" class="csl-entry" role="listitem">
+Nagel, Kai, és Michael Schreckenberg. 1992. <span>„A Cellular Automaton Model for Freeway Traffic”</span>. <em>Journal de Physique I</em> 2 (12): 2221–29. <a href="https://doi.org/10.1051/jp1:1992277">https://doi.org/10.1051/jp1:1992277</a>.
+</div>
+<div id="ref-vonneumann1966" class="csl-entry" role="listitem">
+Neumann, John von. 1966. <em>Theory of Self-Reproducing Automata</em>. Szerkesztette Arthur W. Burks. University of Illinois Press.
+</div>
+<div id="ref-newman2018" class="csl-entry" role="listitem">
+Newman, Mark. 2018. <em>Networks</em>. 2. kiad. Oxford University Press.
+</div>
+<div id="ref-page2018" class="csl-entry" role="listitem">
+Page, Scott E. 2018. <em>The Model Thinker: What You Need to Know to Make Data Work for You</em>. Basic Books.
+</div>
+<div id="ref-schelling1971" class="csl-entry" role="listitem">
+Schelling, Thomas C. 1971. <span>„Dynamic Models of Segregation”</span>. <em>The Journal of Mathematical Sociology</em> 1 (2): 143–86. <a href="https://doi.org/10.1080/0022250X.1971.9989794">https://doi.org/10.1080/0022250X.1971.9989794</a>.
+</div>
+<div id="ref-travers1969" class="csl-entry" role="listitem">
+Travers, Jeffrey, és Stanley Milgram. 1969. <span>„An Experimental Study of the Small World Problem”</span>. <em>Sociometry</em> 32 (4): 425–43. <a href="https://doi.org/10.2307/2786545">https://doi.org/10.2307/2786545</a>.
+</div>
+<div id="ref-watts1998" class="csl-entry" role="listitem">
+Watts, Duncan J., és Steven H. Strogatz. 1998. <span>„Collective Dynamics of <span>»Small-World«</span> Networks”</span>. <em>Nature</em> 393 (6684): 440–42. <a href="https://doi.org/10.1038/30918">https://doi.org/10.1038/30918</a>.
+</div>
+<div id="ref-wolfram1984" class="csl-entry" role="listitem">
+Wolfram, Stephen. 1984. <span>„Universality and Complexity in Cellular Automata”</span>. <em>Physica D</em> 10 (1–2): 1–35. <a href="https://doi.org/10.1016/0167-2789(84)90245-8">https://doi.org/10.1016/0167-2789(84)90245-8</a>.
+</div>
+<div id="ref-wolfram2002" class="csl-entry" role="listitem">
+Wolfram, Stephen. 2002. <em>A New Kind of Science</em>. Wolfram Media.
+</div>
+</div>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Kimásolva!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Kimásolva!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/complexsystemsintelligence\.github\.io\/modellalapu-donteshozas\/kezikonyv\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../fejezetek/21-diffuzio.html" class="pagination-link" aria-label="Fordulópontok, diffúzió és útfüggőség">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">21.</span>&nbsp; <span class="chapter-title">Fordulópontok, diffúzió és útfüggőség</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../fejezetek/23-strategiai-kolcsonhatas.html" class="pagination-link" aria-label="Stratégiai kölcsönhatások">
+        <span class="nav-page-text"><span class="chapter-number">23.</span>&nbsp; <span class="chapter-title">Stratégiai kölcsönhatások</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>© 2026 Abonyi János · Pannon Egyetem · CC BY-NC-SA 4.0</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/ComplexSystemsIntelligence/modellalapu-donteshozas/edit/main/kezikonyv/fejezetek/22-halozatok.qmd" class="toc-action"><i class="bi bi-github"></i>Oldal szerkesztése</a></li><li><a href="https://github.com/ComplexSystemsIntelligence/modellalapu-donteshozas/issues/new" class="toc-action"><i class="bi empty"></i>Hiba vagy javaslat bejelentése</a></li><li><a href="https://github.com/ComplexSystemsIntelligence/modellalapu-donteshozas/blob/main/kezikonyv/fejezetek/22-halozatok.qmd" class="toc-action"><i class="bi empty"></i>Forrás megtekintése</a></li></ul></div></div>
+    <div class="nav-footer-right">
+<p><a href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/">Döntési műhely</a> · <a href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/kartyak.html" target="_blank" rel="noopener">Kártyalapozó</a></p>
+</div>
+  </div>
+</footer>
+
+
+
+
+<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

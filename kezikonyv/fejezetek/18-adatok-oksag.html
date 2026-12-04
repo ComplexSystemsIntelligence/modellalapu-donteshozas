@@ -1,0 +1,1277 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="hu" xml:lang="hu"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="Nyílt hozzáférésű tankönyv arról, hogyan válasszunk és használjunk modelleket egy döntési helyzetben: a probléma megfogalmazásától a többkritériumos értékelésen, a bizonytalanság, a dinamika és a stratégiai kölcsönhatás modellezésén át az ellenőrizhető, felülvizsgálható döntési javaslatig.">
+
+<title>18&nbsp; Adatok, előrejelzés, okság és modellvalidálás – Modellalapú döntéshozatal</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../fejezetek/19-idobeli-kovetkezmenyek.html" rel="next">
+<link href="../fejezetek/17-mely-bizonytalansag.html" rel="prev">
+<link href="../assets/logo/pe-favicon.png" rel="icon" type="image/png">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-18038207a4bfd50187eff2b2f0526436.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-2f20d450b8e303f17f50077d50f84fd3.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Nincs találat",
+    "search-matching-documents-text": "találat",
+    "search-copy-link-title": "Keresési hivatkozás másolása",
+    "search-hide-matches-text": "További találatok elrejtése",
+    "search-more-match-text": "további találat ebben a fejezetben",
+    "search-more-matches-text": "további találat ebben a fejezetben",
+    "search-clear-button-title": "Törlés",
+    "search-text-placeholder": "Keresés a könyvben",
+    "search-detached-cancel-button-title": "Mégse",
+    "search-submit-button-title": "Keresés",
+    "search-label": "Keresés"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<meta property="og:title" content="18&nbsp; Adatok, előrejelzés, okság és modellvalidálás – Modellalapú döntéshozatal">
+<meta property="og:description" content="Nyílt hozzáférésű tankönyv arról, hogyan válasszunk és használjunk modelleket egy döntési helyzetben: a probléma megfogalmazásától a többkritériumos értékelésen, a bizonytalanság, a dinamika és a stratégiai kölcsönhatás modellezésén át az ellenőrizhető, felülvizsgálható döntési javaslatig.">
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/kezikonyv/abrak/gen/terkep-18.svg">
+<meta property="og:site_name" content="Modellalapú döntéshozatal">
+</head>
+
+<body class="nav-sidebar docked nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/">
+    <span class="navbar-title">Modellalapú döntéshozatal</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Navigáció ki/be" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link active" href="../index.html" aria-current="page"> 
+<span class="menu-text">Tankönyv</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/"> 
+<span class="menu-text">Döntési műhely</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="https://complexsystemsintelligence.github.io/#textbooks"> 
+<span class="menu-text">Összes tankönyv</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+    <a href="https://github.com/ComplexSystemsIntelligence/modellalapu-donteshozas/tree/main/kezikonyv/" title="Forráskód" class="quarto-navigation-tool px-1" aria-label="Forráskód"><i class="bi bi-github"></i></a>
+    <div class="dropdown">
+      <a href="" title="Letöltés" id="quarto-navigation-tool-dropdown-0" class="quarto-navigation-tool dropdown-toggle px-1" data-bs-toggle="dropdown" aria-expanded="false" role="link" aria-label="Letöltés"><i class="bi bi-download"></i></a>
+      <ul class="dropdown-menu" aria-labelledby="quarto-navigation-tool-dropdown-0">
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="../modellalapu-donteshozas.pdf">
+              <i class="bi bi-file-pdf pe-1"></i>
+            Letöltés PDF
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="../modellalapu-donteshozas.epub">
+              <i class="bi bi-journal pe-1"></i>
+            Letöltés ePub
+            </a>
+          </li>
+      </ul>
+    </div>
+</div>
+            <div id="quarto-search" class="" title="Keresés"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Oldalsáv ki/be" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../fejezetek/18-adatok-oksag.html">V. rész – Adatok, idő és összetett rendszerek</a></li><li class="breadcrumb-item"><a href="../fejezetek/18-adatok-oksag.html"><span class="chapter-number">18.</span>&nbsp; <span class="chapter-title">Adatok, előrejelzés, okság és modellvalidálás</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Section">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/" class="sidebar-logo-link">
+      <img src="../assets/logo/pe-cimer-nevjel-fekvo-kek.svg" alt="Pannon Egyetem" class="sidebar-logo light-content py-0 d-lg-inline d-none">
+      <img src="../assets/logo/pe-cimer-nevjel-fekvo-kek.svg" alt="Pannon Egyetem" class="sidebar-logo dark-content py-0 d-lg-inline d-none">
+      </a>
+      </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Előszó</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">I. rész – A döntési helyzet megértése</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/01-modellek.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1.</span>&nbsp; <span class="chapter-title">Miért és hogyan gondolkodunk modellekkel?</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/02-problema.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2.</span>&nbsp; <span class="chapter-title">A döntési probléma megfogalmazása</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/03-itelet.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3.</span>&nbsp; <span class="chapter-title">Emberi ítélet, önismeret és döntési torzítások</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/04-alternativak.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4.</span>&nbsp; <span class="chapter-title">Alternatívák előállítása és kreatív problémamegoldás</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">II. rész – Személyes és stratégiai áttekintés</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/05-prioritasok.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5.</span>&nbsp; <span class="chapter-title">Személyes célok, figyelem és prioritások</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/06-strategia.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6.</span>&nbsp; <span class="chapter-title">Stratégiai helyzetkép és portfóliógondolkodás</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">III. rész – Többkritériumos döntéstámogatás</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/07-kriteriumok.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7.</span>&nbsp; <span class="chapter-title">Kritériumok, mérési skálák és kizáró feltételek</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/08-ertekfuggvenyek.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8.</span>&nbsp; <span class="chapter-title">Értékfüggvények, súlyok és additív értékelés</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/09-ahp.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9.</span>&nbsp; <span class="chapter-title">AHP: páronkénti összehasonlítás</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/10-topsis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10.</span>&nbsp; <span class="chapter-title">TOPSIS és az ideális megoldás közelsége</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/11-outranking.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11.</span>&nbsp; <span class="chapter-title">Outranking: PROMETHEE és ELECTRE</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/12-csoport-robusztussag.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12.</span>&nbsp; <span class="chapter-title">Csoportos döntés, érzékenység és robusztusság</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/13-portfolio.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13.</span>&nbsp; <span class="chapter-title">Erőforrás-elosztás és többcélú optimalizálás</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">IV. rész – Bizonytalanság és információ</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/14-dontesi-fak.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14.</span>&nbsp; <span class="chapter-title">Döntési fák, valószínűség és hasznosság</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/15-bayes-informacio.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15.</span>&nbsp; <span class="chapter-title">Bayes-frissítés és az információ értéke</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/16-monte-carlo.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16.</span>&nbsp; <span class="chapter-title">Monte Carlo-szimuláció és bizonytalan következmények</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/17-mely-bizonytalansag.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17.</span>&nbsp; <span class="chapter-title">Mély bizonytalanság, ritka esemény és robusztus döntés</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">V. rész – Adatok, idő és összetett rendszerek</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/18-adatok-oksag.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">18.</span>&nbsp; <span class="chapter-title">Adatok, előrejelzés, okság és modellvalidálás</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/19-idobeli-kovetkezmenyek.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19.</span>&nbsp; <span class="chapter-title">Időbeli következmények: készletek, növekedés és stabilitás</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/20-allapotvaltasok.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20.</span>&nbsp; <span class="chapter-title">Állapotváltások és szekvenciális döntések</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/21-diffuzio.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21.</span>&nbsp; <span class="chapter-title">Fordulópontok, diffúzió és útfüggőség</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/22-halozatok.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22.</span>&nbsp; <span class="chapter-title">Hálózatok, aggregáció és emergens következmények</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">VI. rész – Más szereplők, együttműködés és tanulás</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/23-strategiai-kolcsonhatas.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23.</span>&nbsp; <span class="chapter-title">Stratégiai kölcsönhatások</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/24-egyuttmukodes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24.</span>&nbsp; <span class="chapter-title">Együttműködés, közös erőforrás és mechanizmustervezés</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/25-tanulas.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25.</span>&nbsp; <span class="chapter-title">Tanulás, közös előrejelzés és többmodellű gondolkodás</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/26-csapat.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26.</span>&nbsp; <span class="chapter-title">Csapat, motiváció, konfliktus és vezetői döntés</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-7-label">VII. rész – MI-támogatás és integrált döntési gyakorlat</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/27-mi-tamogatas.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">27.</span>&nbsp; <span class="chapter-title">MI-támogatás a döntési folyamatban</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/28-integralt-muhely.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">28.</span>&nbsp; <span class="chapter-title">Integrált döntési műhely és saját projekt</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../irodalom.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Irodalom</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" aria-controls="quarto-sidebar-section-8" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-8-label">Függelékek</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-8" aria-labelledby="quarto-sidebar-section-8-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fuggelek/a-matematika.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A.</span>&nbsp; <span class="chapter-title">Matematikai alapok</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fuggelek/b-python.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B.</span>&nbsp; <span class="chapter-title">Rövid Python-útmutató</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fuggelek/c-eszkozok.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">C.</span>&nbsp; <span class="chapter-title">Digitális eszközök: alkalmazások, munkafüzetek és notebookok</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fuggelek/d-esetek.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">D.</span>&nbsp; <span class="chapter-title">A könyv esetei és adatai</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fuggelek/e-modelltar.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">E.</span>&nbsp; <span class="chapter-title">Modelltár</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fuggelek/f-fogalomtar.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">F.</span>&nbsp; <span class="chapter-title">Fogalomtár</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Ezen az oldalon</h2>
+   
+  <ul>
+  <li><a href="#sec-adatminoseg" id="toc-sec-adatminoseg" class="nav-link active" data-scroll-target="#sec-adatminoseg"><span class="header-section-number">18.1.</span> Adatminőség, reprezentativitás és mérési hiba</a></li>
+  <li><a href="#sec-regresszio" id="toc-sec-regresszio" class="nav-link" data-scroll-target="#sec-regresszio"><span class="header-section-number">18.2.</span> Kategóriamodellek, lineáris regresszió és nemlinearitás</a></li>
+  <li><a href="#sec-idorendi-felosztas" id="toc-sec-idorendi-felosztas" class="nav-link" data-scroll-target="#sec-idorendi-felosztas"><span class="header-section-number">18.3.</span> Tanuló- és tesztadat, időbeli felosztás</a></li>
+  <li><a href="#sec-hibamertek" id="toc-sec-hibamertek" class="nav-link" data-scroll-target="#sec-hibamertek"><span class="header-section-number">18.4.</span> Hibamérték és bizonytalansági tartomány</a></li>
+  <li><a href="#sec-oksag" id="toc-sec-oksag" class="nav-link" data-scroll-target="#sec-oksag"><span class="header-section-number">18.5.</span> Korreláció, oksági ábra és beavatkozás</a>
+  <ul class="collapse">
+  <li><a href="#sec-fekete-doboz" id="toc-sec-fekete-doboz" class="nav-link" data-scroll-target="#sec-fekete-doboz"><span class="header-section-number">18.5.1.</span> Fekete doboz modellek</a></li>
+  </ul></li>
+  <li><a href="#sec-monitorozas" id="toc-sec-monitorozas" class="nav-link" data-scroll-target="#sec-monitorozas"><span class="header-section-number">18.6.</span> Visszacsatolás, adateltolódás és monitorozás</a></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/ComplexSystemsIntelligence/modellalapu-donteshozas/edit/main/kezikonyv/fejezetek/18-adatok-oksag.qmd" class="toc-action"><i class="bi bi-github"></i>Oldal szerkesztése</a></li><li><a href="https://github.com/ComplexSystemsIntelligence/modellalapu-donteshozas/issues/new" class="toc-action"><i class="bi empty"></i>Hiba vagy javaslat bejelentése</a></li><li><a href="https://github.com/ComplexSystemsIntelligence/modellalapu-donteshozas/blob/main/kezikonyv/fejezetek/18-adatok-oksag.qmd" class="toc-action"><i class="bi empty"></i>Forrás megtekintése</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../fejezetek/18-adatok-oksag.html">V. rész – Adatok, idő és összetett rendszerek</a></li><li class="breadcrumb-item"><a href="../fejezetek/18-adatok-oksag.html"><span class="chapter-number">18.</span>&nbsp; <span class="chapter-title">Adatok, előrejelzés, okság és modellvalidálás</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-adatok-oksag" class="quarto-section-identifier"><span class="chapter-number">18.</span>&nbsp; <span class="chapter-title">Adatok, előrejelzés, okság és modellvalidálás</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><img src="../abrak/gen/terkep-18.svg" class="img-fluid" style="width:100.0%"></p>
+<div class="nyitokartya" id="kartya-F18"><div class="nk-cim">A több munkatárs okozza a hosszabb sort?</div><div class="nk-tartalom">
+<p>Áron, az ügyfélszolgálat új vezetője, végignézi a tavalyi adatokat, és meglepődik: a zsúfolt napokon több ügyintéző dolgozott, a várakozás mégis hosszabb volt. Elsőre azt gondolja, hogy a több ember csak útban van egymásnak. Aztán eszébe jut, hogy a beosztást éppen a várható forgalom alapján készítették.</p>
+<p><strong>A lényeg:</strong> Az együttjárás mögött közös ok is állhat, amely a beavatkozás hatását egészen másként alakítja.</p>
+<p><strong>Kérdés:</strong> Mi történne, ha ugyanannyi ügyfél mellé érkezne egy új munkatárs?</p>
+</div><div class="nk-lab"><span class="nk-statusz">Szemléltető, kitalált helyzet</span><a class="nk-gomb" href="../../gyakorlat/alkalmazasok/h18-elorejelzes.html#K15" target="_blank" rel="noopener">Próbáld ki</a></div></div>
+<p>A könyv ötödik része azt vizsgálja, hogyan viselkedik a rendszer, amelybe a döntéssel beavatkozunk. Ehhez gyakran adatokra támaszkodunk: a múltbeli kereslet, a várakozási idők, a költségek alapján becsüljük a jövőt, és következtetünk a beavatkozások hatására. Ez a fejezet két, gyakran összekevert kérdést választ szét. Az <strong>előrejelzés</strong> azt kérdezi, mi fog történni, ha minden úgy megy tovább, mint eddig. Az <strong>oksági</strong> kérdés azt, mi történne, ha <em>beavatkoznánk</em>. Egy modell lehet kiváló az elsőben és teljesen félrevezető a másodikban <span class="citation" data-cites="shmueli2010">(<a href="../irodalom.html#ref-shmueli2010" role="doc-biblioref">Shmueli 2010</a>)</span>.</p>
+<div class="doboz doboz-cel"><div class="doboz-cim">Tanulási eredmények</div><div class="doboz-tartalom">
+<p>A fejezet végére képes leszel</p>
+<ul>
+<li>értékelni az adatok minőségét, reprezentativitását és mérési hibáját;</li>
+<li>elkülöníteni a becslési és a beavatkozási kérdést;</li>
+<li>egyszerű alapmodellt (átlagmodell, szezonális naiv) választani, és ahhoz mérni egy összetettebb modellt;</li>
+<li>időrendi tanuló–teszt felosztással, adatszivárgás nélkül összevetni a modellek teszthibáját;</li>
+<li>oksági ábrán felismerni a közös okot, és megmagyarázni, miért nem igazolja a korreláció az oksági értelmezést;</li>
+<li>megnevezni a visszacsatolás, az adateltolódás és a monitorozás szerepét.</li>
+</ul>
+</div></div>
+<p>A fejezet az adatminőséggel kezd, majd a kategóriamodellek és a regresszió alapjait foglalja össze. A harmadik szakasz az időrendi tanuló–teszt felosztást, a negyedik a hibamértékeket mutatja be a CASE04-en. Az ötödik szakasz az oksági kérdéssel és a fekete doboz modellek korlátaival foglalkozik, a hatodik a modellek követésével.</p>
+<section id="sec-adatminoseg" class="level2" data-number="18.1">
+<h2 data-number="18.1" class="anchored" data-anchor-id="sec-adatminoseg"><span class="header-section-number">18.1.</span> Adatminőség, reprezentativitás és mérési hiba</h2>
+<p>Egy adatmodell nem lehet jobb az adatainál. Mielőtt bármilyen modellt illesztenénk, három kérdést kell feltenni. <strong>Mit mér pontosan az adat?</strong> A „várakozási idő” lehet az érkezéstől a kiszolgálás kezdetéig vagy a végéig eltelt idő; a „kereslet” lehet a beérkezett vagy a kiszolgált megkeresések száma, és a kettő eltér, ha a túlterhelt napokon sokan feladják. <strong>Reprezentatív-e az adat a döntési helyzetre?</strong> Egy járvány idején gyűjtött ügyfélszolgálati adat nem feltétlenül írja le a mostani keresletet. <strong>Mekkora a mérési hiba, és van-e szisztematikus torzítás?</strong> A kézzel rögzített időadatok kerekítettek; a hiányzó napok nem véletlenszerűek, ha éppen a legforgalmasabb napokon nem volt idő rögzíteni.</p>
+<p>A <a href="07-kriteriumok.html#sec-ertekelesi-tablazat" class="quarto-xref"><span>7.5</span></a>. szakaszban a hiányzó adatot külön státuszként kezeltük; az adatmodelleknél ugyanez érvényes. A könyv minden adatkészletnél jelöli, hogy mért, becsült, szakértői vagy szintetikus adatról van-e szó, és mikor rögzítették.</p>
+</section>
+<section id="sec-regresszio" class="level2" data-number="18.2">
+<h2 data-number="18.2" class="anchored" data-anchor-id="sec-regresszio"><span class="header-section-number">18.2.</span> Kategóriamodellek, lineáris regresszió és nemlinearitás</h2>
+<p>A legegyszerűbb előrejelző modellek <strong>kategóriamodellek</strong>: az adatokat csoportokra osztjuk (például a hét napjai szerint), és minden csoportra a csoport átlagát jósoljuk. Page ezt a „kategóriákkal való gondolkodás” modelljének nevezi: a kategória jó, ha a csoportokon belüli szóródás kicsi a csoportok közöttihez képest <span class="citation" data-cites="page2018">(<a href="../irodalom.html#ref-page2018" role="doc-biblioref">Page 2018</a>)</span>. A <strong>lineáris regresszió</strong> a célváltozót (a keresletet) magyarázó változók (a hét napja, a trend) lineáris kombinációjaként írja le, és az együtthatókat a legkisebb négyzetek módszerével becsüli <span class="citation" data-cites="hastie2009">(<a href="../irodalom.html#ref-hastie2009" role="doc-biblioref">Hastie és mtsai. 2009</a>)</span>. A regresszió a kategóriamodellt is tartalmazza: a hét napjait ún. dummy változókkal építjük be.</p>
+<p>A valódi összefüggések gyakran nemlineárisak: a várakozási idő a kihasználtság növekedésével egyre meredekebben nő (<a href="19-idobeli-kovetkezmenyek.html" class="quarto-xref"><span>19</span></a>. fejezet). A nemlinearitást transzformált változókkal vagy rugalmasabb modellekkel lehet kezelni, de minden további rugalmasság a <strong>túlillesztés</strong> veszélyével jár: a modell a tanulóadat zaját is megtanulja, és új adatokon rosszabbul teljesít. Ezért kell a modelleket a tanulóadattól független adatokon ellenőrizni.</p>
+</section>
+<section id="sec-idorendi-felosztas" class="level2" data-number="18.3">
+<h2 data-number="18.3" class="anchored" data-anchor-id="sec-idorendi-felosztas"><span class="header-section-number">18.3.</span> Tanuló- és tesztadat, időbeli felosztás</h2>
+<div class="nyitokartya" id="kartya-K15"><div class="nk-cim">Jó a modell, vagy csak emlékszik?</div><div class="nk-tartalom">
+<p>Egy előrejelző modell szinte tökéletesen illeszkedik a múltbeli adatokra. Az első valódi hónapban mégis sokat téved, mert a teszteléshez a jövőbeli adatokat is felhasználták az illesztésben.</p>
+<p><strong>A lényeg:</strong> Egy előrejelző modellt olyan adatokon kell ellenőrizni, amelyeket az illesztésnél nem használtunk, idősorban időrendben elkülönítve.</p>
+<p><strong>Kérdés:</strong> Hol húznád meg a határt a tanuló- és a tesztadat között egy kétéves idősorban?</p>
+</div><div class="nk-lab"><span class="nk-statusz">Szemléltető, kitalált helyzet</span><a class="nk-gomb" href="../../gyakorlat/alkalmazasok/h18-elorejelzes.html#K15" target="_blank" rel="noopener">Próbáld ki</a></div></div>
+<p>Egy előrejelző modell minőségét a korábban nem látott adatokon elért hibája méri. Ehhez az adatokat <strong>tanuló-</strong> és <strong>tesztadatra</strong> bontjuk: a modellt csak a tanulóadaton illesztjük, a tesztadaton csak értékeljük. Idősoroknál a felosztásnak <strong>időrendinek</strong> kell lennie: a tanulóadat a múlt, a tesztadat a jövő. Véletlenszerű felosztásnál a modell a jövőbeli adatokból is tanulna, ami a valóságban nem lehetséges <span class="citation" data-cites="hyndman2021">(<a href="../irodalom.html#ref-hyndman2021" role="doc-biblioref">Hyndman és Athanasopoulos 2021</a>)</span>.</p>
+<div class="doboz doboz-eset4"><div class="doboz-cim">CASE04 – A napi igény előrejelzése</div><div class="doboz-tartalom">
+<p>Egy hallgatói szolgáltatási iroda két év napi megkeresési adatát vizsgálja. Az igényben erős heti mintázat van (hétfőn a legtöbb, szombaton kevés, vasárnap zárva), és enyhe, évi mintegy 10%-os növekedés. Az első 18 hónap (469 nyitvatartási nap) a tanulóadat, az utolsó hat hónap (157 nap) a tesztadat (<a href="#fig-felosztas" class="quarto-xref"><span>18.1</span></a>. ábra). Az adatok szintetikusak.</p>
+</div></div>
+<div id="fig-felosztas" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-felosztas-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/f18-felosztas.svg" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-felosztas-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<span class="abraszam">18.1. ábra.</span> A CASE04 napi igényének heti átlaga két évre, az időrendi tanuló–teszt felosztással. A modelleket csak a zöld szakaszon illesztjük, és a narancs szakaszon értékeljük.
+</figcaption>
+</figure>
+</div>
+<p>Három modellt vetünk össze. Az <strong>átlagmodell</strong> minden napra a tanulóadat átlagát jósolja. A <strong>szezonális naiv</strong> modell az egy héttel korábbi, azonos napi értéket. A <strong>regresszió</strong> a hét napjait és egy lineáris trendet használ. Az első kettő <strong>alapmodell</strong> (<em>baseline</em>): minden összetettebb modellnek meg kell vernie őket, különben nincs értelme.</p>
+</section>
+<section id="sec-hibamertek" class="level2" data-number="18.4">
+<h2 data-number="18.4" class="anchored" data-anchor-id="sec-hibamertek"><span class="header-section-number">18.4.</span> Hibamérték és bizonytalansági tartomány</h2>
+<p>Két gyakori hibamértéket használunk. Az <strong>átlagos abszolút hiba</strong> <span class="math inline">\(\text{MAE} = \frac1n\sum|y_i - \hat y_i|\)</span> a hibák átlagos nagysága, az eredeti mértékegységben. A <strong>négyzetes középhiba</strong> <span class="math inline">\(\text{RMSE} = \sqrt{\frac1n\sum(y_i - \hat y_i)^2}\)</span> a nagy hibákat erősebben bünteti.</p>
+<div id="tbl-elorejelzes" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-elorejelzes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<span class="abraszam">18.1. táblázat.</span> A CASE04 modelljeinek teszthibája (157 nap)
+</figcaption>
+<div aria-describedby="tbl-elorejelzes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Modell</th>
+<th style="text-align: right;">MAE (megkeresés/nap)</th>
+<th style="text-align: right;">RMSE</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">átlagmodell</td>
+<td style="text-align: right;">124,0</td>
+<td style="text-align: right;">146,1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">szezonális naiv</td>
+<td style="text-align: right;">27,3</td>
+<td style="text-align: right;">33,9</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">regresszió (hét napjai + trend)</td>
+<td style="text-align: right;"><strong>23,5</strong></td>
+<td style="text-align: right;"><strong>28,2</strong></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">regresszió adatszivárgással (hibás)</td>
+<td style="text-align: right;">22,0</td>
+<td style="text-align: right;">26,3</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>Az átlagmodell nagyon gyenge, mert figyelmen kívül hagyja a heti mintázatot. A szezonális naiv modell már jó: egyszerűen a múlt heti értéket ismétli. A regresszió valamivel jobb nála, mert a véletlen ingadozást kiátlagolja, és a trendet is követi. A különbség a szezonális naiv modellhez képest mintegy 14% (MAE), ami egy kapacitástervben érezhető, de nem drámai javulás.</p>
+<p>A táblázat utolsó sora figyelmeztetés. Ha a regressziót a <em>teljes</em> adaton illesztjük, és csak utána értékeljük a teszten, a hiba kisebbnek látszik (22,0). Ez <strong>adatszivárgás</strong> (<em>leakage</em>): a tesztadat információja bekerült a modellbe, ezért a teszthiba túl optimista képet ad <span class="citation" data-cites="kaufman2012">(<a href="../irodalom.html#ref-kaufman2012" role="doc-biblioref">Kaufman és mtsai. 2012</a>)</span>. A valóságban a jövőbeli adatok nem állnak rendelkezésre, így a jövőbeli hiba a 23,5-höz lesz közelebb. A szivárgás finomabb formái is gyakoriak, például ha a normalizálás paramétereit a teljes adatból számoljuk.</p>
+<p>Egy előrejelzés soha nem egyetlen szám. A tesztmaradékokból egy <strong>bizonytalansági tartomány</strong> is becsülhető: ha a hibák nagyjából normális eloszlásúak, az RMSE kétszerese körülbelül a 95%-os tartomány félszélessége. A CASE04-ben egy átlagos napra jósolt 450 megkeresés mellé így <span class="math inline">\(\pm 56\)</span>-os tartomány tartozik, és a kapacitástervnek erre is fel kell készülnie.</p>
+<div class="doboz doboz-demo"><div class="doboz-cim">Próbáld ki: előrejelzés-ellenőrző</div><div class="doboz-tartalom">
+<p>Előbb tippeld meg, melyik modell lesz a legjobb a teszten. Ezután mozgasd a tanuló–teszt határt, válts modellt, és kapcsold be a szivárgásos illesztést. Az alkalmazás megmutatja a teszthibákat és azt, hogyan torzítja a szivárgás az értékelést.</p>
+</div><iframe class="beagyazott-demo" src="../../gyakorlat/alkalmazasok/h18-elorejelzes.html#K15" title="Próbáld ki: előrejelzés-ellenőrző" loading="lazy" style="width:100%;height:1000px;border:1px solid #d8dee6;border-radius:4px;background:#fff"></iframe><p class="demo-lab"><a href="../../gyakorlat/alkalmazasok/h18-elorejelzes.html#K15" target="_blank" rel="noopener">Megnyitás külön lapon</a></p></div>
+</section>
+<section id="sec-oksag" class="level2" data-number="18.5">
+<h2 data-number="18.5" class="anchored" data-anchor-id="sec-oksag"><span class="header-section-number">18.5.</span> Korreláció, oksági ábra és beavatkozás</h2>
+<p>A nyitókártya helyzete a CASE04-ben is előfordul. A vezetők a várhatóan forgalmas napokon több ügyintézőt osztanak be. Ha a múltbeli adatokban a létszám és a várakozási idő kapcsolatát nézzük, <em>pozitív</em> összefüggést kapunk: a több ügyintéző hosszabb várakozással jár együtt (meredekség <span class="math inline">\(+0{,}22\)</span> perc/fő, korreláció 0,22). Ebből arra lehetne következtetni, hogy a létszám növelése rontja a helyzetet. Ez téves.</p>
+<p>Az <strong>oksági ábra</strong> (<a href="#fig-oksagi" class="quarto-xref"><span>18.2</span></a>. ábra) megmutatja, mi történik. A kereslet <strong>közös ok</strong> (<em>confounder</em>): növeli a létszámot (a vezető több embert oszt be) és a várakozást is (több ügyfél, hosszabb sor). A létszám valódi hatása a várakozásra <em>negatív</em>: minden további ügyintéző azonos kereslet mellett 1,5 perccel csökkenti a várakozást. Ha a keresletet is bevonjuk a regresszióba, a létszám együtthatója <span class="math inline">\(-1{,}43\)</span> lesz, közel a valódi hatáshoz.</p>
+<div id="fig-oksagi" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-oksagi-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/f18-oksagi.svg" class="img-fluid figure-img" style="width:82.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-oksagi-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<span class="abraszam">18.2. ábra.</span> Oksági ábra a CASE04 létszám–várakozás kapcsolatára. A kereslet közös ok; a nyers együttjárás pozitív, a keresletre kiigazított hatás negatív. Szintetikus adatok.
+</figcaption>
+</figure>
+</div>
+<p>Judea Pearl oksági keretrendszere megkülönbözteti a <strong>megfigyelést</strong> (<span class="math inline">\(P(Y \mid X = x)\)</span>: mit látunk, ha a létszám <span class="math inline">\(x\)</span>) és a <strong>beavatkozást</strong> (<span class="math inline">\(P(Y \mid \text{do}(X = x))\)</span>: mi történik, ha a létszámot <span class="math inline">\(x\)</span>-re <em>állítjuk</em>) <span class="citation" data-cites="pearl2009">(<a href="../irodalom.html#ref-pearl2009" role="doc-biblioref">Pearl 2009</a>)</span>. A kettő csak akkor egyezik, ha nincs közös ok, vagy ha azt figyelembe vesszük. Az oksági ábra eszköz arra, hogy eldöntsük, mely változókat kell kiigazításba bevonni, és melyeket nem <span class="citation" data-cites="hernan2020">(<a href="../irodalom.html#ref-hernan2020" role="doc-biblioref">Hernán és Robins 2020</a>)</span>.</p>
+<div class="doboz doboz-hiba"><div class="doboz-cim">A jó előrejelző nem feltétlenül jó beavatkozási modell</div><div class="doboz-tartalom">
+<p>Az együttható és a jó tesztpontosság önmagában nem igazolja az oksági értelmezést. Egy modell, amely a létszámból kiválóan előre jelzi a várakozást (mert a létszám a keresletet jelzi), egy beavatkozásnál teljesen tévedhet. Az oksági következtetéshez az oksági szerkezetről kell állítást tenni, és ezt adatokkal, kísérlettel vagy szakértői tudással alátámasztani.</p>
+</div></div>
+<section id="sec-fekete-doboz" class="level3" data-number="18.5.1">
+<h3 data-number="18.5.1" class="anchored" data-anchor-id="sec-fekete-doboz"><span class="header-section-number">18.5.1.</span> Fekete doboz modellek</h3>
+<div class="nyitokartya" id="kartya-D41"><div class="nk-cim">Mit tudsz egy modellről, amelybe nem látsz bele?</div><div class="nk-tartalom">
+<p>Két előrejelző modell a múltbeli adatokon ugyanolyan pontos. Az egyik a keresletből, a másik a beosztott létszámból jósol. Amikor a vezetés két új munkatársat vesz fel a csendes napokra, a két modell ellentétes előrejelzést ad.</p>
+<p><strong>A lényeg:</strong> Egy modell kimeneti pontossága nem árulja el, milyen összefüggésekre épít, és ezért azt sem, hogyan viselkedik egy beavatkozás után.</p>
+<p><strong>Kérdés:</strong> Milyen kérdést tennél fel egy modell készítőjének, mielőtt egy beavatkozást a jóslataira alapoznál?</p>
+</div><div class="nk-lab"><span class="nk-statusz">Szemléltető, kitalált helyzet</span><a class="nk-gomb" href="../../gyakorlat/alkalmazasok/h18-elorejelzes.html#D41" target="_blank" rel="noopener">Próbáld ki</a></div></div>
+<p>A <em>The Decision Book</em> fekete doboz modellje arra figyelmeztet, hogy egy rendszer bemeneteit és kimeneteit ismerhetjük úgy is, hogy a belső működését nem értjük <span class="citation" data-cites="krogerus2011">(<a href="../irodalom.html#ref-krogerus2011" role="doc-biblioref">Krogerus és Tschäppeler 2011</a>)</span>. Az adatvezérelt modelleknél ez a kérdés különösen éles. Leo Breiman a statisztikai modellezés „két kultúrájáról” írt: az egyik a mechanizmus leírására, a másik a pontos előrejelzésre törekszik <span class="citation" data-cites="breiman2001">(<a href="../irodalom.html#ref-breiman2001" role="doc-biblioref">Breiman 2001</a>)</span>. A fekete doboz modellek (például összetett neurális hálók) gyakran pontosabbak, de nem mondják meg, milyen összefüggésekre épülnek. Cynthia Rudin szerint nagy tétű döntéseknél a fekete doboz magyarázata helyett, ahol lehet, eleve értelmezhető modellt érdemes használni <span class="citation" data-cites="rudin2019">(<a href="../irodalom.html#ref-rudin2019" role="doc-biblioref">Rudin 2019</a>)</span>. A <a href="#fig-feketedoboz" class="quarto-xref"><span>18.3</span></a>. ábra azt mutatja, miért: két modell ugyanolyan pontos a múltbeli adatokon, de egy beavatkozásnál ellentétes következtetést ad.</p>
+<div id="fig-feketedoboz" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-feketedoboz-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/f18-feketedoboz.svg" class="img-fluid figure-img" style="width:96.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-feketedoboz-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<span class="abraszam">18.3. ábra.</span> Két, a múltbeli adatokon azonos pontosságú modell eltérő belső feltevései. Egy beavatkozás után ellentétes előrejelzést adnak.
+</figcaption>
+</figure>
+</div>
+<div class="doboz doboz-demo"><div class="doboz-cim">Próbáld ki: két fekete doboz</div><div class="doboz-tartalom">
+<p>Két modell ugyanazt a múltbeli adatot közel azonos hibával jelzi előre. Fedd fel a belső feltevéseiket, majd alkalmazz egy beavatkozást (két új munkatárs a csendes napokon), és figyeld meg, mit jósolnak.</p>
+</div><iframe class="beagyazott-demo" src="../../gyakorlat/alkalmazasok/h18-elorejelzes.html#D41" title="Próbáld ki: két fekete doboz" loading="lazy" style="width:100%;height:860px;border:1px solid #d8dee6;border-radius:4px;background:#fff"></iframe><p class="demo-lab"><a href="../../gyakorlat/alkalmazasok/h18-elorejelzes.html#D41" target="_blank" rel="noopener">Megnyitás külön lapon</a></p></div>
+</section>
+</section>
+<section id="sec-monitorozas" class="level2" data-number="18.6">
+<h2 data-number="18.6" class="anchored" data-anchor-id="sec-monitorozas"><span class="header-section-number">18.6.</span> Visszacsatolás, adateltolódás és monitorozás</h2>
+<p>Egy előrejelző modell a használatba vétel után is változó környezetben működik. Három jelenségre kell figyelni. <strong>Visszacsatolás:</strong> ha a modell előrejelzése alapján döntünk (például több ügyintézőt osztunk be), a döntés megváltoztatja a jövőbeli adatokat (a várakozás csökken), és a modell a saját hatását is megtanulhatja. <strong>Adateltolódás</strong> (<em>data drift</em>, <em>concept drift</em>): a kereslet szerkezete változik, például egy új online szolgáltatás miatt kevesebben jönnek személyesen, és a modell egyre többet téved <span class="citation" data-cites="gama2014">(<a href="../irodalom.html#ref-gama2014" role="doc-biblioref">Gama és mtsai. 2014</a>)</span>. <strong>Monitorozás:</strong> a modell hibáját folyamatosan követni kell, és előre rögzíteni, mekkora hibánál kell újraillesztni vagy újragondolni. Ez a <a href="17-mely-bizonytalansag.html#sec-adaptiv" class="quarto-xref"><span>17.6</span></a>. szakasz felülvizsgálati küszöbeinek adatmodellekre vonatkozó változata.</p>
+<div class="doboz doboz-kitekintes"><div class="doboz-cim">Átviteli példa: költség és futásteljesítmény (CASE02)</div><div class="doboz-tartalom">
+<p>A CASE02 szervezet korábbi járműveinek adataiban a nagyobb futású járművek karbantartási költsége kisebb volt kilométerenként. Ebből arra lehetne következtetni, hogy a több futás csökkenti a fajlagos karbantartási költséget. Az oksági ábra azonban egy közös okra figyelmeztet: a megbízhatóbb járműveket osztották be a hosszú utakra, és ezek eleve kevesebb javítást igényeltek. Egy üzemeltetési beavatkozás (például a futás növelése) hatását a nyers együttjárásból nem lehet megbecsülni.</p>
+</div></div>
+<div class="doboz doboz-osszefoglalo"><div class="doboz-cim">Összefoglalás</div><div class="doboz-tartalom">
+<ul>
+<li>Az adatmodell előtt tisztázni kell, mit mér az adat, reprezentatív-e, és mekkora a mérési hiba.</li>
+<li>Az előrejelzési és az oksági kérdés különböző; egy jó előrejelző nem feltétlenül jó beavatkozási modell.</li>
+<li>Minden összetettebb modellt alapmodellekhez (átlag, szezonális naiv) kell mérni; a CASE04-ben a regresszió 23,5-ös MAE-vel valamivel jobb a szezonális naiv modell 27,3-ánál.</li>
+<li>Idősoroknál időrendi tanuló–teszt felosztás kell; az adatszivárgás túl optimista hibát mutat.</li>
+<li>A közös ok a korrelációt az oksági hatással ellentétes irányba is fordíthatja; az oksági ábra megmutatja, mit kell kiigazítani.</li>
+<li>A fekete doboz modellek pontossága nem árulja el, hogyan viselkednek beavatkozás után; nagy tétnél az értelmezhető modell előnyös.</li>
+<li>A használatban lévő modellt a visszacsatolás és az adateltolódás miatt monitorozni kell.</li>
+</ul>
+</div></div>
+<div class="doboz doboz-onell"><div class="doboz-cim">Önellenőrzés</div><div class="doboz-tartalom">
+<ol type="1">
+<li>Mi a különbség a megfigyelés és a beavatkozás valószínűsége, <span class="math inline">\(P(Y \mid X = x)\)</span> és <span class="math inline">\(P(Y \mid \text{do}(X = x))\)</span> között?</li>
+<li>Miért nem szabad idősornál véletlenszerűen felosztani az adatokat tanuló- és tesztadatra?</li>
+<li>Számold ki a MAE-t és az RMSE-t, ha a három teszthiba 10, −20 és 30!</li>
+<li>A CASE04-ben miért pozitív a létszám és a várakozás nyers együttjárása, ha a létszám valódi hatása negatív?</li>
+<li>Egy elemző a normalizálás átlagát és szórását a teljes adatból számolja, majd időrendben bontja tanuló- és tesztadatra. Mi a probléma?</li>
+</ol>
+<details class="megoldas"><summary>Megoldás</summary>
+<ol type="1">
+<li>Az első azt írja le, mit figyelünk meg azokban az esetekben, ahol <span class="math inline">\(X = x\)</span> volt; a második azt, mi történne, ha <span class="math inline">\(X\)</span>-et beavatkozással <span class="math inline">\(x\)</span>-re állítanánk. Közös ok esetén a kettő eltér.</li>
+<li>Mert a modell így a jövőbeli adatokból is tanulna, ami a valóságos előrejelzésnél nem lehetséges; a teszthiba túl optimista lenne.</li>
+<li><span class="math inline">\(\text{MAE} = (10 + 20 + 30)/3 = 20\)</span>; <span class="math inline">\(\text{RMSE} = \sqrt{(100 + 400 + 900)/3} = \sqrt{466{,}7} \approx 21{,}6\)</span>.</li>
+<li>Mert a kereslet közös ok: a forgalmas napokon több az ügyintéző és hosszabb a sor is. A nyers együttjárás a keresletet tükrözi, nem a létszám hatását.</li>
+<li>Adatszivárgás: a tesztadat információja a normalizálás paraméterein keresztül bekerül a modellbe. A paramétereket csak a tanulóadatból szabad számolni, és a tesztadatra ugyanazokkal kell transzformálni.</li>
+</ol>
+</details>
+</div></div>
+<div class="doboz doboz-forras"><div class="doboz-cim">Továbbolvasás</div><div class="doboz-tartalom">
+<ul>
+<li>Shmueli, G. (2010): To explain or to predict? – a magyarázó és az előrejelző modellezés különbsége <span class="citation" data-cites="shmueli2010">(<a href="../irodalom.html#ref-shmueli2010" role="doc-biblioref">Shmueli 2010</a>)</span>.</li>
+<li>Hyndman, R. J., Athanasopoulos, G. (2021): <em>Forecasting: Principles and Practice</em> – alapmodellek, időrendi validálás <span class="citation" data-cites="hyndman2021">(<a href="../irodalom.html#ref-hyndman2021" role="doc-biblioref">Hyndman és Athanasopoulos 2021</a>)</span>.</li>
+<li>Pearl, J. (2009): <em>Causality</em>; Hernán, M. A., Robins, J. M. (2020): <em>Causal Inference: What If</em> <span class="citation" data-cites="pearl2009 hernan2020">(<a href="../irodalom.html#ref-pearl2009" role="doc-biblioref">Pearl 2009</a>; <a href="../irodalom.html#ref-hernan2020" role="doc-biblioref">Hernán és Robins 2020</a>)</span>.</li>
+<li>Kaufman, S. és mtsai (2012) – az adatszivárgás formái <span class="citation" data-cites="kaufman2012">(<a href="../irodalom.html#ref-kaufman2012" role="doc-biblioref">Kaufman és mtsai. 2012</a>)</span>.</li>
+<li>Rudin, C. (2019) – értelmezhető modellek nagy tétű döntésekhez <span class="citation" data-cites="rudin2019">(<a href="../irodalom.html#ref-rudin2019" role="doc-biblioref">Rudin 2019</a>)</span>.</li>
+</ul>
+</div></div>
+<div class="doboz doboz-labor"><div class="doboz-cim">Gyakorlat</div><div class="doboz-tartalom">
+<p>A Döntési műhely 18. műhelyében az előrejelzés-ellenőrzővel (H18) a CASE04 modelljeit vetheted össze időrendi felosztással, és kipróbálhatod az adatszivárgás és a közös ok hatását. Az N18 notebook a teljes elemzést végzi: adatlap, alapmodellek, regresszió, teszthiba és egy oksági példa; a teszthalmaz előfeldolgozása kizárólag a tanulóadat paramétereit használja.</p>
+</div></div>
+
+
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-breiman2001" class="csl-entry" role="listitem">
+Breiman, Leo. 2001. <span>„Statistical Modeling: The Two Cultures”</span>. <em>Statistical Science</em> 16 (3): 199–231. <a href="https://doi.org/10.1214/ss/1009213726">https://doi.org/10.1214/ss/1009213726</a>.
+</div>
+<div id="ref-gama2014" class="csl-entry" role="listitem">
+Gama, João, Indrė Žliobaitė, Albert Bifet, Mykola Pechenizkiy, és Abdelhamid Bouchachia. 2014. <span>„A Survey on Concept Drift Adaptation”</span>. <em>ACM Computing Surveys</em> 46 (4): 44:1–37. <a href="https://doi.org/10.1145/2523813">https://doi.org/10.1145/2523813</a>.
+</div>
+<div id="ref-hastie2009" class="csl-entry" role="listitem">
+Hastie, Trevor, Robert Tibshirani, és Jerome Friedman. 2009. <em>The Elements of Statistical Learning: Data Mining, Inference, and Prediction</em>. 2. kiad. Springer. <a href="https://doi.org/10.1007/978-0-387-84858-7">https://doi.org/10.1007/978-0-387-84858-7</a>.
+</div>
+<div id="ref-hernan2020" class="csl-entry" role="listitem">
+Hernán, Miguel A., és James M. Robins. 2020. <em>Causal Inference: What If</em>. Chapman &amp; Hall/CRC.
+</div>
+<div id="ref-hyndman2021" class="csl-entry" role="listitem">
+Hyndman, Rob J., és George Athanasopoulos. 2021. <em>Forecasting: Principles and Practice</em>. 3. kiad. OTexts. <a href="https://otexts.com/fpp3/">https://otexts.com/fpp3/</a>.
+</div>
+<div id="ref-kaufman2012" class="csl-entry" role="listitem">
+Kaufman, Shachar, Saharon Rosset, Claudia Perlich, és Ori Stitelman. 2012. <span>„Leakage in Data Mining: Formulation, Detection, and Avoidance”</span>. <em>ACM Transactions on Knowledge Discovery from Data</em> 6 (4): 15:1–21. <a href="https://doi.org/10.1145/2382577.2382579">https://doi.org/10.1145/2382577.2382579</a>.
+</div>
+<div id="ref-krogerus2011" class="csl-entry" role="listitem">
+Krogerus, Mikael, és Roman Tschäppeler. 2011. <em>The Decision Book: Fifty Models for Strategic Thinking</em>. Fordította Jenny Piening. Profile Books.
+</div>
+<div id="ref-page2018" class="csl-entry" role="listitem">
+Page, Scott E. 2018. <em>The Model Thinker: What You Need to Know to Make Data Work for You</em>. Basic Books.
+</div>
+<div id="ref-pearl2009" class="csl-entry" role="listitem">
+Pearl, Judea. 2009. <em>Causality: Models, Reasoning, and Inference</em>. 2. kiad. Cambridge University Press.
+</div>
+<div id="ref-rudin2019" class="csl-entry" role="listitem">
+Rudin, Cynthia. 2019. <span>„Stop Explaining Black Box Machine Learning Models for High Stakes Decisions and Use Interpretable Models Instead”</span>. <em>Nature Machine Intelligence</em> 1 (5): 206–15. <a href="https://doi.org/10.1038/s42256-019-0048-x">https://doi.org/10.1038/s42256-019-0048-x</a>.
+</div>
+<div id="ref-shmueli2010" class="csl-entry" role="listitem">
+Shmueli, Galit. 2010. <span>„To Explain or to Predict?”</span> <em>Statistical Science</em> 25 (3): 289–310. <a href="https://doi.org/10.1214/10-STS330">https://doi.org/10.1214/10-STS330</a>.
+</div>
+</div>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Kimásolva!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Kimásolva!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/complexsystemsintelligence\.github\.io\/modellalapu-donteshozas\/kezikonyv\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../fejezetek/17-mely-bizonytalansag.html" class="pagination-link" aria-label="Mély bizonytalanság, ritka esemény és robusztus döntés">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">17.</span>&nbsp; <span class="chapter-title">Mély bizonytalanság, ritka esemény és robusztus döntés</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../fejezetek/19-idobeli-kovetkezmenyek.html" class="pagination-link" aria-label="Időbeli következmények: készletek, növekedés és stabilitás">
+        <span class="nav-page-text"><span class="chapter-number">19.</span>&nbsp; <span class="chapter-title">Időbeli következmények: készletek, növekedés és stabilitás</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>© 2026 Abonyi János · Pannon Egyetem · CC BY-NC-SA 4.0</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/ComplexSystemsIntelligence/modellalapu-donteshozas/edit/main/kezikonyv/fejezetek/18-adatok-oksag.qmd" class="toc-action"><i class="bi bi-github"></i>Oldal szerkesztése</a></li><li><a href="https://github.com/ComplexSystemsIntelligence/modellalapu-donteshozas/issues/new" class="toc-action"><i class="bi empty"></i>Hiba vagy javaslat bejelentése</a></li><li><a href="https://github.com/ComplexSystemsIntelligence/modellalapu-donteshozas/blob/main/kezikonyv/fejezetek/18-adatok-oksag.qmd" class="toc-action"><i class="bi empty"></i>Forrás megtekintése</a></li></ul></div></div>
+    <div class="nav-footer-right">
+<p><a href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/">Döntési műhely</a> · <a href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/kartyak.html" target="_blank" rel="noopener">Kártyalapozó</a></p>
+</div>
+  </div>
+</footer>
+
+
+
+
+<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

@@ -1,0 +1,1370 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="hu" xml:lang="hu"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="Nyílt hozzáférésű tankönyv arról, hogyan válasszunk és használjunk modelleket egy döntési helyzetben: a probléma megfogalmazásától a többkritériumos értékelésen, a bizonytalanság, a dinamika és a stratégiai kölcsönhatás modellezésén át az ellenőrizhető, felülvizsgálható döntési javaslatig.">
+
+<title>23&nbsp; Stratégiai kölcsönhatások – Modellalapú döntéshozatal</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../fejezetek/24-egyuttmukodes.html" rel="next">
+<link href="../fejezetek/22-halozatok.html" rel="prev">
+<link href="../assets/logo/pe-favicon.png" rel="icon" type="image/png">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-18038207a4bfd50187eff2b2f0526436.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-2f20d450b8e303f17f50077d50f84fd3.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Nincs találat",
+    "search-matching-documents-text": "találat",
+    "search-copy-link-title": "Keresési hivatkozás másolása",
+    "search-hide-matches-text": "További találatok elrejtése",
+    "search-more-match-text": "további találat ebben a fejezetben",
+    "search-more-matches-text": "további találat ebben a fejezetben",
+    "search-clear-button-title": "Törlés",
+    "search-text-placeholder": "Keresés a könyvben",
+    "search-detached-cancel-button-title": "Mégse",
+    "search-submit-button-title": "Keresés",
+    "search-label": "Keresés"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<meta property="og:title" content="23&nbsp; Stratégiai kölcsönhatások – Modellalapú döntéshozatal">
+<meta property="og:description" content="Nyílt hozzáférésű tankönyv arról, hogyan válasszunk és használjunk modelleket egy döntési helyzetben: a probléma megfogalmazásától a többkritériumos értékelésen, a bizonytalanság, a dinamika és a stratégiai kölcsönhatás modellezésén át az ellenőrizhető, felülvizsgálható döntési javaslatig.">
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/kezikonyv/abrak/gen/terkep-23.svg">
+<meta property="og:site_name" content="Modellalapú döntéshozatal">
+</head>
+
+<body class="nav-sidebar docked nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/">
+    <span class="navbar-title">Modellalapú döntéshozatal</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Navigáció ki/be" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link active" href="../index.html" aria-current="page"> 
+<span class="menu-text">Tankönyv</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/"> 
+<span class="menu-text">Döntési műhely</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="https://complexsystemsintelligence.github.io/#textbooks"> 
+<span class="menu-text">Összes tankönyv</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+    <a href="https://github.com/ComplexSystemsIntelligence/modellalapu-donteshozas/tree/main/kezikonyv/" title="Forráskód" class="quarto-navigation-tool px-1" aria-label="Forráskód"><i class="bi bi-github"></i></a>
+    <div class="dropdown">
+      <a href="" title="Letöltés" id="quarto-navigation-tool-dropdown-0" class="quarto-navigation-tool dropdown-toggle px-1" data-bs-toggle="dropdown" aria-expanded="false" role="link" aria-label="Letöltés"><i class="bi bi-download"></i></a>
+      <ul class="dropdown-menu" aria-labelledby="quarto-navigation-tool-dropdown-0">
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="../modellalapu-donteshozas.pdf">
+              <i class="bi bi-file-pdf pe-1"></i>
+            Letöltés PDF
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="../modellalapu-donteshozas.epub">
+              <i class="bi bi-journal pe-1"></i>
+            Letöltés ePub
+            </a>
+          </li>
+      </ul>
+    </div>
+</div>
+            <div id="quarto-search" class="" title="Keresés"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Oldalsáv ki/be" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../fejezetek/23-strategiai-kolcsonhatas.html">VI. rész – Más szereplők, együttműködés és tanulás</a></li><li class="breadcrumb-item"><a href="../fejezetek/23-strategiai-kolcsonhatas.html"><span class="chapter-number">23.</span>&nbsp; <span class="chapter-title">Stratégiai kölcsönhatások</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Section">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/" class="sidebar-logo-link">
+      <img src="../assets/logo/pe-cimer-nevjel-fekvo-kek.svg" alt="Pannon Egyetem" class="sidebar-logo light-content py-0 d-lg-inline d-none">
+      <img src="../assets/logo/pe-cimer-nevjel-fekvo-kek.svg" alt="Pannon Egyetem" class="sidebar-logo dark-content py-0 d-lg-inline d-none">
+      </a>
+      </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Előszó</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">I. rész – A döntési helyzet megértése</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/01-modellek.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1.</span>&nbsp; <span class="chapter-title">Miért és hogyan gondolkodunk modellekkel?</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/02-problema.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2.</span>&nbsp; <span class="chapter-title">A döntési probléma megfogalmazása</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/03-itelet.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3.</span>&nbsp; <span class="chapter-title">Emberi ítélet, önismeret és döntési torzítások</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/04-alternativak.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4.</span>&nbsp; <span class="chapter-title">Alternatívák előállítása és kreatív problémamegoldás</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">II. rész – Személyes és stratégiai áttekintés</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/05-prioritasok.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5.</span>&nbsp; <span class="chapter-title">Személyes célok, figyelem és prioritások</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/06-strategia.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6.</span>&nbsp; <span class="chapter-title">Stratégiai helyzetkép és portfóliógondolkodás</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">III. rész – Többkritériumos döntéstámogatás</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/07-kriteriumok.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7.</span>&nbsp; <span class="chapter-title">Kritériumok, mérési skálák és kizáró feltételek</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/08-ertekfuggvenyek.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8.</span>&nbsp; <span class="chapter-title">Értékfüggvények, súlyok és additív értékelés</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/09-ahp.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9.</span>&nbsp; <span class="chapter-title">AHP: páronkénti összehasonlítás</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/10-topsis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10.</span>&nbsp; <span class="chapter-title">TOPSIS és az ideális megoldás közelsége</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/11-outranking.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11.</span>&nbsp; <span class="chapter-title">Outranking: PROMETHEE és ELECTRE</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/12-csoport-robusztussag.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12.</span>&nbsp; <span class="chapter-title">Csoportos döntés, érzékenység és robusztusság</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/13-portfolio.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13.</span>&nbsp; <span class="chapter-title">Erőforrás-elosztás és többcélú optimalizálás</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">IV. rész – Bizonytalanság és információ</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/14-dontesi-fak.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14.</span>&nbsp; <span class="chapter-title">Döntési fák, valószínűség és hasznosság</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/15-bayes-informacio.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15.</span>&nbsp; <span class="chapter-title">Bayes-frissítés és az információ értéke</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/16-monte-carlo.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16.</span>&nbsp; <span class="chapter-title">Monte Carlo-szimuláció és bizonytalan következmények</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/17-mely-bizonytalansag.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17.</span>&nbsp; <span class="chapter-title">Mély bizonytalanság, ritka esemény és robusztus döntés</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">V. rész – Adatok, idő és összetett rendszerek</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/18-adatok-oksag.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18.</span>&nbsp; <span class="chapter-title">Adatok, előrejelzés, okság és modellvalidálás</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/19-idobeli-kovetkezmenyek.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19.</span>&nbsp; <span class="chapter-title">Időbeli következmények: készletek, növekedés és stabilitás</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/20-allapotvaltasok.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20.</span>&nbsp; <span class="chapter-title">Állapotváltások és szekvenciális döntések</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/21-diffuzio.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21.</span>&nbsp; <span class="chapter-title">Fordulópontok, diffúzió és útfüggőség</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/22-halozatok.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22.</span>&nbsp; <span class="chapter-title">Hálózatok, aggregáció és emergens következmények</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">VI. rész – Más szereplők, együttműködés és tanulás</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/23-strategiai-kolcsonhatas.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">23.</span>&nbsp; <span class="chapter-title">Stratégiai kölcsönhatások</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/24-egyuttmukodes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24.</span>&nbsp; <span class="chapter-title">Együttműködés, közös erőforrás és mechanizmustervezés</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/25-tanulas.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25.</span>&nbsp; <span class="chapter-title">Tanulás, közös előrejelzés és többmodellű gondolkodás</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/26-csapat.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26.</span>&nbsp; <span class="chapter-title">Csapat, motiváció, konfliktus és vezetői döntés</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-7-label">VII. rész – MI-támogatás és integrált döntési gyakorlat</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/27-mi-tamogatas.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">27.</span>&nbsp; <span class="chapter-title">MI-támogatás a döntési folyamatban</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/28-integralt-muhely.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">28.</span>&nbsp; <span class="chapter-title">Integrált döntési műhely és saját projekt</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../irodalom.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Irodalom</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" aria-controls="quarto-sidebar-section-8" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-8-label">Függelékek</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-8" aria-labelledby="quarto-sidebar-section-8-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fuggelek/a-matematika.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A.</span>&nbsp; <span class="chapter-title">Matematikai alapok</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fuggelek/b-python.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B.</span>&nbsp; <span class="chapter-title">Rövid Python-útmutató</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fuggelek/c-eszkozok.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">C.</span>&nbsp; <span class="chapter-title">Digitális eszközök: alkalmazások, munkafüzetek és notebookok</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fuggelek/d-esetek.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">D.</span>&nbsp; <span class="chapter-title">A könyv esetei és adatai</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fuggelek/e-modelltar.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">E.</span>&nbsp; <span class="chapter-title">Modelltár</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fuggelek/f-fogalomtar.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">F.</span>&nbsp; <span class="chapter-title">Fogalomtár</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Ezen az oldalon</h2>
+   
+  <ul>
+  <li><a href="#sec-jatek-elemei" id="toc-sec-jatek-elemei" class="nav-link active" data-scroll-target="#sec-jatek-elemei"><span class="header-section-number">23.1.</span> A stratégiai helyzet leírása</a></li>
+  <li><a href="#sec-nash" id="toc-sec-nash" class="nav-link" data-scroll-target="#sec-nash"><span class="header-section-number">23.2.</span> Legjobb válasz és Nash-egyensúly</a>
+  <ul class="collapse">
+  <li><a href="#sec-koordinacio" id="toc-sec-koordinacio" class="nav-link" data-scroll-target="#sec-koordinacio"><span class="header-section-number">23.2.1.</span> Koordinációs játékok és kultúra</a></li>
+  </ul></li>
+  <li><a href="#sec-szepsegverseny" id="toc-sec-szepsegverseny" class="nav-link" data-scroll-target="#sec-szepsegverseny"><span class="header-section-number">23.3.</span> Hány lépést gondolunk előre? A szépségverseny-játék</a></li>
+  <li><a href="#sec-kevert" id="toc-sec-kevert" class="nav-link" data-scroll-target="#sec-kevert"><span class="header-section-number">23.4.</span> Kevert stratégia és közömbösség</a></li>
+  <li><a href="#sec-blotto" id="toc-sec-blotto" class="nav-link" data-scroll-target="#sec-blotto"><span class="header-section-number">23.5.</span> Erőforrások elosztása: a Blotto-játék</a></li>
+  <li><a href="#sec-sorrendi" id="toc-sec-sorrendi" class="nav-link" data-scroll-target="#sec-sorrendi"><span class="header-section-number">23.6.</span> Sorrend és elköteleződés</a></li>
+  <li><a href="#sec-jatek-hatarok" id="toc-sec-jatek-hatarok" class="nav-link" data-scroll-target="#sec-jatek-hatarok"><span class="header-section-number">23.7.</span> A játékelméleti modell feltevései és határai</a></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/ComplexSystemsIntelligence/modellalapu-donteshozas/edit/main/kezikonyv/fejezetek/23-strategiai-kolcsonhatas.qmd" class="toc-action"><i class="bi bi-github"></i>Oldal szerkesztése</a></li><li><a href="https://github.com/ComplexSystemsIntelligence/modellalapu-donteshozas/issues/new" class="toc-action"><i class="bi empty"></i>Hiba vagy javaslat bejelentése</a></li><li><a href="https://github.com/ComplexSystemsIntelligence/modellalapu-donteshozas/blob/main/kezikonyv/fejezetek/23-strategiai-kolcsonhatas.qmd" class="toc-action"><i class="bi empty"></i>Forrás megtekintése</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../fejezetek/23-strategiai-kolcsonhatas.html">VI. rész – Más szereplők, együttműködés és tanulás</a></li><li class="breadcrumb-item"><a href="../fejezetek/23-strategiai-kolcsonhatas.html"><span class="chapter-number">23.</span>&nbsp; <span class="chapter-title">Stratégiai kölcsönhatások</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-strategiai" class="quarto-section-identifier"><span class="chapter-number">23.</span>&nbsp; <span class="chapter-title">Stratégiai kölcsönhatások</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><img src="../abrak/gen/terkep-23.svg" class="img-fluid" style="width:100.0%"></p>
+<div class="nyitokartya" id="kartya-F23"><div class="nk-cim">Mi történik, ha a másik is gondolkodik?</div><div class="nk-tartalom">
+<p>Botond kis civil szervezete két pályázat közül csak az egyikre tud alaposan felkészülni, és tudja, hogy a szomszéd város egyesülete ugyanezt mérlegeli. Ha mindketten a nagyobbat célozzák, osztozniuk kell rajta, a kisebb pedig gazdátlan marad.</p>
+<p><strong>A lényeg:</strong> Ha a kimenet a másik fél döntésétől is függ, a saját döntést a másik várható válaszával együtt kell elemezni.</p>
+<p><strong>Kérdés:</strong> Melyik pályázatra készülnél, ha tudnád, hogy a versenytárs ugyanezt a kérdést teszi fel magának?</p>
+</div><div class="nk-lab"><span class="nk-statusz">Szemléltető, kitalált helyzet</span><a class="nk-gomb" href="../../gyakorlat/alkalmazasok/h23-strategia.html#K20" target="_blank" rel="noopener">Próbáld ki</a></div></div>
+<p>Az eddigi fejezetekben a döntéshozó egy „természettel” állt szemben: a bizonytalan körülmények nem reagáltak a döntésére. Sok helyzetben azonban a kimenet más gondolkodó szereplők döntésétől is függ, akik maguk is a mi várható lépéseinket mérlegelik. Ezekkel a helyzetekkel a <strong>játékelmélet</strong> foglalkozik <span class="citation" data-cites="vonneumann1944 osborne2004">(<a href="../irodalom.html#ref-vonneumann1944" role="doc-biblioref">Neumann és Morgenstern 1944</a>; <a href="../irodalom.html#ref-osborne2004" role="doc-biblioref">Osborne 2004</a>)</span>. A fejezet a stratégiai kölcsönhatás alapfogalmait mutatja be: a kifizetési táblázatot, a legjobb választ, a Nash-egyensúlyt, a koordinációs játékokat, a többiek gondolkodási mélységének szerepét, a kevert stratégiát, az erőforrás-elosztás Blotto-játékát és a lépések sorrendjének szerepét.</p>
+<div class="doboz doboz-cel"><div class="doboz-cim">Tanulási eredmények</div><div class="doboz-tartalom">
+<p>A fejezet végére képes leszel</p>
+<ul>
+<li>egy stratégiai helyzetet szereplőkkel, stratégiákkal és kifizetésekkel leírni;</li>
+<li>megkeresni a legjobb válaszokat és a tiszta Nash-egyensúlyokat egy kétszereplős játékban;</li>
+<li>megkülönböztetni a koordinációs és az antikoordinációs játékokat, és értelmezni a kultúrát koordinációs egyensúlyként;</li>
+<li>a szépségverseny-játékon megmutatni, hogyan tér el a tényleges stratégiai gondolkodás a Nash-egyensúlytól (k-szintű gondolkodás, versenyfutás a mélypont felé);</li>
+<li>kiszámítani egy egyszerű kevert egyensúlyt, és értelmezni a közömbösségi feltételt;</li>
+<li>megmagyarázni, miért nincs a Blotto-játékban legjobb tiszta erőforrás-elosztás, és mit jelent ez a gyengébb fél számára;</li>
+<li>visszagöngyölítéssel megoldani egy egyszerű sorrendi játékot, és megítélni egy fenyegetés hihetőségét;</li>
+<li>megnevezni a játékelméleti modell feltevéseit és korlátait.</li>
+</ul>
+</div></div>
+<p>A fejezet egy kétszereplős pályázati versennyel indul, amelyet a CASE03 portfóliójából bontunk ki. A második szakasz a Nash-egyensúlyt és a koordinációs játékokat, a harmadik a szépségverseny-játékot és a korlátozott stratégiai gondolkodást, a negyedik a kevert stratégiákat tárgyalja. Az ötödik szakasz a Blotto-játék, a hatodik a sorrendi játékok és az elköteleződés témája. Az utolsó szakasz a modell feltevéseit és határait foglalja össze; az együttműködés és az ismételt játékok kérdése a <a href="24-egyuttmukodes.html" class="quarto-xref"><span>24</span></a>. fejezetre marad.</p>
+<section id="sec-jatek-elemei" class="level2" data-number="23.1">
+<h2 data-number="23.1" class="anchored" data-anchor-id="sec-jatek-elemei"><span class="header-section-number">23.1.</span> A stratégiai helyzet leírása</h2>
+<p>Egy <strong>játékot</strong> három elem határoz meg: a <strong>szereplők</strong> (játékosok), a szereplők <strong>stratégiái</strong> (a lehetséges cselekvési tervek) és a <strong>kifizetések</strong>, amelyek minden stratégiakombinációhoz megadják, mennyit ér a kimenet az egyes szereplőknek. A kifizetés lehet pénz, de lehet a <a href="14-dontesi-fak.html#sec-hasznossag" class="quarto-xref"><span>14.5</span></a>. szakaszban bevezetett hasznosság is. A kétszereplős, véges stratégiájú játékot <strong>kifizetési táblázattal</strong> írjuk le: a sorok az egyik, az oszlopok a másik szereplő stratégiái, a cellákban a két kifizetés áll.</p>
+<div class="doboz doboz-eset3"><div class="doboz-cim">CASE03 – Két szervezet ugyanazokra a pályázatokra</div><div class="doboz-tartalom">
+<p>A <a href="13-portfolio.html" class="quarto-xref"><span>13</span></a>. fejezet szervezete a portfóliója mellett egy külső forrásra is pályázni akar. Két kiírás van: egy nagy (10 millió Ft) és egy kis (6 millió Ft) keretű. Egy versenytárs szervezet is erre a két kiírásra készül, és mindkét fél csak egy pályázatot tud jó minőségben megírni. Ha a két szervezet ugyanazt választja, a bíráló a keretet megosztja köztük, és mindkettőnek 1 millió Ft többletköltsége keletkezik az erősebb konzorcium megszervezése miatt. A számok szemléltetők.</p>
+</div></div>
+<p>A helyzet kifizetési táblázata a <a href="#fig-kifizetes" class="quarto-xref"><span>23.1</span></a>. ábrán látható. Ha mindketten a nagy pályázatot választják, mindkettő <span class="math inline">\(10/2 - 1 = 4\)</span> millió Ft-ot kap; ha mindketten a kicsit, <span class="math inline">\(6/2 - 1 = 2\)</span>-t. Ha különböző pályázatot választanak, mindkettő a teljes keretet kapja.</p>
+<div id="fig-kifizetes" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-kifizetes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/f23-kifizetes.svg" class="img-fluid figure-img" style="width:88.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-kifizetes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<span class="abraszam">23.1. ábra.</span> A pályázati verseny kifizetési táblázata. Két tiszta Nash-egyensúly van: a két szervezet „szétválik”, és mindegyik más pályázatot céloz.
+</figcaption>
+</figure>
+</div>
+<p>A <strong>domináns stratégia</strong> olyan stratégia, amely a másik fél bármely választására legalább olyan jó, mint bármely más stratégia. Ha van ilyen, a döntés egyszerű. A pályázati versenyben azonban nincs: ha a versenytárs a nagyot választja, nekünk a kicsi jobb (<span class="math inline">\(6 &gt; 4\)</span>), ha a kicsit, nekünk a nagy (<span class="math inline">\(10 &gt; 2\)</span>). A helyes döntés tehát a másik fél várható döntésétől függ, és ez a stratégiai helyzet lényege.</p>
+</section>
+<section id="sec-nash" class="level2" data-number="23.2">
+<h2 data-number="23.2" class="anchored" data-anchor-id="sec-nash"><span class="header-section-number">23.2.</span> Legjobb válasz és Nash-egyensúly</h2>
+<div class="doboz doboz-fogalom"><div class="doboz-cim">Nash-egyensúly</div><div class="doboz-tartalom">
+<p>Egy stratégiakombináció <strong>Nash-egyensúly</strong>, ha benne minden szereplő stratégiája <strong>legjobb válasz</strong> a többiek stratégiájára, vagyis egyik szereplő sem tudja a saját kifizetését növelni úgy, hogy egyedül változtat a stratégiáján <span class="citation" data-cites="nash1950">(<a href="../irodalom.html#ref-nash1950" role="doc-biblioref">Nash 1950</a>)</span>.</p>
+</div></div>
+<p>Az egyensúly megkeresésének egyszerű eljárása a legjobb válaszok megjelölése. A <a href="#fig-kifizetes" class="quarto-xref"><span>23.1</span></a>. ábrán aláhúzás jelzi, melyik választás a legjobb a másik fél adott választására. Ahol mindkét szám alá van húzva, ott tiszta Nash-egyensúly van. A pályázati versenyben két ilyen cella van: (nagy; kis) és (kis; nagy). Mindkettőben a két szervezet „szétválik”, és együttesen 16 millió Ft-ot nyernek, szemben a (nagy; nagy) kimenet 8 millió Ft-jával.</p>
+<p>A Nash-egyensúly nem jelenti, hogy a kimenet a lehető legjobb a résztvevőknek; csak azt, hogy egyoldalú eltérés nem kifizetődő. Ha egy játéknak több egyensúlya van, a modell önmagában nem mondja meg, melyik valósul meg. Thomas Schelling erre vezette be a <strong>fókuszpont</strong> fogalmát: a szereplők gyakran olyan megoldásban egyeznek meg kimondatlanul, amely valamilyen okból kitűnik, például a korábbi gyakorlat, egy hagyomány vagy egy nyilvános bejelentés miatt <span class="citation" data-cites="schelling1960">(<a href="../irodalom.html#ref-schelling1960" role="doc-biblioref">Schelling 1960</a>)</span>. A pályázati versenyben egy korai, nyilvános szándéknyilatkozat („mi a nagy kiírásra készülünk”) ilyen fókuszpontot teremthet.</p>
+<section id="sec-koordinacio" class="level3" data-number="23.2.1">
+<h3 data-number="23.2.1" class="anchored" data-anchor-id="sec-koordinacio"><span class="header-section-number">23.2.1.</span> Koordinációs játékok és kultúra</h3>
+<p>A pályázati verseny <strong>antikoordinációs</strong> játék: mindkét félnek az a jó, ha <em>mást</em> választanak. A <strong>koordinációs játékokban</strong> fordítva: az a jó, ha <em>ugyanazt</em> választják. Melyik oldalon közlekedünk, melyik szoftvert vagy fájlformátumot használjuk, milyen nyelven és milyen formában tartjuk a megbeszéléseket. Ezeknek is több egyensúlyuk van, és gyakran egyik sem jobb a másiknál; az összehangolás a lényeg. Egy kialakult egyensúlyból egyedül akkor sem érdemes kilépni, ha egy másik egyensúly összességében jobb lenne (például egy elavult, de mindenki által használt rendszer helyett): ez a <a href="21-diffuzio.html#sec-polya" class="quarto-xref"><span>21.5</span></a>. szakasz bezáródásának stratégiai oldala.</p>
+<p>A sok kérdésben egyszerre kialakuló koordinációs egyensúlyokat <strong>kultúrának</strong> is nevezhetjük: egy közösség tagjai számos, egymástól független kérdésben hasonló választ adnak, mert ugyanazokkal a szereplőkkel kell összehangolódniuk. Robert Axelrod modelljében a szereplők egy rácson élnek, és több kulturális jellemzővel rendelkeznek, mindegyiket több lehetséges értékkel. Két szomszéd annál nagyobb eséllyel lép kölcsönhatásba, minél több jellemzőjük egyezik, és kölcsönhatáskor az egyik átveszi a másik egy eltérő jellemzőjét <span class="citation" data-cites="axelrod1997">(<a href="../irodalom.html#ref-axelrod1997" role="doc-biblioref">Axelrod 1997</a>)</span>. A helyi hasonulás meglepő módon tartós globális sokféleséghez vezet: belsőleg egységes, egymástól élesen elváló régiók alakulnak ki, amelyek között már semmilyen kölcsönhatás nincs, mert egyetlen közös jellemzőjük sem maradt. A szimulációk szerint az elkülönülő régiók száma csökken, ha több a jellemző, és nő, ha jellemzőnként több a lehetséges érték. A szervezeti silók (<a href="22-halozatok.html#sec-schelling" class="quarto-xref"><span>22.4</span></a>. szakasz) és a csapatkultúrák (<a href="26-csapat.html" class="quarto-xref"><span>26</span></a>. fejezet) hasonló logikát követhetnek: a gyakori helyi egyeztetés egységesít, a közös pontok elvesztése elválaszt.</p>
+<div class="doboz doboz-hiba"><div class="doboz-cim">A Nash-egyensúly nem jóslat</div><div class="doboz-tartalom">
+<p>Az egyensúly egy stabil állapot leírása, amelyből senkinek sem éri meg egyedül kilépni. Hogy a szereplők el is jutnak-e oda, az a tanulástól, a kommunikációtól, a korábbi tapasztalattól és attól függ, mennyire racionálisak és mennyire tudják a másik kifizetését. Kísérletekben a résztvevők gyakran eltérnek az egyensúlytól, különösen az első játszmákban.</p>
+</div></div>
+</section>
+</section>
+<section id="sec-szepsegverseny" class="level2" data-number="23.3">
+<h2 data-number="23.3" class="anchored" data-anchor-id="sec-szepsegverseny"><span class="header-section-number">23.3.</span> Hány lépést gondolunk előre? A szépségverseny-játék</h2>
+<div class="nyitokartya" id="kartya-K40"><div class="nk-cim">Mennyi az átlag kétharmada?</div><div class="nk-tartalom">
+<p>Eszter a doktori iskola év végi összejövetelén játékot szervez. Mindenki felír egy cetlire egy 0 és 100 közötti számot, és az nyer egy doboz bonbont, akinek a száma a legközelebb van az összes szám átlagának kétharmadához. A közgazdász Gábor gondolkodás nélkül nullát ír, mondván, „ez az egyensúly”. A matematikus Kata hosszan számolgat, a többiek nevetgélve tippelnek. Eszter kíváncsi, ki nyer majd.</p>
+<p><strong>A lényeg:</strong> Stratégiai helyzetben nem az a kérdés, mi a logikailag helyes válasz, hanem az, milyen mélyen gondolkodnak a többiek. Aki túl kevés lépést gondol előre, ugyanúgy veszít, mint aki túl sokat.</p>
+<p><strong>Kérdés:</strong> Milyen számot írnál fel, és szerinted mennyi lesz a nyerő szám?</p>
+</div><div class="nk-lab"><span class="nk-statusz">Szemléltető, kitalált helyzet</span><a class="nk-gomb" href="../../gyakorlat/alkalmazasok/h23-strategia.html#K40" target="_blank" rel="noopener">Próbáld ki</a></div></div>
+<p>John Maynard Keynes 1936-ban a tőzsdei befektetőket egy újságbeli szépségverseny résztvevőihez hasonlította, ahol az nyer, aki azokat az arcokat választja, amelyeket a legtöbben választanak. Ilyenkor nem az számít, kit tartunk mi szépnek, hanem az, hogy szerintünk mit gondolnak a többiek arról, mit gondolnak a többiek <span class="citation" data-cites="keynes1936">(<a href="../irodalom.html#ref-keynes1936" role="doc-biblioref">Keynes 1936</a>)</span>. A gondolat legegyszerűbb formalizálása a <strong>p-szépségverseny</strong> (<em>p-beauty contest</em>): mindenki választ egy számot 0 és 100 között, és az nyer, akinek a száma a legközelebb van az összes szám átlagának <span class="math inline">\(p\)</span>-szereséhez, például kétharmadához <span class="citation" data-cites="nagel1995">(<a href="../irodalom.html#ref-nagel1995" role="doc-biblioref">Nagel 1995</a>)</span>.</p>
+<p>A játék egyetlen Nash-egyensúlya, hogy mindenki 0-t választ. Az érvelés lépésről lépésre halad: az átlag legfeljebb 100, így 67-nél nagyobb számot értelmetlen választani; ha ezt mindenki tudja, az átlag legfeljebb 67, így 44 fölé sem érdemes menni, és így tovább, a dominált stratégiák ismételt elhagyásával egészen 0-ig. Kísérletekben azonban szinte senki sem választ 0-t az első körben. Rosemarie Nagel kísérleteiben a tippek az <span class="math inline">\(50\cdot 2/3 \approx 33\)</span> és az <span class="math inline">\(50\cdot(2/3)^2 \approx 22\)</span> érték körül sűrűsödtek: a résztvevők egy-két lépést gondoltak előre <span class="citation" data-cites="nagel1995">(<a href="../irodalom.html#ref-nagel1995" role="doc-biblioref">Nagel 1995</a>)</span>.</p>
+<p>Ezt a viselkedést a <strong>k-szintű gondolkodás</strong> (<em>level-k</em>) modellje írja le. A 0. szintű játékos véletlenszerűen választ (átlagosan 50-et), az 1. szintű a 0. szintűekre ad legjobb választ (33,3), a 2. szintű az 1. szintűekre (22,2), és így tovább. Colin Camerer, Teck-Hua Ho és Juin-Kuan Chong <strong>kognitív hierarchia</strong> modelljében minden szint az alacsonyabb szintek keverékére válaszol, a szintek pedig Poisson-eloszlásúak; sokféle játék adataira átlagosan másfél lépésnyi gondolkodás illeszkedik <span class="citation" data-cites="camerer2004">(<a href="../irodalom.html#ref-camerer2004" role="doc-biblioref">Camerer és mtsai. 2004</a>)</span>. Másfél lépés átlagos mélység mellett a modell szerint az átlag 33,5, a nyerő szám kb. 22 (<a href="#fig-szepsegverseny" class="quarto-xref"><span>23.2</span></a>. ábra). A tanulság nem az, hogy az emberek irracionálisak, hanem hogy a legjobb döntés a <em>többiek tényleges</em> gondolkodási mélységétől függ: Gábor a nullával biztosan veszít egy olyan társaságban, ahol az átlag 30 körül van.</p>
+<div id="fig-szepsegverseny" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-szepsegverseny-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/f23-szepsegverseny.svg" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-szepsegverseny-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<span class="abraszam">23.2. ábra.</span> A kétharmados szépségverseny. a) A gondolkodási szintek tippjei és a kognitív hierarchia modell szerinti átlag (másfél lépés átlagos mélység mellett). b) Ismételt játékban, ha mindenki az előző kör átlagához igazodik, a tippek körről körre a nulla felé csúsznak.
+</figcaption>
+</figure>
+</div>
+<p>Ha a játékot ugyanaz a csoport többször megismétli, és mindenki az előző kör eredményéhez igazodik, a tippek körről körre csökkennek, és a nulla felé tartanak; Nagel négykörös kísérleteiben jól látszott ez a lecsúszás <span class="citation" data-cites="nagel1995">(<a href="../irodalom.html#ref-nagel1995" role="doc-biblioref">Nagel 1995</a>)</span>. Page ezt a mintázatot <strong>versenyfutásnak a mélypont felé</strong> (<em>race to the bottom</em>) nevezi <span class="citation" data-cites="page_modelthinking">(<a href="../irodalom.html#ref-page_modelthinking" role="doc-biblioref">Page, é. n.</a>)</span>. Árversenyek, egymásra licitáló kedvezmények, a határidők vagy a minőségi követelmények fokozatos lazítása követhet hasonló logikát, ahol mindenki a többiek várható lépésénél egy kicsivel „jobbat” akar ajánlani. A döntéshozó számára a modell két kérdést tesz fel: hány lépést gondolnak előre a versenytársaim, és meddig tart a lecsúszás, mielőtt valamilyen korlát (költség, szabály, hírnév) megállítja?</p>
+<div class="doboz doboz-demo"><div class="doboz-cim">Próbáld ki: a szépségverseny-játék</div><div class="doboz-tartalom">
+<p>Előbb tippeld meg a nyerő számot. Ezután állítsd be a szorzót és a gondolkodási mélységet, játssz le több kört, és figyeld, milyen gyorsan csúsznak a tippek a nulla felé; nézd meg azt is, mi történik, ha a szorzó 1-nél nagyobb.</p>
+</div><iframe class="beagyazott-demo" src="../../gyakorlat/alkalmazasok/h23-strategia.html#K40" title="Próbáld ki: a szépségverseny-játék" loading="lazy" style="width:100%;height:1050px;border:1px solid #d8dee6;border-radius:4px;background:#fff"></iframe><p class="demo-lab"><a href="../../gyakorlat/alkalmazasok/h23-strategia.html#K40" target="_blank" rel="noopener">Megnyitás külön lapon</a></p></div>
+<div class="doboz doboz-pydemo"><div class="doboz-cim">Kognitív hierarchia és versenyfutás a mélypont felé</div><div class="doboz-tartalom">
+<p>A kód a kognitív hierarchia modell szerinti tippeket és átlagot számolja, majd egy ötvenfős csoport öt körét szimulálja, amelyben mindenki az előző kör átlagának kétharmadát tippeli, kis egyéni eltéréssel.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> math <span class="im">import</span> exp, factorial</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> kognitiv_hierarchia(tau, p<span class="op">=</span><span class="dv">2</span><span class="op">/</span><span class="dv">3</span>, K<span class="op">=</span><span class="dv">12</span>):</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Poisson-eloszlású gondolkodási szintek: a k-adik szint</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="co">    a nála alacsonyabb szintek keverékére ad legjobb választ."""</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>    f <span class="op">=</span> np.array([exp(<span class="op">-</span>tau) <span class="op">*</span> tau<span class="op">**</span>k <span class="op">/</span> factorial(k)</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>                  <span class="cf">for</span> k <span class="kw">in</span> <span class="bu">range</span>(K)])</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>    f <span class="op">/=</span> f.<span class="bu">sum</span>()</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>    tipp <span class="op">=</span> [<span class="fl">50.0</span>]                         <span class="co"># 0. szint: átlagosan 50</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> k <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, K):</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>        w <span class="op">=</span> f[:k] <span class="op">/</span> f[:k].<span class="bu">sum</span>()</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>        tipp.append(p <span class="op">*</span> np.dot(w, tipp))  <span class="co"># legjobb válasz</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>    tipp <span class="op">=</span> np.array(tipp)</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> tipp, np.dot(f, tipp)</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>tipp, atlag <span class="op">=</span> kognitiv_hierarchia(<span class="fl">1.5</span>)</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"szintenkénti tippek:"</span>, np.<span class="bu">round</span>(tipp[:<span class="dv">5</span>], <span class="dv">1</span>))</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"átlag </span><span class="sc">{</span>atlag<span class="sc">:.1f}</span><span class="ss">, nyerő szám </span><span class="sc">{</span><span class="dv">2</span> <span class="op">/</span> <span class="dv">3</span> <span class="op">*</span> atlag<span class="sc">:.1f}</span><span class="ss">"</span>)</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a><span class="co"># Ismételt játék: mindenki az előző kör átlagának 2/3-át tippeli,</span></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a><span class="co"># kis egyéni eltéréssel -&gt; versenyfutás a nulla felé</span></span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(<span class="dv">4</span>)</span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>tippek <span class="op">=</span> np.clip(rng.normal(atlag, <span class="dv">15</span>, <span class="dv">50</span>), <span class="dv">0</span>, <span class="dv">100</span>)</span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> kor <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, <span class="dv">6</span>):</span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>    cel <span class="op">=</span> <span class="dv">2</span> <span class="op">/</span> <span class="dv">3</span> <span class="op">*</span> tippek.mean()</span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>kor<span class="sc">}</span><span class="ss">. kör: átlag </span><span class="sc">{</span>tippek<span class="sc">.</span>mean()<span class="sc">:5.1f}</span><span class="ss">, "</span></span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>          <span class="ss">f"nyerő szám </span><span class="sc">{</span>cel<span class="sc">:5.1f}</span><span class="ss">"</span>)</span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>    tippek <span class="op">=</span> np.clip(cel <span class="op">*</span> rng.lognormal(<span class="dv">0</span>, <span class="fl">0.3</span>, <span class="dv">50</span>), <span class="dv">0</span>, <span class="dv">100</span>)</span></code></pre></div><button title="Másolás a vágólapra" class="code-copy-button"><i class="bi"></i></button></div>
+<p>A futás eredménye: a szintek tippjei 50; 33,3; 26,7; 23,9; 22,8, az átlag 33,5, a nyerő szám 22,3. Az ismételt játékban az átlag öt kör alatt 32,1-ről 8,4-re csökken.</p>
+</div></div>
+</section>
+<section id="sec-kevert" class="level2" data-number="23.4">
+<h2 data-number="23.4" class="anchored" data-anchor-id="sec-kevert"><span class="header-section-number">23.4.</span> Kevert stratégia és közömbösség</h2>
+<p>Ha a két szervezet nem tud egyeztetni, és egyik egyensúly sem tűnik ki, mindkettő bizonytalan a másik választásában. Ilyenkor a <strong>kevert stratégia</strong> fogalma segít: a szereplő valószínűségekkel választ a stratégiái között. A kevert egyensúlyban minden szereplő úgy választja a saját valószínűségeit, hogy a <strong>másik fél közömbös</strong> legyen a stratégiái között; különben a másik egyértelműen a jobbikat választaná.</p>
+<p>Jelölje <span class="math inline">\(q\)</span> annak valószínűségét, hogy a versenytárs a nagy pályázatot választja. A saját várható kifizetésünk a nagy pályázattal <span class="math inline">\(4q + 10(1-q)\)</span>, a kicsivel <span class="math inline">\(6q + 2(1-q)\)</span>. A kettő akkor egyenlő, ha</p>
+<p><span class="math display">\[
+4q + 10(1-q) = 6q + 2(1-q) \quad\Longrightarrow\quad q^{*} = 0{,}8.
+\]</span></p>
+<p>A <a href="#fig-vegyes" class="quarto-xref"><span>23.3</span></a>. ábra ezt mutatja: ha a versenytárs 80%-nál kisebb valószínűséggel célozza a nagyot, nekünk a nagy a legjobb válasz, ha nagyobbal, akkor a kicsi. A szimmetrikus kevert egyensúlyban mindkét szervezet 0,8 valószínűséggel pályázik a nagyra, és a várható kifizetésük 5,2 millió Ft.</p>
+<div id="fig-vegyes" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-vegyes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/f23-vegyes.svg" class="img-fluid figure-img" style="width:88.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-vegyes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<span class="abraszam">23.3. ábra.</span> A saját várható kifizetés a versenytárs választásának valószínűsége függvényében. A két egyenes a <span class="math inline">\(q^{*}=0{,}8\)</span> pontban metszi egymást.
+</figcaption>
+</figure>
+</div>
+<p>A kevert egyensúly tanulságos következménye, hogy a két szervezet az esetek 68%-ában ugyanazt a pályázatot választja (<span class="math inline">\(0{,}8^2 + 0{,}2^2 = 0{,}68\)</span>), és mindketten rosszabbul járnak, mint bármelyik tiszta egyensúlyban. A koordináció hiánya tehát költséges; ez indokolja, hogy a gyakorlatban a szereplők jelzésekkel, előzetes egyeztetéssel vagy munkamegosztással próbálják elkerülni az ütközést.</p>
+<div class="doboz doboz-pelda"><div class="doboz-cim">Mit jelent a véletlenszerű választás egy szervezet számára?</div><div class="doboz-tartalom">
+<p>Egy szervezet ritkán dob fel érmét. A kevert stratégia értelmezése inkább az, hogy a versenytárs <strong>nem tudja előre megjósolni</strong> a döntésünket; vagy hogy egy sok hasonló szervezetből álló sokaságban a szervezetek 80%-a választja a nagy pályázatot. A modell azt mondja meg, mekkora ez az arány, amelynél már senkinek sem éri meg változtatni.</p>
+</div></div>
+</section>
+<section id="sec-blotto" class="level2" data-number="23.5">
+<h2 data-number="23.5" class="anchored" data-anchor-id="sec-blotto"><span class="header-section-number">23.5.</span> Erőforrások elosztása: a Blotto-játék</h2>
+<div class="nyitokartya" id="kartya-K20"><div class="nk-cim">Hová tedd az erőforrásaidat, ha a másik is választ?</div><div class="nk-tartalom">
+<p>Két szervezet három piaci szegmensben verseng, és mindkettő ugyanannyi értékesítőt tud elosztani köztük. Egy szegmenst az nyer meg, aki több embert küld oda, és az nyer, aki több szegmenst megszerez.</p>
+<p><strong>A lényeg:</strong> Erőforrás-elosztási versenyben nincs legjobb tiszta elosztás; a kiszámíthatóság hátrány, a gyengébb félnek koncentrálnia kell.</p>
+<p><strong>Kérdés:</strong> Ha kevesebb erőforrásod van, melyik frontot adnád fel tudatosan?</p>
+</div><div class="nk-lab"><span class="nk-statusz">Szemléltető, kitalált helyzet</span><a class="nk-gomb" href="../../gyakorlat/alkalmazasok/h23-strategia.html#K20" target="_blank" rel="noopener">Próbáld ki</a></div></div>
+<p>A <strong>Blotto-játékot</strong> Émile Borel fogalmazta meg 1921-ben <span class="citation" data-cites="borel1921">(<a href="../irodalom.html#ref-borel1921" role="doc-biblioref">Borel 1921</a>)</span>. Két szereplő véges erőforrást oszt el több front (piac, szegmens, választókerület) között; egy frontot az nyer, aki oda többet tett, és a játékot az nyeri, aki több frontot megszerez. A játék az erőforrás-allokáció stratégiai változata: a <a href="13-portfolio.html" class="quarto-xref"><span>13</span></a>. fejezet portfóliójában a projektek értéke rögzített volt, itt viszont attól függ, mennyit tesz ugyanoda a versenytárs.</p>
+<div id="fig-blotto" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-blotto-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/f23-blotto.svg" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-blotto-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<span class="abraszam">23.4. ábra.</span> Bal: a Blotto-játékban minden tiszta elosztásra van legyőző válasz (A → B → C → (0; 1; 5) → A), ezért nincs legjobb tiszta elosztás. Jobb: három fronton a gyengébb fél garantált várható eredménye az erőforrás-arány függvényében (nyerés 1, döntetlen 0,5).
+</figcaption>
+</figure>
+</div>
+<p>A <a href="#fig-blotto" class="quarto-xref"><span>23.4</span></a>. ábra bal oldala a játék legfontosabb tulajdonságát mutatja: <strong>a nyerés nem tranzitív</strong>. Három front és 6–6 egység esetén az egyenletes (2; 2; 2) elosztást legyőzi a (3; 3; 0), azt a (4; 0; 2), azt a (0; 1; 5), amelyet viszont az egyenletes elosztás győz le. Minden kiszámítható elosztásnak van ellenszere, ezért az egyensúly csak kevert stratégiával érhető el. A lineáris programozással (<a href="../fuggelek/a-matematika.html" class="quarto-xref"><span>A</span></a>. függelék) kiszámított egyik egyensúlyban mindkét fél egyenlő valószínűséggel választja a (4; 2; 0), a (0; 4; 2) és a (2; 0; 4) elosztást; az egyenletes elosztás nem szerepel benne. (Az egyensúlyi kevert stratégia nem egyértelmű, de a játék értéke igen: szimmetrikus esetben 0.)</p>
+<p>Az ábra jobb oldala egy aszimmetrikus változatot mutat: az erősebb félnek 10 egysége van, a gyengébbnek 6–10. Ha a gyengébbnek legfeljebb 6 egysége van, mindig veszít. 7 egységgel a garantált várható eredménye 0,117, 8-cal 0,267, 9-cel 0,361. Az optimális stratégiája 7 és 8 egységnél minden esetben <strong>felad egy frontot</strong>, és a maradék kettőre koncentrál. Brian Roberson a folytonos változatra általánosan levezette az egyensúlyi stratégiákat, és megmutatta, hogy a gyengébb fél a frontok egy részének véletlenszerű feladásával és a többire való koncentrálással tud esélyes maradni <span class="citation" data-cites="roberson2006">(<a href="../irodalom.html#ref-roberson2006" role="doc-biblioref">Roberson 2006</a>)</span>. A játéknak azóta szövetségi és sokfrontos kiterjesztései is vannak <span class="citation" data-cites="kovenock2012">(<a href="../irodalom.html#ref-kovenock2012" role="doc-biblioref">Kovenock és Roberson 2012</a>)</span>.</p>
+<div class="doboz doboz-demo"><div class="doboz-cim">Próbáld ki: stratégiai műhely</div><div class="doboz-tartalom">
+<p>A pályázati nézetben változtasd a két keretet és az ütközés költségét, és figyeld, hogyan mozog a közömbösségi pont. A Blotto-nézetben előbb tippeld meg, melyik elosztás a legerősebb, majd játssz a gép ellen: az alkalmazás megmutatja, melyik elosztásod győzhető le, és kiszámítja a kevert egyensúlyt.</p>
+</div><iframe class="beagyazott-demo" src="../../gyakorlat/alkalmazasok/h23-strategia.html#K20" title="Próbáld ki: stratégiai műhely" loading="lazy" style="width:100%;height:980px;border:1px solid #d8dee6;border-radius:4px;background:#fff"></iframe><p class="demo-lab"><a href="../../gyakorlat/alkalmazasok/h23-strategia.html#K20" target="_blank" rel="noopener">Megnyitás külön lapon</a></p></div>
+</section>
+<section id="sec-sorrendi" class="level2" data-number="23.6">
+<h2 data-number="23.6" class="anchored" data-anchor-id="sec-sorrendi"><span class="header-section-number">23.6.</span> Sorrend és elköteleződés</h2>
+<p>Sok helyzetben a szereplők nem egyszerre, hanem egymás után lépnek, és a későbbi szereplő látja a korábbi döntését. Az ilyen <strong>sorrendi játékot</strong> játékfával írjuk le, és a <a href="14-dontesi-fak.html#sec-visszagongyolites" class="quarto-xref"><span>14.4</span></a>. szakaszban megismert <strong>visszagöngyölítéssel</strong> oldjuk meg: az utolsó döntéstől visszafelé haladva minden döntési pontban kiválasztjuk a döntéshozó számára legjobb lépést.</p>
+<div id="fig-jatekfa" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-jatekfa-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/f23-jatekfa.svg" class="img-fluid figure-img" style="width:92.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-jatekfa-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<span class="abraszam">23.5. ábra.</span> Belépési játék. Az inkumbens alkalmazkodni fog, ha a belépő már a piacon van, ezért az árháborúval való fenyegetés nem hihető, és a belépő belép.
+</figcaption>
+</figure>
+</div>
+<p>A <a href="#fig-jatekfa" class="quarto-xref"><span>23.5</span></a>. ábrán egy új szolgáltató (a belépő) azt mérlegeli, belépjen-e egy piacra, ahol egy szervezet (az inkumbens) már működik. Az inkumbens árháborúval fenyeget. Ha azonban a belépő már belépett, az inkumbensnek az alkalmazkodás jobb (5 &gt; 2), ezért a fenyegetés <strong>nem hihető</strong>: a belépő ezt előre látja, és belép. A visszagöngyölítéssel kapott megoldás a <strong>részjáték-tökéletes egyensúly</strong>; Reinhard Selten ezzel a fogalommal szűrte ki azokat a Nash-egyensúlyokat, amelyek hiteltelen fenyegetésekre épülnek <span class="citation" data-cites="selten1975">(<a href="../irodalom.html#ref-selten1975" role="doc-biblioref">Selten 1975</a>)</span>.</p>
+<p>A tanulság a döntéshozó számára az <strong>elköteleződés</strong> szerepe <span class="citation" data-cites="schelling1960">(<a href="../irodalom.html#ref-schelling1960" role="doc-biblioref">Schelling 1960</a>)</span>. Az inkumbens akkor tudná elriasztani a belépőt, ha a fenyegetését hihetővé tenné: például ha előre beruházna olyan kapacitásba, amely mellett az árháború már valóban jobb lenne neki, mint az alkalmazkodás. Paradox módon a saját választási lehetőségeink szűkítése javíthatja a helyzetünket, mert megváltoztatja a másik fél várakozásait. A pályázati versenyben a korai, nyilvános szándéknyilatkozat ugyanezt a szerepet tölti be.</p>
+<div class="doboz doboz-hiba"><div class="doboz-cim">Az elköteleződés csak akkor működik, ha a másik fél érzékeli és hiszi</div><div class="doboz-tartalom">
+<p>Egy belső döntés, amelyről a versenytárs nem tud, nem változtat a viselkedésén. Az elköteleződésnek láthatónak, költségesnek és nehezen visszafordíthatónak kell lennie. Egy olcsón visszavonható bejelentés nem hiteles jelzés.</p>
+</div></div>
+</section>
+<section id="sec-jatek-hatarok" class="level2" data-number="23.7">
+<h2 data-number="23.7" class="anchored" data-anchor-id="sec-jatek-hatarok"><span class="header-section-number">23.7.</span> A játékelméleti modell feltevései és határai</h2>
+<p>A játékelméleti modellek erős feltevésekre épülnek, és ezeket minden alkalmazásnál meg kell vizsgálni <span class="citation" data-cites="osborne2004 page2018">(<a href="../irodalom.html#ref-osborne2004" role="doc-biblioref">Osborne 2004</a>; <a href="../irodalom.html#ref-page2018" role="doc-biblioref">Page 2018</a>)</span>:</p>
+<ul>
+<li><strong>ismert szereplők és stratégiák:</strong> a valóságban nem mindig tudjuk, kik a versenytársak, és milyen lehetőségeik vannak;</li>
+<li><strong>ismert kifizetések:</strong> a másik fél céljait és értékeit gyakran csak becsülni tudjuk; ha a kifizetések bizonytalanok, a modell érzékenységvizsgálatot igényel (<a href="16-monte-carlo.html" class="quarto-xref"><span>16</span></a>. fejezet);</li>
+<li><strong>racionalitás és a racionalitás közös tudása:</strong> mindenki a saját kifizetését maximalizálja, és ezt a többiekről is feltételezi; a valóságban a korlátozott racionalitás (<a href="03-itelet.html#sec-korlatozott-racionalitas" class="quarto-xref"><span>3.1</span></a>. szakasz) és a tanulás gyakran fontosabb;</li>
+<li><strong>egyszeri játék:</strong> ha ugyanazok a szereplők ismételten találkoznak, a jövőbeli kapcsolat megváltoztatja az ösztönzőket; ezzel a <a href="24-egyuttmukodes.html" class="quarto-xref"><span>24</span></a>. fejezet foglalkozik.</li>
+</ul>
+<p>A modell értéke ezért ritkán a pontos előrejelzés. Sokkal inkább abban áll, hogy rákényszerít a másik fél nézőpontjának végiggondolására: mit akar, mit tud rólunk, és mit tenne a mi lehetséges lépéseinkre.</p>
+<div class="doboz doboz-osszefoglalo"><div class="doboz-cim">Összefoglalás</div><div class="doboz-tartalom">
+<ul>
+<li>A stratégiai helyzetet szereplők, stratégiák és kifizetések írják le; kétszereplős esetben kifizetési táblázattal.</li>
+<li>A Nash-egyensúlyban minden stratégia legjobb válasz a többiekére; több egyensúly esetén a fókuszpontok és a kommunikáció döntik el a kimenetet.</li>
+<li>A koordinációs játékokban az összehangolás a lényeg; a kultúra sok kérdésben kialakult koordinációs egyensúly, és a helyi hasonulás tartós globális sokféleséghez vezethet.</li>
+<li>A szépségverseny-játékban az egyensúly 0, de az emberek átlagosan egy-két lépést gondolnak előre; a legjobb döntés a többiek tényleges gondolkodási mélységétől függ, ismétléskor pedig a tippek a mélypont felé csúsznak.</li>
+<li>A kevert egyensúlyban a valószínűségek a másik felet közömbössé teszik; a koordináció hiánya gyakori ütközéshez és veszteséghez vezet (a példában 68%).</li>
+<li>A Blotto-játékban nincs legjobb tiszta elosztás; a gyengébb fél optimálisan felad frontokat, és a többire koncentrál.</li>
+<li>A sorrendi játékot visszagöngyölítéssel oldjuk meg; a hiteltelen fenyegetés nem hat, a látható és költséges elköteleződés igen.</li>
+<li>A modell feltevései (ismert kifizetések, racionalitás, egyszeri játék) ritkán teljesülnek pontosan; a modell fő haszna a másik fél nézőpontjának végiggondolása.</li>
+</ul>
+</div></div>
+<div class="doboz doboz-onell"><div class="doboz-cim">Önellenőrzés</div><div class="doboz-tartalom">
+<ol type="1">
+<li>Miért nincs domináns stratégia a pályázati versenyben?</li>
+<li>Mi a különbség a Nash-egyensúly és a résztvevők számára legjobb kimenet között?</li>
+<li>A versenytárs 60% valószínűséggel pályázik a nagyra. Melyik pályázat a legjobb válasz, és mennyi a várható kifizetésünk?</li>
+<li>Miért előnytelen a Blotto-játékban az egyenletes, „mindenhová egyformán” elosztás?</li>
+<li>Mitől válik hihetővé egy fenyegetés egy sorrendi játékban?</li>
+<li>A szépségverseny-játékban a szorzó <span class="math inline">\(p = 1/2\)</span>. Mit tippel egy 2. szintű gondolkodó, és mi a Nash-egyensúly?</li>
+<li>Miért nem érdemes egyedül áttérni egy jobb, de még senki által nem használt szoftverre egy olyan csapatban, ahol mindenki ugyanazt az elavult rendszert használja?</li>
+</ol>
+<details class="megoldas"><summary>Megoldás</summary>
+<ol type="1">
+<li>Mert a legjobb választás a másik fél döntésétől függ: a versenytárs nagy pályázatára a kicsi, a kicsire a nagy a legjobb válasz.</li>
+<li>A Nash-egyensúlyban egyik szereplőnek sem éri meg egyedül eltérni, de a kimenet lehet rosszabb, mint egy másik, összehangolt kimenet. A pályázati versenyben a kevert egyensúly várható értéke (5,2) mindkét fél számára rosszabb, mint bármelyik tiszta egyensúly.</li>
+<li><span class="math inline">\(q = 0{,}6 &lt; 0{,}8\)</span>, ezért a nagy pályázat: <span class="math inline">\(4\cdot0{,}6 + 10\cdot0{,}4 = 6{,}4\)</span> millió Ft (a kicsivel <span class="math inline">\(6\cdot0{,}6 + 2\cdot0{,}4 = 4{,}4\)</span> lenne).</li>
+<li>Mert kiszámítható: egy olyan elosztás, amely két frontra koncentrál, és a harmadikat feladja, mindig legyőzi.</li>
+<li>Attól, hogy a fenyegetés végrehajtása abban a helyzetben, amikor sorra kerül, a fenyegető érdeke is legyen; ezt egy előzetes, látható és költséges elköteleződés (például kapacitásberuházás) teremtheti meg.</li>
+<li>A 0. szint átlagosan 50-et, az 1. szint <span class="math inline">\(50/2 = 25\)</span>-öt, a 2. szint <span class="math inline">\(25/2 = 12{,}5\)</span>-öt tippel. A Nash-egyensúly most is 0.</li>
+<li>Mert koordinációs játékról van szó: a rendszer értéke attól is függ, hányan használják ugyanazt. Egyoldalú áttérés esetén az átállónak kell vállalnia az összehangolás költségét (fájlcsere, közös munka), ezért a jobb egyensúlyba csak közös, összehangolt váltással lehet átlépni.</li>
+</ol>
+</details>
+</div></div>
+<div class="doboz doboz-forras"><div class="doboz-cim">Továbbolvasás</div><div class="doboz-tartalom">
+<ul>
+<li>Osborne, M. J. (2004): <em>An Introduction to Game Theory</em> – a játékelmélet bevezető tankönyve <span class="citation" data-cites="osborne2004">(<a href="../irodalom.html#ref-osborne2004" role="doc-biblioref">Osborne 2004</a>)</span>.</li>
+<li>Nash, J. F. (1950): Equilibrium points in n-person games <span class="citation" data-cites="nash1950">(<a href="../irodalom.html#ref-nash1950" role="doc-biblioref">Nash 1950</a>)</span>.</li>
+<li>Schelling, T. C. (1960): <em>The Strategy of Conflict</em> – fókuszpontok és elköteleződés <span class="citation" data-cites="schelling1960">(<a href="../irodalom.html#ref-schelling1960" role="doc-biblioref">Schelling 1960</a>)</span>.</li>
+<li>Axelrod, R. (1997): The dissemination of culture – helyi hasonulás és globális sokféleség <span class="citation" data-cites="axelrod1997">(<a href="../irodalom.html#ref-axelrod1997" role="doc-biblioref">Axelrod 1997</a>)</span>.</li>
+<li>Keynes, J. M. (1936); Nagel, R. (1995); Camerer, C. F., Ho, T.-H., Chong, J.-K. (2004) – a szépségverseny-játék és a kognitív hierarchia <span class="citation" data-cites="keynes1936 nagel1995 camerer2004">(<a href="../irodalom.html#ref-keynes1936" role="doc-biblioref">Keynes 1936</a>; <a href="../irodalom.html#ref-nagel1995" role="doc-biblioref">Nagel 1995</a>; <a href="../irodalom.html#ref-camerer2004" role="doc-biblioref">Camerer és mtsai. 2004</a>)</span>.</li>
+<li>Roberson, B. (2006): The Colonel Blotto game <span class="citation" data-cites="roberson2006">(<a href="../irodalom.html#ref-roberson2006" role="doc-biblioref">Roberson 2006</a>)</span>.</li>
+<li>Selten, R. (1975) – a részjáték-tökéletes egyensúly <span class="citation" data-cites="selten1975">(<a href="../irodalom.html#ref-selten1975" role="doc-biblioref">Selten 1975</a>)</span>.</li>
+</ul>
+</div></div>
+<div class="doboz doboz-labor"><div class="doboz-cim">Gyakorlat</div><div class="doboz-tartalom">
+<p>A Döntési műhely 23. műhelyében a stratégiai alkalmazással (H23) a pályázati versenyt, a Blotto-játékot és a szépségverseny-játékot próbálhatod ki, és megkeresheted a közömbösségi pontot más keretek mellett is. Az N23 notebook lineáris programozással számítja ki a Blotto-játék kevert egyensúlyát, és ellenőrzi a fejezet számait.</p>
+</div></div>
+
+
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-axelrod1997" class="csl-entry" role="listitem">
+Axelrod, Robert. 1997. <span>„The Dissemination of Culture: A Model with Local Convergence and Global Polarization”</span>. <em>Journal of Conflict Resolution</em> 41 (2): 203–26. <a href="https://doi.org/10.1177/0022002797041002001">https://doi.org/10.1177/0022002797041002001</a>.
+</div>
+<div id="ref-borel1921" class="csl-entry" role="listitem">
+Borel, Émile. 1921. <span>„La th<span>é</span>orie du jeu et les <span>é</span>quations int<span>é</span>grales <span>à</span> noyau sym<span>é</span>trique”</span>. <em>Comptes Rendus de l’Acad<span class="nocase">é</span>mie des Sciences</em> 173: 1304–8.
+</div>
+<div id="ref-camerer2004" class="csl-entry" role="listitem">
+Camerer, Colin F., Teck-Hua Ho, és Juin-Kuan Chong. 2004. <span>„A Cognitive Hierarchy Model of Games”</span>. <em>The Quarterly Journal of Economics</em> 119 (3): 861–98. <a href="https://doi.org/10.1162/0033553041502225">https://doi.org/10.1162/0033553041502225</a>.
+</div>
+<div id="ref-keynes1936" class="csl-entry" role="listitem">
+Keynes, John Maynard. 1936. <em>The General Theory of Employment, Interest and Money</em>. Macmillan.
+</div>
+<div id="ref-kovenock2012" class="csl-entry" role="listitem">
+Kovenock, Dan, és Brian Roberson. 2012. <span>„Coalitional <span>Colonel Blotto</span> games with application to the economics of alliances”</span>. <em>Journal of Public Economic Theory</em> 14 (4): 653–76. <a href="https://doi.org/10.1111/j.1467-9779.2012.01556.x">https://doi.org/10.1111/j.1467-9779.2012.01556.x</a>.
+</div>
+<div id="ref-nagel1995" class="csl-entry" role="listitem">
+Nagel, Rosemarie. 1995. <span>„Unraveling in Guessing Games: An Experimental Study”</span>. <em>American Economic Review</em> 85 (5): 1313–26.
+</div>
+<div id="ref-nash1950" class="csl-entry" role="listitem">
+Nash, John F. 1950. <span>„Equilibrium Points in <span class="math inline">\(n\)</span>-Person Games”</span>. <em>Proceedings of the National Academy of Sciences</em> 36 (1): 48–49. <a href="https://doi.org/10.1073/pnas.36.1.48">https://doi.org/10.1073/pnas.36.1.48</a>.
+</div>
+<div id="ref-vonneumann1944" class="csl-entry" role="listitem">
+Neumann, John von, és Oskar Morgenstern. 1944. <em>Theory of Games and Economic Behavior</em>. Princeton University Press.
+</div>
+<div id="ref-osborne2004" class="csl-entry" role="listitem">
+Osborne, Martin J. 2004. <em>An Introduction to Game Theory</em>. Oxford University Press.
+</div>
+<div id="ref-page2018" class="csl-entry" role="listitem">
+Page, Scott E. 2018. <em>The Model Thinker: What You Need to Know to Make Data Work for You</em>. Basic Books.
+</div>
+<div id="ref-page_modelthinking" class="csl-entry" role="listitem">
+Page, Scott E. é. n. <em>Model Thinking</em>. Michigan Online, University of Michigan, online kurzus. <a href="https://online.umich.edu/courses/model-thinking/">https://online.umich.edu/courses/model-thinking/</a>.
+</div>
+<div id="ref-roberson2006" class="csl-entry" role="listitem">
+Roberson, Brian. 2006. <span>„The Colonel Blotto Game”</span>. <em>Economic Theory</em> 29 (1): 1–24. <a href="https://doi.org/10.1007/s00199-005-0071-5">https://doi.org/10.1007/s00199-005-0071-5</a>.
+</div>
+<div id="ref-schelling1960" class="csl-entry" role="listitem">
+Schelling, Thomas C. 1960. <em>The Strategy of Conflict</em>. Harvard University Press.
+</div>
+<div id="ref-selten1975" class="csl-entry" role="listitem">
+Selten, Reinhard. 1975. <span>„Reexamination of the perfectness concept for equilibrium points in extensive games”</span>. <em>International Journal of Game Theory</em> 4 (1): 25–55. <a href="https://doi.org/10.1007/BF01766400">https://doi.org/10.1007/BF01766400</a>.
+</div>
+</div>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Kimásolva!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Kimásolva!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/complexsystemsintelligence\.github\.io\/modellalapu-donteshozas\/kezikonyv\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../fejezetek/22-halozatok.html" class="pagination-link" aria-label="Hálózatok, aggregáció és emergens következmények">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">22.</span>&nbsp; <span class="chapter-title">Hálózatok, aggregáció és emergens következmények</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../fejezetek/24-egyuttmukodes.html" class="pagination-link" aria-label="Együttműködés, közös erőforrás és mechanizmustervezés">
+        <span class="nav-page-text"><span class="chapter-number">24.</span>&nbsp; <span class="chapter-title">Együttműködés, közös erőforrás és mechanizmustervezés</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>© 2026 Abonyi János · Pannon Egyetem · CC BY-NC-SA 4.0</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/ComplexSystemsIntelligence/modellalapu-donteshozas/edit/main/kezikonyv/fejezetek/23-strategiai-kolcsonhatas.qmd" class="toc-action"><i class="bi bi-github"></i>Oldal szerkesztése</a></li><li><a href="https://github.com/ComplexSystemsIntelligence/modellalapu-donteshozas/issues/new" class="toc-action"><i class="bi empty"></i>Hiba vagy javaslat bejelentése</a></li><li><a href="https://github.com/ComplexSystemsIntelligence/modellalapu-donteshozas/blob/main/kezikonyv/fejezetek/23-strategiai-kolcsonhatas.qmd" class="toc-action"><i class="bi empty"></i>Forrás megtekintése</a></li></ul></div></div>
+    <div class="nav-footer-right">
+<p><a href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/">Döntési műhely</a> · <a href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/kartyak.html" target="_blank" rel="noopener">Kártyalapozó</a></p>
+</div>
+  </div>
+</footer>
+
+
+
+
+<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

@@ -1,0 +1,1383 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="hu" xml:lang="hu"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="Nyílt hozzáférésű tankönyv arról, hogyan válasszunk és használjunk modelleket egy döntési helyzetben: a probléma megfogalmazásától a többkritériumos értékelésen, a bizonytalanság, a dinamika és a stratégiai kölcsönhatás modellezésén át az ellenőrizhető, felülvizsgálható döntési javaslatig.">
+
+<title>24&nbsp; Együttműködés, közös erőforrás és mechanizmustervezés – Modellalapú döntéshozatal</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../fejezetek/25-tanulas.html" rel="next">
+<link href="../fejezetek/23-strategiai-kolcsonhatas.html" rel="prev">
+<link href="../assets/logo/pe-favicon.png" rel="icon" type="image/png">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-18038207a4bfd50187eff2b2f0526436.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-2f20d450b8e303f17f50077d50f84fd3.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Nincs találat",
+    "search-matching-documents-text": "találat",
+    "search-copy-link-title": "Keresési hivatkozás másolása",
+    "search-hide-matches-text": "További találatok elrejtése",
+    "search-more-match-text": "további találat ebben a fejezetben",
+    "search-more-matches-text": "további találat ebben a fejezetben",
+    "search-clear-button-title": "Törlés",
+    "search-text-placeholder": "Keresés a könyvben",
+    "search-detached-cancel-button-title": "Mégse",
+    "search-submit-button-title": "Keresés",
+    "search-label": "Keresés"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<meta property="og:title" content="24&nbsp; Együttműködés, közös erőforrás és mechanizmustervezés – Modellalapú döntéshozatal">
+<meta property="og:description" content="Nyílt hozzáférésű tankönyv arról, hogyan válasszunk és használjunk modelleket egy döntési helyzetben: a probléma megfogalmazásától a többkritériumos értékelésen, a bizonytalanság, a dinamika és a stratégiai kölcsönhatás modellezésén át az ellenőrizhető, felülvizsgálható döntési javaslatig.">
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/kezikonyv/abrak/gen/terkep-24.svg">
+<meta property="og:site_name" content="Modellalapú döntéshozatal">
+</head>
+
+<body class="nav-sidebar docked nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/">
+    <span class="navbar-title">Modellalapú döntéshozatal</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Navigáció ki/be" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link active" href="../index.html" aria-current="page"> 
+<span class="menu-text">Tankönyv</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/"> 
+<span class="menu-text">Döntési műhely</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="https://complexsystemsintelligence.github.io/#textbooks"> 
+<span class="menu-text">Összes tankönyv</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+    <a href="https://github.com/ComplexSystemsIntelligence/modellalapu-donteshozas/tree/main/kezikonyv/" title="Forráskód" class="quarto-navigation-tool px-1" aria-label="Forráskód"><i class="bi bi-github"></i></a>
+    <div class="dropdown">
+      <a href="" title="Letöltés" id="quarto-navigation-tool-dropdown-0" class="quarto-navigation-tool dropdown-toggle px-1" data-bs-toggle="dropdown" aria-expanded="false" role="link" aria-label="Letöltés"><i class="bi bi-download"></i></a>
+      <ul class="dropdown-menu" aria-labelledby="quarto-navigation-tool-dropdown-0">
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="../modellalapu-donteshozas.pdf">
+              <i class="bi bi-file-pdf pe-1"></i>
+            Letöltés PDF
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="../modellalapu-donteshozas.epub">
+              <i class="bi bi-journal pe-1"></i>
+            Letöltés ePub
+            </a>
+          </li>
+      </ul>
+    </div>
+</div>
+            <div id="quarto-search" class="" title="Keresés"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Oldalsáv ki/be" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../fejezetek/23-strategiai-kolcsonhatas.html">VI. rész – Más szereplők, együttműködés és tanulás</a></li><li class="breadcrumb-item"><a href="../fejezetek/24-egyuttmukodes.html"><span class="chapter-number">24.</span>&nbsp; <span class="chapter-title">Együttműködés, közös erőforrás és mechanizmustervezés</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Section">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/" class="sidebar-logo-link">
+      <img src="../assets/logo/pe-cimer-nevjel-fekvo-kek.svg" alt="Pannon Egyetem" class="sidebar-logo light-content py-0 d-lg-inline d-none">
+      <img src="../assets/logo/pe-cimer-nevjel-fekvo-kek.svg" alt="Pannon Egyetem" class="sidebar-logo dark-content py-0 d-lg-inline d-none">
+      </a>
+      </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Előszó</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">I. rész – A döntési helyzet megértése</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/01-modellek.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1.</span>&nbsp; <span class="chapter-title">Miért és hogyan gondolkodunk modellekkel?</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/02-problema.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2.</span>&nbsp; <span class="chapter-title">A döntési probléma megfogalmazása</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/03-itelet.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3.</span>&nbsp; <span class="chapter-title">Emberi ítélet, önismeret és döntési torzítások</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/04-alternativak.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4.</span>&nbsp; <span class="chapter-title">Alternatívák előállítása és kreatív problémamegoldás</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">II. rész – Személyes és stratégiai áttekintés</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/05-prioritasok.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5.</span>&nbsp; <span class="chapter-title">Személyes célok, figyelem és prioritások</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/06-strategia.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6.</span>&nbsp; <span class="chapter-title">Stratégiai helyzetkép és portfóliógondolkodás</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">III. rész – Többkritériumos döntéstámogatás</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/07-kriteriumok.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7.</span>&nbsp; <span class="chapter-title">Kritériumok, mérési skálák és kizáró feltételek</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/08-ertekfuggvenyek.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8.</span>&nbsp; <span class="chapter-title">Értékfüggvények, súlyok és additív értékelés</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/09-ahp.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9.</span>&nbsp; <span class="chapter-title">AHP: páronkénti összehasonlítás</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/10-topsis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10.</span>&nbsp; <span class="chapter-title">TOPSIS és az ideális megoldás közelsége</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/11-outranking.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11.</span>&nbsp; <span class="chapter-title">Outranking: PROMETHEE és ELECTRE</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/12-csoport-robusztussag.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12.</span>&nbsp; <span class="chapter-title">Csoportos döntés, érzékenység és robusztusság</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/13-portfolio.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13.</span>&nbsp; <span class="chapter-title">Erőforrás-elosztás és többcélú optimalizálás</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">IV. rész – Bizonytalanság és információ</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/14-dontesi-fak.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14.</span>&nbsp; <span class="chapter-title">Döntési fák, valószínűség és hasznosság</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/15-bayes-informacio.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15.</span>&nbsp; <span class="chapter-title">Bayes-frissítés és az információ értéke</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/16-monte-carlo.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16.</span>&nbsp; <span class="chapter-title">Monte Carlo-szimuláció és bizonytalan következmények</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/17-mely-bizonytalansag.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17.</span>&nbsp; <span class="chapter-title">Mély bizonytalanság, ritka esemény és robusztus döntés</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">V. rész – Adatok, idő és összetett rendszerek</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/18-adatok-oksag.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18.</span>&nbsp; <span class="chapter-title">Adatok, előrejelzés, okság és modellvalidálás</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/19-idobeli-kovetkezmenyek.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19.</span>&nbsp; <span class="chapter-title">Időbeli következmények: készletek, növekedés és stabilitás</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/20-allapotvaltasok.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20.</span>&nbsp; <span class="chapter-title">Állapotváltások és szekvenciális döntések</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/21-diffuzio.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21.</span>&nbsp; <span class="chapter-title">Fordulópontok, diffúzió és útfüggőség</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/22-halozatok.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22.</span>&nbsp; <span class="chapter-title">Hálózatok, aggregáció és emergens következmények</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">VI. rész – Más szereplők, együttműködés és tanulás</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/23-strategiai-kolcsonhatas.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23.</span>&nbsp; <span class="chapter-title">Stratégiai kölcsönhatások</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/24-egyuttmukodes.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">24.</span>&nbsp; <span class="chapter-title">Együttműködés, közös erőforrás és mechanizmustervezés</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/25-tanulas.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25.</span>&nbsp; <span class="chapter-title">Tanulás, közös előrejelzés és többmodellű gondolkodás</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/26-csapat.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26.</span>&nbsp; <span class="chapter-title">Csapat, motiváció, konfliktus és vezetői döntés</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-7-label">VII. rész – MI-támogatás és integrált döntési gyakorlat</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/27-mi-tamogatas.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">27.</span>&nbsp; <span class="chapter-title">MI-támogatás a döntési folyamatban</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/28-integralt-muhely.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">28.</span>&nbsp; <span class="chapter-title">Integrált döntési műhely és saját projekt</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../irodalom.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Irodalom</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" aria-controls="quarto-sidebar-section-8" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-8-label">Függelékek</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-8" aria-labelledby="quarto-sidebar-section-8-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fuggelek/a-matematika.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A.</span>&nbsp; <span class="chapter-title">Matematikai alapok</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fuggelek/b-python.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B.</span>&nbsp; <span class="chapter-title">Rövid Python-útmutató</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fuggelek/c-eszkozok.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">C.</span>&nbsp; <span class="chapter-title">Digitális eszközök: alkalmazások, munkafüzetek és notebookok</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fuggelek/d-esetek.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">D.</span>&nbsp; <span class="chapter-title">A könyv esetei és adatai</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fuggelek/e-modelltar.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">E.</span>&nbsp; <span class="chapter-title">Modelltár</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fuggelek/f-fogalomtar.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">F.</span>&nbsp; <span class="chapter-title">Fogalomtár</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Ezen az oldalon</h2>
+   
+  <ul>
+  <li><a href="#sec-externalia" id="toc-sec-externalia" class="nav-link active" data-scroll-target="#sec-externalia"><span class="header-section-number">24.1.</span> Externáliák: amikor mások döntése a mi helyzetünket is alakítja</a></li>
+  <li><a href="#sec-fogolydilemma" id="toc-sec-fogolydilemma" class="nav-link" data-scroll-target="#sec-fogolydilemma"><span class="header-section-number">24.2.</span> Fogolydilemma és közös cselekvés</a></li>
+  <li><a href="#sec-ismetles" id="toc-sec-ismetles" class="nav-link" data-scroll-target="#sec-ismetles"><span class="header-section-number">24.3.</span> Ismétlődés, hírnév és hálózati hatás</a></li>
+  <li><a href="#sec-kozos-eroforras" id="toc-sec-kozos-eroforras" class="nav-link" data-scroll-target="#sec-kozos-eroforras"><span class="header-section-number">24.4.</span> Közjószág és közös erőforrás</a></li>
+  <li><a href="#sec-rejtett" id="toc-sec-rejtett" class="nav-link" data-scroll-target="#sec-rejtett"><span class="header-section-number">24.5.</span> Rejtett cselekvés és rejtett információ</a></li>
+  <li><a href="#sec-aukcio" id="toc-sec-aukcio" class="nav-link" data-scroll-target="#sec-aukcio"><span class="header-section-number">24.6.</span> Aukciók és ösztönzés-kompatibilitás</a></li>
+  <li><a href="#sec-intezmenyi" id="toc-sec-intezmenyi" class="nav-link" data-scroll-target="#sec-intezmenyi"><span class="header-section-number">24.7.</span> Intézményi beavatkozás, részvétel és finanszírozhatóság</a></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/ComplexSystemsIntelligence/modellalapu-donteshozas/edit/main/kezikonyv/fejezetek/24-egyuttmukodes.qmd" class="toc-action"><i class="bi bi-github"></i>Oldal szerkesztése</a></li><li><a href="https://github.com/ComplexSystemsIntelligence/modellalapu-donteshozas/issues/new" class="toc-action"><i class="bi empty"></i>Hiba vagy javaslat bejelentése</a></li><li><a href="https://github.com/ComplexSystemsIntelligence/modellalapu-donteshozas/blob/main/kezikonyv/fejezetek/24-egyuttmukodes.qmd" class="toc-action"><i class="bi empty"></i>Forrás megtekintése</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../fejezetek/23-strategiai-kolcsonhatas.html">VI. rész – Más szereplők, együttműködés és tanulás</a></li><li class="breadcrumb-item"><a href="../fejezetek/24-egyuttmukodes.html"><span class="chapter-number">24.</span>&nbsp; <span class="chapter-title">Együttműködés, közös erőforrás és mechanizmustervezés</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-egyuttmukodes" class="quarto-section-identifier"><span class="chapter-number">24.</span>&nbsp; <span class="chapter-title">Együttműködés, közös erőforrás és mechanizmustervezés</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><img src="../abrak/gen/terkep-24.svg" class="img-fluid" style="width:100.0%"></p>
+<div class="nyitokartya" id="kartya-F24"><div class="nk-cim">Mikor működik a közös megállapodás?</div><div class="nk-tartalom">
+<p>A Fenyő utcai kiskertek közös esővíztartályából eleinte mindenki annyit vesz ki, amennyit szeretne. Aztán jön egy száraz július, és mire Ilona néni sorra kerülne, kiürül a tartály. A jó szándék mellé mérés és elosztási szabály is kell.</p>
+<p><strong>A lényeg:</strong> Az együttműködés tartósságát a mérés, a hozzáférés és a résztvevőket érő következmények is alakítják.</p>
+<p><strong>Kérdés:</strong> Milyen szabályt vezetnél be, és hogyan ellenőriznéd a hatását a közös készletre?</p>
+</div><div class="nk-lab"><span class="nk-statusz">Szemléltető, kitalált helyzet</span><a class="nk-gomb" href="../../gyakorlat/alkalmazasok/h24-kozos-eroforras.html#K21" target="_blank" rel="noopener">Próbáld ki</a></div></div>
+<p>Az előző fejezet versengő szereplőket vizsgált. Sok fontos helyzetben azonban a szereplők együtt jobban járnának, mégsem működnek együtt, mert az egyéni érdek mást diktál. Ez a fejezet azt vizsgálja, mikor és miért válik el az egyéni és a közös érdek, és milyen mechanizmusok (ismétlődés, hírnév, szabályok, intézmények) teszik vállalhatóvá az együttműködést. A <strong>mechanizmustervezés</strong> a játékelmélet „fordított” kérdését teszi fel: milyen szabályokat alkossunk, hogy a szereplők saját érdekükből is a közösen kívánatos kimenetet válasszák <span class="citation" data-cites="osborne2004 page2018">(<a href="../irodalom.html#ref-osborne2004" role="doc-biblioref">Osborne 2004</a>; <a href="../irodalom.html#ref-page2018" role="doc-biblioref">Page 2018</a>)</span>.</p>
+<div class="doboz doboz-cel"><div class="doboz-cim">Tanulási eredmények</div><div class="doboz-tartalom">
+<p>A fejezet végére képes leszel</p>
+<ul>
+<li>felismerni az externáliát egy döntési helyzetben, és megkülönböztetni az egyéni döntések egyensúlyát a közösségi optimumtól;</li>
+<li>egy díj, egy kvóta vagy egy megállapodás hatását egy externáliával terhelt helyzetben értékelni;</li>
+<li>felismerni a fogolydilemma szerkezetét, és ellenőrizni a feltételeit;</li>
+<li>megmagyarázni, hogyan tarthatja fenn az ismétlődés, a hírnév és a hálózati szerkezet az együttműködést;</li>
+<li>egy közös erőforrás készletmérlegét felírni, és különválasztani a készletet és a használók hasznát;</li>
+<li>felismerni a rejtett cselekvés és a rejtett információ problémáját;</li>
+<li>megmagyarázni a második áras aukció ösztönzési tulajdonságát;</li>
+<li>egy intézményi szabályt a részvételi, finanszírozási és ösztönzési feltételek szerint értékelni, és megmutatni egy lehetséges kijátszását.</li>
+</ul>
+</div></div>
+<p>A fejezet az externália fogalmával indul, amely a fejezet minden további helyzetének közös gyökere. Ezután a fogolydilemmát, majd az ismétlődés és a hálózat szerepét tárgyalja. A negyedik szakasz a CASE06 közös víztartályán mutatja be a közjószág- és közöserőforrás-problémát. Az ötödik szakasz a rejtett cselekvésről és a rejtett információról, a hatodik az aukciókról szól. Az utolsó szakasz az intézményi beavatkozás feltételeit foglalja össze.</p>
+<section id="sec-externalia" class="level2" data-number="24.1">
+<h2 data-number="24.1" class="anchored" data-anchor-id="sec-externalia"><span class="header-section-number">24.1.</span> Externáliák: amikor mások döntése a mi helyzetünket is alakítja</h2>
+<div class="nyitokartya" id="kartya-K41"><div class="nk-cim">Bejöjjek ma az irodába?</div><div class="nk-tartalom">
+<p>Bence egy százfős fejlesztőcég irodavezetője. Mióta szabadon választható az otthoni munka, a kollégák reggelente maguk döntik el, bejönnek-e. Az irodai nap akkor jó, ha bent vannak azok, akikkel egyeztetni lehet; ha viszont túl sokan jönnek, nincs szabad tárgyaló, zajos a nyitott tér, és sorban kell állni a kávéért. Egyes napokon szinte mindenki bejön, és mindenki bosszankodik; máskor alig néhányan, és ők is egyedül ülnek. Bence azon gondolkodik, beavatkozzon-e, és hogyan.</p>
+<p><strong>A lényeg:</strong> Ha a döntésem mások helyzetét is megváltoztatja, de ezt senki sem veszi figyelembe, az egyéni döntések összessége eltér attól, ami a közösségnek a legjobb. Ez az externália, és ugyanaz a helyzet túlhasználatot és koordinációs kudarcot is okozhat.</p>
+<p><strong>Kérdés:</strong> Ha mindenki a saját szempontjai szerint dönt, többen vagy kevesebben lesznek bent, mint amennyi a csapatnak összességében a legjobb?</p>
+</div><div class="nk-lab"><span class="nk-statusz">Szemléltető, kitalált helyzet</span><a class="nk-gomb" href="../../gyakorlat/alkalmazasok/h24-kozos-eroforras.html#K41" target="_blank" rel="noopener">Próbáld ki</a></div></div>
+<p>Egy döntés <strong>externáliát</strong> (külső hatást) okoz, ha a következményei olyanokat is érintenek, akik a döntésben nem vettek részt, és a döntéshozó ezt nem veszi figyelembe <span class="citation" data-cites="pigou1920">(<a href="../irodalom.html#ref-pigou1920" role="doc-biblioref">Pigou 1920</a>)</span>. Az externália lehet <strong>negatív</strong> (zsúfoltság, zaj, szennyezés, egy közös erőforrás túlhasználata) vagy <strong>pozitív</strong> (a tudás továbbadása, a védőoltás, egy jó hangulatú csapat, a hálózati hatás). A közgazdaságtan alapvető állítása szerint versenyző piacon az egyéni döntések hatékony kimenetet adnak, de csak akkor, ha minden következményt a döntéshozó fizet meg, illetve élvez. Az externália éppen ezt a feltételt sérti: a negatív hatással járó tevékenységből túl sok, a pozitívból túl kevés lesz.</p>
+<div class="doboz doboz-fogalom"><div class="doboz-cim">Externália és közösségi optimum</div><div class="doboz-tartalom">
+<p>Ha egy szereplő döntése mások kifizetését is változtatja, az egyéni döntésnél a <strong>magánhatárhaszon</strong> egyenlő a magánhatárköltséggel, a közösségi optimumban viszont a másokra gyakorolt hatással együtt számolt <strong>társadalmi</strong> határhaszon és határköltség. A kettő különbsége a <strong>külső határhatás</strong>. Ha ezt egy díj vagy támogatás pontosan pótolja (<strong>Pigou-díj</strong>), az egyéni döntések a közösségi optimumot adják.</p>
+</div></div>
+<p>Írjuk le Bence csapatát egy egyszerű modellel. Ha egy napon <span class="math inline">\(n\)</span> kolléga van bent, egy irodai nap értéke mindenkinek <span id="eq-iroda"><span class="math display">\[
+u(n) = 10 + 0{,}4\,n - 0{,}006\,n^2
+\tag{24.1}\]</span></span> pont (a közös munka eleinte növeli, a zsúfoltság később csökkenti), az otthoni nap értéke 12 pont. Mindenki akkor jön be, ha az irodai nap többet ér neki az otthoninál, és senki sem számol azzal, hogyan változtatja meg a jelenléte a többiek napját (<a href="#fig-iroda" class="quarto-xref"><span>24.1</span></a>. ábra).</p>
+<p>Az egyéni döntések egyensúlya ott van, ahol az irodai nap értéke éppen az otthoniéval egyenlő: <span class="math inline">\(u(n) = 12\)</span>, ami a görbe csökkenő ágán kb. 61 kolléga. Ennél többen nem jönnek, mert a következő belépőnek már az otthoni nap lenne jobb; kevesebben sem, mert akkor bejönni érné meg. A meglepő az, hogy ebben az egyensúlyban a bejárók napja <em>pontosan annyit ér</em>, mint az otthon maradóké: az iroda minden előnye elvész a zsúfoltságban. A csapat összesített többlete az otthoni naphoz képest <span class="math inline">\(n\,\bigl(u(n) - 12\bigr)\)</span>, ami <span class="math inline">\(n^* \approx 42\)</span> főnél a legnagyobb, 177 pont. Az egyéni döntések tehát túl sok bejárót és nulla többletet adnak, mert az utolsóként belépő nem számol azzal, hogy mindenki más napját egy kicsit rontja: ez a negatív externália.</p>
+<div id="fig-iroda" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-iroda-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/f24-iroda.svg" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-iroda-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<span class="abraszam">24.1. ábra.</span> A bejárás döntése externáliával. a) Az irodai nap értéke a bent lévők számának függvényében: az egyéni döntések egyensúlya ott van, ahol a görbe a csökkenő ágon metszi az otthoni nap értékét (61 fő); az 5,4 fős billenési pont alatt az iroda kiürül. A Pigou-díj a vízszintes vonalat emeli meg. b) A csapat összesített többlete az otthoni naphoz képest: a legnagyobb 42 főnél, az egyéni egyensúlyban nulla.
+</figcaption>
+</figure>
+</div>
+<p>Az alsó tartományban az externália pozitív: amíg kevesen vannak bent, minden új belépő <em>javítja</em> a többiek napját. Ebből egy második jelenség következik. Kb. 5,4 fő alatt az irodai nap kevesebbet ér az otthoninál, így ha egy reggel nagyon kevesen jönnek be, másnap még kevesebben jönnek, és az iroda kiürül. A 0 fős, „halott iroda” is egyensúly, a két egyensúlyt a kb. 5,4 fős <strong>billenési pont</strong> választja el (<a href="21-diffuzio.html" class="quarto-xref"><span>21</span></a>. fejezet). Ugyanaz a modell tehát koordinációs kudarcot (senki sem jön be, pedig együtt jó lenne) és túlhasználatot (túl sokan jönnek be) is leír.</p>
+<p>Mit tehet Bence? Arthur Pigou klasszikus javaslata, hogy a külső hatást árazzuk be: ha a bejárás napi díja éppen akkora, mint amekkora kárt az utolsó belépő a többieknek okoz, az egyéni döntés a közösségi optimumot adja <span class="citation" data-cites="pigou1920">(<a href="../irodalom.html#ref-pigou1920" role="doc-biblioref">Pigou 1920</a>)</span>. A példában ez napi 4,24 pont (például egy asztalfoglalási díj formájában), és a díjjal az egyensúly valóban 42 fő. A díjnak azonban ára van: az irodai nap értékét mindenkinek csökkenti, és a billenési pontot 5,4-ről kb. 25 főre emeli, így ha a bevezetéskor kevesen járnak be, az iroda kiürülhet. Egy <strong>foglalási rendszer</strong> (legfeljebb 42 asztal, beosztással) díj nélkül éri el ugyanazt a létszámot, és a billenési pontot sem emeli; cserébe adminisztrációval jár, és rugalmatlanabb. Ronald Coase arra hívta fel a figyelmet, hogy ha az érintettek alacsony költséggel meg tudnak állapodni, az externáliát maguk is rendezhetik (például csapatonként rögzített irodai napokkal), és a szabályozó feladata gyakran éppen ennek a megállapodásnak a megkönnyítése <span class="citation" data-cites="coase1960">(<a href="../irodalom.html#ref-coase1960" role="doc-biblioref">Coase 1960</a>)</span>.</p>
+<p>W. Brian Arthur El Farol-problémája ugyanezt a helyzetet egy santa fe-i bárral írja le: mindenki akkor megy el csütörtök este, ha arra számít, hogy nem lesz túl tele <span class="citation" data-cites="arthur1994">(<a href="../irodalom.html#ref-arthur1994" role="doc-biblioref">Arthur 1994</a>)</span>. Ha mindenki ugyanazt a jóslatot követi, a jóslat önmagát cáfolja meg (ha mindenki kevés vendéget vár, sokan mennek el), ezért a látogatottság az egyensúly körül ingadozik; ezt Bence is látja, és az alkalmazásban is kipróbálható. A fejezet további helyzetei – a fogolydilemma, a közjószág és a közös erőforrás – ugyanennek a szerkezetnek további arcai: mindegyikben az egyéni döntés hatásainak egy része másokat ér.</p>
+<div class="doboz doboz-demo"><div class="doboz-cim">Próbáld ki: externália az irodában</div><div class="doboz-tartalom">
+<p>Előbb tippeld meg, hányan lesznek bent, ha mindenki a saját szempontjai szerint dönt. Ezután indítsd el a napokat, változtasd az otthoni nap értékét, a közös munka és a zsúfoltság erősségét, és próbálj ki napi díjat vagy foglalási kvótát; figyeld, mikor ürül ki az iroda.</p>
+</div><iframe class="beagyazott-demo" src="../../gyakorlat/alkalmazasok/h24-kozos-eroforras.html#K41" title="Próbáld ki: externália az irodában" loading="lazy" style="width:100%;height:1150px;border:1px solid #d8dee6;border-radius:4px;background:#fff"></iframe><p class="demo-lab"><a href="../../gyakorlat/alkalmazasok/h24-kozos-eroforras.html#K41" target="_blank" rel="noopener">Megnyitás külön lapon</a></p></div>
+<div class="doboz doboz-pydemo"><div class="doboz-cim">Externália: egyéni egyensúly, közösségi optimum és Pigou-díj</div><div class="doboz-tartalom">
+<p>Az egyensúlyokat és az optimumot finom rácson keressük; a Pigou-díj az optimumban az utolsó belépő által a többieknek okozott kár: <span class="math inline">\(-n^*\,u'(n^*)\)</span>.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>N, otthon <span class="op">=</span> <span class="dv">100</span>, <span class="fl">12.0</span>          <span class="co"># létszám, az otthoni nap értéke</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> iroda(n):</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Egy irodai nap értéke n bent lévő kolléga mellett:</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="co">    eleinte nő (közös munka), aztán csökken (zsúfoltság)."""</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="dv">10</span> <span class="op">+</span> <span class="fl">0.4</span> <span class="op">*</span> n <span class="op">-</span> <span class="fl">0.006</span> <span class="op">*</span> n<span class="op">**</span><span class="dv">2</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> metszes(dij, felso):</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Az iroda(n) - dij = otthon egyenlet gyöke a csúcs</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="co">    utáni (felso=True) vagy előtti ágon."""</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>    n <span class="op">=</span> np.linspace(<span class="dv">0</span>, N, <span class="dv">100_001</span>)</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>    ag <span class="op">=</span> n <span class="op">&gt;</span> <span class="fl">0.4</span> <span class="op">/</span> <span class="fl">0.012</span> <span class="cf">if</span> felso <span class="cf">else</span> n <span class="op">&lt;</span> <span class="fl">0.4</span> <span class="op">/</span> <span class="fl">0.012</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> n[ag][np.argmin(<span class="bu">abs</span>(iroda(n[ag]) <span class="op">-</span> dij <span class="op">-</span> otthon))]</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>n <span class="op">=</span> np.linspace(<span class="dv">0</span>, N, <span class="dv">100_001</span>)</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>tobblet <span class="op">=</span> n <span class="op">*</span> (iroda(n) <span class="op">-</span> otthon)          <span class="co"># a csapat többlete</span></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>n_opt <span class="op">=</span> n[np.argmax(tobblet)]</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"egyéni egyensúly: </span><span class="sc">{</span>metszes(<span class="dv">0</span>, <span class="va">True</span>)<span class="sc">:.0f}</span><span class="ss"> fő, "</span></span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>      <span class="ss">f"billenési pont: </span><span class="sc">{</span>metszes(<span class="dv">0</span>, <span class="va">False</span>)<span class="sc">:.1f}</span><span class="ss"> fő"</span>)</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"közösségi optimum: </span><span class="sc">{</span>n_opt<span class="sc">:.0f}</span><span class="ss"> fő, "</span></span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>      <span class="ss">f"többlet </span><span class="sc">{</span>tobblet<span class="sc">.</span><span class="bu">max</span>()<span class="sc">:.0f}</span><span class="ss"> pont"</span>)</span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>dij <span class="op">=</span> <span class="op">-</span>n_opt <span class="op">*</span> (<span class="fl">0.4</span> <span class="op">-</span> <span class="fl">0.012</span> <span class="op">*</span> n_opt)       <span class="co"># Pigou-díj</span></span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Pigou-díj: </span><span class="sc">{</span>dij<span class="sc">:.2f}</span><span class="ss"> pont/nap; egyensúly vele "</span></span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>      <span class="ss">f"</span><span class="sc">{</span>metszes(dij, <span class="va">True</span>)<span class="sc">:.0f}</span><span class="ss"> fő, billenési pont "</span></span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>      <span class="ss">f"</span><span class="sc">{</span>metszes(dij, <span class="va">False</span>)<span class="sc">:.1f}</span><span class="ss"> fő"</span>)</span></code></pre></div><button title="Másolás a vágólapra" class="code-copy-button"><i class="bi"></i></button></div>
+<p>A futás eredménye: az egyéni egyensúly 61 fő, a billenési pont 5,4 fő; a közösségi optimum 42 fő, 177 pont többlettel. A Pigou-díj 4,24 pont naponta; vele az egyensúly 42 fő, de a billenési pont 24,9 főre emelkedik.</p>
+</div></div>
+</section>
+<section id="sec-fogolydilemma" class="level2" data-number="24.2">
+<h2 data-number="24.2" class="anchored" data-anchor-id="sec-fogolydilemma"><span class="header-section-number">24.2.</span> Fogolydilemma és közös cselekvés</h2>
+<div class="nyitokartya" id="kartya-D43"><div class="nk-cim">Miért nem működnek együtt, ha mindkettőnek jobb lenne?</div><div class="nk-tartalom">
+<p>Két osztály közösen fejleszthetne egy adatbázist, amelyből mindkettő profitálna. Mindkettő arra vár, hogy a másik tegye bele a munkát; végül egyik sem kezdi el.</p>
+<p><strong>A lényeg:</strong> Ha az egyéni érdek az elhajlás felé húz, a közösen jobb kimenet magától nem jön létre.</p>
+<p><strong>Kérdés:</strong> Mi változtatná meg a két osztály ösztönzőit?</p>
+</div><div class="nk-lab"><span class="nk-statusz">Szemléltető, kitalált helyzet</span><a class="nk-gomb" href="../../gyakorlat/alkalmazasok/h24-kozos-eroforras.html#D43" target="_blank" rel="noopener">Próbáld ki</a></div></div>
+<p>A <strong>fogolydilemmában</strong> két szereplő egymástól függetlenül dönt arról, együttműködik-e vagy elhajlik <span class="citation" data-cites="krogerus2011 axelrod1984">(<a href="../irodalom.html#ref-krogerus2011" role="doc-biblioref">Krogerus és Tschäppeler 2011</a>; <a href="../irodalom.html#ref-axelrod1984" role="doc-biblioref">Axelrod 1984</a>)</span>. A kifizetéseket hagyományosan négy betűvel jelöljük: <span class="math inline">\(R\)</span> a kölcsönös együttműködés jutalma, <span class="math inline">\(T\)</span> az egyoldalú elhajlás „kísértése”, <span class="math inline">\(S\)</span> a becsapott együttműködő kifizetése, <span class="math inline">\(P\)</span> a kölcsönös elhajlás „büntetése”. A helyzet akkor fogolydilemma, ha</p>
+<p><span class="math display">\[
+T &gt; R &gt; P &gt; S \qquad\text{és}\qquad 2R &gt; T + S.
+\]</span></p>
+<p>A második feltétel azt biztosítja, hogy a kölcsönös együttműködés együttesen is jobb legyen, mint a felváltott elhajlás.</p>
+<div id="fig-fogoly" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-fogoly-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/f24-fogoly.svg" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-fogoly-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<span class="abraszam">24.2. ábra.</span> A fogolydilemma adományjáték formájában. Az elhajlás mindkét szereplőnek domináns stratégia, ezért az egyensúly a kölcsönös elhajlás, pedig a kölcsönös együttműködés mindkettőnek jobb.
+</figcaption>
+</figure>
+</div>
+<p>A <a href="#fig-fogoly" class="quarto-xref"><span>24.2</span></a>. ábra az <strong>adományjáték</strong> formáját mutatja: az együttműködő <span class="math inline">\(c = 1\)</span> költséggel <span class="math inline">\(b = 3\)</span> hasznot juttat a másiknak. Ekkor <span class="math inline">\(T = 3\)</span>, <span class="math inline">\(R = 2\)</span>, <span class="math inline">\(P = 0\)</span>, <span class="math inline">\(S = -1\)</span>, és mindkét feltétel teljesül. A másik fél bármely választására az elhajlás jobb (<span class="math inline">\(3 &gt; 2\)</span> és <span class="math inline">\(0 &gt; -1\)</span>), tehát az elhajlás domináns stratégia, és az egyetlen Nash-egyensúly a kölcsönös elhajlás. Ez a fogolydilemma lényege: <strong>az egyénileg ésszerű döntések együttesen rossz kimenetet adnak</strong>.</p>
+<div class="doboz doboz-hiba"><div class="doboz-cim">Az egyensúly, a hatékonyság és az igazságosság külön szempont</div><div class="doboz-tartalom">
+<p>A kölcsönös elhajlás Nash-egyensúly, de nem <strong>Pareto-hatékony</strong>: van olyan kimenet (a kölcsönös együttműködés), amely mindenkinek jobb. Egy kimenet lehet hatékony, mégis igazságtalan (ha az egyik fél viseli az összes költséget), és egy szabály lehet igazságos, mégis finanszírozhatatlan. A négy szempontot – egyensúly, hatékonyság, igazságosság, költségfedezet – mindig külön kell vizsgálni.</p>
+</div></div>
+</section>
+<section id="sec-ismetles" class="level2" data-number="24.3">
+<h2 data-number="24.3" class="anchored" data-anchor-id="sec-ismetles"><span class="header-section-number">24.3.</span> Ismétlődés, hírnév és hálózati hatás</h2>
+<p>Ha ugyanazok a szereplők ismételten találkoznak, a jövőbeli kapcsolat megváltoztatja az ösztönzőket. Robert Axelrod számítógépes versenyein a legegyszerűbb stratégia, a <strong>„szemet szemért”</strong> (<em>tit for tat</em>: kezdetben együttműködik, utána azt teszi, amit a másik az előző körben) bizonyult a legsikeresebbnek: barátságos, megtorló, megbocsátó és könnyen érthető <span class="citation" data-cites="axelrod1984">(<a href="../irodalom.html#ref-axelrod1984" role="doc-biblioref">Axelrod 1984</a>)</span>.</p>
+<p>Az ismétlődés hatása egyszerű feltétellel írható le. Jelölje <span class="math inline">\(\delta\)</span> annak valószínűségét, hogy a kapcsolat a következő körben is folytatódik (vagy a jövő diszkonttényezőjét). Ha a másik fél a „szemet szemért” vagy a „kíméletlen” (<em>grim trigger</em>: egyetlen elhajlás után örökre elhajlik) stratégiát követi, az együttműködés akkor tartható fenn, ha a jövőbeli veszteség meghaladja az egyszeri nyereséget:</p>
+<p><span class="math display">\[
+\delta \;\ge\; \frac{T - R}{T - P}.
+\]</span></p>
+<p>Az adományjátékban ez <span class="math inline">\(\delta \ge (3-2)/(3-0) = 1/3\)</span>, ami a <span class="math inline">\(\delta \ge c/b\)</span> feltétellel azonos. Martin Nowak összefoglalása szerint az együttműködés kialakulásának öt egyszerű mechanizmusa van: rokonsági szelekció, közvetlen viszonosság (ismétlődés), közvetett viszonosság (hírnév), hálózati viszonosság és csoportszelekció; mindegyikhez egy-egy <span class="math inline">\(b/c\)</span>-küszöb tartozik <span class="citation" data-cites="nowak2006">(<a href="../irodalom.html#ref-nowak2006" role="doc-biblioref">Nowak 2006</a>)</span>.</p>
+<p>A <strong>hálózati viszonosság</strong> azt jelenti, hogy ha a szereplők csak a hálózati szomszédaikkal játszanak, az együttműködők csoportjai megvédhetik egymást. Ohtsuki és szerzőtársai szerint gyenge szelekció és „halál–születés” frissítési szabály mellett az együttműködés akkor terjed, ha <span class="math inline">\(b/c &gt; k\)</span>, ahol <span class="math inline">\(k\)</span> az átlagos szomszédszám <span class="citation" data-cites="ohtsuki2006">(<a href="../irodalom.html#ref-ohtsuki2006" role="doc-biblioref">Ohtsuki és mtsai. 2006</a>)</span>. Az adományjáték <span class="math inline">\(b/c = 3\)</span> értékénél ez négy szomszéd mellett nem teljesül, két szomszéd mellett igen.</p>
+<div class="doboz doboz-hiba"><div class="doboz-cim">A hálózati küszöb a frissítési szabállyal együtt érvényes</div><div class="doboz-tartalom">
+<p>A <span class="math inline">\(b/c &gt; k\)</span> szabály meghatározott feltevések mellett vezethető le: gyenge szelekció, nagy hálózat és a „halál–születés” típusú frissítés. Más frissítési szabálynál (például ha a szereplők egyszerűen a legsikeresebb szomszédot utánozzák) a küszöb más, és bizonyos szabályoknál a hálózat egyáltalán nem segíti az együttműködést. A küszöböt ezért mindig a frissítési szabállyal együtt kell megadni, a szimulációban pedig dokumentálni kell.</p>
+</div></div>
+<div class="doboz doboz-demo"><div class="doboz-cim">Próbáld ki: fogolydilemma és ismétlődés</div><div class="doboz-tartalom">
+<p>Állítsd be a négy kifizetést, és az alkalmazás jelzi, teljesülnek-e a fogolydilemma feltételei. Ezután változtasd a folytatás valószínűségét, és játssz a „szemet szemért” és a „mindig elhajlik” stratégia ellen. A hálózati nézetben a szomszédszámot és a <span class="math inline">\(b/c\)</span> arányt módosíthatod.</p>
+</div><iframe class="beagyazott-demo" src="../../gyakorlat/alkalmazasok/h24-kozos-eroforras.html#D43" title="Próbáld ki: fogolydilemma és ismétlődés" loading="lazy" style="width:100%;height:900px;border:1px solid #d8dee6;border-radius:4px;background:#fff"></iframe><p class="demo-lab"><a href="../../gyakorlat/alkalmazasok/h24-kozos-eroforras.html#D43" target="_blank" rel="noopener">Megnyitás külön lapon</a></p></div>
+</section>
+<section id="sec-kozos-eroforras" class="level2" data-number="24.4">
+<h2 data-number="24.4" class="anchored" data-anchor-id="sec-kozos-eroforras"><span class="header-section-number">24.4.</span> Közjószág és közös erőforrás</h2>
+<div class="nyitokartya" id="kartya-K21"><div class="nk-cim">Ki fizeti meg a közös szivattyút?</div><div class="nk-tartalom">
+<p>Öt gazdálkodó egy közös tartályból öntöz. Amíg van víz, mindenki annyit vesz ki, amennyit szeretne; száraz nyáron a tartály kiürül, és mindenki lajtos kocsiból kénytelen vizet venni.</p>
+<p><strong>A lényeg:</strong> Egy közös erőforrásnál a készlet mérlegét és a használók hasznát külön kell követni, mert az egyéni haszon a közös készlet rovására nőhet.</p>
+<p><strong>Kérdés:</strong> Milyen szabály tartaná a tartályt száraz időben is használható szinten, és ki tudná kijátszani?</p>
+</div><div class="nk-lab"><span class="nk-statusz">Szemléltető, kitalált helyzet</span><a class="nk-gomb" href="../../gyakorlat/alkalmazasok/h24-kozos-eroforras.html#K21" target="_blank" rel="noopener">Próbáld ki</a></div></div>
+<p>A közgazdaságtan két jószágtulajdonság alapján különböztet meg közös problémákat. A <strong>közjószág</strong> (<em>public good</em>) fogyasztásából senki sem zárható ki, és az egyik fogyasztó nem csökkenti a másikét (például egy árvízvédelmi gát). A <strong>közös erőforrás</strong> (<em>common-pool resource</em>) használatából nehéz kizárni bárkit, de a használat csökkenti a többiek számára elérhető mennyiséget (például egy víztartály, egy halászterület). Garrett Hardin „a közlegelő tragédiájának” nevezte azt a helyzetet, amikor a szabad hozzáférés az erőforrás kimerüléséhez vezet <span class="citation" data-cites="hardin1968">(<a href="../irodalom.html#ref-hardin1968" role="doc-biblioref">Hardin 1968</a>)</span>.</p>
+<p>A <strong>közjószág-játékban</strong> <span class="math inline">\(n\)</span> szereplő mindegyike <span class="math inline">\(e\)</span> egységet tehet egy közös alapba; az alapot <span class="math inline">\(r\)</span>-rel megszorozzák, és egyenlően szétosztják. Öt szereplő, <span class="math inline">\(e = 10\)</span> és <span class="math inline">\(r = 2\)</span> esetén minden befizetett egység csak <span class="math inline">\(r/n = 0{,}4\)</span> egységet hoz vissza a befizetőnek, ezért az egyéni érdek a potyázás. Ha mindenki befizet, mindenki 20-at kap; ha senki, mindenki megtartja a 10-et; ha egy szereplő potyázik, a többiek befizetnek, ő 26-ot kap. A kísérletekben a résztvevők kezdetben a keretük 40–60%-át fizetik be, de ez az ismétlések során csökken, hacsak nincs lehetőség a potyázók büntetésére <span class="citation" data-cites="ledyard1995 fehr2000">(<a href="../irodalom.html#ref-ledyard1995" role="doc-biblioref">Ledyard 1995</a>; <a href="../irodalom.html#ref-fehr2000" role="doc-biblioref">Fehr és Gächter 2000</a>)</span>.</p>
+<div class="doboz doboz-eset6"><div class="doboz-cim">CASE06 – Közös víztartály</div><div class="doboz-tartalom">
+<p>Öt gazdálkodó egy 120 m³-es esővíztartályt használ; induláskor 80 m³ víz van benne. A heti beáramlás 16 m³, a 9–18. héten (száraz időszak) csak 5 m³. Minden gazdálkodónak heti 2 m³ alapigénye van (egységenként 3 pont értékkel), és további 2 m³-t is szívesen felhasználna (egységenként 1 pont). A hiányzó alapigényt lajtos kocsival kell pótolni, ami egységenként 4 pont többletköltség. A számok szemléltetők.</p>
+</div></div>
+<p>A tartály <strong>készletmérlege</strong>: a heti készlet a korábbi készlet, plusz a beáramlás, mínusz a kivétel, mínusz a túlfolyás (ha a tartály tele van). A szimuláció minden szabálynál ellenőrzi, hogy a mérleg bezárul: a 26 hét után a kezdő készlet és a beáramlás összege pontosan egyenlő a kivétel, a túlfolyás és a záró készlet összegével. Három szabályt hasonlítunk össze (<a href="#fig-tartaly" class="quarto-xref"><span>24.3</span></a>. ábra):</p>
+<ul>
+<li><strong>szabad hozzáférés:</strong> mindenki heti 4 m³-t vesz ki, amíg van víz;</li>
+<li><strong>állapotfüggő kvóta:</strong> ha a készlet 70 m³ alá csökken, mindenki csak az alapigényét veheti ki;</li>
+<li><strong>állandó korlát:</strong> mindig csak az alapigény vehető ki.</li>
+</ul>
+<div id="fig-tartaly" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-tartaly-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/f24-tartaly.svg" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-tartaly-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<span class="abraszam">24.3. ábra.</span> A víztartály készlete a három szabály mellett (bal) és a használók összes haszna (jobb). A szabad hozzáférésnél a tartály a száraz időszakban kiürül; az állapotfüggő kvóta adja a legnagyobb közös hasznot.
+</figcaption>
+</figure>
+</div>
+<p>Szabad hozzáférésnél a tartály a száraz időszak közepére kiürül: 8 héten át összesen 40 m³ alapigény marad fedezetlen, és a közös haszon 650 pont. Az állandó korlát elkerüli a hiányt, de túl óvatos: a nedves időszakban 8 m³ víz túlfolyik, a felhasználható többlet kárba vész, a haszon 780 pont. Az <strong>állapotfüggő kvóta</strong> a legjobb: nincs hiány, a készlet legalacsonyabb szintje 18 m³, a közös haszon 840 pont. A szabály a visszacsatolás elvét követi (<a href="19-idobeli-kovetkezmenyek.html#sec-kesleltetes" class="quarto-xref"><span>19.4</span></a>. szakasz): a használat a készlet állapotától függ.</p>
+<p>A szabály azonban kijátszható. Ha egyetlen gazdálkodó a kvóta idején is heti 4 m³-t vesz ki, a saját haszna 168-ról 185,2 pontra nő, a többieké viszont 151,2 pontra csökken, mert a száraz időszak végén 3 héten át hiány lép fel, amelynek költségét mindenki viseli. A közös haszon 840-ről 790-re esik. Az egyéni ösztönző tehát a szabály megszegése felé húz: a szabály csak akkor tartható, ha a kivétel <strong>mérhető</strong>, és a szabályszegésnek <strong>következménye</strong> van.</p>
+<p>Elinor Ostrom terepkutatásai megmutatták, hogy a közösségek sok esetben külső szabályozás nélkül is fenntartható módon kezelik a közös erőforrásokat, ha bizonyos intézményi feltételek teljesülnek <span class="citation" data-cites="ostrom1990">(<a href="../irodalom.html#ref-ostrom1990" role="doc-biblioref">Ostrom 1990</a>)</span>. Ostrom tervezési elvei között szerepel az erőforrás és a jogosultak világos határa, a helyi viszonyokhoz illeszkedő szabályok, az érintettek részvétele a szabályalkotásban, a használat megfigyelése, a fokozatos szankciók, az olcsó vitarendezés, és az, hogy a külső hatóság elismerje a közösség önszerveződési jogát.</p>
+<div class="doboz doboz-demo"><div class="doboz-cim">Próbáld ki: közös víztartály</div><div class="doboz-tartalom">
+<p>Válaszd ki a használati szabályt, és állítsd a kvótaküszöböt, a beáramlást és a csalók számát. Az alkalmazás külön mutatja a készletet, a készletmérleg ellenőrzését, a közös hasznot és az egyes használók hasznát. A közjószág-nézetben a szorzót és a büntetés lehetőségét módosíthatod.</p>
+</div><iframe class="beagyazott-demo" src="../../gyakorlat/alkalmazasok/h24-kozos-eroforras.html#K21" title="Próbáld ki: közös víztartály" loading="lazy" style="width:100%;height:1000px;border:1px solid #d8dee6;border-radius:4px;background:#fff"></iframe><p class="demo-lab"><a href="../../gyakorlat/alkalmazasok/h24-kozos-eroforras.html#K21" target="_blank" rel="noopener">Megnyitás külön lapon</a></p></div>
+</section>
+<section id="sec-rejtett" class="level2" data-number="24.5">
+<h2 data-number="24.5" class="anchored" data-anchor-id="sec-rejtett"><span class="header-section-number">24.5.</span> Rejtett cselekvés és rejtett információ</h2>
+<p>Az együttműködés másik akadálya az <strong>aszimmetrikus információ</strong>: az egyik fél többet tud, mint a másik <span class="citation" data-cites="page2018">(<a href="../irodalom.html#ref-page2018" role="doc-biblioref">Page 2018</a>)</span>. Két típusa van.</p>
+<p>A <strong>rejtett cselekvés</strong> (<em>moral hazard</em>) akkor lép fel, ha a megbízó nem látja, mennyi erőfeszítést tesz a megbízott, csak az eredményt, amely a véletlentől is függ. Ha a megbízott fix díjat kap, nincs ösztönzője az erőfeszítésre; ha teljesen az eredménytől függ a díjazása, ő viseli a véletlen kockázatát. Bengt Holmström megmutatta, hogy az optimális szerződés a kettő között egyensúlyoz, és minden olyan jelet felhasznál, amely az erőfeszítésről informatív <span class="citation" data-cites="holmstrom1979">(<a href="../irodalom.html#ref-holmstrom1979" role="doc-biblioref">Holmström 1979</a>)</span>. A víztartálynál a vízórák ilyen jelek: nélkülük a kvóta betartása nem ellenőrizhető.</p>
+<p>A <strong>rejtett információ</strong> (<em>adverse selection</em>) akkor lép fel, ha az egyik fél a szerződés előtt tud valamit, amit a másik nem. George Akerlof „citrompiac” modelljében a használtautó-vásárló nem tudja megkülönböztetni a jó és a rossz autókat, ezért csak az átlagos minőségnek megfelelő árat hajlandó fizetni. Ez az ár a jó autók tulajdonosainak túl alacsony, ezért kivonulnak a piacról, és végül csak a rossz autók maradnak <span class="citation" data-cites="akerlof1970">(<a href="../irodalom.html#ref-akerlof1970" role="doc-biblioref">Akerlof 1970</a>)</span>. Garancia, minősítés és szakértői vizsgálat csökkentheti a problémát.</p>
+</section>
+<section id="sec-aukcio" class="level2" data-number="24.6">
+<h2 data-number="24.6" class="anchored" data-anchor-id="sec-aukcio"><span class="header-section-number">24.6.</span> Aukciók és ösztönzés-kompatibilitás</h2>
+<p>Egy jól megtervezett mechanizmus <strong>ösztönzés-kompatibilis</strong>: a résztvevőknek saját érdekük az igazmondás. William Vickrey <strong>második áras zárt aukciójában</strong> mindenki egyetlen zárt ajánlatot tesz, a legmagasabb ajánlattevő nyer, de a második legmagasabb ajánlatot fizeti <span class="citation" data-cites="vickrey1961">(<a href="../irodalom.html#ref-vickrey1961" role="doc-biblioref">Vickrey 1961</a>)</span>. Ebben az aukcióban a saját értékünk szerinti ajánlat <strong>domináns stratégia</strong>: ha alacsonyabbat ajánlunk, elveszíthetjük az aukciót olyan áron, amelyen még megérte volna nyerni; ha magasabbat, nyerhetünk olyan áron, amely már nem éri meg. Ha például három település 70, 55 és 40 millió Ft-ra értékeli egy vízjogi engedélyt, és őszintén ajánlanak, az első nyer, és 55 millió Ft-ot fizet; a nyeresége 15 millió Ft.</p>
+<p>A Vickrey-elv általánosítása a Vickrey–Clarke–Groves-mechanizmus, amely közös projektekre is ösztönzés-kompatibilis döntést ad <span class="citation" data-cites="clarke1971 groves1973">(<a href="../irodalom.html#ref-clarke1971" role="doc-biblioref">Clarke 1971</a>; <a href="../irodalom.html#ref-groves1973" role="doc-biblioref">Groves 1973</a>)</span>. Ennek ára van: a mechanizmus általában nem fedezi pontosan a költségeket. Myerson és Satterthwaite tétele szerint kétoldalú kereskedelemben nincs olyan mechanizmus, amely egyszerre hatékony, ösztönzés-kompatibilis, önkéntes részvételű és költségfedező <span class="citation" data-cites="myerson1983">(<a href="../irodalom.html#ref-myerson1983" role="doc-biblioref">Myerson és Satterthwaite 1983</a>)</span>. A mechanizmustervezés ezért kompromisszumok között választ.</p>
+</section>
+<section id="sec-intezmenyi" class="level2" data-number="24.7">
+<h2 data-number="24.7" class="anchored" data-anchor-id="sec-intezmenyi"><span class="header-section-number">24.7.</span> Intézményi beavatkozás, részvétel és finanszírozhatóság</h2>
+<p>Egy közös beruházás – például egy új szivattyú a tartályhoz – akkor <strong>hatékony</strong>, ha az érintettek értékeinek összege meghaladja a költségét. A megvalósításhoz azonban két további feltétel is kell: a <strong>részvételi feltétel</strong> (mindenkinek megéri részt venni, vagyis a rá eső költség nem nagyobb az értékénél) és a <strong>finanszírozási feltétel</strong> (a befizetések fedezik a költséget).</p>
+<div id="fig-kozprojekt" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-kozprojekt-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/f24-kozprojekt.svg" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-kozprojekt-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<span class="abraszam">24.4. ábra.</span> Közös szivattyú 60 millió Ft-ért három település számára. Mindkét esetben hatékony a beruházás, de egyenlő költségmegosztásnál a b) esetben a 3. település nem vesz részt.
+</figcaption>
+</figure>
+</div>
+<p>A <a href="#fig-kozprojekt" class="quarto-xref"><span>24.4</span></a>. ábra a) esetében a három település értéke 30, 25 és 20 millió Ft, összesen 75 millió Ft; az egyenlő, 20 millió Ft-os rész mindenkinek megéri. A b) esetben a 3. település értéke csak 10 millió Ft, a projekt még mindig hatékony (65 &gt; 60), de az egyenlő megosztásnál a 3. település kilép, és a maradék kettő nem tudja egyedül finanszírozni. Ha a költséget a bejelentett érték arányában osztják meg (27,7; 23,1; 9,2 millió Ft), a részvételi feltétel teljesül – de ekkor mindenkinek érdeke <strong>alulbecsülni</strong> a saját értékét, hogy kevesebbet fizessen. Ez a szabály lehetséges kijátszása, és ezért nincs egyszerű, minden feltételt teljesítő megoldás.</p>
+<div class="doboz doboz-kitekintes"><div class="doboz-cim">Átviteli példa: a közös kávégép</div><div class="doboz-tartalom">
+<p>Egy irodában a munkatársak közös kávégépet vásárolnának. Az egyenlő befizetés azokat sújtja, akik ritkán isznak kávét; a fogyasztás szerinti díj mérést igényel; az önkéntes befizetés potyázáshoz vezet. A Döntési műhely 24. műhelyének haladó feladata a három szabályt a részvételi, a finanszírozási és az ösztönzési feltétel szerint hasonlítja össze, és egy második áras aukciót is kipróbál a gép elhelyezésének jogára.</p>
+</div></div>
+<div class="doboz doboz-osszefoglalo"><div class="doboz-cim">Összefoglalás</div><div class="doboz-tartalom">
+<ul>
+<li>Az externália olyan következmény, amely a döntésben részt nem vevőket éri; negatív externáliánál az egyéni döntések túl sok, pozitívnál túl kevés tevékenységet adnak. Az irodai példában az egyéni egyensúly 61, a közösségi optimum 42 fő, és az egyensúlyban a többlet nulla.</li>
+<li>A Pigou-díj a külső határhatást árazza be; egy kvóta vagy az érintettek megállapodása (Coase) ugyanazt érheti el, eltérő mellékhatásokkal (például a billenési pont eltolódásával).</li>
+<li>A fogolydilemmában (<span class="math inline">\(T &gt; R &gt; P &gt; S\)</span>, <span class="math inline">\(2R &gt; T + S\)</span>) az elhajlás domináns stratégia, pedig a kölcsönös együttműködés mindenkinek jobb.</li>
+<li>Az ismétlődés (<span class="math inline">\(\delta \ge (T-R)/(T-P)\)</span>), a hírnév és a hálózati szerkezet fenntarthatja az együttműködést; a hálózati küszöb a frissítési szabállyal együtt érvényes.</li>
+<li>A közös erőforrásnál a készletmérleget és a használók hasznát külön kell követni; a CASE06-ban az állapotfüggő kvóta adja a legnagyobb közös hasznot (840 pont), de egyetlen csaló egyénileg nyer vele, közösen veszít.</li>
+<li>A szabály akkor tartható, ha a használat mérhető, a szabályszegésnek következménye van, és az érintettek részt vesznek a szabályalkotásban.</li>
+<li>A rejtett cselekvés és a rejtett információ az ösztönzőket torzítja; a második áras aukció az igazmondást teszi domináns stratégiává.</li>
+<li>Egy intézményi szabályt az egyensúly, a hatékonyság, az igazságosság, a részvétel és a finanszírozhatóság szempontjából külön kell értékelni, és meg kell vizsgálni a lehetséges kijátszását.</li>
+</ul>
+</div></div>
+<div class="doboz doboz-onell"><div class="doboz-cim">Önellenőrzés</div><div class="doboz-tartalom">
+<ol type="1">
+<li>Ellenőrizd, hogy a <span class="math inline">\(T = 5\)</span>, <span class="math inline">\(R = 3\)</span>, <span class="math inline">\(P = 1\)</span>, <span class="math inline">\(S = 0\)</span> kifizetések fogolydilemmát adnak-e.</li>
+<li>Mekkora folytatási valószínűség kell az együttműködéshez az 1. kérdés kifizetéseivel?</li>
+<li>Miért nem elég a CASE06-ban egy jó szabály kihirdetése?</li>
+<li>Miért domináns stratégia a saját érték szerinti ajánlat a második áras aukcióban?</li>
+<li>Mi a különbség a hatékonysági és a részvételi feltétel között egy közös beruházásnál?</li>
+<li>Az irodai példában az otthoni nap értéke 12 helyett 14 pont. Hány fős lesz az egyéni egyensúly?</li>
+<li>Miért lehet egy jó szándékú díj veszélyes, ha a bevezetésekor kevesen járnak be?</li>
+</ol>
+<details class="megoldas"><summary>Megoldás</summary>
+<ol type="1">
+<li>Igen: <span class="math inline">\(5 &gt; 3 &gt; 1 &gt; 0\)</span>, és <span class="math inline">\(2 \cdot 3 = 6 &gt; 5 + 0 = 5\)</span>.</li>
+<li><span class="math inline">\(\delta \ge (5-3)/(5-1) = 0{,}5\)</span>.</li>
+<li>Mert az egyéni ösztönző a szabály megszegése felé húz: egy csaló a saját hasznát 168-ról 185,2 pontra növeli, miközben a közös haszon csökken. A szabályhoz mérés (vízóra) és következmény (fokozatos szankció) kell.</li>
+<li>Mert az ajánlat csak azt dönti el, nyerünk-e, az árat a második ajánlat határozza meg. Alacsonyabb ajánlattal olyan aukciót veszíthetünk el, amelyet megérte volna megnyerni; magasabbal olyat nyerhetünk meg, amely már veszteséges.</li>
+<li>A hatékonysági feltétel a közösségre vonatkozik (az értékek összege meghaladja a költséget), a részvételi feltétel minden egyes szereplőre (a rá eső költség nem nagyobb az értékénél). Egy hatékony projekt is meghiúsulhat, ha a részvételi feltétel valakinél nem teljesül.</li>
+<li><span class="math inline">\(u(n) = 14\)</span>, azaz <span class="math inline">\(0{,}006n^2 - 0{,}4n + 4 = 0\)</span>; a nagyobbik gyök <span class="math inline">\(n = (0{,}4 + \sqrt{0{,}16 - 0{,}096})/0{,}012 \approx 54{,}4\)</span>, tehát kb. 54 fő.</li>
+<li>Mert a díj a billenési pontot is megemeli (a példában 5,4-ről kb. 25 főre): ha a bejárók száma ez alatt van, az irodai nap a díjjal együtt kevesebbet ér az otthoninál, és az iroda kiürül. Ilyenkor a díjat magasabb létszámnál, fokozatosan érdemes bevezetni, vagy kvótával helyettesíteni.</li>
+</ol>
+</details>
+</div></div>
+<div class="doboz doboz-forras"><div class="doboz-cim">Továbbolvasás</div><div class="doboz-tartalom">
+<ul>
+<li>Pigou, A. C. (1920): <em>The Economics of Welfare</em>; Coase, R. H. (1960): The problem of social cost – az externália és kezelésének két klasszikus megközelítése <span class="citation" data-cites="pigou1920 coase1960">(<a href="../irodalom.html#ref-pigou1920" role="doc-biblioref">Pigou 1920</a>; <a href="../irodalom.html#ref-coase1960" role="doc-biblioref">Coase 1960</a>)</span>.</li>
+<li>Arthur, W. B. (1994): Inductive reasoning and bounded rationality – az El Farol-probléma <span class="citation" data-cites="arthur1994">(<a href="../irodalom.html#ref-arthur1994" role="doc-biblioref">Arthur 1994</a>)</span>.</li>
+<li>Axelrod, R. (1984): <em>The Evolution of Cooperation</em> – az ismételt fogolydilemma <span class="citation" data-cites="axelrod1984">(<a href="../irodalom.html#ref-axelrod1984" role="doc-biblioref">Axelrod 1984</a>)</span>.</li>
+<li>Nowak, M. A. (2006): Five rules for the evolution of cooperation <span class="citation" data-cites="nowak2006">(<a href="../irodalom.html#ref-nowak2006" role="doc-biblioref">Nowak 2006</a>)</span>.</li>
+<li>Ostrom, E. (1990): <em>Governing the Commons</em> – a közös erőforrások intézményei <span class="citation" data-cites="ostrom1990">(<a href="../irodalom.html#ref-ostrom1990" role="doc-biblioref">Ostrom 1990</a>)</span>.</li>
+<li>Holmström, B. (1979) és Akerlof, G. (1970) – rejtett cselekvés és rejtett információ <span class="citation" data-cites="holmstrom1979 akerlof1970">(<a href="../irodalom.html#ref-holmstrom1979" role="doc-biblioref">Holmström 1979</a>; <a href="../irodalom.html#ref-akerlof1970" role="doc-biblioref">Akerlof 1970</a>)</span>.</li>
+<li>Vickrey, W. (1961) – a második áras aukció <span class="citation" data-cites="vickrey1961">(<a href="../irodalom.html#ref-vickrey1961" role="doc-biblioref">Vickrey 1961</a>)</span>.</li>
+</ul>
+</div></div>
+<div class="doboz doboz-labor"><div class="doboz-cim">Gyakorlat</div><div class="doboz-tartalom">
+<p>A Döntési műhely 24. műhelyében a közös erőforrás alkalmazásával (H24) az irodai externáliát, a fogolydilemmát, az ismétlődést, a víztartály szabályait és a közös beruházás finanszírozását próbálhatod ki. Az E24 munkafüzet a víztartály heti készletmérlegét látható képletekkel számolja; az N24 notebook a szabályokat és egy csaló hatását szimulálja, és ellenőrzi, hogy a mérleg minden futásban bezárul.</p>
+</div></div>
+
+
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-akerlof1970" class="csl-entry" role="listitem">
+Akerlof, George A. 1970. <span>„The Market for <span>»Lemons«</span>: Quality Uncertainty and the Market Mechanism”</span>. <em>The Quarterly Journal of Economics</em> 84 (3): 488–500. <a href="https://doi.org/10.2307/1879431">https://doi.org/10.2307/1879431</a>.
+</div>
+<div id="ref-arthur1994" class="csl-entry" role="listitem">
+Arthur, W. Brian. 1994. <span>„Inductive Reasoning and Bounded Rationality”</span>. <em>American Economic Review</em> 84 (2): 406–11.
+</div>
+<div id="ref-axelrod1984" class="csl-entry" role="listitem">
+Axelrod, Robert. 1984. <em>The Evolution of Cooperation</em>. Basic Books.
+</div>
+<div id="ref-clarke1971" class="csl-entry" role="listitem">
+Clarke, Edward H. 1971. <span>„Multipart pricing of public goods”</span>. <em>Public Choice</em> 11 (1): 17–33. <a href="https://doi.org/10.1007/BF01726210">https://doi.org/10.1007/BF01726210</a>.
+</div>
+<div id="ref-coase1960" class="csl-entry" role="listitem">
+Coase, Ronald H. 1960. <span>„The Problem of Social Cost”</span>. <em>Journal of Law and Economics</em> 3: 1–44. <a href="https://doi.org/10.1086/466560">https://doi.org/10.1086/466560</a>.
+</div>
+<div id="ref-fehr2000" class="csl-entry" role="listitem">
+Fehr, Ernst, és Simon Gächter. 2000. <span>„Cooperation and punishment in public goods experiments”</span>. <em>American Economic Review</em> 90 (4): 980–94. <a href="https://doi.org/10.1257/aer.90.4.980">https://doi.org/10.1257/aer.90.4.980</a>.
+</div>
+<div id="ref-groves1973" class="csl-entry" role="listitem">
+Groves, Theodore. 1973. <span>„Incentives in teams”</span>. <em>Econometrica</em> 41 (4): 617–31. <a href="https://doi.org/10.2307/1914085">https://doi.org/10.2307/1914085</a>.
+</div>
+<div id="ref-hardin1968" class="csl-entry" role="listitem">
+Hardin, Garrett. 1968. <span>„The Tragedy of the Commons”</span>. <em>Science</em> 162 (3859): 1243–48. <a href="https://doi.org/10.1126/science.162.3859.1243">https://doi.org/10.1126/science.162.3859.1243</a>.
+</div>
+<div id="ref-holmstrom1979" class="csl-entry" role="listitem">
+Holmström, Bengt. 1979. <span>„Moral Hazard and Observability”</span>. <em>The Bell Journal of Economics</em> 10 (1): 74–91. <a href="https://doi.org/10.2307/3003320">https://doi.org/10.2307/3003320</a>.
+</div>
+<div id="ref-krogerus2011" class="csl-entry" role="listitem">
+Krogerus, Mikael, és Roman Tschäppeler. 2011. <em>The Decision Book: Fifty Models for Strategic Thinking</em>. Fordította Jenny Piening. Profile Books.
+</div>
+<div id="ref-ledyard1995" class="csl-entry" role="listitem">
+Ledyard, John O. 1995. <span>„Public goods: A survey of experimental research”</span>. In <em>The Handbook of Experimental Economics</em>, szerkesztette John H. Kagel és Alvin E. Roth. Princeton University Press.
+</div>
+<div id="ref-myerson1983" class="csl-entry" role="listitem">
+Myerson, Roger B., és Mark A. Satterthwaite. 1983. <span>„Efficient mechanisms for bilateral trading”</span>. <em>Journal of Economic Theory</em> 29 (2): 265–81. <a href="https://doi.org/10.1016/0022-0531(83)90048-0">https://doi.org/10.1016/0022-0531(83)90048-0</a>.
+</div>
+<div id="ref-nowak2006" class="csl-entry" role="listitem">
+Nowak, Martin A. 2006. <span>„Five Rules for the Evolution of Cooperation”</span>. <em>Science</em> 314 (5805): 1560–63. <a href="https://doi.org/10.1126/science.1133755">https://doi.org/10.1126/science.1133755</a>.
+</div>
+<div id="ref-ohtsuki2006" class="csl-entry" role="listitem">
+Ohtsuki, Hisashi, Christoph Hauert, Erez Lieberman, és Martin A. Nowak. 2006. <span>„A Simple Rule for the Evolution of Cooperation on Graphs and Social Networks”</span>. <em>Nature</em> 441 (7092): 502–5. <a href="https://doi.org/10.1038/nature04605">https://doi.org/10.1038/nature04605</a>.
+</div>
+<div id="ref-osborne2004" class="csl-entry" role="listitem">
+Osborne, Martin J. 2004. <em>An Introduction to Game Theory</em>. Oxford University Press.
+</div>
+<div id="ref-ostrom1990" class="csl-entry" role="listitem">
+Ostrom, Elinor. 1990. <em>Governing the Commons: The Evolution of Institutions for Collective Action</em>. Cambridge University Press.
+</div>
+<div id="ref-page2018" class="csl-entry" role="listitem">
+Page, Scott E. 2018. <em>The Model Thinker: What You Need to Know to Make Data Work for You</em>. Basic Books.
+</div>
+<div id="ref-pigou1920" class="csl-entry" role="listitem">
+Pigou, Arthur C. 1920. <em>The Economics of Welfare</em>. Macmillan.
+</div>
+<div id="ref-vickrey1961" class="csl-entry" role="listitem">
+Vickrey, William. 1961. <span>„Counterspeculation, Auctions, and Competitive Sealed Tenders”</span>. <em>The Journal of Finance</em> 16 (1): 8–37. <a href="https://doi.org/10.1111/j.1540-6261.1961.tb02789.x">https://doi.org/10.1111/j.1540-6261.1961.tb02789.x</a>.
+</div>
+</div>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Kimásolva!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Kimásolva!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/complexsystemsintelligence\.github\.io\/modellalapu-donteshozas\/kezikonyv\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../fejezetek/23-strategiai-kolcsonhatas.html" class="pagination-link" aria-label="Stratégiai kölcsönhatások">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">23.</span>&nbsp; <span class="chapter-title">Stratégiai kölcsönhatások</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../fejezetek/25-tanulas.html" class="pagination-link" aria-label="Tanulás, közös előrejelzés és többmodellű gondolkodás">
+        <span class="nav-page-text"><span class="chapter-number">25.</span>&nbsp; <span class="chapter-title">Tanulás, közös előrejelzés és többmodellű gondolkodás</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>© 2026 Abonyi János · Pannon Egyetem · CC BY-NC-SA 4.0</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/ComplexSystemsIntelligence/modellalapu-donteshozas/edit/main/kezikonyv/fejezetek/24-egyuttmukodes.qmd" class="toc-action"><i class="bi bi-github"></i>Oldal szerkesztése</a></li><li><a href="https://github.com/ComplexSystemsIntelligence/modellalapu-donteshozas/issues/new" class="toc-action"><i class="bi empty"></i>Hiba vagy javaslat bejelentése</a></li><li><a href="https://github.com/ComplexSystemsIntelligence/modellalapu-donteshozas/blob/main/kezikonyv/fejezetek/24-egyuttmukodes.qmd" class="toc-action"><i class="bi empty"></i>Forrás megtekintése</a></li></ul></div></div>
+    <div class="nav-footer-right">
+<p><a href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/">Döntési műhely</a> · <a href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/kartyak.html" target="_blank" rel="noopener">Kártyalapozó</a></p>
+</div>
+  </div>
+</footer>
+
+
+
+
+<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

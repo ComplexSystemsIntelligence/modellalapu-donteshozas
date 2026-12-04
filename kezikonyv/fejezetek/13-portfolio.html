@@ -1,0 +1,1598 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="hu" xml:lang="hu"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="Nyílt hozzáférésű tankönyv arról, hogyan válasszunk és használjunk modelleket egy döntési helyzetben: a probléma megfogalmazásától a többkritériumos értékelésen, a bizonytalanság, a dinamika és a stratégiai kölcsönhatás modellezésén át az ellenőrizhető, felülvizsgálható döntési javaslatig.">
+
+<title>13&nbsp; Erőforrás-elosztás és többcélú optimalizálás – Modellalapú döntéshozatal</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../fejezetek/14-dontesi-fak.html" rel="next">
+<link href="../fejezetek/12-csoport-robusztussag.html" rel="prev">
+<link href="../assets/logo/pe-favicon.png" rel="icon" type="image/png">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-18038207a4bfd50187eff2b2f0526436.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-2f20d450b8e303f17f50077d50f84fd3.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Nincs találat",
+    "search-matching-documents-text": "találat",
+    "search-copy-link-title": "Keresési hivatkozás másolása",
+    "search-hide-matches-text": "További találatok elrejtése",
+    "search-more-match-text": "további találat ebben a fejezetben",
+    "search-more-matches-text": "további találat ebben a fejezetben",
+    "search-clear-button-title": "Törlés",
+    "search-text-placeholder": "Keresés a könyvben",
+    "search-detached-cancel-button-title": "Mégse",
+    "search-submit-button-title": "Keresés",
+    "search-label": "Keresés"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<meta property="og:title" content="13&nbsp; Erőforrás-elosztás és többcélú optimalizálás – Modellalapú döntéshozatal">
+<meta property="og:description" content="Nyílt hozzáférésű tankönyv arról, hogyan válasszunk és használjunk modelleket egy döntési helyzetben: a probléma megfogalmazásától a többkritériumos értékelésen, a bizonytalanság, a dinamika és a stratégiai kölcsönhatás modellezésén át az ellenőrizhető, felülvizsgálható döntési javaslatig.">
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/kezikonyv/abrak/gen/terkep-13.svg">
+<meta property="og:site_name" content="Modellalapú döntéshozatal">
+</head>
+
+<body class="nav-sidebar docked nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/">
+    <span class="navbar-title">Modellalapú döntéshozatal</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Navigáció ki/be" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link active" href="../index.html" aria-current="page"> 
+<span class="menu-text">Tankönyv</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/"> 
+<span class="menu-text">Döntési műhely</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="https://complexsystemsintelligence.github.io/#textbooks"> 
+<span class="menu-text">Összes tankönyv</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+    <a href="https://github.com/ComplexSystemsIntelligence/modellalapu-donteshozas/tree/main/kezikonyv/" title="Forráskód" class="quarto-navigation-tool px-1" aria-label="Forráskód"><i class="bi bi-github"></i></a>
+    <div class="dropdown">
+      <a href="" title="Letöltés" id="quarto-navigation-tool-dropdown-0" class="quarto-navigation-tool dropdown-toggle px-1" data-bs-toggle="dropdown" aria-expanded="false" role="link" aria-label="Letöltés"><i class="bi bi-download"></i></a>
+      <ul class="dropdown-menu" aria-labelledby="quarto-navigation-tool-dropdown-0">
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="../modellalapu-donteshozas.pdf">
+              <i class="bi bi-file-pdf pe-1"></i>
+            Letöltés PDF
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="../modellalapu-donteshozas.epub">
+              <i class="bi bi-journal pe-1"></i>
+            Letöltés ePub
+            </a>
+          </li>
+      </ul>
+    </div>
+</div>
+            <div id="quarto-search" class="" title="Keresés"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Oldalsáv ki/be" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../fejezetek/07-kriteriumok.html">III. rész – Többkritériumos döntéstámogatás</a></li><li class="breadcrumb-item"><a href="../fejezetek/13-portfolio.html"><span class="chapter-number">13.</span>&nbsp; <span class="chapter-title">Erőforrás-elosztás és többcélú optimalizálás</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Section">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/" class="sidebar-logo-link">
+      <img src="../assets/logo/pe-cimer-nevjel-fekvo-kek.svg" alt="Pannon Egyetem" class="sidebar-logo light-content py-0 d-lg-inline d-none">
+      <img src="../assets/logo/pe-cimer-nevjel-fekvo-kek.svg" alt="Pannon Egyetem" class="sidebar-logo dark-content py-0 d-lg-inline d-none">
+      </a>
+      </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Előszó</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">I. rész – A döntési helyzet megértése</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/01-modellek.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1.</span>&nbsp; <span class="chapter-title">Miért és hogyan gondolkodunk modellekkel?</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/02-problema.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2.</span>&nbsp; <span class="chapter-title">A döntési probléma megfogalmazása</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/03-itelet.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3.</span>&nbsp; <span class="chapter-title">Emberi ítélet, önismeret és döntési torzítások</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/04-alternativak.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4.</span>&nbsp; <span class="chapter-title">Alternatívák előállítása és kreatív problémamegoldás</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">II. rész – Személyes és stratégiai áttekintés</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/05-prioritasok.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5.</span>&nbsp; <span class="chapter-title">Személyes célok, figyelem és prioritások</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/06-strategia.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6.</span>&nbsp; <span class="chapter-title">Stratégiai helyzetkép és portfóliógondolkodás</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">III. rész – Többkritériumos döntéstámogatás</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/07-kriteriumok.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7.</span>&nbsp; <span class="chapter-title">Kritériumok, mérési skálák és kizáró feltételek</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/08-ertekfuggvenyek.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8.</span>&nbsp; <span class="chapter-title">Értékfüggvények, súlyok és additív értékelés</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/09-ahp.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9.</span>&nbsp; <span class="chapter-title">AHP: páronkénti összehasonlítás</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/10-topsis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10.</span>&nbsp; <span class="chapter-title">TOPSIS és az ideális megoldás közelsége</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/11-outranking.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11.</span>&nbsp; <span class="chapter-title">Outranking: PROMETHEE és ELECTRE</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/12-csoport-robusztussag.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12.</span>&nbsp; <span class="chapter-title">Csoportos döntés, érzékenység és robusztusság</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/13-portfolio.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">13.</span>&nbsp; <span class="chapter-title">Erőforrás-elosztás és többcélú optimalizálás</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">IV. rész – Bizonytalanság és információ</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/14-dontesi-fak.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14.</span>&nbsp; <span class="chapter-title">Döntési fák, valószínűség és hasznosság</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/15-bayes-informacio.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15.</span>&nbsp; <span class="chapter-title">Bayes-frissítés és az információ értéke</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/16-monte-carlo.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16.</span>&nbsp; <span class="chapter-title">Monte Carlo-szimuláció és bizonytalan következmények</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/17-mely-bizonytalansag.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17.</span>&nbsp; <span class="chapter-title">Mély bizonytalanság, ritka esemény és robusztus döntés</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">V. rész – Adatok, idő és összetett rendszerek</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/18-adatok-oksag.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18.</span>&nbsp; <span class="chapter-title">Adatok, előrejelzés, okság és modellvalidálás</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/19-idobeli-kovetkezmenyek.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19.</span>&nbsp; <span class="chapter-title">Időbeli következmények: készletek, növekedés és stabilitás</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/20-allapotvaltasok.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20.</span>&nbsp; <span class="chapter-title">Állapotváltások és szekvenciális döntések</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/21-diffuzio.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21.</span>&nbsp; <span class="chapter-title">Fordulópontok, diffúzió és útfüggőség</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/22-halozatok.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22.</span>&nbsp; <span class="chapter-title">Hálózatok, aggregáció és emergens következmények</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">VI. rész – Más szereplők, együttműködés és tanulás</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/23-strategiai-kolcsonhatas.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23.</span>&nbsp; <span class="chapter-title">Stratégiai kölcsönhatások</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/24-egyuttmukodes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24.</span>&nbsp; <span class="chapter-title">Együttműködés, közös erőforrás és mechanizmustervezés</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/25-tanulas.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25.</span>&nbsp; <span class="chapter-title">Tanulás, közös előrejelzés és többmodellű gondolkodás</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/26-csapat.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26.</span>&nbsp; <span class="chapter-title">Csapat, motiváció, konfliktus és vezetői döntés</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-7-label">VII. rész – MI-támogatás és integrált döntési gyakorlat</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/27-mi-tamogatas.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">27.</span>&nbsp; <span class="chapter-title">MI-támogatás a döntési folyamatban</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/28-integralt-muhely.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">28.</span>&nbsp; <span class="chapter-title">Integrált döntési műhely és saját projekt</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../irodalom.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Irodalom</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" aria-controls="quarto-sidebar-section-8" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-8-label">Függelékek</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-8" aria-labelledby="quarto-sidebar-section-8-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fuggelek/a-matematika.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A.</span>&nbsp; <span class="chapter-title">Matematikai alapok</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fuggelek/b-python.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B.</span>&nbsp; <span class="chapter-title">Rövid Python-útmutató</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fuggelek/c-eszkozok.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">C.</span>&nbsp; <span class="chapter-title">Digitális eszközök: alkalmazások, munkafüzetek és notebookok</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fuggelek/d-esetek.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">D.</span>&nbsp; <span class="chapter-title">A könyv esetei és adatai</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fuggelek/e-modelltar.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">E.</span>&nbsp; <span class="chapter-title">Modelltár</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fuggelek/f-fogalomtar.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">F.</span>&nbsp; <span class="chapter-title">Fogalomtár</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Ezen az oldalon</h2>
+   
+  <ul>
+  <li><a href="#sec-portfolio-vs-egy" id="toc-sec-portfolio-vs-egy" class="nav-link active" data-scroll-target="#sec-portfolio-vs-egy"><span class="header-section-number">13.1.</span> Egy alternatíva kiválasztása és portfólióválasztás</a></li>
+  <li><a href="#sec-portfolio-modell" id="toc-sec-portfolio-modell" class="nav-link" data-scroll-target="#sec-portfolio-modell"><span class="header-section-number">13.2.</span> Döntési változók, célfüggvények és megengedettség</a></li>
+  <li><a href="#sec-hatizsak" id="toc-sec-hatizsak" class="nav-link" data-scroll-target="#sec-hatizsak"><span class="header-section-number">13.3.</span> A hátizsákfeladat és a teljes felsorolás</a></li>
+  <li><a href="#sec-pareto-front" id="toc-sec-pareto-front" class="nav-link" data-scroll-target="#sec-pareto-front"><span class="header-section-number">13.4.</span> Pareto-front, súlyozott cél és epszilon-korlát</a></li>
+  <li><a href="#sec-lp" id="toc-sec-lp" class="nav-link" data-scroll-target="#sec-lp"><span class="header-section-number">13.5.</span> Folytonos erőforrás-elosztás: lineáris programozás</a>
+  <ul class="collapse">
+  <li><a href="#sec-szallitasi" id="toc-sec-szallitasi" class="nav-link" data-scroll-target="#sec-szallitasi"><span class="header-section-number">13.5.1.</span> A szállítási feladat</a></li>
+  </ul></li>
+  <li><a href="#sec-magyar-modszer" id="toc-sec-magyar-modszer" class="nav-link" data-scroll-target="#sec-magyar-modszer"><span class="header-section-number">13.6.</span> Hozzárendelés és a magyar módszer</a></li>
+  <li><a href="#sec-vegrehajthato" id="toc-sec-vegrehajthato" class="nav-link" data-scroll-target="#sec-vegrehajthato"><span class="header-section-number">13.7.</span> A végrehajtható projektcsomag kiválasztása</a></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/ComplexSystemsIntelligence/modellalapu-donteshozas/edit/main/kezikonyv/fejezetek/13-portfolio.qmd" class="toc-action"><i class="bi bi-github"></i>Oldal szerkesztése</a></li><li><a href="https://github.com/ComplexSystemsIntelligence/modellalapu-donteshozas/issues/new" class="toc-action"><i class="bi empty"></i>Hiba vagy javaslat bejelentése</a></li><li><a href="https://github.com/ComplexSystemsIntelligence/modellalapu-donteshozas/blob/main/kezikonyv/fejezetek/13-portfolio.qmd" class="toc-action"><i class="bi empty"></i>Forrás megtekintése</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../fejezetek/07-kriteriumok.html">III. rész – Többkritériumos döntéstámogatás</a></li><li class="breadcrumb-item"><a href="../fejezetek/13-portfolio.html"><span class="chapter-number">13.</span>&nbsp; <span class="chapter-title">Erőforrás-elosztás és többcélú optimalizálás</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-portfolio" class="quarto-section-identifier"><span class="chapter-number">13.</span>&nbsp; <span class="chapter-title">Erőforrás-elosztás és többcélú optimalizálás</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><img src="../abrak/gen/terkep-13.svg" class="img-fluid" style="width:100.0%"></p>
+<div class="nyitokartya" id="kartya-F13"><div class="nk-cim">A legjobb projektből lesz a legjobb csomag?</div><div class="nk-tartalom">
+<p>Kristóf egy családsegítő alapítvány kuratóriumában ül. A legjobb pontszámú pályázat majdnem az egész éves keretet felemésztené, pedig három kisebb együtt több családnak segíthetne, igaz, más kockázattal. Kristóf azon gondolkodik, hogyan lehetne a két csomagot tisztességesen összehasonlítani.</p>
+<p><strong>A lényeg:</strong> A portfólió eredménye a projektek kombinációjától és a közös erőforráskorlátoktól is függ.</p>
+<p><strong>Kérdés:</strong> Milyen kisebb projektcsomagot állítanál a nagy beruházás mellé összehasonlításra?</p>
+</div><div class="nk-lab"><span class="nk-statusz">Szemléltető, kitalált helyzet</span><a class="nk-gomb" href="../../gyakorlat/alkalmazasok/h13-portfolio.html#K11" target="_blank" rel="noopener">Próbáld ki</a></div></div>
+<p>Az eddigi fejezetekben egyetlen alternatívát választottunk ki több közül. Sok döntésben azonban nem egy, hanem <em>több</em> lehetőséget kell egyszerre kiválasztani: melyik projekteket finanszírozzuk, mely termékeket fejlesszük, mely képzéseket indítsuk el. A választást közös erőforrások korlátozzák, és a lehetőségek egymásra is hatnak: az egyik csak a másikkal együtt valósítható meg, kettő pedig kizárhatja egymást. Ez a <strong>portfólióválasztás</strong> problémája. A <a href="06-strategia.html#sec-projektportfolio" class="quarto-xref"><span>6.2.2</span></a>. szakaszban láttuk, hogy a portfólióábra nem mondja meg, melyik csomag fér bele a keretbe. Ez a fejezet ezt a kérdést optimalizálási feladatként fogalmazza meg, és a CASE03 nyolc projektjére teljes felsorolással meg is oldja.</p>
+<div class="doboz doboz-cel"><div class="doboz-cim">Tanulási eredmények</div><div class="doboz-tartalom">
+<p>A fejezet végére képes leszel</p>
+<ul>
+<li>megkülönböztetni egy alternatíva kiválasztását a portfólióválasztástól;</li>
+<li>felírni a döntési változókat, a célfüggvényt és a korlátokat (költségvetés, kapacitás, kölcsönös kizárás, függőség);</li>
+<li>felismerni a hátizsákfeladatot, és tudni, mikor oldható meg teljes felsorolással;</li>
+<li>megmutatni egy dominált csomagot, és összevetni két nem dominált csomagot;</li>
+<li>megkülönböztetni a Pareto-front támogatott és nem támogatott pontjait, és megmagyarázni a súlyozott összeg és az epszilon-korlát különbségét;</li>
+<li>felírni és grafikusan megoldani egy kétváltozós lineáris programozási feladatot, és értelmezni az árnyékárakat;</li>
+<li>felírni egy szállítási és egy hozzárendelési feladatot, és a magyar módszerrel megoldani egy kis hozzárendelési feladatot;</li>
+<li>kiválasztani egy végrehajtható csomagot, és megindokolni a kompromisszumot.</li>
+</ul>
+</div></div>
+<p>A fejezet a portfólióválasztás és az egyszeres kiválasztás különbségével kezd. Ezután a modell elemeit (döntési változók, célfüggvény, korlátok) írja fel, majd a hátizsákfeladatot és a teljes felsorolást mutatja be. A negyedik szakasz a két- és többcélú optimalizálást, a Pareto-frontot, a súlyozott összeget és az epszilon-korlátot tárgyalja. Az ötödik és a hatodik szakasz két elemi operációkutatási feladatcsaládot mutat be: a folytonos erőforrás-elosztást (lineáris programozás, szállítási feladat) és a hozzárendelést a magyar módszerrel. A fejezet a végrehajtható csomag kiválasztásával zárul.</p>
+<section id="sec-portfolio-vs-egy" class="level2" data-number="13.1">
+<h2 data-number="13.1" class="anchored" data-anchor-id="sec-portfolio-vs-egy"><span class="header-section-number">13.1.</span> Egy alternatíva kiválasztása és portfólióválasztás</h2>
+<p>Az egyszeres kiválasztásnál a jelöltek egymást kizárják: egy járművet veszünk, az egyik ajánlatot fogadjuk el. A portfólióválasztásnál a lehetőségek egymás mellett valósulhatnak meg, és a döntés tárgya a <strong>csomag</strong>. Nyolc projekt esetén <span class="math inline">\(2^8 = 256\)</span> lehetséges csomag van, beleértve az üres csomagot (semmit sem valósítunk meg) és a teljes csomagot (mindet megvalósítjuk).</p>
+<p>A két feladat közötti legfontosabb különbség, hogy a csomag értéke nem mindig a projektek értékének összege, és a csomag megengedettsége a projektek <em>együttes</em> erőforrásigényétől függ. A legjobb egyedi projekt nem feltétlenül része a legjobb csomagnak: ha sok erőforrást köt le, kiszoríthat két-három kisebb, együtt értékesebb projektet. Ezért a projektek rangsora, akár egy kifinomult többkritériumos módszerrel készült, nem helyettesíti a csomagok összevetését.</p>
+</section>
+<section id="sec-portfolio-modell" class="level2" data-number="13.2">
+<h2 data-number="13.2" class="anchored" data-anchor-id="sec-portfolio-modell"><span class="header-section-number">13.2.</span> Döntési változók, célfüggvények és megengedettség</h2>
+<div class="nyitokartya" id="kartya-K11"><div class="nk-cim">Melyik csomag fér bele, és mit ad?</div><div class="nk-tartalom">
+<p>Nyolc projekt, két keret: költség és munkaóra. Az egyik projekt csak egy másikkal együtt indulhat, kettő kizárja egymást. A falon lógó rangsor alapján senki sem tudja megmondani, melyik csomag a legjobb.</p>
+<p><strong>A lényeg:</strong> A portfólióválasztás korlátok melletti optimalizálás; a megengedett csomagokat és a köztük lévő kompromisszumokat kell megtalálni.</p>
+<p><strong>Kérdés:</strong> Mennyi eredményről mondanál le egy fenntarthatóbb csomagért?</p>
+</div><div class="nk-lab"><span class="nk-statusz">Szemléltető, kitalált helyzet</span><a class="nk-gomb" href="../../gyakorlat/alkalmazasok/h13-portfolio.html#K11" target="_blank" rel="noopener">Próbáld ki</a></div></div>
+<p>A portfóliómodell három elemből áll <span class="citation" data-cites="kellerer2004 ehrgott2005">(<a href="../irodalom.html#ref-kellerer2004" role="doc-biblioref">Kellerer és mtsai. 2004</a>; <a href="../irodalom.html#ref-ehrgott2005" role="doc-biblioref">Ehrgott 2005</a>)</span>.</p>
+<p><strong>Döntési változók.</strong> Minden projekthez egy bináris változót rendelünk: <span class="math inline">\(x_i = 1\)</span>, ha a <span class="math inline">\(P_i\)</span> projektet megvalósítjuk, és <span class="math inline">\(x_i = 0\)</span>, ha nem.</p>
+<p><strong>Célfüggvény.</strong> Azt fejezi ki, mit akarunk maximalizálni vagy minimalizálni. Egycélú esetben például az összes eredményértéket: <span class="math inline">\(\max\ \sum_i e_i\,x_i\)</span>. Többcélú esetben több célfüggvény van, például az eredményérték és a fenntarthatósági hozzájárulás.</p>
+<p><strong>Korlátok.</strong> Meghatározzák, mely csomagok <strong>megengedettek</strong>. A leggyakoribb korláttípusok:</p>
+<ul>
+<li><strong>költségvetés:</strong> <span class="math inline">\(\sum_i k_i\,x_i \le K\)</span>;</li>
+<li><strong>kapacitás:</strong> <span class="math inline">\(\sum_i o_i\,x_i \le O\)</span> (munkaóra, gépidő, szakember);</li>
+<li><strong>kölcsönös kizárás:</strong> <span class="math inline">\(x_1 + x_7 \le 1\)</span> (P1 és P7 közül legfeljebb egy);</li>
+<li><strong>függőség:</strong> <span class="math inline">\(x_4 \le x_2\)</span> (P4 csak P2-vel együtt).</li>
+</ul>
+<div class="doboz doboz-eset3"><div class="doboz-cim">CASE03 – A portfóliómodell</div><div class="doboz-tartalom">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Projekt</th>
+<th style="text-align: right;">Költség <span class="math inline">\(k_i\)</span></th>
+<th style="text-align: right;">Munkaóra <span class="math inline">\(o_i\)</span></th>
+<th style="text-align: right;">Eredményérték <span class="math inline">\(e_i\)</span></th>
+<th style="text-align: right;">Fenntarthatósági hozzájárulás <span class="math inline">\(f_i\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">P1</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">P2</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">P3</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">P4</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">P5</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">P6</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">P7</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">7</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">P8</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">3</td>
+</tr>
+</tbody>
+</table>
+<p>Korlátok: <span class="math inline">\(\sum k_i x_i \le 12\)</span>, <span class="math inline">\(\sum o_i x_i \le 15\)</span>, <span class="math inline">\(x_4 \le x_2\)</span>, <span class="math inline">\(x_1 + x_7 \le 1\)</span>, <span class="math inline">\(x_i \in \{0,1\}\)</span>. Az adatok szintetikusak.</p>
+</div></div>
+<div id="fig-fuggoseg" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-fuggoseg-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/f13-fuggoseg.svg" class="img-fluid figure-img" style="width:92.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-fuggoseg-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<span class="abraszam">13.1. ábra.</span> A CASE03 projektjei és a közöttük lévő kapcsolatok. A narancs nyíl a függőséget (P4 csak P2-vel), a szaggatott vonal a kölcsönös kizárást (P1 vagy P7) jelöli.
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="sec-hatizsak" class="level2" data-number="13.3">
+<h2 data-number="13.3" class="anchored" data-anchor-id="sec-hatizsak"><span class="header-section-number">13.3.</span> A hátizsákfeladat és a teljes felsorolás</h2>
+<p>Az egycélú, egyetlen költségkorlátos változat a klasszikus <strong>hátizsákfeladat</strong> (<em>knapsack problem</em>): melyik tárgyakat tegyük egy korlátozott teherbírású hátizsákba, hogy az értékük a lehető legnagyobb legyen <span class="citation" data-cites="kellerer2004">(<a href="../irodalom.html#ref-kellerer2004" role="doc-biblioref">Kellerer és mtsai. 2004</a>)</span>. A feladat a kombinatorikus optimalizálás egyik alapproblémája, általános esetben számításilag nehéz (NP-nehéz). A gyakorlatban azonban az egészértékű lineáris programozás megoldói (<em>solverek</em>) sok ezer változós feladatokat is gyorsan megoldanak.</p>
+<p>Kis feladatnál a legbiztosabb eljárás a <strong>teljes felsorolás</strong>: minden lehetséges csomagot megvizsgálunk. A CASE03-ban 256 csomag van; ezek közül <strong>92 megengedett</strong> (a többi túllépi valamelyik keretet, vagy sérti a függőséget, illetve a kölcsönös kizárást). A teljes felsorolás két okból fontos a könyvben. Egyrészt garantáltan megtalálja az optimumot. Másrészt ellenőrzési út: egy optimalizáló eredményét a kis eseten mindig össze kell vetni vele.</p>
+<p>A csak az eredményértéket maximalizáló optimum a <strong>P2 + P3 + P4 + P5</strong> csomag: költsége 12, munkaórája 15, eredményértéke 33, fenntarthatósági hozzájárulása 16. A csomag mindkét keretet pontosan kimeríti, és tartalmazza a P4-et, amely miatt a P2-t is választani kell. Érdemes összevetni két egyszerű, <em>mohó</em> szabállyal. Ha a projekteket az eredményértékük szerint csökkenő sorrendben vesszük fel, amíg beférnek, a P2 + P5 + P6 + P7 csomagot kapjuk 31-es eredménnyel. Ha az eredmény és a költség aránya szerint haladunk, a P2 + P3 + P5 + P7 csomagot kapjuk 30-as eredménnyel. Mindkét mohó szabály rosszabb az optimumnál, mert nem veszi figyelembe a függőséget és a kombinációkat.</p>
+<div class="doboz doboz-hiba"><div class="doboz-cim">A rangsor sorban finanszírozása nem optimális</div><div class="doboz-tartalom">
+<p>A legmagasabb egyéni pontszámú projektek sorban történő finanszírozása nem garantál jó portfóliót. A CASE03-ban a legnagyobb eredményű P4 csak P2-vel együtt valósítható meg, és a mohó sorrend P7-et választja, amely kizárja P1-et. Az optimum a P5-öt is tartalmazza, a legkisebb eredményű projektet, mert az éppen kitölti a keret maradékát. A csomagokat kell összevetni, nem a projekteket.</p>
+</div></div>
+</section>
+<section id="sec-pareto-front" class="level2" data-number="13.4">
+<h2 data-number="13.4" class="anchored" data-anchor-id="sec-pareto-front"><span class="header-section-number">13.4.</span> Pareto-front, súlyozott cél és epszilon-korlát</h2>
+<p>A legtöbb portfóliódöntésben több cél van. A CASE03-ban az eredményérték mellett a fenntarthatósági hozzájárulás is számít, és a költséget is érdemes célként kezelni: nem biztos, hogy ki kell meríteni a keretet, ha egy olcsóbb csomag majdnem ugyanannyit ér.</p>
+<div class="doboz doboz-fogalom"><div class="doboz-cim">Pareto-optimális csomag</div><div class="doboz-tartalom">
+<p>Egy megengedett csomag <strong>Pareto-optimális</strong> (nem dominált), ha nincs olyan másik megengedett csomag, amely minden célban legalább olyan jó, és legalább egyben szigorúan jobb. A Pareto-optimális csomagok célértékeinek halmaza a <strong>Pareto-front</strong>.</p>
+</div></div>
+<p>A <a href="#fig-portfolio-front" class="quarto-xref"><span>13.2</span></a>. ábra a 92 megengedett csomagot a költség és az eredményérték terében mutatja. A Pareto-front 13 pontból áll: minden költségszinthez azt a csomagot, amely annál olcsóbban nem ad nagyobb eredményt. Egy <strong>dominált csomag</strong> például a P5 + P6 + P7 + P8 (költség 10, eredmény 26): a P1 + P2 + P3 + P5 csomag ugyanannyiba kerül, és 27-et ad, a P3 + P5 + P7 + P8 pedig 9 egységből 25-öt. Két nem dominált csomag összevetése a valódi kompromisszumot mutatja: a P2 + P3 + P4 + P5 (12 egység, 33) és a P3 + P5 + P7 (7 egység, 20) között 5 egység költség 13 egység eredményt hoz.</p>
+<div id="fig-portfolio-front" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-portfolio-front-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/f13-front.svg" class="img-fluid figure-img" style="width:96.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-portfolio-front-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<span class="abraszam">13.2. ábra.</span> A CASE03 92 megengedett csomagja a költség és az eredményérték terében, a 13 pontos Pareto-fronttal. A szaggatott vonal a támogatott pontok konvex burka; a narancs körök a nem támogatott pontok, amelyek egy súlyozott összeggel nem találhatók meg.
+</figcaption>
+</figure>
+</div>
+<p>A többcélú feladatok megoldására két klasszikus eljárás van.</p>
+<p><strong>Súlyozott összeg.</strong> A célokat egyetlen célfüggvénnyé vonjuk össze: <span class="math inline">\(\max\ \alpha\cdot\text{eredmény} - (1-\alpha)\cdot\text{költség}\)</span>. Különböző <span class="math inline">\(\alpha\)</span> értékekkel különböző Pareto-pontokat kapunk. A súlyozott összeg azonban csak a front <strong>támogatott pontjait</strong> találja meg: azokat, amelyek a front konvex burkán fekszenek. A CASE03-ban a 13 frontpontból csak hat támogatott (0, 1, 2, 3, 7 és 12 egység költségnél). A többi hét, például a P1 + P3 (5 egység, 14) vagy a P2 + P3 + P4 (11 egység, 30), <strong>nem támogatott</strong>: semmilyen súlyozással nem lesz optimális, mert a konvex burok alatt fekszik. Diszkrét feladatokban ez gyakori <span class="citation" data-cites="ehrgott2005">(<a href="../irodalom.html#ref-ehrgott2005" role="doc-biblioref">Ehrgott 2005</a>)</span>.</p>
+<p><strong>Epszilon-korlát.</strong> Az egyik célt optimalizáljuk, a többit korlátként kezeljük: <span class="math inline">\(\max\)</span> eredmény, feltéve, hogy a költség <span class="math inline">\(\le \varepsilon\)</span> <span class="citation" data-cites="haimes1971">(<a href="../irodalom.html#ref-haimes1971" role="doc-biblioref">Haimes és mtsai. 1971</a>)</span>. Ha <span class="math inline">\(\varepsilon\)</span>-t 0-tól 12-ig változtatjuk, a front minden pontját megkapjuk, a nem támogatottakat is. Az epszilon-korlát a döntéshozónak is természetesebb: „mennyi a legtöbb eredmény, amit 9 egységből elérhetünk?” könnyebben megválaszolható, mint „mennyit ér egy egység költség eredményben?”.</p>
+<div class="doboz doboz-pelda"><div class="doboz-cim">Az eredmény és a fenntarthatóság kompromisszuma</div><div class="doboz-tartalom">
+<p>Ha a költséget nem célként, hanem korlátként kezeljük (legfeljebb 12), és két célt nézünk, az eredményértéket és a fenntarthatósági hozzájárulást, a Pareto-front mindössze két pontból áll. A P2 + P3 + P4 + P5 csomag 33-as eredményt és 16-os fenntarthatósági hozzájárulást ad, a P3 + P5 + P6 + P7 + P8 csomag 32-t és 19-et. Egy egység eredményről lemondva három egység fenntarthatósági hozzájárulás nyerhető. Ez a döntés már nem optimalizálási, hanem értékválasztási kérdés: a döntéshozónak kell eldöntenie, megéri-e.</p>
+</div></div>
+<div class="doboz doboz-demo"><div class="doboz-cim">Próbáld ki: portfólióválasztó</div><div class="doboz-tartalom">
+<p>Előbb tippeld meg, hány csomag megengedett a 256-ból. Ezután jelöld ki a projekteket, változtasd a kereteket, és kapcsold ki-be a függőségi és a kizárási szabályt. Az alkalmazás felsorolja a megengedett csomagokat, megrajzolja a Pareto-frontot, és megmutatja, mit talál meg a súlyozott összeg és mit az epszilon-korlát.</p>
+</div><iframe class="beagyazott-demo" src="../../gyakorlat/alkalmazasok/h13-portfolio.html#K11" title="Próbáld ki: portfólióválasztó" loading="lazy" style="width:100%;height:1060px;border:1px solid #d8dee6;border-radius:4px;background:#fff"></iframe><p class="demo-lab"><a href="../../gyakorlat/alkalmazasok/h13-portfolio.html#K11" target="_blank" rel="noopener">Megnyitás külön lapon</a></p></div>
+</section>
+<section id="sec-lp" class="level2" data-number="13.5">
+<h2 data-number="13.5" class="anchored" data-anchor-id="sec-lp"><span class="header-section-number">13.5.</span> Folytonos erőforrás-elosztás: lineáris programozás</h2>
+<div class="nyitokartya" id="kartya-K27"><div class="nk-cim">Hány kenyér és hány csiga?</div><div class="nk-tartalom">
+<p>Nóra pékségében hajnalban két termék készül: kovászos kenyér és fahéjas csiga. A kenyér többet hoz, de kétszer annyi helyet foglal a sütőben, a két pék munkaideje véges, és kovászból is csak negyven kenyérre való jut. Nóra eddig érzésre döntött; most egy ceruzával és egy kockás füzettel ül le a pult mögé.</p>
+<p><strong>A lényeg:</strong> Ha a cél és a korlátok lineárisak, a megengedett programok halmaza egy sokszög, és a legjobb program mindig egy csúcsán van. Az árnyékár megmutatja, mennyit érne egy szűk erőforrás egy további egysége.</p>
+<p><strong>Kérdés:</strong> Melyik erőforrás egy további egységéért fizetnél, és melyikért nem érdemes semmit?</p>
+</div><div class="nk-lab"><span class="nk-statusz">Szemléltető, kitalált helyzet</span><a class="nk-gomb" href="../../gyakorlat/alkalmazasok/h13-portfolio.html#K27" target="_blank" rel="noopener">Próbáld ki</a></div></div>
+<p>A hátizsákfeladatban a projektek oszthatatlanok: egy projektet vagy megvalósítunk, vagy nem. Sok erőforrás-elosztási kérdésben azonban a mennyiség folytonosan változhat: hány tételt gyártsunk, hány órát osszunk egy feladatra, mennyit szállítsunk egy útvonalon. Ha a célfüggvény és a korlátok is a döntési változók lineáris függvényei, <strong>lineáris programozási</strong> (LP) feladatról beszélünk: <span id="eq-lp"><span class="math display">\[
+\max_{x} \; c^{\top}x \quad \text{feltéve, hogy} \quad Ax \le b, \; x \ge 0 .
+\tag{13.1}\]</span></span> A módszer a második világháború körüli tervezési problémákból nőtt ki. Leonyid Kantorovics már 1939-ben megfogalmazta a termelés tervezésének lineáris modelljeit <span class="citation" data-cites="kantorovich1960">(<a href="../irodalom.html#ref-kantorovich1960" role="doc-biblioref">Kantorovich 1960</a>)</span>, George Dantzig pedig 1947-ben kidolgozta a megoldásukra máig használt szimplex módszert <span class="citation" data-cites="dantzig1963">(<a href="../irodalom.html#ref-dantzig1963" role="doc-biblioref">Dantzig 1963</a>)</span>. Kantorovics és Tjalling Koopmans 1975-ben az erőforrások optimális elosztásának elméletéért közgazdasági Nobel-emlékdíjat kapott.</p>
+<div class="doboz doboz-pelda"><div class="doboz-cim">Nóra termelési programja</div><div class="doboz-tartalom">
+<p>Legyen <span class="math inline">\(x_1\)</span> a kenyér-, <span class="math inline">\(x_2\)</span> a csigatételek napi száma. Egy kenyértétel 3, egy csigatétel 2 ezer forint fedezetet hoz. A sütő naponta 100 sütési egységet bír (a kenyér 2, a csiga 1 egységet foglal), a két pék 80 munkaórát dolgozik (tételenként egy óra), kovász pedig legfeljebb 40 kenyértételre jut: <span class="math display">\[
+\max\; z = 3x_1 + 2x_2, \qquad 2x_1 + x_2 \le 100,\quad x_1 + x_2 \le 80,\quad x_1 \le 40,\quad x_1, x_2 \ge 0 .
+\]</span> A megengedett tartomány ötszög (<a href="#fig-lp" class="quarto-xref"><span>13.3</span></a>. ábra), csúcsai és a hozzájuk tartozó fedezet: (0; 0) → 0, (40; 0) → 120, (40; 20) → 160, (20; 60) → 180, (0; 80) → 160 ezer forint. Az optimum a (20; 60) csúcs: húsz kenyér- és hatvan csigatétel, napi 180 ezer forint fedezettel.</p>
+</div></div>
+<div id="fig-lp" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-lp-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/f13-lp.svg" class="img-fluid figure-img" style="width:82.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-lp-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<span class="abraszam">13.3. ábra.</span> Nóra termelési programja grafikusan. A megengedett programok ötszöget alkotnak; az azonos fedezetű pontok egyenesei (narancs) párhuzamosak, és a legnagyobb még megengedett fedezet a (20; 60) csúcsban érhető el. A kovászkorlát itt nem szűk: az optimumban 20 tételnyi tartalék marad.
+</figcaption>
+</figure>
+</div>
+<p>A grafikus megoldás a lineáris programozás <strong>alaptételét</strong> szemlélteti: ha a feladatnak van véges optimuma, akkor van optimális csúcspont is. A szimplex módszer ezért csúcsról csúcsra halad, mindig egy jobb szomszédos csúcsra lépve, és sok ezer változós feladatot is gyorsan megold <span class="citation" data-cites="hillier2021">(<a href="../irodalom.html#ref-hillier2021" role="doc-biblioref">Hillier és Lieberman 2021</a>)</span>.</p>
+<p>Döntési szempontból a legértékesebb mellékterméke az <strong>árnyékár</strong> (duális változó). Az árnyékár azt mutatja meg, mennyivel nőne az optimális célérték, ha egy korlát jobb oldala egy egységgel bővülne. Nóra esetében a sütő és a munkaidő árnyékára egyaránt 1 ezer forint, a kovászé 0: egy további munkaóra legfeljebb ezer forintot ér, és felesleges több kovászt vásárolni, amíg az optimumban amúgy is 20 tételnyi tartalék marad. Az árnyékár csak egy <em>érzékenységi tartományon</em> belül érvényes; ha a bővítés átrendezi, mely korlátok szűkek, újra kell számolni.</p>
+<div class="doboz doboz-hiba"><div class="doboz-cim">Egészértékű feladat folytonos megoldása</div><div class="doboz-tartalom">
+<p>Ha a döntési változók csak egész értékűek lehetnek (projekt, jármű, munkatárs), a folytonos LP-megoldás kerekítése sérthet korlátot, vagy messze lehet az egészértékű optimumtól. A folytonos megoldás ilyenkor csak <em>korlátot</em> ad a célértékre; a valódi megoldáshoz egészértékű programozás vagy, kis feladatnál, teljes felsorolás kell (<a href="#sec-hatizsak" class="quarto-xref"><span>13.3</span></a>. szakasz). Kivétel a szállítási és a hozzárendelési feladat, amelyeknél – a korlátok különleges szerkezete miatt – az LP-megoldás magától egész értékű.</p>
+</div></div>
+<section id="sec-szallitasi" class="level3" data-number="13.5.1">
+<h3 data-number="13.5.1" class="anchored" data-anchor-id="sec-szallitasi"><span class="header-section-number">13.5.1.</span> A szállítási feladat</h3>
+<p>A lineáris programozás egyik első alkalmazása a <strong>szállítási feladat</strong> volt: több telephely kínálatát kell több felhasználási pont igényéhez rendelni a legkisebb szállítási költséggel <span class="citation" data-cites="hitchcock1941">(<a href="../irodalom.html#ref-hitchcock1941" role="doc-biblioref">Hitchcock 1941</a>)</span>. Nóra két pékségéből (P1: napi 50, P2: 70 rekesz) három kávézót lát el (K1: 30, K2: 40, K3: 50 rekesz). A szállítási költség rekeszenként, száz forintban:</p>
+<div id="tbl-szallitasi" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-szallitasi-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<span class="abraszam">13.1. táblázat.</span> A szállítási feladat költségei (száz Ft/rekesz)
+</figcaption>
+<div aria-describedby="tbl-szallitasi-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: right;">K1</th>
+<th style="text-align: right;">K2</th>
+<th style="text-align: right;">K3</th>
+<th style="text-align: right;">kínálat</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">P1</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">50</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">P2</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">70</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">kereslet</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">40</td>
+<td style="text-align: right;">50</td>
+<td style="text-align: right;">120</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>A döntési változó <span class="math inline">\(x_{ij}\)</span>, a P<span class="math inline">\(i\)</span> pékségből a K<span class="math inline">\(j\)</span> kávézóba vitt rekeszek száma; a korlátok szerint minden pékség a teljes kínálatát elküldi, és minden kávézó igénye teljesül. Az optimális terv: P1 30 rekeszt visz K1-be és 20-at K3-ba, P2 40-et K2-be és 30-at K3-ba; a napi költség 630 (száz forint), azaz 63 ezer forint. A terv nem a legolcsóbb útvonalak mohó kiosztása: K3-nak mindkét pékségből jut, mert P1 kapacitásának maradékát máshol drágábban lehetne csak elhelyezni.</p>
+<div class="doboz doboz-pydemo"><div class="doboz-cim">Lineáris programozás és szállítási feladat</div><div class="doboz-tartalom">
+<p>A <code>scipy.optimize.linprog</code> minimalizál, ezért a fedezetet negatív előjellel adjuk meg. A HiGHS-megoldó a duális változókat (árnyékárakat) is visszaadja.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy.optimize <span class="im">import</span> linprog</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Termelési program: x1 kenyér, x2 csiga (tétel/nap)</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>c <span class="op">=</span> [<span class="op">-</span><span class="dv">3</span>, <span class="op">-</span><span class="dv">2</span>]               <span class="co"># nyereség ezer Ft/tétel (linprog minimalizál)</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>A <span class="op">=</span> [[<span class="dv">2</span>, <span class="dv">1</span>],               <span class="co"># sütő: 2 és 1 sütési egység, legfeljebb 100</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>     [<span class="dv">1</span>, <span class="dv">1</span>],               <span class="co"># munka: 1-1 munkaóra, legfeljebb 80</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>     [<span class="dv">1</span>, <span class="dv">0</span>]]               <span class="co"># kovász: legfeljebb 40 tétel kenyér</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>b <span class="op">=</span> [<span class="dv">100</span>, <span class="dv">80</span>, <span class="dv">40</span>]</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>res <span class="op">=</span> linprog(c, A_ub<span class="op">=</span>A, b_ub<span class="op">=</span>b, method<span class="op">=</span><span class="st">"highs"</span>)</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>x1, x2 <span class="op">=</span> res.x</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"optimum: x1 = </span><span class="sc">{</span>x1<span class="sc">:.0f}</span><span class="ss">, x2 = </span><span class="sc">{</span>x2<span class="sc">:.0f}</span><span class="ss">, "</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>      <span class="ss">f"nyereség = </span><span class="sc">{</span><span class="op">-</span>res<span class="sc">.</span>fun<span class="sc">:.0f}</span><span class="ss"> ezer Ft/nap"</span>)</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>arnyek <span class="op">=</span> <span class="op">-</span>res.ineqlin.marginals    <span class="co"># árnyékárak (duális változók)</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> nev, y <span class="kw">in</span> <span class="bu">zip</span>([<span class="st">"sütő"</span>, <span class="st">"munka"</span>, <span class="st">"kovász"</span>], arnyek):</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"  árnyékár – </span><span class="sc">{</span>nev<span class="sc">}</span><span class="ss">: </span><span class="sc">{</span>y<span class="sc">:.2f}</span><span class="ss"> ezer Ft / egység"</span>)</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="co"># Szállítási feladat: 2 pékségből 3 kávézóba (rekesz/nap)</span></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>kinal <span class="op">=</span> [<span class="dv">50</span>, <span class="dv">70</span>]</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>kereslet <span class="op">=</span> [<span class="dv">30</span>, <span class="dv">40</span>, <span class="dv">50</span>]</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>kolts <span class="op">=</span> np.array([[<span class="dv">4</span>, <span class="dv">6</span>, <span class="dv">9</span>],       <span class="co"># Ft-ban, rekeszenként</span></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>                  [<span class="dv">5</span>, <span class="dv">3</span>, <span class="dv">7</span>]])</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>m, n <span class="op">=</span> kolts.shape</span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>A_eq, b_eq <span class="op">=</span> [], []</span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(m):                 <span class="co"># minden pékség mindent elküld</span></span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>    sor <span class="op">=</span> np.zeros(m <span class="op">*</span> n)<span class="op">;</span> sor[i <span class="op">*</span> n:(i <span class="op">+</span> <span class="dv">1</span>) <span class="op">*</span> n] <span class="op">=</span> <span class="dv">1</span></span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>    A_eq.append(sor)<span class="op">;</span> b_eq.append(kinal[i])</span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> j <span class="kw">in</span> <span class="bu">range</span>(n):                 <span class="co"># minden kávézó igénye teljesül</span></span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>    sor <span class="op">=</span> np.zeros(m <span class="op">*</span> n)<span class="op">;</span> sor[j::n] <span class="op">=</span> <span class="dv">1</span></span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>    A_eq.append(sor)<span class="op">;</span> b_eq.append(kereslet[j])</span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>res <span class="op">=</span> linprog(kolts.ravel(), A_eq<span class="op">=</span>A_eq, b_eq<span class="op">=</span>b_eq, method<span class="op">=</span><span class="st">"highs"</span>)</span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"szállítási terv (rekesz):"</span>)</span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(res.x.reshape(m, n).<span class="bu">round</span>().astype(<span class="bu">int</span>))</span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"összköltség: </span><span class="sc">{</span>res<span class="sc">.</span>fun<span class="sc">:.0f}</span><span class="ss"> Ft"</span>)</span></code></pre></div><button title="Másolás a vágólapra" class="code-copy-button"><i class="bi"></i></button></div>
+<p>A futás eredménye: az optimum <span class="math inline">\(x_1 = 20\)</span>, <span class="math inline">\(x_2 = 60\)</span>, 180 ezer forint; a sütő és a munka árnyékára 1, a kovászé 0; a szállítási terv költsége 630 (száz forint).</p>
+</div></div>
+</section>
+</section>
+<section id="sec-magyar-modszer" class="level2" data-number="13.6">
+<h2 data-number="13.6" class="anchored" data-anchor-id="sec-magyar-modszer"><span class="header-section-number">13.6.</span> Hozzárendelés és a magyar módszer</h2>
+<div class="nyitokartya" id="kartya-K26"><div class="nk-cim">Ki melyik feladatot vigye?</div><div class="nk-tartalom">
+<p>Hétfő reggel Gergő, a kis csapat vezetője négy feladatot oszt ki négy kollégának: a honlap frissítését, a hírlevelet, egy adatelemzést és egy sor ügyfélhívást. Mindenki máshoz ért jobban. Gergő először úgy osztja ki, hogy sorban mindenki a neki legrövidebb, még szabad feladatot kapja – aztán elgondolkodik, nem lehetne-e jobban.</p>
+<p><strong>A lényeg:</strong> A hozzárendelési feladatnál a sorra hozott, külön-külön jó döntések rossz egészet adhatnak. A magyar módszer garantáltan megtalálja a legkisebb összköltségű párosítást, és nem kell hozzá minden lehetőséget végignézni.</p>
+<p><strong>Kérdés:</strong> Mennyivel lehet jobb egy átgondolt kiosztás a „mindenki a neki legjobbat” szabálynál?</p>
+</div><div class="nk-lab"><span class="nk-statusz">Szemléltető, kitalált helyzet</span><a class="nk-gomb" href="../../gyakorlat/alkalmazasok/h13-portfolio.html#K26" target="_blank" rel="noopener">Próbáld ki</a></div></div>
+<p>A <strong>hozzárendelési feladatban</strong> <span class="math inline">\(n\)</span> személyhez <span class="math inline">\(n\)</span> feladatot kell rendelni úgy, hogy mindenki pontosan egy feladatot kapjon, és az összköltség (idő, pénz) a lehető legkisebb legyen. Bináris változókkal (<span class="math inline">\(x_{ij} = 1\)</span>, ha az <span class="math inline">\(i\)</span>-edik személy a <span class="math inline">\(j\)</span>-edik feladatot kapja): <span class="math display">\[
+\min \sum_{i=1}^{n}\sum_{j=1}^{n} c_{ij}\,x_{ij}, \qquad \sum_{j} x_{ij} = 1 \;\;\forall i, \qquad \sum_{i} x_{ij} = 1 \;\;\forall j, \qquad x_{ij} \in \{0, 1\} .
+\]</span> A lehetséges kiosztások száma <span class="math inline">\(n!\)</span>: négy személynél 24, tíznél már 3,6 millió, húsznál több mint <span class="math inline">\(2 \cdot 10^{18}\)</span>. A teljes felsorolás tehát hamar reménytelen, és a „mindenki a neki legjobbat” mohó szabály sem megbízható.</p>
+<div class="doboz doboz-pelda"><div class="doboz-cim">Négy kolléga, négy feladat</div><div class="doboz-tartalom">
+<p>A becsült munkaidők órában:</p>
+<div id="tbl-hozzarendeles" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-hozzarendeles-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<span class="abraszam">13.2. táblázat.</span> A hozzárendelési feladat munkaidő-mátrixa (óra)
+</figcaption>
+<div aria-describedby="tbl-hozzarendeles-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: right;">honlap</th>
+<th style="text-align: right;">hírlevél</th>
+<th style="text-align: right;">adatok</th>
+<th style="text-align: right;">hívások</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Anna</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Bence</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Csilla</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Dani</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">7</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>A mohó szabály szerint Anna a honlapot kapja (3 óra), Bence az ügyfélhívásokat (3), Csilla a maradékból a hírlevelet (6), Dani az adatelemzést (7): összesen 19 óra. Az optimális kiosztás: Anna – hívások (4), Bence – adatok (5), Csilla – honlap (2), Dani – hírlevél (2), összesen 13 óra. Hat órát takarítunk meg úgy, hogy egyetlen kolléga sem kapja a számára legrövidebb feladatot, kivéve Csillát és Danit.</p>
+</div></div>
+<p>A <strong>magyar módszert</strong> Harold Kuhn közölte 1955-ben, és két magyar matematikus, Kőnig Dénes és Egerváry Jenő 1931-es eredményei előtt tisztelegve nevezte el így <span class="citation" data-cites="kuhn1955 konig1931 egervary1931">(<a href="../irodalom.html#ref-kuhn1955" role="doc-biblioref">Kuhn 1955</a>; <a href="../irodalom.html#ref-konig1931" role="doc-biblioref">Kőnig 1931</a>; <a href="../irodalom.html#ref-egervary1931" role="doc-biblioref">Egerváry 1931</a>)</span>. Két egyszerű megfigyelésen alapul. Az első: ha a mátrix egy sorának vagy oszlopának minden eleméből ugyanazt a számot vonjuk le, minden lehetséges kiosztás költsége ugyanannyival változik, ezért az optimális kiosztás nem változik. A második Kőnig tétele: egy mátrix nulláit lefedő vonalak (sorok és oszlopok) legkisebb száma egyenlő a független (különböző sorban és oszlopban álló) nullák legnagyobb számával. Az eljárás (<a href="#fig-magyar" class="quarto-xref"><span>13.4</span></a>. ábra):</p>
+<ol type="1">
+<li><strong>Sorredukció:</strong> minden sorból kivonjuk a sor legkisebb elemét; <strong>oszlopredukció:</strong> minden oszlopból az oszlop legkisebb elemét.</li>
+<li><strong>Lefedés:</strong> a nullákat a lehető legkevesebb vonallal lefedjük. Ha a vonalak száma <span class="math inline">\(n\)</span>, van <span class="math inline">\(n\)</span> független nulla, és ezek adják az optimális kiosztást.</li>
+<li><strong>Kiigazítás:</strong> ha kevesebb vonal elég, a fedetlen elemek legkisebbikét kivonjuk a fedetlen elemekből, és hozzáadjuk a kétszer fedett elemekhez; majd visszatérünk a 2. lépéshez.</li>
+</ol>
+<p>A példában a redukció után három vonal (Bence és Dani sora, a honlap oszlopa) lefedi a nullákat, ezért egy kiigazítás kell; a fedetlen minimum 1. Ezután négy független nulla van, ezek a 13 órás kiosztást adják. Az eljárás polinomiális, <span class="math inline">\(n^3\)</span>-nal arányos idejű <span class="citation" data-cites="munkres1957">(<a href="../irodalom.html#ref-munkres1957" role="doc-biblioref">Munkres 1957</a>)</span>, így több száz szereplős feladatokra is használható.</p>
+<div id="fig-magyar" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-magyar-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/f13-magyar.svg" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-magyar-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<span class="abraszam">13.4. ábra.</span> A magyar módszer lépései a négy kolléga példáján. A sor- és oszlopredukció után három vonal fedi le a nullákat (balra), a kiigazítás után négy független nulla adja az optimális, 13 órás kiosztást (jobbra).
+</figcaption>
+</figure>
+</div>
+<p>A hozzárendelési modell rugalmasan bővíthető. Ha maximalizálni akarunk (például a kollégák elégedettségét), minden elemet kivonunk a mátrix legnagyobb eleméből. Ha több a feladat, mint a személy, fiktív személyeket veszünk fel nulla költséggel; egy tiltott párosításhoz nagyon nagy költséget írunk. A modell a műszakbeosztástól a járművek és fuvarok párosításán át a vizsgabizottságok összeállításáig sok helyen visszaköszön.</p>
+<div class="doboz doboz-kitekintes"><div class="doboz-cim">Párosítás preferenciákkal: a stabil párosítás</div><div class="doboz-tartalom">
+<p>A hozzárendelési feladat egyetlen összköltséget minimalizál. Más helyzetekben mindkét oldalnak saját preferenciái vannak: hallgatók és témavezetők, rezidensek és kórházak, iskolák és jelentkezők. Itt a <strong>stabil párosítás</strong> a cél: ne legyen olyan pár, amely mindkét tagja inkább egymással lenne, mint a kiosztott párjával. David Gale és Lloyd Shapley 1962-es algoritmusa ilyen párosítást mindig talál <span class="citation" data-cites="gale1962">(<a href="../irodalom.html#ref-gale1962" role="doc-biblioref">Gale és Shapley 1962</a>)</span>; Shapley és Alvin Roth 2012-ben közgazdasági Nobel-emlékdíjat kapott a stabil párosítások elméletéért és gyakorlati alkalmazásáért.</p>
+</div></div>
+<div class="doboz doboz-demo"><div class="doboz-cim">Próbáld ki: a magyar módszer lépésről lépésre</div><div class="doboz-tartalom">
+<p>Előbb tippeld meg, mennyi a legkisebb összes munkaidő. Ezután lépésenként kövesd a sor- és oszlopredukciót, a lefedést és a kiigazítást. Írd át a mátrixot, és hasonlítsd össze az optimumot a mohó kiosztással és a teljes felsorolással.</p>
+</div><iframe class="beagyazott-demo" src="../../gyakorlat/alkalmazasok/h13-portfolio.html#K26" title="Próbáld ki: a magyar módszer lépésről lépésre" loading="lazy" style="width:100%;height:1150px;border:1px solid #d8dee6;border-radius:4px;background:#fff"></iframe><p class="demo-lab"><a href="../../gyakorlat/alkalmazasok/h13-portfolio.html#K26" target="_blank" rel="noopener">Megnyitás külön lapon</a></p></div>
+<div class="doboz doboz-pydemo"><div class="doboz-cim">Hozzárendelés: magyar módszer, mohó szabály és teljes felsorolás</div><div class="doboz-tartalom">
+<p>A <code>scipy.optimize.linear_sum_assignment</code> a magyar módszer egy hatékony változatát valósítja meg. Kis feladatnál a teljes felsorolás ellenőrzésként is szolgál.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> itertools</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy.optimize <span class="im">import</span> linear_sum_assignment</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>kollegak <span class="op">=</span> [<span class="st">"Anna"</span>, <span class="st">"Bence"</span>, <span class="st">"Csilla"</span>, <span class="st">"Dani"</span>]</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>feladatok <span class="op">=</span> [<span class="st">"honlap"</span>, <span class="st">"hírlevél"</span>, <span class="st">"adatok"</span>, <span class="st">"hívások"</span>]</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>C <span class="op">=</span> np.array([[<span class="dv">3</span>, <span class="dv">8</span>, <span class="dv">7</span>, <span class="dv">4</span>],          <span class="co"># becsült munkaidő (óra)</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>              [<span class="dv">5</span>, <span class="dv">7</span>, <span class="dv">5</span>, <span class="dv">3</span>],</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>              [<span class="dv">2</span>, <span class="dv">6</span>, <span class="dv">6</span>, <span class="dv">8</span>],</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>              [<span class="dv">3</span>, <span class="dv">2</span>, <span class="dv">7</span>, <span class="dv">7</span>]])</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>sor, osz <span class="op">=</span> linear_sum_assignment(C)  <span class="co"># a magyar módszer egy változata</span></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i, j <span class="kw">in</span> <span class="bu">zip</span>(sor, osz):</span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>kollegak[i]<span class="sc">:7s}</span><span class="ss"> -&gt; </span><span class="sc">{</span>feladatok[j]<span class="sc">:9s}</span><span class="ss"> </span><span class="sc">{</span>C[i, j]<span class="sc">}</span><span class="ss"> óra"</span>)</span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"optimum:"</span>, C[sor, osz].<span class="bu">sum</span>(), <span class="st">"óra"</span>)</span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a><span class="co"># Ellenőrzés teljes felsorolással (4! = 24 lehetőség)</span></span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>perm <span class="op">=</span> <span class="bu">min</span>(itertools.permutations(<span class="bu">range</span>(<span class="dv">4</span>)),</span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>           key<span class="op">=</span><span class="kw">lambda</span> p: <span class="bu">sum</span>(C[i, p[i]] <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">4</span>)))</span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"teljes felsorolás:"</span>, <span class="bu">sum</span>(C[i, perm[i]] <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">4</span>)))</span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a><span class="co"># Mohó szabály: sorban mindenki a legrövidebb szabad feladatot</span></span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a>szabad, moho <span class="op">=</span> <span class="bu">set</span>(<span class="bu">range</span>(<span class="dv">4</span>)), <span class="dv">0</span></span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">4</span>):</span>
+<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a>    j <span class="op">=</span> <span class="bu">min</span>(szabad, key<span class="op">=</span><span class="kw">lambda</span> j: C[i, j])</span>
+<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a>    szabad.remove(j)</span>
+<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a>    moho <span class="op">+=</span> C[i, j]</span>
+<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"mohó szabály:"</span>, moho, <span class="st">"óra"</span>)</span>
+<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a><span class="co"># A magyar módszer első lépése: sor-, majd oszlopredukció</span></span>
+<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a>R <span class="op">=</span> C <span class="op">-</span> C.<span class="bu">min</span>(axis<span class="op">=</span><span class="dv">1</span>, keepdims<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a>R <span class="op">=</span> R <span class="op">-</span> R.<span class="bu">min</span>(axis<span class="op">=</span><span class="dv">0</span>, keepdims<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"redukált mátrix:"</span>)</span>
+<span id="cb2-34"><a href="#cb2-34" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(R)</span></code></pre></div><button title="Másolás a vágólapra" class="code-copy-button"><i class="bi"></i></button></div>
+<p>A futás eredménye: Anna – hívások, Bence – adatok, Csilla – honlap, Dani – hírlevél, összesen 13 óra (a teljes felsorolás is 13); a mohó szabály 19 órát ad. A redukált mátrix megegyezik a <a href="#fig-magyar" class="quarto-xref"><span>13.4</span></a>. ábra középső mátrixával.</p>
+</div></div>
+</section>
+<section id="sec-vegrehajthato" class="level2" data-number="13.7">
+<h2 data-number="13.7" class="anchored" data-anchor-id="sec-vegrehajthato"><span class="header-section-number">13.7.</span> A végrehajtható projektcsomag kiválasztása</h2>
+<p>Az optimalizálás eredménye nem egy döntés, hanem egy <em>szűkített választék</em>: a Pareto-front csomagjai, amelyek közül a döntéshozó választ. A választás négy szempontot mérlegel.</p>
+<ol type="1">
+<li><strong>A célok közötti átváltás.</strong> Mennyit ér egy egység fenntarthatósági hozzájárulás az eredményhez képest? Ezt a <a href="08-ertekfuggvenyek.html" class="quarto-xref"><span>8</span></a>. fejezet eszközeivel lehet rögzíteni.</li>
+<li><strong>A tartalék.</strong> A kereteket teljesen kimerítő csomag nem hagy tartalékot a költségtúllépésre. A P2 + P3 + P4 (11 egység, 30) egy egység tartalékot hagy, három egység eredmény árán.</li>
+<li><strong>A kockázat.</strong> A nagy projektek (P4) bukása a portfólió nagy részét érinti; több kisebb projekt kiegyensúlyozottabb kockázatot jelenthet. Ezt a <a href="16-monte-carlo.html" class="quarto-xref"><span>16</span></a>. fejezet szimulációja számszerűsítheti.</li>
+<li><strong>A megvalósíthatóság.</strong> A modellben nem szereplő szempontok, például a projektvezetők rendelkezésre állása vagy a projektek időbeli ütemezése.</li>
+</ol>
+<p>A javaslat ezért egy kis számú, a fronton fekvő csomag összevetése, a szempontok kifejezett mérlegelésével. A CASE03-ban egy ésszerű javaslat a P2 + P3 + P4 + P5 csomag, azzal a kiegészítéssel, hogy ha a fenntarthatósági vállalások erősödnek, a P3 + P5 + P6 + P7 + P8 csomag egy egység eredményért három egység fenntarthatósági hozzájárulást ad.</p>
+<div class="doboz doboz-kitekintes"><div class="doboz-cim">Átviteli példa: szolgáltatási kapacitás elosztása (CASE04)</div><div class="doboz-tartalom">
+<p>Egy ügyfélszolgálat négy csatorna (telefon, chat, e-mail, személyes) között osztja el a munkatársait. A célok: a költség és a várakozási idő. A várakozási idő a kihasználtsággal nem lineárisan, hanem egyre meredekebben nő (<a href="19-idobeli-kovetkezmenyek.html" class="quarto-xref"><span>19</span></a>. fejezet), ezért a Pareto-front erősen görbült: kevés többletkapacitás egy túlterhelt csatornán sokat javít, egy alulterheltnél alig. A súlyozott összeg itt is támogatott pontokra vezet, az epszilon-korlát pedig természetes kérdést tesz fel: mekkora a legkisebb költség, ha az átlagos várakozás nem haladhatja meg a három percet?</p>
+</div></div>
+<div class="doboz doboz-osszefoglalo"><div class="doboz-cim">Összefoglalás</div><div class="doboz-tartalom">
+<ul>
+<li>A portfólióválasztás egyszerre több lehetőséget választ ki közös erőforrás-korlátok mellett; a projektek rangsora nem helyettesíti a csomagok összevetését.</li>
+<li>A modell elemei a bináris döntési változók, a célfüggvény és a korlátok (költségvetés, kapacitás, kölcsönös kizárás, függőség).</li>
+<li>A hátizsákfeladat általános esetben nehéz, de kis feladatnál a teljes felsorolás garantáltan megoldja, és ellenőrzési út; a CASE03 256 csomagjából 92 megengedett, az eredményoptimum P2 + P3 + P4 + P5 (33).</li>
+<li>A mohó szabályok nem veszik figyelembe a függőségeket és a kombinációkat, ezért rosszabb csomagot adhatnak.</li>
+<li>A Pareto-front a nem dominált csomagok halmaza; a súlyozott összeg csak a támogatott pontokat találja meg, az epszilon-korlát a nem támogatottakat is.</li>
+<li>A lineáris programozás folytonos változókkal, lineáris céllal és korlátokkal dolgozik; az optimum a megengedett tartomány egy csúcsában van, az árnyékár egy szűk erőforrás további egységének értékét mutatja.</li>
+<li>A szállítási és a hozzárendelési feladat LP-megoldása egész értékű; a hozzárendelést a magyar módszer (sor- és oszlopredukció, lefedés, kiigazítás) polinomiális időben oldja meg, és a mohó kiosztásnál lényegesen jobb lehet.</li>
+<li>Az optimalizálás szűkített választékot ad; a végső csomag kiválasztása a célok közötti átváltás, a tartalék, a kockázat és a megvalósíthatóság mérlegelése.</li>
+</ul>
+</div></div>
+<div class="doboz doboz-onell"><div class="doboz-cim">Önellenőrzés</div><div class="doboz-tartalom">
+<ol type="1">
+<li>Mi a különbség egy alternatíva kiválasztása és a portfólióválasztás között?</li>
+<li>Írd fel a „P3 és P8 közül legalább egyet meg kell valósítani” és a „P6 csak akkor, ha P3 is” korlátot!</li>
+<li>Megengedett-e a P1 + P2 + P4 csomag? Ha igen, mennyi az eredményértéke?</li>
+<li>Miért nem találja meg a súlyozott összeg a P1 + P3 csomagot, bár az a Pareto-fronton van?</li>
+<li>Egy vezető a rangsor első négy projektjét akarja finanszírozni (P4, P7, P2, P1). Milyen problémába ütközik?</li>
+<li>Nóra pékségében a munkaidő 80-ról 81 órára nő. Mennyivel változik a napi fedezet, és miért nem változna, ha a kovászkeret nőne 40-ről 41 tételre?</li>
+<li>A hozzárendelési példában Dani megbetegszik, és helyette Erika jön, akinek munkaideje mind a négy feladatra 4 óra. Változik-e Anna, Bence és Csilla feladata?</li>
+</ol>
+<details class="megoldas"><summary>Megoldás</summary>
+<ol type="1">
+<li>Az egyszeres kiválasztásnál a jelöltek kizárják egymást, egyet választunk; a portfólióválasztásnál több lehetőség valósulhat meg egyszerre, és a döntés tárgya a csomag, amelynek megengedettsége a projektek együttes erőforrásigényétől és kapcsolataitól függ.</li>
+<li><span class="math inline">\(x_3 + x_8 \ge 1\)</span>, illetve <span class="math inline">\(x_6 \le x_3\)</span>.</li>
+<li>Költség <span class="math inline">\(3 + 4 + 5 = 12\)</span>, munkaóra <span class="math inline">\(5 + 4 + 6 = 15\)</span>; a függőség teljesül (P2 benne van), P7 nincs benne. Megengedett, eredményértéke <span class="math inline">\(8 + 10 + 14 = 32\)</span>.</li>
+<li>Mert a P1 + P3 pont (5 egység, 14) a támogatott pontok konvex burka alatt fekszik: a 3 és a 7 egységes támogatott pontot összekötő szakaszon 5 egységnél <span class="math inline">\(9 + (20-9)\cdot2/4 = 14{,}5\)</span> lenne az érték, a 14 ennél kisebb. Így semmilyen súlyozás mellett nem lesz ez a csomag a legjobb, bár nem dominált.</li>
+<li>A négy projekt költsége <span class="math inline">\(5 + 4 + 4 + 3 = 16\)</span>, a keret 12; ráadásul P1 és P7 kizárja egymást. A csomag kétszeresen sem megengedett.</li>
+<li>A munkaidő árnyékára 1 ezer forint, így a fedezet kb. 1 ezer forinttal nő (az új optimum <span class="math inline">\(x_1 = 19\)</span>, <span class="math inline">\(x_2 = 62\)</span>, <span class="math inline">\(z = 181\)</span>). A kovászkorlát nem szűk (az optimumban 20 tételnyi tartalék van), árnyékára 0, bővítése nem változtat.</li>
+<li>Nem változik. Erika bármelyik feladatot 4 óra alatt végzi, és a teljes felsorolás szerint az egyetlen optimum: Anna – hívások (4), Bence – adatok (5), Csilla – honlap (2), Erika – hírlevél (4), összesen 15 óra. Erika tehát Dani helyét veszi át; a többiek kiosztása azért marad, mert az ő munkaidejük nem változott, és a hírlevél Erikának sem drágább, mint bármelyik más feladat.</li>
+</ol>
+</details>
+</div></div>
+<div class="doboz doboz-forras"><div class="doboz-cim">Továbbolvasás</div><div class="doboz-tartalom">
+<ul>
+<li>Kellerer, H., Pferschy, U., Pisinger, D. (2004): <em>Knapsack Problems.</em> Springer – a hátizsákfeladat és változatai <span class="citation" data-cites="kellerer2004">(<a href="../irodalom.html#ref-kellerer2004" role="doc-biblioref">Kellerer és mtsai. 2004</a>)</span>.</li>
+<li>Ehrgott, M. (2005): <em>Multicriteria Optimization</em> – a Pareto-optimalitás, a támogatott és nem támogatott pontok <span class="citation" data-cites="ehrgott2005">(<a href="../irodalom.html#ref-ehrgott2005" role="doc-biblioref">Ehrgott 2005</a>)</span>.</li>
+<li>Haimes, Y. Y., Lasdon, L. S., Wismer, D. A. (1971) – az epszilon-korlát módszer <span class="citation" data-cites="haimes1971">(<a href="../irodalom.html#ref-haimes1971" role="doc-biblioref">Haimes és mtsai. 1971</a>)</span>.</li>
+<li>Hillier, F. S., Lieberman, G. J. (2021): <em>Introduction to Operations Research</em> – lineáris programozás, szállítási és hozzárendelési feladat <span class="citation" data-cites="hillier2021">(<a href="../irodalom.html#ref-hillier2021" role="doc-biblioref">Hillier és Lieberman 2021</a>)</span>.</li>
+<li>Kuhn, H. W. (1955): The Hungarian method for the assignment problem – a magyar módszer <span class="citation" data-cites="kuhn1955">(<a href="../irodalom.html#ref-kuhn1955" role="doc-biblioref">Kuhn 1955</a>)</span>.</li>
+</ul>
+</div></div>
+<div class="doboz doboz-labor"><div class="doboz-cim">Gyakorlat</div><div class="doboz-tartalom">
+<p>A Döntési műhely 13. műhelyében a portfólióválasztóval (H13) mind a 256 csomagot megvizsgálhatod, és összevetheted a súlyozott összeg és az epszilon-korlát eredményét. A K27 nézetben a termelési program lineáris programozási feladatát grafikusan, a K26 nézetben a magyar módszert lépésenként követheted. Az E13 munkafüzet a teljes felsorolást képletekkel, Solver nélkül végzi; az N13 notebook ugyanezt Pythonban számolja, és ellenőrzi a dominanciavizsgálatot a célirányok figyelembevételével; a fejezet LP- és hozzárendelési demóit is futtatja.</p>
+</div></div>
+
+
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-dantzig1963" class="csl-entry" role="listitem">
+Dantzig, George B. 1963. <em>Linear Programming and Extensions</em>. Princeton University Press.
+</div>
+<div id="ref-egervary1931" class="csl-entry" role="listitem">
+Egerváry, Jenő. 1931. <span>„Mátrixok kombinatorikus tulajdonságairól”</span>. <em>Matematikai és Fizikai Lapok</em> 38: 16–28.
+</div>
+<div id="ref-ehrgott2005" class="csl-entry" role="listitem">
+Ehrgott, Matthias. 2005. <em>Multicriteria Optimization</em>. 2. kiad. Springer. <a href="https://doi.org/10.1007/3-540-27659-9">https://doi.org/10.1007/3-540-27659-9</a>.
+</div>
+<div id="ref-gale1962" class="csl-entry" role="listitem">
+Gale, David, és Lloyd S. Shapley. 1962. <span>„College admissions and the stability of marriage”</span>. <em>The American Mathematical Monthly</em> 69 (1): 9–15. <a href="https://doi.org/10.2307/2312726">https://doi.org/10.2307/2312726</a>.
+</div>
+<div id="ref-haimes1971" class="csl-entry" role="listitem">
+Haimes, Yacov Y., Leon S. Lasdon, és David A. Wismer. 1971. <span>„On a Bicriterion Formulation of the Problems of Integrated System Identification and System Optimization”</span>. <em>IEEE Transactions on Systems, Man, and Cybernetics</em> SMC-1 (3): 296–97. <a href="https://doi.org/10.1109/TSMC.1971.4308298">https://doi.org/10.1109/TSMC.1971.4308298</a>.
+</div>
+<div id="ref-hillier2021" class="csl-entry" role="listitem">
+Hillier, Frederick S., és Gerald J. Lieberman. 2021. <em>Introduction to Operations Research</em>. 11. kiad. McGraw-Hill.
+</div>
+<div id="ref-hitchcock1941" class="csl-entry" role="listitem">
+Hitchcock, Frank L. 1941. <span>„The distribution of a product from several sources to numerous localities”</span>. <em>Journal of Mathematics and Physics</em> 20 (1–4): 224–30. <a href="https://doi.org/10.1002/sapm1941201224">https://doi.org/10.1002/sapm1941201224</a>.
+</div>
+<div id="ref-kantorovich1960" class="csl-entry" role="listitem">
+Kantorovich, Leonid V. 1960. <span>„Mathematical methods of organizing and planning production”</span>. <em>Management Science</em> 6 (4): 366–422. <a href="https://doi.org/10.1287/mnsc.6.4.366">https://doi.org/10.1287/mnsc.6.4.366</a>.
+</div>
+<div id="ref-kellerer2004" class="csl-entry" role="listitem">
+Kellerer, Hans, Ulrich Pferschy, és David Pisinger. 2004. <em>Knapsack Problems</em>. Springer. <a href="https://doi.org/10.1007/978-3-540-24777-7">https://doi.org/10.1007/978-3-540-24777-7</a>.
+</div>
+<div id="ref-konig1931" class="csl-entry" role="listitem">
+Kőnig, Dénes. 1931. <span>„Gráfok és mátrixok”</span>. <em>Matematikai és Fizikai Lapok</em> 38: 116–19.
+</div>
+<div id="ref-kuhn1955" class="csl-entry" role="listitem">
+Kuhn, Harold W. 1955. <span>„The Hungarian method for the assignment problem”</span>. <em>Naval Research Logistics Quarterly</em> 2 (1–2): 83–97. <a href="https://doi.org/10.1002/nav.3800020109">https://doi.org/10.1002/nav.3800020109</a>.
+</div>
+<div id="ref-munkres1957" class="csl-entry" role="listitem">
+Munkres, James. 1957. <span>„Algorithms for the assignment and transportation problems”</span>. <em>Journal of the Society for Industrial and Applied Mathematics</em> 5 (1): 32–38. <a href="https://doi.org/10.1137/0105003">https://doi.org/10.1137/0105003</a>.
+</div>
+</div>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Kimásolva!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Kimásolva!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/complexsystemsintelligence\.github\.io\/modellalapu-donteshozas\/kezikonyv\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../fejezetek/12-csoport-robusztussag.html" class="pagination-link" aria-label="Csoportos döntés, érzékenység és robusztusság">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">12.</span>&nbsp; <span class="chapter-title">Csoportos döntés, érzékenység és robusztusság</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../fejezetek/14-dontesi-fak.html" class="pagination-link" aria-label="Döntési fák, valószínűség és hasznosság">
+        <span class="nav-page-text"><span class="chapter-number">14.</span>&nbsp; <span class="chapter-title">Döntési fák, valószínűség és hasznosság</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>© 2026 Abonyi János · Pannon Egyetem · CC BY-NC-SA 4.0</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/ComplexSystemsIntelligence/modellalapu-donteshozas/edit/main/kezikonyv/fejezetek/13-portfolio.qmd" class="toc-action"><i class="bi bi-github"></i>Oldal szerkesztése</a></li><li><a href="https://github.com/ComplexSystemsIntelligence/modellalapu-donteshozas/issues/new" class="toc-action"><i class="bi empty"></i>Hiba vagy javaslat bejelentése</a></li><li><a href="https://github.com/ComplexSystemsIntelligence/modellalapu-donteshozas/blob/main/kezikonyv/fejezetek/13-portfolio.qmd" class="toc-action"><i class="bi empty"></i>Forrás megtekintése</a></li></ul></div></div>
+    <div class="nav-footer-right">
+<p><a href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/">Döntési műhely</a> · <a href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/kartyak.html" target="_blank" rel="noopener">Kártyalapozó</a></p>
+</div>
+  </div>
+</footer>
+
+
+
+
+<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

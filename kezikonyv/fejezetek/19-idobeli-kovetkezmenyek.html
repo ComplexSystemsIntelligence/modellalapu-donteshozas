@@ -1,0 +1,1658 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="hu" xml:lang="hu"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="Nyílt hozzáférésű tankönyv arról, hogyan válasszunk és használjunk modelleket egy döntési helyzetben: a probléma megfogalmazásától a többkritériumos értékelésen, a bizonytalanság, a dinamika és a stratégiai kölcsönhatás modellezésén át az ellenőrizhető, felülvizsgálható döntési javaslatig.">
+
+<title>19&nbsp; Időbeli következmények: készletek, növekedés és stabilitás – Modellalapú döntéshozatal</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../fejezetek/20-allapotvaltasok.html" rel="next">
+<link href="../fejezetek/18-adatok-oksag.html" rel="prev">
+<link href="../assets/logo/pe-favicon.png" rel="icon" type="image/png">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-18038207a4bfd50187eff2b2f0526436.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-2f20d450b8e303f17f50077d50f84fd3.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Nincs találat",
+    "search-matching-documents-text": "találat",
+    "search-copy-link-title": "Keresési hivatkozás másolása",
+    "search-hide-matches-text": "További találatok elrejtése",
+    "search-more-match-text": "további találat ebben a fejezetben",
+    "search-more-matches-text": "további találat ebben a fejezetben",
+    "search-clear-button-title": "Törlés",
+    "search-text-placeholder": "Keresés a könyvben",
+    "search-detached-cancel-button-title": "Mégse",
+    "search-submit-button-title": "Keresés",
+    "search-label": "Keresés"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<meta property="og:title" content="19&nbsp; Időbeli következmények: készletek, növekedés és stabilitás – Modellalapú döntéshozatal">
+<meta property="og:description" content="Nyílt hozzáférésű tankönyv arról, hogyan válasszunk és használjunk modelleket egy döntési helyzetben: a probléma megfogalmazásától a többkritériumos értékelésen, a bizonytalanság, a dinamika és a stratégiai kölcsönhatás modellezésén át az ellenőrizhető, felülvizsgálható döntési javaslatig.">
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/kezikonyv/abrak/gen/terkep-19.svg">
+<meta property="og:site_name" content="Modellalapú döntéshozatal">
+</head>
+
+<body class="nav-sidebar docked nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/">
+    <span class="navbar-title">Modellalapú döntéshozatal</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Navigáció ki/be" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link active" href="../index.html" aria-current="page"> 
+<span class="menu-text">Tankönyv</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/"> 
+<span class="menu-text">Döntési műhely</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="https://complexsystemsintelligence.github.io/#textbooks"> 
+<span class="menu-text">Összes tankönyv</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+    <a href="https://github.com/ComplexSystemsIntelligence/modellalapu-donteshozas/tree/main/kezikonyv/" title="Forráskód" class="quarto-navigation-tool px-1" aria-label="Forráskód"><i class="bi bi-github"></i></a>
+    <div class="dropdown">
+      <a href="" title="Letöltés" id="quarto-navigation-tool-dropdown-0" class="quarto-navigation-tool dropdown-toggle px-1" data-bs-toggle="dropdown" aria-expanded="false" role="link" aria-label="Letöltés"><i class="bi bi-download"></i></a>
+      <ul class="dropdown-menu" aria-labelledby="quarto-navigation-tool-dropdown-0">
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="../modellalapu-donteshozas.pdf">
+              <i class="bi bi-file-pdf pe-1"></i>
+            Letöltés PDF
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="../modellalapu-donteshozas.epub">
+              <i class="bi bi-journal pe-1"></i>
+            Letöltés ePub
+            </a>
+          </li>
+      </ul>
+    </div>
+</div>
+            <div id="quarto-search" class="" title="Keresés"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Oldalsáv ki/be" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../fejezetek/18-adatok-oksag.html">V. rész – Adatok, idő és összetett rendszerek</a></li><li class="breadcrumb-item"><a href="../fejezetek/19-idobeli-kovetkezmenyek.html"><span class="chapter-number">19.</span>&nbsp; <span class="chapter-title">Időbeli következmények: készletek, növekedés és stabilitás</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Section">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/" class="sidebar-logo-link">
+      <img src="../assets/logo/pe-cimer-nevjel-fekvo-kek.svg" alt="Pannon Egyetem" class="sidebar-logo light-content py-0 d-lg-inline d-none">
+      <img src="../assets/logo/pe-cimer-nevjel-fekvo-kek.svg" alt="Pannon Egyetem" class="sidebar-logo dark-content py-0 d-lg-inline d-none">
+      </a>
+      </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Előszó</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">I. rész – A döntési helyzet megértése</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/01-modellek.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1.</span>&nbsp; <span class="chapter-title">Miért és hogyan gondolkodunk modellekkel?</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/02-problema.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2.</span>&nbsp; <span class="chapter-title">A döntési probléma megfogalmazása</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/03-itelet.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3.</span>&nbsp; <span class="chapter-title">Emberi ítélet, önismeret és döntési torzítások</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/04-alternativak.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4.</span>&nbsp; <span class="chapter-title">Alternatívák előállítása és kreatív problémamegoldás</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">II. rész – Személyes és stratégiai áttekintés</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/05-prioritasok.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5.</span>&nbsp; <span class="chapter-title">Személyes célok, figyelem és prioritások</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/06-strategia.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6.</span>&nbsp; <span class="chapter-title">Stratégiai helyzetkép és portfóliógondolkodás</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">III. rész – Többkritériumos döntéstámogatás</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/07-kriteriumok.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7.</span>&nbsp; <span class="chapter-title">Kritériumok, mérési skálák és kizáró feltételek</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/08-ertekfuggvenyek.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8.</span>&nbsp; <span class="chapter-title">Értékfüggvények, súlyok és additív értékelés</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/09-ahp.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9.</span>&nbsp; <span class="chapter-title">AHP: páronkénti összehasonlítás</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/10-topsis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10.</span>&nbsp; <span class="chapter-title">TOPSIS és az ideális megoldás közelsége</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/11-outranking.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11.</span>&nbsp; <span class="chapter-title">Outranking: PROMETHEE és ELECTRE</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/12-csoport-robusztussag.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12.</span>&nbsp; <span class="chapter-title">Csoportos döntés, érzékenység és robusztusság</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/13-portfolio.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13.</span>&nbsp; <span class="chapter-title">Erőforrás-elosztás és többcélú optimalizálás</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">IV. rész – Bizonytalanság és információ</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/14-dontesi-fak.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14.</span>&nbsp; <span class="chapter-title">Döntési fák, valószínűség és hasznosság</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/15-bayes-informacio.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15.</span>&nbsp; <span class="chapter-title">Bayes-frissítés és az információ értéke</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/16-monte-carlo.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16.</span>&nbsp; <span class="chapter-title">Monte Carlo-szimuláció és bizonytalan következmények</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/17-mely-bizonytalansag.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17.</span>&nbsp; <span class="chapter-title">Mély bizonytalanság, ritka esemény és robusztus döntés</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">V. rész – Adatok, idő és összetett rendszerek</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/18-adatok-oksag.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18.</span>&nbsp; <span class="chapter-title">Adatok, előrejelzés, okság és modellvalidálás</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/19-idobeli-kovetkezmenyek.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">19.</span>&nbsp; <span class="chapter-title">Időbeli következmények: készletek, növekedés és stabilitás</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/20-allapotvaltasok.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20.</span>&nbsp; <span class="chapter-title">Állapotváltások és szekvenciális döntések</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/21-diffuzio.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21.</span>&nbsp; <span class="chapter-title">Fordulópontok, diffúzió és útfüggőség</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/22-halozatok.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22.</span>&nbsp; <span class="chapter-title">Hálózatok, aggregáció és emergens következmények</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">VI. rész – Más szereplők, együttműködés és tanulás</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/23-strategiai-kolcsonhatas.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23.</span>&nbsp; <span class="chapter-title">Stratégiai kölcsönhatások</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/24-egyuttmukodes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24.</span>&nbsp; <span class="chapter-title">Együttműködés, közös erőforrás és mechanizmustervezés</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/25-tanulas.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25.</span>&nbsp; <span class="chapter-title">Tanulás, közös előrejelzés és többmodellű gondolkodás</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/26-csapat.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26.</span>&nbsp; <span class="chapter-title">Csapat, motiváció, konfliktus és vezetői döntés</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-7-label">VII. rész – MI-támogatás és integrált döntési gyakorlat</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/27-mi-tamogatas.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">27.</span>&nbsp; <span class="chapter-title">MI-támogatás a döntési folyamatban</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/28-integralt-muhely.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">28.</span>&nbsp; <span class="chapter-title">Integrált döntési műhely és saját projekt</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../irodalom.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Irodalom</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" aria-controls="quarto-sidebar-section-8" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-8-label">Függelékek</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-8" aria-labelledby="quarto-sidebar-section-8-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fuggelek/a-matematika.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A.</span>&nbsp; <span class="chapter-title">Matematikai alapok</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fuggelek/b-python.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B.</span>&nbsp; <span class="chapter-title">Rövid Python-útmutató</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fuggelek/c-eszkozok.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">C.</span>&nbsp; <span class="chapter-title">Digitális eszközök: alkalmazások, munkafüzetek és notebookok</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fuggelek/d-esetek.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">D.</span>&nbsp; <span class="chapter-title">A könyv esetei és adatai</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fuggelek/e-modelltar.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">E.</span>&nbsp; <span class="chapter-title">Modelltár</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fuggelek/f-fogalomtar.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">F.</span>&nbsp; <span class="chapter-title">Fogalomtár</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Ezen az oldalon</h2>
+   
+  <ul>
+  <li><a href="#sec-keszlet-aram" id="toc-sec-keszlet-aram" class="nav-link active" data-scroll-target="#sec-keszlet-aram"><span class="header-section-number">19.1.</span> Készlet, áram és mértékegység</a></li>
+  <li><a href="#sec-keszletezes" id="toc-sec-keszletezes" class="nav-link" data-scroll-target="#sec-keszletezes"><span class="header-section-number">19.2.</span> Készletezési modellek: mennyit és mikor rendeljünk?</a>
+  <ul class="collapse">
+  <li><a href="#sec-biztonsagi-keszlet" id="toc-sec-biztonsagi-keszlet" class="nav-link" data-scroll-target="#sec-biztonsagi-keszlet"><span class="header-section-number">19.2.1.</span> Biztonsági készlet és újrarendelési pont</a></li>
+  <li><a href="#sec-ujsagarus" id="toc-sec-ujsagarus" class="nav-link" data-scroll-target="#sec-ujsagarus"><span class="header-section-number">19.2.2.</span> Egyszeri rendelés romlandó termékből: az újságárus-modell</a></li>
+  </ul></li>
+  <li><a href="#sec-novekedes-tipusai" id="toc-sec-novekedes-tipusai" class="nav-link" data-scroll-target="#sec-novekedes-tipusai"><span class="header-section-number">19.3.</span> Összeadódó és kamatos változás</a></li>
+  <li><a href="#sec-kesleltetes" id="toc-sec-kesleltetes" class="nav-link" data-scroll-target="#sec-kesleltetes"><span class="header-section-number">19.4.</span> Késleltetés és visszacsatolási hurok</a>
+  <ul class="collapse">
+  <li><a href="#sec-torlodas" id="toc-sec-torlodas" class="nav-link" data-scroll-target="#sec-torlodas"><span class="header-section-number">19.4.1.</span> Torlódás és a kihasználtság nemlinearitása</a></li>
+  </ul></li>
+  <li><a href="#sec-allapotter" id="toc-sec-allapotter" class="nav-link" data-scroll-target="#sec-allapotter"><span class="header-section-number">19.5.</span> Állapottér: differencia- és differenciálegyenletek</a></li>
+  <li><a href="#sec-egyensuly" id="toc-sec-egyensuly" class="nav-link" data-scroll-target="#sec-egyensuly"><span class="header-section-number">19.6.</span> Egyensúly és stabilitás</a></li>
+  <li><a href="#sec-ljapunov" id="toc-sec-ljapunov" class="nav-link" data-scroll-target="#sec-ljapunov"><span class="header-section-number">19.7.</span> Ljapunov-gondolat és konvergencia</a></li>
+  <li><a href="#sec-logisztikus" id="toc-sec-logisztikus" class="nav-link" data-scroll-target="#sec-logisztikus"><span class="header-section-number">19.8.</span> Növekedési modellek és erőforráskorlát</a>
+  <ul class="collapse">
+  <li><a href="#sec-solow" id="toc-sec-solow" class="nav-link" data-scroll-target="#sec-solow"><span class="header-section-number">19.8.1.</span> A Solow-modell: felhalmozás és innováció</a></li>
+  </ul></li>
+  <li><a href="#sec-bifurkacio" id="toc-sec-bifurkacio" class="nav-link" data-scroll-target="#sec-bifurkacio"><span class="header-section-number">19.9.</span> Bifurkáció és káosz: a logisztikus leképezés</a></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/ComplexSystemsIntelligence/modellalapu-donteshozas/edit/main/kezikonyv/fejezetek/19-idobeli-kovetkezmenyek.qmd" class="toc-action"><i class="bi bi-github"></i>Oldal szerkesztése</a></li><li><a href="https://github.com/ComplexSystemsIntelligence/modellalapu-donteshozas/issues/new" class="toc-action"><i class="bi empty"></i>Hiba vagy javaslat bejelentése</a></li><li><a href="https://github.com/ComplexSystemsIntelligence/modellalapu-donteshozas/blob/main/kezikonyv/fejezetek/19-idobeli-kovetkezmenyek.qmd" class="toc-action"><i class="bi empty"></i>Forrás megtekintése</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../fejezetek/18-adatok-oksag.html">V. rész – Adatok, idő és összetett rendszerek</a></li><li class="breadcrumb-item"><a href="../fejezetek/19-idobeli-kovetkezmenyek.html"><span class="chapter-number">19.</span>&nbsp; <span class="chapter-title">Időbeli következmények: készletek, növekedés és stabilitás</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-idobeli-kovetkezmenyek" class="quarto-section-identifier"><span class="chapter-number">19.</span>&nbsp; <span class="chapter-title">Időbeli következmények: készletek, növekedés és stabilitás</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><img src="../abrak/gen/terkep-19.svg" class="img-fluid" style="width:100.0%"></p>
+<div class="nyitokartya" id="kartya-F19"><div class="nk-cim">Miért nő vissza a már ledolgozott hátralék?</div><div class="nk-tartalom">
+<p>Vera csapata egy hétre mindenki segítségét kéri, hogy ledolgozzák a felgyűlt kérelmeket. A hét végén büszkén nézik a látványosan rövid sort, pár héttel később azonban a hátralék újra nőni kezd, mert a beérkező igény nem változott. Vera nem érti, hová lett a sok munka eredménye.</p>
+<p><strong>A lényeg:</strong> A készletet a beérkezés és a teljesítés folyamatos különbsége alakítja az időben.</p>
+<p><strong>Kérdés:</strong> Milyen tartós változtatás tartaná alacsonyan a hátralékot a pluszhét után is?</p>
+</div><div class="nk-lab"><span class="nk-statusz">Szemléltető, kitalált helyzet</span><a class="nk-gomb" href="../../gyakorlat/alkalmazasok/h19-keszlet.html#K16" target="_blank" rel="noopener">Próbáld ki</a></div></div>
+<p>Sok döntés következménye nem egy pillanatban, hanem időben bontakozik ki. Egy kapacitásbővítés hetek alatt hat, egy beruházás évek alatt térül meg, egy szolgáltatás felhasználói köre fokozatosan nő, és egy idő után telítődik. Az ilyen helyzetekben a döntés értékét az határozza meg, hogyan alakul a rendszer állapota több időlépésen keresztül. Ez a fejezet a dinamikus gondolkodás alapjait mutatja be: a készleteket és az áramokat, a készletezés klasszikus modelljeit, a növekedés típusait, a késleltetéseket és a visszacsatolásokat, az állapottér-modellt és a stabilitás pontos fogalmát, végül azt, hogyan vezethet egy egészen egyszerű szabály bifurkációhoz és kaotikus viselkedéshez <span class="citation" data-cites="sterman2000 meadows2008 strogatz2015">(<a href="../irodalom.html#ref-sterman2000" role="doc-biblioref">Sterman 2000</a>; <a href="../irodalom.html#ref-meadows2008" role="doc-biblioref">Meadows 2008</a>; <a href="../irodalom.html#ref-strogatz2015" role="doc-biblioref">Strogatz 2015</a>)</span>.</p>
+<div class="doboz doboz-cel"><div class="doboz-cim">Tanulási eredmények</div><div class="doboz-tartalom">
+<p>A fejezet végére képes leszel</p>
+<ul>
+<li>felírni egy készletmérleget, és elkülöníteni a készletet és az áramot mértékegységük alapján;</li>
+<li>kiszámítani a gazdaságos tételnagyságot, a biztonsági készletet és az újságárus-modell optimális rendelési mennyiségét;</li>
+<li>összevetni az összeadódó (lineáris) és a kamatos (exponenciális) növekedést, és felismerni az erőforráskorlát szerepét;</li>
+<li>felismerni a késleltetés és a visszacsatolási hurkok hatását egy beavatkozásra;</li>
+<li>felírni egy egyszerű állapottér-modellt differencia- és differenciálegyenlettel;</li>
+<li>definiálni az egyensúlyt és a stabilitást, és a sajátértékek alapján eldönteni egy lineáris rendszer stabilitását;</li>
+<li>megmagyarázni a Ljapunov-gondolat lényegét és a konvergencia feltételeit;</li>
+<li>a logisztikus leképezésen bemutatni a bifurkációt és a kaotikus viselkedést, és értelmezni a Ljapunov-exponenst.</li>
+</ul>
+</div></div>
+<p>A fejezet a készletek és az áramok fogalmával kezd, és a CASE04 hátralékán mutatja be, majd a készletezés klasszikus modelljeivel (gazdaságos tételnagyság, biztonsági készlet, újságárus-modell) folytatja. Ezután a növekedés két alaptípusát, a késleltetést és a visszacsatolást tárgyalja. A következő rész az állapottér-modellt, az egyensúly és a stabilitás pontos fogalmát, valamint a Ljapunov-gondolatot mutatja be. Az utolsó két szakasz a telítődő növekedés modelljeivel (logisztikus és Solow-modell) foglalkozik, és megmutatja, hogyan vezet ugyanaz az egyszerű egyenlet bifurkációhoz és káoszhoz.</p>
+<section id="sec-keszlet-aram" class="level2" data-number="19.1">
+<h2 data-number="19.1" class="anchored" data-anchor-id="sec-keszlet-aram"><span class="header-section-number">19.1.</span> Készlet, áram és mértékegység</h2>
+<div class="nyitokartya" id="kartya-K16"><div class="nk-cim">Mi marad a kádban?</div><div class="nk-tartalom">
+<p>A kádba percenként tíz liter folyik be, és nyolc folyik ki. Hiába csavarod el egy percre a lefolyót, a víz szintje utána ugyanúgy emelkedik tovább, ahogy előtte.</p>
+<p><strong>A lényeg:</strong> A készlet szintjét nem az egyszeri beavatkozás, hanem a be- és a kiáramlás tartós különbsége határozza meg.</p>
+<p><strong>Kérdés:</strong> Mekkora tartós változás kellene ahhoz, hogy a szint ne emelkedjen tovább?</p>
+</div><div class="nk-lab"><span class="nk-statusz">Szemléltető, kitalált helyzet</span><a class="nk-gomb" href="../../gyakorlat/alkalmazasok/h19-keszlet.html#K16" target="_blank" rel="noopener">Próbáld ki</a></div></div>
+<p>A dinamikus rendszerek két alapfogalma a <strong>készlet</strong> (<em>stock</em>) és az <strong>áram</strong> (<em>flow</em>) <span class="citation" data-cites="forrester1961 sterman2000">(<a href="../irodalom.html#ref-forrester1961" role="doc-biblioref">Forrester 1961</a>; <a href="../irodalom.html#ref-sterman2000" role="doc-biblioref">Sterman 2000</a>)</span>. A készlet egy adott pillanatban mérhető mennyiség: a hátralék (ügy), a raktárkészlet (darab), a bankszámla egyenlege (forint), a felhasználók száma (fő). Az áram a készlet időegységenkénti változása: a beérkező ügyek (ügy/hét), a teljesítés (ügy/hét), a befizetés (forint/hónap). A legegyszerűbb ellenőrzés a <strong>mértékegység</strong>: a készletnek nincs időegysége, az áramnak van.</p>
+<p>A készlet a be- és a kiáramlás különbségét gyűjti fel. Diszkrét időlépéssel</p>
+<p><span id="eq-keszletmerleg"><span class="math display">\[
+B(t+1) = B(t) + \text{beérkezés}(t) - \text{teljesítés}(t) .
+\tag{19.1}\]</span></span></p>
+<div class="doboz doboz-eset4"><div class="doboz-cim">CASE04 – A felhalmozódó hátralék</div><div class="doboz-tartalom">
+<p>A hallgatói szolgáltatási irodába hetente 500 ügy érkezik, a jelenlegi kapacitás heti 480 ügy. A kiinduló hátralék 300 ügy. A negyedik héten a vezetés egy pluszhetet szervez: aznap 150 ügyet többet dolgoznak fel. Egy másik változatban tartósan heti 40 ügy többletkapacitást teremtenek (egy részmunkaidős munkatárs felvételével), amely a döntés után két héttel lép érvénybe. A számértékek szemléltetők.</p>
+</div></div>
+<p>A <a href="#fig-keszlet" class="quarto-xref"><span>19.1</span></a>. ábra a rendszer szerkezetét, a <a href="#fig-hatralek" class="quarto-xref"><span>19.2</span></a>. ábra a két beavatkozás hatását mutatja. A pluszhét után a hátralék 380-ról 250-re esik, de mivel a beérkezés (500) továbbra is meghaladja a teljesítést (480), utána ismét heti 20 üggyel nő, és a huszadik hétre 550-re emelkedik, többre, mint a beavatkozás előtt. A tartós bővítés két hét késéssel hat: addig a hátralék tovább nő (420-ig), utána viszont, mivel a teljesítés (520) meghaladja a beérkezést, heti 20 üggyel csökken, és a huszadik hétre 140 lesz.</p>
+<div id="fig-keszlet" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-keszlet-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/f19-keszlet.svg" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-keszlet-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<span class="abraszam">19.1. ábra.</span> A CASE04 hátralékának készlet–áram szerkezete. A kapacitásbővítési döntés késleltetéssel hat a teljesítésre.
+</figcaption>
+</figure>
+</div>
+<div id="fig-hatralek" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-hatralek-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/f19-hatralek.svg" class="img-fluid figure-img" style="width:92.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-hatralek-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<span class="abraszam">19.2. ábra.</span> A hátralék alakulása két beavatkozás mellett. Az egyszeri pluszhét csak ideiglenesen csökkenti a hátralékot; a tartós, kis többletkapacitás késleltetve, de tartósan hat.
+</figcaption>
+</figure>
+</div>
+<p>A tanulság a nyitókártya kérdésére felel: a hátralékot nem egyszeri akció, hanem a be- és a kiáramlás <em>tartós</em> viszonyának megváltoztatása tartja alacsonyan. Ehhez vagy a teljesítést kell tartósan növelni, vagy a beérkezést csökkenteni (például egy önkiszolgáló online felülettel, amely a gyakori kérdéseket megválaszolja).</p>
+<div class="doboz doboz-demo"><div class="doboz-cim">Próbáld ki: készlet és visszacsatolás</div><div class="doboz-tartalom">
+<p>Előbb tippeld meg, hol lesz a hátralék a huszadik héten egyszeri pluszhét után. Ezután változtasd a beérkezést, a kapacitást, a beavatkozás formáját és a késleltetést. Az alkalmazás kirajzolja az időpályát, és jelzi, ha a rendszer nem éri el a stabil állapotot.</p>
+</div><iframe class="beagyazott-demo" src="../../gyakorlat/alkalmazasok/h19-keszlet.html#K16" title="Próbáld ki: készlet és visszacsatolás" loading="lazy" style="width:100%;height:1000px;border:1px solid #d8dee6;border-radius:4px;background:#fff"></iframe><p class="demo-lab"><a href="../../gyakorlat/alkalmazasok/h19-keszlet.html#K16" target="_blank" rel="noopener">Megnyitás külön lapon</a></p></div>
+</section>
+<section id="sec-keszletezes" class="level2" data-number="19.2">
+<h2 data-number="19.2" class="anchored" data-anchor-id="sec-keszletezes"><span class="header-section-number">19.2.</span> Készletezési modellek: mennyit és mikor rendeljünk?</h2>
+<div class="nyitokartya" id="kartya-K31"><div class="nk-cim">Hány kiló kávét rendeljen egyszerre Lili?</div><div class="nk-tartalom">
+<p>Lili tavaly nyitotta meg kis kávézóját Veszprém belvárosában. A babot egy pörkölőtől rendeli: minden szállítás 20 ezer forintba kerül fuvarral és ügyintézéssel együtt. A raktáron álló kávé viszont pénzt köt le, és lassan veszít a frissességéből; ezt Lili kilogrammonként évi 4000 forintra becsüli. Egy év alatt nagyjából 1000 kilogramm fogy. Ha ritkán rendel, sok kávé áll a polcon; ha gyakran, a szállítási díj emészti fel a hasznot.</p>
+<p><strong>A lényeg:</strong> A rendelési és a tartási költség a tételnagysággal ellentétes irányba mozdul. A kettő összege egy jól meghatározott tételnagyságnál a legkisebb, és a minimum körül meglepően lapos.</p>
+<p><strong>Kérdés:</strong> Hány kilogrammot rendeljen Lili egyszerre, és nagyjából hányszor egy évben?</p>
+</div><div class="nk-lab"><span class="nk-statusz">Szemléltető, kitalált helyzet</span><a class="nk-gomb" href="../../gyakorlat/alkalmazasok/h19-keszlet.html#K31" target="_blank" rel="noopener">Próbáld ki</a></div></div>
+<p>A készlet puffer a beszerzés és a felhasználás között: azért tartunk raktáron alapanyagot, alkatrészt vagy árut, mert a beszerzés és a felhasználás ritmusa eltér, és mert a jövőbeli igény bizonytalan. A készletezési modellek két kérdésre felelnek: <em>mennyit</em> rendeljünk egyszerre, és <em>mikor</em> adjuk le a rendelést <span class="citation" data-cites="silver2017">(<a href="../irodalom.html#ref-silver2017" role="doc-biblioref">Silver és mtsai. 2017</a>)</span>. Az első kérdésre adott klasszikus válasz Ford W. Harris 1913-as cikkéből származik, amely egy gyár alkatrészgyártási tételeinek gazdaságos nagyságát vizsgálta <span class="citation" data-cites="harris1913">(<a href="../irodalom.html#ref-harris1913" role="doc-biblioref">Harris 1913</a>)</span>.</p>
+<div class="doboz doboz-fogalom"><div class="doboz-cim">Gazdaságos tételnagyság (EOQ)</div><div class="doboz-tartalom">
+<p>Legyen az éves igény <span class="math inline">\(D\)</span> egyenletes és ismert, egy rendelés (vagy gyártási beállítás) fix költsége <span class="math inline">\(S\)</span>, egy egység egyévi tartási költsége <span class="math inline">\(h\)</span>, és érkezzen meg a rendelt tétel azonnal. <span class="math inline">\(Q\)</span> tételnagyságnál az átlagos készlet <span class="math inline">\(Q/2\)</span>, az éves rendelésszám <span class="math inline">\(D/Q\)</span>, az éves költség tehát <span id="eq-eoq"><span class="math display">\[
+K(Q) = \frac{D}{Q}\,S + \frac{Q}{2}\,h , \qquad Q^* = \sqrt{\frac{2DS}{h}} .
+\tag{19.2}\]</span></span> Az optimális <span class="math inline">\(Q^*\)</span> tételnagyságnál a rendelési és a tartási költség éppen egyenlő.</p>
+</div></div>
+<p>Lili kávézójában <span class="math inline">\(Q^* = \sqrt{2\cdot1000\cdot20\,000/4000} = 100\)</span> kg, vagyis évente tízszer érdemes rendelnie. Az éves költség 400 ezer forint, fele szállítás, fele tartás (<a href="#fig-keszletezes" class="quarto-xref"><span>19.3</span></a>. ábra, jobb oldal). A költséggörbe a minimum körül lapos: ha Lili kényelmi okból havonta rendel (kb. 83 kg-ot), mindössze 1,7%-kal fizet többet, 150 kg-os tételeknél 8,3%-kal; heti rendelésnél (kb. 19 kg) viszont 2,7-szer annyit. A képlet tehát nem a tizedesjegyek miatt hasznos, hanem mert megmutatja, melyik irányban és mennyire tér el a jelenlegi gyakorlat az észszerűtől. A gyökös összefüggésnek van egy kevésbé nyilvánvaló következménye is: ha az igény megnégyszereződik, a tételnagyság csak kétszeresére nő, vagyis a nagy forgalmú tételeket arányosan gyakrabban érdemes rendelni.</p>
+<div id="fig-keszletezes" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-keszletezes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/f19-keszletezes.svg" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-keszletezes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<span class="abraszam">19.3. ábra.</span> A készletezés két alapkérdése Lili kávézójának adataival. a) Átlagos igény mellett a készlet fűrészfog alakban fogy; a rendelést az újrarendelési pontnál kell leadni, hogy az átfutási idő alatt se fogyjon ki a raktár. b) Az éves rendelési és tartási költség összege 100 kg-nál a legkisebb, és a minimum körül lapos.
+</figcaption>
+</figure>
+</div>
+<section id="sec-biztonsagi-keszlet" class="level3" data-number="19.2.1">
+<h3 data-number="19.2.1" class="anchored" data-anchor-id="sec-biztonsagi-keszlet"><span class="header-section-number">19.2.1.</span> Biztonsági készlet és újrarendelési pont</h3>
+<p>A gazdaságos tételnagyság azt mondja meg, mennyit rendeljünk, de azt nem, mikor. Ha a rendelés beérkezéséig <span class="math inline">\(L\)</span> idő telik el (ez az <em>átfutási idő</em>), a rendelést akkor kell leadni, amikor a készlet már csak az átfutási idő alatti igényre elég. Bizonytalan igénynél ehhez <strong>biztonsági készlet</strong> is kell, amely a vártnál nagyobb igényt fedezi. Ha az időegységenkénti igény átlaga <span class="math inline">\(d\)</span>, szórása <span class="math inline">\(\sigma_d\)</span>, és az egymást követő időszakok igénye független, az <strong>újrarendelési pont</strong> <span id="eq-ujrarendelesi-pont"><span class="math display">\[
+R = d\,L + z\,\sigma_d \sqrt{L} ,
+\tag{19.3}\]</span></span> ahol <span class="math inline">\(z\)</span> a kívánt <strong>ciklus-kiszolgálási szinthez</strong> (annak esélyéhez, hogy egy rendelési ciklusban nem fogy ki a készlet) tartozó standard normális kvantilis <span class="citation" data-cites="silver2017">(<a href="../irodalom.html#ref-silver2017" role="doc-biblioref">Silver és mtsai. 2017</a>)</span>. Lilinél a heti igény átlagosan 20 kg, szórása 5 kg, a pörkölő egy hét alatt szállít. 95%-os kiszolgálási szinthez <span class="math inline">\(z = 1{,}645\)</span>, a biztonsági készlet 8,2 kg, az újrarendelési pont 28,2 kg (<a href="#fig-keszletezes" class="quarto-xref"><span>19.3</span></a>. ábra, bal oldal). 90%-hoz 6,4 kg, 99%-hoz már 11,6 kg biztonsági készlet kell: az utolsó néhány százalékpontnyi biztonság egyre drágább. Évi tíz rendelési ciklus mellett a 95%-os szint azt jelenti, hogy átlagosan kétévente egyszer fogy ki a kávé egy szállítás előtt.</p>
+<p>Ha az átfutási idő is bizonytalan, vagy a készletet csak rögzített időközönként ellenőrzik, a képlet bonyolultabb, de a gondolat ugyanaz. A bizonytalan igényű készletezés matematikai elméletét Kenneth Arrow, Theodore Harris és Jacob Marschak 1951-es cikke alapozta meg; ebből a hagyományból erednek a gyakorlatban elterjedt „ha a készlet <span class="math inline">\(s\)</span> alá esik, töltsd fel <span class="math inline">\(S\)</span>-ig” típusú szabályok <span class="citation" data-cites="arrow1951opt silver2017">(<a href="../irodalom.html#ref-arrow1951opt" role="doc-biblioref">Arrow és mtsai. 1951</a>; <a href="../irodalom.html#ref-silver2017" role="doc-biblioref">Silver és mtsai. 2017</a>)</span>.</p>
+</section>
+<section id="sec-ujsagarus" class="level3" data-number="19.2.2">
+<h3 data-number="19.2.2" class="anchored" data-anchor-id="sec-ujsagarus"><span class="header-section-number">19.2.2.</span> Egyszeri rendelés romlandó termékből: az újságárus-modell</h3>
+<div class="nyitokartya" id="kartya-K32"><div class="nk-cim">Hány csokrot rendeljen Kinga anyák napjára?</div><div class="nk-tartalom">
+<p>Kinga virágboltjában az anyák napja az év legforgalmasabb hétvégéje. A csokrokat két héttel korábban kell megrendelnie a nagykereskedőtől, darabját 4000 forintért; ő 10 000 forintért adja el őket. Ami vasárnap estére megmarad, azt hétfőn 1000 forintért viszik el. Tavaly 140 csokor fogyott, tavalyelőtt 105; idénre nagyjából 120-at vár, de ebben maga sem biztos.</p>
+<p><strong>A lényeg:</strong> Ha a hiány és a maradék költsége nem egyforma, nem a várható igényt érdemes rendelni. Az optimális mennyiséget az elmaradt haszon és a maradék vesztesége közötti arány határozza meg.</p>
+<p><strong>Kérdés:</strong> Kevesebbet, pontosan 120-at vagy többet rendeljen Kinga a várható igénynél?</p>
+</div><div class="nk-lab"><span class="nk-statusz">Szemléltető, kitalált helyzet</span><a class="nk-gomb" href="../../gyakorlat/alkalmazasok/h19-keszlet.html#K32" target="_blank" rel="noopener">Próbáld ki</a></div></div>
+<p>Az <strong>újságárus-modell</strong> (<em>newsvendor model</em>) egyszeri beszerzést ír le, amikor a termék a szezon végén elveszíti értékének nagy részét: napilap, friss pékáru, szezonális áru, egy rendezvényre rendelt étel <span class="citation" data-cites="arrow1951opt silver2017">(<a href="../irodalom.html#ref-arrow1951opt" role="doc-biblioref">Arrow és mtsai. 1951</a>; <a href="../irodalom.html#ref-silver2017" role="doc-biblioref">Silver és mtsai. 2017</a>)</span>. Kétféle hiba lehetséges. Ha keveset rendelünk, minden hiányzó darabon elveszítjük a hasznot, <span class="math inline">\(c_u = p - c\)</span> forintot (eladási ár mínusz beszerzési ár). Ha sokat, minden megmaradt darabon <span class="math inline">\(c_o = c - v\)</span> forintot veszítünk (beszerzési ár mínusz maradványérték). A várható nyereséget az a <span class="math inline">\(Q^*\)</span> maximalizálja, amelynél annak esélye, hogy az igény nem haladja meg <span class="math inline">\(Q^*\)</span>-ot, éppen a <strong>kritikus hányados</strong>: <span id="eq-ujsagarus"><span class="math display">\[
+P(D \le Q^*) = \frac{c_u}{c_u + c_o} = \frac{p - c}{p - v} .
+\tag{19.4}\]</span></span></p>
+<p>Kingánál <span class="math inline">\(c_u = 6000\)</span> és <span class="math inline">\(c_o = 3000\)</span> forint, a kritikus hányados <span class="math inline">\(6000/9000 = 0{,}667\)</span>. Ha az igény 120 várható értékű, 30 szórású normális eloszlással írható le, <span class="math inline">\(Q^* = 120 + 0{,}43\cdot30 \approx 133\)</span> csokor. A várható nyereség így kb. 622 ezer forint, szemben a 120 csokornál várható 612 és a 100 csokornál várható 559 ezer forinttal. A különbség nem óriási, de a gondolat általános: mivel egy elmaradt eladás kétszer annyiba kerül, mint egy megmaradt csokor, Kingának a várható igénynél többet érdemes rendelnie, és el kell fogadnia, hogy a legtöbb évben marad néhány csokra (az összes csak kb. egyharmad eséllyel fogy el). Ha a maradékot nem tudná értékesíteni (<span class="math inline">\(v = 0\)</span>), a kritikus hányados 0,6 lenne, és kb. 128 csokor volna az optimum.</p>
+<div class="doboz doboz-hiba"><div class="doboz-cim">Az átlagra tervezés csapdája</div><div class="doboz-tartalom">
+<p>Ha a bizonytalan igény helyére a várható értékét írjuk, és arra optimalizálunk, a terv szisztematikusan téved. A várható igényre méretezett készlet a ciklusok nagyjából felében kifogy, és egy nemlineáris költségfüggvény várható értéke általában nem egyenlő a várható igénynél számolt költséggel. Sam Savage ezt az <em>átlagok hibájának</em> nevezi <span class="citation" data-cites="savage2009">(<a href="../irodalom.html#ref-savage2009" role="doc-biblioref">Savage 2009</a>)</span>. A helyes kérdés nem az, hogy mennyi lesz az igény, hanem az, hogy mennyibe kerül, ha többet vagy kevesebbet rendeltünk, és ennek mekkora az esélye.</p>
+</div></div>
+<div class="doboz doboz-demo"><div class="doboz-cim">Próbáld ki: rendelési politika és biztonsági készlet</div><div class="doboz-tartalom">
+<p>Előbb tippeld meg Lili gazdaságos tételnagyságát. Ezután változtasd a tételnagyságot, az újrarendelési pontot, az átfutási időt és az igény szórását: az alkalmazás egy év heti készletpályáját szimulálja, megszámolja a kifogyásokat, és összeveti a költséget a képlet szerinti optimummal.</p>
+</div><iframe class="beagyazott-demo" src="../../gyakorlat/alkalmazasok/h19-keszlet.html#K31" title="Próbáld ki: rendelési politika és biztonsági készlet" loading="lazy" style="width:100%;height:1150px;border:1px solid #d8dee6;border-radius:4px;background:#fff"></iframe><p class="demo-lab"><a href="../../gyakorlat/alkalmazasok/h19-keszlet.html#K31" target="_blank" rel="noopener">Megnyitás külön lapon</a></p></div>
+<div class="doboz doboz-demo"><div class="doboz-cim">Próbáld ki: az újságárus-modell</div><div class="doboz-tartalom">
+<p>Előbb tippeld meg, hány csokrot érdemes rendelni. Ezután változtasd az árakat, a maradványértéket és az igény bizonytalanságát, és figyeld, hogyan mozdul el a várható nyereség maximuma a várható igényhez képest.</p>
+</div><iframe class="beagyazott-demo" src="../../gyakorlat/alkalmazasok/h19-keszlet.html#K32" title="Próbáld ki: az újságárus-modell" loading="lazy" style="width:100%;height:1000px;border:1px solid #d8dee6;border-radius:4px;background:#fff"></iframe><p class="demo-lab"><a href="../../gyakorlat/alkalmazasok/h19-keszlet.html#K32" target="_blank" rel="noopener">Megnyitás külön lapon</a></p></div>
+<div class="doboz doboz-pydemo"><div class="doboz-cim">Gazdaságos tételnagyság, biztonsági készlet és újságárus-modell</div><div class="doboz-tartalom">
+<p>A biztonsági készlethez és a kritikus hányadoshoz a standard normális eloszlás kvantilisfüggvénye (<code>norm.ppf</code>) kell; a várható nyereséget szimulációval ellenőrizzük.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy.stats <span class="im">import</span> norm</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Lili kávézója: éves igény, rendelési és tartási költség</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>D, S, h <span class="op">=</span> <span class="fl">1000.0</span>, <span class="fl">20000.0</span>, <span class="fl">4000.0</span>   <span class="co"># kg/év, Ft/rendelés, Ft/kg/év</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> eves_koltseg(Q):</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Rendelési és tartási költség (Ft/év) Q tételnagyságnál."""</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> D <span class="op">/</span> Q <span class="op">*</span> S <span class="op">+</span> Q <span class="op">/</span> <span class="dv">2</span> <span class="op">*</span> h</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>Q_opt <span class="op">=</span> np.sqrt(<span class="dv">2</span> <span class="op">*</span> D <span class="op">*</span> S <span class="op">/</span> h)       <span class="co"># Harris képlete</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Q* = </span><span class="sc">{</span>Q_opt<span class="sc">:.0f}</span><span class="ss"> kg, évi </span><span class="sc">{</span>D <span class="op">/</span> Q_opt<span class="sc">:.0f}</span><span class="ss"> rendelés, "</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>      <span class="ss">f"</span><span class="sc">{</span>eves_koltseg(Q_opt)<span class="sc">:,.0f}</span><span class="ss"> Ft/év"</span>)</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> Q <span class="kw">in</span> [<span class="dv">50</span>, <span class="fl">83.3</span>, <span class="dv">150</span>, <span class="dv">200</span>]:</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>    tobblet <span class="op">=</span> eves_koltseg(Q) <span class="op">/</span> eves_koltseg(Q_opt) <span class="op">-</span> <span class="dv">1</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"Q = </span><span class="sc">{</span>Q<span class="sc">:5.1f}</span><span class="ss"> kg: +</span><span class="sc">{</span>tobblet<span class="sc">:.1%}</span><span class="ss"> költség"</span>)</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="co"># Újrarendelési pont bizonytalan heti igénynél</span></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>d, sd <span class="op">=</span> <span class="fl">20.0</span>, <span class="fl">5.0</span>       <span class="co"># heti igény átlaga és szórása (kg)</span></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>L <span class="op">=</span> <span class="fl">1.0</span>                 <span class="co"># átfutási idő (hét)</span></span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> szint <span class="kw">in</span> [<span class="fl">0.90</span>, <span class="fl">0.95</span>, <span class="fl">0.99</span>]:</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>    bk <span class="op">=</span> norm.ppf(szint) <span class="op">*</span> sd <span class="op">*</span> np.sqrt(L)   <span class="co"># biztonsági készlet</span></span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>szint<span class="sc">:.0%}</span><span class="ss">: biztonsági készlet </span><span class="sc">{</span>bk<span class="sc">:.1f}</span><span class="ss"> kg, "</span></span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>          <span class="ss">f"újrarendelési pont </span><span class="sc">{</span>d <span class="op">*</span> L <span class="op">+</span> bk<span class="sc">:.1f}</span><span class="ss"> kg"</span>)</span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a><span class="co"># Újságárus-modell: Kinga anyák napi csokrai</span></span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>ar, beszer, marad <span class="op">=</span> <span class="dv">10000</span>, <span class="dv">4000</span>, <span class="dv">1000</span>    <span class="co"># Ft/csokor</span></span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>mu, sigma <span class="op">=</span> <span class="dv">120</span>, <span class="dv">30</span>                      <span class="co"># várható igény, szórás</span></span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>kritikus <span class="op">=</span> (ar <span class="op">-</span> beszer) <span class="op">/</span> (ar <span class="op">-</span> marad)</span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>Q_uj <span class="op">=</span> mu <span class="op">+</span> sigma <span class="op">*</span> norm.ppf(kritikus)</span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"kritikus hányados </span><span class="sc">{</span>kritikus<span class="sc">:.3f}</span><span class="ss">, "</span></span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a>      <span class="ss">f"rendelés </span><span class="sc">{</span>Q_uj<span class="sc">:.0f}</span><span class="ss"> csokor"</span>)</span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(<span class="dv">1</span>)</span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a>igeny <span class="op">=</span> rng.normal(mu, sigma, <span class="dv">200_000</span>).clip(<span class="dv">0</span>).<span class="bu">round</span>()</span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> Q <span class="kw">in</span> [<span class="dv">100</span>, <span class="dv">120</span>, <span class="bu">round</span>(Q_uj), <span class="dv">150</span>]:</span>
+<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a>    eladott <span class="op">=</span> np.minimum(igeny, Q)</span>
+<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a>    nyereseg <span class="op">=</span> ar <span class="op">*</span> eladott <span class="op">+</span> marad <span class="op">*</span> (Q <span class="op">-</span> eladott) <span class="op">-</span> beszer <span class="op">*</span> Q</span>
+<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"Q = </span><span class="sc">{</span>Q<span class="sc">}</span><span class="ss">: várható nyereség </span><span class="sc">{</span>nyereseg<span class="sc">.</span>mean()<span class="sc">:,.0f}</span><span class="ss"> Ft, "</span></span>
+<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a>          <span class="ss">f"elfogy </span><span class="sc">{</span>np<span class="sc">.</span>mean(igeny <span class="op">&gt;=</span> Q)<span class="sc">:.0%}</span><span class="ss"> eséllyel"</span>)</span></code></pre></div><button title="Másolás a vágólapra" class="code-copy-button"><i class="bi"></i></button></div>
+<p>A futás eredménye: <span class="math inline">\(Q^* = 100\)</span> kg, évi 10 rendelés, 400 000 Ft/év; havi rendelésnél +1,7%, 50 kg-nál +25%. A biztonsági készlet 6,4, 8,2, illetve 11,6 kg. A kritikus hányados 0,667, az optimális rendelés 133 csokor, kb. 622 ezer forint várható nyereséggel; az összes csokor 34% eséllyel fogy el.</p>
+</div></div>
+</section>
+</section>
+<section id="sec-novekedes-tipusai" class="level2" data-number="19.3">
+<h2 data-number="19.3" class="anchored" data-anchor-id="sec-novekedes-tipusai"><span class="header-section-number">19.3.</span> Összeadódó és kamatos változás</h2>
+<p>A növekedésnek két alaptípusa van (<a href="#fig-novekedes" class="quarto-xref"><span>19.4</span></a>. ábra). Az <strong>összeadódó</strong> (lineáris) növekedésnél minden időszakban ugyanannyi adódik hozzá a készlethez: <span class="math inline">\(x(t+1) = x(t) + a\)</span>. A <strong>kamatos</strong> (exponenciális) növekedésnél a hozzáadott mennyiség a készlettel arányos: <span class="math inline">\(x(t+1) = (1+r)\,x(t)\)</span>, így <span class="math inline">\(x(t) = x(0)\,(1+r)^t\)</span>. Az exponenciális növekedés kezdetben lassúnak tűnik, aztán egyre gyorsul: 10%-os időszakonkénti növekedésnél a készlet nagyjából hét időszak alatt megduplázódik (<span class="math inline">\(\ln 2/\ln 1{,}1 \approx 7{,}3\)</span>), harminc időszak alatt pedig tizenhétszeresére nő.</p>
+<p>Az exponenciális növekedés a <strong>pozitív visszacsatolás</strong> jele: minél nagyobb a készlet, annál gyorsabban nő. A valóságban ez soha nem tart örökké, mert előbb-utóbb egy erőforrás korlátozza. Erről szól a fejezet két utolsó szakasza.</p>
+<div id="fig-novekedes" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-novekedes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/f19-novekedes.svg" class="img-fluid figure-img" style="width:88.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-novekedes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<span class="abraszam">19.4. ábra.</span> Összeadódó, kamatos és logisztikus növekedés. A kamatos növekedés eleinte lassabb az összeadódónál, aztán gyorsan túllépi; a logisztikus növekedés egy kapacitáskorlát felé telítődik.
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="sec-kesleltetes" class="level2" data-number="19.4">
+<h2 data-number="19.4" class="anchored" data-anchor-id="sec-kesleltetes"><span class="header-section-number">19.4.</span> Késleltetés és visszacsatolási hurok</h2>
+<p>A dinamikus rendszerek két legfontosabb szerkezeti eleme a <strong>visszacsatolási hurok</strong> és a <strong>késleltetés</strong> <span class="citation" data-cites="sterman2000">(<a href="../irodalom.html#ref-sterman2000" role="doc-biblioref">Sterman 2000</a>)</span>. A <strong>negatív</strong> (kiegyenlítő) visszacsatolás egy célállapot felé tereli a rendszert: ha a hátralék nő, a vezetés több kapacitást rendel hozzá, és a hátralék csökken. A <strong>pozitív</strong> (erősítő) visszacsatolás eltávolítja a célállapottól: ha a hátralék nő, a munkatársak túlterheltek, többen betegszenek meg, a kapacitás csökken, és a hátralék tovább nő.</p>
+<p>A <strong>késleltetés</strong> a beavatkozás és a hatása között eltelt idő. A késleltetés miatt a negatív visszacsatolás is okozhat ingadozást: ha a vezetés a jelenlegi hátralék alapján dönt, de a döntés csak két hét múlva hat, könnyen túlreagál, és a hátralék a kívánt szint alá esik, majd a csökkentett kapacitás miatt ismét fölé nő. Jay Forrester ipari dinamikai modelljei éppen ezt mutatták meg az ellátási láncokban: a késleltetett, de jó szándékú döntések erős ingadozást okozhatnak <span class="citation" data-cites="forrester1961">(<a href="../irodalom.html#ref-forrester1961" role="doc-biblioref">Forrester 1961</a>)</span>.</p>
+<section id="sec-torlodas" class="level3" data-number="19.4.1">
+<h3 data-number="19.4.1" class="anchored" data-anchor-id="sec-torlodas"><span class="header-section-number">19.4.1.</span> Torlódás és a kihasználtság nemlinearitása</h3>
+<p>Egy kiszolgáló rendszerben a várakozás a kihasználtsággal nem lineárisan, hanem egyre meredekebben nő. A legegyszerűbb sorbanállási modellben az átlagos rendszerben töltött idő <span class="math inline">\(W = 1/(\mu - \lambda)\)</span>, ahol <span class="math inline">\(\lambda\)</span> az érkezési, <span class="math inline">\(\mu\)</span> a kiszolgálási ráta; ha a kihasználtság <span class="math inline">\(\rho = \lambda/\mu\)</span> 80%-ról 90%-ra nő, a várakozás megduplázódik, 95%-nál megnégyszereződik. Ezért kis többletkapacitás egy közel teljesen kihasznált rendszerben aránytalanul sokat javít, ahogy az <a href="01-modellek.html#sec-tobb-nezopont" class="quarto-xref"><span>1.3</span></a>. szakasz kapacitásbővítési példája is mutatta. A várakozási sorok modelljeit, a Little-törvényt és a közös sor előnyét a <a href="20-allapotvaltasok.html#sec-varakozasi-sorok" class="quarto-xref"><span>20.5</span></a>. szakasz tárgyalja részletesen.</p>
+</section>
+</section>
+<section id="sec-allapotter" class="level2" data-number="19.5">
+<h2 data-number="19.5" class="anchored" data-anchor-id="sec-allapotter"><span class="header-section-number">19.5.</span> Állapottér: differencia- és differenciálegyenletek</h2>
+<div class="nyitokartya" id="kartya-K33"><div class="nk-cim">Miért hullámzik egyre jobban a hátralék?</div><div class="nk-tartalom">
+<p>Orsi két hónapja vezeti a hallgatói szolgáltatási irodát. Hétfő reggelente megnézi a hátralékot, és ennek alapján kér több vagy kevesebb kisegítőt a következő hétre. Az első hetekben türelmes volt, két hét alatt akarta ledolgozni a többletet, és a hátralék szépen beállt. Egy rossz hónap után aztán elhatározta, hogy mostantól egy héten belül eltünteti. Azóta a hátralék egyre nagyobb kilengésekkel hullámzik, pedig Orsi minden héten pontosan azt teszi, ami akkor észszerűnek látszik.</p>
+<p><strong>A lényeg:</strong> A rendszer viselkedését nemcsak az egyes döntések, hanem a döntési szabály és az állapotok összekapcsolódása határozza meg. Egy túl erős, késleltetéssel ható szabály a jó szándékú beavatkozást is instabillá teheti.</p>
+<p><strong>Kérdés:</strong> Mi történik a hátralékkal, ha Orsi egy hétnél rövidebb idő alatt akarja ledolgozni a többletet?</p>
+</div><div class="nk-lab"><span class="nk-statusz">Szemléltető, kitalált helyzet</span><a class="nk-gomb" href="../../gyakorlat/alkalmazasok/h19-keszlet.html#K33" target="_blank" rel="noopener">Próbáld ki</a></div></div>
+<p>Az eddigi modellekben egyetlen készlet változott. A legtöbb rendszert azonban több, egymásra ható mennyiség írja le: a hátralék és a kapacitás, a raktárkészlet és a beszállítónál lévő rendelésállomány, a tőke és a foglalkoztatás. Az <strong>állapot</strong> azoknak a mennyiségeknek az összessége, amelyek ismeretében – a jövőbeli bemenetekkel együtt – a rendszer további viselkedése meghatározható; a múlt minden más részlete ebben az értelemben fölösleges. Ugyanez a gondolat áll a <a href="20-allapotvaltasok.html" class="quarto-xref"><span>20</span></a>. fejezet Markov-feltevése mögött is, ott diszkrét állapotokra és véletlen átmenetekre alkalmazva <span class="citation" data-cites="luenberger1979 astrom2021">(<a href="../irodalom.html#ref-luenberger1979" role="doc-biblioref">Luenberger 1979</a>; <a href="../irodalom.html#ref-astrom2021" role="doc-biblioref">Åström és Murray 2021</a>)</span>.</p>
+<div class="doboz doboz-fogalom"><div class="doboz-cim">Állapottér-modell</div><div class="doboz-tartalom">
+<p>Az <strong>állapottér-modell</strong> az <span class="math inline">\(x(t)\)</span> állapotvektor időbeli változását írja le az <span class="math inline">\(u(t)\)</span> bemenetek (beavatkozások, külső hatások) függvényében. Diszkrét időben <strong>differenciaegyenlettel</strong> a következő állapotot, folytonos időben <strong>differenciálegyenlettel</strong> a változás ütemét adjuk meg: <span id="eq-allapotter"><span class="math display">\[
+x(t+1) = f\bigl(x(t), u(t)\bigr), \qquad \dot x(t) = \frac{\mathrm{d}x}{\mathrm{d}t} = F\bigl(x(t), u(t)\bigr) .
+\tag{19.5}\]</span></span> A megfigyelt kimenet az állapot függvénye: <span class="math inline">\(y(t) = g\bigl(x(t)\bigr)\)</span>. Lineáris esetben <span class="math inline">\(x(t+1) = A\,x(t) + B\,u(t)\)</span>, illetve <span class="math inline">\(\dot x = A\,x + B\,u\)</span>.</p>
+</div></div>
+<p>A <a href="#fig-allapotter" class="quarto-xref"><span>19.5</span></a>. ábra a szerkezetet mutatja. Az állapotfrissítés a jelenlegi állapotból és a bemenetből számolja a következőt; a döntéshozó a megfigyelt kimenet alapján avatkozik be, és ez a visszacsatolás zárja a hurkot. A <a href="#sec-keszlet-aram" class="quarto-xref"><span>19.1</span></a>. szakasz készletmérlege (<a href="#eq-keszletmerleg" class="quarto-xref"><span>19.1</span></a>) egyállapotú differenciaegyenlet volt; a következő példa két állapotot kapcsol össze.</p>
+<div id="fig-allapotter" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-allapotter-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/f19-allapotter.svg" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-allapotter-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<span class="abraszam">19.5. ábra.</span> Az állapottér-modell szerkezete. Az állapot a rendszer „emlékezete”: belőle és a bemenetből számolható a következő állapot. A döntési szabály a megfigyelt kimenet alapján avatkozik be, és ezzel visszacsatolási hurkot zár.
+</figcaption>
+</figure>
+</div>
+<p>Írjuk le a CASE04 irodáját két állapottal: <span class="math inline">\(x_1\)</span> a hátralék eltérése a célszinttől (ügy), <span class="math inline">\(x_2\)</span> a kapacitás eltérése a beérkezéstől, vagyis a többletkapacitás (ügy/hét). A hátralék eltérése annyival csökken, amennyi a többletkapacitás. A vezető hetente a kapacitást annak a szintnek az irányába igazítja, amely a többlethátralékot <span class="math inline">\(\tau\)</span> hét alatt ledolgozná, és a hiányzó rész <span class="math inline">\(\alpha\)</span>-szorosát pótolja: <span id="eq-hatralek-allapot"><span class="math display">\[
+x_1(t+1) = x_1(t) - x_2(t), \qquad x_2(t+1) = x_2(t) + \alpha\Bigl(\frac{x_1(t)}{\tau} - x_2(t)\Bigr),
+\tag{19.6}\]</span></span> vagyis <span class="math inline">\(x(t+1) = A\,x(t)\)</span> az <span class="math inline">\(A = \begin{pmatrix} 1 &amp; -1 \\ \alpha/\tau &amp; 1-\alpha \end{pmatrix}\)</span> mátrixszal. A célállapot <span class="math inline">\(x^* = (0, 0)\)</span>: nincs többlethátralék és nincs többletkapacitás.</p>
+<p>A folytonos és a diszkrét modell kapcsolata egyszerű. Ha a <span class="math inline">\(\dot x = F(x)\)</span> differenciálegyenletet <span class="math inline">\(\Delta t\)</span> lépésközzel közelítjük, az <strong>Euler-módszer</strong> az <span class="math inline">\(x(t+\Delta t) \approx x(t) + \Delta t\,F\bigl(x(t)\bigr)\)</span> differenciaegyenletet adja. A fenti modell éppen a <span class="math inline">\(\dot x_1 = -x_2\)</span>, <span class="math inline">\(\dot x_2 = \alpha(x_1/\tau - x_2)\)</span> folytonos rendszer egyhetes lépésközű változata, és itt a lépésköz a döntési ritmus: Orsi hetente egyszer nézi meg a hátralékot, és ekkor módosít. A következő szakaszból kiderül, hogy ez a látszólag technikai részlet a stabilitás szempontjából döntő.</p>
+</section>
+<section id="sec-egyensuly" class="level2" data-number="19.6">
+<h2 data-number="19.6" class="anchored" data-anchor-id="sec-egyensuly"><span class="header-section-number">19.6.</span> Egyensúly és stabilitás</h2>
+<p>Egy dinamikus rendszer <strong>egyensúlyi állapota</strong> az, amelyben a készletek nem változnak: a be- és a kiáramlás egyenlő. A hátralékmodellben egyensúly akkor van, ha a beérkezés és a teljesítés egyenlő; ilyenkor a hátralék bármely szinten állandó maradhat.</p>
+<p>Az egyensúly létezése azonban nem jelenti, hogy a rendszer el is jut oda, vagy ott is marad (<a href="#fig-stabilitas" class="quarto-xref"><span>19.6</span></a>. ábra). Egy egyensúly <strong>stabil</strong>, ha egy kis kitérítés után a rendszer visszatér hozzá, és <strong>instabil</strong>, ha egy kis kitérítés is eltávolítja tőle. A völgy alján nyugvó golyó stabil, a domb tetején egyensúlyozó instabil egyensúlyban van: mindkettő nyugalomban maradhat, de csak az első tér vissza egy kis lökés után.</p>
+<div id="fig-stabilitas" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-stabilitas-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/f19-stabilitas.svg" class="img-fluid figure-img" style="width:88.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-stabilitas-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<span class="abraszam">19.6. ábra.</span> Stabil és instabil egyensúly. Mindkét helyzetben nyugalomban maradhat a golyó, de csak a bal oldaliban tér vissza egy kis kitérítés után.
+</figcaption>
+</figure>
+</div>
+<div class="doboz doboz-fogalom"><div class="doboz-cim">Egyensúly és stabilitás</div><div class="doboz-tartalom">
+<p>Az <span class="math inline">\(x^*\)</span> állapot <strong>egyensúly</strong> (nyugalmi vagy rögzített pont), ha a rendszer onnan nem mozdul el: diszkrét időben <span class="math inline">\(f(x^*) = x^*\)</span>, folytonos időben <span class="math inline">\(F(x^*) = 0\)</span>. Az egyensúly</p>
+<ul>
+<li><strong>stabil</strong> (Ljapunov értelmében), ha bármilyen kis <span class="math inline">\(\varepsilon &gt; 0\)</span>-hoz van olyan <span class="math inline">\(\delta &gt; 0\)</span>, hogy az <span class="math inline">\(x^*\)</span>-hoz <span class="math inline">\(\delta\)</span>-nál közelebbről induló pályák mindvégig <span class="math inline">\(\varepsilon\)</span>-nál közelebb maradnak hozzá;</li>
+<li><strong>aszimptotikusan stabil</strong>, ha stabil, és a közelből induló pályák <span class="math inline">\(x^*\)</span>-hoz tartanak;</li>
+<li><strong>instabil</strong>, ha nem stabil: tetszőlegesen kis kitérítés után is van olyan pálya, amely eltávolodik tőle.</li>
+</ul>
+</div></div>
+<p>A gyakorlatban a stabilitást legtöbbször <strong>linearizálással</strong> döntjük el <span class="citation" data-cites="luenberger1979 strogatz2015">(<a href="../irodalom.html#ref-luenberger1979" role="doc-biblioref">Luenberger 1979</a>; <a href="../irodalom.html#ref-strogatz2015" role="doc-biblioref">Strogatz 2015</a>)</span>. Az egyensúly kis környezetében a rendszer jól közelíthető egy lineárissal, és a lineáris rendszer viselkedését a mátrix <span class="math inline">\(\lambda_i\)</span> sajátértékei határozzák meg. Az egyensúly aszimptotikusan stabil, ha <span id="eq-stabilitas"><span class="math display">\[
+\text{diszkrét időben } |\lambda_i| &lt; 1, \qquad \text{folytonos időben } \operatorname{Re}\lambda_i &lt; 0 \qquad \text{minden } i\text{-re} ;
+\tag{19.7}\]</span></span> ha pedig valamelyik sajátérték abszolút értéke 1-nél nagyobb (illetve valós része pozitív), instabil. Egyváltozós <span class="math inline">\(x(t+1) = f\bigl(x(t)\bigr)\)</span> esetben a feltétel <span class="math inline">\(|f'(x^*)| &lt; 1\)</span>. A komplex sajátértékek lengést jeleznek: csillapodót, ha az abszolút értékük 1-nél kisebb, és erősödőt, ha nagyobb.</p>
+<p>A legegyszerűbb, egyváltozós esetben a stabilitás közvetlenül látszik. Ha egy kiegyenlítő szabály szerint a vezetés minden héten a célszinttől való eltérés <span class="math inline">\(k\)</span>-szorosával módosítja a kapacitást, a hátralék eltérése a célszinttől <span class="math inline">\(e(t+1) = (1-k)\,e(t)\)</span>. A rendszer akkor tér vissza a célszinthez, ha <span class="math inline">\(|1-k| &lt; 1\)</span>, vagyis <span class="math inline">\(0 &lt; k &lt; 2\)</span>. Ha <span class="math inline">\(k &gt; 1\)</span>, a rendszer túllő és oszcillál, de csillapodva; <span class="math inline">\(k \ge 2\)</span> esetén az oszcilláció nem csillapodik, a beavatkozás többet árt, mint használ.</p>
+<p>A kétállapotú hátralékmodellben (<a href="#eq-hatralek-allapot" class="quarto-xref"><span>19.6</span></a>) a sajátértékek a <span class="math inline">\(\lambda^2 - (2-\alpha)\lambda + 1 - \alpha + \alpha/\tau = 0\)</span> egyenlet gyökei. <span class="math inline">\(\alpha = 0{,}5\)</span> és <span class="math inline">\(\tau = 2\)</span> hét mellett <span class="math inline">\(\lambda = 0{,}75 \pm 0{,}43\,i\)</span>, abszolút értékük 0,87: a hátralék csillapodó lengéssel áll vissza a célszintre (<a href="#fig-fazis" class="quarto-xref"><span>19.7</span></a>. ábra). Ha Orsi türelmetlen, és <span class="math inline">\(\tau = 0{,}8\)</span> hét alatt akarja ledolgozni a többletet, <span class="math inline">\(|\lambda| = 1{,}06\)</span>, vagyis a lengés hétről hétre erősödik. Rövid számolással belátható, hogy <span class="math inline">\(0 &lt; \alpha &lt; 2\)</span> esetén a rendszer pontosan akkor stabil, ha <span class="math inline">\(\tau &gt; 1\)</span> hét: ha a vezető nem akarja gyorsabban ledolgozni a többletet, mint ahogy a saját döntési ritmusa engedi. Ez a kártya kérdésére adott válasz: a túl gyors célkitűzés nem gyorsítja a rendeződést, hanem a lengés forrásává válik.</p>
+<div id="fig-fazis" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-fazis-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/f19-fazis.svg" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-fazis-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<span class="abraszam">19.7. ábra.</span> A kétállapotú hátralékmodell pályái 40 ügy többlethátralékból indulva. Bal oldalon a hátralék eltérése az időben, jobb oldalon ugyanezek a pályák az állapotsíkon, ahol egy pont a hátralék és a többletkapacitás együttes állapota. A stabil pályák a célállapotba (az origóba) spiráloznak, az instabil kifelé.
+</figcaption>
+</figure>
+</div>
+<p>Érdemes ezt összevetni a folytonos idejű változattal. A <span class="math inline">\(\dot x_1 = -x_2\)</span>, <span class="math inline">\(\dot x_2 = \alpha(x_1/\tau - x_2)\)</span> rendszer mátrixának nyoma <span class="math inline">\(-\alpha &lt; 0\)</span>, determinánsa <span class="math inline">\(\alpha/\tau &gt; 0\)</span>, ezért mindkét sajátérték valós része negatív: a folyamatosan, minden pillanatban igazító vezető bármilyen <span class="math inline">\(\tau\)</span> mellett stabilizálná a hátralékot. Az instabilitást tehát nem maga a szabály, hanem a szabály és a heti döntési ritmus találkozása okozza. Ez a <a href="#sec-kesleltetes" class="quarto-xref"><span>19.4</span></a>. szakasz késleltetési tanulságának pontos formája: minél ritkábban mérünk és avatkozunk be, annál óvatosabb szabály kell.</p>
+<div class="doboz doboz-demo"><div class="doboz-cim">Próbáld ki: állapottér és stabilitás</div><div class="doboz-tartalom">
+<p>Előbb tippeld meg, mi történik, ha Orsi egy hétnél rövidebb idő alatt akarja ledolgozni a többletet. Ezután változtasd az igazítás ütemét (<span class="math inline">\(\alpha\)</span>) és a lebontási időt (<span class="math inline">\(\tau\)</span>): az alkalmazás kirajzolja az időpályát és az állapotsíkot, kiszámítja a sajátértékeket, és összeveti a heti és a folytonos döntési ritmust.</p>
+</div><iframe class="beagyazott-demo" src="../../gyakorlat/alkalmazasok/h19-keszlet.html#K33" title="Próbáld ki: állapottér és stabilitás" loading="lazy" style="width:100%;height:1150px;border:1px solid #d8dee6;border-radius:4px;background:#fff"></iframe><p class="demo-lab"><a href="../../gyakorlat/alkalmazasok/h19-keszlet.html#K33" target="_blank" rel="noopener">Megnyitás külön lapon</a></p></div>
+<div class="doboz doboz-pydemo"><div class="doboz-cim">Állapottér-modell, sajátértékek és stabilitás</div><div class="doboz-tartalom">
+<p>A kód a (<a href="#eq-hatralek-allapot" class="quarto-xref"><span>19.6</span></a>) modell mátrixának sajátértékeit számolja, majd az <span class="math inline">\(x(t+1) = A\,x(t)\)</span> szorzást ismételve kirajzolja a pályát. Az utolsó rész a folytonos idejű változatot vizsgálja, amelynek mátrixa <span class="math inline">\(A - I\)</span>.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> rendszer(alfa, tau):</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Állapot: (hátralék eltérése, többletkapacitás).</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="co">    alfa: a kapacitás heti igazítási üteme,</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="co">    tau: a többlethátralék lebontására szánt idő (hét)."""</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> np.array([[<span class="fl">1.0</span>, <span class="op">-</span><span class="fl">1.0</span>],</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>                     [alfa <span class="op">/</span> tau, <span class="fl">1.0</span> <span class="op">-</span> alfa]])</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> tau <span class="kw">in</span> [<span class="fl">2.0</span>, <span class="fl">1.2</span>, <span class="fl">0.8</span>]:</span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>    lam <span class="op">=</span> np.linalg.eigvals(rendszer(<span class="fl">0.5</span>, tau))</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>    r <span class="op">=</span> np.<span class="bu">abs</span>(lam).<span class="bu">max</span>()</span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"tau = </span><span class="sc">{</span>tau<span class="sc">}</span><span class="ss">: |lambda| = </span><span class="sc">{</span>r<span class="sc">:.3f}</span><span class="ss"> -&gt;"</span>,</span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>          <span class="st">"stabil"</span> <span class="cf">if</span> r <span class="op">&lt;</span> <span class="dv">1</span> <span class="cf">else</span> <span class="st">"instabil"</span>)</span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">6</span>, <span class="dv">3</span>))</span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> tau, szin <span class="kw">in</span> [(<span class="fl">2.0</span>, <span class="st">"C0"</span>), (<span class="fl">0.8</span>, <span class="st">"C3"</span>)]:</span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>    A, x <span class="op">=</span> rendszer(<span class="fl">0.5</span>, tau), np.array([<span class="fl">40.0</span>, <span class="fl">0.0</span>])</span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a>    palya <span class="op">=</span> [x[<span class="dv">0</span>]]</span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> het <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">20</span>):</span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a>        x <span class="op">=</span> A <span class="op">@</span> x                    <span class="co"># x(t+1) = A x(t)</span></span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a>        palya.append(x[<span class="dv">0</span>])</span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a>    ax.plot(palya, <span class="st">"o-"</span>, color<span class="op">=</span>szin, label<span class="op">=</span><span class="ss">f"tau = </span><span class="sc">{</span>tau<span class="sc">}</span><span class="ss"> hét"</span>)</span>
+<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a>ax.axhline(<span class="dv">0</span>, color<span class="op">=</span><span class="st">"gray"</span>, lw<span class="op">=</span><span class="fl">0.8</span>)</span>
+<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a>ax.set_xlabel(<span class="st">"hét"</span>)<span class="op">;</span> ax.set_ylabel(<span class="st">"hátralék eltérése (ügy)"</span>)</span>
+<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a>ax.legend()<span class="op">;</span> plt.show()</span>
+<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a><span class="co"># A folytonos idejű változat (dx/dt = (A - I) x) mindig stabil</span></span>
+<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> tau <span class="kw">in</span> [<span class="fl">2.0</span>, <span class="fl">0.8</span>]:</span>
+<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a>    lam_c <span class="op">=</span> np.linalg.eigvals(rendszer(<span class="fl">0.5</span>, tau) <span class="op">-</span> np.eye(<span class="dv">2</span>))</span>
+<span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"folytonos, tau = </span><span class="sc">{</span>tau<span class="sc">}</span><span class="ss">: Re(lambda) ="</span>,</span>
+<span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a>          np.<span class="bu">round</span>(lam_c.real, <span class="dv">3</span>))</span></code></pre></div><button title="Másolás a vágólapra" class="code-copy-button"><i class="bi"></i></button></div>
+<p>A futás eredménye: <span class="math inline">\(\tau = 2\)</span> hétnél <span class="math inline">\(|\lambda| = 0{,}866\)</span>, <span class="math inline">\(\tau = 1{,}2\)</span> hétnél <span class="math inline">\(0{,}957\)</span> (mindkettő stabil), <span class="math inline">\(\tau = 0{,}8\)</span> hétnél <span class="math inline">\(1{,}061\)</span> (instabil). A folytonos változat sajátértékeinek valós része mindkét esetben <span class="math inline">\(-0{,}25\)</span>.</p>
+</div></div>
+</section>
+<section id="sec-ljapunov" class="level2" data-number="19.7">
+<h2 data-number="19.7" class="anchored" data-anchor-id="sec-ljapunov"><span class="header-section-number">19.7.</span> Ljapunov-gondolat és konvergencia</h2>
+<p>Bonyolultabb, nemlineáris rendszereknél a stabilitás nem mindig vezethető le ilyen egyszerűen. Alekszandr Ljapunov orosz matematikus gondolata az volt, hogy ilyenkor egy „energiaszerű” függvényt keresünk, amely az egyensúlyban a legkisebb, és a rendszer mozgása során mindig csökken. Ha ilyen <strong>Ljapunov-függvény</strong> létezik, a rendszer az egyensúlyhoz konvergál, még akkor is, ha a pályáját nem tudjuk kiszámolni <span class="citation" data-cites="strogatz2015">(<a href="../irodalom.html#ref-strogatz2015" role="doc-biblioref">Strogatz 2015</a>)</span>.</p>
+<p>A gondolat a döntéshozatalban is hasznos. Page példája szerint ha egy folyamatban minden lépés csökkent egy korlátos mennyiséget (például a résztvevők elégedetlenségét vagy egy feladatlista hosszát), és minden lépésben legalább egy rögzített minimummal csökken, akkor a folyamat véges sok lépés után megáll <span class="citation" data-cites="page2018">(<a href="../irodalom.html#ref-page2018" role="doc-biblioref">Page 2018</a>)</span>. Ez magyarázza például, miért jut el egy önkéntes cserekereskedelem (ahol minden csere mindkét félnek előnyös) egy olyan állapotba, ahol további csere már nem történik.</p>
+<div class="doboz doboz-hiba"><div class="doboz-cim">Egyensúly létezése nem bizonyít konvergenciát</div><div class="doboz-tartalom">
+<p>Gyakori hiba, hogy egy modellben megtaláljuk az egyensúlyi állapotot, és azt gondoljuk, a rendszer oda is fog jutni. A konvergenciához stabilitás kell, és a stabilitás a beavatkozási szabálytól, a késleltetéstől, a döntési ritmustól és a paraméterektől függ. Egy állandó növekedési ráta extrapolálása sem mechanizmus: azt állítja, hogy a múltbeli ütem folytatódik, de nem mondja meg, miért, és meddig.</p>
+</div></div>
+</section>
+<section id="sec-logisztikus" class="level2" data-number="19.8">
+<h2 data-number="19.8" class="anchored" data-anchor-id="sec-logisztikus"><span class="header-section-number">19.8.</span> Növekedési modellek és erőforráskorlát</h2>
+<p>Ha egy exponenciálisan növekvő folyamatot egy erőforrás korlátoz, a növekedés lelassul, és a készlet egy <strong>kapacitáshatár</strong> felé telítődik. A legegyszerűbb ilyen modell a <strong>logisztikus</strong> növekedés: <span class="math inline">\(x(t+1) = x(t) + r\,x(t)\,(1 - x(t)/K)\)</span>, ahol <span class="math inline">\(K\)</span> a kapacitás (<a href="#fig-novekedes" class="quarto-xref"><span>19.4</span></a>. ábra). Kezdetben, amikor <span class="math inline">\(x\)</span> kicsi, a növekedés közel exponenciális; ahogy <span class="math inline">\(x\)</span> közelít <span class="math inline">\(K\)</span>-hoz, a növekedés lelassul. A logisztikus görbe S alakú, és a <a href="21-diffuzio.html" class="quarto-xref"><span>21</span></a>. fejezetben az innovációk elterjedésének modelljeként is visszatér. Nagy időlépésenkénti növekedési ütemnél azonban ugyanez az egyenlet egészen más viselkedést mutat; erről szól a fejezet utolsó szakasza.</p>
+<section id="sec-solow" class="level3" data-number="19.8.1">
+<h3 data-number="19.8.1" class="anchored" data-anchor-id="sec-solow"><span class="header-section-number">19.8.1.</span> A Solow-modell: felhalmozás és innováció</h3>
+<div class="nyitokartya" id="kartya-K34"><div class="nk-cim">Miért lassult le a gyár növekedése?</div><div class="nk-tartalom">
+<p>Ádám nagyapja a hetvenes években egy veszprémi gyárban dolgozott. Szívesen meséli, hogy évről évre új gépsorokat állítottak be, a nyereség jó részét visszaforgatták, és az első években látványosan nőtt a termelés. Később hiába vásároltak továbbra is gépeket, a növekedés egyre lassult. Ádám, aki most tanul makroökonómiát, azon gondolkodik, mi lehetett ennek az oka.</p>
+<p><strong>A lényeg:</strong> Ha a tőke határhozadéka csökken, a felhalmozás egy egyensúlyi szint felé lassul. Tartós növekedést csak a termelékenység javulása, az innováció hozhat.</p>
+<p><strong>Kérdés:</strong> Ha a megtakarítási ráta 25%-ról 50%-ra nő, hányszorosára nő hosszú távon az egy főre jutó kibocsátás?</p>
+</div><div class="nk-lab"><span class="nk-statusz">Szemléltető, kitalált helyzet</span><a class="nk-gomb" href="../../gyakorlat/alkalmazasok/h19-keszlet.html#K34" target="_blank" rel="noopener">Próbáld ki</a></div></div>
+<p>A Solow-féle növekedési modell ugyanezt a telítődő szerkezetet mutatja egy gazdaság tőkefelhalmozásában <span class="citation" data-cites="solow1956">(<a href="../irodalom.html#ref-solow1956" role="doc-biblioref">Solow 1956</a>)</span>. Egyszerűsített, népességnövekedés nélküli alakjában az egy főre jutó tőke <span class="math inline">\(k\)</span>, a kibocsátás <span class="math inline">\(y = A\,k^\alpha\)</span>, ahol <span class="math inline">\(0 &lt; \alpha &lt; 1\)</span>, így a tőke határhozadéka csökken. A kibocsátás <span class="math inline">\(s\)</span> hányadát beruházzák, a tőke évente <span class="math inline">\(\delta\)</span> hányada elavul: <span id="eq-solow"><span class="math display">\[
+k(t+1) = k(t) + s\,A\,k(t)^\alpha - \delta\,k(t), \qquad k^* = \Bigl(\frac{sA}{\delta}\Bigr)^{1/(1-\alpha)} .
+\tag{19.8}\]</span></span> Az egyensúlyban a beruházás éppen pótolja az elavulást (<a href="#fig-solow" class="quarto-xref"><span>19.8</span></a>. ábra). A <span class="math inline">\(k^*\)</span>-nál kisebb tőkénél a beruházás a nagyobb, és a tőke nő; nagyobb tőkénél az elavulás, és a tőke fogy. Az egyensúly tehát stabil, és a növekedés üteme a közeledéssel lelassul: <span class="math inline">\(\alpha = 1/3\)</span>, <span class="math inline">\(s = 0{,}25\)</span>, <span class="math inline">\(\delta = 0{,}05\)</span>, <span class="math inline">\(A = 1\)</span> és <span class="math inline">\(k(0) = 1\)</span> mellett az egy főre jutó kibocsátás az első évben 6,3%-kal, a tizedikben 2,4%-kal, az ötvenedikben már csak 0,3%-kal nő.</p>
+<div id="fig-solow" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-solow-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/f19-solow.svg" class="img-fluid figure-img" style="width:90.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-solow-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<span class="abraszam">19.8. ábra.</span> A Solow-modell egyensúlya. A beruházási görbe és az értékcsökkenési egyenes metszéspontja az egyensúlyi tőkeállomány; a nyilak mutatják, hogy mindkét oldalról ide tart a rendszer. Az innováció (nagyobb <span class="math inline">\(A\)</span>) a beruházási görbét felfelé tolja, és magasabb egyensúlyt hoz.
+</figcaption>
+</figure>
+</div>
+<p>A modellből két, a döntéshozók számára is fontos következtetés adódik. Az első, hogy a megtakarítási ráta emelése csak a szintet emeli, a tartós ütemet nem. Kétszeres megtakarítás mellett az egyensúlyi tőke 11,2-ről 31,6-ra nő, a kibocsátás viszont csak 2,24-ről 3,16-ra, vagyis <span class="math inline">\(\sqrt 2 \approx 1{,}41\)</span>-szeresére, a fogyasztás pedig 1,68-ról 1,58-ra <em>csökken</em>. Az egyensúlyi fogyasztást az <span class="math inline">\(s = \alpha\)</span> megtakarítási ráta maximalizálja; ez a felhalmozás úgynevezett aranyszabálya <span class="citation" data-cites="phelps1961">(<a href="../irodalom.html#ref-phelps1961" role="doc-biblioref">Phelps 1961</a>)</span>. A második következtetés, hogy a tartós növekedés forrása a termelékenység, <span class="math inline">\(A\)</span> javulása: 10%-kal jobb technológia az egyensúlyi kibocsátást 15%-kal emeli, és az ismételt innováció ismételt növekedést hoz. Paul Krugman ezzel a gondolatmenettel érvelt amellett, hogy a döntően a tőke és a munkaerő bevonására épülő növekedés – akár a szovjet típusú gazdaságokban, akár egyes kelet-ázsiai országokban – előbb-utóbb lelassul <span class="citation" data-cites="krugman1994">(<a href="../irodalom.html#ref-krugman1994" role="doc-biblioref">Krugman 1994</a>)</span>. A <a href="07-kriteriumok.html#sec-pareto-hatekonysag" class="quarto-xref"><span>7.6</span></a>. szakasz innovációs tanulsága itt makroszinten tér vissza: a front, itt az egyensúlyi szint eltolása többet ér, mint a meglévő kereteken belüli optimalizálás.</p>
+<div class="doboz doboz-demo"><div class="doboz-cim">Próbáld ki: a Solow-modell</div><div class="doboz-tartalom">
+<p>Előbb tippeld meg, hányszorosára nő az egyensúlyi kibocsátás kétszeres megtakarítás mellett. Ezután változtasd a megtakarítási rátát, az értékcsökkenést és a tőke hozadékát, és indíts el egy innovációs lökést: az alkalmazás kirajzolja a tőke, a kibocsátás és a növekedési ütem pályáját.</p>
+</div><iframe class="beagyazott-demo" src="../../gyakorlat/alkalmazasok/h19-keszlet.html#K34" title="Próbáld ki: a Solow-modell" loading="lazy" style="width:100%;height:1050px;border:1px solid #d8dee6;border-radius:4px;background:#fff"></iframe><p class="demo-lab"><a href="../../gyakorlat/alkalmazasok/h19-keszlet.html#K34" target="_blank" rel="noopener">Megnyitás külön lapon</a></p></div>
+<div class="doboz doboz-pydemo"><div class="doboz-cim">A Solow-modell egyensúlya és lassuló növekedése</div><div class="doboz-tartalom">
+<p>Az egyensúlyi tőkét az <span class="math inline">\(s A k^\alpha = \delta k\)</span> egyenlet adja; a pályát a (<a href="#eq-solow" class="quarto-xref"><span>19.8</span></a>) differenciaegyenlet ismétlésével számoljuk.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>alfa, delta <span class="op">=</span> <span class="dv">1</span> <span class="op">/</span> <span class="dv">3</span>, <span class="fl">0.05</span>        <span class="co"># tőkehányad, értékcsökkenés</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> egyensuly(s, A):</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Egyensúlyi tőke és kibocsátás: s*A*k^alfa = delta*k."""</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>    k <span class="op">=</span> (s <span class="op">*</span> A <span class="op">/</span> delta) <span class="op">**</span> (<span class="dv">1</span> <span class="op">/</span> (<span class="dv">1</span> <span class="op">-</span> alfa))</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> k, A <span class="op">*</span> k <span class="op">**</span> alfa</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> nev, s, A <span class="kw">in</span> [(<span class="st">"alap"</span>, <span class="fl">0.25</span>, <span class="fl">1.0</span>),</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>                  (<span class="st">"kétszeres megtakarítás"</span>, <span class="fl">0.50</span>, <span class="fl">1.0</span>),</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>                  (<span class="st">"10%-kal jobb technológia"</span>, <span class="fl">0.25</span>, <span class="fl">1.1</span>)]:</span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>    k, y <span class="op">=</span> egyensuly(s, A)</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>nev<span class="sc">:25s}</span><span class="ss"> k* = </span><span class="sc">{</span>k<span class="sc">:5.2f}</span><span class="ss">  y* = </span><span class="sc">{</span>y<span class="sc">:4.2f}</span><span class="ss">  "</span></span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>          <span class="ss">f"fogyasztás = </span><span class="sc">{</span>(<span class="dv">1</span> <span class="op">-</span> s) <span class="op">*</span> y<span class="sc">:4.2f}</span><span class="ss">"</span>)</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a><span class="co"># A pálya: a növekedés üteme fokozatosan lelassul</span></span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>k <span class="op">=</span> <span class="fl">1.0</span></span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>y_elozo <span class="op">=</span> k <span class="op">**</span> alfa</span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> ev <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, <span class="dv">51</span>):</span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a>    k <span class="op">=</span> k <span class="op">+</span> <span class="fl">0.25</span> <span class="op">*</span> k <span class="op">**</span> alfa <span class="op">-</span> delta <span class="op">*</span> k</span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a>    y <span class="op">=</span> k <span class="op">**</span> alfa</span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> ev <span class="kw">in</span> (<span class="dv">1</span>, <span class="dv">10</span>, <span class="dv">50</span>):</span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>ev<span class="sc">}</span><span class="ss">. év: növekedés </span><span class="sc">{</span>y <span class="op">/</span> y_elozo <span class="op">-</span> <span class="dv">1</span><span class="sc">:.1%}</span><span class="ss">"</span>)</span>
+<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a>    y_elozo <span class="op">=</span> y</span></code></pre></div><button title="Másolás a vágólapra" class="code-copy-button"><i class="bi"></i></button></div>
+<p>A futás eredménye: az alapesetben <span class="math inline">\(k^* = 11{,}18\)</span>, <span class="math inline">\(y^* = 2{,}24\)</span>; kétszeres megtakarításnál <span class="math inline">\(k^* = 31{,}62\)</span>, <span class="math inline">\(y^* = 3{,}16\)</span>, a fogyasztás 1,68-ról 1,58-ra csökken; jobb technológiával <span class="math inline">\(y^* = 2{,}58\)</span>. A növekedési ütem az 1., 10. és 50. évben 6,3%, 2,4% és 0,3%.</p>
+</div></div>
+</section>
+</section>
+<section id="sec-bifurkacio" class="level2" data-number="19.9">
+<h2 data-number="19.9" class="anchored" data-anchor-id="sec-bifurkacio"><span class="header-section-number">19.9.</span> Bifurkáció és káosz: a logisztikus leképezés</h2>
+<div class="nyitokartya" id="kartya-K35"><div class="nk-cim">Lehet-e egyetlen, egyszerű oka a kiszámíthatatlanságnak?</div><div class="nk-tartalom">
+<p>Dóra nagyapja negyven éve vezeti a falu horgászegyesületét, és egy füzetben jegyzi, mennyi halat fognak évente a tóban. Volt évtized, amikor a számok szépen beálltak, máskor kétévente váltakozott a jó és a gyenge év, az utóbbi időben pedig szinte kiszámíthatatlanul hullámzanak, pedig a tó kezelése alig változott. A nagyapa külső okot keres: időjárást, betegséget, orvhalászokat. Dóra, aki most ismerkedik a dinamikus modellekkel, arra gondol, hogy talán nincs is szükség külső okra.</p>
+<p><strong>A lényeg:</strong> Egyetlen paraméter, itt a szaporodás ütemének változása minőségileg más viselkedést hozhat: egyensúlyt, periodikus ingadozást vagy kaotikus hullámzást. Egy egyszerű, véletlent nem tartalmazó szabály is lehet a gyakorlatban előrejelezhetetlen.</p>
+<p><strong>Kérdés:</strong> Mi történik a hosszú távú viselkedéssel, ha a szaporodási paraméter 2,8-ról fokozatosan 4-re nő?</p>
+</div><div class="nk-lab"><span class="nk-statusz">Szemléltető, kitalált helyzet</span><a class="nk-gomb" href="../../gyakorlat/alkalmazasok/h19-keszlet.html#K35" target="_blank" rel="noopener">Próbáld ki</a></div></div>
+<p>Térjünk vissza a <a href="#sec-logisztikus" class="quarto-xref"><span>19.8</span></a>. szakasz logisztikus növekedéséhez, de most egy olyan populációt nézzünk, amelynek nemzedékei évente követik egymást, például egy rovar- vagy halállományt. Az <span class="math inline">\(x(t+1) = x(t) + r\,x(t)\,\bigl(1 - x(t)/K\bigr)\)</span> diszkrét logisztikus modell az <span class="math inline">\(y = r\,x/\bigl((1+r)K\bigr)\)</span> új változóval a <strong>logisztikus leképezés</strong> alakjára hozható: <span id="eq-logisztikus-lekepezes"><span class="math display">\[
+y(t+1) = R\,y(t)\,\bigl(1 - y(t)\bigr), \qquad R = 1 + r .
+\tag{19.9}\]</span></span> Robert May 1976-os, nagy hatású cikkében éppen ezen a látszólag ártatlan egyenleten mutatta meg, hogy egy egyszerű determinisztikus szabály is rendkívül bonyolult viselkedést produkálhat <span class="citation" data-cites="may1976">(<a href="../irodalom.html#ref-may1976" role="doc-biblioref">May 1976</a>)</span>. Az alábbiakban a változót ismét <span class="math inline">\(x\)</span>-szel jelöljük.</p>
+<p>Az egyenletnek két egyensúlya van: <span class="math inline">\(x^* = 0\)</span> és <span class="math inline">\(x^* = 1 - 1/R\)</span>. A második stabilitását a derivált dönti el: <span class="math inline">\(f'(x^*) = R(1 - 2x^*) = 2 - R\)</span>, ezért az egyensúly <span class="math inline">\(1 &lt; R &lt; 3\)</span> esetén stabil. A <a href="#fig-pokhalo" class="quarto-xref"><span>19.9</span></a>. ábra <strong>pókhálóábrákon</strong> mutatja a pályákat: a parabolától az átlóig, onnan vissza a parabolára lépkedve kapjuk a soron következő értékeket. <span class="math inline">\(R = 2{,}8\)</span>-nál a pálya az egyensúlyhoz tart. <span class="math inline">\(R = 3\)</span>-nál a derivált <span class="math inline">\(-1\)</span>, az egyensúly elveszíti stabilitását, és helyette egy stabil kétlépéses ciklus jelenik meg: <span class="math inline">\(R = 3{,}3\)</span>-nál a populáció egy jó (0,82) és egy gyenge (0,48) év között váltakozik. Ez a <strong>periódus-kettőződés</strong>.</p>
+<div id="fig-pokhalo" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-pokhalo-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/f19-pokhalo.svg" class="img-fluid figure-img" style="width:96.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-pokhalo-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<span class="abraszam">19.9. ábra.</span> A logisztikus leképezés pókhálóábrái. A parabola a következő évi értéket adja, a szaggatott átló segítségével lépünk tovább. Az R növelésével a pálya egyensúlyhoz, majd kétlépéses ciklushoz tart, végül kaotikussá válik; a jobb alsó panelen két, csupán 0,0001-gyel eltérő kezdőértékből induló pálya néhány tucat lépés után már teljesen különbözik.
+</figcaption>
+</figure>
+</div>
+<div class="doboz doboz-fogalom"><div class="doboz-cim">Bifurkáció és káosz</div><div class="doboz-tartalom">
+<p><strong>Bifurkációnak</strong> nevezzük, ha egy paraméter kis változása egy kritikus értéken áthaladva a rendszer hosszú távú viselkedésében minőségi változást okoz: megváltozik az egyensúlyok vagy a ciklusok száma, illetve stabilitása. <strong>Káosznak</strong> egy determinisztikus rendszer olyan hosszú távú, nem periodikus viselkedését nevezzük, amely érzékenyen függ a kezdőfeltételektől: két tetszőlegesen közeli kezdőállapotból induló pálya idővel eltávolodik egymástól <span class="citation" data-cites="strogatz2015">(<a href="../irodalom.html#ref-strogatz2015" role="doc-biblioref">Strogatz 2015</a>)</span>.</p>
+</div></div>
+<p>Ha <span class="math inline">\(R\)</span>-et tovább növeljük, a kettőződések egyre sűrűbben követik egymást: négyes ciklus <span class="math inline">\(R = 1 + \sqrt6 \approx 3{,}449\)</span>-nél, nyolcas kb. 3,544-nél jelenik meg, és a sorozat <span class="math inline">\(R_\infty \approx 3{,}5699\)</span>-nél véget ér (<a href="#fig-bifurkacio" class="quarto-xref"><span>19.10</span></a>. ábra). Mitchell Feigenbaum felfedezte, hogy az egymást követő kettőződési intervallumok hosszának aránya egy univerzális állandóhoz, <span class="math inline">\(\delta \approx 4{,}669\)</span>-hez tart, amely a parabolához hasonló alakú leképezések egész családjában ugyanaz <span class="citation" data-cites="feigenbaum1978">(<a href="../irodalom.html#ref-feigenbaum1978" role="doc-biblioref">Feigenbaum 1978</a>)</span>. <span class="math inline">\(R_\infty\)</span> fölött a viselkedés többnyire kaotikus, de periodikus ablakok szakítják meg; a legszembetűnőbb a háromperiódusú ablak <span class="math inline">\(R \approx 3{,}83\)</span> körül. A bifurkációs ábra ráadásul önhasonló: egy-egy ágát kinagyítva az egész ábra kicsinyített mását látjuk, ami a <a href="22-halozatok.html#sec-eletjatek" class="quarto-xref"><span>22.5</span></a>. szakaszban bemutatott fraktálok rokonává teszi.</p>
+<div id="fig-bifurkacio" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-bifurkacio-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/f19-bifurkacio.svg" class="img-fluid figure-img" style="width:96.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-bifurkacio-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<span class="abraszam">19.10. ábra.</span> A logisztikus leképezés bifurkációs ábrája (fent) és Ljapunov-exponense (lent). Minden R értéknél a kezdeti átmenet utáni értékeket ábrázoltuk. A szaggatott vonalak az első két kettőződést és a káosz kezdetét jelzik; ahol a Ljapunov-exponens pozitív, a viselkedés kaotikus.
+</figcaption>
+</figure>
+</div>
+<p>Hogyan mérhető a kezdőfeltételektől való érzékeny függés? Ha két pálya kezdetben <span class="math inline">\(\varepsilon_0\)</span> távolságra van, a távolság átlagosan <span class="math inline">\(\varepsilon_t \approx \varepsilon_0\,e^{\lambda t}\)</span> szerint változik, ahol <span class="math inline">\(\lambda\)</span> a <strong>Ljapunov-exponens</strong>: <span id="eq-ljapunov-exponens"><span class="math display">\[
+\lambda = \lim_{n\to\infty} \frac1n \sum_{t=0}^{n-1} \ln\bigl|f'(x_t)\bigr| .
+\tag{19.10}\]</span></span> Negatív exponens esetén a közeli pályák összetartanak (egyensúly vagy ciklus), pozitívnál széttartanak: ez a káosz kvantitatív ismérve (<a href="#fig-bifurkacio" class="quarto-xref"><span>19.10</span></a>. ábra, alsó panel). A mérőszám ugyanannak a Ljapunovnak a nevét viseli, akinek a stabilitási gondolatát a <a href="#sec-ljapunov" class="quarto-xref"><span>19.7</span></a>. szakasz bemutatta: ő vezette be a megoldások exponenciális növekedési ütemét jellemző kitevőket. <span class="math inline">\(R = 3{,}9\)</span>-nél <span class="math inline">\(\lambda \approx 0{,}50\)</span>, vagyis a kezdeti hiba lépésenként átlagosan 1,6-szorosára nő; <span class="math inline">\(R = 4\)</span>-nél <span class="math inline">\(\lambda = \ln 2\)</span>, a hiba lépésenként megduplázódik. A gyakorlati következmény az <strong>előrejelzési horizont</strong>: egy 0,0001 pontossággal ismert kezdőállapotból indított előrejelzés <span class="math inline">\(R = 3{,}9\)</span>-nél már a 16. lépésben 0,1-nél többet téved (<a href="#fig-pokhalo" class="quarto-xref"><span>19.9</span></a>. ábra, jobb alsó panel), és a mérés tízszeres pontosítása is csak kb. öt lépéssel tolja ki a horizontot.</p>
+<p>A káosz nem a logisztikus leképezés különlegessége. Edward Lorenz 1963-ban egy háromváltozós, a légköri áramlást durván közelítő differenciálegyenlet-rendszerben fedezte fel ugyanezt az érzékenységet, és ebből következtetett az időjárás-előrejelzés elvi határára <span class="citation" data-cites="lorenz1963">(<a href="../irodalom.html#ref-lorenz1963" role="doc-biblioref">Lorenz 1963</a>)</span>. Folytonos idejű rendszerben a káoszhoz legalább három állapotváltozó kell, mert két dimenzióban a pályák nem keresztezhetik egymást, ezért csak egyensúlyhoz vagy ciklushoz tarthatnak; diszkrét időben viszont már egyetlen változó is elég <span class="citation" data-cites="strogatz2015">(<a href="../irodalom.html#ref-strogatz2015" role="doc-biblioref">Strogatz 2015</a>)</span>. Laboratóriumi kísérletek is igazolták, hogy valódi populációk viselkedése a modell által jósolt módon válthat át egyensúlyból ciklusokba és káoszba: Costantino és munkatársai a felnőtt egyedek halandóságát magasra állítva, az utánpótlás ütemének kísérleti változtatásával egyensúlyból kváziperiodikus ciklusokon át kaotikus viselkedésbe vitték lisztbogár-populációk létszámát <span class="citation" data-cites="costantino1997">(<a href="../irodalom.html#ref-costantino1997" role="doc-biblioref">Costantino és mtsai. 1997</a>)</span>.</p>
+<div class="doboz doboz-kitekintes"><div class="doboz-cim">Mit jelent a káosz a döntéshozó számára?</div><div class="doboz-tartalom">
+<p>Három tanulság adódik. Először: egy szabálytalan idősor mögött nem feltétlenül áll külső ok vagy véletlen; egy egyszerű, visszacsatolt szabály is termelhet ilyen viselkedést, ezért a „bűnös” keresése mellett érdemes a rendszer szerkezetét is megvizsgálni. Másodszor: kaotikus rendszerben a pontos, hosszú távú előrejelzés elvileg lehetetlen, a statisztikai jellemzők (átlag, ingadozási tartomány) viszont előrejelezhetők. A tervezés célja ilyenkor a tartományra méretezett, robusztus döntés, nem a pontos pálya (<a href="17-mely-bizonytalansag.html" class="quarto-xref"><span>17</span></a>. fejezet). Harmadszor: a viselkedés egy paraméter függvényében hirtelen válthat. Egy lassan változó tényező (a szaporodás üteme, egy szabály erőssége, a kihasználtság) a kritikus érték közelében kis változással is minőségi fordulatot hozhat, ahogy a <a href="21-diffuzio.html" class="quarto-xref"><span>21</span></a>. fejezet fordulópontjai is mutatják.</p>
+</div></div>
+<div class="doboz doboz-demo"><div class="doboz-cim">Próbáld ki: bifurkáció és káosz</div><div class="doboz-tartalom">
+<p>Előbb tippeld meg, melyik R értéknél kezd a hosszú távú viselkedés két érték között váltakozni. Ezután mozgasd az R paramétert: a pókhálóábra lépésről lépésre kirajzolja a pályát, a bifurkációs ábrán egy jelölő mutatja a helyed, és két, nagyon közeli kezdőértékből indított pálya szemlélteti a kezdőfeltételektől való érzékeny függést.</p>
+</div><iframe class="beagyazott-demo" src="../../gyakorlat/alkalmazasok/h19-keszlet.html#K35" title="Próbáld ki: bifurkáció és káosz" loading="lazy" style="width:100%;height:1200px;border:1px solid #d8dee6;border-radius:4px;background:#fff"></iframe><p class="demo-lab"><a href="../../gyakorlat/alkalmazasok/h19-keszlet.html#K35" target="_blank" rel="noopener">Megnyitás külön lapon</a></p></div>
+<div class="doboz doboz-pydemo"><div class="doboz-cim">A logisztikus leképezés: periódus-kettőződés, káosz és Ljapunov-exponens</div><div class="doboz-tartalom">
+<p>A kód először néhány R értékre kiírja a hosszú távú viselkedést, majd két közeli kezdőérték pályáját hasonlítja össze, kiszámítja a Ljapunov-exponenst, végül kirajzolja a bifurkációs ábrát.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> palya(R, x0, n):</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""A logisztikus leképezés: x(t+1) = R x(t) (1 - x(t))."""</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>    x <span class="op">=</span> np.empty(n)</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>    x[<span class="dv">0</span>] <span class="op">=</span> x0</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> t <span class="kw">in</span> <span class="bu">range</span>(n <span class="op">-</span> <span class="dv">1</span>):</span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>        x[t <span class="op">+</span> <span class="dv">1</span>] <span class="op">=</span> R <span class="op">*</span> x[t] <span class="op">*</span> (<span class="dv">1</span> <span class="op">-</span> x[t])</span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> x</span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a><span class="co"># Hosszú távú viselkedés különböző R mellett</span></span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> R <span class="kw">in</span> [<span class="fl">2.8</span>, <span class="fl">3.3</span>, <span class="fl">3.5</span>, <span class="fl">3.9</span>]:</span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"R = </span><span class="sc">{</span>R<span class="sc">}</span><span class="ss">:"</span>, np.<span class="bu">round</span>(palya(R, <span class="fl">0.2</span>, <span class="dv">1000</span>)[<span class="op">-</span><span class="dv">6</span>:], <span class="dv">3</span>))</span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a><span class="co"># Érzékeny függés a kezdőértéktől</span></span>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a>a, b <span class="op">=</span> palya(<span class="fl">3.9</span>, <span class="fl">0.2</span>, <span class="dv">60</span>), palya(<span class="fl">3.9</span>, <span class="fl">0.2001</span>, <span class="dv">60</span>)</span>
+<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a>lepes <span class="op">=</span> np.argmax(np.<span class="bu">abs</span>(a <span class="op">-</span> b) <span class="op">&gt;</span> <span class="fl">0.1</span>)</span>
+<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"a 0,0001-es különbség"</span>, lepes, <span class="st">"lépés alatt 0,1 fölé nő"</span>)</span>
+<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a><span class="co"># Ljapunov-exponens: ln|f'(x)| = ln|R (1 - 2x)| átlaga</span></span>
+<span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> R <span class="kw">in</span> [<span class="fl">2.8</span>, <span class="fl">3.5</span>, <span class="fl">3.9</span>, <span class="fl">4.0</span>]:</span>
+<span id="cb4-23"><a href="#cb4-23" aria-hidden="true" tabindex="-1"></a>    x <span class="op">=</span> palya(R, <span class="fl">0.2</span>, <span class="dv">20000</span>)[<span class="dv">1000</span>:]</span>
+<span id="cb4-24"><a href="#cb4-24" aria-hidden="true" tabindex="-1"></a>    lyap <span class="op">=</span> np.mean(np.log(np.<span class="bu">abs</span>(R <span class="op">*</span> (<span class="dv">1</span> <span class="op">-</span> <span class="dv">2</span> <span class="op">*</span> x))))</span>
+<span id="cb4-25"><a href="#cb4-25" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"R = </span><span class="sc">{</span>R<span class="sc">}</span><span class="ss">: Ljapunov-exponens </span><span class="sc">{</span>lyap<span class="sc">:+.3f}</span><span class="ss">"</span>)</span>
+<span id="cb4-26"><a href="#cb4-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-27"><a href="#cb4-27" aria-hidden="true" tabindex="-1"></a><span class="co"># Bifurkációs ábra: minden R-re a kezdeti átmenet utáni értékek</span></span>
+<span id="cb4-28"><a href="#cb4-28" aria-hidden="true" tabindex="-1"></a>Rs <span class="op">=</span> np.linspace(<span class="fl">2.5</span>, <span class="fl">4.0</span>, <span class="dv">1500</span>)</span>
+<span id="cb4-29"><a href="#cb4-29" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> np.full_like(Rs, <span class="fl">0.2</span>)</span>
+<span id="cb4-30"><a href="#cb4-30" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">600</span>):</span>
+<span id="cb4-31"><a href="#cb4-31" aria-hidden="true" tabindex="-1"></a>    x <span class="op">=</span> Rs <span class="op">*</span> x <span class="op">*</span> (<span class="dv">1</span> <span class="op">-</span> x)</span>
+<span id="cb4-32"><a href="#cb4-32" aria-hidden="true" tabindex="-1"></a>pontok <span class="op">=</span> []</span>
+<span id="cb4-33"><a href="#cb4-33" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">150</span>):</span>
+<span id="cb4-34"><a href="#cb4-34" aria-hidden="true" tabindex="-1"></a>    x <span class="op">=</span> Rs <span class="op">*</span> x <span class="op">*</span> (<span class="dv">1</span> <span class="op">-</span> x)</span>
+<span id="cb4-35"><a href="#cb4-35" aria-hidden="true" tabindex="-1"></a>    pontok.append(x.copy())</span>
+<span id="cb4-36"><a href="#cb4-36" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">6</span>, <span class="fl">3.2</span>))</span>
+<span id="cb4-37"><a href="#cb4-37" aria-hidden="true" tabindex="-1"></a>plt.plot(np.tile(Rs, <span class="dv">150</span>), np.ravel(pontok), <span class="st">","</span>, alpha<span class="op">=</span><span class="fl">0.3</span>)</span>
+<span id="cb4-38"><a href="#cb4-38" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">"R"</span>)<span class="op">;</span> plt.ylabel(<span class="st">"hosszú távú x értékek"</span>)</span>
+<span id="cb4-39"><a href="#cb4-39" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Másolás a vágólapra" class="code-copy-button"><i class="bi"></i></button></div>
+<p>A futás eredménye: <span class="math inline">\(R = 2{,}8\)</span>-nál a pálya 0,643-nál nyugszik meg, <span class="math inline">\(R = 3{,}3\)</span>-nál 0,824 és 0,479 között váltakozik, <span class="math inline">\(R = 3{,}5\)</span>-nél négy érték ismétlődik, <span class="math inline">\(R = 3{,}9\)</span>-nél nincs ismétlődés. A 0,0001-es különbség 16 lépés alatt nő 0,1 fölé. A Ljapunov-exponens <span class="math inline">\(R = 2{,}8\)</span>-nál <span class="math inline">\(-0{,}22\)</span>, <span class="math inline">\(3{,}5\)</span>-nél <span class="math inline">\(-0{,}87\)</span>, <span class="math inline">\(3{,}9\)</span>-nél <span class="math inline">\(+0{,}50\)</span>, <span class="math inline">\(4\)</span>-nél <span class="math inline">\(+0{,}69 = \ln 2\)</span>.</p>
+</div></div>
+<div class="doboz doboz-kitekintes"><div class="doboz-cim">Átviteli példa: egy közös erőforrás megújulása (CASE06)</div><div class="doboz-tartalom">
+<p>Egy közösen használt víztartályba hetente esővíz folyik be, a használók pedig vizet vesznek ki. A tartály szintje készlet, a beáramlás és a kivétel áram. Ha a kivétel tartósan meghaladja a beáramlást, a tartály kiürül; ha a közösség a szint alapján szabályozza a kivételt (alacsony szintnél kevesebbet szabad kivenni), negatív visszacsatolás jön létre, amely stabilizálja a szintet. A késleltetés itt is számít: ha a szintet csak havonta mérik, a szabály túl későn reagál. A <a href="24-egyuttmukodes.html" class="quarto-xref"><span>24</span></a>. fejezet ezt a helyzetet az egyéni ösztönzők szempontjából is megvizsgálja.</p>
+</div></div>
+<div class="doboz doboz-osszefoglalo"><div class="doboz-cim">Összefoglalás</div><div class="doboz-tartalom">
+<ul>
+<li>A készlet egy pillanatban mérhető mennyiség, az áram a változásának üteme; a mértékegység (van-e időegység) egyszerű ellenőrzés.</li>
+<li>A készletet a be- és a kiáramlás tartós különbsége alakítja; egyszeri beavatkozás csak ideiglenesen hat, ha az áramok viszonya nem változik.</li>
+<li>A gazdaságos tételnagyság, <span class="math inline">\(Q^* = \sqrt{2DS/h}\)</span> a rendelési és a tartási költséget egyensúlyozza, a költség a minimum körül lapos. A biztonsági készlet az átfutási idő alatti igény bizonytalanságát fedezi; az újságárus-modellben a <span class="math inline">\((p-c)/(p-v)\)</span> kritikus hányados adja az optimális rendelést.</li>
+<li>Az összeadódó növekedés lineáris, a kamatos exponenciális; az exponenciális növekedés pozitív visszacsatolás jele, és erőforráskorlát nélkül nem tartható fenn.</li>
+<li>A késleltetés a kiegyenlítő visszacsatolást is ingadozóvá teheti; a kiszolgáló rendszerek várakozása a kihasználtsággal nemlineárisan nő.</li>
+<li>Az állapottér-modell az állapot változását differencia- vagy differenciálegyenlettel írja le; a döntési szabály visszacsatolási hurkot zár.</li>
+<li>Az egyensúly létezése nem jelent stabilitást. Lineáris közelítésben egy egyensúly stabil, ha minden sajátérték abszolút értéke 1-nél kisebb (diszkrét idő), illetve valós része negatív (folytonos idő); a ritka döntési ritmus egy folytonosan stabil szabályt is instabillá tehet.</li>
+<li>A Ljapunov-gondolat szerint egy minden lépésben csökkenő, korlátos mennyiség konvergenciát garantál.</li>
+<li>A logisztikus növekedés egy kapacitáshatár felé telítődő S alakú pálya; a Solow-modellben a felhalmozás egyensúlyhoz lassul, tartós növekedést a termelékenység javulása hoz.</li>
+<li>A logisztikus leképezés a szaporodási paraméter növelésével egyensúlyból periódus-kettőződéseken át káoszba jut. Pozitív Ljapunov-exponens esetén a kezdeti hiba exponenciálisan nő, és a pontos előrejelzés horizontja véges.</li>
+</ul>
+</div></div>
+<div class="doboz doboz-onell"><div class="doboz-cim">Önellenőrzés</div><div class="doboz-tartalom">
+<ol type="1">
+<li>Melyik készlet és melyik áram: raktárkészlet, havi eladás, felhasználók száma, napi új regisztráció?</li>
+<li>A hátralék 200 ügy, hetente 300 érkezik, a kapacitás 280. Mennyi lesz a hátralék tíz hét múlva, ha nincs beavatkozás?</li>
+<li>Miért nő újra a hátralék az egyszeri pluszhét után?</li>
+<li>Egy kiegyenlítő szabály szerint <span class="math inline">\(e(t+1) = (1-k)\,e(t)\)</span>. Mi történik <span class="math inline">\(k = 0{,}5\)</span>, <span class="math inline">\(k = 1{,}5\)</span> és <span class="math inline">\(k = 2{,}5\)</span> esetén?</li>
+<li>Egy elemző a felhasználók számának elmúlt két évi 8%-os havi növekedését a következő öt évre extrapolálja. Mit vetnél ellen?</li>
+<li>Egy termék éves igénye 4000 darab, egy rendelés költsége 5000 Ft, a tartási költség darabonként évi 1000 Ft. Mekkora a gazdaságos tételnagyság, és mennyi az éves rendelési és tartási költség?</li>
+<li>Kinga a csokrokat 5000 forintért kapja; az eladási ár és a maradványérték változatlan. Hogyan változik a kritikus hányados, és többet vagy kevesebbet rendeljen, mint korábban?</li>
+<li>Stabil-e az <span class="math inline">\(x(t+1) = A\,x(t)\)</span> rendszer <span class="math inline">\((0, 0)\)</span> egyensúlya, ha <span class="math inline">\(A = \begin{pmatrix} 0{,}5 &amp; 0{,}4 \\ 0 &amp; 1{,}1 \end{pmatrix}\)</span>?</li>
+<li>A logisztikus leképezésben <span class="math inline">\(R = 2{,}5\)</span>. Hol van a nem nulla egyensúly, stabil-e, és hogyan közelít hozzá a pálya?</li>
+<li>Miért nem lehet egy kaotikus rendszer állapotát hosszú távra pontosan előrejelezni, ha a szabálya pontosan ismert?</li>
+</ol>
+<details class="megoldas"><summary>Megoldás</summary>
+<ol type="1">
+<li>Készlet: raktárkészlet, felhasználók száma. Áram: havi eladás, napi új regisztráció.</li>
+<li><span class="math inline">\(200 + 10\cdot(300 - 280) = 400\)</span> ügy.</li>
+<li>Mert a pluszhét csak egyszer csökkentette a készletet, a beérkezés (500) és a teljesítés (480) tartós különbsége nem változott; utána a hátralék ugyanúgy heti 20 üggyel nő.</li>
+<li><span class="math inline">\(k = 0{,}5\)</span>: az eltérés minden héten feleződik, monoton konvergencia. <span class="math inline">\(k = 1{,}5\)</span>: az eltérés előjelet vált és feleződik, csillapodó oszcilláció. <span class="math inline">\(k = 2{,}5\)</span>: az eltérés előjelet vált és másfélszeresére nő, a rendszer instabil.</li>
+<li>Az exponenciális növekedés extrapolálása nem mechanizmus; öt év alatt a 8%-os havi növekedés több mint százszoros növekedést jelentene, amit a piac mérete és más erőforrások szinte biztosan korlátoznak. Egy telítődő (például logisztikus) modell és a korlátozó tényező megnevezése indokoltabb.</li>
+<li><span class="math inline">\(Q^* = \sqrt{2\cdot4000\cdot5000/1000} = 200\)</span> darab, évi 20 rendelés; a költség <span class="math inline">\(20\cdot5000 + 100\cdot1000 = 200\,000\)</span> Ft évente.</li>
+<li><span class="math inline">\(c_u = 10\,000 - 5000 = 5000\)</span>, <span class="math inline">\(c_o = 5000 - 1000 = 4000\)</span>, a kritikus hányados <span class="math inline">\(5/9 \approx 0{,}56\)</span>, <span class="math inline">\(z \approx 0{,}14\)</span>, így kb. <span class="math inline">\(120 + 0{,}14\cdot30 \approx 124\)</span> csokor: kevesebbet érdemes rendelni, mert a maradék vesztesége közelebb került az elmaradt haszonhoz.</li>
+<li>Nem stabil. A mátrix háromszögmátrix, sajátértékei a főátló elemei: 0,5 és 1,1. Mivel <span class="math inline">\(|1{,}1| &gt; 1\)</span>, a második állapotváltozó minden lépésben 10%-kal nő, és magával húzza az elsőt is.</li>
+<li><span class="math inline">\(x^* = 1 - 1/2{,}5 = 0{,}6\)</span>; <span class="math inline">\(f'(x^*) = 2 - 2{,}5 = -0{,}5\)</span>, tehát <span class="math inline">\(|f'(x^*)| &lt; 1\)</span>, az egyensúly stabil. A negatív derivált miatt az eltérés lépésenként előjelet vált és nagyjából feleződik: a pálya csillapodó oszcillációval közelít.</li>
+<li>Mert a kezdőállapotot sosem ismerjük tökéletesen, és kaotikus rendszerben a kezdeti hiba átlagosan <span class="math inline">\(e^{\lambda t}\)</span> szerint nő (pozitív Ljapunov-exponens). A hiba egy idő után a változó teljes tartományával összemérhető lesz; a mérés pontosítása a horizontot csak logaritmikusan tolja ki.</li>
+</ol>
+</details>
+</div></div>
+<div class="doboz doboz-forras"><div class="doboz-cim">Továbbolvasás</div><div class="doboz-tartalom">
+<ul>
+<li>Sterman, J. D. (2000): <em>Business Dynamics</em> – készletek, áramok, visszacsatolás és késleltetés <span class="citation" data-cites="sterman2000">(<a href="../irodalom.html#ref-sterman2000" role="doc-biblioref">Sterman 2000</a>)</span>.</li>
+<li>Meadows, D. H. (2008): <em>Thinking in Systems</em> – a rendszerszemlélet közérthető bevezetése <span class="citation" data-cites="meadows2008">(<a href="../irodalom.html#ref-meadows2008" role="doc-biblioref">Meadows 2008</a>)</span>.</li>
+<li>Harris, F. W. (1913); Silver, E. A., Pyke, D. F., Thomas, D. J. (2017): <em>Inventory and Production Management in Supply Chains</em> – gazdaságos tételnagyság, biztonsági készlet, újságárus-modell <span class="citation" data-cites="harris1913 silver2017">(<a href="../irodalom.html#ref-harris1913" role="doc-biblioref">Harris 1913</a>; <a href="../irodalom.html#ref-silver2017" role="doc-biblioref">Silver és mtsai. 2017</a>)</span>.</li>
+<li>Arrow, K. J., Harris, T., Marschak, J. (1951) – optimális készletpolitika bizonytalan igény mellett <span class="citation" data-cites="arrow1951opt">(<a href="../irodalom.html#ref-arrow1951opt" role="doc-biblioref">Arrow és mtsai. 1951</a>)</span>.</li>
+<li>Luenberger, D. G. (1979): <em>Introduction to Dynamic Systems</em>; Åström, K. J., Murray, R. M. (2021): <em>Feedback Systems</em> – állapottér-modellek, sajátértékek, stabilitás és visszacsatolás <span class="citation" data-cites="luenberger1979 astrom2021">(<a href="../irodalom.html#ref-luenberger1979" role="doc-biblioref">Luenberger 1979</a>; <a href="../irodalom.html#ref-astrom2021" role="doc-biblioref">Åström és Murray 2021</a>)</span>.</li>
+<li>Strogatz, S. H. (2015): <em>Nonlinear Dynamics and Chaos</em> – egyensúly, stabilitás, Ljapunov-függvények, bifurkáció és káosz <span class="citation" data-cites="strogatz2015">(<a href="../irodalom.html#ref-strogatz2015" role="doc-biblioref">Strogatz 2015</a>)</span>.</li>
+<li>May, R. M. (1976); Feigenbaum, M. J. (1978); Lorenz, E. N. (1963) – a logisztikus leképezés, az univerzalitás és az érzékeny függés <span class="citation" data-cites="may1976 feigenbaum1978 lorenz1963">(<a href="../irodalom.html#ref-may1976" role="doc-biblioref">May 1976</a>; <a href="../irodalom.html#ref-feigenbaum1978" role="doc-biblioref">Feigenbaum 1978</a>; <a href="../irodalom.html#ref-lorenz1963" role="doc-biblioref">Lorenz 1963</a>)</span>.</li>
+<li>Solow, R. M. (1956); Phelps, E. S. (1961); Krugman, P. (1994) – a neoklasszikus növekedési modell, az aranyszabály és a felhalmozásra épülő növekedés határai <span class="citation" data-cites="solow1956 phelps1961 krugman1994">(<a href="../irodalom.html#ref-solow1956" role="doc-biblioref">Solow 1956</a>; <a href="../irodalom.html#ref-phelps1961" role="doc-biblioref">Phelps 1961</a>; <a href="../irodalom.html#ref-krugman1994" role="doc-biblioref">Krugman 1994</a>)</span>.</li>
+</ul>
+</div></div>
+<div class="doboz doboz-labor"><div class="doboz-cim">Gyakorlat</div><div class="doboz-tartalom">
+<p>A Döntési műhely 19. műhelyében a készletmodell-alkalmazással (H19) a CASE04 hátralékát és a kiegyenlítő szabályok stabilitását, a készletezési modelleket (gazdaságos tételnagyság, biztonsági készlet, újságárus-modell), a kétállapotú állapottér-modellt, a Solow-modellt és a logisztikus leképezés bifurkációit vizsgálhatod. Az E19 munkafüzet a hétről hétre számolt készletmérleget tartalmazza, az N19 notebook pedig a lineáris, az exponenciális és a logisztikus növekedést, a lépésköz hatását és a fejezet Python-demóit is tartalmazza; minden áramhoz időegység tartozik.</p>
+</div></div>
+
+
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-arrow1951opt" class="csl-entry" role="listitem">
+Arrow, Kenneth J., Theodore Harris, és Jacob Marschak. 1951. <span>„Optimal Inventory Policy”</span>. <em>Econometrica</em> 19 (3): 250–72. <a href="https://doi.org/10.2307/1906813">https://doi.org/10.2307/1906813</a>.
+</div>
+<div id="ref-astrom2021" class="csl-entry" role="listitem">
+Åström, Karl Johan, és Richard M. Murray. 2021. <em>Feedback Systems: An Introduction for Scientists and Engineers</em>. 2. kiad. Princeton University Press.
+</div>
+<div id="ref-costantino1997" class="csl-entry" role="listitem">
+Costantino, R. F., R. A. Desharnais, J. M. Cushing, és Brian Dennis. 1997. <span>„Chaotic Dynamics in an Insect Population”</span>. <em>Science</em> 275 (5298): 389–91. <a href="https://doi.org/10.1126/science.275.5298.389">https://doi.org/10.1126/science.275.5298.389</a>.
+</div>
+<div id="ref-feigenbaum1978" class="csl-entry" role="listitem">
+Feigenbaum, Mitchell J. 1978. <span>„Quantitative Universality for a Class of Nonlinear Transformations”</span>. <em>Journal of Statistical Physics</em> 19 (1): 25–52. <a href="https://doi.org/10.1007/BF01020332">https://doi.org/10.1007/BF01020332</a>.
+</div>
+<div id="ref-forrester1961" class="csl-entry" role="listitem">
+Forrester, Jay W. 1961. <em>Industrial Dynamics</em>. MIT Press.
+</div>
+<div id="ref-harris1913" class="csl-entry" role="listitem">
+Harris, Ford W. 1913. <span>„How Many Parts to Make at Once”</span>. <em>Factory, The Magazine of Management</em> 10 (2): 135–36, 152.
+</div>
+<div id="ref-krugman1994" class="csl-entry" role="listitem">
+Krugman, Paul. 1994. <span>„The Myth of Asia’s Miracle”</span>. <em>Foreign Affairs</em> 73 (6): 62–78. <a href="https://doi.org/10.2307/20046929">https://doi.org/10.2307/20046929</a>.
+</div>
+<div id="ref-lorenz1963" class="csl-entry" role="listitem">
+Lorenz, Edward N. 1963. <span>„Deterministic Nonperiodic Flow”</span>. <em>Journal of the Atmospheric Sciences</em> 20 (2): 130–41. <a href="https://doi.org/10.1175/1520-0469(1963)020<0130:DNF>2.0.CO;2">https://doi.org/10.1175/1520-0469(1963)020&lt;0130:DNF&gt;2.0.CO;2</a>.
+</div>
+<div id="ref-luenberger1979" class="csl-entry" role="listitem">
+Luenberger, David G. 1979. <em>Introduction to Dynamic Systems: Theory, Models, and Applications</em>. Wiley.
+</div>
+<div id="ref-may1976" class="csl-entry" role="listitem">
+May, Robert M. 1976. <span>„Simple Mathematical Models with Very Complicated Dynamics”</span>. <em>Nature</em> 261: 459–67. <a href="https://doi.org/10.1038/261459a0">https://doi.org/10.1038/261459a0</a>.
+</div>
+<div id="ref-meadows2008" class="csl-entry" role="listitem">
+Meadows, Donella H. 2008. <em>Thinking in Systems: A Primer</em>. Chelsea Green.
+</div>
+<div id="ref-page2018" class="csl-entry" role="listitem">
+Page, Scott E. 2018. <em>The Model Thinker: What You Need to Know to Make Data Work for You</em>. Basic Books.
+</div>
+<div id="ref-phelps1961" class="csl-entry" role="listitem">
+Phelps, Edmund S. 1961. <span>„The Golden Rule of Accumulation: A Fable for Growthmen”</span>. <em>American Economic Review</em> 51 (4): 638–43.
+</div>
+<div id="ref-savage2009" class="csl-entry" role="listitem">
+Savage, Sam L. 2009. <em>The Flaw of Averages: Why We Underestimate Risk in the Face of Uncertainty</em>. Wiley.
+</div>
+<div id="ref-silver2017" class="csl-entry" role="listitem">
+Silver, Edward A., David F. Pyke, és Douglas J. Thomas. 2017. <em>Inventory and Production Management in Supply Chains</em>. 4. kiad. CRC Press. <a href="https://doi.org/10.1201/9781315374406">https://doi.org/10.1201/9781315374406</a>.
+</div>
+<div id="ref-solow1956" class="csl-entry" role="listitem">
+Solow, Robert M. 1956. <span>„A Contribution to the Theory of Economic Growth”</span>. <em>The Quarterly Journal of Economics</em> 70 (1): 65–94. <a href="https://doi.org/10.2307/1884513">https://doi.org/10.2307/1884513</a>.
+</div>
+<div id="ref-sterman2000" class="csl-entry" role="listitem">
+Sterman, John D. 2000. <em>Business Dynamics: Systems Thinking and Modeling for a Complex World</em>. Irwin/McGraw-Hill.
+</div>
+<div id="ref-strogatz2015" class="csl-entry" role="listitem">
+Strogatz, Steven H. 2015. <em>Nonlinear Dynamics and Chaos</em>. 2. kiad. Westview Press.
+</div>
+</div>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Kimásolva!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Kimásolva!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/complexsystemsintelligence\.github\.io\/modellalapu-donteshozas\/kezikonyv\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../fejezetek/18-adatok-oksag.html" class="pagination-link" aria-label="Adatok, előrejelzés, okság és modellvalidálás">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">18.</span>&nbsp; <span class="chapter-title">Adatok, előrejelzés, okság és modellvalidálás</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../fejezetek/20-allapotvaltasok.html" class="pagination-link" aria-label="Állapotváltások és szekvenciális döntések">
+        <span class="nav-page-text"><span class="chapter-number">20.</span>&nbsp; <span class="chapter-title">Állapotváltások és szekvenciális döntések</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>© 2026 Abonyi János · Pannon Egyetem · CC BY-NC-SA 4.0</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/ComplexSystemsIntelligence/modellalapu-donteshozas/edit/main/kezikonyv/fejezetek/19-idobeli-kovetkezmenyek.qmd" class="toc-action"><i class="bi bi-github"></i>Oldal szerkesztése</a></li><li><a href="https://github.com/ComplexSystemsIntelligence/modellalapu-donteshozas/issues/new" class="toc-action"><i class="bi empty"></i>Hiba vagy javaslat bejelentése</a></li><li><a href="https://github.com/ComplexSystemsIntelligence/modellalapu-donteshozas/blob/main/kezikonyv/fejezetek/19-idobeli-kovetkezmenyek.qmd" class="toc-action"><i class="bi empty"></i>Forrás megtekintése</a></li></ul></div></div>
+    <div class="nav-footer-right">
+<p><a href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/">Döntési műhely</a> · <a href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/kartyak.html" target="_blank" rel="noopener">Kártyalapozó</a></p>
+</div>
+  </div>
+</footer>
+
+
+
+
+<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

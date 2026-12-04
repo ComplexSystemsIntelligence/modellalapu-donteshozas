@@ -1,0 +1,1277 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="hu" xml:lang="hu"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="Nyílt hozzáférésű tankönyv arról, hogyan válasszunk és használjunk modelleket egy döntési helyzetben: a probléma megfogalmazásától a többkritériumos értékelésen, a bizonytalanság, a dinamika és a stratégiai kölcsönhatás modellezésén át az ellenőrizhető, felülvizsgálható döntési javaslatig.">
+
+<title>6&nbsp; Stratégiai helyzetkép és portfóliógondolkodás – Modellalapú döntéshozatal</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../fejezetek/07-kriteriumok.html" rel="next">
+<link href="../fejezetek/05-prioritasok.html" rel="prev">
+<link href="../assets/logo/pe-favicon.png" rel="icon" type="image/png">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-18038207a4bfd50187eff2b2f0526436.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-2f20d450b8e303f17f50077d50f84fd3.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Nincs találat",
+    "search-matching-documents-text": "találat",
+    "search-copy-link-title": "Keresési hivatkozás másolása",
+    "search-hide-matches-text": "További találatok elrejtése",
+    "search-more-match-text": "további találat ebben a fejezetben",
+    "search-more-matches-text": "további találat ebben a fejezetben",
+    "search-clear-button-title": "Törlés",
+    "search-text-placeholder": "Keresés a könyvben",
+    "search-detached-cancel-button-title": "Mégse",
+    "search-submit-button-title": "Keresés",
+    "search-label": "Keresés"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<meta property="og:title" content="6&nbsp; Stratégiai helyzetkép és portfóliógondolkodás – Modellalapú döntéshozatal">
+<meta property="og:description" content="Nyílt hozzáférésű tankönyv arról, hogyan válasszunk és használjunk modelleket egy döntési helyzetben: a probléma megfogalmazásától a többkritériumos értékelésen, a bizonytalanság, a dinamika és a stratégiai kölcsönhatás modellezésén át az ellenőrizhető, felülvizsgálható döntési javaslatig.">
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/kezikonyv/abrak/gen/terkep-06.svg">
+<meta property="og:site_name" content="Modellalapú döntéshozatal">
+</head>
+
+<body class="nav-sidebar docked nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/">
+    <span class="navbar-title">Modellalapú döntéshozatal</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Navigáció ki/be" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link active" href="../index.html" aria-current="page"> 
+<span class="menu-text">Tankönyv</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/"> 
+<span class="menu-text">Döntési műhely</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="https://complexsystemsintelligence.github.io/#textbooks"> 
+<span class="menu-text">Összes tankönyv</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+    <a href="https://github.com/ComplexSystemsIntelligence/modellalapu-donteshozas/tree/main/kezikonyv/" title="Forráskód" class="quarto-navigation-tool px-1" aria-label="Forráskód"><i class="bi bi-github"></i></a>
+    <div class="dropdown">
+      <a href="" title="Letöltés" id="quarto-navigation-tool-dropdown-0" class="quarto-navigation-tool dropdown-toggle px-1" data-bs-toggle="dropdown" aria-expanded="false" role="link" aria-label="Letöltés"><i class="bi bi-download"></i></a>
+      <ul class="dropdown-menu" aria-labelledby="quarto-navigation-tool-dropdown-0">
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="../modellalapu-donteshozas.pdf">
+              <i class="bi bi-file-pdf pe-1"></i>
+            Letöltés PDF
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="../modellalapu-donteshozas.epub">
+              <i class="bi bi-journal pe-1"></i>
+            Letöltés ePub
+            </a>
+          </li>
+      </ul>
+    </div>
+</div>
+            <div id="quarto-search" class="" title="Keresés"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Oldalsáv ki/be" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../fejezetek/05-prioritasok.html">II. rész – Személyes és stratégiai áttekintés</a></li><li class="breadcrumb-item"><a href="../fejezetek/06-strategia.html"><span class="chapter-number">6.</span>&nbsp; <span class="chapter-title">Stratégiai helyzetkép és portfóliógondolkodás</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Section">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/" class="sidebar-logo-link">
+      <img src="../assets/logo/pe-cimer-nevjel-fekvo-kek.svg" alt="Pannon Egyetem" class="sidebar-logo light-content py-0 d-lg-inline d-none">
+      <img src="../assets/logo/pe-cimer-nevjel-fekvo-kek.svg" alt="Pannon Egyetem" class="sidebar-logo dark-content py-0 d-lg-inline d-none">
+      </a>
+      </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Előszó</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">I. rész – A döntési helyzet megértése</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/01-modellek.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1.</span>&nbsp; <span class="chapter-title">Miért és hogyan gondolkodunk modellekkel?</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/02-problema.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2.</span>&nbsp; <span class="chapter-title">A döntési probléma megfogalmazása</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/03-itelet.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3.</span>&nbsp; <span class="chapter-title">Emberi ítélet, önismeret és döntési torzítások</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/04-alternativak.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4.</span>&nbsp; <span class="chapter-title">Alternatívák előállítása és kreatív problémamegoldás</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">II. rész – Személyes és stratégiai áttekintés</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/05-prioritasok.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5.</span>&nbsp; <span class="chapter-title">Személyes célok, figyelem és prioritások</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/06-strategia.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">6.</span>&nbsp; <span class="chapter-title">Stratégiai helyzetkép és portfóliógondolkodás</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">III. rész – Többkritériumos döntéstámogatás</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/07-kriteriumok.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7.</span>&nbsp; <span class="chapter-title">Kritériumok, mérési skálák és kizáró feltételek</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/08-ertekfuggvenyek.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8.</span>&nbsp; <span class="chapter-title">Értékfüggvények, súlyok és additív értékelés</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/09-ahp.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9.</span>&nbsp; <span class="chapter-title">AHP: páronkénti összehasonlítás</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/10-topsis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10.</span>&nbsp; <span class="chapter-title">TOPSIS és az ideális megoldás közelsége</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/11-outranking.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11.</span>&nbsp; <span class="chapter-title">Outranking: PROMETHEE és ELECTRE</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/12-csoport-robusztussag.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12.</span>&nbsp; <span class="chapter-title">Csoportos döntés, érzékenység és robusztusság</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/13-portfolio.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13.</span>&nbsp; <span class="chapter-title">Erőforrás-elosztás és többcélú optimalizálás</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">IV. rész – Bizonytalanság és információ</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/14-dontesi-fak.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14.</span>&nbsp; <span class="chapter-title">Döntési fák, valószínűség és hasznosság</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/15-bayes-informacio.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15.</span>&nbsp; <span class="chapter-title">Bayes-frissítés és az információ értéke</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/16-monte-carlo.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16.</span>&nbsp; <span class="chapter-title">Monte Carlo-szimuláció és bizonytalan következmények</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/17-mely-bizonytalansag.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17.</span>&nbsp; <span class="chapter-title">Mély bizonytalanság, ritka esemény és robusztus döntés</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">V. rész – Adatok, idő és összetett rendszerek</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/18-adatok-oksag.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18.</span>&nbsp; <span class="chapter-title">Adatok, előrejelzés, okság és modellvalidálás</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/19-idobeli-kovetkezmenyek.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19.</span>&nbsp; <span class="chapter-title">Időbeli következmények: készletek, növekedés és stabilitás</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/20-allapotvaltasok.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20.</span>&nbsp; <span class="chapter-title">Állapotváltások és szekvenciális döntések</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/21-diffuzio.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21.</span>&nbsp; <span class="chapter-title">Fordulópontok, diffúzió és útfüggőség</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/22-halozatok.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22.</span>&nbsp; <span class="chapter-title">Hálózatok, aggregáció és emergens következmények</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">VI. rész – Más szereplők, együttműködés és tanulás</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/23-strategiai-kolcsonhatas.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23.</span>&nbsp; <span class="chapter-title">Stratégiai kölcsönhatások</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/24-egyuttmukodes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24.</span>&nbsp; <span class="chapter-title">Együttműködés, közös erőforrás és mechanizmustervezés</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/25-tanulas.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25.</span>&nbsp; <span class="chapter-title">Tanulás, közös előrejelzés és többmodellű gondolkodás</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/26-csapat.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26.</span>&nbsp; <span class="chapter-title">Csapat, motiváció, konfliktus és vezetői döntés</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-7-label">VII. rész – MI-támogatás és integrált döntési gyakorlat</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/27-mi-tamogatas.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">27.</span>&nbsp; <span class="chapter-title">MI-támogatás a döntési folyamatban</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/28-integralt-muhely.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">28.</span>&nbsp; <span class="chapter-title">Integrált döntési műhely és saját projekt</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../irodalom.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Irodalom</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" aria-controls="quarto-sidebar-section-8" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-8-label">Függelékek</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-8" aria-labelledby="quarto-sidebar-section-8-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fuggelek/a-matematika.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A.</span>&nbsp; <span class="chapter-title">Matematikai alapok</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fuggelek/b-python.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B.</span>&nbsp; <span class="chapter-title">Rövid Python-útmutató</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fuggelek/c-eszkozok.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">C.</span>&nbsp; <span class="chapter-title">Digitális eszközök: alkalmazások, munkafüzetek és notebookok</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fuggelek/d-esetek.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">D.</span>&nbsp; <span class="chapter-title">A könyv esetei és adatai</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fuggelek/e-modelltar.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">E.</span>&nbsp; <span class="chapter-title">Modelltár</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fuggelek/f-fogalomtar.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">F.</span>&nbsp; <span class="chapter-title">Fogalomtár</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Ezen az oldalon</h2>
+   
+  <ul>
+  <li><a href="#sec-swot" id="toc-sec-swot" class="nav-link active" data-scroll-target="#sec-swot"><span class="header-section-number">6.1.</span> SWOT: a megállapítások bizonyítékai</a></li>
+  <li><a href="#sec-portfoliomatrixok" id="toc-sec-portfoliomatrixok" class="nav-link" data-scroll-target="#sec-portfoliomatrixok"><span class="header-section-number">6.2.</span> Portfóliómátrixok</a>
+  <ul class="collapse">
+  <li><a href="#sec-bcg" id="toc-sec-bcg" class="nav-link" data-scroll-target="#sec-bcg"><span class="header-section-number">6.2.1.</span> A BCG-mátrix és a tengelyek értelmezése</a></li>
+  <li><a href="#sec-projektportfolio" id="toc-sec-projektportfolio" class="nav-link" data-scroll-target="#sec-projektportfolio"><span class="header-section-number">6.2.2.</span> Projektportfólió: helyzet és erőforrás</a></li>
+  </ul></li>
+  <li><a href="#sec-pozicionalas" id="toc-sec-pozicionalas" class="nav-link" data-scroll-target="#sec-pozicionalas"><span class="header-section-number">6.3.</span> Pozicionálás: tengelyválasztás és piaci rés</a>
+  <ul class="collapse">
+  <li><a href="#sec-divatmodell" id="toc-sec-divatmodell" class="nav-link" data-scroll-target="#sec-divatmodell"><span class="header-section-number">6.3.1.</span> Pozicionálási térképek</a></li>
+  <li><a href="#sec-piaci-res" id="toc-sec-piaci-res" class="nav-link" data-scroll-target="#sec-piaci-res"><span class="header-section-number">6.3.2.</span> A piaci rés és az igazolandó kereslet</a></li>
+  </ul></li>
+  <li><a href="#sec-hype" id="toc-sec-hype" class="nav-link" data-scroll-target="#sec-hype"><span class="header-section-number">6.4.</span> Technológiai várakozás és tényleges elterjedés</a></li>
+  <li><a href="#sec-helyzetkeptol" id="toc-sec-helyzetkeptol" class="nav-link" data-scroll-target="#sec-helyzetkeptol"><span class="header-section-number">6.5.</span> A helyzetképtől a döntési alternatíváig</a></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/ComplexSystemsIntelligence/modellalapu-donteshozas/edit/main/kezikonyv/fejezetek/06-strategia.qmd" class="toc-action"><i class="bi bi-github"></i>Oldal szerkesztése</a></li><li><a href="https://github.com/ComplexSystemsIntelligence/modellalapu-donteshozas/issues/new" class="toc-action"><i class="bi empty"></i>Hiba vagy javaslat bejelentése</a></li><li><a href="https://github.com/ComplexSystemsIntelligence/modellalapu-donteshozas/blob/main/kezikonyv/fejezetek/06-strategia.qmd" class="toc-action"><i class="bi empty"></i>Forrás megtekintése</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../fejezetek/05-prioritasok.html">II. rész – Személyes és stratégiai áttekintés</a></li><li class="breadcrumb-item"><a href="../fejezetek/06-strategia.html"><span class="chapter-number">6.</span>&nbsp; <span class="chapter-title">Stratégiai helyzetkép és portfóliógondolkodás</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-strategia" class="quarto-section-identifier"><span class="chapter-number">6.</span>&nbsp; <span class="chapter-title">Stratégiai helyzetkép és portfóliógondolkodás</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><img src="../abrak/gen/terkep-06.svg" class="img-fluid" style="width:100.0%"></p>
+<div class="nyitokartya" id="kartya-F06"><div class="nk-cim">Minden jó ötlet belefér a keretbe?</div><div class="nk-tartalom">
+<p>Klára vezeti az intézet stratégiai műhelyét, ahol a lelkes csapat nyolc jó projektet jelöl meg zölddel. Este, a pénzügyi terv összeállításakor derül ki, hogy együtt a keret kétszeresébe kerülnének. Másnap reggel neki kell elmondania, hogy nem fér bele minden.</p>
+<p><strong>A lényeg:</strong> A projektek egyenkénti vonzereje mellett az együtt megvalósítható csomagot is értékelni kell.</p>
+<p><strong>Kérdés:</strong> Melyik projektkombinációt vizsgálnád meg először, és milyen korlátot ellenőriznél?</p>
+</div><div class="nk-lab"><span class="nk-statusz">Szemléltető, kitalált helyzet</span><a class="nk-gomb" href="../../gyakorlat/alkalmazasok/h06-portfolioterkep.html#D04" target="_blank" rel="noopener">Próbáld ki</a></div></div>
+<p>A szervezeti döntések egy része nem egyetlen lehetőség kiválasztása, hanem egy helyzetkép megfogalmazása és abból irányok kijelölése. A stratégiai elemzés eszközei, a SWOT, a portfóliómátrixok és a technológiai görbék, a menedzsment legszélesebb körben használt keretei közé tartoznak. Népszerűségük nem véletlen: egyszerűek, vizuálisak, és jó beszélgetést indítanak. Ugyanakkor könnyű velük többet állítani, mint amit az adatok megengednek. Ez a fejezet azt mutatja meg, hogyan lehet a stratégiai kereteket bizonyítékokkal alátámasztani, a tengelyeiket pontosan definiálni, és a helyzetképből konkrét, a következő fejezetekben értékelhető döntési alternatívákat előállítani.</p>
+<div class="doboz doboz-cel"><div class="doboz-cim">Tanulási eredmények</div><div class="doboz-tartalom">
+<p>A fejezet végére képes leszel</p>
+<ul>
+<li>bizonyítékot rendelni egy helyzetelemzés állításaihoz, és elkülöníteni a belső adottságot a külső körülménytől;</li>
+<li>helyesen definiálni és értelmezni egy portfóliómátrix tengelyeit, és megnevezni, mit nem árul el az ábra;</li>
+<li>egy projekt elhelyezkedését összevetni a tényleges erőforrásigényével;</li>
+<li>elkülöníteni a várakozást a bizonyított használhatóságtól egy új technológia megítélésekor;</li>
+<li>megvizsgálni egy piaci rés mögötti keresletet;</li>
+<li>egy stratégiai dilemmát konkrét, összevethető döntési alternatívákká alakítani.</li>
+</ul>
+</div></div>
+<p>A fejezet a SWOT-elemzéssel kezd, amely a stratégiai helyzetkép leggyakoribb kerete. Ezután a portfóliómátrixok következnek: a BCG-mátrix és a projektportfólió-mátrix, a CASE03 nyolc projektjével. A harmadik szakasz a pozicionálás kereteit (piaci rés, tengelyválasztás) tárgyalja, a negyedik a technológiai várakozások és a tényleges elterjedés különbségét. A fejezet azzal zárul, hogyan lesz a helyzetképből döntési alternatíva.</p>
+<section id="sec-swot" class="level2" data-number="6.1">
+<h2 data-number="6.1" class="anchored" data-anchor-id="sec-swot"><span class="header-section-number">6.1.</span> SWOT: a megállapítások bizonyítékai</h2>
+<div class="nyitokartya" id="kartya-D02"><div class="nk-cim">Mire alapozod az erősségeidet?</div><div class="nk-tartalom">
+<p>A stratégiai műhelyen húsz cetli kerül a falra: erősségek, gyengeségek, lehetőségek, veszélyek. Amikor valaki megkérdezi, melyik állítás mögött van adat, a lista a felére zsugorodik.</p>
+<p><strong>A lényeg:</strong> Egy helyzetelemzés akkor ad alapot a döntésre, ha az állításai bizonyítékokon nyugszanak, és belőlük konkrét alternatívák következnek.</p>
+<p><strong>Kérdés:</strong> Melyik erősségedet tudnád egy konkrét adattal alátámasztani?</p>
+</div><div class="nk-lab"><span class="nk-statusz">Szemléltető, kitalált helyzet</span><a class="nk-gomb" href="../../gyakorlat/alkalmazasok/h06-portfolioterkep.html#D02" target="_blank" rel="noopener">Próbáld ki</a></div></div>
+<p>A <strong>SWOT</strong> (<em>strengths, weaknesses, opportunities, threats</em>) a belső erősségeket és gyengeségeket, valamint a külső lehetőségeket és veszélyeket rendezi négy mezőbe. Puyt, Lie és Wilderom levéltári kutatása szerint a módszer elődje a Stanford Research Institute-ban, Robert F. Stewart vezetésével kidolgozott SOFT-megközelítés volt, amelyben a vezetők a saját egységük tervezési kérdéseit bizonyítékokkal alátámasztva sorolták be, és az érintettek igényeit is figyelembe vették <span class="citation" data-cites="puyt2023">(<a href="../irodalom.html#ref-puyt2023" role="doc-biblioref">Puyt és mtsai. 2023</a>)</span>. Az eredeti eljárás tehát részvételi és bizonyítékalapú volt; a mai gyakorlatban ebből gyakran csak a négy mező maradt meg.</p>
+<p>Helms és Nixon szakirodalmi áttekintése szerint a SWOT legfőbb gyengeségei a túlzott általánosság, a súlyozás és a rangsorolás hiánya, valamint az, hogy a megállapításokból ritkán következnek konkrét lépések <span class="citation" data-cites="helms2010">(<a href="../irodalom.html#ref-helms2010" role="doc-biblioref">Helms és Nixon 2010</a>)</span>. Ezeket három egyszerű szabállyal lehet kezelni:</p>
+<ol type="1">
+<li><strong>Minden állításhoz bizonyíték tartozik</strong> (adat, dokumentum, megfigyelés), forrással és dátummal; ami nem támasztható alá, az hipotézis, és annak jelöljük (<a href="#fig-swot" class="quarto-xref"><span>6.1</span></a>. ábra).</li>
+<li><strong>A belső és a külső szétválasztása</strong>: a belső adottságokat a szervezet befolyásolhatja, a külső körülményeket nem, csak reagálhat rájuk. A „jó a földrajzi helyzetünk” belső adottság; a „a régióban nő az MI-képzés iránti kereslet” külső körülmény.</li>
+<li><strong>A mezők párosítása alternatívákká</strong>: az erősség és a lehetőség párosítása támadó, a gyengeség és a veszély párosítása védekező stratégiát sugall. Ebből lesznek a döntési alternatívák.</li>
+</ol>
+<div id="fig-swot" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-swot-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/f06-swot.svg" class="img-fluid figure-img" style="width:96.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-swot-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<span class="abraszam">6.1. ábra.</span> SWOT-elemzés bizonyítékokkal és a belőle levezetett stratégiai alternatívával. Az erősség és a lehetőség párosítása egy konkrét, értékelhető javaslatot ad.
+</figcaption>
+</figure>
+</div>
+<div class="doboz doboz-demo"><div class="doboz-cim">Próbáld ki: helyzetállítások besorolása</div><div class="doboz-tartalom">
+<p>Sorold be a megadott helyzetállításokat a négy mezőbe, és adj meg mindegyikhez bizonyítékot. Az alkalmazás jelzi a bizonyíték nélküli állításokat, és a párosításokból javaslatot tesz egy-egy stratégiai alternatívára.</p>
+</div><iframe class="beagyazott-demo" src="../../gyakorlat/alkalmazasok/h06-portfolioterkep.html#D02" title="Próbáld ki: helyzetállítások besorolása" loading="lazy" style="width:100%;height:900px;border:1px solid #d8dee6;border-radius:4px;background:#fff"></iframe><p class="demo-lab"><a href="../../gyakorlat/alkalmazasok/h06-portfolioterkep.html#D02" target="_blank" rel="noopener">Megnyitás külön lapon</a></p></div>
+</section>
+<section id="sec-portfoliomatrixok" class="level2" data-number="6.2">
+<h2 data-number="6.2" class="anchored" data-anchor-id="sec-portfoliomatrixok"><span class="header-section-number">6.2.</span> Portfóliómátrixok</h2>
+<section id="sec-bcg" class="level3" data-number="6.2.1">
+<h3 data-number="6.2.1" class="anchored" data-anchor-id="sec-bcg"><span class="header-section-number">6.2.1.</span> A BCG-mátrix és a tengelyek értelmezése</h3>
+<div class="nyitokartya" id="kartya-D03"><div class="nk-cim">Fejőstehén vagy döglött kutya?</div><div class="nk-tartalom">
+<p>Egy cég négy üzletágát egy színes ábrán helyezik el. Az egyik „döglött kutya” címkét kap, és felmerül, hogy meg kellene szüntetni. Valaki megkérdezi: mit mértek a két tengelyen pontosan?</p>
+<p><strong>A lényeg:</strong> A portfóliómátrix ajánlása csak akkor érvényes, ha a tengelyek az eredeti definíciót követik, és az ábra mögötti feltevések teljesülnek.</p>
+<p><strong>Kérdés:</strong> Milyen adat kellene ahhoz, hogy egy üzletágat valóban „fejőstehénnek” nevezz?</p>
+</div><div class="nk-lab"><span class="nk-statusz">Szemléltető, kitalált helyzet</span><a class="nk-gomb" href="../../gyakorlat/alkalmazasok/h06-portfolioterkep.html#D03" target="_blank" rel="noopener">Próbáld ki</a></div></div>
+<p>A <strong>BCG-mátrixot</strong> a Boston Consulting Group alapítója, Bruce Henderson mutatta be az 1970-es évek elején <span class="citation" data-cites="henderson1970">(<a href="../irodalom.html#ref-henderson1970" role="doc-biblioref">Henderson 1970</a>)</span>. A két tengely pontosan definiált (<a href="#fig-bcg" class="quarto-xref"><span>6.2</span></a>. ábra): a vízszintes a <strong>relatív piaci részesedés</strong> (a saját részesedés és a legnagyobb versenytárs részesedésének aránya, jellemzően logaritmikus skálán), a függőleges a <strong>piac éves növekedési üteme</strong>. A tengelyek választása egy közgazdasági feltevésen alapul: a nagy relatív részesedés a tapasztalati görbén keresztül költségelőnyt és erős pénztermelő képességet jelez, a gyorsan növekvő piac pedig sok befektetést igényel. A négy mező elnevezése („sztár”, „kérdőjel”, „fejőstehén”, „döglött kutya”) ezekből a feltevésekből következik.</p>
+<div id="fig-bcg" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-bcg-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/f06-bcg.svg" class="img-fluid figure-img" style="width:78.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-bcg-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<span class="abraszam">6.2. ábra.</span> A BCG-mátrix a pontosan definiált tengelyekkel. A relatív piaci részesedés logaritmikus skálán, az 1-es érték a legnagyobb versenytárssal azonos részesedést jelenti. Szemléltető üzletágak (B1–B4).
+</figcaption>
+</figure>
+</div>
+<p>A mátrix ezért csak akkor érvényes, ha a feltevései teljesülnek. Ahol a költségek nem csökkennek számottevően a volumennel, vagy ahol a piaci részesedés nem jár együtt a jövedelmezőséggel, ott a mezők elnevezése félrevezető lehet. Hambrick, MacMillan és Day a PIMS-adatbázis üzletágain azt találták, hogy a négy csoport valóban eltérő jellemzőket mutat, de a mátrixból levont egyszerű stratégiai előírások nem minden helyzetben teljesülnek <span class="citation" data-cites="hambrick1982">(<a href="../irodalom.html#ref-hambrick1982" role="doc-biblioref">Hambrick és mtsai. 1982</a>)</span>. Egy „döglött kutya” üzletág lehet nyereséges, stratégiailag fontos, vagy más üzletágak működésének feltétele.</p>
+<div class="doboz doboz-hiba"><div class="doboz-cim">A tengelyek tetszőleges cseréje</div><div class="doboz-tartalom">
+<p>Gyakori, hogy a BCG-mátrix tengelyeit más szempontokra cserélik (például „vonzerő” és „képesség”), de a mezők elnevezését és ajánlásait megtartják. Ilyenkor a négy mező értelmezése elveszíti az alapját, mert a „fejőstehén” elnevezés a relatív részesedés és a lassú piac közgazdasági következményeiből ered. Más tengelyekhez más értelmezés tartozik, és azt külön meg kell indokolni.</p>
+</div></div>
+<div class="doboz doboz-demo"><div class="doboz-cim">Próbáld ki: BCG-besorolás</div><div class="doboz-tartalom">
+<p>Változtasd egy üzletág relatív piaci részesedését és a piac növekedését. Figyeld meg, hogyan változik a besorolás, és milyen feltételes stratégiai kérdést javasol az alkalmazás. A tengelycsere gombbal azt is megnézheted, mi történik, ha a tengelyeket más szempontokra cseréljük.</p>
+</div><iframe class="beagyazott-demo" src="../../gyakorlat/alkalmazasok/h06-portfolioterkep.html#D03" title="Próbáld ki: BCG-besorolás" loading="lazy" style="width:100%;height:840px;border:1px solid #d8dee6;border-radius:4px;background:#fff"></iframe><p class="demo-lab"><a href="../../gyakorlat/alkalmazasok/h06-portfolioterkep.html#D03" target="_blank" rel="noopener">Megnyitás külön lapon</a></p></div>
+</section>
+<section id="sec-projektportfolio" class="level3" data-number="6.2.2">
+<h3 data-number="6.2.2" class="anchored" data-anchor-id="sec-projektportfolio"><span class="header-section-number">6.2.2.</span> Projektportfólió: helyzet és erőforrás</h3>
+<div class="nyitokartya" id="kartya-D04"><div class="nk-cim">Jó helyen áll, de belefér-e?</div><div class="nk-tartalom">
+<p>A projektportfólió-ábrán egy projekt a kedvező sarokban áll: nagy hatás, jó megvalósíthatóság. Csak az nem látszik az ábrán, hogy a teljes éves fejlesztési kapacitás harmadát igényelné.</p>
+<p><strong>A lényeg:</strong> Egy portfólióábra a projektek helyzetét mutatja meg, a finanszírozhatóságukat nem.</p>
+<p><strong>Kérdés:</strong> Melyik projektet vizsgálnád meg újra, ha a költséget is látnád?</p>
+</div><div class="nk-lab"><span class="nk-statusz">Szemléltető, kitalált helyzet</span><a class="nk-gomb" href="../../gyakorlat/alkalmazasok/h06-portfolioterkep.html#D04" target="_blank" rel="noopener">Próbáld ki</a></div></div>
+<p>A <strong>projektportfólió-mátrix</strong> két tengelyen, jellemzően a várható hatás és a megvalósíthatóság mentén helyezi el a projekteket <span class="citation" data-cites="krogerus2011">(<a href="../irodalom.html#ref-krogerus2011" role="doc-biblioref">Krogerus és Tschäppeler 2011</a>)</span>. A buborék mérete egy harmadik dimenziót, például a költséget jelölheti. Az ábra jól mutatja, mely projektek vonzóak egyenként, de két fontos dolgot elrejt: a <strong>közös erőforráskorlátot</strong> és a projektek közötti <strong>függőségeket</strong>.</p>
+<div class="doboz doboz-eset3"><div class="doboz-cim">CASE03 – Nyolc fejlesztési projekt</div><div class="doboz-tartalom">
+<p>Egy szervezet nyolc fejlesztési projektből (P1–P8) választ. Mindegyikhez ismert a költség (1–5 egység), a munkaóra-igény, a várható eredményérték és a fenntarthatósági hozzájárulás. A költségkeret 12, a munkaóra-keret 15 egység. P4 csak P2-vel együtt valósítható meg, P1 és P7 pedig kizárja egymást. A nyolc projekt együtt 24 egységbe kerülne, a keret kétszeresébe. Az adatok szintetikusak.</p>
+</div></div>
+<div id="fig-buborek" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-buborek-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/f06-buborek.svg" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-buborek-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<span class="abraszam">6.3. ábra.</span> A CASE03 projektjei a megvalósíthatóság és a várható eredményérték terében; a buborék mérete a költség. Az ábra a projektek egyenkénti vonzerejét mutatja, a keret és a függőségek nem látszanak rajta.
+</figcaption>
+</figure>
+</div>
+<p>A <a href="#fig-buborek" class="quarto-xref"><span>6.3</span></a>. ábrán a legnagyobb eredményt a P4 ígéri, de egymaga a keret 42%-át igényli, és csak P2-vel együtt valósítható meg; a kettő együtt a keret háromnegyede. A kedvező területen álló projektek egyenként vonzóak, de hogy melyik <em>csomag</em> fér bele a keretbe, és melyik adja a legtöbb eredményt, azt az ábráról nem lehet leolvasni. Ez optimalizálási kérdés, amelyet a <a href="13-portfolio.html" class="quarto-xref"><span>13</span></a>. fejezetben teljes felsorolással oldunk meg. Ott kiderül, hogy a legjobb csomag (P2 + P3 + P4 + P5) éppen kimeríti mindkét keretet, és egyik eleme, a P5, az ábrán a legkevésbé feltűnő projekt.</p>
+<div class="doboz doboz-demo"><div class="doboz-cim">Próbáld ki: portfóliótérkép és keret</div><div class="doboz-tartalom">
+<p>Mozgasd a projekteket a két tengelyen, és jelöld ki azokat, amelyeket megvalósítanál. Az alkalmazás összeadja a kijelölt projektek költségét és munkaóráját, és jelzi, ha a csomag túllépi a keretet vagy sért egy függőséget.</p>
+</div><iframe class="beagyazott-demo" src="../../gyakorlat/alkalmazasok/h06-portfolioterkep.html#D04" title="Próbáld ki: portfóliótérkép és keret" loading="lazy" style="width:100%;height:900px;border:1px solid #d8dee6;border-radius:4px;background:#fff"></iframe><p class="demo-lab"><a href="../../gyakorlat/alkalmazasok/h06-portfolioterkep.html#D04" target="_blank" rel="noopener">Megnyitás külön lapon</a></p></div>
+</section>
+</section>
+<section id="sec-pozicionalas" class="level2" data-number="6.3">
+<h2 data-number="6.3" class="anchored" data-anchor-id="sec-pozicionalas"><span class="header-section-number">6.3.</span> Pozicionálás: tengelyválasztás és piaci rés</h2>
+<section id="sec-divatmodell" class="level3" data-number="6.3.1">
+<h3 data-number="6.3.1" class="anchored" data-anchor-id="sec-divatmodell"><span class="header-section-number">6.3.1.</span> Pozicionálási térképek</h3>
+<div class="nyitokartya" id="kartya-D19"><div class="nk-cim">Ugyanazok a márkák, másik térkép</div><div class="nk-tartalom">
+<p>Egy marketingcsapat hat márkát helyez el az „ár” és a „minőség” tengelyén: két tömb rajzolódik ki. Ha a tengelyeket „klasszikus–divatos” és „egyéni–tömeges” párosra cserélik, egészen más csoportok jönnek létre.</p>
+<p><strong>A lényeg:</strong> A pozicionálási térkép mintázatát a tengelyek választása határozza meg; a kép nem a piac tulajdonsága, hanem egy nézőpont.</p>
+<p><strong>Kérdés:</strong> Melyik két tengelyt választanád, hogy a saját termékedet a legjobban elkülönítsd?</p>
+</div><div class="nk-lab"><span class="nk-statusz">Szemléltető, kitalált helyzet</span><a class="nk-gomb" href="../../gyakorlat/alkalmazasok/h06-portfolioterkep.html#D19" target="_blank" rel="noopener">Próbáld ki</a></div></div>
+<p>A <em>The Decision Book</em> több pozicionálási keretet is bemutat, köztük a divatmodellt, amely a trendek időbeli megjelenését és a megjelenés jellegét vetíti két tengelyre <span class="citation" data-cites="krogerus2011">(<a href="../irodalom.html#ref-krogerus2011" role="doc-biblioref">Krogerus és Tschäppeler 2011</a>)</span>. Az ilyen térképek szemléltető eszközök: a tengelyek szubjektív szempontok, és a pontok elhelyezése legtöbbször értelmezés, nem mérés. Hasznuk abban rejlik, hogy egy vitát indítanak arról, mi különbözteti meg a szereplőket. A legfontosabb tanulságuk módszertani: ugyanazok a szereplők más tengelyeken más csoportokat alkotnak, ezért egy térképből levont következtetés mindig a tengelyválasztástól függ. Ugyanez a tanulság a többkritériumos értékelésre is érvényes: a kritériumok kiválasztása már befolyásolja az eredményt (<a href="07-kriteriumok.html" class="quarto-xref"><span>7</span></a>. fejezet).</p>
+<div class="doboz doboz-demo"><div class="doboz-cim">Próbáld ki: tengelycsere a pozicionálásban</div><div class="doboz-tartalom">
+<p>Hat szintetikus márka több tulajdonsággal rendelkezik. Válassz ki két tengelyt, és figyeld meg, hogyan rendeződnek a márkák. Válts tengelypárt, és nézd meg, mely csoportosítás marad stabil, és melyik tűnik el.</p>
+</div><iframe class="beagyazott-demo" src="../../gyakorlat/alkalmazasok/h06-portfolioterkep.html#D19" title="Próbáld ki: tengelycsere a pozicionálásban" loading="lazy" style="width:100%;height:820px;border:1px solid #d8dee6;border-radius:4px;background:#fff"></iframe><p class="demo-lab"><a href="../../gyakorlat/alkalmazasok/h06-portfolioterkep.html#D19" target="_blank" rel="noopener">Megnyitás külön lapon</a></p></div>
+</section>
+<section id="sec-piaci-res" class="level3" data-number="6.3.2">
+<h3 data-number="6.3.2" class="anchored" data-anchor-id="sec-piaci-res"><span class="header-section-number">6.3.2.</span> A piaci rés és az igazolandó kereslet</h3>
+<div class="nyitokartya" id="kartya-D46"><div class="nk-cim">Üres a hely, vagy nincs rá igény?</div><div class="nk-tartalom">
+<p>A pozicionálási térképen egy sarok üresen áll: senki sem kínál olcsó, mentorált, esti képzést. A csapat lelkes, amíg valaki fel nem veti, hogy a sarok talán azért üres, mert senki sem keres ilyet.</p>
+<p><strong>A lényeg:</strong> Egy üres pozíció csak akkor lehetőség, ha igazolható kereslet áll mögötte.</p>
+<p><strong>Kérdés:</strong> Milyen egyszerű próbával ellenőriznéd, hogy valaki valóban fizetne-e érte?</p>
+</div><div class="nk-lab"><span class="nk-statusz">Szemléltető, kitalált helyzet</span><a class="nk-gomb" href="../../gyakorlat/alkalmazasok/h06-portfolioterkep.html#D46" target="_blank" rel="noopener">Próbáld ki</a></div></div>
+<p>A <strong>piaci rés</strong> modellje szerint egy versenytérkép üres területei új lehetőségeket jelezhetnek <span class="citation" data-cites="krogerus2011">(<a href="../irodalom.html#ref-krogerus2011" role="doc-biblioref">Krogerus és Tschäppeler 2011</a>)</span>. A gondolat vonzó, de egy erős feltevésen nyugszik: hogy az üres területen van kereslet, amelyet eddig senki sem elégített ki. Egy terület azonban több okból is üres lehet: mert senki sem gondolt rá (valódi rés), mert valaki megpróbálta és megbukott, vagy mert a kombináció önellentmondásos (például „prémium és a legolcsóbb”). A döntési következmény egyértelmű: a piaci rés felfedezése <em>hipotézis</em>, amelyet kis próbával, például egy próbaregisztrációval vagy egy pilottal érdemes igazolni, mielőtt nagy befektetés követné. A <a href="15-bayes-informacio.html" class="quarto-xref"><span>15</span></a>. fejezet megmutatja, mennyit ér egy ilyen próba.</p>
+<div class="doboz doboz-demo"><div class="doboz-cim">Próbáld ki: üres tér és igazolt kereslet</div><div class="doboz-tartalom">
+<p>Helyezz el szintetikus versenytársakat egy térképen, és add meg a különböző területekre becsült keresletet. Az alkalmazás megkülönbözteti az üres, igazolt keresletű és az üres, igazolatlan területeket.</p>
+</div><iframe class="beagyazott-demo" src="../../gyakorlat/alkalmazasok/h06-portfolioterkep.html#D46" title="Próbáld ki: üres tér és igazolt kereslet" loading="lazy" style="width:100%;height:820px;border:1px solid #d8dee6;border-radius:4px;background:#fff"></iframe><p class="demo-lab"><a href="../../gyakorlat/alkalmazasok/h06-portfolioterkep.html#D46" target="_blank" rel="noopener">Megnyitás külön lapon</a></p></div>
+</section>
+</section>
+<section id="sec-hype" class="level2" data-number="6.4">
+<h2 data-number="6.4" class="anchored" data-anchor-id="sec-hype"><span class="header-section-number">6.4.</span> Technológiai várakozás és tényleges elterjedés</h2>
+<div class="nyitokartya" id="kartya-D26"><div class="nk-cim">Most kell beszállni, vagy várni?</div><div class="nk-tartalom">
+<p>Egy új technológiáról minden konferencián beszélnek, és a versenytársak sajtóközleményekben jelentik be a bevezetését. Egy év múlva a lelkesedés lecseng, a valódi alkalmazások pedig csak lassan szaporodnak.</p>
+<p><strong>A lényeg:</strong> A figyelem és a várakozás görbéje nem azonos a bizonyított, tényleges használat görbéjével.</p>
+<p><strong>Kérdés:</strong> Milyen jelből ismernéd fel, hogy egy technológia túljutott a felfokozott várakozásokon?</p>
+</div><div class="nk-lab"><span class="nk-statusz">Szemléltető, kitalált helyzet</span><a class="nk-gomb" href="../../gyakorlat/alkalmazasok/h21-terjedes.html#D26" target="_blank" rel="noopener">Próbáld ki</a></div></div>
+<p>A <strong>hype-görbe</strong> (<em>hype cycle</em>) a Gartner elemzőcég modellje, amely egy új technológia körüli várakozások jellegzetes pályáját írja le: a felfokozott várakozások csúcsát a kiábrándulás völgye, majd fokozatos javulás és egy termelékenységi fennsík követi <span class="citation" data-cites="fenn2008">(<a href="../irodalom.html#ref-fenn2008" role="doc-biblioref">Fenn és Raskino 2008</a>)</span>. A modell az üzleti gyakorlatban széles körben ismert. Dedehayir és Steinert szakirodalmi áttekintése szerint azonban az empirikus vizsgálatok vegyes képet mutatnak: a görbe alakja technológiánként eltér, és sok technológia nem követi a jellegzetes mintázatot <span class="citation" data-cites="dedehayir2016">(<a href="../irodalom.html#ref-dedehayir2016" role="doc-biblioref">Dedehayir és Steinert 2016</a>)</span>.</p>
+<p>A döntéshozó számára a legfontosabb a két görbe szétválasztása (<a href="#fig-hype" class="quarto-xref"><span>6.4</span></a>. ábra): a <em>várakozás és figyelem</em> görbéje (hírek, befektetések, konferencia-előadások) gyakran megelőzi és meghaladja a <em>bizonyított, tényleges használat</em> görbéjét. Egy bevezetési döntés a második görbére kell, hogy épüljön. A hype-görbe ezért <em>nem időpont-előrejelzés</em>: nem mondja meg, mikor ér egy technológia a fennsíkra, és azt sem, hogy egyáltalán eléri-e. A tényleges elterjedés mechanizmusait, a diffúziót és a küszöbhatásokat a <a href="21-diffuzio.html" class="quarto-xref"><span>21</span></a>. fejezet tárgyalja.</p>
+<div id="fig-hype" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-hype-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/f06-hype.svg" class="img-fluid figure-img" style="width:90.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-hype-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<span class="abraszam">6.4. ábra.</span> A várakozás és a bizonyított használat két görbéje szemléltető alakkal. A bevezetési döntéshez a tényleges használatot jelző adatok kellenek, nem a figyelem csúcsa.
+</figcaption>
+</figure>
+</div>
+<div class="doboz doboz-demo"><div class="doboz-cim">Próbáld ki: várakozás és tényleges használat</div><div class="doboz-tartalom">
+<p>Válassz egy várakozási narratívát, és tedd mellé a tényleges használatot jelző görbét. Az alkalmazás megmutatja, milyen adatok különböztetik meg a kettőt, és mikor félrevezető a figyelem alapján dönteni.</p>
+</div><iframe class="beagyazott-demo" src="../../gyakorlat/alkalmazasok/h21-terjedes.html#D26" title="Próbáld ki: várakozás és tényleges használat" loading="lazy" style="width:100%;height:840px;border:1px solid #d8dee6;border-radius:4px;background:#fff"></iframe><p class="demo-lab"><a href="../../gyakorlat/alkalmazasok/h21-terjedes.html#D26" target="_blank" rel="noopener">Megnyitás külön lapon</a></p></div>
+</section>
+<section id="sec-helyzetkeptol" class="level2" data-number="6.5">
+<h2 data-number="6.5" class="anchored" data-anchor-id="sec-helyzetkeptol"><span class="header-section-number">6.5.</span> A helyzetképtől a döntési alternatíváig</h2>
+<p>A stratégiai keretek a döntési folyamat elején állnak: helyzetképet adnak, és ebből alternatívákat lehet levezetni. Egy jól használt stratégiai elemzés kimenete ezért nem egy színes ábra, hanem <strong>két-három konkrét, összevethető alternatíva</strong>, mindegyik a saját feltevéseivel. A SWOT párosításaiból, a portfólióábra vonzó projektjeiből és a piaci résekből jelöltek lesznek, amelyeket a következő fejezetek többkritériumos módszereivel lehet értékelni, és amelyek csomagjait a <a href="13-portfolio.html" class="quarto-xref"><span>13</span></a>. fejezetben optimalizáljuk.</p>
+<p>Az átmenetnél két dologra kell figyelni. Az ábrákból levont állítások korlátait le kell írni: mit mutat az ábra, és mit nem. A tengelyek mérési szabályát és a mérés időpontját is rögzíteni kell, mert egy portfóliótérkép egy év múlva már mást mutathat. A <a href="22-halozatok.html#sec-hosszu-farok" class="quarto-xref"><span>22.3.1</span></a>. szakaszban a hosszú farok modelljénél látni fogjuk, hogy a sok kis hozzájárulás együtt is jelentős lehet, ezért a portfólió kis tételeit sem szabad automatikusan elhanyagolni.</p>
+<div class="doboz doboz-kitekintes"><div class="doboz-cim">Átviteli példa: új képzés bevezetése (CASE07)</div><div class="doboz-tartalom">
+<p>Az egyetem SWOT-elemzéséből a vállalati, projektalapú képzés alternatívája következik (<a href="#fig-swot" class="quarto-xref"><span>6.1</span></a>. ábra). A keresletről két feltevés van: egy optimista (a 38 vállalati megkeresésből 15 szerződés lesz) és egy visszafogott (5 szerződés). A két forgatókönyv két külön alternatívát indokol: egy teljes programindítást és egy kisebb, pilotként induló változatot. A kettő között a <a href="14-dontesi-fak.html" class="quarto-xref"><span>14</span></a>. és a <a href="15-bayes-informacio.html" class="quarto-xref"><span>15</span></a>. fejezet eszközeivel lehet választani, figyelembe véve, mennyit ér a pilot által szerzett információ.</p>
+</div></div>
+<div class="doboz doboz-osszefoglalo"><div class="doboz-cim">Összefoglalás</div><div class="doboz-tartalom">
+<ul>
+<li>A SWOT akkor ad döntési alapot, ha minden állítása bizonyítékon nyugszik, a belső adottságot elválasztja a külső körülménytől, és a mezők párosításából alternatívákat vezet le.</li>
+<li>A BCG-mátrix tengelyei pontosan definiáltak (relatív piaci részesedés, piaci növekedés); a mezők elnevezése ezekből a közgazdasági feltevésekből következik, ezért a tengelyek tetszőleges cseréje érvényteleníti az értelmezést.</li>
+<li>A projektportfólió-ábra a projektek egyenkénti vonzerejét mutatja; a közös erőforráskorlát és a függőségek miatt a csomag kiválasztása külön feladat.</li>
+<li>A pozicionálási térkép mintázata a tengelyválasztástól függ; a piaci rés hipotézis, amelyet a kereslet igazolásával kell ellenőrizni.</li>
+<li>A hype-görbe a várakozások pályáját írja le, nem időpont-előrejelzés; a bevezetési döntéshez a tényleges használat adataira kell támaszkodni.</li>
+<li>A stratégiai elemzés kimenete két-három konkrét, összevethető alternatíva, a feltevéseivel és az ábrákból levont állítások korlátaival együtt.</li>
+</ul>
+</div></div>
+<div class="doboz doboz-onell"><div class="doboz-cim">Önellenőrzés</div><div class="doboz-tartalom">
+<ol type="1">
+<li>Miért fontos a SWOT-elemzésben a belső adottság és a külső körülmény szétválasztása?</li>
+<li>Mit mér pontosan a BCG-mátrix vízszintes tengelye, és miért logaritmikus a skála?</li>
+<li>A CASE03-ban a P2 és a P4 együtt hány egység költséget és munkaórát igényel? Mennyi marad a keretből a többi projektre?</li>
+<li>Egy szolgáltatás a pozicionálási térkép üres sarkában állna. Sorolj fel két okot, amiért a sarok üres lehet, és egy próbát a kereslet igazolására!</li>
+<li>Egy kolléga szerint a hype-görbe alapján egy technológia két év múlva eléri a fennsíkot, ezért most kell beszállni. Mit vetnél ellen?</li>
+</ol>
+<details class="megoldas"><summary>Megoldás</summary>
+<ol type="1">
+<li>Mert a belső adottságokat a szervezet befolyásolhatja, a külső körülményekre csak reagálhat; a kettő más típusú intézkedést kíván, és a párosításukból adódnak a stratégiai alternatívák.</li>
+<li>A saját piaci részesedés és a legnagyobb versenytárs részesedésének arányát. A logaritmikus skála azért indokolt, mert az arány több nagyságrendet ölelhet fel, és a 0,5 és a 2 ugyanolyan távolságra van az 1-től.</li>
+<li>Költség <span class="math inline">\(4 + 5 = 9\)</span>, munkaóra <span class="math inline">\(4 + 6 = 10\)</span>; a keretből 3 költség- és 5 munkaóra-egység marad a többi projektre.</li>
+<li>Például: senki sem keres ilyen szolgáltatást; vagy valaki már megpróbálta, és nem volt jövedelmező; vagy a kombináció önellentmondásos. Próba: egy rövid, valós ajánlattal meghirdetett próbaregisztráció vagy egy kis pilotcsoport.</li>
+<li>A hype-görbe nem időpont-előrejelzés; sok technológia nem követi a jellegzetes mintázatot, és az empirikus alátámasztás vegyes. A beszállás időzítését a tényleges használat adataira, a saját alkalmazási esetünk igazolására és a várakozás értékére kell alapozni.</li>
+</ol>
+</details>
+</div></div>
+<div class="doboz doboz-forras"><div class="doboz-cim">Továbbolvasás</div><div class="doboz-tartalom">
+<ul>
+<li>Puyt, R. W., Lie, F. B., Wilderom, C. P. M. (2023): The origins of SWOT analysis – a módszer eredete és részvételi, bizonyítékalapú változata <span class="citation" data-cites="puyt2023">(<a href="../irodalom.html#ref-puyt2023" role="doc-biblioref">Puyt és mtsai. 2023</a>)</span>.</li>
+<li>Helms, M. M., Nixon, J. (2010) – a SWOT-kutatások áttekintése és a módszer korlátai <span class="citation" data-cites="helms2010">(<a href="../irodalom.html#ref-helms2010" role="doc-biblioref">Helms és Nixon 2010</a>)</span>.</li>
+<li>Hambrick, D. C., MacMillan, I. C., Day, D. L. (1982) – a BCG-mátrix empirikus vizsgálata <span class="citation" data-cites="hambrick1982">(<a href="../irodalom.html#ref-hambrick1982" role="doc-biblioref">Hambrick és mtsai. 1982</a>)</span>.</li>
+<li>Dedehayir, O., Steinert, M. (2016) – a hype-görbe modelljének áttekintése <span class="citation" data-cites="dedehayir2016">(<a href="../irodalom.html#ref-dedehayir2016" role="doc-biblioref">Dedehayir és Steinert 2016</a>)</span>.</li>
+</ul>
+</div></div>
+<div class="doboz doboz-labor"><div class="doboz-cim">Gyakorlat</div><div class="doboz-tartalom">
+<p>A Döntési műhely 6. műhelyében a portfóliótérkép-alkalmazással (H06) a SWOT-besorolást, a BCG- és a projektportfólió-mátrixot, a pozicionálási tengelycserét és a piaci rés vizsgálatát próbálhatod ki. Az E06 munkafüzet a projektportfólió adatait és a tengelyek mérési szabályát rögzíti, és összeadja a kiválasztott csomag erőforrásigényét.</p>
+</div></div>
+
+
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-dedehayir2016" class="csl-entry" role="listitem">
+Dedehayir, Ozgur, és Martin Steinert. 2016. <span>„The Hype Cycle Model: A Review and Future Directions”</span>. <em>Technological Forecasting and Social Change</em> 108: 28–41. <a href="https://doi.org/10.1016/j.techfore.2016.04.005">https://doi.org/10.1016/j.techfore.2016.04.005</a>.
+</div>
+<div id="ref-fenn2008" class="csl-entry" role="listitem">
+Fenn, Jackie, és Mark Raskino. 2008. <em>Mastering the Hype Cycle: How to Choose the Right Innovation at the Right Time</em>. Harvard Business Press.
+</div>
+<div id="ref-hambrick1982" class="csl-entry" role="listitem">
+Hambrick, Donald C., Ian C. MacMillan, és Diana L. Day. 1982. <span>„Strategic Attributes and Performance in the BCG Matrix – A PIMS-Based Analysis of Industrial Product Businesses”</span>. <em>Academy of Management Journal</em> 25 (3): 510–31. <a href="https://doi.org/10.2307/256077">https://doi.org/10.2307/256077</a>.
+</div>
+<div id="ref-helms2010" class="csl-entry" role="listitem">
+Helms, Marilyn M., és Judy Nixon. 2010. <span>„Exploring SWOT Analysis – Where Are We Now? A Review of Academic Research from the Last Decade”</span>. <em>Journal of Strategy and Management</em> 3 (3): 215–51. <a href="https://doi.org/10.1108/17554251011064837">https://doi.org/10.1108/17554251011064837</a>.
+</div>
+<div id="ref-henderson1970" class="csl-entry" role="listitem">
+Henderson, Bruce D. 1970. <em>The Product Portfolio</em>. BCG Perspectives, Boston Consulting Group.
+</div>
+<div id="ref-krogerus2011" class="csl-entry" role="listitem">
+Krogerus, Mikael, és Roman Tschäppeler. 2011. <em>The Decision Book: Fifty Models for Strategic Thinking</em>. Fordította Jenny Piening. Profile Books.
+</div>
+<div id="ref-puyt2023" class="csl-entry" role="listitem">
+Puyt, Richard W., Finn Birger Lie, és Celeste P. M. Wilderom. 2023. <span>„The Origins of SWOT Analysis”</span>. <em>Long Range Planning</em> 56 (3): 102304. <a href="https://doi.org/10.1016/j.lrp.2023.102304">https://doi.org/10.1016/j.lrp.2023.102304</a>.
+</div>
+</div>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Kimásolva!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Kimásolva!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/complexsystemsintelligence\.github\.io\/modellalapu-donteshozas\/kezikonyv\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../fejezetek/05-prioritasok.html" class="pagination-link" aria-label="Személyes célok, figyelem és prioritások">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">5.</span>&nbsp; <span class="chapter-title">Személyes célok, figyelem és prioritások</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../fejezetek/07-kriteriumok.html" class="pagination-link" aria-label="Kritériumok, mérési skálák és kizáró feltételek">
+        <span class="nav-page-text"><span class="chapter-number">7.</span>&nbsp; <span class="chapter-title">Kritériumok, mérési skálák és kizáró feltételek</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>© 2026 Abonyi János · Pannon Egyetem · CC BY-NC-SA 4.0</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/ComplexSystemsIntelligence/modellalapu-donteshozas/edit/main/kezikonyv/fejezetek/06-strategia.qmd" class="toc-action"><i class="bi bi-github"></i>Oldal szerkesztése</a></li><li><a href="https://github.com/ComplexSystemsIntelligence/modellalapu-donteshozas/issues/new" class="toc-action"><i class="bi empty"></i>Hiba vagy javaslat bejelentése</a></li><li><a href="https://github.com/ComplexSystemsIntelligence/modellalapu-donteshozas/blob/main/kezikonyv/fejezetek/06-strategia.qmd" class="toc-action"><i class="bi empty"></i>Forrás megtekintése</a></li></ul></div></div>
+    <div class="nav-footer-right">
+<p><a href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/">Döntési műhely</a> · <a href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/kartyak.html" target="_blank" rel="noopener">Kártyalapozó</a></p>
+</div>
+  </div>
+</footer>
+
+
+
+
+<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

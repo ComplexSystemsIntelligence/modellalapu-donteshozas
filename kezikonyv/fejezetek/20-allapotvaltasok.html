@@ -1,0 +1,1358 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="hu" xml:lang="hu"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="Nyílt hozzáférésű tankönyv arról, hogyan válasszunk és használjunk modelleket egy döntési helyzetben: a probléma megfogalmazásától a többkritériumos értékelésen, a bizonytalanság, a dinamika és a stratégiai kölcsönhatás modellezésén át az ellenőrizhető, felülvizsgálható döntési javaslatig.">
+
+<title>20&nbsp; Állapotváltások és szekvenciális döntések – Modellalapú döntéshozatal</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../fejezetek/21-diffuzio.html" rel="next">
+<link href="../fejezetek/19-idobeli-kovetkezmenyek.html" rel="prev">
+<link href="../assets/logo/pe-favicon.png" rel="icon" type="image/png">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-18038207a4bfd50187eff2b2f0526436.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-2f20d450b8e303f17f50077d50f84fd3.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Nincs találat",
+    "search-matching-documents-text": "találat",
+    "search-copy-link-title": "Keresési hivatkozás másolása",
+    "search-hide-matches-text": "További találatok elrejtése",
+    "search-more-match-text": "további találat ebben a fejezetben",
+    "search-more-matches-text": "további találat ebben a fejezetben",
+    "search-clear-button-title": "Törlés",
+    "search-text-placeholder": "Keresés a könyvben",
+    "search-detached-cancel-button-title": "Mégse",
+    "search-submit-button-title": "Keresés",
+    "search-label": "Keresés"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<meta property="og:title" content="20&nbsp; Állapotváltások és szekvenciális döntések – Modellalapú döntéshozatal">
+<meta property="og:description" content="Nyílt hozzáférésű tankönyv arról, hogyan válasszunk és használjunk modelleket egy döntési helyzetben: a probléma megfogalmazásától a többkritériumos értékelésen, a bizonytalanság, a dinamika és a stratégiai kölcsönhatás modellezésén át az ellenőrizhető, felülvizsgálható döntési javaslatig.">
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/kezikonyv/abrak/gen/terkep-20.svg">
+<meta property="og:site_name" content="Modellalapú döntéshozatal">
+</head>
+
+<body class="nav-sidebar docked nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/">
+    <span class="navbar-title">Modellalapú döntéshozatal</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Navigáció ki/be" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link active" href="../index.html" aria-current="page"> 
+<span class="menu-text">Tankönyv</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/"> 
+<span class="menu-text">Döntési műhely</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="https://complexsystemsintelligence.github.io/#textbooks"> 
+<span class="menu-text">Összes tankönyv</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+    <a href="https://github.com/ComplexSystemsIntelligence/modellalapu-donteshozas/tree/main/kezikonyv/" title="Forráskód" class="quarto-navigation-tool px-1" aria-label="Forráskód"><i class="bi bi-github"></i></a>
+    <div class="dropdown">
+      <a href="" title="Letöltés" id="quarto-navigation-tool-dropdown-0" class="quarto-navigation-tool dropdown-toggle px-1" data-bs-toggle="dropdown" aria-expanded="false" role="link" aria-label="Letöltés"><i class="bi bi-download"></i></a>
+      <ul class="dropdown-menu" aria-labelledby="quarto-navigation-tool-dropdown-0">
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="../modellalapu-donteshozas.pdf">
+              <i class="bi bi-file-pdf pe-1"></i>
+            Letöltés PDF
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="../modellalapu-donteshozas.epub">
+              <i class="bi bi-journal pe-1"></i>
+            Letöltés ePub
+            </a>
+          </li>
+      </ul>
+    </div>
+</div>
+            <div id="quarto-search" class="" title="Keresés"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Oldalsáv ki/be" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../fejezetek/18-adatok-oksag.html">V. rész – Adatok, idő és összetett rendszerek</a></li><li class="breadcrumb-item"><a href="../fejezetek/20-allapotvaltasok.html"><span class="chapter-number">20.</span>&nbsp; <span class="chapter-title">Állapotváltások és szekvenciális döntések</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Section">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/" class="sidebar-logo-link">
+      <img src="../assets/logo/pe-cimer-nevjel-fekvo-kek.svg" alt="Pannon Egyetem" class="sidebar-logo light-content py-0 d-lg-inline d-none">
+      <img src="../assets/logo/pe-cimer-nevjel-fekvo-kek.svg" alt="Pannon Egyetem" class="sidebar-logo dark-content py-0 d-lg-inline d-none">
+      </a>
+      </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Előszó</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">I. rész – A döntési helyzet megértése</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/01-modellek.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1.</span>&nbsp; <span class="chapter-title">Miért és hogyan gondolkodunk modellekkel?</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/02-problema.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2.</span>&nbsp; <span class="chapter-title">A döntési probléma megfogalmazása</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/03-itelet.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3.</span>&nbsp; <span class="chapter-title">Emberi ítélet, önismeret és döntési torzítások</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/04-alternativak.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4.</span>&nbsp; <span class="chapter-title">Alternatívák előállítása és kreatív problémamegoldás</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">II. rész – Személyes és stratégiai áttekintés</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/05-prioritasok.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5.</span>&nbsp; <span class="chapter-title">Személyes célok, figyelem és prioritások</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/06-strategia.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6.</span>&nbsp; <span class="chapter-title">Stratégiai helyzetkép és portfóliógondolkodás</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">III. rész – Többkritériumos döntéstámogatás</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/07-kriteriumok.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7.</span>&nbsp; <span class="chapter-title">Kritériumok, mérési skálák és kizáró feltételek</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/08-ertekfuggvenyek.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8.</span>&nbsp; <span class="chapter-title">Értékfüggvények, súlyok és additív értékelés</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/09-ahp.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9.</span>&nbsp; <span class="chapter-title">AHP: páronkénti összehasonlítás</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/10-topsis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10.</span>&nbsp; <span class="chapter-title">TOPSIS és az ideális megoldás közelsége</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/11-outranking.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11.</span>&nbsp; <span class="chapter-title">Outranking: PROMETHEE és ELECTRE</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/12-csoport-robusztussag.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12.</span>&nbsp; <span class="chapter-title">Csoportos döntés, érzékenység és robusztusság</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/13-portfolio.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13.</span>&nbsp; <span class="chapter-title">Erőforrás-elosztás és többcélú optimalizálás</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">IV. rész – Bizonytalanság és információ</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/14-dontesi-fak.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14.</span>&nbsp; <span class="chapter-title">Döntési fák, valószínűség és hasznosság</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/15-bayes-informacio.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15.</span>&nbsp; <span class="chapter-title">Bayes-frissítés és az információ értéke</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/16-monte-carlo.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16.</span>&nbsp; <span class="chapter-title">Monte Carlo-szimuláció és bizonytalan következmények</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/17-mely-bizonytalansag.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17.</span>&nbsp; <span class="chapter-title">Mély bizonytalanság, ritka esemény és robusztus döntés</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">V. rész – Adatok, idő és összetett rendszerek</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/18-adatok-oksag.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18.</span>&nbsp; <span class="chapter-title">Adatok, előrejelzés, okság és modellvalidálás</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/19-idobeli-kovetkezmenyek.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19.</span>&nbsp; <span class="chapter-title">Időbeli következmények: készletek, növekedés és stabilitás</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/20-allapotvaltasok.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">20.</span>&nbsp; <span class="chapter-title">Állapotváltások és szekvenciális döntések</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/21-diffuzio.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21.</span>&nbsp; <span class="chapter-title">Fordulópontok, diffúzió és útfüggőség</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/22-halozatok.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22.</span>&nbsp; <span class="chapter-title">Hálózatok, aggregáció és emergens következmények</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">VI. rész – Más szereplők, együttműködés és tanulás</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/23-strategiai-kolcsonhatas.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23.</span>&nbsp; <span class="chapter-title">Stratégiai kölcsönhatások</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/24-egyuttmukodes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24.</span>&nbsp; <span class="chapter-title">Együttműködés, közös erőforrás és mechanizmustervezés</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/25-tanulas.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25.</span>&nbsp; <span class="chapter-title">Tanulás, közös előrejelzés és többmodellű gondolkodás</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/26-csapat.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26.</span>&nbsp; <span class="chapter-title">Csapat, motiváció, konfliktus és vezetői döntés</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-7-label">VII. rész – MI-támogatás és integrált döntési gyakorlat</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/27-mi-tamogatas.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">27.</span>&nbsp; <span class="chapter-title">MI-támogatás a döntési folyamatban</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/28-integralt-muhely.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">28.</span>&nbsp; <span class="chapter-title">Integrált döntési műhely és saját projekt</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../irodalom.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Irodalom</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" aria-controls="quarto-sidebar-section-8" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-8-label">Függelékek</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-8" aria-labelledby="quarto-sidebar-section-8-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fuggelek/a-matematika.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A.</span>&nbsp; <span class="chapter-title">Matematikai alapok</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fuggelek/b-python.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B.</span>&nbsp; <span class="chapter-title">Rövid Python-útmutató</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fuggelek/c-eszkozok.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">C.</span>&nbsp; <span class="chapter-title">Digitális eszközök: alkalmazások, munkafüzetek és notebookok</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fuggelek/d-esetek.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">D.</span>&nbsp; <span class="chapter-title">A könyv esetei és adatai</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fuggelek/e-modelltar.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">E.</span>&nbsp; <span class="chapter-title">Modelltár</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fuggelek/f-fogalomtar.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">F.</span>&nbsp; <span class="chapter-title">Fogalomtár</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Ezen az oldalon</h2>
+   
+  <ul>
+  <li><a href="#sec-markov-feltetel" id="toc-sec-markov-feltetel" class="nav-link active" data-scroll-target="#sec-markov-feltetel"><span class="header-section-number">20.1.</span> Állapot és átmenet: a Markov-feltevés</a></li>
+  <li><a href="#sec-atmeneti-matrix" id="toc-sec-atmeneti-matrix" class="nav-link" data-scroll-target="#sec-atmeneti-matrix"><span class="header-section-number">20.2.</span> A sorösszeg-egy átmeneti mátrix és a többlépéses eloszlás</a></li>
+  <li><a href="#sec-stacionarius" id="toc-sec-stacionarius" class="nav-link" data-scroll-target="#sec-stacionarius"><span class="header-section-number">20.3.</span> Stacionárius állapot, irreducibilitás, periodicitás és elnyelés</a></li>
+  <li><a href="#sec-elnyelesi-ido" id="toc-sec-elnyelesi-ido" class="nav-link" data-scroll-target="#sec-elnyelesi-ido"><span class="header-section-number">20.4.</span> Várható időtartam és kumulált költség</a></li>
+  <li><a href="#sec-varakozasi-sorok" id="toc-sec-varakozasi-sorok" class="nav-link" data-scroll-target="#sec-varakozasi-sorok"><span class="header-section-number">20.5.</span> Várakozási sorok: a születési–halálozási folyamat</a></li>
+  <li><a href="#sec-mdp" id="toc-sec-mdp" class="nav-link" data-scroll-target="#sec-mdp"><span class="header-section-number">20.6.</span> Cselekvésfüggő átmenet és a Markov-döntési folyamat</a></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/ComplexSystemsIntelligence/modellalapu-donteshozas/edit/main/kezikonyv/fejezetek/20-allapotvaltasok.qmd" class="toc-action"><i class="bi bi-github"></i>Oldal szerkesztése</a></li><li><a href="https://github.com/ComplexSystemsIntelligence/modellalapu-donteshozas/issues/new" class="toc-action"><i class="bi empty"></i>Hiba vagy javaslat bejelentése</a></li><li><a href="https://github.com/ComplexSystemsIntelligence/modellalapu-donteshozas/blob/main/kezikonyv/fejezetek/20-allapotvaltasok.qmd" class="toc-action"><i class="bi empty"></i>Forrás megtekintése</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../fejezetek/18-adatok-oksag.html">V. rész – Adatok, idő és összetett rendszerek</a></li><li class="breadcrumb-item"><a href="../fejezetek/20-allapotvaltasok.html"><span class="chapter-number">20.</span>&nbsp; <span class="chapter-title">Állapotváltások és szekvenciális döntések</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-allapotvaltasok" class="quarto-section-identifier"><span class="chapter-number">20.</span>&nbsp; <span class="chapter-title">Állapotváltások és szekvenciális döntések</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><img src="../abrak/gen/terkep-20.svg" class="img-fluid" style="width:100.0%"></p>
+<div class="nyitokartya" id="kartya-F20"><div class="nk-cim">Ma működik. Holnap is számíthatsz rá?</div><div class="nk-tartalom">
+<p>Laci két használt autó közül választ, és a próbaúton mindkettő kifogástalanul működik. Az előző tulajdonosok szerint az egyik gyakran megáll apró hibákkal, a másik ritkábban romlik el, de akkor hetekig szervizben van. A mai állapot kevés ahhoz, hogy eldöntse, melyikre számíthat jobban.</p>
+<p><strong>A lényeg:</strong> A következő időszak rendelkezésre állását az állapotváltások és a javítási idő is befolyásolja.</p>
+<p><strong>Kérdés:</strong> Melyik átmenet megváltoztatásával javítanád leginkább az autó használhatóságát a következő hónapban?</p>
+</div><div class="nk-lab"><span class="nk-statusz">Szemléltető, kitalált helyzet</span><a class="nk-gomb" href="../../gyakorlat/alkalmazasok/h20-markov.html#K17" target="_blank" rel="noopener">Próbáld ki</a></div></div>
+<p>Az előző fejezet folytonos mennyiségek (készletek) időbeli változását vizsgálta. Sok rendszert azonban néhány diszkrét <strong>állapottal</strong> lehet jól leírni: egy jármű működik, javítás alatt áll vagy cserére vár; egy ügyfél aktív, szünetelteti az előfizetését vagy lemondta; egy hallgató kezdő, haladó vagy befejezte a tanulmányait. A rendszer időszakról időszakra véletlenszerűen vált az állapotok között. A <strong>Markov-lánc</strong> ezt a viselkedést írja le, és lehetővé teszi, hogy kiszámítsuk, hol lesz a rendszer néhány időszak múlva, mennyi időt tölt az egyes állapotokban, és mennyibe kerül mindez <span class="citation" data-cites="kemeny1960 norris1997">(<a href="../irodalom.html#ref-kemeny1960" role="doc-biblioref">Kemeny és Snell 1960</a>; <a href="../irodalom.html#ref-norris1997" role="doc-biblioref">Norris 1997</a>)</span>. A Markov-láncok egyik legfontosabb alkalmazása a sorbanállás elmélete, amely ügyfélszolgálatok, rendelők, telefonközpontok és szerverek méretezését támogatja.</p>
+<div class="doboz doboz-cel"><div class="doboz-cim">Tanulási eredmények</div><div class="doboz-tartalom">
+<p>A fejezet végére képes leszel</p>
+<ul>
+<li>egy rendszert állapotokkal és átmeneti valószínűségekkel leírni, és megfogalmazni a Markov-feltevést;</li>
+<li>felírni egy sorösszeg-egy átmeneti mátrixot, és kiszámítani két állapotátmeneti lépést;</li>
+<li>megkülönböztetni a többlépéses eloszlást és a stacionárius eloszlást;</li>
+<li>azonosítani az elnyelő állapotot, és értelmezni az irreducibilitást és a periodicitást;</li>
+<li>kiszámítani az elnyelésig várható időt és a kumulált költséget;</li>
+<li>egy várakozási sort születési–halálozási folyamatként leírni, kiszámítani az M/M/1 és az M/M/<span class="math inline">\(c\)</span> modell átlagos várakozási idejét, és alkalmazni a Little-törvényt;</li>
+<li>két cselekvési politika eltérő átmeneteit összevetni, és felismerni, mikor elégtelen a Markov-feltevés.</li>
+</ul>
+</div></div>
+<p>A fejezet az állapot és az átmenet fogalmával, valamint a Markov-feltevéssel kezd. Ezután az átmeneti mátrixot és a többlépéses eloszlást tárgyalja a CASE02 járművén, majd a stacionárius állapotot és a lánc szerkezeti tulajdonságait. A negyedik szakasz a várható időtartamot és a költséget, az ötödik a várakozási sorokat mint születési–halálozási folyamatokat, az utolsó a cselekvésfüggő átmeneteket és a Markov-döntési folyamatokat mutatja be.</p>
+<section id="sec-markov-feltetel" class="level2" data-number="20.1">
+<h2 data-number="20.1" class="anchored" data-anchor-id="sec-markov-feltetel"><span class="header-section-number">20.1.</span> Állapot és átmenet: a Markov-feltevés</h2>
+<div class="doboz doboz-fogalom"><div class="doboz-cim">Markov-feltevés</div><div class="doboz-tartalom">
+<p>Egy állapotváltó rendszer <strong>Markov-tulajdonságú</strong>, ha a következő állapot valószínűsége csak a jelenlegi állapottól függ, attól nem, hogyan jutott a rendszer ide: <span class="math inline">\(P(X_{t+1} = j \mid X_t = i, X_{t-1}, \dots) = P(X_{t+1} = j \mid X_t = i) = p_{ij}\)</span>.</p>
+</div></div>
+<p>A Markov-feltevés egyszerűsítés, és mindig meg kell vizsgálni, mennyire indokolt. Egy jármű meghibásodási esélye valószínűleg függ az életkorától és attól, hányszor javították már; egy egyszerű háromállapotú modell ezt elhanyagolja. Ha a múlt fontos, az állapotot bővíteni kell (például „működik, két évesnél fiatalabb” és „működik, idősebb”), és a lánc így ismét Markov-tulajdonságú lehet. Az állapot elnevezése azonban önmagában nem szünteti meg a múltfüggést: ha a „működik” állapotban a jövő a korábbi javításoktól is függ, a modell téves lesz, akárhogy nevezzük az állapotot.</p>
+</section>
+<section id="sec-atmeneti-matrix" class="level2" data-number="20.2">
+<h2 data-number="20.2" class="anchored" data-anchor-id="sec-atmeneti-matrix"><span class="header-section-number">20.2.</span> A sorösszeg-egy átmeneti mátrix és a többlépéses eloszlás</h2>
+<div class="nyitokartya" id="kartya-K17"><div class="nk-cim">Hol lesz a jármű két hónap múlva?</div><div class="nk-tartalom">
+<p>Egy működő jármű a következő hónapban 85% eséllyel működik, 12% eséllyel javításra kerül, 3% eséllyel pedig véglegesen cserére szorul. A javításból 60% eséllyel tér vissza.</p>
+<p><strong>A lényeg:</strong> Az átmeneti valószínűségekből a több lépés utáni állapoteloszlás egyszerű mátrixszorzással kiszámítható.</p>
+<p><strong>Kérdés:</strong> Tippeld meg: mekkora az esélye, hogy a jármű két hónap múlva működik?</p>
+</div><div class="nk-lab"><span class="nk-statusz">Szemléltető, kitalált helyzet</span><a class="nk-gomb" href="../../gyakorlat/alkalmazasok/h20-markov.html#K17" target="_blank" rel="noopener">Próbáld ki</a></div></div>
+<p>Az átmeneti valószínűségeket egy <span class="math inline">\(n\times n\)</span>-es <strong>átmeneti mátrixba</strong> gyűjtjük, amelynek <span class="math inline">\(p_{ij}\)</span> eleme annak esélye, hogy az <span class="math inline">\(i\)</span> állapotból egy lépésben a <span class="math inline">\(j\)</span> állapotba jut a rendszer. Minden sor összege 1, mert a rendszernek valahová el kell jutnia. A könyv a <strong>sorvektor-konvenciót</strong> használja: ha <span class="math inline">\(p(t)\)</span> az állapotvalószínűségek sorvektora a <span class="math inline">\(t\)</span> időpontban, akkor</p>
+<p><span id="eq-markov-lepes"><span class="math display">\[
+p(t+1) = p(t)\,P, \qquad p(t) = p(0)\,P^t .
+\tag{20.1}\]</span></span></p>
+<div class="doboz doboz-eset2"><div class="doboz-cim">CASE02 – A jármű állapotai</div><div class="doboz-tartalom">
+<p>A szervezet járműve havonta három állapot valamelyikében van: működik, javítás alatt van, vagy cserére vár (javíthatatlan meghibásodás miatt). Ha a karbantartást halasztják, egy működő jármű a következő hónapban 0,85 eséllyel működik, 0,12 eséllyel javításra kerül, 0,03 eséllyel cserére szorul. A javítás alatt álló jármű 0,60 eséllyel visszatér a működéshez, 0,35 eséllyel a javítás folytatódik, 0,05 eséllyel cserére szorul. A cserére váró állapot elnyelő: a modell az aktuális jármű életét írja le. Rendszeres karbantartás mellett a működő jármű átmenetei 0,92, 0,07 és 0,01. A számértékek szemléltetők.</p>
+</div></div>
+<div id="fig-markov-graf" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-markov-graf-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/f20-graf.svg" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-markov-graf-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<span class="abraszam">20.1. ábra.</span> A jármű háromállapotú Markov-lánca halasztott karbantartás mellett. A cserére váró állapot elnyelő; az átmeneti mátrix minden sorának összege 1.
+</figcaption>
+</figure>
+</div>
+<p>Egy működő járműből indulva (<span class="math inline">\(p(0) = (1, 0, 0)\)</span>) egy hónap után <span class="math inline">\(p(1) = (0{,}85;\ 0{,}12;\ 0{,}03)\)</span>, vagyis az átmeneti mátrix első sora. Két hónap után</p>
+<p><span class="math display">\[
+p(2) = p(1)\,P = \bigl(0{,}85\cdot0{,}85 + 0{,}12\cdot0{,}60;\ 0{,}85\cdot0{,}12 + 0{,}12\cdot0{,}35;\ 0{,}85\cdot0{,}03 + 0{,}12\cdot0{,}05 + 0{,}03\bigr) = (0{,}7945;\ 0{,}144;\ 0{,}0615) .
+\]</span></p>
+<p>Két hónap múlva tehát 79,5% eséllyel működik a jármű. Tizenkét hónap után a halasztásos politikában már csak 56%, és 33% eséllyel cserére vár (<a href="#fig-markov-savok" class="quarto-xref"><span>20.2</span></a>. ábra).</p>
+<div id="fig-markov-savok" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-markov-savok-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/f20-savok.svg" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-markov-savok-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<span class="abraszam">20.2. ábra.</span> Az állapotvalószínűségek alakulása tizenkét hónapon át, egy működő járműből indulva, halasztott és rendszeres karbantartás mellett.
+</figcaption>
+</figure>
+</div>
+<div class="doboz doboz-demo"><div class="doboz-cim">Próbáld ki: Markov-állapotok</div><div class="doboz-tartalom">
+<p>Előbb tippeld meg a két hónap utáni működési valószínűséget. Ezután változtasd az átmeneti valószínűségeket és a kezdőeloszlást, válts a halasztásos és a karbantartásos politika között, és kövesd az állapotok időbeli alakulását és a költséget. Az alkalmazás jelzi, ha egy sor összege nem 1.</p>
+</div><iframe class="beagyazott-demo" src="../../gyakorlat/alkalmazasok/h20-markov.html#K17" title="Próbáld ki: Markov-állapotok" loading="lazy" style="width:100%;height:1000px;border:1px solid #d8dee6;border-radius:4px;background:#fff"></iframe><p class="demo-lab"><a href="../../gyakorlat/alkalmazasok/h20-markov.html#K17" target="_blank" rel="noopener">Megnyitás külön lapon</a></p></div>
+</section>
+<section id="sec-stacionarius" class="level2" data-number="20.3">
+<h2 data-number="20.3" class="anchored" data-anchor-id="sec-stacionarius"><span class="header-section-number">20.3.</span> Stacionárius állapot, irreducibilitás, periodicitás és elnyelés</h2>
+<p>Ha egy lánc minden állapotából minden más állapot elérhető (<strong>irreducibilis</strong>), és nem ciklikusan váltakozik (<strong>aperiodikus</strong>), akkor a <span class="math inline">\(p(t)\)</span> eloszlás egy <strong>stacionárius eloszláshoz</strong> <span class="math inline">\(\pi\)</span> tart, függetlenül a kezdőállapottól. A stacionárius eloszlás a <span class="math inline">\(\pi = \pi P\)</span>, <span class="math inline">\(\sum_i \pi_i = 1\)</span> egyenletrendszer megoldása: azt mutatja, hosszú távon az idő mekkora hányadát tölti a rendszer az egyes állapotokban <span class="citation" data-cites="norris1997">(<a href="../irodalom.html#ref-norris1997" role="doc-biblioref">Norris 1997</a>)</span>.</p>
+<p>A CASE02 lánca nem irreducibilis, mert a cserére váró állapotból nincs visszaút: ez egy <strong>elnyelő állapot</strong>, és hosszú távon minden jármű ide jut. Ha a modellt kiegészítjük azzal, hogy a csere után egy hónap alatt új, működő jármű érkezik (a cserére váró állapotból 1 valószínűséggel a működőbe lépünk), a lánc irreducibilissá válik. Ennek stacionárius eloszlása <span class="math inline">\(\pi = (0{,}817;\ 0{,}151;\ 0{,}032)\)</span>: hosszú távon a szervezetnek az idő 81,7%-ában van működő járműve.</p>
+<p>A stacionárius eloszlás <em>létezése</em> és a hozzá való <em>konvergencia</em> két külön kérdés. A <span class="math inline">\(P = \begin{pmatrix} 0 &amp; 1 \\ 1 &amp; 0 \end{pmatrix}\)</span> lánc irreducibilis, és stacionárius eloszlása <span class="math inline">\((0{,}5;\ 0{,}5)\)</span>, de az első állapotból indulva az eloszlás hónapról hónapra <span class="math inline">\((1, 0)\)</span> és <span class="math inline">\((0, 1)\)</span> között váltakozik, soha nem konvergál. Ez a <strong>periodicitás</strong>. A valóságban ritka a tiszta periodicitás, de egy erősen ciklikus folyamat (például félévente váltakozó terhelés) hasonló viselkedést mutathat.</p>
+</section>
+<section id="sec-elnyelesi-ido" class="level2" data-number="20.4">
+<h2 data-number="20.4" class="anchored" data-anchor-id="sec-elnyelesi-ido"><span class="header-section-number">20.4.</span> Várható időtartam és kumulált költség</h2>
+<p>Elnyelő láncnál két kérdés különösen fontos: mennyi ideig marad a rendszer az átmeneti állapotokban, és mennyibe kerül ez? Ha <span class="math inline">\(Q\)</span> az átmeneti állapotokra szűkített mátrix, az <span class="math inline">\(N = (I - Q)^{-1}\)</span> <strong>alapmátrix</strong> <span class="math inline">\((i,j)\)</span> eleme azt adja meg, hány időszakot tölt várhatóan a rendszer a <span class="math inline">\(j\)</span> állapotban, ha az <span class="math inline">\(i\)</span>-ből indul. Az elnyelésig várható idő az alapmátrix sorösszege <span class="citation" data-cites="kemeny1960">(<a href="../irodalom.html#ref-kemeny1960" role="doc-biblioref">Kemeny és Snell 1960</a>)</span>.</p>
+<p>A CASE02-ben egy működő járműből indulva a cserére szorulásig várható idő halasztott karbantartásnál 30,2 hónap, rendszeres karbantartásnál 72 hónap. A rendszeres karbantartás tehát a jármű várható élettartamát több mint kétszeresére növeli. Az első tizenkét hónapban a működési arány (rendelkezésre állás) 68,4%-ról 83,1%-ra nő.</p>
+<p>A költség az állapotokhoz és az átmenetekhez rendelhető. Ha a karbantartás havonta 40 ezer forintba kerül a működő hónapokban, egy javítási hónap 300 ezer, egy cserére várakozó hónap 500 ezer forintba (pótjármű és elmaradt munka), az első év várható költsége halasztásnál 1,39, karbantartásnál 1,11 millió forint. A karbantartás tehát nemcsak a rendelkezésre állást javítja, hanem olcsóbb is, mert a megelőzött javítások és cserék többet érnek a karbantartás díjánál.</p>
+</section>
+<section id="sec-varakozasi-sorok" class="level2" data-number="20.5">
+<h2 data-number="20.5" class="anchored" data-anchor-id="sec-varakozasi-sorok"><span class="header-section-number">20.5.</span> Várakozási sorok: a születési–halálozási folyamat</h2>
+<div class="nyitokartya" id="kartya-K36"><div class="nk-cim">Két sor vagy egy közös?</div><div class="nk-tartalom">
+<p>Réka a hallgatói szolgáltatási iroda ügyfélszolgálati csoportját vezeti. Szeptember első heteiben két ablaknál két külön sor kígyózik, és a hallgatók gyakran bosszankodnak, hogy a másik sor gyorsabban halad. Egyik munkatársa azt javasolja, hogy legyen egyetlen közös sor sorszámhúzással, és mindig a szabaddá váló ablakhoz hívják a következő hallgatót. Réka kételkedik: az ablakok és az ügyintézők száma ugyanannyi marad, mitől lenne gyorsabb?</p>
+<p><strong>A lényeg:</strong> A sorban töltött idő a kihasználtsággal meredeken nő. Ugyanannyi ügyintéző közös sorral lényegesen rövidebb várakozást ad, mert nem fordulhat elő, hogy az egyik ablak üresen áll, miközben a másiknál sorban állnak.</p>
+<p><strong>Kérdés:</strong> Óránként 16 hallgató érkezik, egy ügyintézés átlagosan 6 percig tart. Mennyi időt tölt átlagosan egy hallgató az irodában két külön sor, és mennyit egy közös sor esetén?</p>
+</div><div class="nk-lab"><span class="nk-statusz">Szemléltető, kitalált helyzet</span><a class="nk-gomb" href="../../gyakorlat/alkalmazasok/h20-markov.html#K36" target="_blank" rel="noopener">Próbáld ki</a></div></div>
+<p>A sorbanállás a mindennapok egyik legismertebb dinamikus jelensége: ügyfélszolgálat, orvosi rendelő, telefonos központ, szerver, gyártósor. A <strong>sorbanállás-elmélet</strong> Agner Krarup Erlang dán mérnök 1909-es, a telefonközpontok forgalmáról szóló munkájával kezdődött <span class="citation" data-cites="erlang1909 shortle2018">(<a href="../irodalom.html#ref-erlang1909" role="doc-biblioref">Erlang 1909</a>; <a href="../irodalom.html#ref-shortle2018" role="doc-biblioref">Shortle és mtsai. 2018</a>)</span>. A modelleket David Kendall jelölésével írjuk le: az <span class="math inline">\(A/S/c\)</span> jelölésben <span class="math inline">\(A\)</span> az érkezések, <span class="math inline">\(S\)</span> a kiszolgálási idők eloszlását, <span class="math inline">\(c\)</span> a kiszolgálók számát jelöli, és az M betű (Markov) a véletlen, emlékezet nélküli érkezésre, illetve az exponenciális kiszolgálási időre utal <span class="citation" data-cites="kendall1953">(<a href="../irodalom.html#ref-kendall1953" role="doc-biblioref">Kendall 1953</a>)</span>.</p>
+<p>A legegyszerűbb, M/M/1 modellben az ügyfelek egymástól függetlenül, óránként átlagosan <span class="math inline">\(\lambda\)</span> rátával érkeznek, és egyetlen kiszolgáló óránként átlagosan <span class="math inline">\(\mu\)</span> ügyfelet szolgál ki. A rendszer állapota a benne lévő ügyfelek száma, <span class="math inline">\(n = 0, 1, 2, \dots\)</span>, és ez folytonos idejű Markov-lánc: érkezéskor <span class="math inline">\(n\)</span> eggyel nő, távozáskor eggyel csökken (<a href="#fig-szulhal" class="quarto-xref"><span>20.3</span></a>. ábra). Az ilyen láncot <strong>születési–halálozási folyamatnak</strong> nevezzük. Ha a kihasználtság <span class="math inline">\(\rho = \lambda/\mu &lt; 1\)</span>, a lánc stacionárius eloszlása az egyensúlyi áramlás elvéből adódik: hosszú távon minden, az <span class="math inline">\(n\)</span> és az <span class="math inline">\(n+1\)</span> állapot közötti vágáson át ugyanannyiszor lép át a lánc jobbra, mint balra, <span class="math inline">\(\pi_n\lambda = \pi_{n+1}\mu\)</span>, ezért <span id="eq-mm1"><span class="math display">\[
+\pi_n = (1-\rho)\,\rho^n, \qquad L = \frac{\rho}{1-\rho}, \qquad W = \frac{1}{\mu - \lambda} ,
+\tag{20.2}\]</span></span> ahol <span class="math inline">\(L\)</span> a rendszerben lévők átlagos száma, <span class="math inline">\(W\)</span> az átlagos rendszerben töltött idő. Ha <span class="math inline">\(\rho \ge 1\)</span>, a sor korlátlanul nő, és nincs stacionárius eloszlás.</p>
+<div id="fig-szulhal" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-szulhal-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/f20-szulhal.svg" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-szulhal-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<span class="abraszam">20.3. ábra.</span> Az M/M/1 várakozási sor születési–halálozási lánca. A stacionárius eloszlás a vágásokon átmenő áramok egyensúlyából adódik.
+</figcaption>
+</figure>
+</div>
+<p>Az <span class="math inline">\(L\)</span> és a <span class="math inline">\(W\)</span> közötti kapcsolat a <strong>Little-törvény</strong>: <span class="math inline">\(L = \lambda W\)</span> <span class="citation" data-cites="little1961">(<a href="../irodalom.html#ref-little1961" role="doc-biblioref">Little 1961</a>)</span>. A törvény meglepően általános: bármely stacionárius állapotban lévő rendszerre érvényes, az érkezési és a kiszolgálási idők eloszlásától és a kiszolgálás sorrendjétől függetlenül. Ha egy ügyfélszolgálaton átlagosan nyolc ügy van folyamatban, és óránként négy új érkezik, egy ügy átlagosan két órát tölt a rendszerben; ehhez semmit nem kell tudnunk a részletekről. A termelésirányításban ugyanez az összefüggés köti össze a folyamatban lévő munkát, az átfutási időt és a teljesítményt <span class="citation" data-cites="hopp2008">(<a href="../irodalom.html#ref-hopp2008" role="doc-biblioref">Hopp és Spearman 2008</a>)</span>.</p>
+<p>Több kiszolgálónál (M/M/<span class="math inline">\(c\)</span>) annak esélyét, hogy egy érkezőnek várnia kell, az <strong>Erlang C-képlet</strong> adja, és ebből a többi jellemző is következik: <span id="eq-erlang-c"><span class="math display">\[
+P_{\text{vár}} = \frac{\dfrac{a^c}{c!\,(1-\rho)}}{\displaystyle\sum_{k=0}^{c-1}\frac{a^k}{k!} + \frac{a^c}{c!\,(1-\rho)}}, \qquad W_q = \frac{P_{\text{vár}}}{c\mu - \lambda}, \qquad W = W_q + \frac1\mu ,
+\tag{20.3}\]</span></span> ahol <span class="math inline">\(a = \lambda/\mu\)</span> a forgalom, <span class="math inline">\(\rho = a/c\)</span> a kihasználtság, <span class="math inline">\(W_q\)</span> pedig a sorban töltött átlagos idő <span class="citation" data-cites="shortle2018">(<a href="../irodalom.html#ref-shortle2018" role="doc-biblioref">Shortle és mtsai. 2018</a>)</span>.</p>
+<p>Réka irodájában óránként 16 hallgató érkezik, egy ügyintézés átlagosan 6 perc (<span class="math inline">\(\mu = 10\)</span> óránként), a két ablak kihasználtsága tehát 80%. Két külön sornál mindkét ablak egy-egy M/M/1 rendszer <span class="math inline">\(\lambda = 8\)</span> rátával: <span class="math inline">\(W = 1/(10-8)\)</span> óra, vagyis 30 perc, ebből 24 perc várakozás. Egy közös sornál (M/M/2) a hallgatók 71%-ának kell ugyan várnia, de az átlagos idő csak 16,7 perc (<a href="#fig-sor" class="quarto-xref"><span>20.4</span></a>. ábra). A közös sor ugyanazzal a két ügyintézővel csaknem felére csökkenti az átlagos időt, mert soha nem fordul elő, hogy az egyik ablak üresen áll, miközben a másiknál sorban állnak. Ez az <strong>összevonás</strong> (<em>pooling</em>) hatása, amely a bankok, a repülőterek és az ügyfélszolgálatok közös sorainak elméleti alapja. Egy harmadik ügyintéző beállítása (M/M/3) az átlagos időt 7,2 percre csökkentené, amiből alig több mint egy perc a várakozás. Ha a forgalom óránként 18 hallgatóra, a kihasználtság 90%-ra nő, a külön sorok átlagos ideje 60, a közös soré 32 percre emelkedik: a <a href="19-idobeli-kovetkezmenyek.html#sec-torlodas" class="quarto-xref"><span>19.4.1</span></a>. szakaszban leírt nemlinearitás itt számszerűen is látszik.</p>
+<div id="fig-sor" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-sor-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/f20-sor.svg" class="img-fluid figure-img" style="width:92.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-sor-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<span class="abraszam">20.4. ábra.</span> Az átlagos rendszerben töltött idő a kihasználtság függvényében, két ügyintézővel. A közös sor minden kihasználtságnál rövidebb időt ad, a különbség a terhelés növekedésével egyre nagyobb.
+</figcaption>
+</figure>
+</div>
+<p>A várakozást nemcsak a kihasználtság, hanem a <strong>változékonyság</strong> is növeli. John Kingman közelítő képlete szerint egyetlen kiszolgálónál <span id="eq-kingman"><span class="math display">\[
+W_q \approx \frac{c_a^2 + c_s^2}{2}\cdot\frac{\rho}{1-\rho}\cdot t_s ,
+\tag{20.4}\]</span></span> ahol <span class="math inline">\(t_s\)</span> az átlagos kiszolgálási idő, <span class="math inline">\(c_a\)</span> és <span class="math inline">\(c_s\)</span> pedig az érkezési időközök, illetve a kiszolgálási idők relatív szórása (szórás osztva az átlaggal) <span class="citation" data-cites="kingman1961 hopp2008">(<a href="../irodalom.html#ref-kingman1961" role="doc-biblioref">Kingman 1961</a>; <a href="../irodalom.html#ref-hopp2008" role="doc-biblioref">Hopp és Spearman 2008</a>)</span>. Exponenciális időknél <span class="math inline">\(c_a = c_s = 1\)</span>, és a képlet az M/M/1 modell pontos eredményét adja. A három tényező három beavatkozási lehetőséget jelent: a kihasználtság csökkentését (több kapacitás), a változékonyság csökkentését (szabványosított ügyintézés, időpontfoglalás, amely az érkezéseket is egyenletesebbé teszi) és a kiszolgálási idő rövidítését. Ha egy 80%-os kihasználtságú, 6 perces átlagos ügyintézésű ablaknál az ügyintézési idő relatív szórását a felére csökkentjük, a várakozás 24 percről kb. 15 percre rövidül, egyetlen új munkatárs nélkül. A hat szigma szóráscsökkentő gondolata (<a href="16-monte-carlo.html#sec-hat-szigma" class="quarto-xref"><span>16.6</span></a>. szakasz) itt a szolgáltatásban tér vissza.</p>
+<div class="doboz doboz-hiba"><div class="doboz-cim">A teljes kihasználtság nem cél</div><div class="doboz-tartalom">
+<p>Egy kiszolgáló rendszerben a magas kihasználtság hatékonynak látszik, de véletlen érkezések mellett a várakozás <span class="math inline">\(\rho \to 1\)</span> esetén minden határon túl nő. Az a vezetői cél, hogy „senki ne álljon üresen”, sorbanállási rendszerben szükségképpen hosszú várakozást jelent. A tartalék kapacitás nem pazarlás, hanem a változékonyság ára; a kérdés az, mennyit ér a várakozási idő csökkenése az ügyfeleknek és a szervezetnek.</p>
+</div></div>
+<div class="doboz doboz-demo"><div class="doboz-cim">Próbáld ki: várakozási sorok</div><div class="doboz-tartalom">
+<p>Előbb tippeld meg, mennyi időt tölt egy hallgató az irodában két külön sor esetén. Ezután változtasd az érkezési és a kiszolgálási rátát, az ablakok számát és a sorszervezést: az alkalmazás animált szimulációval mutatja a sorok alakulását, és összeveti a mért átlagos időt az Erlang-képletekkel.</p>
+</div><iframe class="beagyazott-demo" src="../../gyakorlat/alkalmazasok/h20-markov.html#K36" title="Próbáld ki: várakozási sorok" loading="lazy" style="width:100%;height:1150px;border:1px solid #d8dee6;border-radius:4px;background:#fff"></iframe><p class="demo-lab"><a href="../../gyakorlat/alkalmazasok/h20-markov.html#K36" target="_blank" rel="noopener">Megnyitás külön lapon</a></p></div>
+<div class="doboz doboz-pydemo"><div class="doboz-cim">M/M/1 és M/M/c sor, Little-törvény és szimuláció</div><div class="doboz-tartalom">
+<p>Az <code>mmc</code> függvény az Erlang C-képletet (<a href="#eq-erlang-c" class="quarto-xref"><span>20.3</span></a>) számolja; a szimuláció érkezésenként a leghamarabb felszabaduló ablakhoz rendeli az ügyfelet, ami egy közös, érkezési sorrendben haladó sornak felel meg.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> math</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> mmc(lam, mu, c):</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""M/M/c sor: a várakozás esélye (Erlang C), Wq és W."""</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>    a, rho <span class="op">=</span> lam <span class="op">/</span> mu, lam <span class="op">/</span> (c <span class="op">*</span> mu)</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> rho <span class="op">&gt;=</span> <span class="dv">1</span>:</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="fl">1.0</span>, math.inf, math.inf    <span class="co"># a sor korlátlanul nő</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>    tag <span class="op">=</span> <span class="bu">sum</span>(a<span class="op">**</span>k <span class="op">/</span> math.factorial(k) <span class="cf">for</span> k <span class="kw">in</span> <span class="bu">range</span>(c))</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>    utolso <span class="op">=</span> a<span class="op">**</span>c <span class="op">/</span> math.factorial(c) <span class="op">/</span> (<span class="dv">1</span> <span class="op">-</span> rho)</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>    p_var <span class="op">=</span> utolso <span class="op">/</span> (tag <span class="op">+</span> utolso)</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>    wq <span class="op">=</span> p_var <span class="op">/</span> (c <span class="op">*</span> mu <span class="op">-</span> lam)</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> p_var, wq, wq <span class="op">+</span> <span class="dv">1</span> <span class="op">/</span> mu</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>mu <span class="op">=</span> <span class="fl">10.0</span>              <span class="co"># ügyintézőnként 10 hallgató óránként</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> lam <span class="kw">in</span> [<span class="dv">12</span>, <span class="dv">16</span>, <span class="dv">18</span>]:</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>    w1 <span class="op">=</span> mmc(lam <span class="op">/</span> <span class="dv">2</span>, mu, <span class="dv">1</span>)[<span class="dv">2</span>]         <span class="co"># két külön sor</span></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>    p2, _, w2 <span class="op">=</span> mmc(lam, mu, <span class="dv">2</span>)         <span class="co"># egy közös sor</span></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>    w3 <span class="op">=</span> mmc(lam, mu, <span class="dv">3</span>)[<span class="dv">2</span>]             <span class="co"># három ablak</span></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"lambda = </span><span class="sc">{</span>lam<span class="sc">}</span><span class="ss">/óra: külön </span><span class="sc">{</span><span class="dv">60</span> <span class="op">*</span> w1<span class="sc">:4.1f}</span><span class="ss"> perc, "</span></span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>          <span class="ss">f"közös </span><span class="sc">{</span><span class="dv">60</span> <span class="op">*</span> w2<span class="sc">:4.1f}</span><span class="ss"> perc (vár: </span><span class="sc">{</span>p2<span class="sc">:.0%}</span><span class="ss">), "</span></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>          <span class="ss">f"három ablak </span><span class="sc">{</span><span class="dv">60</span> <span class="op">*</span> w3<span class="sc">:4.1f}</span><span class="ss"> perc"</span>)</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a><span class="co"># Little-törvény: L = lambda * W</span></span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>_, wq, w <span class="op">=</span> mmc(<span class="dv">16</span>, mu, <span class="dv">2</span>)</span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"L = </span><span class="sc">{</span><span class="dv">16</span> <span class="op">*</span> w<span class="sc">:.2f}</span><span class="ss"> hallgató a rendszerben, "</span></span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>      <span class="ss">f"Lq = </span><span class="sc">{</span><span class="dv">16</span> <span class="op">*</span> wq<span class="sc">:.2f}</span><span class="ss"> a sorban"</span>)</span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a><span class="co"># Ellenőrzés eseményvezérelt szimulációval</span></span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> szimulal(lam, mu, c, n<span class="op">=</span><span class="dv">100_000</span>, mag<span class="op">=</span><span class="dv">1</span>):</span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>    rng <span class="op">=</span> np.random.default_rng(mag)</span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a>    erkezes <span class="op">=</span> np.cumsum(rng.exponential(<span class="dv">1</span> <span class="op">/</span> lam, n))</span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a>    kiszolg <span class="op">=</span> rng.exponential(<span class="dv">1</span> <span class="op">/</span> mu, n)</span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a>    szabad <span class="op">=</span> np.zeros(c)        <span class="co"># mikor szabadul fel az ablak</span></span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a>    ido <span class="op">=</span> np.empty(n)</span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(n):</span>
+<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a>        j <span class="op">=</span> np.argmin(szabad)   <span class="co"># a leghamarabb szabaduló ablak</span></span>
+<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a>        kezd <span class="op">=</span> <span class="bu">max</span>(erkezes[i], szabad[j])</span>
+<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a>        szabad[j] <span class="op">=</span> kezd <span class="op">+</span> kiszolg[i]</span>
+<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a>        ido[i] <span class="op">=</span> szabad[j] <span class="op">-</span> erkezes[i]</span>
+<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> ido.mean()</span>
+<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> nev, lam, c <span class="kw">in</span> [(<span class="st">"közös sor"</span>, <span class="dv">16</span>, <span class="dv">2</span>), (<span class="st">"külön sor"</span>, <span class="dv">8</span>, <span class="dv">1</span>)]:</span>
+<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"szimuláció, </span><span class="sc">{</span>nev<span class="sc">}</span><span class="ss">: "</span></span>
+<span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a>          <span class="ss">f"</span><span class="sc">{</span><span class="dv">60</span> <span class="op">*</span> szimulal(lam, mu, c)<span class="sc">:.1f}</span><span class="ss"> perc"</span>)</span>
+<span id="cb1-46"><a href="#cb1-46" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-47"><a href="#cb1-47" aria-hidden="true" tabindex="-1"></a><span class="co"># Kingman-közelítés: a változékonyság hatása egy ablaknál</span></span>
+<span id="cb1-48"><a href="#cb1-48" aria-hidden="true" tabindex="-1"></a>ts, rho <span class="op">=</span> <span class="fl">6.0</span>, <span class="fl">0.8</span>                    <span class="co"># perc, kihasználtság</span></span>
+<span id="cb1-49"><a href="#cb1-49" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> cs <span class="kw">in</span> [<span class="fl">1.0</span>, <span class="fl">0.5</span>]:</span>
+<span id="cb1-50"><a href="#cb1-50" aria-hidden="true" tabindex="-1"></a>    wq <span class="op">=</span> (<span class="dv">1</span> <span class="op">+</span> cs<span class="op">**</span><span class="dv">2</span>) <span class="op">/</span> <span class="dv">2</span> <span class="op">*</span> rho <span class="op">/</span> (<span class="dv">1</span> <span class="op">-</span> rho) <span class="op">*</span> ts</span>
+<span id="cb1-51"><a href="#cb1-51" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"kiszolgálási idő relatív szórása </span><span class="sc">{</span>cs<span class="sc">}</span><span class="ss">: "</span></span>
+<span id="cb1-52"><a href="#cb1-52" aria-hidden="true" tabindex="-1"></a>          <span class="ss">f"Wq = </span><span class="sc">{</span>wq<span class="sc">:.0f}</span><span class="ss"> perc"</span>)</span></code></pre></div><button title="Másolás a vágólapra" class="code-copy-button"><i class="bi"></i></button></div>
+<p>A futás eredménye: 16 hallgató/óra mellett külön sorokkal 30,0, közös sorral 16,7, három ablakkal 7,2 perc az átlagos idő; 18 hallgató/óránál 60,0 és 31,6 perc. A közös sornál <span class="math inline">\(L = 4{,}44\)</span> és <span class="math inline">\(L_q = 2{,}84\)</span>. A szimuláció 16,8, illetve 30,3 percet ad. A Kingman-közelítés szerint a fele akkora relatív szórás a várakozást 24-ről 15 percre csökkenti.</p>
+</div></div>
+</section>
+<section id="sec-mdp" class="level2" data-number="20.6">
+<h2 data-number="20.6" class="anchored" data-anchor-id="sec-mdp"><span class="header-section-number">20.6.</span> Cselekvésfüggő átmenet és a Markov-döntési folyamat</h2>
+<p>A két politika összevetése egy általánosabb gondolat legegyszerűbb esete. Egy <strong>Markov-döntési folyamatban</strong> (<em>Markov decision process</em>, MDP) minden állapotban a döntéshozó választ egy cselekvést, és a cselekvés határozza meg az átmeneti valószínűségeket és a költséget <span class="citation" data-cites="puterman1994">(<a href="../irodalom.html#ref-puterman1994" role="doc-biblioref">Puterman 1994</a>)</span>. A cél egy <strong>politika</strong>: egy szabály, amely minden állapothoz megmondja, melyik cselekvést válasszuk, úgy, hogy a hosszú távú várható költség a legkisebb legyen.</p>
+<p>A CASE02-ben a politika lehetne állapotfüggő is: például csak akkor végezzünk karbantartást, ha a jármű egy javításból tér vissza. Az optimális politikát a dinamikus programozás eszközeivel (értékiteráció, politikaiteráció) lehet kiszámítani; ezek a könyv kereteit meghaladják, a Döntési műhely egy kis, kétállapotú példán mutatja be őket. A gondolat a <a href="14-dontesi-fak.html" class="quarto-xref"><span>14</span></a>. fejezet döntési fáinak ismétlődő változata: minden időszakban egy döntés és egy véletlen esemény követi egymást.</p>
+<div class="doboz doboz-hiba"><div class="doboz-cim">A Markov-feltevés és a konvergencia határai</div><div class="doboz-tartalom">
+<p>Két gyakori hiba van. Az egyik, hogy a múltfüggést elhanyagoljuk, mert az állapotok elnevezése ezt elfedi: ha a meghibásodás esélye az életkorral nő, egy állandó átmeneti mátrix alábecsüli a későbbi meghibásodásokat. A másik, hogy a stacionárius eloszlást a rövid távú viselkedésre alkalmazzuk: a stacionárius eloszlás csak hosszú távon érvényes, és egy elnyelő állapotos láncban nem is értelmezhető a megszokott módon.</p>
+</div></div>
+<div class="doboz doboz-kitekintes"><div class="doboz-cim">Átviteli példa: tanulási állapotok (CASE05)</div><div class="doboz-tartalom">
+<p>Egy online kurzus résztvevői hetente három állapot egyikében vannak: aktívan tanulnak, szüneteltetnek, vagy befejezték (illetve feladták). Az átmenetek a heti aktivitásból becsülhetők. A lánc megmutatja, hány hét alatt fejezi be várhatóan egy résztvevő a kurzust, és melyik átmenet javítása (például a szüneteltetőkhöz küldött emlékeztető) segítene a legtöbbet. A Markov-feltevés itt is kérdéses: aki már kétszer szüneteltetett, valószínűleg nagyobb eséllyel adja fel, ezért az állapotot érdemes a szüneteltetések számával bővíteni.</p>
+</div></div>
+<div class="doboz doboz-osszefoglalo"><div class="doboz-cim">Összefoglalás</div><div class="doboz-tartalom">
+<ul>
+<li>A Markov-lánc állapotokkal és átmeneti valószínűségekkel írja le a rendszert; a Markov-feltevés szerint a jövő csak a jelen állapottól függ.</li>
+<li>Az átmeneti mátrix minden sorának összege 1; sorvektor-konvencióval <span class="math inline">\(p(t+1) = p(t)P\)</span>.</li>
+<li>A CASE02 járműve két hónap után 79,5%, egy év után 56% eséllyel működik halasztott karbantartás mellett.</li>
+<li>Irreducibilis, aperiodikus láncnál az eloszlás a stacionárius eloszláshoz tart; a létezés és a konvergencia külön kérdés, a periodikus lánc nem konvergál.</li>
+<li>Az elnyelő láncban az alapmátrix adja az állapotokban töltött várható időt; a rendszeres karbantartás a cseréig várható időt 30-ról 72 hónapra növeli, és az első év költségét is csökkenti.</li>
+<li>A várakozási sor születési–halálozási folyamat; az M/M/1 sorban <span class="math inline">\(W = 1/(\mu-\lambda)\)</span>, a Little-törvény szerint <span class="math inline">\(L = \lambda W\)</span>. Ugyanannyi kiszolgálóval a közös sor rövidebb várakozást ad, a várakozás pedig a kihasználtsággal és a változékonysággal meredeken nő.</li>
+<li>A Markov-döntési folyamatban a cselekvés határozza meg az átmeneteket; a cél egy hosszú távon optimális politika.</li>
+</ul>
+</div></div>
+<div class="doboz doboz-onell"><div class="doboz-cim">Önellenőrzés</div><div class="doboz-tartalom">
+<ol type="1">
+<li>Mit jelent a Markov-feltevés, és mikor sérül egy járműmodellben?</li>
+<li>Számold ki a karbantartásos politikában a két hónap utáni eloszlást egy működő járműből indulva!</li>
+<li>Miért nem irreducibilis a CASE02 eredeti lánca, és hogyan lehet azzá tenni?</li>
+<li>Egy kétállapotú lánc: <span class="math inline">\(P = \begin{pmatrix} 0{,}9 &amp; 0{,}1 \\ 0{,}5 &amp; 0{,}5 \end{pmatrix}\)</span>. Mekkora a stacionárius eloszlása?</li>
+<li>Egy elemző a stacionárius eloszlás alapján azt állítja, hogy az első hónapban a jármű 82%-ban működik. Mi a hiba?</li>
+<li>Egy ügyfélszolgálaton óránként 6 hívás érkezik, egy hívás átlagosan 8 percig tart, és egy munkatárs dolgozik. Mekkora a kihasználtság, az átlagos rendszerben töltött idő és a rendszerben lévő hívások átlagos száma (M/M/1)?</li>
+<li>Egy irodában átlagosan 12 ügy van folyamatban, és hetente 30 új érkezik. Mennyi ideig tart átlagosan egy ügy?</li>
+<li>Miért rövidíti a közös sor az átlagos várakozást, ha az ügyintézők száma nem változik?</li>
+</ol>
+<details class="megoldas"><summary>Megoldás</summary>
+<ol type="1">
+<li>Hogy a következő állapot csak a jelenlegitől függ, a múlttól nem. Sérül, ha például a meghibásodás esélye az életkortól vagy a korábbi javítások számától függ.</li>
+<li><span class="math inline">\(p(1) = (0{,}92;\ 0{,}07;\ 0{,}01)\)</span>; <span class="math inline">\(p(2) = (0{,}92\cdot0{,}92 + 0{,}07\cdot0{,}60;\ 0{,}92\cdot0{,}07 + 0{,}07\cdot0{,}35;\ 0{,}92\cdot0{,}01 + 0{,}07\cdot0{,}05 + 0{,}01) = (0{,}8884;\ 0{,}0889;\ 0{,}0227)\)</span>.</li>
+<li>Mert a cserére váró állapotból nincs visszaút (elnyelő). Ha a csere után új, működő jármű érkezik, vagyis a cserére váró állapotból átmenet vezet a működőbe, minden állapot elérhetővé válik minden másikból.</li>
+<li><span class="math inline">\(\pi_1 = 0{,}9\pi_1 + 0{,}5\pi_2\)</span>, amiből <span class="math inline">\(0{,}1\pi_1 = 0{,}5\pi_2\)</span>, <span class="math inline">\(\pi_1 = 5\pi_2\)</span>; <span class="math inline">\(\pi_1 + \pi_2 = 1\)</span> miatt <span class="math inline">\(\pi = (5/6;\ 1/6) \approx (0{,}833;\ 0{,}167)\)</span>.</li>
+<li>A stacionárius eloszlás hosszú távú arány; az első hónapban az eloszlást a kezdőállapot és az átmeneti mátrix első sora határozza meg (működő járműből indulva 85%). Ráadásul az eredeti elnyelő láncra a stacionárius eloszlás nem is ez.</li>
+<li><span class="math inline">\(\mu = 60/8 = 7{,}5\)</span> hívás óránként, <span class="math inline">\(\rho = 6/7{,}5 = 0{,}8\)</span>; <span class="math inline">\(W = 1/(7{,}5 - 6) \approx 0{,}667\)</span> óra, azaz 40 perc; <span class="math inline">\(L = \lambda W = 6\cdot0{,}667 = 4\)</span> hívás.</li>
+<li>A Little-törvény szerint <span class="math inline">\(W = L/\lambda = 12/30 = 0{,}4\)</span> hét, ötnapos munkahéttel két munkanap.</li>
+<li>Külön sorok esetén előfordul, hogy az egyik ügyintéző tétlen, miközben a másiknál sorban állnak; a közös sorban ez nem fordulhat elő, ezért a kapacitás jobban kihasználódik, és a véletlen ingadozások kiegyenlítik egymást (összevonási hatás).</li>
+</ol>
+</details>
+</div></div>
+<div class="doboz doboz-forras"><div class="doboz-cim">Továbbolvasás</div><div class="doboz-tartalom">
+<ul>
+<li>Kemeny, J. G., Snell, J. L. (1960): <em>Finite Markov Chains</em> – az alapmátrix és az elnyelő láncok <span class="citation" data-cites="kemeny1960">(<a href="../irodalom.html#ref-kemeny1960" role="doc-biblioref">Kemeny és Snell 1960</a>)</span>.</li>
+<li>Norris, J. R. (1997): <em>Markov Chains</em> – a stacionárius eloszlás, az irreducibilitás és a periodicitás <span class="citation" data-cites="norris1997">(<a href="../irodalom.html#ref-norris1997" role="doc-biblioref">Norris 1997</a>)</span>.</li>
+<li>Erlang, A. K. (1909); Kendall, D. G. (1953); Shortle, J. F. és mtsai (2018): <em>Fundamentals of Queueing Theory</em> – a sorbanállás-elmélet alapjai, az M/M/1 és az M/M/c modell <span class="citation" data-cites="erlang1909 kendall1953 shortle2018">(<a href="../irodalom.html#ref-erlang1909" role="doc-biblioref">Erlang 1909</a>; <a href="../irodalom.html#ref-kendall1953" role="doc-biblioref">Kendall 1953</a>; <a href="../irodalom.html#ref-shortle2018" role="doc-biblioref">Shortle és mtsai. 2018</a>)</span>.</li>
+<li>Little, J. D. C. (1961); Kingman, J. F. C. (1961); Hopp, W. J., Spearman, M. L. (2008): <em>Factory Physics</em> – a Little-törvény, a változékonyság szerepe és a termelési rendszerek törvényszerűségei <span class="citation" data-cites="little1961 kingman1961 hopp2008">(<a href="../irodalom.html#ref-little1961" role="doc-biblioref">Little 1961</a>; <a href="../irodalom.html#ref-kingman1961" role="doc-biblioref">Kingman 1961</a>; <a href="../irodalom.html#ref-hopp2008" role="doc-biblioref">Hopp és Spearman 2008</a>)</span>.</li>
+<li>Puterman, M. L. (1994): <em>Markov Decision Processes</em> <span class="citation" data-cites="puterman1994">(<a href="../irodalom.html#ref-puterman1994" role="doc-biblioref">Puterman 1994</a>)</span>.</li>
+<li>Page, S. E. (2018): <em>The Model Thinker</em> – a Markov-modellek szerepe a döntésekben <span class="citation" data-cites="page2018">(<a href="../irodalom.html#ref-page2018" role="doc-biblioref">Page 2018</a>)</span>.</li>
+</ul>
+</div></div>
+<div class="doboz doboz-labor"><div class="doboz-cim">Gyakorlat</div><div class="doboz-tartalom">
+<p>A Döntési műhely 20. műhelyében a Markov-alkalmazással (H20) állapottáblát, állapotpályát és két cselekvési politika összevetését készítheted el, a sorbanállási nézetben pedig szimulációval és az Erlang-képletekkel vetheted össze a külön és a közös sort. Az E20 munkafüzet és az N20 notebook a sorvektor-konvenciót használja, ellenőrzi a sorösszegeket, és egy periodikus ellenpéldát is tartalmaz.</p>
+</div></div>
+
+
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-erlang1909" class="csl-entry" role="listitem">
+Erlang, Agner Krarup. 1909. <span>„Sandsynlighedsregning og telefonsamtaler”</span>. <em>Nyt Tidsskrift for Matematik B</em> 20: 33–39.
+</div>
+<div id="ref-hopp2008" class="csl-entry" role="listitem">
+Hopp, Wallace J., és Mark L. Spearman. 2008. <em>Factory Physics</em>. 3. kiad. McGraw-Hill/Irwin.
+</div>
+<div id="ref-kemeny1960" class="csl-entry" role="listitem">
+Kemeny, John G., és J. Laurie Snell. 1960. <em>Finite Markov Chains</em>. Van Nostrand.
+</div>
+<div id="ref-kendall1953" class="csl-entry" role="listitem">
+Kendall, David G. 1953. <span>„Stochastic Processes Occurring in the Theory of Queues and their Analysis by the Method of the Imbedded <span>M</span>arkov Chain”</span>. <em>The Annals of Mathematical Statistics</em> 24 (3): 338–54. <a href="https://doi.org/10.1214/aoms/1177728975">https://doi.org/10.1214/aoms/1177728975</a>.
+</div>
+<div id="ref-kingman1961" class="csl-entry" role="listitem">
+Kingman, J. F. C. 1961. <span>„The Single Server Queue in Heavy Traffic”</span>. <em>Mathematical Proceedings of the Cambridge Philosophical Society</em> 57 (4): 902–4. <a href="https://doi.org/10.1017/S0305004100036094">https://doi.org/10.1017/S0305004100036094</a>.
+</div>
+<div id="ref-little1961" class="csl-entry" role="listitem">
+Little, John D. C. 1961. <span>„A Proof for the Queuing Formula: <span class="math inline">\(L = \lambda W\)</span>”</span>. <em>Operations Research</em> 9 (3): 383–87. <a href="https://doi.org/10.1287/opre.9.3.383">https://doi.org/10.1287/opre.9.3.383</a>.
+</div>
+<div id="ref-norris1997" class="csl-entry" role="listitem">
+Norris, James R. 1997. <em>Markov Chains</em>. Cambridge University Press.
+</div>
+<div id="ref-page2018" class="csl-entry" role="listitem">
+Page, Scott E. 2018. <em>The Model Thinker: What You Need to Know to Make Data Work for You</em>. Basic Books.
+</div>
+<div id="ref-puterman1994" class="csl-entry" role="listitem">
+Puterman, Martin L. 1994. <em>Markov Decision Processes: Discrete Stochastic Dynamic Programming</em>. Wiley.
+</div>
+<div id="ref-shortle2018" class="csl-entry" role="listitem">
+Shortle, John F., James M. Thompson, Donald Gross, és Carl M. Harris. 2018. <em>Fundamentals of Queueing Theory</em>. 5. kiad. Wiley. <a href="https://doi.org/10.1002/9781119453765">https://doi.org/10.1002/9781119453765</a>.
+</div>
+</div>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Kimásolva!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Kimásolva!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/complexsystemsintelligence\.github\.io\/modellalapu-donteshozas\/kezikonyv\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../fejezetek/19-idobeli-kovetkezmenyek.html" class="pagination-link" aria-label="Időbeli következmények: készletek, növekedés és stabilitás">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">19.</span>&nbsp; <span class="chapter-title">Időbeli következmények: készletek, növekedés és stabilitás</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../fejezetek/21-diffuzio.html" class="pagination-link" aria-label="Fordulópontok, diffúzió és útfüggőség">
+        <span class="nav-page-text"><span class="chapter-number">21.</span>&nbsp; <span class="chapter-title">Fordulópontok, diffúzió és útfüggőség</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>© 2026 Abonyi János · Pannon Egyetem · CC BY-NC-SA 4.0</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/ComplexSystemsIntelligence/modellalapu-donteshozas/edit/main/kezikonyv/fejezetek/20-allapotvaltasok.qmd" class="toc-action"><i class="bi bi-github"></i>Oldal szerkesztése</a></li><li><a href="https://github.com/ComplexSystemsIntelligence/modellalapu-donteshozas/issues/new" class="toc-action"><i class="bi empty"></i>Hiba vagy javaslat bejelentése</a></li><li><a href="https://github.com/ComplexSystemsIntelligence/modellalapu-donteshozas/blob/main/kezikonyv/fejezetek/20-allapotvaltasok.qmd" class="toc-action"><i class="bi empty"></i>Forrás megtekintése</a></li></ul></div></div>
+    <div class="nav-footer-right">
+<p><a href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/">Döntési műhely</a> · <a href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/kartyak.html" target="_blank" rel="noopener">Kártyalapozó</a></p>
+</div>
+  </div>
+</footer>
+
+
+
+
+<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

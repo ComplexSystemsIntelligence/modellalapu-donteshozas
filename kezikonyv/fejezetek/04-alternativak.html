@@ -1,0 +1,1256 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="hu" xml:lang="hu"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="Nyílt hozzáférésű tankönyv arról, hogyan válasszunk és használjunk modelleket egy döntési helyzetben: a probléma megfogalmazásától a többkritériumos értékelésen, a bizonytalanság, a dinamika és a stratégiai kölcsönhatás modellezésén át az ellenőrizhető, felülvizsgálható döntési javaslatig.">
+
+<title>4&nbsp; Alternatívák előállítása és kreatív problémamegoldás – Modellalapú döntéshozatal</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../fejezetek/05-prioritasok.html" rel="next">
+<link href="../fejezetek/03-itelet.html" rel="prev">
+<link href="../assets/logo/pe-favicon.png" rel="icon" type="image/png">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-18038207a4bfd50187eff2b2f0526436.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-2f20d450b8e303f17f50077d50f84fd3.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Nincs találat",
+    "search-matching-documents-text": "találat",
+    "search-copy-link-title": "Keresési hivatkozás másolása",
+    "search-hide-matches-text": "További találatok elrejtése",
+    "search-more-match-text": "további találat ebben a fejezetben",
+    "search-more-matches-text": "további találat ebben a fejezetben",
+    "search-clear-button-title": "Törlés",
+    "search-text-placeholder": "Keresés a könyvben",
+    "search-detached-cancel-button-title": "Mégse",
+    "search-submit-button-title": "Keresés",
+    "search-label": "Keresés"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<meta property="og:title" content="4&nbsp; Alternatívák előállítása és kreatív problémamegoldás – Modellalapú döntéshozatal">
+<meta property="og:description" content="Nyílt hozzáférésű tankönyv arról, hogyan válasszunk és használjunk modelleket egy döntési helyzetben: a probléma megfogalmazásától a többkritériumos értékelésen, a bizonytalanság, a dinamika és a stratégiai kölcsönhatás modellezésén át az ellenőrizhető, felülvizsgálható döntési javaslatig.">
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/kezikonyv/abrak/gen/terkep-04.svg">
+<meta property="og:site_name" content="Modellalapú döntéshozatal">
+</head>
+
+<body class="nav-sidebar docked nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/">
+    <span class="navbar-title">Modellalapú döntéshozatal</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Navigáció ki/be" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link active" href="../index.html" aria-current="page"> 
+<span class="menu-text">Tankönyv</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/"> 
+<span class="menu-text">Döntési műhely</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="https://complexsystemsintelligence.github.io/#textbooks"> 
+<span class="menu-text">Összes tankönyv</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+    <a href="https://github.com/ComplexSystemsIntelligence/modellalapu-donteshozas/tree/main/kezikonyv/" title="Forráskód" class="quarto-navigation-tool px-1" aria-label="Forráskód"><i class="bi bi-github"></i></a>
+    <div class="dropdown">
+      <a href="" title="Letöltés" id="quarto-navigation-tool-dropdown-0" class="quarto-navigation-tool dropdown-toggle px-1" data-bs-toggle="dropdown" aria-expanded="false" role="link" aria-label="Letöltés"><i class="bi bi-download"></i></a>
+      <ul class="dropdown-menu" aria-labelledby="quarto-navigation-tool-dropdown-0">
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="../modellalapu-donteshozas.pdf">
+              <i class="bi bi-file-pdf pe-1"></i>
+            Letöltés PDF
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="../modellalapu-donteshozas.epub">
+              <i class="bi bi-journal pe-1"></i>
+            Letöltés ePub
+            </a>
+          </li>
+      </ul>
+    </div>
+</div>
+            <div id="quarto-search" class="" title="Keresés"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Oldalsáv ki/be" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../fejezetek/01-modellek.html">I. rész – A döntési helyzet megértése</a></li><li class="breadcrumb-item"><a href="../fejezetek/04-alternativak.html"><span class="chapter-number">4.</span>&nbsp; <span class="chapter-title">Alternatívák előállítása és kreatív problémamegoldás</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Section">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/" class="sidebar-logo-link">
+      <img src="../assets/logo/pe-cimer-nevjel-fekvo-kek.svg" alt="Pannon Egyetem" class="sidebar-logo light-content py-0 d-lg-inline d-none">
+      <img src="../assets/logo/pe-cimer-nevjel-fekvo-kek.svg" alt="Pannon Egyetem" class="sidebar-logo dark-content py-0 d-lg-inline d-none">
+      </a>
+      </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Előszó</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">I. rész – A döntési helyzet megértése</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/01-modellek.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1.</span>&nbsp; <span class="chapter-title">Miért és hogyan gondolkodunk modellekkel?</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/02-problema.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2.</span>&nbsp; <span class="chapter-title">A döntési probléma megfogalmazása</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/03-itelet.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3.</span>&nbsp; <span class="chapter-title">Emberi ítélet, önismeret és döntési torzítások</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/04-alternativak.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">4.</span>&nbsp; <span class="chapter-title">Alternatívák előállítása és kreatív problémamegoldás</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">II. rész – Személyes és stratégiai áttekintés</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/05-prioritasok.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5.</span>&nbsp; <span class="chapter-title">Személyes célok, figyelem és prioritások</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/06-strategia.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6.</span>&nbsp; <span class="chapter-title">Stratégiai helyzetkép és portfóliógondolkodás</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">III. rész – Többkritériumos döntéstámogatás</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/07-kriteriumok.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7.</span>&nbsp; <span class="chapter-title">Kritériumok, mérési skálák és kizáró feltételek</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/08-ertekfuggvenyek.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8.</span>&nbsp; <span class="chapter-title">Értékfüggvények, súlyok és additív értékelés</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/09-ahp.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9.</span>&nbsp; <span class="chapter-title">AHP: páronkénti összehasonlítás</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/10-topsis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10.</span>&nbsp; <span class="chapter-title">TOPSIS és az ideális megoldás közelsége</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/11-outranking.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11.</span>&nbsp; <span class="chapter-title">Outranking: PROMETHEE és ELECTRE</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/12-csoport-robusztussag.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12.</span>&nbsp; <span class="chapter-title">Csoportos döntés, érzékenység és robusztusság</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/13-portfolio.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13.</span>&nbsp; <span class="chapter-title">Erőforrás-elosztás és többcélú optimalizálás</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">IV. rész – Bizonytalanság és információ</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/14-dontesi-fak.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14.</span>&nbsp; <span class="chapter-title">Döntési fák, valószínűség és hasznosság</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/15-bayes-informacio.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15.</span>&nbsp; <span class="chapter-title">Bayes-frissítés és az információ értéke</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/16-monte-carlo.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16.</span>&nbsp; <span class="chapter-title">Monte Carlo-szimuláció és bizonytalan következmények</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/17-mely-bizonytalansag.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17.</span>&nbsp; <span class="chapter-title">Mély bizonytalanság, ritka esemény és robusztus döntés</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">V. rész – Adatok, idő és összetett rendszerek</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/18-adatok-oksag.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18.</span>&nbsp; <span class="chapter-title">Adatok, előrejelzés, okság és modellvalidálás</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/19-idobeli-kovetkezmenyek.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19.</span>&nbsp; <span class="chapter-title">Időbeli következmények: készletek, növekedés és stabilitás</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/20-allapotvaltasok.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20.</span>&nbsp; <span class="chapter-title">Állapotváltások és szekvenciális döntések</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/21-diffuzio.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21.</span>&nbsp; <span class="chapter-title">Fordulópontok, diffúzió és útfüggőség</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/22-halozatok.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22.</span>&nbsp; <span class="chapter-title">Hálózatok, aggregáció és emergens következmények</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">VI. rész – Más szereplők, együttműködés és tanulás</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/23-strategiai-kolcsonhatas.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23.</span>&nbsp; <span class="chapter-title">Stratégiai kölcsönhatások</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/24-egyuttmukodes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24.</span>&nbsp; <span class="chapter-title">Együttműködés, közös erőforrás és mechanizmustervezés</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/25-tanulas.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25.</span>&nbsp; <span class="chapter-title">Tanulás, közös előrejelzés és többmodellű gondolkodás</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/26-csapat.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26.</span>&nbsp; <span class="chapter-title">Csapat, motiváció, konfliktus és vezetői döntés</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-7-label">VII. rész – MI-támogatás és integrált döntési gyakorlat</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/27-mi-tamogatas.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">27.</span>&nbsp; <span class="chapter-title">MI-támogatás a döntési folyamatban</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/28-integralt-muhely.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">28.</span>&nbsp; <span class="chapter-title">Integrált döntési műhely és saját projekt</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../irodalom.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Irodalom</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" aria-controls="quarto-sidebar-section-8" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-8-label">Függelékek</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-8" aria-labelledby="quarto-sidebar-section-8-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fuggelek/a-matematika.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A.</span>&nbsp; <span class="chapter-title">Matematikai alapok</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fuggelek/b-python.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B.</span>&nbsp; <span class="chapter-title">Rövid Python-útmutató</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fuggelek/c-eszkozok.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">C.</span>&nbsp; <span class="chapter-title">Digitális eszközök: alkalmazások, munkafüzetek és notebookok</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fuggelek/d-esetek.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">D.</span>&nbsp; <span class="chapter-title">A könyv esetei és adatai</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fuggelek/e-modelltar.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">E.</span>&nbsp; <span class="chapter-title">Modelltár</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fuggelek/f-fogalomtar.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">F.</span>&nbsp; <span class="chapter-title">Fogalomtár</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Ezen az oldalon</h2>
+   
+  <ul>
+  <li><a href="#sec-ujrakeretezes" id="toc-sec-ujrakeretezes" class="nav-link active" data-scroll-target="#sec-ujrakeretezes"><span class="header-section-number">4.1.</span> Újrakeretezés és eltérő reprezentációk</a></li>
+  <li><a href="#sec-morfologia" id="toc-sec-morfologia" class="nav-link" data-scroll-target="#sec-morfologia"><span class="header-section-number">4.2.</span> Morfológiai mátrix és kompatibilis kombinációk</a></li>
+  <li><a href="#sec-scamper" id="toc-sec-scamper" class="nav-link" data-scroll-target="#sec-scamper"><span class="header-section-number">4.3.</span> SCAMPER: új változatok egy meglévő megoldásból</a></li>
+  <li><a href="#sec-rejtett-korlatok" id="toc-sec-rejtett-korlatok" class="nav-link" data-scroll-target="#sec-rejtett-korlatok"><span class="header-section-number">4.4.</span> Rejtett korlátok és a keretből való kilépés</a></li>
+  <li><a href="#sec-kereses" id="toc-sec-kereses" class="nav-link" data-scroll-target="#sec-kereses"><span class="header-section-number">4.5.</span> Keresési stratégiák és csoportos problémamegoldás</a>
+  <ul class="collapse">
+  <li><a href="#sec-gondolkodasi-nezopont" id="toc-sec-gondolkodasi-nezopont" class="nav-link" data-scroll-target="#sec-gondolkodasi-nezopont"><span class="header-section-number">4.5.1.</span> Nézőpontváltás a megbeszélésben</a></li>
+  </ul></li>
+  <li><a href="#sec-eloszures" id="toc-sec-eloszures" class="nav-link" data-scroll-target="#sec-eloszures"><span class="header-section-number">4.6.</span> Előszűrés és a lehetőségkészlet dokumentálása</a></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/ComplexSystemsIntelligence/modellalapu-donteshozas/edit/main/kezikonyv/fejezetek/04-alternativak.qmd" class="toc-action"><i class="bi bi-github"></i>Oldal szerkesztése</a></li><li><a href="https://github.com/ComplexSystemsIntelligence/modellalapu-donteshozas/issues/new" class="toc-action"><i class="bi empty"></i>Hiba vagy javaslat bejelentése</a></li><li><a href="https://github.com/ComplexSystemsIntelligence/modellalapu-donteshozas/blob/main/kezikonyv/fejezetek/04-alternativak.qmd" class="toc-action"><i class="bi empty"></i>Forrás megtekintése</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../fejezetek/01-modellek.html">I. rész – A döntési helyzet megértése</a></li><li class="breadcrumb-item"><a href="../fejezetek/04-alternativak.html"><span class="chapter-number">4.</span>&nbsp; <span class="chapter-title">Alternatívák előállítása és kreatív problémamegoldás</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-alternativak" class="quarto-section-identifier"><span class="chapter-number">4.</span>&nbsp; <span class="chapter-title">Alternatívák előállítása és kreatív problémamegoldás</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><img src="../abrak/gen/terkep-04.svg" class="img-fluid" style="width:100.0%"></p>
+<div class="nyitokartya" id="kartya-F04"><div class="nk-cim">Hány valóban különböző ötleted van?</div><div class="nk-tartalom">
+<p>Hanna nyelvtanár, és saját tanfolyamot indítana. Elsőre csak az árat variálja: olcsó, közepes vagy prémium kurzus legyen? Amikor egy barátja megkérdezi, kinek és milyen formában tanítana, egészen más ötletek születnek: hétvégi intenzív kurzus nagyszülőknek, online beszélgetőklub kamaszoknak.</p>
+<p><strong>A lényeg:</strong> Új lehetőségek születhetnek, ha az ár mellett a megoldás szerkezetét és a használat módját is változtatjuk.</p>
+<p><strong>Kérdés:</strong> Melyik tulajdonság megváltoztatásával kapnál valóban másik megoldást a saját esetedben?</p>
+</div><div class="nk-lab"><span class="nk-statusz">Szemléltető, kitalált helyzet</span><a class="nk-gomb" href="../../gyakorlat/alkalmazasok/h04-kombinator.html#D08a" target="_blank" rel="noopener">Próbáld ki</a></div></div>
+<p>Egy döntés soha nem lehet jobb a legjobb alternatívánál, amelyet megvizsgáltunk. Ez az egyszerű tény teszi az alternatívák előállítását a döntéshozatal egyik legértékesebb, mégis leggyakrabban elhanyagolt lépésévé. A szervezeti döntések vizsgálatai szerint a döntéshozók gyakran egyetlen lehetőséget mérlegelnek („csináljuk vagy ne”), vagy néhány, egymáshoz nagyon hasonló változatot. Ez a fejezet olyan eljárásokat mutat be, amelyekkel érdemben eltérő lehetőségeket lehet létrehozni, és ezekből egy kezelhető, indokolt rövidlistát lehet készíteni.</p>
+<div class="doboz doboz-cel"><div class="doboz-cim">Tanulási eredmények</div><div class="doboz-tartalom">
+<p>A fejezet végére képes leszel</p>
+<ul>
+<li>legalább négy érdemben eltérő alternatívát előállítani egy döntési helyzetre;</li>
+<li>morfológiai táblát készíteni, és kompatibilitási szabályokkal kizárni az összeférhetetlen kombinációkat;</li>
+<li>SCAMPER-kérdésekkel egy meglévő megoldásból új változatokat képezni;</li>
+<li>felismerni és feloldani a feladat által elő nem írt, önkéntes korlátokat;</li>
+<li>megindokolni a keresési stratégiát (helyi javítás, újrakeretezés, rekombináció, nézőpontváltás);</li>
+<li>előszűrni a lehetőségkészletet, és a kizárás okait dokumentálni.</li>
+</ul>
+</div></div>
+<p>A fejezet a probléma újrakeretezésével kezd, amely az eddigiek folytatása: a <a href="02-problema.html" class="quarto-xref"><span>2</span></a>. fejezetben láttuk, hogy a kérdés megfogalmazása már kijelöli a lehetőségek körét. Ezután két rendszerező eszközt, a morfológiai táblát és a SCAMPER-kérdéssort mutatjuk be. A harmadik szakasz a rejtett korlátokkal, a negyedik a keresés stratégiáival és a csoportos problémamegoldással foglalkozik. A fejezet az előszűréssel és a lehetőségkészlet dokumentálásával zárul.</p>
+<section id="sec-ujrakeretezes" class="level2" data-number="4.1">
+<h2 data-number="4.1" class="anchored" data-anchor-id="sec-ujrakeretezes"><span class="header-section-number">4.1.</span> Újrakeretezés és eltérő reprezentációk</h2>
+<p>Ha a CASE02 kérdése „melyik autót vegyük meg”, az alternatívák autótípusok. Ha a kérdés „hogyan biztosítsuk a szervizmunkatársak mobilitását”, az alternatívák között a bérlet, a megosztott használat, a vegyes flotta és az utazási igény csökkentése is megjelenik. Az <strong>újrakeretezés</strong> a döntési kérdés olyan átfogalmazása, amely a célokhoz közelebb, az eszközöktől távolabb kerül. Keeney értékfókuszú gondolkodása szerint az alternatívák forrása a célok listája: minden alapcélhoz meg kell kérdezni, hogyan lehetne azt másként elérni <span class="citation" data-cites="keeney1992">(<a href="../irodalom.html#ref-keeney1992" role="doc-biblioref">Keeney 1992</a>)</span>.</p>
+<p>Scott Page a problémamegoldás egyik alapgondolatának tartja, hogy ugyanazt a problémát többféle <strong>reprezentációban</strong> (<em>perspektívában</em>) is meg lehet fogalmazni, és egy-egy reprezentáció más megoldásokat tesz könnyen megtalálhatóvá <span class="citation" data-cites="page2007">(<a href="../irodalom.html#ref-page2007" role="doc-biblioref">Page 2007</a>)</span>. Egy útvonal-optimalizálási feladat térképen, távolságtáblázatként vagy gráfként más-más megoldási ötleteket sugall. Az <a href="01-modellek.html#sec-kovetkezo-modell" class="quarto-xref"><span>1.6.3</span></a>. szakaszban ugyanezt láttuk a késések problémájánál: a táblázat, a hálózat és az idősor más okokat tett láthatóvá.</p>
+</section>
+<section id="sec-morfologia" class="level2" data-number="4.2">
+<h2 data-number="4.2" class="anchored" data-anchor-id="sec-morfologia"><span class="header-section-number">4.2.</span> Morfológiai mátrix és kompatibilis kombinációk</h2>
+<div class="nyitokartya" id="kartya-D08a"><div class="nk-cim">Hány megoldás rejlik négy kérdésben?</div><div class="nk-tartalom">
+<p>Egy továbbképzés tervezésekor négy kérdést teszünk fel: kinek, milyen formában, mikor és milyen támogatással. Mindegyikre három-négy válasz adható, és a válaszok kombinációja százötvennél is több elvi lehetőséget ad.</p>
+<p><strong>A lényeg:</strong> A szerkezetet bontsd tulajdonságokra; a kombinációkból olyan lehetőségek is előkerülnek, amelyekre magadtól nem gondoltál volna.</p>
+<p><strong>Kérdés:</strong> Melyik két tulajdonságváltozat nem fér össze a saját esetedben?</p>
+</div><div class="nk-lab"><span class="nk-statusz">Szemléltető, kitalált helyzet</span><a class="nk-gomb" href="../../gyakorlat/alkalmazasok/h04-kombinator.html#D08a" target="_blank" rel="noopener">Próbáld ki</a></div></div>
+<p>A <strong>morfológiai elemzést</strong> Fritz Zwicky asztrofizikus dolgozta ki a mérnöki tervezés rendszerezésére <span class="citation" data-cites="zwicky1969">(<a href="../irodalom.html#ref-zwicky1969" role="doc-biblioref">Zwicky 1969</a>)</span>. Az eljárás egyszerű: a megoldást néhány független tulajdonságra (<em>paraméterre</em>) bontjuk, mindegyikhez felsoroljuk a lehetséges változatokat, majd a változatok kombinációiként állítunk elő alternatívákat. Tom Ritchey kiterjesztette a módszert a nehezen strukturálható társadalmi és szervezeti problémákra, és bevezette a <strong>kompatibilitási elemzést</strong>: a változatpárokat egyenként megvizsgáljuk, és kizárjuk azokat, amelyek nem férnek össze <span class="citation" data-cites="ritchey2011">(<a href="../irodalom.html#ref-ritchey2011" role="doc-biblioref">Ritchey 2011</a>)</span>.</p>
+<div class="doboz doboz-eset7"><div class="doboz-cim">CASE07 – Továbbképzési szolgáltatás felépítése</div><div class="doboz-tartalom">
+<p>Egy egyetem új továbbképzési szolgáltatást tervez. Négy tulajdonságot rögzít: a célcsoportot (pályakezdők, középvezetők, vállalati csapatok, nyugdíj előtt állók), a csatornát (önálló online, élő online, jelenléti, vegyes), az időzítést (hétvégi intenzív, esti heti, munkaidős blokk) és a támogatási formát (mentor, közösségi fórum, vállalati projekt, nincs külön támogatás). Ez <span class="math inline">\(4\cdot4\cdot3\cdot4 = 192\)</span> elvi kombináció. Négy kompatibilitási szabály van: az önálló online képzéshez nem kapcsolható vállalati projekt; a vállalati csapatoknak csak munkaidős blokk szervezhető; jelenléti képzés nem lehet esti heti, mert a résztvevők többsége messziről érkezik; és a nyugdíj előtt állók képzéséhez nem tartozik vállalati projekt. A szabályok után 130 kombináció marad.</p>
+</div></div>
+<div id="fig-morfologia" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-morfologia-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/f04-morfologia.svg" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-morfologia-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<span class="abraszam">4.1. ábra.</span> Morfológiai tábla a CASE07 esetre. A kiemelt út egy kiválasztott alternatíva, a szaggatott vonal egy kizárt változatpárt jelöl.
+</figcaption>
+</figure>
+</div>
+<p>A 130 kombináció sok, de nem is az a cél, hogy mindet értékeljük. A tábla arra jó, hogy <em>szisztematikusan</em> lássuk a lehetőségek terét, és tudatosan válasszunk ki belőle néhány, egymástól érdemben eltérő jelöltet. Egy jó rövidlista a tér különböző részeiről hoz jelölteket: például egy olcsó, önálló online változatot pályakezdőknek, egy mentorált, vegyes képzést középvezetőknek és egy munkaidős, projektalapú programot vállalati csapatoknak.</p>
+<p>A CASE02 öt jelöltje is így keletkezett. A két fő tulajdonság a használati forma (vásárlás, tartós bérlet, megosztott használat) és a hajtás (hibrid, konnektoros hibrid, elektromos). A kombinációk közül a szervezet az alábbi ötöt vizsgálja tovább: <strong>A</strong> hibrid, vásárlás; <strong>B</strong> konnektoros hibrid, tartós bérlet; <strong>C</strong> elektromos, tartós bérlet zöldáram-szerződéssel; <strong>D</strong> elektromos, vásárlás nagy akkumulátorral; <strong>E</strong> kis városi elektromos jármű megosztott használatban, a heti hosszú útra külön bérelt járművel. A jelenlegi állapot (a régi jármű bérletének meghosszabbítása) a viszonyítási alap.</p>
+<div class="doboz doboz-demo"><div class="doboz-cim">Próbáld ki: morfológiai kombinátor</div><div class="doboz-tartalom">
+<p>Előbb becsüld meg, hány kombináció marad a négy kompatibilitási szabály után. Ezután kapcsolj ki és be szabályokat, adj hozzá saját tulajdonságváltozatot, és figyeld meg, hogyan változik a megengedett kombinációk száma. Válassz ki három, egymástól érdemben eltérő jelöltet a rövidlistára.</p>
+</div><iframe class="beagyazott-demo" src="../../gyakorlat/alkalmazasok/h04-kombinator.html#D08a" title="Próbáld ki: morfológiai kombinátor" loading="lazy" style="width:100%;height:1060px;border:1px solid #d8dee6;border-radius:4px;background:#fff"></iframe><p class="demo-lab"><a href="../../gyakorlat/alkalmazasok/h04-kombinator.html#D08a" target="_blank" rel="noopener">Megnyitás külön lapon</a></p></div>
+</section>
+<section id="sec-scamper" class="level2" data-number="4.3">
+<h2 data-number="4.3" class="anchored" data-anchor-id="sec-scamper"><span class="header-section-number">4.3.</span> SCAMPER: új változatok egy meglévő megoldásból</h2>
+<div class="nyitokartya" id="kartya-D08b"><div class="nk-cim">Mi lenne, ha elhagynád a vizsgát?</div><div class="nk-tartalom">
+<p>A tanfolyam évek óta ugyanúgy zajlik: esti előadások, a végén vizsga. Valaki megkérdezi, mi lenne, ha a vizsga helyett a résztvevők egy saját munkahelyi problémát oldanának meg.</p>
+<p><strong>A lényeg:</strong> Egy meglévő megoldás egy-egy elemének szándékos megváltoztatása új változatot hozhat létre.</p>
+<p><strong>Kérdés:</strong> Melyik elemet hagynád el vagy cserélnéd le először a saját megoldásodban?</p>
+</div><div class="nk-lab"><span class="nk-statusz">Szemléltető, kitalált helyzet</span><a class="nk-gomb" href="../../gyakorlat/alkalmazasok/h04-kombinator.html#D08b" target="_blank" rel="noopener">Próbáld ki</a></div></div>
+<p>A <strong>SCAMPER</strong> egy kérdéssor, amelyet Bob Eberle állított össze Alex Osborn ötletgenerálási kérdései alapján <span class="citation" data-cites="eberle1971 osborn1953">(<a href="../irodalom.html#ref-eberle1971" role="doc-biblioref">Eberle 1971</a>; <a href="../irodalom.html#ref-osborn1953" role="doc-biblioref">Osborn 1953</a>)</span>. A betűszó hét műveletet jelöl: <em>substitute</em> (helyettesítés), <em>combine</em> (kombinálás), <em>adapt</em> (átvétel máshonnan), <em>modify</em> (módosítás, nagyítás, kicsinyítés), <em>put to other uses</em> (más célra használás), <em>eliminate</em> (elhagyás) és <em>rearrange/reverse</em> (átrendezés, megfordítás). A morfológiai tábla a lehetőségek terét rendszerezi, a SCAMPER pedig egy meglévő megoldásból kiindulva lép át a tér szomszédos részeibe (<a href="#fig-scamper" class="quarto-xref"><span>4.2</span></a>. ábra).</p>
+<div id="fig-scamper" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-scamper-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/f04-scamper.svg" class="img-fluid figure-img" style="width:92.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-scamper-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<span class="abraszam">4.2. ábra.</span> A SCAMPER hét kérdése egy meglévő megoldásra alkalmazva. Minden kérdés egy új változatot javasol, amelyet ezután a megvalósíthatóság szerint vizsgálni kell.
+</figcaption>
+</figure>
+</div>
+<p>A SCAMPER nem módszertani garancia: egy <em>heurisztikus kérdéssor</em>, amelynek értéke abban áll, hogy rendszeresen rákérdez a megoldás minden elemére. A kérdések egy része nem lesz hasznos egy adott helyzetben, és ez rendben van. A javasolt új változatokat ugyanúgy kell vizsgálni, mint bármely más alternatívát: teljesítik-e a kötelező korlátokat, és érdemben eltérnek-e a meglévőktől.</p>
+<div class="doboz doboz-demo"><div class="doboz-cim">Próbáld ki: SCAMPER-kérdések</div><div class="doboz-tartalom">
+<p>Válassz ki egy SCAMPER-kérdést, és fogalmazz meg vele egy új változatot a kiinduló tanfolyamhoz. Az alkalmazás egymás mellé teszi az eredeti és az új megoldást, és megmutatja, melyik tulajdonságukban térnek el.</p>
+</div><iframe class="beagyazott-demo" src="../../gyakorlat/alkalmazasok/h04-kombinator.html#D08b" title="Próbáld ki: SCAMPER-kérdések" loading="lazy" style="width:100%;height:900px;border:1px solid #d8dee6;border-radius:4px;background:#fff"></iframe><p class="demo-lab"><a href="../../gyakorlat/alkalmazasok/h04-kombinator.html#D08b" target="_blank" rel="noopener">Megnyitás külön lapon</a></p></div>
+</section>
+<section id="sec-rejtett-korlatok" class="level2" data-number="4.4">
+<h2 data-number="4.4" class="anchored" data-anchor-id="sec-rejtett-korlatok"><span class="header-section-number">4.4.</span> Rejtett korlátok és a keretből való kilépés</h2>
+<div class="nyitokartya" id="kartya-D32"><div class="nk-cim">Ki mondta, hogy a vonal nem léphet ki?</div><div class="nk-tartalom">
+<p>Kilenc pontot kell összekötni négy egyenes vonallal, a ceruza felemelése nélkül. A legtöbben a pontok négyzetén belül próbálkoznak, pedig erre semmi sem kötelez.</p>
+<p><strong>A lényeg:</strong> Sok feladatot egy általunk feltételezett, de elő nem írt korlát tesz megoldhatatlanná.</p>
+<p><strong>Kérdés:</strong> Melyik feltételt veszed adottnak a saját problémádban anélkül, hogy bárki előírta volna?</p>
+</div><div class="nk-lab"><span class="nk-statusz">Szemléltető, kitalált helyzet</span><a class="nk-gomb" href="../../gyakorlat/alkalmazasok/h04-kombinator.html#D32" target="_blank" rel="noopener">Próbáld ki</a></div></div>
+<p>A „dobozon kívüli gondolkodás” kifejezés a kilencpontos feladatból ered (<a href="#fig-kilencpont" class="quarto-xref"><span>4.3</span></a>. ábra). A feladat megoldása csak akkor sikerül, ha a vonalak kilépnek a pontok által kijelölt négyzetből; ezt a korlátot azonban senki sem írta elő, a megoldó maga vezette be. A <em>The Decision Book</em> a kreatív gondolkodás egyik alapkérdéseként tárgyalja a rejtett, önkéntes korlátok felismerését <span class="citation" data-cites="krogerus2011">(<a href="../irodalom.html#ref-krogerus2011" role="doc-biblioref">Krogerus és Tschäppeler 2011</a>)</span>.</p>
+<div id="fig-kilencpont" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-kilencpont-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/f04-kilencpont.svg" class="img-fluid figure-img" style="width:72.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-kilencpont-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<span class="abraszam">4.3. ábra.</span> A kilencpontos feladat és egy megoldása. A vonalak kilépnek a pontok négyzetéből, amit a feladat nem tiltott.
+</figcaption>
+</figure>
+</div>
+<p>A döntési helyzetekben a rejtett korlátok jellemzően három forrásból erednek: a megszokásból („mindig is vásároltunk”), a jogosultság téves feltételezéséből („ezt úgysem engedi a pénzügy”) és a rendszerhatár túl szűk megválasztásából (<a href="02-problema.html#sec-rendszerhatar" class="quarto-xref"><span>2.3</span></a>. szakasz). A gyakorlati eljárás: írjuk fel az összes korlátot, és mindegyik mellé azt, <em>ki és milyen dokumentumban</em> írja elő. Ami mellé nem tudunk forrást írni, az gyanús, hogy önkéntes korlát.</p>
+<div class="doboz doboz-demo"><div class="doboz-cim">Próbáld ki: rejtett korlát feloldása</div><div class="doboz-tartalom">
+<p>Egy rövid feladatlistában néhány korlátnak van forrása, néhánynak nincs. Jelöld meg, melyiket tartod valódinak, és oldd fel a forrás nélkülieket. Az alkalmazás megmutatja, milyen új megoldási utak nyílnak meg.</p>
+</div><iframe class="beagyazott-demo" src="../../gyakorlat/alkalmazasok/h04-kombinator.html#D32" title="Próbáld ki: rejtett korlát feloldása" loading="lazy" style="width:100%;height:840px;border:1px solid #d8dee6;border-radius:4px;background:#fff"></iframe><p class="demo-lab"><a href="../../gyakorlat/alkalmazasok/h04-kombinator.html#D32" target="_blank" rel="noopener">Megnyitás külön lapon</a></p></div>
+</section>
+<section id="sec-kereses" class="level2" data-number="4.5">
+<h2 data-number="4.5" class="anchored" data-anchor-id="sec-kereses"><span class="header-section-number">4.5.</span> Keresési stratégiák és csoportos problémamegoldás</h2>
+<p>Az alternatívák keresése felfogható úgy, mint egy <strong>értéktájkép</strong> bejárása: minden lehetséges megoldásnak van egy értéke, és a jó megoldásokat keressük (<a href="#fig-kereses" class="quarto-xref"><span>4.4</span></a>. ábra). A legegyszerűbb stratégia a <strong>helyi keresés</strong> (<em>hill climbing</em>): egy kiinduló megoldásból apró módosításokkal mindig a jobb szomszéd felé lépünk. Ez gyors, de megáll az első helyi csúcson, ahonnan minden apró lépés rontana.</p>
+<div id="fig-kereses" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-kereses-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/f04-kereses.svg" class="img-fluid figure-img" style="width:92.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-kereses-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<span class="abraszam">4.4. ábra.</span> Értéktájkép és keresési stratégiák. A helyi keresés megáll az első csúcson; egy másik reprezentáció vagy két megoldás elemeinek kombinálása át tud lépni egy jobb régióba. Szemléltető ábra.
+</figcaption>
+</figure>
+</div>
+<p>A helyi csúcsból három stratégia vezethet ki. Az <strong>újrakeretezés</strong> más reprezentációt választ, amelyben más megoldások számítanak „szomszédosnak”. A <strong>rekombináció</strong> két jó megoldás elemeit kombinálja; a morfológiai tábla éppen ezt teszi rendszeresen. A <strong>nézőpontváltás</strong> más emberek reprezentációit és heurisztikáit hívja segítségül.</p>
+<p>Lu Hong és Scott Page számítógépes modellje szerint bizonyos feltételek mellett egy sokféle heurisztikát használó csoport jobb megoldást talál, mint az egyénileg legjobb, de egymáshoz hasonló problémamegoldókból álló csoport <span class="citation" data-cites="hong2004">(<a href="../irodalom.html#ref-hong2004" role="doc-biblioref">Hong és Page 2004</a>)</span>. Az eredmény feltételekhez kötött: a problémának elég nehéznek kell lennie, a résztvevőknek egyenként is ügyesnek, és a csoportnak elég nagynak és sokfélének. A sokféleség tehát nem automatikusan előny, hanem <em>akkor</em> értékes, ha a résztvevők valóban eltérő reprezentációkat és heurisztikákat hoznak, és a csoport képes a megoldásokat egymásra építeni <span class="citation" data-cites="page2007">(<a href="../irodalom.html#ref-page2007" role="doc-biblioref">Page 2007</a>)</span>.</p>
+<section id="sec-gondolkodasi-nezopont" class="level3" data-number="4.5.1">
+<h3 data-number="4.5.1" class="anchored" data-anchor-id="sec-gondolkodasi-nezopont"><span class="header-section-number">4.5.1.</span> Nézőpontváltás a megbeszélésben</h3>
+<div class="nyitokartya" id="kartya-D48b"><div class="nk-cim">Mit látna ugyanebben az ötletben egy kételkedő?</div><div class="nk-tartalom">
+<p>Az új képzési ötletről mindenki lelkesen beszél, és senki sem hozza szóba a kockázatokat. A moderátor azt javasolja, hogy tíz percig mindenki csak a lehetséges nehézségeket gyűjtse.</p>
+<p><strong>A lényeg:</strong> Ha a csoport egyszerre csak egyféle szemszögből gondolkodik, a kimaradó szempontok tudatosan előhívhatók.</p>
+<p><strong>Kérdés:</strong> Melyik szemszögből vizsgálnád meg elsőként a saját ötletedet?</p>
+</div><div class="nk-lab"><span class="nk-statusz">Szemléltető, kitalált helyzet</span><a class="nk-gomb" href="../../gyakorlat/alkalmazasok/h04-kombinator.html#D48b" target="_blank" rel="noopener">Próbáld ki</a></div></div>
+<p>Edward de Bono <em>hat gondolkodó kalap</em> módszere szerint a csoport egyszerre egyféle gondolkodási módban dolgozik: tények és információk, érzések, kockázatok, előnyök, új ötletek, illetve a folyamat irányítása <span class="citation" data-cites="debono1985">(<a href="../irodalom.html#ref-debono1985" role="doc-biblioref">Bono 1985</a>)</span>. A módszer nem a résztvevők személyiségét sorolja be, hanem a megbeszélés menetét szervezi: elválasztja egymástól az ötletgyűjtést és a kritikát, és biztosítja, hogy a kockázatok és az előnyök egyaránt szóhoz jussanak. Empirikus alátámasztása korlátozott; <em>gyakorlati keretként</em> érdemes használni, nem igazolt hatékonyságú eljárásként. A tartós csapatszerepeket leíró Belbin-modellt a <a href="26-csapat.html" class="quarto-xref"><span>26</span></a>. fejezet tárgyalja, ott a két megközelítés különbségét is megvizsgáljuk.</p>
+<div class="doboz doboz-demo"><div class="doboz-cim">Próbáld ki: nézőpontváltás egy ötleten</div><div class="doboz-tartalom">
+<p>Válaszd ki az egyik gondolkodási szemszöget, és gyűjts hozzá kérdéseket és érveket egy képzési ötletről. Váltogasd a szemszögeket, és figyeld meg, hogyan bővül a lista.</p>
+</div><iframe class="beagyazott-demo" src="../../gyakorlat/alkalmazasok/h04-kombinator.html#D48b" title="Próbáld ki: nézőpontváltás egy ötleten" loading="lazy" style="width:100%;height:860px;border:1px solid #d8dee6;border-radius:4px;background:#fff"></iframe><p class="demo-lab"><a href="../../gyakorlat/alkalmazasok/h04-kombinator.html#D48b" target="_blank" rel="noopener">Megnyitás külön lapon</a></p></div>
+</section>
+</section>
+<section id="sec-eloszures" class="level2" data-number="4.6">
+<h2 data-number="4.6" class="anchored" data-anchor-id="sec-eloszures"><span class="header-section-number">4.6.</span> Előszűrés és a lehetőségkészlet dokumentálása</h2>
+<p>A sok lehetőségből egy kezelhető rövidlistát kell készíteni. Az előszűrés két lépésből áll. Először a <strong>kötelező korlátokat</strong> alkalmazzuk: ami nem felel meg nekik, kiesik, akármilyen jó egyébként (<a href="07-kriteriumok.html" class="quarto-xref"><span>7</span></a>. fejezet). Másodszor a <strong>dominált</strong> lehetőségeket szűrjük ki: azokat, amelyeknél van egy másik lehetőség, amely minden szempontból legalább olyan jó, és legalább egy szempontból jobb. A dominált alternatívát nincs értelme tovább vizsgálni, mert bármilyen súlyozás mellett van nála jobb.</p>
+<p>Az előszűrés eredményét dokumentálni kell. A <strong>lehetőségkészlet naplója</strong> minden vizsgált lehetőségnél rögzíti, hogy továbbment-e, és ha nem, miért: melyik korlátba ütközött, vagy melyik lehetőség dominálta. Ez két okból fontos. Egyrészt utólag is ellenőrizhető, hogy nem esett-e ki egy jó lehetőség elhamarkodottan. Másrészt ha a körülmények változnak (például enyhül egy korlát), a napló alapján tudjuk, mely lehetőségeket kell újra elővenni.</p>
+<div class="doboz doboz-kitekintes"><div class="doboz-cim">Átviteli példa: mobilitás szélesebb értelemben (CASE02)</div><div class="doboz-tartalom">
+<p>A CASE02 eredeti kérdésére („melyik autót?”) a szervizosztály három autótípust javasolt, mindhárom hibrid, vásárlással. A morfológiai tábla és az újrakeretezés után a lehetőségkészlet kibővült: megjelent a bérlet, a megosztott használat, az elektromos hajtás és a mobilitási igény csökkentése is (például a heti hosszú út egy részének távmunkával való kiváltása). Az igénycsökkentés önálló alternatívaként nem teljesíti a napi feladatokat, ezért kiesett, de egy későbbi kiegészítő intézkedésként a döntési feljegyzésbe került.</p>
+</div></div>
+<div class="doboz doboz-hiba"><div class="doboz-cim">Sok hasonló változat nem gazdag készlet</div><div class="doboz-tartalom">
+<p>Öt, csak árában vagy színében eltérő változat nem öt valódi alternatíva. A rövidlista akkor jó, ha a jelöltek <em>szerkezetükben</em> különböznek, és a lehetőségek terének különböző részeiről érkeznek. A szokatlan ötletet sem szabad csak azért megtartani, mert szokatlan: a megvalósíthatóságát ugyanúgy vizsgálni kell, mint a megszokott megoldásokét.</p>
+</div></div>
+<div class="doboz doboz-osszefoglalo"><div class="doboz-cim">Összefoglalás</div><div class="doboz-tartalom">
+<ul>
+<li>A döntés nem lehet jobb a legjobb megvizsgált alternatívánál; az alternatívák előállítása önálló, értékes lépés.</li>
+<li>Az újrakeretezés a kérdést a célokhoz közelíti, és ezzel tágítja a lehetőségek körét; a különböző reprezentációk más megoldásokat tesznek könnyen elérhetővé.</li>
+<li>A morfológiai tábla a megoldást független tulajdonságokra bontja, a kompatibilitási szabályok kizárják az összeférhetetlen kombinációkat.</li>
+<li>A SCAMPER hét kérdése egy meglévő megoldás elemeit módosítja szándékosan; heurisztikus kérdéssor, nem garancia.</li>
+<li>A rejtett korlátok olyan feltételek, amelyeket senki sem írt elő; a korlátok forrásának kifejezett megadása felszínre hozza őket.</li>
+<li>A helyi keresés megáll az első csúcson; az újrakeretezés, a rekombináció és a nézőpontváltás ki tud lépni belőle; a sokféleség feltételekhez kötött előny.</li>
+<li>Az előszűrés a kötelező korlátokat és a dominanciát alkalmazza, és a lehetőségkészlet naplója minden kizárás okát rögzíti.</li>
+</ul>
+</div></div>
+<div class="doboz doboz-onell"><div class="doboz-cim">Önellenőrzés</div><div class="doboz-tartalom">
+<ol type="1">
+<li>Mi a különbség a morfológiai tábla és a SCAMPER szerepe között?</li>
+<li>Miért nem érdemes egy dominált alternatívát tovább vizsgálni?</li>
+<li>Egy morfológiai táblában három tulajdonság van 3, 4 és 2 változattal. Egy szabály kizárja az első tulajdonság első és a második tulajdonság első változatának együttes választását. Hány kombináció marad?</li>
+<li>Fogalmazz meg a CASE07 kiinduló megoldására (jelenléti esti tanfolyam) egy „más célra használás” típusú SCAMPER-változatot!</li>
+<li>Egy kolléga szerint a csoport sokfélesége mindig jobb megoldást eredményez. Milyen feltételeket hiányolnál ebből az állításból?</li>
+</ol>
+<details class="megoldas"><summary>Megoldás</summary>
+<ol type="1">
+<li>A morfológiai tábla a lehetőségek egész terét rendszerezi független tulajdonságok és változataik kombinációjaként. A SCAMPER egy meglévő megoldásból indul ki, és annak egy-egy elemét változtatja meg, vagyis a tér szomszédos részeibe lép át.</li>
+<li>Mert van egy másik alternatíva, amely minden szempontból legalább olyan jó, és legalább egyben jobb; így bármilyen nemnegatív súlyozás mellett legalább olyan jó lesz, mint a dominált, és egyikben jobb, tehát a dominált sosem lehet egyedüli nyertes.</li>
+<li><span class="math inline">\(3\cdot4\cdot2 = 24\)</span> kombinációból a kizárt pár <span class="math inline">\(1\cdot1\cdot2 = 2\)</span> kombinációt érint, így 22 marad.</li>
+<li>Például: a résztvevők záróprojektje egy szakmai portfólió eleme lesz, amelyet az álláskeresésben is felhasználhatnak; vagy a tananyagból egy nyílt, önállóan is használható online modul készül.</li>
+<li>A Hong–Page-eredmény feltételeit: a probléma legyen elég nehéz, a résztvevők egyenként is ügyesek legyenek, valóban eltérő reprezentációkat és heurisztikákat hozzanak, a csoport elég nagy legyen, és képes legyen a megoldásokat egymásra építeni. Ezek nélkül a sokféleség nem garantál jobb eredményt.</li>
+</ol>
+</details>
+</div></div>
+<div class="doboz doboz-forras"><div class="doboz-cim">Továbbolvasás</div><div class="doboz-tartalom">
+<ul>
+<li>Ritchey, T. (2011): <em>Wicked Problems – Social Messes: Decision Support Modelling with Morphological Analysis.</em> Springer <span class="citation" data-cites="ritchey2011">(<a href="../irodalom.html#ref-ritchey2011" role="doc-biblioref">Ritchey 2011</a>)</span>.</li>
+<li>Keeney, R. L. (1992): <em>Value-Focused Thinking</em>, 7–8. fejezet – alternatívák létrehozása a célokból <span class="citation" data-cites="keeney1992">(<a href="../irodalom.html#ref-keeney1992" role="doc-biblioref">Keeney 1992</a>)</span>.</li>
+<li>Page, S. E. (2007): <em>The Difference.</em> Princeton University Press – reprezentációk, heurisztikák és a sokféleség <span class="citation" data-cites="page2007">(<a href="../irodalom.html#ref-page2007" role="doc-biblioref">Page 2007</a>)</span>.</li>
+<li>Hong, L., Page, S. E. (2004) – a sokféle problémamegoldók csoportjának modellje <span class="citation" data-cites="hong2004">(<a href="../irodalom.html#ref-hong2004" role="doc-biblioref">Hong és Page 2004</a>)</span>.</li>
+</ul>
+</div></div>
+<div class="doboz doboz-labor"><div class="doboz-cim">Gyakorlat</div><div class="doboz-tartalom">
+<p>A Döntési műhely 4. műhelyében a kombinátorral (H04) elkészítheted a CASE07 vagy egy saját döntés morfológiai tábláját, kompatibilitási szabályokat adhatsz meg, és SCAMPER-kérdésekkel, rejtett korlátok feloldásával és nézőpontváltással bővítheted a lehetőségkészletet. A műhely leadandója a morfológiai tábla, a szabályok és az indokolt rövidlista.</p>
+</div></div>
+
+
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-debono1985" class="csl-entry" role="listitem">
+Bono, Edward de. 1985. <em>Six Thinking Hats</em>. Little, Brown.
+</div>
+<div id="ref-eberle1971" class="csl-entry" role="listitem">
+Eberle, Bob. 1971. <em>Scamper: Games for Imagination Development</em>. D.O.K. Publishers.
+</div>
+<div id="ref-hong2004" class="csl-entry" role="listitem">
+Hong, Lu, és Scott E. Page. 2004. <span>„Groups of Diverse Problem Solvers Can Outperform Groups of High-Ability Problem Solvers”</span>. <em>Proceedings of the National Academy of Sciences</em> 101 (46): 16385–89. <a href="https://doi.org/10.1073/pnas.0403723101">https://doi.org/10.1073/pnas.0403723101</a>.
+</div>
+<div id="ref-keeney1992" class="csl-entry" role="listitem">
+Keeney, Ralph L. 1992. <em>Value-Focused Thinking: A Path to Creative Decisionmaking</em>. Harvard University Press.
+</div>
+<div id="ref-krogerus2011" class="csl-entry" role="listitem">
+Krogerus, Mikael, és Roman Tschäppeler. 2011. <em>The Decision Book: Fifty Models for Strategic Thinking</em>. Fordította Jenny Piening. Profile Books.
+</div>
+<div id="ref-osborn1953" class="csl-entry" role="listitem">
+Osborn, Alex F. 1953. <em>Applied Imagination: Principles and Procedures of Creative Thinking</em>. Scribner.
+</div>
+<div id="ref-page2007" class="csl-entry" role="listitem">
+Page, Scott E. 2007. <em>The Difference: How the Power of Diversity Creates Better Groups, Firms, Schools, and Societies</em>. Princeton University Press.
+</div>
+<div id="ref-ritchey2011" class="csl-entry" role="listitem">
+Ritchey, Tom. 2011. <em>Wicked Problems – Social Messes: Decision Support Modelling with Morphological Analysis</em>. Springer. <a href="https://doi.org/10.1007/978-3-642-19653-9">https://doi.org/10.1007/978-3-642-19653-9</a>.
+</div>
+<div id="ref-zwicky1969" class="csl-entry" role="listitem">
+Zwicky, Fritz. 1969. <em>Discovery, Invention, Research through the Morphological Approach</em>. Macmillan.
+</div>
+</div>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Kimásolva!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Kimásolva!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/complexsystemsintelligence\.github\.io\/modellalapu-donteshozas\/kezikonyv\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../fejezetek/03-itelet.html" class="pagination-link" aria-label="Emberi ítélet, önismeret és döntési torzítások">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">3.</span>&nbsp; <span class="chapter-title">Emberi ítélet, önismeret és döntési torzítások</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../fejezetek/05-prioritasok.html" class="pagination-link" aria-label="Személyes célok, figyelem és prioritások">
+        <span class="nav-page-text"><span class="chapter-number">5.</span>&nbsp; <span class="chapter-title">Személyes célok, figyelem és prioritások</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>© 2026 Abonyi János · Pannon Egyetem · CC BY-NC-SA 4.0</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/ComplexSystemsIntelligence/modellalapu-donteshozas/edit/main/kezikonyv/fejezetek/04-alternativak.qmd" class="toc-action"><i class="bi bi-github"></i>Oldal szerkesztése</a></li><li><a href="https://github.com/ComplexSystemsIntelligence/modellalapu-donteshozas/issues/new" class="toc-action"><i class="bi empty"></i>Hiba vagy javaslat bejelentése</a></li><li><a href="https://github.com/ComplexSystemsIntelligence/modellalapu-donteshozas/blob/main/kezikonyv/fejezetek/04-alternativak.qmd" class="toc-action"><i class="bi empty"></i>Forrás megtekintése</a></li></ul></div></div>
+    <div class="nav-footer-right">
+<p><a href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/">Döntési műhely</a> · <a href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/kartyak.html" target="_blank" rel="noopener">Kártyalapozó</a></p>
+</div>
+  </div>
+</footer>
+
+
+
+
+<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>
