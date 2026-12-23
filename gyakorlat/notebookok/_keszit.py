@@ -161,16 +161,16 @@ for eps in [16, 18, 19]:
  ("code", '''ref = referencia("case03_eredmenyek.json")
 all([egyezik("megengedett", len(meg), ref["megengedett"]), egyezik("max. eredmény", int(best @ E), ref["max_eredmeny"][0]["eredmeny"])])'''),
 ])
-NB["N14.ipynb"] = nb("14. gyakorlat – Döntési fa, hasznosság és küszöb", "A notebook a vonatjegy-példa döntési fáját göngyölíti vissza, exponenciális hasznossággal biztos egyenértéket és döntési küszöböket számol.", [
- ("code", '''olcso, uj, kesoi, p = 200, 400, 400, 0.4
-EV = (1 - p) * olcso + p * (olcso + uj); print("korai jegy várható költsége:", EV, "· későbbi jegy:", kesoi)
+NB["N14.ipynb"] = nb("14. gyakorlat – Döntési fa, hasznosság és küszöb", "A notebook a szállítási döntés fáját göngyölíti vissza (közúti szállítás késési kockázattal vagy biztos légi szállítás, ezer Ft), exponenciális hasznossággal biztos egyenértéket és döntési küszöböket számol.", [
+ ("code", '''olcso, uj, kesoi, p = 200, 400, 400, 0.4   # közúti díj, pótlás késés esetén, légi díj (ezer Ft), késési esély
+EV = (1 - p) * olcso + p * (olcso + uj); print("közúti szállítás várható költsége:", EV, "· légi szállítás:", kesoi)
 def CE(R, p=p): return R * np.log((1 - p) * np.exp(olcso / R) + p * np.exp((olcso + uj) / R))
 print("biztos egyenérték (R = 300):", hu(CE(300), 1))
 from scipy.optimize import brentq
 Rstar = brentq(lambda R: CE(R) - kesoi, 100, 5000); pstar = brentq(lambda q: CE(300, q) - kesoi, 0.01, 0.99)
 print("indifferens kockázattűrés R* =", hu(Rstar, 1), "· kockázatkerülő küszöb p*(R = 300) =", hu(pstar, 3), "· kockázatsemleges küszöb:", (kesoi - olcso) / uj)'''),
  ("code", '''qs = np.linspace(0, 1, 101); plt.plot(qs, (1 - qs) * olcso + qs * (olcso + uj), label="várható költség"); plt.plot(qs, [CE(300, q) for q in qs], label="biztos egyenérték (R = 300)")
-plt.axhline(kesoi, ls="--", color=PE["szurke"], label="későbbi jegy"); plt.xlabel("lekésési valószínűség"); plt.ylabel("költség"); plt.legend(); plt.tight_layout()'''),
+plt.axhline(kesoi, ls="--", color=PE["szurke"], label="légi szállítás"); plt.xlabel("a késés valószínűsége"); plt.ylabel("költség (ezer Ft)"); plt.legend(); plt.tight_layout()'''),
  ("md", "## Ellenőrzés a tankönyv számaival (360; 425; 493; 0,339)"),
  ("code", '''all([egyezik("EV", EV, 360), egyezik("CE", CE(300), 425, 2e-3), egyezik("R*", Rstar, 493, 2e-3), egyezik("p*", pstar, 0.339, 3e-3)])'''),
 ])
@@ -226,7 +226,7 @@ assert not set(itr) & set(ite), "a tesztadat nem vehet részt az illesztésben";
  ("code", '''ref = referencia("case04_eredmenyek.json")["elorejelzes"]
 all(egyezik(f"MAE – {n}", H.loc[n, "MAE"], ref[n]["MAE"]) for n in P)'''),
 ])
-NB["N18.ipynb"] = nb("18. gyakorlat – Készlet, áram és késleltetett visszacsatolás", "A notebook a CASE04 hátralékának heti pályáját számolja egyszeri és tartós beavatkozással, és egy késleltetett visszacsatolású változattal.", [
+NB["N18.ipynb"] = nb("18. gyakorlat – Készletek, áramok és visszacsatolás", "A notebook a CASE04 hátralékának heti pályáját számolja egyszeri és tartós beavatkozással és késleltetett visszacsatolással, majd egy gyártási lánc belülről jövő hullámát szimulálja.", [
  ("code", '''def hatralek(hetek=20, be=500, kap=480, extra_het=(4,), extra=150, B0=300, tartos=None, kes=0):
     B = [B0]
     for h in range(hetek):
@@ -243,11 +243,22 @@ print("20. hét:", H1[20], H2[20], "· a tartós beavatkozás csúcsa:", H2.max(
     return B
 for g, kes in [(0.3, 0), (0.3, 3), (0.8, 3)]: plt.plot(visszacs(g, kes), label=f"erősség {g}, késés {kes}")
 plt.xlabel("hét"); plt.legend(); plt.tight_layout()'''),
- ("md", "## Ellenőrzés (550; csúcs 420 a 6. héten; 140)"),
+ ("md", "## Belülről jövő hullám: rendelés az úton lévő mennyiség figyelembevételével\n\nA vevői kereslet a 10. héten egyszer, 10%-kal megnő. A gyár a rendelést a raktárhiány alapján igazítja; a β paraméter azt adja meg, mennyire veszi számba a hathetes gyártásban már úton lévő mennyiséget."),
+ ("code", '''def hullam(Ti=4, beta=0, L=6, Ts=4, fedez=2, D0=100, D1=110, het=10, hetek=150):
+    Dv, I, pipe, P = D0, fedez * D0, [D0] * L, []
+    for h in range(hetek + 1):
+        D = D1 if h >= het else D0
+        kesz = pipe.pop(0); I += kesz - D; Dv += (D - Dv) / Ts           # raktár (db) és simított kereslet (db/hét)
+        O = max(0, Dv + (fedez * Dv - I) / Ti + beta * (L * Dv - sum(pipe)) / Ti); pipe.append(O); P.append(kesz)
+    return np.array(P)
+for Ti, b in [(4, 0), (4, 1), (2, 0)]: plt.plot(hullam(Ti, b), label=f"igazítási idő {Ti} hét, β = {b}")
+plt.axhline(110, ls="--", color=PE["szurke"]); plt.ylim(0, 200); plt.xlabel("hét"); plt.ylabel("termelés (db/hét)"); plt.legend(); plt.tight_layout()
+print("csúcs β = 0:", hullam().max().round(1), "· β = 1:", hullam(beta=1).max().round(1))'''),
+ ("md", "## Ellenőrzés (550; csúcs 420 a 6. héten; a hullám csúcsa 129)"),
  ("code", '''ref = referencia("case04_eredmenyek.json")
-all([egyezik("egyszeri, 20. hét", H1[20], ref["hatralek_egyszeri"][20]), egyezik("tartós, 20. hét", H2[20], ref["hatralek_tartos"][20]), egyezik("csúcs", H2.max(), 420)])'''),
+all([egyezik("egyszeri, 20. hét", H1[20], ref["hatralek_egyszeri"][20]), egyezik("tartós, 20. hét", H2[20], ref["hatralek_tartos"][20]), egyezik("csúcs", H2.max(), 420), egyezik("hullám csúcsa (β = 0)", hullam().max(), 129, 2e-3)])'''),
 ])
-NB["N19.ipynb"] = nb("19. gyakorlat – Markov-lánc: rendelkezésre állás, elnyelés, költség", "A notebook a CASE02 járművének háromállapotú Markov-láncával két karbantartási politikát hasonlít össze.", [
+NB["N19.ipynb"] = nb("19. gyakorlat – Markov-lánc: rendelkezésre állás, elnyelés, költség", "A notebook a CASE02 járművének háromállapotú Markov-láncával két karbantartási politikát hasonlít össze, majd egy ügyfélszolgálati iroda várakozási sorait számolja.", [
  ("code", '''P_h = np.array([[0.85, 0.12, 0.03], [0.60, 0.35, 0.05], [0, 0, 1.]]); P_k = np.array([[0.92, 0.07, 0.01], [0.60, 0.35, 0.05], [0, 0, 1.]])
 assert np.allclose(P_h.sum(1), 1) and np.allclose(P_k.sum(1), 1), "minden sor összege 1"
 p0 = np.array([1, 0, 0.]); print("két hónap után (halasztás):", (p0 @ np.linalg.matrix_power(P_h, 2)).round(4))
@@ -258,9 +269,18 @@ def politika(P, karb):
 pd.DataFrame({"halasztás": politika(P_h, False), "karbantartás": politika(P_k, True)}, index=["rendelkezésre állás", "12 havi költség (M Ft, hónap eleji állapot)", "várható idő a cseréig (hó)"]).round(3)'''),
  ("code", '''Pc = P_h.copy(); Pc[2] = [1, 0, 0]; vals, vecs = np.linalg.eig(Pc.T); pi = np.abs(vecs[:, np.argmin(abs(vals - 1))].real); pi /= pi.sum(); print("stacionárius eloszlás (cserével):", pi.round(3))
 s = [p0]; [s.append(s[-1] @ P_h) for _ in range(36)]; plt.plot(np.array(s)); plt.legend(["működik", "javítás alatt", "cserére vár"]); plt.xlabel("hónap"); plt.tight_layout()'''),
+ ("md", "## Várakozási sorok: két külön sor, közös sor, harmadik ablak\n\nÓránként átlagosan 16 ügyfél érkezik, egy ügyintézés átlagosan 6 percig tart (μ = 10 ügyfél/óra)."),
+ ("code", '''from math import factorial
+def mmc(lam, mu, c):
+    """Az M/M/c sor átlagos átfutási ideje (perc) és a rendszerben lévők átlagos száma."""
+    a, r = lam / mu, lam / (c * mu); assert r < 1, "a terheltség legyen 1 alatt"
+    p0 = 1 / (sum(a**k / factorial(k) for k in range(c)) + a**c / (factorial(c) * (1 - r)))
+    Lq = p0 * a**c * r / (factorial(c) * (1 - r) ** 2); W = Lq / lam + 1 / mu; return W * 60, lam * W
+for nev, (lam, c) in {"két külön sor (ablakonként)": (8, 1), "közös sor, két ablak": (16, 2), "közös sor, három ablak": (16, 3), "18 ügyfél/óra, külön sorok": (9, 1), "18 ügyfél/óra, közös sor": (18, 2)}.items():
+    W, Lr = mmc(lam, 10, c); print(f"{nev:28s} W = {hu(W, 1)} perc · L = λW = {hu(Lr, 2)}")'''),
  ("md", "## Ellenőrzés"),
  ("code", '''ref = referencia("case02_markov.json"); h, k = politika(P_h, False), politika(P_k, True)
-all([egyezik("2 hónap működik", (p0 @ np.linalg.matrix_power(P_h, 2))[0], 0.7945), egyezik("elnyelés (halasztás)", h[2], 30.2, 2e-3), egyezik("elnyelés (karbantartás)", k[2], 72.0, 2e-3), egyezik("költség (halasztás)", h[1], ref["halasztás"]["koltseg_12"]), egyezik("költség (karbantartás)", k[1], ref["karbantartás"]["koltseg_12"])])'''),
+all([egyezik("külön sorok (perc)", mmc(8, 10, 1)[0], 30), egyezik("közös sor (perc)", mmc(16, 10, 2)[0], 16.667), egyezik("három ablak (perc)", mmc(16, 10, 3)[0], 7.17, 2e-3), egyezik("2 hónap működik", (p0 @ np.linalg.matrix_power(P_h, 2))[0], 0.7945), egyezik("elnyelés (halasztás)", h[2], 30.2, 2e-3), egyezik("elnyelés (karbantartás)", k[2], 72.0, 2e-3), egyezik("költség (halasztás)", h[1], ref["halasztás"]["koltseg_12"]), egyezik("költség (karbantartás)", k[1], ref["karbantartás"]["koltseg_12"])])'''),
 ])
 NB["N20.ipynb"] = nb("20. gyakorlat – Diffúzió, küszöbkaszkád és útfüggőség", "A notebook a Bass-modellt, a Granovetter-féle küszöbkaszkádot és a Pólya-urnát szimulálja; azonos beállítású futásokat hasonlít össze.", [
  ("code", '''p, q, m = 0.03, 0.38, 1000; N = 0; uj = []
@@ -338,12 +358,12 @@ for m in [6, 7, 8, 9, 10]: print(m, "vs 10 – garantált várható eredmény:",
  ("code", '''ref = referencia("case03_jatek_eredmenyek.json")
 all([egyezik("q*", q, ref["vegyes_p_nagy"]), egyezik("Blotto 8 vs 10", blotto(8, 10)[0], ref["blotto_10"]["8"]["ertek"]), egyezik("Blotto 9 vs 10", blotto(9, 10)[0], ref["blotto_10"]["9"]["ertek"])])'''),
 ])
-NB["N23.ipynb"] = nb("23. gyakorlat – Közös víztartály: készletmérleg és ösztönzők", "A notebook a CASE06 tartályát szimulálja három szabállyal és egy csalóval, és minden futásban ellenőrzi, hogy a készletmérleg bezárul.", [
+NB["N23.ipynb"] = nb("23. gyakorlat – Közös víztározó: készletmérleg és ösztönzők", "A notebook a CASE06 ipari parki víztározóját szimulálja három szabállyal és egy csalóval, és minden futásban ellenőrzi, hogy a készletmérleg bezárul.", [
  ("code", '''sys.path.insert(0, str(betolt("case06_tartaly.py").parent)); import importlib, case06_tartaly as c6
 for sz in ["szabad", "kvota", "merev"]:
-    r = c6.futtat(sz); print(f"{sz:7s} haszon {r['haszon']:6.1f} · hiány {r['hiany']:5.1f} m³ · túlfolyás {r['tulfolyas']:4.1f} · mérleghiba {r['merleg_hiba']}")
+    r = c6.futtat(sz); print(f"{sz:7s} haszon {r['haszon']:6.1f} · hiány {r['hiany']:5.1f} ezer m³ · túlfolyás {r['tulfolyas']:4.1f} · mérleghiba {r['merleg_hiba']}")
     plt.plot(r["keszlet"], label=sz)
-plt.axvspan(8, 18, color="#FAF0D2"); plt.xlabel("hét"); plt.ylabel("készlet (m³)"); plt.legend(); plt.tight_layout()'''),
+plt.axvspan(8, 18, color="#FAF0D2"); plt.xlabel("hét"); plt.ylabel("készlet (ezer m³)"); plt.legend(); plt.tight_layout()'''),
  ("code", '''import json; R = json.loads(betolt("case06_tartaly_eredmenyek.json").read_text(encoding="utf-8")); print("egy csaló hatása:", R["osztonzo"])
 # közjószág-játék: n = 5, e = 10, r = 2
 n, e, r = 5, 10, 2; print("egy befizetett egység visszatérülése:", r / n, "· potyázó kifizetése:", e + r * (n - 1) * e / n)'''),
@@ -407,17 +427,18 @@ def _fejezetcim(n):
 def demo_cellak(n):
     d = fejezet_demok(n)
     if not d: return []
-    c = [("md", f"## A tankönyv Python-demói ({n}. fejezet)\n\nAz alábbi cellák a kézikönyv {n}. fejezetének Python-demói, "
-                "változtatás nélkül. A paraméterek átírásával saját kísérletet futtathatsz; a kód magyarázatát a kézikönyv "
+    c = [("md", f"## A tankönyv Python-demói ({n}. fejezet)\n\nAz alábbi cellák a tankönyv {n}. fejezetének Python-demói, "
+                "változtatás nélkül. A paraméterek átírásával saját kísérletet futtathatsz; a kód magyarázatát a tankönyv "
                 "B. függeléke (rövid Python-útmutató) adja.")]
     for cim, kod in d: c += [("md", f"### {cim}"), ("code", kod)]
     return c
 
-for _nev in list(NB): NB[_nev] = NB[_nev] + demo_cellak(int(_nev[1:3]))
-for _n in range(1, 29):
+for _nev in list(NB):
+    if not _nev[3:4].isalpha(): NB[_nev] = NB[_nev] + demo_cellak(int(_nev[1:3]))
+for _n in range(1, 28):
     _nev = f"N{_n:02d}.ipynb"
     if _nev not in NB and fejezet_demok(_n):
-        NB[_nev] = nb(f"{_n}. gyakorlat – {_fejezetcim(_n)}", f"A notebook a kézikönyv {_n}. fejezetének Python-demóit futtatja; a cellák a könyv kódjával azonosak.", []) + demo_cellak(_n)
+        NB[_nev] = nb(f"{_n}. gyakorlat – {_fejezetcim(_n)}", f"A notebook a tankönyv {_n}. fejezetének Python-demóit futtatja; a cellák a könyv kódjával azonosak.", []) + demo_cellak(_n)
 NB = dict(sorted(NB.items()))
 
 def keszit(nev, cellak, futtat=True):

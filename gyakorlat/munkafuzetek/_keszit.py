@@ -376,27 +376,27 @@ def e13():
 M["E13"] = e13
 # ------------------------------------------------------------------ E14
 def e14():
-    m = Munkafuzet("E14", "Döntési fa és kockázati attitűd", 14, "A vonatjegy-példa döntési fájának visszagöngyölítése, exponenciális hasznosság, biztos egyenérték és döntési küszöb.",
-                   ["A Bemenet lapon módosíthatod a valószínűséget, a jegyárakat és a kockázattűrést (R).", "A Számítás lap visszagöngyölíti a fát.", "Az Érzékenység lap a lekésési valószínűség függvényében mutatja a várható költséget és a biztos egyenértéket."])
-    m.cim(B, 1, 1, "Vonatjegy-példa"); m.lap(B).column_dimensions["A"].width = 36
-    for i, (n, v) in enumerate([("Lekésési valószínűség p", 0.4), ("Korai olcsó jegy ára", 200), ("Új jegy ára lekésés esetén", 400), ("Későbbi jegy ára", 400), ("Kockázattűrés R", 300)], 3): m.k(B, i, 1, n); m.be(B, i, 2, v)
+    m = Munkafuzet("E14", "Döntési fa és kockázati attitűd", 14, "A szállítási döntés fájának visszagöngyölítése (közúti szállítás késési kockázattal vagy biztos légi szállítás), exponenciális hasznosság, biztos egyenérték és döntési küszöb.",
+                   ["A Bemenet lapon módosíthatod a késési valószínűséget, a szállítási díjakat és a kockázattűrést (R).", "A Számítás lap visszagöngyölíti a fát.", "Az Érzékenység lap a késési valószínűség függvényében mutatja a várható költséget és a biztos egyenértéket."])
+    m.cim(B, 1, 1, "Szállítási döntés (ezer Ft)"); m.lap(B).column_dimensions["A"].width = 36
+    for i, (n, v) in enumerate([("Késési valószínűség p", 0.4), ("Közúti szállítás díja", 200), ("Pótlás többletköltsége késés esetén", 400), ("Légi szállítás díja", 400), ("Kockázattűrés R", 300)], 3): m.k(B, i, 1, n); m.be(B, i, 2, v)
     p, o, u, k, R = (q(B, f"$B${i}") for i in range(3, 8))
-    rows = [("Elérés valószínűsége", f"=1-{p}"), ("Valószínűségek összege (= 1?)", f"=B3+{p}"), ("Korai jegy: költség, ha eléri", f"={o}"), ("Korai jegy: költség, ha lekési", f"={o}+{u}"),
-            ("Korai jegy várható költsége", "=B3*B5+(1-B3)*B6"), ("Biztos egyenérték (u = −exp(c/R))", f"={R}*LN(B3*EXP(B5/{R})+(1-B3)*EXP(B6/{R}))"),
-            ("Döntés (várható költség)", f'=IF(B7<{k},"korai jegy","későbbi jegy")'), ("Döntés (kockázatkerülő)", f'=IF(B8<{k},"korai jegy","későbbi jegy")'), ("Kockázatsemleges küszöb p*", f"=({k}-{o})/{u}")]
+    rows = [("Időben odaérés valószínűsége", f"=1-{p}"), ("Valószínűségek összege (= 1?)", f"=B3+{p}"), ("Közúti: költség, ha időben odaér", f"={o}"), ("Közúti: költség, ha késik", f"={o}+{u}"),
+            ("Közúti szállítás várható költsége", "=B3*B5+(1-B3)*B6"), ("Biztos egyenérték (u = −exp(c/R))", f"={R}*LN(B3*EXP(B5/{R})+(1-B3)*EXP(B6/{R}))"),
+            ("Döntés (várható költség)", f'=IF(B7<{k},"közúti szállítás","légi szállítás")'), ("Döntés (kockázatkerülő)", f'=IF(B8<{k},"közúti szállítás","légi szállítás")'), ("Kockázatsemleges küszöb p*", f"=({k}-{o})/{u}")]
     m.fej(SZ, 1, 1, ["Lépés", "Érték"], [38, 16])
     for i, (n, f) in enumerate(rows, 3): m.k(SZ, i, 1, n); m.k(SZ, i, 2, f, "0.000")
     m.cim(ER, 1, 1, "Eredmény"); m.lap(ER).column_dimensions["A"].width = 38; m.lap(ER).column_dimensions["B"].width = 20
-    for i, (n, c) in enumerate([("Várható költség (korai)", "B7"), ("Biztos egyenérték (korai)", "B8"), ("Későbbi jegy", None), ("Döntés kockázatsemlegesen", "B9"), ("Döntés kockázatkerülőként", "B10"), ("Kockázatsemleges küszöb", "B11")], 3):
+    for i, (n, c) in enumerate([("Várható költség (közúti)", "B7"), ("Biztos egyenérték (közúti)", "B8"), ("Légi szállítás", None), ("Döntés kockázatsemlegesen", "B9"), ("Döntés kockázatkerülőként", "B10"), ("Kockázatsemleges küszöb", "B11")], 3):
         m.k(ER, i, 1, n); m.k(ER, i, 2, f"={q(SZ, c)}" if c else f"={k}", "0.000")
-    m.fej(ERZ, 1, 1, ["p", "Várható költség", "Biztos egyenérték", "Későbbi jegy"], [8, 16, 18, 14])
+    m.fej(ERZ, 1, 1, ["p", "Várható költség", "Biztos egyenérték", "Légi szállítás"], [8, 16, 18, 14])
     for i in range(21):
         r = i + 2; m.k(ERZ, r, 1, round(i * 0.05, 2), "0.00"); m.k(ERZ, r, 2, f"=(1-A{r})*{o}+A{r}*({o}+{u})", "0.0"); m.k(ERZ, r, 3, f"={R}*LN((1-A{r})*EXP({o}/{R})+A{r}*EXP(({o}+{u})/{R}))", "0.0"); m.k(ERZ, r, 4, f"={k}")
-    grafikon(m, ERZ, "Költség a lekésési valószínűség függvényében", Reference(m.lap(ERZ), min_col=1, min_row=2, max_row=22), Reference(m.lap(ERZ), min_col=2, max_col=4, min_row=1, max_row=22), "F2", "line")
+    grafikon(m, ERZ, "Költség a késési valószínűség függvényében", Reference(m.lap(ERZ), min_col=1, min_row=2, max_row=22), Reference(m.lap(ERZ), min_col=2, max_col=4, min_row=1, max_row=22), "F2", "line")
     m.feltevés("Költségre vonatkozó exponenciális hasznosság: u(c) = −exp(c/R); a biztos egyenérték CE = R·ln(E[exp(c/R)]).")
     m.forras("Raiffa, H. (1968): Decision Analysis. Addison-Wesley."); m.forras("Howard, R. A. (1988): Decision analysis: practice and promise. Management Science 34(6), 679–695.")
     m.ellenoriz("Várható költség", f"={q(SZ, 'B7')}", 360); m.ellenoriz("Biztos egyenérték (R = 300)", f"={q(SZ, 'B8')}", 425, 2e-3); m.ellenoriz("Kockázatsemleges küszöb", f"={q(SZ, 'B11')}", 0.5)
-    m.ellenoriz("Döntés kockázatkerülőként", f"={q(SZ, 'B10')}", "későbbi jegy")
+    m.ellenoriz("Döntés kockázatkerülőként", f"={q(SZ, 'B10')}", "légi szállítás")
     return m
 M["E14"] = e14
 # ------------------------------------------------------------------ E14b
@@ -608,14 +608,14 @@ def e22():
 M["E22"] = e22
 # ------------------------------------------------------------------ E23
 def e23():
-    m = Munkafuzet("E23", "Közös víztartály: készletmérleg és ösztönzők", 23, "A CASE06 tartályának heti készletmérlege három használati szabállyal és egy csalóval; a készlet és a használók haszna külön, a mérleg minden változatban ellenőrizve.",
-                   ["A Bemenet lapon módosíthatod a tartály, a beáramlás, az igények és az értékek paramétereit.", "A Számítás lap négy változatot számol hétről hétre: szabad hozzáférés, állapotfüggő kvóta, állandó korlát, kvóta egy csalóval.", "Az Eredmény lap összesít, és ellenőrzi a készletmérleget (kezdő + beáramlás − kivétel − túlfolyás − záró = 0)."])
+    m = Munkafuzet("E23", "Közös víztározó: készletmérleg és ösztönzők", 23, "A CASE06 ipari parki víztározójának heti készletmérlege három használati szabállyal és egy csalóval; a készlet és a használók haszna külön, a mérleg minden változatban ellenőrizve.",
+                   ["A Bemenet lapon módosíthatod a tározó, a beáramlás, az igények és az értékek paramétereit.", "A Számítás lap négy változatot számol hétről hétre: szabad hozzáférés, állapotfüggő kvóta, állandó korlát, kvóta egy csalóval.", "Az Eredmény lap összesít, és ellenőrzi a készletmérleget (kezdő + beáramlás − kivétel − túlfolyás − záró = 0)."])
     m.cim(B, 1, 1, "Paraméterek"); m.lap(B).column_dimensions["A"].width = 38
-    par = [("Tartály kapacitása (m³)", 120), ("Kezdő készlet (m³)", 80), ("Használók száma", 5), ("Alapigény / fő / hét (m³)", 2), ("Többlethasználat / fő / hét (m³)", 2), ("Az alapigény értéke (pont/m³)", 3),
-           ("A többlet értéke (pont/m³)", 1), ("Hiány pótlásának költsége (pont/m³)", 4), ("Kvótaküszöb (m³)", 70)]
+    par = [("Tározó kapacitása (ezer m³)", 120), ("Kezdő készlet (ezer m³)", 80), ("Használók száma", 5), ("Alapigény / fő / hét (ezer m³)", 2), ("Többlethasználat / fő / hét (ezer m³)", 2), ("Az alapigény értéke (pont/ezer m³)", 3),
+           ("A többlet értéke (pont/ezer m³)", 1), ("Hiány pótlásának költsége (pont/ezer m³)", 4), ("Kvótaküszöb (ezer m³)", 70)]
     for i, (n, v) in enumerate(par, 3): m.k(B, i, 1, n); m.be(B, i, 2, v)
     P = {k: q(B, f"$B${i}") for i, k in enumerate(["cap", "S0", "n", "alap", "tobb", "va", "vt", "h", "kusz"], 3)}
-    m.fej(B, 13, 1, ["Hét", "Beáramlás (m³)"])
+    m.fej(B, 13, 1, ["Hét", "Beáramlás (ezer m³)"])
     for w in range(26): m.k(B, 14 + w, 1, w + 1); m.be(B, 14 + w, 2, 5 if 8 <= w < 18 else 16)
     blokkok = [("szabad", 2), ("kvóta", 9), ("korlát", 16), ("kvóta + 1 csaló", 23)]
     for nev, c0 in blokkok:
@@ -646,7 +646,7 @@ def e23():
         for k in (2, 3, 4, 5): m.k(SZ, zar, c0 + k, f"=SUM({CL(c0+k)}2:{CL(c0+k)}27)", "0.0")
         m.k(SZ, zar + 1, c0, f"=MIN({P['cap']},{CL(c0)}27-{CL(c0+2)}27+{q(B, '$B$39')})", "0.0")
     m.k(SZ, zar + 1, 1, "záró készlet"); m.k(SZ, zar, 29, "=SUM(AC2:AC27)", "0.0"); m.k(SZ, zar, 30, "=SUM(AD2:AD27)", "0.0")
-    m.cim(ER, 1, 1, "Összevetés"); m.fej(ER, 3, 1, ["Szabály", "Közös haszon", "Hiány (m³)", "Túlfolyás (m³)", "Záró készlet", "Mérleghiba"], [20, 14, 12, 14, 14, 12])
+    m.cim(ER, 1, 1, "Összevetés"); m.fej(ER, 3, 1, ["Szabály", "Közös haszon", "Hiány (ezer m³)", "Túlfolyás (ezer m³)", "Záró készlet", "Mérleghiba"], [20, 14, 12, 14, 14, 12])
     for i, (nev, c0) in enumerate(blokkok):
         r = 4 + i; c = lambda k: CL(c0 + k)
         m.k(ER, r, 1, nev); m.k(ER, r, 2, f"={q(SZ, f'{c(5)}{zar}')}", "0.0"); m.k(ER, r, 3, f"={q(SZ, f'{c(3)}{zar}')}", "0.0"); m.k(ER, r, 4, f"={q(SZ, f'{c(4)}{zar}')}", "0.0"); m.k(ER, r, 5, f"={q(SZ, f'{c(0)}{zar+1}')}", "0.0")
@@ -658,7 +658,7 @@ def e23():
     m.feltevés("A hiányzó alapigényt lajtos kocsival pótolják; hiány esetén a kivehető vizet egyenlően osztják el. Heti időlépés, a túlfolyás a kapacitás feletti rész.")
     m.feltevés("A csaló a kvóta idején is a teljes igényét (alap + többlet) kivenné; a szabály betartása nem mérhető, ezért nincs szankció.")
     m.forras("Ostrom, E. (1990): Governing the Commons. Cambridge University Press."); m.forras("Hardin, G. (1968): The tragedy of the commons. Science 162(3859), 1243–1248.")
-    for n, c, v in [("Szabad hozzáférés haszna", "B4", 650), ("Kvóta haszna", "B5", 840), ("Állandó korlát haszna", "B6", 780), ("Kvóta + 1 csaló haszna", "B7", 790), ("Szabad: hiány (m³)", "C4", 40), ("Korlát: túlfolyás (m³)", "D6", 8),
+    for n, c, v in [("Szabad hozzáférés haszna", "B4", 650), ("Kvóta haszna", "B5", 840), ("Állandó korlát haszna", "B6", 780), ("Kvóta + 1 csaló haszna", "B7", 790), ("Szabad: hiány (ezer m³)", "C4", 40), ("Korlát: túlfolyás (ezer m³)", "D6", 8),
                     ("Csaló haszna", "B9", 185.2), ("Követő haszna csalóval", "B10", 151.2)]: m.ellenoriz(n, f"={q(ER, c)}", v)
     for i in range(4): m.ellenoriz(f"Mérleghiba ({blokkok[i][0]})", f"={q(ER, f'F{4+i}')}", 0, 1e-9)
     return m
