@@ -281,7 +281,7 @@ T[23] = dict(cel=["a fogolydilemma feltételeit ellenőrizni és az ismétlődé
           "A **K21** nézetben hasonlítsd össze a három szabályt (650, 840, 780 pont); ellenőrizd, hogy a készletmérleg minden esetben bezárul.",
           "Adj hozzá egy csalót: mennyit nyer ő, és mennyit veszít a közösség?",
           "A közjószág-nézetben keresd meg azt a szorzót, amelynél a befizetés egyénileg is megéri.",
-          "Az **E23** munkafüzetben és az **N23** notebookban számold újra a tartály heti mérlegét, és tervezz egy saját szabályt egy lehetséges kijátszással."],
+          "Az **E23** munkafüzetben és az **N23** notebookban számold újra a tározó heti mérlegét, és tervezz egy saját szabályt egy lehetséges kijátszással."],
  prompt=["Egy közösen használt erőforrás szabályát tervezzük [leírás]. Értékeld a szabályt négy szempontból: egyensúly (megéri-e betartani), hatékonyság, igazságosság, költségfedezet. Mutass egy lehetséges kijátszást, és javasolj mérési és szankciós elemet.",
          "Egy közös beruházás költsége és az érintettek becsült értékei: [adatok]. Ellenőrizd a hatékonysági és a részvételi feltételt egyenlő és arányos költségmegosztásnál, és mutasd meg, mi ösztönöz alulbecslésre."],
  szemp=["A fogolydilemma feltételei ellenőrzöttek.", "A készletmérleg bezárul.", "A készlet és a használók haszna külön szerepel.", "A szabály kijátszása és fenntarthatósági korlátja meg van nevezve."],

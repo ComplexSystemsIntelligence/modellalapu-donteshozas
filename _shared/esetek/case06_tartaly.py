@@ -1,11 +1,11 @@
-"""CASE06 közös víztartály: készletmérleg, használati szabályok, ösztönzők (F24)."""
+"""CASE06 – az ipari park közös víztározója: készletmérleg, használati szabályok, ösztönzők (F24)."""
 import json
 import numpy as np
 
 CAP, S0, N, HET = 120.0, 80.0, 5, 26
 BEFOLY = np.array([16.0]*8 + [5.0]*10 + [16.0]*8)  # heti csapadék-beáramlás; 9–18. hét száraz
 ALAP, TOBB = 2.0, 2.0          # fő/hét: alapigény (2) + többlethasználat (max 2)
-ERT_ALAP, ERT_TOBB, HIANY = 3.0, 1.0, 4.0   # egységérték; hiányzó alapigény pótlása lajtos kocsival
+ERT_ALAP, ERT_TOBB, HIANY = 3.0, 1.0, 4.0   # egységérték (ezer m³-enként); a hiányzó alapigény pótlása a közműtől
 
 def futtat(szabaly, kusz=70.0, csalo=0):
     S = S0; sor = [S]; haszon = 0.0; hiany = 0.0; tulfolyas = 0.0; kivet_ossz = 0.0; ures_het = 0

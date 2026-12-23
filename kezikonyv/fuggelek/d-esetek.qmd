@@ -4,19 +4,19 @@ A könyvet hét végigvitt eset köti össze. Minden adat **szintetikus**: tanul
 
 | Eset | Rövid leírás | Fő fejezetek | Szkript |
 |:--|:--|:--|:--|
-| CASE01 | Laptopválasztás tanuláshoz és munkához | [-@sec-modellek], [-@sec-kriteriumok], [-@sec-topsis] | `case01_laptop.py` |
+| CASE01 | Laptopok egy tanácsadó csapatnak | [-@sec-modellek], [-@sec-kriteriumok], [-@sec-topsis] | `case01_laptop.py` |
 | CASE02 | Szervezeti mobilitási megoldás (fő numerikus eset) | [-@sec-problema], [-@sec-kriteriumok]–[-@sec-csoport], [-@sec-dontesi-fak]–[-@sec-mely-bizonytalansag], [-@sec-allapotvaltasok], [-@sec-mi], [-@sec-integralt-muhely] | `case02_mcda.py`, `case02_mc.py`, `case02_forgatokonyv.py`, `case02_markov.py` |
 | CASE03 | Projektportfólió és pályázati verseny | [-@sec-portfolio], [-@sec-strategiai], [-@sec-csapat] | `case03_portfolio.py`, `case03_jatek.py`, `case03_csoport.py` |
-| CASE04 | Szolgáltatási kapacitás és előrejelzés | [-@sec-adatok-oksag], [-@sec-idobeli-kovetkezmenyek], [-@sec-tanulas] | `case04_szolgaltatas.py`, `case07_tanulas.py` |
-| CASE05 | Személyes fejlődés és heti kapacitás | [-@sec-prioritasok], [-@sec-itelet], [-@sec-csapat] | (a fejezet táblázata) |
-| CASE06 | Közös víztartály és információhálózat | [-@sec-halozatok], [-@sec-egyuttmukodes] | `case06_tartaly.py` |
-| CASE07 | Új szolgáltatás (továbbképzés) bevezetése | [-@sec-alternativak], [-@sec-informacio], [-@sec-tanulas] | `case07_tanulas.py` |
+| CASE04 | Ügyfélszolgálati kapacitás és előrejelzés | [-@sec-adatok-oksag], [-@sec-idobeli-kovetkezmenyek], [-@sec-tanulas] | `case04_szolgaltatas.py`, `case07_tanulas.py` |
+| CASE05 | Egy fiatal projektvezető hete | [-@sec-prioritasok], [-@sec-itelet], [-@sec-csapat] | (a fejezet táblázata) |
+| CASE06 | Az ipari park közös víztározója és információhálózata | [-@sec-halozatok], [-@sec-egyuttmukodes] | `case06_tartaly.py` |
+| CASE07 | Új továbbképzési szolgáltatás bevezetése | [-@sec-alternativak], [-@sec-informacio], [-@sec-tanulas] | `case07_tanulas.py` |
 
 : A könyv esetei. {#tbl-esetek}
 
-## CASE01 – Laptopválasztás {#sec-case01}
+## CASE01 – Laptopok egy tanácsadó csapatnak {#sec-case01}
 
-Egy dolgozó hallgató öt laptop közül választ. Három kérdést tesz fel: melyik a legolcsóbb, melyik bírja ki egy teljes egyetemi és munkanapot, és melyikkel jár a legkevesebb kiadással négy év alatt ([-@sec-tobb-nezopont]. szakasz).
+Egy tanácsadó cég IT-vezetője öt laptop közül választ a terepen dolgozó kollégáknak. Három kérdést tesz fel: melyik a legolcsóbb, melyik bírja ki egy teljes ügyfélnapot, és melyikkel jár a legkevesebb kiadással négy év alatt ([-@sec-tobb-nezopont]. szakasz).
 
 | Gép | Ár [ezer Ft] | Tömeg [kg] | Üzemidő [óra] | Teljesítmény [0–100] | Szerviz [év] | Kijelző [col] |
 |:--|--:|--:|--:|--:|--:|--:|
@@ -66,18 +66,18 @@ Nyolc fejlesztési projektből kell finanszírozható portfóliót választani; 
 
 **Fő referenciaértékek.** A 256 részhalmazból 92 megengedett; a legnagyobb eredményértékű csomag P2+P3+P4+P5 (eredmény 33, fenntarthatóság 16); a két cél Pareto-frontján a (33; 16) és a (32; 19) pont áll. A pályázati verseny ([-@sec-jatek-elemei]. szakasz) kerete 10 és 6 millió Ft, az ütközés többletköltsége 1 millió Ft; a kevert egyensúlyban $q^{*} = 0{,}8$. A projektkiválasztó csoport adatai a [-@sec-kozos-dontes]. szakaszban szerepelnek.
 
-## CASE04 – Szolgáltatási kapacitás {#sec-case04}
+## CASE04 – Ügyfélszolgálati kapacitás {#sec-case04}
 
-Egy hallgatói szolgáltatási iroda két év napi megkeresési adata, erős heti mintázattal (hétfő 1,25, kedd 1,10, szerda 1,05, csütörtök 1,00, péntek 0,85, szombat 0,35 szorzó, vasárnap zárva) és évi körülbelül 10%-os növekedéssel. Az első 469 nyitvatartási nap a tanuló-, az utolsó 157 a tesztadat. A teljes adatsor a `case04_napi_igeny.csv` fájlban van. Teszthiba (MAE): átlagmodell 124,0; szezonális naiv 27,3; regresszió 23,5 ([-@sec-hibamertek]. szakasz). A hátralékmodell paraméterei: heti 500 beérkező ügy, 480-as kapacitás, 300 ügyes kezdő hátralék ([-@sec-keszlet-aram]. szakasz). A közös előrejelzés példájában a tény 520, a becslések 480, 545 és 560 ([-@sec-diverzitas]. szakasz).
+Egy ügyfélszolgálati központ két év napi megkeresési adata, erős heti mintázattal (hétfő 1,25, kedd 1,10, szerda 1,05, csütörtök 1,00, péntek 0,85, szombat 0,35 szorzó, vasárnap zárva) és évi körülbelül 10%-os növekedéssel. Az első 469 nyitvatartási nap a tanuló-, az utolsó 157 a tesztadat. A teljes adatsor a `case04_napi_igeny.csv` fájlban van. Teszthiba (MAE): átlagmodell 124,0; szezonális naiv 27,3; regresszió 23,5 ([-@sec-hibamertek]. szakasz). A hátralékmodell paraméterei: heti 500 beérkező ügy, 480-as kapacitás, 300 ügyes kezdő hátralék ([-@sec-keszlet-aram]. szakasz). A közös előrejelzés példájában a tény 520, a becslések 480, 545 és 560 ([-@sec-diverzitas]. szakasz).
 
-## CASE05 – Személyes fejlődés és heti kapacitás {#sec-case05}
+## CASE05 – Egy fiatal projektvezető hete {#sec-case05}
 
-Egy dolgozó harmadéves hallgató hete: tizenkét tevékenység 38 óra igénnyel, 23 szabad óra mellett; a két fontos mező együtt 29 órát kér ([-@sec-eisenhower]. szakasz). A teljes tevékenységlista az [-@sec-prioritasok]. fejezet esetleírásában szerepel. Az eset a [-@sec-onismeret]. szakasz önismereti és a [-@sec-visszajelzes-csapat]. szakasz visszajelzési modelljeinek átviteli példája is.
+Egy fiatal projektvezető hete: tizenkét tevékenység 38 óra igénnyel, 23 szabad óra mellett; a két fontos mező együtt 29 órát kér ([-@sec-eisenhower]. szakasz). A teljes tevékenységlista az [-@sec-prioritasok]. fejezet esetleírásában szerepel. Az eset a [-@sec-onismeret]. szakasz önismereti és a [-@sec-visszajelzes-csapat]. szakasz visszajelzési modelljeinek átviteli példája is.
 
-## CASE06 – Közös víztartály és információhálózat {#sec-case06}
+## CASE06 – Az ipari park közös víztározója és információhálózata {#sec-case06}
 
-Öt gazdálkodó egy 120 m³-es esővíztartályt használ, 80 m³ kezdő készlettel. A heti beáramlás 16 m³, a 9–18. héten 5 m³. Fejenként heti 2 m³ alapigény (egységenként 3 pont) és legfeljebb 2 m³ többlet (1 pont); a hiányzó alapigény pótlása egységenként 4 pont ([-@sec-kozos-eroforras]. szakasz). Fő referenciaértékek: szabad hozzáférés 650 pont és 40 m³ hiány; állapotfüggő kvóta (70 m³ alatt) 840 pont, hiány nélkül; állandó korlát 780 pont, 8 m³ túlfolyással. A hálózati példa adatai a [-@sec-halozatok]. fejezetben szerepelnek.
+Egy ipari park öt üzeme egy 120 ezer m³-es közös tározót használ, 80 ezer m³ kezdő készlettel. A heti beáramlás 16 ezer m³, a 9–18. héten 5 ezer m³. Üzemenként heti 2 ezer m³ alapigény (ezer m³-enként 3 pont) és legfeljebb 2 ezer m³ többlet (1 pont); a hiányzó alapigény pótlása a közműtől ezer m³-enként 4 pont ([-@sec-kozos-eroforras]. szakasz). Fő referenciaértékek: szabad hozzáférés 650 pont és 40 ezer m³ hiány; állapotfüggő kvóta (70 ezer m³ alatt) 840 pont, hiány nélkül; állandó korlát 780 pont, 8 ezer m³ túlfolyással. A park szereplőinek információhálózata a [-@sec-halozatok]. fejezetben, a tározó szintjének rendszerdinamikai olvasata a [-@sec-idobeli-kovetkezmenyek]. fejezetben szerepel.
 
-## CASE07 – Új szolgáltatás bevezetése {#sec-case07}
+## CASE07 – Új továbbképzési szolgáltatás bevezetése {#sec-case07}
 
-Egy egyetem továbbképzési szolgáltatást tervez. A morfológiai tábla négy tulajdonsága 192 kombinációt ad, amelyből négy kizáró szabály után 130 marad ([-@sec-morfologia]. szakasz). A bevezetési döntés: a sikeres piac előzetes valószínűsége 0,4, a bevezetés eredménye siker esetén +60, kudarc esetén −30 millió Ft; a felmérés érzékenysége és specificitása 0,8. Fő referenciaértékek: EV = 6, EVPI = 18, EVSI = 9,6 ([-@sec-evpi-evsi]. szakasz). A bevezetési stratégiák replikátormodellje a [-@sec-replikator]. szakaszban szerepel.
+Egy képzési és tanácsadó cég új továbbképzési szolgáltatást tervez. A morfológiai tábla négy tulajdonsága 192 kombinációt ad, amelyből négy kizáró szabály után 130 marad ([-@sec-morfologia]. szakasz). A bevezetési döntés: a sikeres piac előzetes valószínűsége 0,4, a bevezetés eredménye siker esetén +60, kudarc esetén −30 millió Ft; a felmérés érzékenysége és specificitása 0,8. Fő referenciaértékek: EV = 6, EVPI = 18, EVSI = 9,6 ([-@sec-evpi-evsi]. szakasz). A bevezetési stratégiák replikátormodellje a [-@sec-replikator]. szakaszban szerepel.
