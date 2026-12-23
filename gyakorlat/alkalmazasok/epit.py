@@ -18,7 +18,8 @@ if logo_svg.exists():
 case02 = (src / "_case02.js").read_text(encoding="utf-8")
 VAZ = """<!DOCTYPE html>
 <html lang="hu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Döntés közben</title><style>/*KOZOS_CSS*/</style></head>
+<title>Döntés közben</title><style>/*KOZOS_CSS*/</style><script data-goatcounter="https://complexsystemsintelligence.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
 <body><script>/*KOZOS_JS*/</script>
 <script>/*CASE02_JS*/</script>
 <script>
