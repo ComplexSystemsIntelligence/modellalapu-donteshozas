@@ -152,4 +152,4 @@ A könyvek szövege és ábrái: [CC BY-NC-SA 4.0](LICENSE). A programkód (alka
 }
 ```
 
-A [10.5281/zenodo.24646794](https://doi.org/10.5281/zenodo.24646794) DOI mindig a legújabb kiadásra mutat; az egyes kiadások saját DOI-ja a Zenodo-rekord változatlistájában található (az 1.1.0-s kiadásé [10.5281/zenodo.24646795](https://doi.org/10.5281/zenodo.24646795)).
+A [10.5281/zenodo.24646794](https://doi.org/10.5281/zenodo.24646794) DOI mindig a legújabb kiadásra mutat; az egyes kiadások saját DOI-ja a Zenodo-rekord változatlistájában található (a 2.0.0-s kiadásé [10.5281/zenodo.25565260](https://doi.org/10.5281/zenodo.25565260), az 1.1.0-sé [10.5281/zenodo.24646795](https://doi.org/10.5281/zenodo.24646795)).
