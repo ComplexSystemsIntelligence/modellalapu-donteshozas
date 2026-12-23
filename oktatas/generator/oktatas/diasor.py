@@ -249,6 +249,9 @@ class Diasor:
         self.bank = kerdesbank or {}
         self.cache = gyoker / "oktatas" / ".cache"
         self.nezettippek = self._nezettippek()
+        self.fotomappa = gyoker / "oktatas" / "fotok"
+        fj = self.fotomappa / "fotok.json"
+        self.fotok = json.loads(fj.read_text(encoding="utf-8")) if fj.exists() else {}
         self.kartyakerdes = {}
         kj = gyoker / (self.cfg.get("alkalmazas_src") or "x") / "kartyak.json"
         if kj.exists():
@@ -285,6 +288,9 @@ class Diasor:
         self.nn = nn
         self.b = Bemutato(self.sablon, f"{self.cfg['konyvcim']} · {f.szam}. fejezet")
         self.kepletek = []          # (dia, latex, box, név)
+        fk = self.fotok.get(nn, {})
+        self.foto_nyito = fk.get("nyito")
+        self.foto_sor = list(fk.get("szakasz", []))
         self.utolso = None
         eredeti_uj = self.b.uj
         def uj(*a, **kw):
@@ -308,6 +314,109 @@ class Diasor:
         self._kepletek_be()
         self.b.ment(cel)
         return len(self.b.prs.slides)
+
+    # -------------------------------------------------------------- fotók
+    def _foto(self, s, foto, box):
+        """Fotó a dobozba, kitöltve (a fotó szélét vágjuk, nem a dobozt), alul a forrás- és licencsorral."""
+        from PIL import Image
+        if not foto:
+            return None
+        src = self.fotomappa / foto["fajl"]
+        if not src.exists():
+            return None
+        x, y, w, h = box
+        cel = self.cache / "fotok"; cel.mkdir(parents=True, exist_ok=True)
+        ki = cel / f"{src.stem}-{int(w * 100)}x{int(h * 100)}.jpg"
+        if not ki.exists():
+            with Image.open(src) as im:
+                im = im.convert("RGB"); iw, ih = im.size
+                r_cel, r_kep = w / h, iw / ih
+                if r_kep > r_cel:
+                    nw = int(ih * r_cel); ox = int((iw - nw) * foto.get("x", 0.5)); im = im.crop((ox, 0, ox + nw, ih))
+                else:
+                    nh = int(iw / r_cel); oy = int((ih - nh) * foto.get("y", 0.5)); im = im.crop((0, oy, iw, oy + nh))
+                im = im.resize((int(w * 160), int(h * 160)), Image.LANCZOS)
+                im.save(ki, quality=84)
+        pic = s.shapes.add_picture(str(ki), Inches(x), Inches(y), Inches(w), Inches(h))
+        if foto.get("forras"):
+            sav = panel(s, (x, y + h - 0.3, w, 0.3), SOTET, sarok=0, alakzat=MSO_SHAPE.RECTANGLE)
+            szovegdoboz(s, (x + 0.06, y + h - 0.3, w - 0.12, 0.3), [par(foto["forras"], szin=FEHER, elotte=0)],
+                        pt=8, fuggoleges="m", szin=FEHER)
+        return pic
+
+    def _kovetkezo_foto(self):
+        return self.foto_sor.pop(0) if self.foto_sor else None
+
+    def _tortenet_diak(self, a, bekezdesek_, kerdes, lenyeg):
+        """A nyitótörténet egy vagy több dián, fotóval; utána külön dián a kérdés."""
+        foto = self.foto_nyito
+        y0 = TARTALOM_FENT + 0.5
+        szel = 7.25 if foto else JOBB - BAL
+        margo = 0.22
+        lapok, akt = [], []
+        for bek in bekezdesek_:
+            mondatok = mondatokra(bek)
+            uj = []
+            for m in mondatok:
+                probalt = akt + [par(uj + m, elotte=8)]
+                if illeszt(probalt, szel - 2 * margo, ALSO - y0 - 2 * margo * 0.8, 20, 17) is None and (akt or uj):
+                    if uj:
+                        akt.append(par(uj, elotte=8))
+                    lapok.append(akt); akt, uj = [], m + [(" ", {})]
+                else:
+                    uj = uj + m + [(" ", {})]
+            if uj:
+                akt.append(par(uj, elotte=8))
+        if akt:
+            lapok.append(akt)
+        # kiegyensúlyozás: ugyanannyi dián, mondathatáron, közel azonos szöveghosszal
+        n = len(lapok)
+        if n > 1:
+            egysegek = []          # (bekezdés-index, mondat)
+            for bi, bek in enumerate(bekezdesek_):
+                for m in mondatokra(bek):
+                    egysegek.append((bi, m))
+            ossz = sum(len(lapos(m)) for _, m in egysegek)
+            cel = ossz / n
+            uj_lapok, akt_l, hossz, elozo_bi, uj = [], [], 0, None, []
+            for bi, m in egysegek:
+                if hossz >= cel * (len(uj_lapok) + 1) and len(uj_lapok) < n - 1:
+                    if uj:
+                        akt_l.append(par(uj, elotte=8))
+                    uj_lapok.append(akt_l); akt_l, uj = [], []
+                elif elozo_bi is not None and bi != elozo_bi and uj:
+                    akt_l.append(par(uj, elotte=8)); uj = []
+                uj = uj + m + [(" ", {})]; hossz += len(lapos(m)); elozo_bi = bi
+            if uj:
+                akt_l.append(par(uj, elotte=8))
+            uj_lapok.append(akt_l)
+            if all(illeszt(l, szel - 2 * margo, ALSO - y0 - 2 * margo * 0.8, 20, 17) is not None for l in uj_lapok):
+                lapok = uj_lapok
+        for i, parok in enumerate(lapok):
+            s = self.b.uj()
+            cim(s, a["cim"] or "Nyitótörténet")
+            cimke(s, BAL, TARTALOM_FENT - 0.02, "Nyitótörténet" + (f" ({i + 1}/{len(lapok)})" if len(lapok) > 1 else ""), kitoltes=NARANCS)
+            panel_szoveggel(s, (BAL, y0, szel, ALSO - y0), parok, kitoltes=HALVANY, max_pt=20, min_pt=16)
+            if foto:
+                self._foto(s, foto, (BAL + szel + 0.25, y0, JOBB - BAL - szel - 0.25, ALSO - y0))
+            jegyzet(s, "NYITÓTÖRTÉNET" + (f" ({i + 1}/{len(lapok)})" if len(lapok) > 1 else "") + "\n\n" +
+                    "Meséld el a történetet a saját szavaiddal; a dia szövege a hallgatóknak szól, akik később "
+                    "visszalapozhatnak.\n\n" + "\n\n".join(lapos(p_["szak"]) for p_ in parok))
+        s = self.b.uj()
+        cim(s, a["cim"] or "Nyitótörténet")
+        cimke(s, BAL, TARTALOM_FENT - 0.02, "Kérdés a történethez", kitoltes=NARANCS)
+        panel_szoveggel(s, (BAL + 0.8, y0 + 0.2, JOBB - BAL - 1.6, ALSO - y0 - 0.4), [par(kerdes, elotte=0)],
+                        kitoltes=KEK, szin=FEHER, max_pt=30, min_pt=20, fuggoleges="m", margo=0.45)
+        jn = ["KÉRDÉS A NYITÓTÖRTÉNETHEZ",
+              "Kérj a hallgatóktól egyperces, egyéni választ, mielőtt bármit elárulnál a fejezet modelljeiről. A válaszokat "
+              "érdemes a tábla szélére felírni, és az óra végén visszatérni hozzájuk.",
+              "Kérdés: " + lapos(kerdes)]
+        if lenyeg:
+            jn.append("A lényeg (feloldás, csak a megbeszélés után): " + lapos(lenyeg))
+        if a.get("demo"):
+            app, _, nez = a["demo"].partition("#")
+            jn.append("Interaktív kísérlet: " + self.cfg.get("alkalmazas_web", "") + app + ".html" + (("#" + nez) if nez else ""))
+        jegyzet(s, "\n\n".join(jn))
 
     # -------------------------------------------------------------- nyitó diák
     def dia_cim(self, f):
@@ -387,7 +496,7 @@ class Diasor:
         k = self.k
         a = kartya.adat
         bl = a["blokkok"]
-        helyzet, lenyeg, kerdes = [], [], []
+        helyzet, lenyeg, kerdes, bekek = [], [], [], []
         for b in bl:
             if b.tipus != "para":
                 continue
@@ -398,6 +507,7 @@ class Diasor:
                 kerdes = szak(b.adat["inl"], k)
             else:
                 helyzet += szak(b.adat["inl"], k) + [(" ", {})]
+                bekek.append(szak(b.adat["inl"], k))
         def lecsupaszit(z, elotag):
             if z and z[0][0].startswith(elotag):
                 z = [(z[0][0][len(elotag):].lstrip(" .:"), z[0][1])] + z[1:]
@@ -407,6 +517,8 @@ class Diasor:
             return [x for x in z if x[0]]
         kerdes = lecsupaszit(kerdes, "Kérdés")
         lenyeg = lecsupaszit(lenyeg, "A lényeg")
+        if nyito:
+            return self._tortenet_diak(a, bekek, kerdes, lenyeg)
         s = self.b.uj()
         cim(s, a["cim"] or "Nyitóhelyzet")
         cimke(s, BAL, TARTALOM_FENT - 0.02, "Nyitóhelyzet" if nyito else f"Modellkártya · {a['azon']}",
@@ -511,13 +623,18 @@ class Diasor:
         kulcs = kulcs[:3]
         s = self.b.uj("Csak cím")
         stilus = si % 2
+        foto = self._kovetkezo_foto() if stilus == 0 else None
+        jh = JOBB - 4.2 if foto else JOBB          # a szöveg jobb határa
         if stilus == 0:
-            # A: navigációs dia – nagy szakaszszám, cím, fókuszmondat, kulcsfogalmak
-            cim(s, sz.cim, meret=32 if len(sz.cim) < 55 else 28, fent=2.05, mag=1.45, bal=BAL + 2.6, szel=JOBB - BAL - 2.6)
+            # A: navigációs dia – nagy szakaszszám, cím, fókuszmondat, kulcsfogalmak (és fotó a jobb oldalon)
+            cim(s, sz.cim, meret=(32 if len(sz.cim) < 55 else 28) if not foto else (30 if len(sz.cim) < 40 else 26),
+                fent=2.05 if not foto else 1.85, mag=1.45 if not foto else 1.65, bal=BAL + 2.6, szel=jh - BAL - 2.6)
             szovegdoboz(s, (BAL, 1.85, 2.45, 1.7), [par(sz.szam, betu=CIMBETU_FEKETE, szin=KEK, elotte=0)], pt=66, fuggoleges="b")
-            vonal(s, BAL, 3.65, JOBB, 3.65, KEK, 2.5)
-            szovegdoboz(s, (BAL + 2.6, 3.8, JOBB - BAL - 2.6, 1.25),
-                        [par([(rovidit(fokusz, 230), {"i": True})], elotte=0)], max_pt=21, min_pt=15, szin=SZURKE)
+            vonal(s, BAL, 3.65, jh, 3.65, KEK, 2.5)
+            szovegdoboz(s, (BAL + 2.6, 3.8, jh - BAL - 2.6, 1.25),
+                        [par([(rovidit(fokusz, 230 if not foto else 170), {"i": True})], elotte=0)], max_pt=21, min_pt=15, szin=SZURKE)
+            if foto:
+                self._foto(s, foto, (JOBB - 3.95, 1.0, 3.95, ALSO - 1.0))
         else:
             # C: átvezető dia – honnan jövünk, mi a következő kérdés
             if elozo:
@@ -536,7 +653,7 @@ class Diasor:
             xx = x + 2.05
             for kk in kulcs:
                 w = 0.35 + len(kk) * 14 * 0.6 / 72
-                if xx + w > JOBB:
+                if xx + w > jh:
                     break
                 cimke(s, xx, 5.17, kk, kitoltes=VILAGOS, szin=SOTET, pt=14, szel=w)
                 xx += w + 0.15

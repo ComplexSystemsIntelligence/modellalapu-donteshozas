@@ -10,8 +10,9 @@ Ez a mappa a tankönyv fejezeteihez tartozó **órai diasorokat** és **önellen
 |:--|:--|:--|
 | Áttekintő oldal | `oktatas/index.html` | fejezetenként a diasor (PPTX, PDF) és a teszt linkje |
 | Önellenőrző tesztek | `oktatas/tesztek/NN.html` | egy önálló HTML-fájl fejezetenként, telepítés nélkül, böngészőben fut |
-| Kérdésbankok | `oktatas/kerdesek/NN.txt` | 531 kérdés, fejezetenként 15–25; kézzel szerkeszthető szöveges formátum |
-| Diasorok | `oktatas-anyagok` ág | 28 szerkeszthető PowerPoint-diasor és PDF-változatuk |
+| Kérdésbankok | `oktatas/kerdesek/NN.txt` | 565 kérdés, fejezetenként 15–35; kézzel szerkeszthető szöveges formátum |
+| Diasorok | `oktatas-anyagok` ág | 27 szerkeszthető PowerPoint-diasor és PDF-változatuk |
+| Fotók | `oktatas-fotok` ág, forrásuk: `oktatas/fotok/FORRASOK.md` | 119 szabad licencű fotó a Wikimedia Commonsról (közkincs, CC0, CC BY, CC BY-SA) a nyitótörténetekhez és a szakasznyitó diákhoz |
 | Diasablon | `oktatas/sablon/` | a Pannon Egyetem hivatalos, ferde vonalas PowerPoint-sablonja |
 | Beállítások | `oktatas/konyv.json` | a könyv címe, webcímei és a fejezetzáró szakaszok felismerése |
 | Előállító program | `oktatas/generator/` | a diasorokat és a teszteket előállító Python-program |
@@ -22,8 +23,8 @@ A diasorok bináris fájljai nem a `main` ágon, hanem a különálló `oktatas-
 
 Minden fejezethez egy 90 perces órára szánt diasor tartozik, a tankönyv szakaszainak sorrendjében:
 
-1. **Nyitás:** a fejezet kérdései, a tanulási eredmények és az óra menete (a szakaszok áttekintése).
-2. **Szakaszonként:** szakasznyitó dia a szakasz fókuszával és kulcsfogalmaival, majd a tankönyv fogalmai, ábrái, táblázatai és képletei; a képletek szerkeszthető Office Math (OMML) objektumként szerepelnek.
+1. **Nyitás:** a fejezet valós nyitótörténete fotóval, egy vagy több dián, utána a hozzá tartozó kérdés; a tanulási eredmények és az óra menete (a szakaszok áttekintése).
+2. **Szakaszonként:** szakasznyitó dia a szakasz fókuszával, kulcsfogalmaival és minden második szakasznál egy fotóval, majd a tankönyv fogalmai, ábrái, táblázatai és képletei; a képletek szerkeszthető Office Math (OMML) objektumként szerepelnek.
 3. **Ellenőrizd magad:** a szakaszok végén 2–3 rövid kérdés a kérdésbankból; a válasz és a magyarázat az előadói jegyzetben áll.
 4. **Zárás:** a fejezet összefoglalása, a tankönyv önellenőrző kérdései, a kapcsolódó gyakorlati feladat, a források és a következő óra témája.
 
@@ -45,6 +46,8 @@ python oktatas/generator/keszit.py kivonat 5      # egy fejezet szakaszainak kiv
 ```
 
 A tesztekhez elég a Python 3.10+. A diasorokhoz ezek kellenek: Pandoc, `python-pptx`, `Pillow`, `lxml`, `PyYAML`, `segno`, valamint a képletek tartalék képeihez XeLaTeX és `pdftoppm`; a PDF-változat LibreOffice-szal készül (`soffice --headless --convert-to pdf`).
+
+A fotók a diasorok előállításához az `oktatas-fotok` ágról az `oktatas/fotok/` mappába másolandók (`git archive origin/oktatas-fotok | tar -x -C oktatas/fotok`); a fotók jegyzéke és a diákon megjelenő forrássor az `oktatas/fotok/fotok.json` fájlban van.
 
 A diasorok közzététele: az elkészült PPTX- és PDF-fájlokat az `oktatas-anyagok` ágra kell feltölteni (az ág gyökerébe), majd a webhelyet a GitHub Actions „Könyvek fordítása és közzététele” munkafolyamatának kézi indításával kell frissíteni.
 
