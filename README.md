@@ -146,10 +146,10 @@ A könyvek szövege és ábrái: [CC BY-NC-SA 4.0](LICENSE). A programkód (alka
   publisher = {Pannon Egyetem},
   address   = {Veszprém},
   year      = {2026},
-  edition   = {1.1.0},
-  doi       = {10.5281/zenodo.24646795},
+  edition   = {2.0.0},
+  doi       = {10.5281/zenodo.24646794},
   url       = {https://complexsystemsintelligence.github.io/modellalapu-donteshozas/}
 }
 ```
 
-Az 1.1.0-s kiadás DOI-ja [10.5281/zenodo.24646795](https://doi.org/10.5281/zenodo.24646795); a [10.5281/zenodo.24646794](https://doi.org/10.5281/zenodo.24646794) DOI mindig a legújabb kiadásra mutat.
+A [10.5281/zenodo.24646794](https://doi.org/10.5281/zenodo.24646794) DOI mindig a legújabb kiadásra mutat; az egyes kiadások saját DOI-ja a Zenodo-rekord változatlistájában található (az 1.1.0-s kiadásé [10.5281/zenodo.24646795](https://doi.org/10.5281/zenodo.24646795)).
