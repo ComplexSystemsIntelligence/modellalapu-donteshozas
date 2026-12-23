@@ -1,0 +1,22 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{peabra}
+% Belső és külső nézőpont: a tantervíró csapat. ~132 mm
+\begin{document}
+\begin{tikzpicture}[x=1mm, y=1mm, nincs elvalasztas]
+  % idő tengely
+  \draw[peSotet, line width=1pt, -{Stealth[length=3mm]}] (0,0) -- (124,0);
+  \node[font=\small\bfseries, anchor=north east] at (124,-6) {a befejezésig eltelt évek};
+  \foreach \v in {0,2,...,12} { \draw[peSotet] ({\v*10},-1.2) -- ({\v*10},1.2); \node[font=\small, text=peSzurke, below] at ({\v*10},-1.5) {\v}; }
+  % belső becslések
+  \fill[peKek!25] (15,4) rectangle (25,14); \draw[peKek, line width=1pt] (15,4) rectangle (25,14);
+  \node[font=\small\bfseries, text=peKek, anchor=south] at (20,14.5) {belső becslés};
+  \node[font=\footnotesize, text=peKek, align=center, anchor=south] at (20,20) {a csapat tagjai:\\1,5–2,5 év};
+  % külső eloszlás
+  \fill[peKiemel!25] (70,4) rectangle (100,14); \draw[peKiemel, line width=1pt] (70,4) rectangle (100,14);
+  \node[font=\small\bfseries, text=peKiemelS, anchor=south] at (85,14.5) {hasonló csapatok};
+  \node[font=\footnotesize, text=peKiemelS, align=center, anchor=south] at (85,20) {akik befejezték: 7–10 év;\\40\% soha nem fejezte be};
+  % tény
+  \draw[pePiros, line width=1.8pt] (80,0) -- (80,16); \node[font=\small\bfseries, text=pePiros, anchor=west] at (101,9) {valóság: 8 év}; \draw[pePiros, line width=0.7pt] (80,9) -- (101,9);
+  \node[font=\footnotesize, text=peSzurke, align=left, anchor=north west, text width=120mm] at (0,-12) {Belső nézőpont: „mennyi van még hátra a mi tervünkből?” \quad Külső nézőpont: „hogyan alakultak a hozzánk hasonló projektek?”};
+\end{tikzpicture}
+\end{document}

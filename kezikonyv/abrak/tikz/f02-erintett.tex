@@ -1,17 +1,17 @@
 \documentclass[tikz,border=6pt]{standalone}
 \usepackage{peabra}
+% Érintetti térkép, CASE02. ~120 mm
 \begin{document}
-\begin{tikzpicture}[x=1mm,y=1mm, every node/.append style={font=\footnotesize}]
-  \fill[peSzurkeH] (0,0) rectangle (45,35); \fill[peHalvany] (45,0) rectangle (90,35);
-  \fill[peKiemelH] (0,35) rectangle (45,70); \fill[peZoldH] (45,35) rectangle (90,70);
-  \node[font=\scriptsize\bfseries, text=peSzurke] at (22.5,4) {figyelemmel kísérni};
-  \node[font=\scriptsize\bfseries, text=peKek] at (67.5,4) {tájékoztatni, bevonni};
-  \node[font=\scriptsize\bfseries, text=peKiemelS] at (22.5,66) {elégedetten tartani};
-  \node[font=\scriptsize\bfseries, text=peZold] at (67.5,66) {szorosan együttműködni};
-  \draw[peSotet, line width=0.8pt, -{Stealth[length=2.4mm]}] (0,0) -- (94,0) node[below left, font=\scriptsize] {érdekeltség a döntésben};
-  \draw[peSotet, line width=0.8pt, -{Stealth[length=2.4mm]}] (0,0) -- (0,74) node[above right, font=\scriptsize] {befolyás a döntésre};
-  \foreach \x/\y/\t in {78/58/gazdasági igazgató, 70/22/szervizmunkatársak, 58/48/fenntarthatósági felelős, 18/52/igazgatóság, 25/18/ügyfelek, 36/40/flottakezelő partner}{
-    \fill[peKek] (\x,\y) circle (1.4); \node[font=\scriptsize, anchor=west, fill=white, fill opacity=0.7, text opacity=1, inner sep=1pt] at (\x+2,\y) {\t};}
-  \node[felirat, text width=92mm] at (45,-9) {Szemléltető elhelyezés a CASE02 esetre. Az ábra a bevonás módját segít megtervezni; nem mondja meg, kinek a véleménye „számít többet”.};
+\begin{tikzpicture}[x=1mm,y=1mm, nincs elvalasztas]
+  \fill[peKiemelH] (0,42) rectangle (52,84); \fill[peZoldH] (52,42) rectangle (104,84);
+  \fill[peSzurkeH] (0,0) rectangle (52,42); \fill[peHalvany] (52,0) rectangle (104,42);
+  \node[font=\cimbetu\small, text=peKiemelS, anchor=north west] at (2,82) {elégedetten tartani};
+  \node[font=\cimbetu\small, text=peZold, anchor=north east] at (102,82) {szorosan együttműködni};
+  \node[font=\cimbetu\small, text=peSzurke, anchor=south west] at (2,2) {figyelemmel kísérni};
+  \node[font=\cimbetu\small, text=peKek, anchor=south east] at (102,2) {tájékoztatni és bevonni};
+  \foreach \x/\y/\t in {80/72/gazdasági igazgató, 62/62/fenntarthatósági felelős, 16/66/cégvezetés, 26/52/flottakezelő partner, 16/24/ügyfelek, 62/26/szervizmunkatársak} {
+    \fill[peKek] (\x,\y) circle (1.5); \node[font=\small, anchor=west] at (\x+2.2,\y) {\t};}
+  \draw[peSotet, line width=1pt, -{Stealth[length=3mm]}] (0,0) -- (108,0) node[midway, below=2mm, font=\small\bfseries] {mennyire érinti a következmény?};
+  \draw[peSotet, line width=1pt, -{Stealth[length=3mm]}] (0,0) -- (0,88) node[midway, rotate=90, above=2mm, font=\small\bfseries] {mekkora a befolyása a döntésre?};
 \end{tikzpicture}
 \end{document}

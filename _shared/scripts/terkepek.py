@@ -33,7 +33,7 @@ def tex(n):
 \\begin{{tikzpicture}}[
   talap/.style={{draw=peVilagos, fill=peHalvany, text=peSotet, rounded corners=2pt, line width=0.5pt,
     align=center, font=\\scriptsize, text width=25mm, minimum height=10mm, inner sep=2pt}},
-  tkiemelt/.style={{draw=peKiemel, fill=peKiemel, text=white, rounded corners=2pt, line width=0.8pt,
+  tkiemelt/.style={{draw=peKiemelS, fill=peKiemelS, text=white, rounded corners=2pt, line width=0.8pt,
     align=center, font=\\scriptsize\\bfseries, text width=25mm, minimum height=10mm, inner sep=2pt}},
   tnyil/.style={{-{{Stealth[length=1.8mm,width=1.4mm]}}, line width=0.6pt, draw=peSzurke}}]
 {chr(10).join(sorok)}

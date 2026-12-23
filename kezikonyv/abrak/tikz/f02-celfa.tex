@@ -1,21 +1,26 @@
 \documentclass[tikz,border=6pt]{standalone}
 \usepackage{peabra}
+% A CASE02 célfája balról jobbra. ~134 mm
 \begin{document}
-\begin{tikzpicture}[every node/.append style={font=\footnotesize},
-  level 1/.style={sibling distance=64mm, level distance=17mm},
-  level 2/.style={sibling distance=25mm, level distance=19mm},
-  edge from parent/.style={draw=peSotet, line width=0.7pt}]
-  \node[sotetdoboz=58mm] {Megbízható és felelős mobilitás a szervizfeladatokhoz}
-    child {node[doboz=36mm] {Gazdaságosság}
-      child {node[zolddoboz=22mm] {C1 ötéves költség\\{\scriptsize min}}}
-      child {node[zolddoboz=22mm] {C4 éves kiesés\\{\scriptsize min}}}}
-    child {node[doboz=36mm] {Környezeti hatás}
-      child {node[zolddoboz=22mm] {C2 életciklus-kibocsátás\\{\scriptsize min}}}}
-    child {node[doboz=36mm] {Használhatóság}
-      child {node[zolddoboz=22mm] {C3 hatótáv\\{\scriptsize max}}}
-      child {node[zolddoboz=22mm] {C5 szervizpontok\\{\scriptsize max}}}
-      child {node[zolddoboz=22mm] {C6 komfort\\{\scriptsize max}}}};
-  \node[pirosdoboz=46mm] at (-6.6,-5.3) {Kötelező korlát (nem kritérium):\\hatótáv $\ge$ 250 km};
-  \node[felirat, text width=60mm, anchor=west] at (1.0,-5.3) {A kiesési idő a gazdaságossághoz került, mert itt a pótjármű bérlésének költsége a fő következménye. Más szervezetben a használhatósághoz tartozhatna.};
+\begin{tikzpicture}[nincs elvalasztas,
+  gy/.style={sotetdoboz=30mm, minimum height=20mm, font=\small\bfseries},
+  resz/.style={doboz=30mm, minimum height=11mm, font=\small\bfseries},
+  lev/.style={zolddoboz=44mm, minimum height=9.5mm, font=\small, align=left},
+  el/.style={draw=peKek, line width=0.8pt}]
+  \node[gy] (g) at (0,0) {Megbízható és felelős mobilitás a szervizfeladatokhoz};
+  \node[resz] (r1) at (40mm,17mm) {Gazdaságosság};
+  \node[resz] (r2) at (40mm,0mm) {Környezeti hatás};
+  \node[resz] (r3) at (40mm,-19mm) {Használhatóság};
+  \node[lev] (c1) at (86mm,23mm) {C1 ötéves költség \hfill{\footnotesize min}};
+  \node[lev] (c4) at (86mm,12mm) {C4 éves kiesés \hfill{\footnotesize min}};
+  \node[lev] (c2) at (86mm,0mm) {C2 életciklus-kibocsátás \hfill{\footnotesize min}};
+  \node[lev] (c3) at (86mm,-11mm) {C3 hatótáv \hfill{\footnotesize max}};
+  \node[lev] (c5) at (86mm,-21.5mm) {C5 szervizpontok \hfill{\footnotesize max}};
+  \node[lev] (c6) at (86mm,-32mm) {C6 komfort \hfill{\footnotesize max}};
+  \foreach \r in {r1,r2,r3} \draw[el] (g.east) -- ++(2mm,0) |- (\r.west);
+  \foreach \c in {c1,c4} \draw[el] (r1.east) -- ++(2.5mm,0) |- (\c.west);
+  \draw[el] (r2.east) -- (c2.west);
+  \foreach \c in {c3,c5,c6} \draw[el] (r3.east) -- ++(2.5mm,0) |- (\c.west);
+  \node[pirosdoboz=28mm, minimum height=10mm, font=\small] (k) at (-3mm,-27mm) {\textbf{Kötelező korlát,}\\\textbf{nem szempont:}\\hatótáv legalább 250 km};
 \end{tikzpicture}
 \end{document}

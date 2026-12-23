@@ -1,0 +1,22 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{peabra}
+% Mikor bízhatsz a megérzésben? ~130 mm
+\begin{document}
+\begin{tikzpicture}[nincs elvalasztas,
+  mezo/.style={draw=#1, fill=#1!10, rounded corners=3pt, line width=0.9pt, minimum width=52mm, minimum height=30mm},
+  nev/.style={font=\cimbetu\small, text=#1!80!black, anchor=north west, text width=48mm, align=left},
+  szov/.style={font=\small, text=peSzoveg, anchor=north west, text width=48mm, align=left},
+  tengely/.style={-{Stealth[length=3mm,width=2.2mm]}, line width=1pt, draw=peSotet}]
+  \foreach \x/\y/\sz/\n/\t in {
+    0/32/peSarga/{Óvatosan}/{szabályos környezet, de késő vagy zajos visszajelzés: tanulj célzott visszajelzéssel},
+    56/32/peZold/{Bízhatsz benne}/{tűzoltó, sakkozó, aneszteziológus: a mintázatok tanulhatók},
+    0/0/pePiros/{Ne bízz benne}/{tőzsdei tipp, hosszú távú politikai jóslat: használj modellt és külső statisztikát},
+    56/0/peKozep/{Kísérletezz}/{gyors visszajelzés, de kevés szabályosság: kis próbák, rövid ciklusok}} {
+    \node[mezo=\sz] (q) at (\x mm,\y mm) {};
+    \node[nev=\sz] (n) at ([xshift=2mm,yshift=-2mm]q.north west) {\n};
+    \node[szov] at ([yshift=-1mm]n.south west) {\t};
+  }
+  \draw[tengely] (-29mm,-17.5mm) -- (-29mm,50mm) node[midway, rotate=90, above=1.5mm, font=\small\bfseries, text=peSotet] {mennyire szabályos a környezet?};
+  \draw[tengely] (-29mm,-17.5mm) -- (86mm,-17.5mm) node[midway, below=1.5mm, font=\small\bfseries, text=peSotet] {mennyire gyors és egyértelmű a visszajelzés?};
+\end{tikzpicture}
+\end{document}

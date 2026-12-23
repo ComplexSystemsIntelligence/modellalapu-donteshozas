@@ -1,0 +1,18 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{peabra}
+% A horgonyzás: a szerencsekerék kísérlete. ~130 mm
+\begin{document}
+\begin{tikzpicture}[x=1.1mm, y=1mm, nincs elvalasztas]
+  \draw[peSotet, line width=1.2pt] (0,0) -- (100,0);
+  \foreach \v in {0,10,...,100} { \draw[peSotet, line width=0.8pt] (\v,-1.5) -- (\v,1.5); \node[font=\small, text=peSzurke, below] at (\v,-2) {\v\%}; }
+  \node[font=\small\bfseries, text=peSotet, anchor=east] at (-3,0) {becslés};
+  % horgonyok
+  \foreach \a/\m/\sz/\y in {10/25/peKek/14, 65/45/peKiemelS/30} {
+    \node[draw=\sz, fill=\sz!12, rounded corners=2pt, font=\small\bfseries, text=\sz, inner sep=2pt] (h) at (\a,\y) {a kerék: \a};
+    \fill[\sz] (\m,0) circle (1.6);
+    \draw[-{Stealth[length=3mm]}, \sz, line width=1.4pt] (h.south) to[out=-90, in=90] (\m,2.5);
+    \node[font=\small\bfseries, text=\sz, anchor=south, fill=white, inner sep=1pt] at ([xshift=-7mm]\m,3) {medián: \m\%};
+  }
+  \node[font=\footnotesize, text=peSzurke, align=center, text width=105mm] at (50,-11) {Kérdés: az afrikai országok hány százaléka tagja az ENSZ-nek? A kerék száma semmit sem mond erről, mégis elhúzza a becsléseket.};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,22 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{peabra}
+% A jó döntési kérdés öt eleme. ~134 mm
+\begin{document}
+\begin{tikzpicture}[nincs elvalasztas,
+  elem/.style={draw=#1, fill=#1, text=white, rounded corners=3pt, font=\small\bfseries, text width=22mm, align=center, minimum height=11mm, inner sep=1.5pt},
+  pl/.style={font=\footnotesize, text=peSzoveg, text width=23mm, align=center},
+  le/.style={font=\footnotesize\itshape, text=#1!80!black, text width=23mm, align=center}]
+  \foreach \i/\sz/\n/\p/\l in {
+    0/peSotet/{Ki dönt?}/{a szervizvezető javasol, a gazdasági igazgató jóváhagy}/{jóváhagyás rendje},
+    1/peKek/{Mit választ?}/{mobilitási megoldást, nem csak autót}/{lehetőségek listája},
+    2/peKozep/{Mire tekintettel?}/{költség, kibocsátás, kiesés, kényelem}/{szempontok},
+    3/pePiros/{Milyen feltételekkel?}/{legalább 250 km, a költségkereten belül}/{előszűrés},
+    4/peKiemelS/{Milyen időtávra?}/{öt év; döntés három hónapon belül}/{következmények köre}} {
+    \node[elem=\sz] (e\i) at (\i*27mm,0) {\n};
+    \node[pl, below=2mm of e\i] (p\i) {\p};
+    \node[le=\sz, anchor=north] (l\i) at (\i*27mm,-25mm) {$\downarrow$\\\l};
+  }
+  \foreach \i/\j in {0/1,1/2,2/3,3/4} \draw[nyil] (e\i) -- (e\j);
+  \node[font=\cimbetu\small, text=peSotet, anchor=south west] at ([yshift=3mm]e0.north west) {A jó döntési kérdés öt eleme};
+\end{tikzpicture}
+\end{document}

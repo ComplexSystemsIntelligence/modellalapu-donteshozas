@@ -1,0 +1,21 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{peabra}
+% A New Coke két kérdése. ~132 mm
+\begin{document}
+\begin{tikzpicture}[nincs elvalasztas,
+  fej/.style={draw=#1, fill=#1, text=white, rounded corners=3pt, font=\small\bfseries, text width=52mm, align=center, minimum height=13mm},
+  sor/.style={draw=#1!60, fill=#1!8, rounded corners=2pt, font=\small, text width=50mm, align=left, minimum height=10mm, inner sep=2mm},
+  cim/.style={font=\footnotesize\bfseries, text=peSzurke, text width=16mm, align=right}]
+  \node[fej=pePiros] (b) at (0,0) {A feltett kérdés\\{\normalfont „Melyik íz nyer a vakteszten?”}};
+  \node[fej=peZold] (j) at (62mm,0) {A valódi kérdés\\{\normalfont „Hogyan tartjuk meg és növeljük a vásárlóink hűségét?”}};
+  \foreach \k/\y/\bal/\jobb in {
+    {Célok}/-17/{az íz egy korty után}/{íz, a márka iránti kötődés, szokás, identitás},
+    {Érintettek}/-31/{a vakteszt kóstolói}/{hűséges vásárlók, palackozók, kereskedők},
+    {Lehetőségek}/-45/{a régi recept lecserélése}/{csere, új íz a régi mellett, új reklám, ármegoldások}} {
+    \node[cim, anchor=east] at (-28mm,\y mm) {\k};
+    \node[sor=pePiros] at (0,\y mm) {\bal};
+    \node[sor=peZold] at (62mm,\y mm) {\jobb};
+  }
+  \draw[nyil, line width=1.6pt] (b.east) -- (j.west);
+\end{tikzpicture}
+\end{document}

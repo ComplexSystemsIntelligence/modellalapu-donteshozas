@@ -1,15 +1,17 @@
 \documentclass[tikz,border=6pt]{standalone}
 \usepackage{peabra}
+% A döntési helyzetlap, CASE02. ~134 mm
 \begin{document}
-\begin{tikzpicture}[every node/.append style={font=\footnotesize}]
-  \node[sotetdoboz=52mm, minimum height=20mm] (k) at (0,0) {Döntési kérdés\\[1mm]{\normalfont Melyik mobilitási megoldást vezessük be a szervizfeladatokhoz a következő öt évre?}};
-  \node[doboz=38mm] (d) at (0,3.3) {\textbf{Döntéshozó és jogosultság}\\ki dönt, ki javasol, ki hagy jóvá?};
-  \node[doboz=38mm] (c) at (5.4,2.0) {\textbf{Célok}\\gazdaságosság, környezet, használhatóság};
-  \node[doboz=38mm] (e) at (5.4,-2.0) {\textbf{Érintettek}\\pénzügy, szervizmunkatársak, fenntarthatósági felelős};
-  \node[doboz=38mm] (i) at (0,-3.3) {\textbf{Időhorizont és viszonyítási alap}\\öt év; a jelenlegi jármű mint kiinduló állapot};
-  \node[doboz=38mm] (a) at (-5.4,-2.0) {\textbf{Alternatívák}\\vásárlás, bérlet, megosztás, igénycsökkentés};
-  \node[pirosdoboz=38mm] (kk) at (-5.4,2.0) {\textbf{Kötelező korlátok}\\legalább 250 km hatótáv, költségkeret};
-  \foreach \n in {d,c,e,i,a,kk} \draw[nyilv, line width=0.8pt] (\n) -- (k);
-  \node[felirat, text width=120mm] at (0,-4.6) {A helyzetlap minden eleme a későbbi számítás egy bemenetévé válik: a célokból kritériumok, a korlátokból előszűrés, az érintettekből súlyprofilok lesznek.};
+\begin{tikzpicture}[nincs elvalasztas,
+  mezo/.style={doboz=36mm, minimum height=15mm, font=\small, align=center},
+  el/.style={-{Stealth[length=2.4mm]}, line width=0.8pt, draw=peSzurke}]
+  \node[sotetdoboz=52mm, minimum height=24mm, font=\small] (k) at (0,0) {\textbf{Döntési kérdés}\\[2pt]{\normalfont Melyik mobilitási megoldást vezessük be a szervizfeladatokhoz a következő öt évre?}};
+  \node[mezo] (d) at (0,30mm) {\textbf{Döntéshozó és jogkör}\\ki javasol, ki hagy jóvá?};
+  \node[mezo] (c) at (48mm,19mm) {\textbf{Célok}\\gazdaságosság, környezet, használhatóság};
+  \node[mezo] (e) at (48mm,-19mm) {\textbf{Érintettek}\\pénzügy, szerviz, fenntarthatóság};
+  \node[mezo] (i) at (0,-30mm) {\textbf{Időhorizont, viszonyítás}\\öt év; a jelenlegi jármű};
+  \node[mezo] (a) at (-48mm,-19mm) {\textbf{Lehetőségek}\\vásárlás, bérlet, megosztás, igénycsökkentés};
+  \node[pirosdoboz=36mm, minimum height=15mm, font=\small] (kk) at (-48mm,19mm) {\textbf{Kötelező korlátok}\\legalább 250 km, költségkeret};
+  \foreach \n in {d,c,e,i,a,kk} \draw[el] (\n) -- (k);
 \end{tikzpicture}
 \end{document}

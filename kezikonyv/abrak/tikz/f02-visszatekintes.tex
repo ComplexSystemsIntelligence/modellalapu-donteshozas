@@ -1,0 +1,18 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{peabra}
+% Az eseményt követő visszatekintés négy kérdése. ~120 mm
+\begin{document}
+\begin{tikzpicture}[nincs elvalasztas,
+  k/.style={draw=#1, fill=#1!10, rounded corners=3pt, line width=1pt, text width=40mm, align=center, minimum height=16mm, font=\small},
+  szam/.style={circle, fill=#1, text=white, font=\cimbetu\small, minimum size=7mm, inner sep=0pt}]
+  \node[k=peKek] (a) at (0,22mm) {\textbf{Mit terveztünk?}\\célok, várt eredmény, feltevések};
+  \node[k=peKozep] (b) at (52mm,22mm) {\textbf{Mi történt valójában?}\\tények, számok, idővonal};
+  \node[k=peLila] (c) at (52mm,-6mm) {\textbf{Miért alakult így?}\\okok, nem bűnösök};
+  \node[k=peZold] (d) at (0,-6mm) {\textbf{Mit csinálunk legközelebb?}\\ugyanígy, és másképp};
+  \foreach \n/\i/\s in {a/1/peKek,b/2/peKozep,c/3/peLila,d/4/peZold} \node[szam=\s] at (\n.north west) {\i};
+  \draw[nyil, line width=1.2pt] (a) -- (b); \draw[nyil, line width=1.2pt] (b) -- (c); \draw[nyil, line width=1.2pt] (c) -- (d);
+  \node[kiemeltdoboz=44mm, minimum height=12mm, font=\small\bfseries] (h) at (26mm,-30mm) {a következő döntés helyzetlapja};
+  \draw[nyil, line width=1.2pt] (d.south) |- (h.west);
+  \node[font=\footnotesize, text=peSzurke, text width=40mm, align=left, anchor=west] at ([xshift=3mm]h.east) {új szempontok, feltevések és lehetőségek};
+\end{tikzpicture}
+\end{document}

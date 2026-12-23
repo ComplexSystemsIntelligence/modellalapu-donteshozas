@@ -1,0 +1,20 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{peabra}
+% Simon ollója: a környezet szerkezete és a gondolkodási képesség. ~132 mm
+\begin{document}
+\begin{tikzpicture}[nincs elvalasztas]
+  % két penge
+  \fill[peKek!85, rounded corners=2pt] (0,0.15) -- (6.2,1.55) -- (6.35,1.2) -- (0.15,-0.25) -- cycle;
+  \fill[peKiemel, rounded corners=2pt] (0,-0.15) -- (6.2,-1.55) -- (6.35,-1.2) -- (0.15,0.25) -- cycle;
+  \draw[peSotet, line width=2.2pt] (-1.15,0.95) circle (0.85); \draw[peSotet, line width=2.2pt] (-1.15,-0.95) circle (0.85);
+  \draw[peSotet, line width=2.2pt] (-0.45,0.5) -- (0,0.05); \draw[peSotet, line width=2.2pt] (-0.45,-0.5) -- (0,-0.05);
+  \fill[peSotet] (0,0) circle (0.14);
+  \node[font=\small\bfseries, text=peKek, anchor=south west, align=left] at (0.3,1.75) {a feladat környezetének szerkezete};
+  \node[font=\small\bfseries, text=peKiemelS, anchor=north west, align=left] at (0.3,-1.75) {a döntéshozó gondolkodási képessége};
+  % példák jobbra
+  \node[zolddoboz=44mm, minimum height=13mm, font=\small, anchor=west] (j) at (7.1,0.85) {\textbf{Illeszkednek: pontos}\\a pilóta szélvédő-szabálya};
+  \node[pirosdoboz=44mm, minimum height=13mm, font=\small, anchor=west] (r) at (7.1,-0.85) {\textbf{Nem illeszkednek: torzít}\\a szerencsekerék horgonya};
+  \draw[nyilv] (6.4,0.2) -- (j.west); \draw[nyilv] (6.4,-0.2) -- (r.west);
+  \node[font=\footnotesize, text=peSzurke, align=center, text width=60mm] at (3.1,-2.95) {egy szárral nem lehet vágni: a szabály sikere a kettő illeszkedésén múlik};
+\end{tikzpicture}
+\end{document}
