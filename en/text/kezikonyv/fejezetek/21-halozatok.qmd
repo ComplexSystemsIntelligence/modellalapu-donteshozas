@@ -1,0 +1,391 @@
+# Networks, aggregation and emergent consequences {#sec-halozatok}
+
+![](../abrak/gen/terkep-21.svg){width=96%}
+
+::: {.kartya kartya="F21" title="Fifty metres" demo="h21-halozat#K19" statusz="valós"}
+In the 1970s Thomas Allen, a researcher at MIT, studied where engineers get the technical information they need for their work. For months he and his team recorded who talked to whom in development laboratories. The strongest explanatory factor was not the organisational unit, nor rank, nor field of expertise, but distance. The further apart two engineers' desks were, the less often they talked to each other, and beyond about fifty metres weekly technical conversation practically ceased [@allen1977].
+
+Nobody had decided not to talk to the colleague at the end of the corridor. The islands of information were created by the layout of the offices and the lack of chance encounters (Figure [-@fig-allen]). Allen later worked with architects to apply his results to the design of research centres: by the placing of common areas, stairs and project rooms they deliberately shaped the network of contacts [@allen2006].
+
+**The point:** The structure of contacts – who is in touch with whom, and by what route information reaches them – often matters more than the intentions of individuals. Structure can be designed.
+
+**Question:** Which two groups in your organisation are separated by “distance”, physically or in terms of the usual channels, and what would link them?
+:::
+
+![The Allen curve. The chance of a weekly technical conversation falls steeply with the distance between desks: islands of information are created by structure.](../abrak/gen/f21-allen.svg){#fig-allen width=98%}
+
+The behaviour of an organisation, a market or a community is not simply the sum of the behaviour of the individuals in it. Individuals affect one another through their contacts, and the structure of those contacts often matters more than the characteristics of the individuals. This chapter presents the basic concepts of networks and the system-level patterns that develop from local rules, that is, **emergent** phenomena. The same local rule can give quite different results on two different webs of contacts; and a common pattern can develop that no single participant wanted [@newman2018; @page2018].
+
+::: {.cel}
+By the end of this chapter you will be able to
+
+- draw a small network, and calculate degree, path length and two measures of centrality;
+- explain the small-world phenomenon and the role of weak ties;
+- recognise the connection between preferential attachment and concentration;
+- demonstrate a system pattern (Schelling model, cellular automaton) that does not follow directly from individual intentions;
+- show, using the Game of Life, elementary cellular automata and fractals, how simple local rules give rise to complex, self-similar patterns, and what this means for predictability;
+- draw up a contact map and a knowledge map, and derive a network intervention from them;
+- state the limits of aggregation and of illustration by simulation.
+:::
+
+The chapter begins with the basic concepts of graphs and goes on to the small-world phenomenon and weak ties. The third section presents preferential attachment and the long tail model, the fourth the patterns that develop from local rules, the fifth the Game of Life, elementary cellular automata and fractals. The sixth section deals with maps of contacts and knowledge flows, the last with network interventions and the limits of aggregation.
+
+::: {.eset eset="6" title="CASE06 – The information network of cooperating actors"}
+The companies of an industrial park, the operator of the park and the local water utility jointly manage the park's reservoir. Information (the water level, planned withdrawals, the drought forecast) spreads along the contacts between the actors. The coordinator wants to know how information can reach everybody quickly, and where the network has a weak point. The figures are illustrative.
+:::
+
+## Graph, degree, path and centrality {#sec-graf}
+
+::: {.kartya kartya="K19" title="Who links the two groups?" demo="h21-halozat#K19"}
+In a network everybody has the same number of contacts. Yet two people stand out: every piece of information that flows between the two groups passes through them.
+
+**The point:** The number of contacts and the role played in the network are two different things; centrality has to be measured in more than one way.
+
+**Question:** Whom would you invite first to a meeting if you wanted to bring the two groups together?
+:::
+
+A **network** (graph) consists of nodes and the edges between them. The nodes may be people, organisations or towns, the edges contacts, flows of information or trade. A few basic measures [@newman2018]:
+
+- the **degree** of a node is the number of its connections;
+- the **path length** between two nodes is the number of edges on the shortest path linking them; the **average path length** ($L$) is its average over all pairs of nodes;
+- the **clustering coefficient** ($C$) measures the proportion of a node's neighbours that are also connected to each other (“my friends' friends are friends of each other”);
+- **betweenness centrality** measures the proportion of the shortest paths between pairs of nodes that pass through a given node.
+
+![A small network with two triangular groups and a bridge. Nodes 2–7 have the same degree, but the betweenness of nodes 4 and 5 is many times that of the others: every shortest path between the groups runs through them.](../abrak/gen/f22-kozpontisag.svg){#fig-kozpontisag width=100%}
+
+In the network of Figure [-@fig-kozpontisag], nodes 2–7 each have three connections: in terms of degree they are alike. Betweenness, however, tells quite a different story: the value of 0.571 for nodes 4 and 5 is many times that of the others (at most 0.119), because every shortest path between the two groups passes through them. They are the bridges of the network and also its weak points: if the 4–5 connection is lost, the network breaks up into two islands. Which measure of centrality to choose therefore depends on the question: degree measures local influence, betweenness the role of intermediary.
+
+::: {.demo app="h21-halozat" nezet="K19" magassag="1040" title="Try it: network and agent workshop"}
+First guess which node has the highest betweenness. Then add and delete connections, and watch the measures change. In the Schelling and cellular automaton views you can also change the local rules and the order of updating.
+:::
+
+## Small world and weak ties {#sec-kicsi-vilag}
+
+::: {.kartya kartya="D35" title="How many steps are you from anyone?" demo="h21-halozat#D35"}
+All the staff talk only to their immediate neighbours, so news is slow to reach the other end of the building. By chance two colleagues end up in the same project, and suddenly news travels much faster.
+
+**The point:** A few distant connections can dramatically shorten the average path in an otherwise local network.
+
+**Question:** Where in your organisation are the two people who would be worth connecting?
+:::
+
+In Stanley Milgram's famous experiment the participants had to get a letter to a target person they did not know, using personal acquaintances only; the letters that arrived did so in about six steps on average [@milgram1967; @travers1969]. This is the origin of the phrase “six degrees of separation”. Duncan Watts and Steven Strogatz showed that this does not require a random network: in a regular ring made up of local connections, a few random, distant connections are enough to reduce the average path length dramatically, while clustering remains high. They called this a **small-world** network [@watts1998].
+
+![A regular ring (every node is connected to its two nearest neighbours on each side) and the same with two distant connections. The average path length falls from 2.90 to 2.35, while clustering hardly changes.](../abrak/gen/f22-kicsivilag.svg){#fig-kicsivilag width=96%}
+
+In the ring of twenty nodes in Figure [-@fig-kicsivilag], two distant connections reduce the average path length from 2.90 to 2.35, by about 19%, and the clustering coefficient only from 0.50 to 0.46. Mark Granovetter had pointed out the strength of **weak ties** even earlier. He studied how professionals and managers in a Boston suburb changed jobs, and found that of those who had got a new job through a contact, only one in six had been seeing that person often; the majority had seen them only occasionally or rarely [@granovetter1973]. New information thus often comes not from the close circle of friends but from more distant acquaintances, because they can see into other circles.
+
+::: {.hiba title="A short average path length does not mean fast communication that reaches everybody"}
+Average path length tells us how close information *could* be to everybody if everybody passed it on. In reality information can get stuck or distorted, and connections are not equally active. Even in a small-world network spreading can be slow if the people who act as bridges are overloaded or have no interest in passing things on.
+:::
+
+::: {.demo app="h21-halozat" nezet="D35" magassag="820" title="Try it: small world"}
+Start from a regular ring and add distant connections one by one. Watch how the average path length and clustering change, and how many new connections it takes to halve the path length.
+:::
+
+## Preferential attachment and concentration {#sec-preferencialis}
+
+In many real networks degrees are very uneven: a few nodes have a great many connections, most have few. According to the model of Albert-László Barabási and Réka Albert, this comes from **preferential attachment**: new nodes are more likely to connect to those that already have many connections (“the rich get richer”) [@barabasi1999]. The mechanism is the network relative of the Pólya urn in Section [-@sec-polya], and produces a highly concentrated degree distribution, often resembling a power law.
+
+### The long tail {#sec-hosszu-farok}
+
+::: {.kartya kartya="D37" title="Are many small ones worth more than a few big ones?" demo="h21-halozat#D37"}
+A large part of an online bookshop's sales comes from the most popular books. Yet the many books that are individually rarely sought add up to a considerable turnover if storing and finding them costs next to nothing.
+
+**The point:** The “tail” of a concentrated distribution can also be significant if the cost of reaching small items is low.
+
+**Question:** Which small items, taken together, are significant in what you do?
+:::
+
+Chris Anderson used the term **long tail** to describe how in online retail the products that are rarely sought can add up to substantial demand, because a shop without shelves can offer them at low cost [@anderson2006]. Brynjolfsson, Hu and Smith estimated that in the online book trade, books not available in traditional shops created a considerable consumer surplus [@brynjolfsson2003]. In the illustrative distribution of Figure [-@fig-hosszufarok], the 20 most popular of the 200 items account for 47% of demand, and the other 180 for 53%.
+
+![An illustrative, concentrated distribution of demand. The 20 most popular items (the “head”) account for 47% of demand, the other 180 items (the “tail”) for 53%.](../abrak/gen/f22-hosszufarok.svg){#fig-hosszufarok width=88%}
+
+The long tail and the Pareto principle (Section [-@sec-pareto]) are two views of the same distribution. The Pareto principle draws attention to the head (“a few items account for most of the result”), the long tail to the tail (“many small ones together are worth a lot”). Which matters more depends on the cost of reaching the small items. If handling every item involves the same fixed cost, the tail may make a loss; if handling is almost free, the tail is valuable. We saw the same in portfolio selection (Chapter [-@sec-portfolio]): small projects (P5) are often useful precisely for filling up the budget.
+
+::: {.demo app="h21-halozat" nezet="D37" magassag="800" title="Try it: long tail"}
+Change the concentration of the distribution and the service cost per item. The app calculates the contribution and the return of the head and the tail, and shows where the tail turns loss-making.
+:::
+
+## Local rules: the Schelling model and cellular automata {#sec-schelling}
+
+Thomas Schelling's model of 1971 is perhaps the most famous example of emergence [@schelling1971]. Two kinds of actor live on a grid with a few empty places. Each actor is satisfied if at least a certain proportion of its neighbours are similar to it; if it is not satisfied, it moves to a random empty place. Schelling originally ran the model by hand, moving two kinds of coin around on a chessboard [@schelling1978]. His surprising discovery was that even a mild preference (for example, that at least a third of the neighbours should be similar) leads to strong segregation (Figure [-@fig-schelling]). In our simulation the average proportion of similar neighbours rises from an initial 49% to 79%, although nobody wanted more than 33%.
+
+![The Schelling model on a 20 × 20 grid with 10% empty places and a satisfaction threshold of 1/3. The proportion of similar neighbours rises from 49% to 79%.](../abrak/gen/f22-schelling.svg){#fig-schelling width=94%}
+
+**Cellular automata** display complicated patterns from even simpler local rules: in John Conway's Game of Life and Stephen Wolfram's one-dimensional automata, rules that work from the states of a few neighbours give many kinds of behaviour, from regular to chaotic [@gardner1970; @wolfram2002]. Section [-@sec-eletjatek] presents these in detail.
+
+The lesson of these models for the decision maker: **there is not always a simple relationship between the local rule and the system-level outcome**. In an organisation, sensible local decisions (everybody consults those close to them) can create a common pattern (silos) that nobody wanted. An intervention therefore has to be aimed at the structure, not at the intentions of individuals.
+
+::: {.hiba title="Simulation is illustration, not empirical proof"}
+The Schelling model shows that mild individual preferences can *in principle* lead to strong segregation. It does not prove that this mechanism is at work in a particular city or organisation; that takes empirical study. The result of the simulation also depends on the details: on the order of updating (whether the actors move simultaneously or one after another), on the definition of the neighbourhood and on how the edges of the grid are handled. These must always be documented.
+:::
+
+## Game of Life, elementary cellular automata and fractals {#sec-eletjatek}
+
+::: {.kartya kartya="K38" title="Gliders on the Go board" demo="h21-halozat#K38" statusz="valós"}
+In 1970 the Cambridge mathematician John Conway and his students spent months experimenting with counters on a Go board: they were looking for a simple rule under which living cells neither die out nor multiply without limit. When they had found it, his colleague Richard Guy was examining a shape made of five cells and saw to his surprise that after four steps it was the same as at the beginning, only one square further on: it had “set off”. Yet the rules only count neighbours; there is not a word about movement in them. Conway offered fifty dollars to anyone who could find a shape that grows without limit; the prize was won that same year by Bill Gosper, who worked at MIT [@gardner1970].
+
+**The point:** Moving, growing or self-repeating patterns can emerge from simple, local and deterministic rules. System-level behaviour cannot be read directly from the rules, and often it can be discovered only by simulation.
+
+**Question:** After how many steps does the “glider” regain its original shape, and in which direction does it move meanwhile?
+:::
+
+The **cellular automaton** is the purest model of patterns developing from local rules: every cell of a grid is in one of a finite number of states and is updated at every step on the basis of its own state and those of its neighbours, by the same rule everywhere. The idea comes from John von Neumann, who introduced it in the 1940s as a theoretical model of machines that reproduce themselves [@vonneumann1966]. The best-known cellular automaton is John Conway's **Game of Life** of 1970: on a square grid every cell is alive or dead, and the next step is decided by the eight neighbours [@gardner1970]:
+
+- a dead cell comes to life if it has exactly three living neighbours;
+- a living cell stays alive if it has two or three living neighbours;
+- in all other cases the cell dies or remains dead.
+
+A surprisingly rich world is born of the three rules (Figure [-@fig-eletjatek]). There are **still lifes**, which do not change (for example the 2 × 2 block), **oscillators**, which repeat periodically (the blinker, made up of three cells), and **gliders**, which take on the same shape every four steps while moving one cell diagonally; this is the answer to the question on the card. Gosper's prize-winning pattern, the **glider gun**, emits a new glider every thirty steps, so the population grows without limit from a finite initial state. The **R-pentomino**, made up of five cells, keeps changing for 1103 steps: its population peaks at 319 cells at step 821, and only after that does it settle at 116 living cells.
+
+![Two characteristic behaviours of the Game of Life. a) After four steps the glider takes on the same shape, shifted one cell diagonally. b) The population of the R-pentomino, which starts from five cells: it settles after more than a thousand steps of irregular development.](../abrak/gen/f22-eletjatek.svg){#fig-eletjatek width=100%}
+
+The deepest property of the Game of Life is that it is a **universal computer**: with a suitable initial state any algorithm can be executed in it [@berlekamp1982]. It also follows that there is no general short cut to predicting its future: no procedure exists that would decide in every case whether an initial state will ever die out, and often the behaviour can be discovered only by simulating it step by step. Stephen Wolfram calls this property **computational irreducibility** [@wolfram2002].
+
+Wolfram studied **elementary cellular automata**: in a one-dimensional row every cell is 0 or 1, and its next state depends on its own state and those of its two neighbours [@wolfram2002]. Assigning a new state to each of the $2^3 = 8$ possible states of the three cells gives $2^8 = 256$ rules, which are named by the binary number formed from the eight outputs; Rule 30, for example, is the output sequence 00011110. Wolfram sorted the rules into four classes [@wolfram1984]. In the first class a uniform final state develops from almost every initial state, in the second stable or periodic structures, in the third a chaotic, random-looking pattern, and in the fourth interacting structures, some fixed in place and some travelling: this is complexity at the edge between order and chaos.
+
+Figure [-@fig-wolfram] shows four characteristic rules. Rule 30 creates a chaotic pattern from a single cell, which has also been used to generate random numbers. From a single cell Rule 90 draws the Sierpiński triangle: the pattern is self-similar, and every row number $(2^k - 1)$ has exactly $2^k$ living cells. Rule 110 belongs to the fourth class; Matthew Cook proved that, like the Game of Life, it is capable of universal computation [@cook2004]. Rule 184 is the simplest model of road traffic: every “car” moves forward when the place in front of it is empty, and if the density of cars exceeds one half, waves of congestion develop that travel backwards. Its probabilistic extension, the Nagel–Schreckenberg model, is the classic explanation of traffic jams that seem to form for no reason [@nagel1992].
+
+![Space–time diagrams of four elementary cellular automata; time runs downwards. From a single cell Rule 30 creates a chaotic pattern and Rule 90 a self-similar one (Sierpiński triangle); from a random initial state, interacting, travelling structures appear in Rule 110, and waves of congestion travelling backwards in Rule 184.](../abrak/gen/f22-wolfram.svg){#fig-wolfram width=100%}
+
+Self-similar patterns were named **fractals** by Benoît Mandelbrot [@mandelbrot1982]. The parts of a fractal resemble the whole on a small scale, so fractals cannot be characterised by the usual integer dimension. If a shape consists of $N$ copies of itself, each scaled by a factor of $r$, its **similarity dimension** is
+$$
+D = \frac{\log N}{\log (1/r)} .
+$$ {#eq-fraktaldimenzio}
+The Sierpiński triangle consists of three copies scaled down to half size, so $D = \log 3/\log 2 \approx 1.585$: more than a line but less than a surface. The dimension can also be estimated from data by **box counting**: we count how many squares of side $\varepsilon$ are needed to cover the shape, and use the fact that $N(\varepsilon) \sim \varepsilon^{-D}$. Mandelbrot's famous question of how long the coast of Britain is pointed to exactly this: the measured length depends on the length of the measuring rod, because the coast reveals new bays and headlands at every scale [@mandelbrot1967].
+
+Fractals can also be produced by a random procedure. In the **chaos game** we choose one of the vertices of a triangle at random and move halfway towards it from the present point; after a few thousand steps the cloud of points draws the Sierpiński triangle [@barnsley1988]. The **Mandelbrot set** is the set of complex numbers $c$ for which the map $z \mapsto z^2 + c$, started from zero, remains bounded (Figure [-@fig-fraktal]). The part of the set that lies on the real axis is related to the logistic map in Section [-@sec-bifurkacio]: along the real axis the same period-doubling cascade appears, with the same Feigenbaum ratios.
+
+![Fractals. a) 60,000 points of the chaos game: a regular Sierpiński triangle from random steps. b) Box counting: the relationship between the logarithms of the number of covering squares and of the size of the squares is a straight line, whose slope (1.61) is an estimate of the fractal dimension (theoretical value 1.585). c) The Mandelbrot set; the shade shows after how many steps the trajectory leaves the circle of radius 2.](../abrak/gen/f22-fraktal.svg){#fig-fraktal width=100%}
+
+There are three lessons for the decision maker. First: rich patterns that are hard to foresee can emerge from simple local rules; if a surprising pattern appears in an organisation or a market, there is not necessarily a complicated cause or a designer behind it. Second: the behaviour of some systems can be discovered only by simulation, so agent-based models and simulation are tools not of exact prediction but of exploring the possible outcomes. Third: a fractal structure means that measurement depends on scale; with a fractal-like phenomenon (a coastline, a network, a strongly fluctuating time series) the measured quantity depends on the resolution, so we must always state the scale at which we are measuring.
+
+::: {.demo app="h21-halozat" nezet="K38" magassag="1150" title="Try it: the Game of Life"}
+First guess after how many steps the glider's shape is repeated. Then choose an initial pattern (glider, blinker, glider gun, R-pentomino or random), draw a pattern of your own by clicking, and start the animation; the graph shows how the population develops.
+:::
+
+::: {.demo app="h21-halozat" nezet="K39" magassag="1200" title="Try it: elementary cellular automata and fractals"}
+Choose a Wolfram rule and see which class it belongs to; play the chaos game with different polygons and step ratios, and estimate the dimension of the shape that appears; zoom in on the boundary of the Mandelbrot set.
+:::
+
+::: {.pydemo title="The Game of Life: glider and R-pentomino"}
+The number of neighbours is the sum of the copies of the grid shifted in eight directions (`np.roll`); the edges of the grid wrap around, so we choose a grid large enough for the departing gliders not to come back.
+
+```python
+import numpy as np
+
+def step(G):
+    """One step of the Game of Life (on a grid with wrap-around edges)."""
+    N = sum(np.roll(np.roll(G, i, 0), j, 1)
+            for i in (-1, 0, 1) for j in (-1, 0, 1)
+            if (i, j) != (0, 0))
+    return ((N == 3) | ((G == 1) & (N == 2))).astype(np.uint8)
+
+# Glider: the same shape after four steps, shifted diagonally
+G = np.zeros((10, 10), np.uint8)
+for r, c in [(0, 1), (1, 2), (2, 0), (2, 1), (2, 2)]:
+    G[r, c] = 1
+H = G.copy()
+for _ in range(4):
+    H = step(H)
+print("shifted glider after 4 steps:",
+      np.array_equal(H, np.roll(np.roll(G, 1, 0), 1, 1)))
+
+# R-pentomino: more than a thousand steps of development from five cells
+n = 900
+G = np.zeros((n, n), np.uint8)
+for r, c in [(0, 1), (0, 2), (1, 0), (1, 1), (2, 1)]:
+    G[n // 2 + r, n // 2 + c] = 1
+population = [int(G.sum())]
+for t in range(1200):
+    G = step(G)
+    population.append(int(G.sum()))
+pop = np.array(population)
+last = np.nonzero(np.diff(pop))[0].max() + 1
+print(f"largest population: {pop.max()} "
+      f"at step {pop.argmax()}")
+print(f"the population last changes at step {last}; "
+      f"final population: {pop[-1]}")
+```
+
+The output: after four steps the glider returns, shifted; the population of the R-pentomino peaks at 319 at step 821, changes for the last time at step 1103, and the final population is 116.
+:::
+
+::: {.pydemo title="Elementary cellular automata"}
+The binary digits of the rule number give the new state for each of the eight neighbourhood cases; the index of a case is the binary value of the three cells (left · 4 + centre · 2 + right).
+
+```python
+import numpy as np
+import matplotlib.pyplot as plt
+
+def elementary(rule, width=201, steps=100, random=False):
+    """Space-time diagram of a Wolfram elementary cellular automaton."""
+    table = np.array([(rule >> k) & 1 for k in range(8)])
+    if random:
+        x = np.random.default_rng(1).integers(0, 2, width)
+    else:
+        x = np.zeros(width, int)
+        x[width // 2] = 1           # a single living cell in the middle
+    rows = [x]
+    for _ in range(steps - 1):
+        left, right = np.roll(x, 1), np.roll(x, -1)
+        x = table[4 * left + 2 * x + right]
+        rows.append(x)
+    return np.array(rows)
+
+fig, axs = plt.subplots(1, 4, figsize=(12, 3.2))
+for ax, (rule, rnd) in zip(axs, [(30, False), (90, False),
+                                 (110, True), (184, True)]):
+    ax.imshow(elementary(rule, random=rnd), cmap="Blues",
+              interpolation="nearest")
+    ax.set_title(f"Rule {rule}"); ax.axis("off")
+plt.show()
+
+# Rule 90: row number (2^k - 1) has 2^k living cells
+D = elementary(90, width=257, steps=129)
+print([int(D[2**k - 1].sum()) for k in range(8)])
+```
+
+The output consists of the four space–time diagrams and the cell counts of Rule 90: 1, 2, 4, 8, 16, 32, 64, 128.
+:::
+
+::: {.pydemo title="Chaos game, box counting and the Mandelbrot set"}
+For box counting we sort the points into squares of side $\varepsilon$, count the squares that are not empty, and estimate the dimension from the slope of the log-log line.
+
+```python
+import numpy as np
+import matplotlib.pyplot as plt
+
+# Chaos game: a regular fractal from random steps
+rng = np.random.default_rng(0)
+vertices = np.array([[0, 0], [1, 0], [0.5, np.sqrt(3) / 2]])
+p = np.array([0.3, 0.3])
+points = np.empty((60_000, 2))
+for i in range(len(points)):
+    p = (p + vertices[rng.integers(3)]) / 2   # halfway to a vertex
+    points[i] = p
+
+# Box counting: N(eps) ~ eps^(-D)
+sizes = np.array([1/8, 1/16, 1/32, 1/64, 1/128])
+counts = [len(np.unique(np.floor(points[100:] / e), axis=0))
+          for e in sizes]
+D = -np.polyfit(np.log(sizes), np.log(counts), 1)[0]
+print(f"dimension estimated by box counting: {D:.3f} "
+      f"(theory: log 3 / log 2 = {np.log(3) / np.log(2):.3f})")
+
+# Mandelbrot set: the c for which z -> z^2 + c remains bounded
+x, y = np.meshgrid(np.linspace(-2.2, 0.8, 600),
+                   np.linspace(-1.3, 1.3, 520))
+c = x + 1j * y
+z = np.zeros_like(c)
+steps = np.zeros(c.shape, int)
+for k in range(80):
+    inside = np.abs(z) <= 2
+    z[inside] = z[inside] ** 2 + c[inside]
+    steps[inside] += 1
+
+fig, (a1, a2) = plt.subplots(1, 2, figsize=(10, 4.2))
+a1.scatter(*points[100:].T, s=0.1, color="navy")
+a1.set_aspect("equal"); a1.axis("off")
+a2.imshow(steps, cmap="Blues_r", extent=(-2.2, 0.8, -1.3, 1.3))
+a2.set_xlabel("Re c"); a2.set_ylabel("Im c")
+plt.show()
+```
+
+The output: the dimension estimated by box counting is 1.610, the theoretical value 1.585; the two figures appear alongside.
+:::
+
+## Contact map and knowledge flow {#sec-kapcsolati-terkep}
+
+Network thinking can also be applied to the decision maker's own contacts. Two simple drawings help with this.
+
+### The family tree of referrals {#sec-csaladfa}
+
+::: {.kartya kartya="D07" title="Where do your clients come from?" demo="h21-halozat#D07"}
+A consultant thinks through how their clients found them. It turns out that most of the present clients came, directly or indirectly, through the recommendation of a single earlier client.
+
+**The point:** The tree of origin of referrals shows how far your business depends on a few intermediaries.
+
+**Question:** Who is the intermediary on whom most of your contacts depend?
+:::
+
+The **family tree model** suggests drawing where our clients, ideas or contacts come from, as if we were drawing a family tree [@krogerus2011]. The tree reveals **concentration**: if most of the contacts originate from a single intermediary, the business is vulnerable, because losing that intermediary cuts off many later contacts as well. This is betweenness centrality on a personal scale.
+
+::: {.demo app="h21-halozat" nezet="D07" magassag="780" title="Try it: tree of referrals"}
+Add referral links to the tree, and see how large a share depends on a single intermediary. The app highlights the largest concentration.
+:::
+
+### Network target {#sec-kapcsolati-celabra}
+
+::: {.kartya kartya="D28" title="Whom do you keep in touch with, and how often?" demo="h21-halozat#D28"}
+You look through your calendar: for most of the week you have meetings with the same few people. You have not spoken for six months to those who would bring a new point of view.
+
+**The point:** On a simple map, the type and frequency of your contacts show where your network is narrowing.
+
+**Question:** Which of your contacts would you strengthen in order to gain new information?
+:::
+
+The **network target** places our contacts in concentric circles according to how often we keep in touch with them, and sorts them into categories (professional, personal, adviser) [@krogerus2011]. According to the theory of weak ties [@granovetter1973], the contacts in the outer circles are the sources of new information; if these fade, our network narrows. The target is a tool for reflection that suggests one concrete step: which contact is worth deliberately strengthening.
+
+::: {.demo app="h21-halozat" nezet="D28" magassag="780" title="Try it: network target"}
+Place your contacts by category and frequency. The app redraws the target and shows in which category or circle your network has thinned out.
+:::
+
+## Network intervention and the limits of aggregation {#sec-halozati-beavatkozas}
+
+Network analysis leads to proposals for intervention. In CASE06 the coordinator is considering three options. **Building a bridge:** a new connection between two separate groups (for example between the manufacturing companies and the operator of the park) reduces the path length and ends the network's dependence on a single bridge. **Relieving the bridges:** actors with high betweenness may be overloaded; a second connecting channel (a shared message board) reduces vulnerability. **Changing the local rule:** if the actors pass information on only to their immediate neighbours, a simple rule (“everybody also forwards the drought alert to two actors who are not their neighbours”) can change the structure of the whole network without any new relationships having to be set up.
+
+Aggregation has its limits too. An average indicator (average degree, average path length) can hide important details of the structure: two networks may have the same average degree, yet one is connected and the other falls into two parts. Likewise, the average of individual characteristics does not predict the behaviour of the group, as the threshold model in Section [-@sec-kuszobmodell] showed. For a decision, the structure itself has to be examined.
+
+::: {.kitekintes title="Transfer example: Schelling and the Game of Life in practice"}
+Exercise 21 of the volume *Deciding in Practice* offers two separate presets. In the Schelling model you can change the satisfaction threshold and the order of updating, and observe at which threshold the system switches from weak mixing to strong segregation. In the Game of Life you can follow the fate of a few simple initial patterns. Both examples show that the relationship between the local rule and the outcome can be understood only by examining the rule *and* the structure together.
+:::
+
+::: {.osszefoglalo}
+- A network consists of nodes and edges; degree measures local connections, betweenness the role of intermediary, and the two can differ.
+- In a local network a few distant connections dramatically reduce the average path length (small world); weak ties are the sources of new information.
+- Preferential attachment produces a concentrated degree distribution; the long tail draws attention to the joint significance of many small items when reaching them is cheap.
+- According to the Schelling model and cellular automata, local rules can also produce a system-level pattern that nobody wanted; simulation is illustration, not empirical proof.
+- The Game of Life and elementary Rule 110 are capable of universal computation, so in general their behaviour can be discovered only by simulation. Fractals are self-similar and of non-integer dimension, and a quantity measured on them depends on the scale of measurement.
+- The family tree and the network target make the concentration and narrowing of a personal network visible.
+- A network intervention is aimed at the structure: building bridges, relieving bridges or changing the local rule; average indicators can hide the essence of the structure.
+:::
+
+::: {.onell}
+1. What is the difference between degree and betweenness centrality?
+2. Why do a few distant connections reduce the average path length much more than they reduce clustering?
+3. The long tail and the Pareto principle are two views of the same distribution. What determines which of them matters more in a decision?
+4. In the Schelling model everybody wants only a third of their neighbours to be similar, yet the final result is 80%. What does this teach us about the relationship between individual intentions and the system-level outcome?
+5. Two networks have the same average degree. Does it follow that information spreads equally fast in them?
+6. In the Game of Life a dead cell has three living neighbours and a living cell has four. What will happen to them in the next step?
+7. A shape consists of four copies of itself, scaled down to a third (Koch curve). What is its similarity dimension?
+8. Why is it impossible to say of every initial state of the Game of Life, without simulation, whether it will die out?
+
+::: {.megoldas}
+1. Degree is the number of direct connections; betweenness measures the proportion of shortest paths that pass through the node, that is, its role as an intermediary.
+2. Because one distant connection shortens the paths of many pairs of nodes at once (of every pair close to the two ends of the connection), whereas it changes clustering only in the local structure of its two endpoints.
+3. The cost of reaching the small items: if handling every item involves a considerable fixed cost, the head matters more; if handling is almost free, the joint value of the tail can be significant.
+4. That the system-level outcome does not follow directly from individual intentions: through interactions, mild individual preferences can create a strong common pattern. An intervention therefore has to be aimed at the structure and the rules.
+5. No. The average degree hides the structure: one network may be connected and of the small-world type, while the other may fall into two parts isolated from each other.
+6. The dead cell comes to life (exactly three living neighbours), the living cell dies (four neighbours: overpopulation).
+7. $D = \log 4/\log 3 \approx 1.262$.
+8. Because the Game of Life is a universal computer: the question of dying out is related to the halting problem, so there is no general procedure that would give a correct answer in finite time for every initial state.
+:::
+:::
+
+::: {.forras}
+- Allen, T. J. (1977); Allen, T. J., Henn, G. (2006) – distance and technical communication, the architecture of innovation [@allen1977; @allen2006].
+- Newman, M. (2018): *Networks* – a comprehensive textbook of network theory [@newman2018].
+- Watts, D. J., Strogatz, S. H. (1998) – small-world networks [@watts1998].
+- Granovetter, M. S. (1973): The strength of weak ties [@granovetter1973].
+- Barabási, A.-L., Albert, R. (1999) – preferential attachment [@barabasi1999].
+- Schelling, T. C. (1971; 1978): Dynamic models of segregation; *Micromotives and Macrobehavior* [@schelling1971; @schelling1978].
+- Gardner, M. (1970); Berlekamp, E. R., Conway, J. H., Guy, R. K. (1982) – the Game of Life and its universality [@gardner1970; @berlekamp1982].
+- Wolfram, S. (1984; 2002); Cook, M. (2004) – the classes of elementary cellular automata and the universality of Rule 110 [@wolfram1984; @wolfram2002; @cook2004].
+- Mandelbrot, B. B. (1982): *The Fractal Geometry of Nature*; Barnsley, M. (1988): *Fractals Everywhere* – fractals and fractal dimension [@mandelbrot1982; @barnsley1988].
+:::
+
+::: {.labor}
+In Exercise 21 of the volume *Deciding in Practice* you can use the network app (H21) to try out the measures of centrality, the small world, the long tail, the Schelling model, the Game of Life, elementary cellular automata and fractals, and propose a new connection for the CASE06 network. Notebook N21 builds the network from the adjacency table and documents the order of updating and the boundary condition.
+:::

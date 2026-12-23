@@ -1,0 +1,147 @@
+# 16. Deep uncertainty, rare events and robust decisions
+
+@ sec-kockazat-vs-melybiz
+E: What is the difference between risk and deep uncertainty?
++ under risk the outcomes and their probabilities are known or can be estimated well; under deep uncertainty the probabilities, and even the range of plausible futures, are disputed
+- under risk the stakes are high, under deep uncertainty they are low
+- the two are the same, only different disciplines name them differently
+- under deep uncertainty there is no decision situation
+= In decision support the difference is one of degree.
+
+E: What is the aim of decision support under deep uncertainty?
++ to find a decision that performs acceptably in many plausible futures (robust) and can be modified if the situation changes (adaptive)
+- to maximise expected value on the basis of an estimated distribution
+- to find the optimum of the most likely scenario
+- to postpone the decision until the uncertainty disappears
+= The goal changes: we no longer maximise expected value.
+
+@ sec-forgatokonyv
+E: What is a scenario?
++ a plausible, internally consistent picture of the future, the working-out of a “what if” question, not a forecast
+- a forecast of the most likely future
+- the future that the decision maker wishes for
+- a random simulation sample
+= A stress test loads the proposal with unfavourable but plausible scenarios.
+
+E: What can a stress test uncover besides the vulnerability of the candidates?
++ hidden assumptions of the model that nobody has questioned so far (for example that range does not depend on the charging network)
+- the correct values of the weights
+- the exact probabilities of the candidates
+- nothing, it is only about the candidates
+= The result tells us about the model as well as about the candidates.
+
+I+: In the stress test of CASE02, D comes first in the baseline and in three scenarios, A in the energy price jump and infrastructure outage scenarios.
+= D wins in three of the five scenarios.
+
+@ sec-maximin
+E: What does the maximin rule (Wald, 1950) choose?
++ the candidate whose value in the worst scenario is the best
+- the one whose value in the best scenario is the best
+- the one with the best average value
+- the one that wins in the most scenarios
+= The worst values in CASE02 are: A 65.6, B 62.3, C 52.0, D 63.1; the maximin choice is A.
+
+S: In one scenario the values are A 60, B 66, C 55, D 64. What is the regret of C?
+> 11 ± 0
+= Regret is r = max V − V(C) = 66 − 55 = 11; that of A is 6, of B 0, of D 2.
+
+E: What does the minimax regret rule (Savage, 1951) choose?
++ the candidate whose largest regret (over the scenarios) is the smallest
+- the one whose average regret is the largest
+- the one for which there is never any regret
+- the candidate with the best value in the worst case
+= The largest regrets in CASE02 are: A 4.3, B 5.5, C 17.5, D 6.4; the choice is A.
+
+E: Why may maximin and minimax regret choose A, although D is best in the baseline and in three scenarios?
++ because D performs much worse in one unfavourable scenario (infrastructure outage); the robust rules look at the worst case or the largest regret
+- because A is best in every scenario
+- because robust rules always choose the cheapest candidate
+- because the data on D are incomplete
+= This is an important finding, and it also appears in the decision recommendation.
+
+E: Why must the definition of robustness be named in the report?
++ because robustness is always tied to a chosen rule (maximin, minimax regret, meeting a threshold in a given share of the scenarios), and another rule may give another result
+- because robustness is an unambiguous concept
+- because the law requires it
+- because there is only one definition
+= Marchau et al. (2019).
+
+@ sec-fekete-hattyu
+E: What does Taleb call a black swan?
++ a rare event with a large impact that is unexpected on the basis of past experience and yet seems explicable afterwards
+- any negative outcome
+- a frequent event with a small impact
+- a risk whose probability can be estimated well
+= The name refers to the fact that for a long time every swan known in Europe was white.
+
+E: What is the right way to deal with an extreme event of unknown probability?
++ to treat it as a stress test, without a probability, and examine our vulnerability: what we would do if it happened
+- to give it an arbitrary probability of “one in ten thousand” so that it fits into the expected value calculation
+- to ignore it because it is rare
+- to take the worst case as certain
+= A precise number without a basis hides an arbitrary assumption and gives a false sense of security.
+
+@ sec-svajci-sajt
+E: What does James Reason's Swiss cheese model describe?
++ an accident as passing through a series of layers of defence: harm occurs when the “holes” in the layers line up
+- the quality assurance of cheese making
+- a random walk
+- the cognitive biases of decision makers
+= Reason (1990).
+
+S: Four independent layers of defence each fail with a chance of 10%. What is the chance that all four fail at once?
+> 0.0001 ± 0.00001
+= 0.1⁴ = 0.0001. If a common cause weakens several layers at once, the calculation assuming independence underestimates the risk by orders of magnitude.
+
+E: What is the weak point of the backup plan in CASE02, and what is the more robust solution?
++ charging the electric vehicle and charging the backup vehicle both depend on the power supply; a backup with a different weak point, for example a leased hybrid vehicle, is more robust
+- the backup is too expensive; a cheaper one should be chosen
+- it has no weak point
+- the backup is too slow; a faster one should be chosen
+= The backup must have a different weak point from the primary solution.
+
+@ sec-adaptiv
+T: What does an adaptive decision plan contain?
++ an initial decision
++ indicators to be monitored
++ review thresholds
++ an alternative path worked out in advance
+- a final choice that cannot be changed
+= Haasnoot et al. (2013); the plan makes use of the advantages of the most likely future and protects against unfavourable futures.
+
+E: What is the role of a review threshold?
++ it fixes in advance which observable change requires the initial decision to be reviewed and the alternative path to be started
+- it determines the budget of the decision
+- it is the lower bound of the weights
+- it is the average of the indicators
+= In this way the decision adapts and there is no need to invent a justification afterwards; in the reservoir example the second extension starts if the level falls below 20% in two consecutive summers.
+
+@ sec-mely-bizonytalansag
+E: What made Shell's scenario planning valuable in the early 1970s?
++ it presented plausible futures (for example a sudden jump in the oil price) that changed the managers' thinking before they came about
+- it forecast the course of the oil price precisely
+- it optimised the strategy for a single, most likely future
+- it merely extrapolated past trends
+= If probabilities cannot be estimated reliably, we need a decision that holds up in many plausible futures.
+
+@ sec-kockazati-intelligencia
+E: What does risk intelligence mean according to Dylan Evans?
++ the ability to estimate realistically how sure you are of something
+- the ability to avoid risks
+- professional knowledge of financial risk management
+- the ability to forecast bad outcomes
+= Deep uncertainty does not mean that we know nothing; what we need to know precisely is how much we know.
+
+E: Why are weather forecasters well calibrated?
++ because every day they state a probability as a number and the next day they get feedback on the result
+- because they are more talented than other experts
+- because the weather is easy to forecast
+- because they never give a probability above 50%
+= When they said 70% chance of rain, it did rain in roughly 70% of cases; in management decisions feedback is rare, so calibration has to be practised deliberately.
+
+T: Which habits help you to calibrate your own uncertainty?
++ stating as a number how sure you are of a forecast, and writing it in your decision journal
++ giving an interval instead of a single number
++ comparing the estimate with the result once it is known
+- remembering only the forecasts that came true
+= In time it becomes visible how nearly certain your “almost certainly” really is.

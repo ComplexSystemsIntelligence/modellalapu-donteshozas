@@ -1,0 +1,162 @@
+# Mathematical background {#sec-matematika}
+
+This appendix gives a concise summary of the mathematical concepts used in the book, with references to the chapters. It does not replace a mathematics textbook; its purpose is to let you look up the formulas of the text in one place.
+
+## Notation {#sec-jelolesek}
+
+| Symbol | Meaning |
+|:--|:--|
+| $a_1,\dots,a_m$ | alternatives |
+| $c_1,\dots,c_n$ | criteria |
+| $x_{ij}$ | raw value of alternative $i$ on criterion $j$ |
+| $v_j(\cdot)$ | partial value function of criterion $j$ (0–100 or 0–1 scale) |
+| $w_j$ | weight of criterion $j$, $w_j \ge 0$, $\sum_j w_j = 1$ |
+| $V(a_i)$ | overall value of alternative $i$ |
+| $P(A)$, $P(A \mid B)$ | probability, conditional probability |
+| $\mathrm{E}[X]$, $\operatorname{Var}(X)$ | expected value, variance |
+| $u(\cdot)$ | utility function |
+
+Numbers in the book follow English usage, with a decimal point; the code and the workbook formulas follow the notation of the programs themselves, which is also a point.
+
+## Dominance and the Pareto front {#sec-m-pareto}
+
+Let every criterion be one to be maximised, and let $f(a) = (f_1(a),\dots,f_k(a))$ be the criterion vector of alternative $a$. Alternative $a$ **dominates** $b$ if $f_i(a) \ge f_i(b)$ for every $i$, with strict inequality on at least one criterion. The set of non-dominated alternatives is the Pareto set, and its image in criterion space is the **Pareto front** (Section [-@sec-pareto-hatekonysag]) [@pareto1906; @ehrgott2005]. A criterion to be minimised (cost, time) is handled by changing its sign or reversing the relation. The maximum of a weighted sum with strictly positive weights is always Pareto efficient, but the converse is not true: points on the non-convex parts of the front cannot be reached with a weighted sum, only with other methods such as the $\varepsilon$-constraint method (Section [-@sec-pareto-front]). For $m$ alternatives and $k$ criteria, the non-dominated set can be found by pairwise checking with at most $k\,m^2$ comparisons.
+
+## Value functions, normalisation and additive aggregation {#sec-m-additiv}
+
+The linear partial value function for a criterion where more is better, between the lower anchor $L$ and the upper anchor $U$, is
+
+$$
+v_j(x) = 100\cdot\frac{x - L_j}{U_j - L_j},
+$$
+
+and for a criterion where less is better, $v_j(x) = 100\cdot(U_j - x)/(U_j - L_j)$. The **additive value model** (Chapter [-@sec-ertekfuggvenyek]) is
+
+$$
+V(a_i) = \sum_{j=1}^n w_j\, v_j(x_{ij}).
+$$
+
+The model is valid only if mutual preferential independence holds: preferences on one criterion must not depend on the fixed values of the other criteria [@keeney1976]. If we change one weight to $t$ and rescale the others in their original proportions so that they sum to $1-t$, the overall value is a linear function of $t$; the threshold at which two alternatives are equal is the solution of a linear equation (Section [-@sec-erzekenyseg-additiv]).
+
+The **vector normalisation** of TOPSIS (Section [-@sec-topsis-normalizalas]) is $r_{ij} = x_{ij}/\sqrt{\sum_k x_{kj}^2}$, the weighted value is $y_{ij} = w_j r_{ij}$, and the closeness coefficient is $C_i = d_i^- / (d_i^+ + d_i^-)$, where $d_i^{\pm}$ is the Euclidean distance from the ideal and the anti-ideal point.
+
+## Eigenvalues, eigenvectors and AHP {#sec-m-sajatvektor}
+
+An **eigenvector** of an $n\times n$ matrix $A$ is a vector $w \ne 0$ for which $A w = \lambda w$; the number $\lambda$ is the eigenvalue. By the Perron–Frobenius theorem, a positive matrix has a largest, positive eigenvalue ($\lambda_{\max}$), and every element of the corresponding eigenvector is positive. The priority vector of AHP is this eigenvector, normalised to sum to one (Section [-@sec-ahp-sajatvektor]) [@saaty1980]. It can be approximated by **power iteration**: $w^{(k+1)} = A w^{(k)} / \lVert A w^{(k)} \rVert_1$, repeated until the vector no longer changes.
+
+For a consistent pairwise comparison matrix (one that is reciprocal and transitive), $\lambda_{\max} = n$. The **consistency index** and the **consistency ratio** are
+
+$$
+CI = \frac{\lambda_{\max} - n}{n - 1}, \qquad CR = \frac{CI}{RI_n},
+$$
+
+where $RI_n$ is the average consistency index of random matrices ($RI_3 = 0.58$, $RI_4 = 0.90$, $RI_5 = 1.12$ according to Saaty's table). The usual acceptance threshold is $CR \le 0.10$ (Section [-@sec-ahp-konzisztencia]).
+
+## The distance between rankings: rank correlation and SRD {#sec-m-srd}
+
+We measure the difference between two rankings of $n$ items with the rank differences $d_i$. Spearman's coefficient is $\rho = 1 - 6\sum_i d_i^2/\bigl(n(n^2-1)\bigr)$, and Kendall's is $\tau = (n_c - n_d)\big/\binom{n}{2}$, where $n_c$ is the number of concordant and $n_d$ the number of discordant pairs [@spearman1904; @kendall1938]. The **sum of ranking differences** adds up the absolute values of the differences, $\mathrm{SRD} = \sum_i |r_i - r_i^{\text{ref}}|$; its largest value occurs for the reversed order and is $n^2/2$ for even and $(n^2-1)/2$ for odd $n$ (Section [-@sec-srd]) [@heberger2010]. In statistics this distance is also known as Spearman's footrule; for random permutations its expected value is $(n^2-1)/3$, which is 33 for ten items [@diaconis1977]. CRRN validation gives the SRD distribution of random permutations by exact enumeration for small $n$ and by simulation for larger values [@heberger2011].
+
+## Probability and Bayes' theorem {#sec-m-valoszinuseg}
+
+For events $A$ and $B$ with $P(B) > 0$, the **conditional probability** is $P(A \mid B) = P(A \cap B)/P(B)$. The **law of total probability** for a partition $B_1,\dots,B_k$ of the sample space is $P(A) = \sum_i P(A \mid B_i)\,P(B_i)$. **Bayes' theorem** (Section [-@sec-prior-poszterior]) is
+
+$$
+P(B_i \mid A) = \frac{P(A \mid B_i)\, P(B_i)}{\sum_k P(A \mid B_k)\, P(B_k)}.
+$$
+
+The **expected value** of a random variable $X$ in the discrete case is $\mathrm{E}[X] = \sum_x x\,P(X=x)$, and its **variance** is $\operatorname{Var}(X) = \mathrm{E}[(X-\mathrm{E}X)^2]$. The variance of a sum of independent variables is the sum of the variances; for correlated variables, twice the covariances must be added. The standard error of a Monte Carlo estimate is $\sigma/\sqrt{N}$, where $N$ is the number of samples (Section [-@sec-szimulacios-hiba]).
+
+## The normal distribution, the central limit theorem and process capability {#sec-m-normalis}
+
+The density function of the normal distribution $\mathcal N(\mu,\sigma^2)$ is $\varphi(x) = \frac{1}{\sigma\sqrt{2\pi}}\exp\bigl(-\frac{(x-\mu)^2}{2\sigma^2}\bigr)$; the distribution function of the standardised variable $z = (x-\mu)/\sigma$ is denoted by $\Phi(z)$. The bands $\mu \pm \sigma$, $\mu \pm 2\sigma$ and $\mu \pm 3\sigma$ contain 68.3%, 95.4% and 99.73% of the probability, respectively. According to the **central limit theorem**, the standardised sum of independent, identically distributed variables with finite variance tends to a normal distribution (Section [-@sec-clt]) [@feller1968]. The **process capability indices** are $C_p = (\text{USL}-\text{LSL})/(6\sigma)$ and $C_{pk} = \min(\text{USL}-\mu,\, \mu-\text{LSL})/(3\sigma)$; for a normal distribution, the fraction outside the tolerance is $\Phi\bigl(-(\text{USL}-\mu)/\sigma\bigr) + \Phi\bigl(-(\mu-\text{LSL})/\sigma\bigr)$ (Section [-@sec-hat-szigma]) [@montgomery2020]. The well-known Six Sigma figure of 3.4 defects per million corresponds to a one-sided distance of $4.5\sigma$: from the $6\sigma$ distance to the tolerance limit the methodology deducts $1.5\sigma$ for the long-term shift of the mean, and $1 - \Phi(4.5) \approx 3.4\cdot10^{-6}$ [@harry2000].
+
+## Expected value, utility and the value of information {#sec-m-hasznossag}
+
+In a decision tree, the value of a chance node is the expected value of its branches, and the value of a decision node is the value of its best branch (rolling back, Section [-@sec-visszagongyolites]). The exponential utility function is $u(x) = 1 - e^{-x/R}$ ($R$ is the risk tolerance), and the **certainty equivalent** is the amount whose utility equals the expected utility of the lottery: $CE = u^{-1}(\mathrm{E}[u(X)])$ (Section [-@sec-hasznossag]) [@howard1988].
+
+The **expected value of perfect information** is
+
+$$
+\mathrm{EVPI} = \mathrm{E}_{\theta}\Big[\max_a U(a,\theta)\Big] - \max_a \mathrm{E}_{\theta}\big[U(a,\theta)\big],
+$$
+
+and the **expected value of sample information** (EVSI) is the same with an expectation over the possible measurement results, computed with the posterior distribution (Section [-@sec-informacio]) [@raiffa1968]. It is always true that $0 \le \mathrm{EVSI} \le \mathrm{EVPI}$.
+
+## Linear and integer programming {#sec-m-lp}
+
+The general form of a **linear program** is
+
+$$
+\max_{x}\; c^{\top} x \quad\text{subject to}\quad A x \le b,\; x \ge 0.
+$$
+
+If the variables can only take the value 0 or 1, we speak of **binary programming**; the portfolio selection of Section [-@sec-hatizsak] (a knapsack problem) is of this kind [@kellerer2004]. Because CASE03 is small, all $2^8 = 256$ subsets can be enumerated; larger problems need branch and bound, or commercial and open-source solvers. With two objectives, the **$\varepsilon$-constraint method** treats one objective as a constraint and optimises the other; by varying the constraint, the unsupported points of the Pareto front can also be reached [@haimes1971; @ehrgott2005].
+
+The **assignment problem** (Section [-@sec-magyar-modszer]) is a linear program in binary variables whose constraint matrix is totally unimodular; the optimum of the continuous relaxation ($0 \le x_{ij} \le 1$) is therefore also integral, and the problem can be solved as a linear program. The **Hungarian method** builds on the dual problem: using potentials $u_i$, $v_j$ subtracted from the rows and columns of the cost matrix ($c_{ij} - u_i - v_j \ge 0$), it transforms the matrix until $n$ independent zeros, that is, zeros in different rows and columns, can be found. By a theorem of Dénes Kőnig, the smallest number of rows and columns covering the zeros equals the largest number of independent zeros; Jenő Egerváry generalised this to weighted matrices. Harold Kuhn based the procedure on these two results and named it the Hungarian method in their honour; James Munkres proved that its number of steps is polynomial [@konig1931; @egervary1931; @kuhn1955; @munkres1957]. The **transportation problem** generalises assignment: the supplies $a_i$ of $m$ sources must be allocated to the demands $b_j$ of $n$ destinations at the lowest cost, subject to $\sum_j x_{ij} \le a_i$, $\sum_i x_{ij} \ge b_j$, $x_{ij} \ge 0$ (Section [-@sec-szallitasi]) [@hitchcock1941].
+
+The mixed equilibrium of a two-person **zero-sum game** can also be computed with a linear program (Section [-@sec-blotto]). If $M$ is the payoff table of the row player, the row player's optimal mixed strategy $x$ is given by
+
+$$
+\max_{x, v}\; v \quad\text{subject to}\quad M^{\top} x \ge v\mathbf{1},\; \mathbf{1}^{\top}x = 1,\; x \ge 0.
+$$
+
+The optimal $v$ is the value of the game; by the minimax theorem, the optima of the two players are equal [@vonneumann1944].
+
+## Markov chains {#sec-m-markov}
+
+The transition matrix of a discrete-time **Markov chain** with a finite state space is $P$, where $P_{ij}$ is the probability of moving from state $i$ to state $j$ in one step; every row sums to 1. If $p^{(t)}$ is the row vector of state probabilities, then $p^{(t+1)} = p^{(t)} P$, so $p^{(t)} = p^{(0)} P^{t}$ (Section [-@sec-atmeneti-matrix]) [@norris1997].
+
+An irreducible, aperiodic chain has a unique **stationary distribution**: $\pi P = \pi$, $\sum_i \pi_i = 1$ (Section [-@sec-stacionarius]). For an **absorbing** chain, we split the matrix $P$ into the block $Q$ of the transient states and the transitions into absorption; the **fundamental matrix** is $N = (I - Q)^{-1}$, and the expected number of steps to absorption is $t = N\mathbf{1}$ (Section [-@sec-elnyelesi-ido]) [@kemeny1960].
+
+## Difference equations and growth models {#sec-m-dinamika}
+
+The discrete form of the stock–flow model is $S_{t+1} = S_t + \text{inflow}_t - \text{outflow}_t$ (Section [-@sec-keszlet-aram]). **Logistic growth** is $x_{t+1} = x_t + r\,x_t(1 - x_t/K)$, or in continuous form $\dot x = r x (1 - x/K)$ (Section [-@sec-logisztikus]). The **Bass diffusion model** (Section [-@sec-bass-modell]) [@bass1969] is
+
+$$
+\frac{dN}{dt} = \left(p + q\,\frac{N}{m}\right)(m - N),
+$$
+
+where $p$ is the coefficient of innovation, $q$ the coefficient of imitation and $m$ the market potential; the number of new adopters peaks at time $t^{*} = \ln(q/p)/(p+q)$.
+
+The **SIR epidemic model** (Section [-@sec-diffuzios-modell]) is $\dot S = -\beta SI$, $\dot I = \beta SI - \gamma I$, $\dot R = \gamma I$, where $S + I + R = 1$ are the proportions of susceptible, infectious and recovered people. An epidemic takes off if the basic reproduction number $R_0 = \beta/\gamma > 1$; the proportion $z$ eventually infected is the positive root of the equation $z = 1 - e^{-R_0 z}$, and the herd immunity threshold is $1 - 1/R_0$ [@kermack1927].
+
+The **discrete replicator dynamics** (Section [-@sec-replikator]) is $p_i' = p_i f_i/\bar f$. With constant fitness values, average fitness grows by exactly $\operatorname{Var}_p(f)/\bar f$ in one step.
+
+## State space, stability and chaos {#sec-m-stabilitas}
+
+The **state-space model** is $x(t+1) = f\bigl(x(t), u(t)\bigr)$ in discrete time and $\dot x = F(x, u)$ in continuous time, where $x$ is the state vector and $u$ the input (Section [-@sec-allapotter]) [@luenberger1979]. The point $x^*$ is an **equilibrium** if $f(x^*, u) = x^*$ or, in continuous time, $F(x^*, u) = 0$. For a linear system, $x(t+1) = A\,x(t)$, the solution is $x(t) = A^t x(0)$; if $A$ is diagonalisable, $x(t) = \sum_i c_i \lambda_i^t v_i$, so the equilibrium is asymptotically stable if and only if $|\lambda_i| < 1$ for every eigenvalue. In continuous time $x(t) = e^{At}x(0) = \sum_i c_i e^{\lambda_i t} v_i$, and the condition is $\operatorname{Re}\lambda_i < 0$. We linearise a nonlinear system around the equilibrium with the Jacobian matrix, $A = \partial f/\partial x\,|_{x^*}$; for a single variable, a sufficient condition for stability is $|f'(x^*)| < 1$ (Section [-@sec-egyensuly]) [@strogatz2015; @astrom2021]. The Euler approximation, $x(t+\Delta t) \approx x(t) + \Delta t\,F\bigl(x(t)\bigr)$, turns the continuous model into a discrete one; the eigenvalue $\lambda$ becomes $1 + \Delta t\,\lambda$, so too large a step size can turn even a stable continuous system into an unstable discrete model.
+
+The equilibrium of the **Solow model**, $k(t+1) = k(t) + sAk(t)^\alpha - \delta k(t)$, is $k^* = (sA/\delta)^{1/(1-\alpha)}$; the so-called golden-rule saving rate, which maximises sustained consumption per capita, is $s = \alpha$ for a Cobb–Douglas production function (Section [-@sec-solow]) [@solow1956; @phelps1961].
+
+The non-trivial equilibrium of the **logistic map**, $y(t+1) = R\,y(t)\bigl(1 - y(t)\bigr)$, is $y^* = 1 - 1/R$, where $f'(y^*) = 2 - R$; it is stable for $1 < R < 3$. At $R = 3$ a period-doubling **bifurcation** occurs, and further doublings follow at $R \approx 3.449$ and $3.544$; the ratio of the distances between successive doubling values tends to the Feigenbaum constant ($\delta \approx 4.669$), and above $R_\infty \approx 3.5699$, except in the periodic windows, the trajectories are chaotic (Section [-@sec-bifurkacio]) [@may1976; @feigenbaum1978]. The measure of chaos is the **Lyapunov exponent**, $\lambda = \lim_{n\to\infty} \frac1n\sum_{t=0}^{n-1} \ln|f'(y_t)|$: a positive value indicates that nearby trajectories diverge exponentially, in other words that the system is sensitive to initial conditions [@lorenz1963].
+
+The **Lotka–Volterra model** links two stocks: the prey changes according to $\dot x = a x - b x y$ and the predator according to $\dot y = c x y - d y$. The non-trivial equilibrium is $x^* = d/c$, $y^* = a/b$; the trajectories around it are closed curves, and the quantity $V(x,y) = c x - d\ln x + b y - a\ln y$ is constant along a trajectory [@volterra1926; @strogatz2015].
+
+## Queues {#sec-m-keszlet-sor}
+
+
+In an **M/M/1 queue**, arrivals form a Poisson process with rate $\lambda$, and service time is exponentially distributed with mean $1/\mu$. From the balance equations of the birth–death process ($\lambda\pi_n = \mu\pi_{n+1}$), the distribution of the number in the system is $\pi_n = (1-\rho)\rho^n$, where $\rho = \lambda/\mu < 1$; the average time in the system is $W = 1/(\mu-\lambda)$ (Section [-@sec-varakozasi-sorok]) [@shortle2018]. **Little's law**, $L = \lambda W$, holds for every stable system without any assumption about the distributions [@little1961]. For $c$ parallel servers, the Erlang C formula gives the probability of waiting [@erlang1909]; for general arrival and service distributions, the Kingman approximation is $W_q \approx \frac{c_a^2 + c_s^2}{2}\cdot\frac{\rho}{1-\rho}\cdot t_s$, where $c_a$ and $c_s$ are the coefficients of variation of the interarrival and the service time and $t_s$ is the mean service time [@kingman1961].
+
+## Network measures {#sec-m-halozat}
+
+The **degree** of a vertex in an undirected graph with $n$ vertices is the number of its neighbours; the **average path length** is $L = \frac{2}{n(n-1)} \sum_{i<j} d(i,j)$, where $d(i,j)$ is the length of the shortest path. The **clustering coefficient** of a vertex is $C_i = \frac{2 e_i}{k_i (k_i - 1)}$, where $e_i$ is the number of edges among its $k_i$ neighbours. The normalised form of **betweenness centrality** is
+
+$$
+b(v) = \frac{2}{(n-1)(n-2)} \sum_{s \ne v \ne t} \frac{\sigma_{st}(v)}{\sigma_{st}},
+$$
+
+where $\sigma_{st}$ is the number of shortest paths between $s$ and $t$, and $\sigma_{st}(v)$ is the number of those that pass through $v$ (Section [-@sec-graf]) [@newman2018].
+
+## Fractal dimension {#sec-m-fraktal}
+
+The **similarity dimension** of a self-similar shape made up of $N$ copies of itself, each reduced by the ratio $r$, is $D = \log N/\log(1/r)$. For the Sierpiński triangle $N = 3$ and $r = 1/2$, so $D = \log 3/\log 2 \approx 1.585$. For images and measured data we can use the **box-counting dimension**: if $N(\varepsilon)$ is the number of squares of side $\varepsilon$ needed to cover the shape, then $D$ is the slope of the line of $\log N(\varepsilon)$ against $\log(1/\varepsilon)$ for small values of $\varepsilon$ (Section [-@sec-eletjatek]) [@mandelbrot1982].
+
+## Deriving the diversity prediction theorem {#sec-m-diverzitas}
+
+Let $\bar x = \frac1n\sum_i x_i$. Then
+
+$$
+\frac1n\sum_i (x_i - \theta)^2 = \frac1n\sum_i \big((x_i - \bar x) + (\bar x - \theta)\big)^2 = \frac1n\sum_i (x_i - \bar x)^2 + (\bar x - \theta)^2,
+$$
+
+because the cross term $\frac2n(\bar x - \theta)\sum_i (x_i - \bar x) = 0$. This is the identity in Section [-@sec-diverzitas] [@krogh1995; @page2007].

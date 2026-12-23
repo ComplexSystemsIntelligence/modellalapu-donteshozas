@@ -1,0 +1,197 @@
+# Deep uncertainty, rare events and robust decisions {#sec-mely-bizonytalansag}
+
+![](../abrak/gen/terkep-16.svg){width=96%}
+
+::: {.kartya kartya="F16" title="Preparing for what nobody predicted" demo="h16-stresszteszt#K14" statusz="valós"}
+At the end of the 1960s the oil industry was considered one of the most predictable industries in the world. The price of oil had been low and stable for years, demand grew year after year, and companies simply extended the trends of the past. In the London planning group of Royal Dutch/Shell a French economist, Pierre Wack, and his colleague Ted Newland thought differently. They asked not what the *most likely* future would be, but what different futures were *possible* and what would follow from them [@wack1985a].
+
+In 1972 the group presented scenarios to the company's managers in which the oil-producing countries take control of their reserves and the price suddenly jumps. To many people this seemed inconceivable at the time. Wack and his colleagues also learned that a scenario is worth something only if it changes the way managers think: if it is detailed and plausible enough for them to think through what they would do in it [@wack1985b].
+
+In October 1973 the oil crisis broke out, and within a few months the price had risen several times over. Shell's management did not know *when* the crisis would come, but they were prepared for the possibility *that* it might. The company adapted faster than its competitors, and by the end of the decade it had become one of the strongest players in the industry [@wack1985a].
+
+**The point:** If the probabilities of the future cannot be estimated reliably, it is not worth building on a single forecast. What is needed is a decision that holds up in many plausible futures, and that can be modified if the future turns out differently.
+
+**Question:** Which future do you consider inconceivable in your own field today, and what would you do if it happened after all?
+:::
+
+![A forecast and the scenarios. The forecast draws a single “most likely” path with a narrow band. The scenarios work out a few futures that differ from each other in substance, including the one that clashes most with current thinking.](../abrak/gen/f16-tolcser.svg){#fig-tolcser width=100%}
+
+Decision trees and Monte Carlo simulation both assume that we can describe uncertainty with probabilities. For many important decisions this does not hold. We do not know how likely it is that the price of energy will double, what regulation will come in five years' time, or whether there will be a lasting regional infrastructure failure. Nor do experts agree on which visions of the future are plausible and how probable they are. Such a situation is called **deep uncertainty** [@lempert2003; @marchau2019]. This chapter presents tools for making decisions that are well founded, robust and open to review even without probabilities.
+
+::: {.cel}
+By the end of this chapter you will be able to
+
+- distinguish known risk from the deep uncertainty of disputed visions of the future;
+- apply scenarios and a stress test to a decision proposal;
+- evaluate alternatives without probabilities using the maximin and minimax regret rules;
+- interpret the idea of the black swan and the limits of predictability;
+- recognise common causes of failure in layers of defence;
+- formulate an adaptive decision plan with indicators and review thresholds.
+:::
+
+The chapter begins with the difference between known risk and deep uncertainty. It then discusses scenarios and the stress test, followed by decision rules without probabilities, applied to CASE02. The fourth section deals with black swans and the limits of predictability, the fifth with layers of defence. The chapter closes with the adaptive plan.
+
+## Known risk and disputed visions of the future {#sec-kockazat-vs-melybiz}
+
+Economics has long distinguished between **risk**, where the possible outcomes and their probabilities are known, and **uncertainty**, where they are not. In decision support this difference is a matter of degree. The probability that a shipment will be late can be estimated well from experience: this is risk. The price of energy in five years' time is uncertain, but we have an idea of the range of possible values: this is uncertainty that can be handled with a simulation. The content of a new regulation, a technological breakthrough or a lasting infrastructure failure, on the other hand, is something where even experts do not agree on what is plausible, and where stating a probability would be arbitrary. This is **deep uncertainty**.
+
+Under deep uncertainty the goal of decision support changes. We do not maximise the expected value on the basis of an uncertain probability distribution; we look for a decision that performs acceptably in many plausible futures (**robust**) and that can be modified if the future turns out differently from what was expected (**adaptive**) [@lempert2003; @haasnoot2013].
+
+## Scenarios, stress tests and model errors {#sec-forgatokonyv}
+
+::: {.kartya kartya="K14" title="Best in one future, or good enough in many?" demo="h16-stresszteszt#K14"}
+According to the baseline calculation D is the best. When recalculated in four stress scenarios, A comes out on top twice, and in the worst case D performs much worse than A.
+
+**The point:** If the probability of the visions of the future is disputed, we may also choose a solution that is not the best in any future but does not cause great regret in any of them either.
+
+**Question:** Would you rather choose the solution that is best in the baseline, or the one that is acceptable even in the worst case?
+:::
+
+A **scenario** is a plausible, internally consistent vision of the future; it is not a forecast but the working out of a “what if” question (Figure [-@fig-tolcser]). A **stress test** loads a decision proposal with unfavourable but plausible scenarios and examines where it becomes vulnerable. When selecting the scenarios, the aim is not to cover the most likely ones but to examine futures that are *different* from the point of view of the decision.
+
+::: {.eset eset="2" title="CASE02 – Four stress scenarios"}
+Besides the baseline we examine four scenarios, each evaluated by modifying the raw data, with the baseline weights and the fixed anchors.
+
+- **Energy price jump:** fuel becomes 30% and electricity 150% more expensive; this increases the five-year cost by HUF 1.2 million for A, 2.0 million for B, 2.8 million for C and 2.9 million for D.
+- **Infrastructure failure:** charging opportunities in the region deteriorate permanently; the actual range of the electric candidates (C, D) decreases by 30% and their downtime increases by 4 days a year, that of the plug-in hybrid (B) by 1 day.
+- **Tight financing:** because of rising loan interest rates the candidates that are purchased (A, D) become HUF 1.5 million more expensive, those that are leased (B, C) HUF 0.5 million.
+- **High mileage:** annual mileage increases by 40%, the cost of energy accordingly, and downtime by 1 day a year for every candidate.
+
+We do not assign probabilities to the scenarios. The figures are illustrative.
+:::
+
+The result is shown in Figure [-@fig-hoterkep]. D is first in the baseline and in the tight financing and high mileage scenarios, A in the energy price jump and infrastructure failure scenarios. C is not competitive in any of the scenarios.
+
+![The additive value and regret of the CASE02 candidates in five scenarios. Bold numbers mark the best candidate of each scenario; the bottom row shows the worst value and the largest regret.](../abrak/gen/f17-hoterkep.svg){#fig-hoterkep width=100%}
+
+The stress test is also a tool for uncovering model errors. If a scenario tests an assumption of the model that nobody has disputed so far (for example that range does not depend on the charging network), the result says something not only about the candidates but also about the model. This is why it is worth discussing the scenarios with people who did not take part in building the model.
+
+## Maximin and minimax regret {#sec-maximin}
+
+If we do not know the probabilities of the scenarios, two classic decision rules help.
+
+**Maximin** [@wald1950]: for every candidate we look at the value in the worst scenario, and choose the candidate for which this is the best. It is a cautious rule that prepares for the worst case. In CASE02 the worst values are A 65.6, B 62.3, C 52.0 and D 63.1; the maximin choice is **A**.
+
+**Minimax regret** [@savage1951]: for a given candidate and scenario, **regret** is the loss we feel if it turns out afterwards that another candidate would have been better in that scenario: $r(a,s) = \max_b V(b,s) - V(a,s)$. For every candidate we look at the largest regret, and choose the candidate for which this is the smallest. In CASE02 the largest regrets are A 4.3 (high mileage), B 5.5, C 17.5 and D 6.4 (infrastructure failure); the minimax regret choice is also **A**.
+
+This is an important result. D is the best in the baseline, and D wins in three of the five scenarios. Yet the two robust rules choose A, because the worst case of D (the energy price jump and the infrastructure failure) is more serious than the worst case of A. Which choice is better depends on the decision maker's willingness to take risks and on how plausible they consider the unfavourable scenarios. Robustness analysis does not settle this judgement, but it makes it visible.
+
+::: {.fogalom title="Robustness"}
+A decision is **robust** if it performs acceptably across a wide range of plausible visions of the future. The definition of robustness is always tied to a chosen rule (for example maximin, minimax regret, or meeting a threshold in a given proportion of the scenarios), so the report has to state which definition was applied [@marchau2019].
+:::
+
+::: {.demo app="h16-stresszteszt" nezet="K14" magassag="1000" title="Try it: stress test and regret"}
+First guess which candidate the minimax regret rule would choose. Then switch the scenarios on and off, modify their effects, and observe how the choices of maximin and minimax regret change, along with the winner of each scenario.
+:::
+
+## Black swans and the limits of predictability {#sec-fekete-hattyu}
+
+::: {.kartya kartya="D39" title="What do past data not teach us?" demo="h16-stresszteszt#D39"}
+A service has been running smoothly for years, and according to the risk table everything is fine. One day something happens that has never occurred in the earlier data and that nobody has prepared for.
+
+**The point:** The probability of something that has never happened cannot be estimated from past data; vulnerability therefore has to be examined separately.
+
+**Question:** What would be the “never seen” event of your system, and how well would the system withstand it?
+:::
+
+For centuries every known swan in Europe was white, and “black swan” became a synonym for the impossible. Then, in 1697, a Dutch expedition saw black swans in Western Australia. A single observation was enough to invalidate the experience of centuries. Today we use the term **black swan** for a rare, high-impact event that is unexpected on the basis of earlier experience and yet seems explicable afterwards [@taleb2007].
+
+A simple picture shows the essence of the phenomenon. A turkey is fed every morning for a thousand days. Every day is further proof that the human is its friend, and the turkey's confidence grows day by day. The thousand and first day is Thanksgiving. For the turkey, the feeling of greatest safety arrived at precisely the moment of greatest danger [@taleb2007].
+
+We know this in the corporate and engineering worlds too. The Fukushima nuclear power plant was designed for a tsunami that was considered realistic on the basis of earlier data; in March 2011 the wave was much higher than that, it flooded the site, and the backup power supply failed as well [@iaea2015]. For decision support the idea carries two lessons.
+
+The first is **epistemological**: the probability of something that has never happened cannot be estimated from past data. In such cases a risk figure that looks precise gives a false sense of security. The second is **practical**: even if we cannot estimate the probability of the event, we can still examine our *vulnerability*. What would happen to the system if such an event occurred? How well could it adapt? This is exactly the question that the stress test asks.
+
+::: {.demo app="h16-stresszteszt" nezet="D39" magassag="860" title="Try it: a missing stress case"}
+One scenario is missing from the baseline model. Add it, and observe how much the recommendation changes and how large the regret of the earlier winner becomes.
+:::
+
+::: {.hiba title="Do not give an unknown extreme an arbitrary precise probability"}
+It is tempting to give a rare event a probability of “one in ten thousand” so that it fits into an expected value calculation. If that number has no basis, the calculation looks precise but in fact hides an arbitrary assumption. Under deep uncertainty it is more honest to treat the scenario as a stress test, without a probability, and to ask what we would do if it happened.
+:::
+
+## Risk intelligence: how well do you know your own uncertainty? {#sec-kockazati-intelligencia}
+
+![Calibration: stated probability and actual frequency (illustrative). The points of a well-calibrated forecaster lie along the diagonal; the 90% certainty of an overconfident expert means being right only two thirds of the time.](../abrak/gen/f16-kalibracio.svg){#fig-kalibracio-mely width=78%}
+
+Deep uncertainty does not mean that we know nothing. It means that we have to know precisely *how much* we know. The British philosopher Dylan Evans named this ability **risk intelligence**: the ability to estimate realistically how certain you are of something [@evans2012].
+
+It turns out that most experts are worse at this than they would think. If they give an interval “with 90% certainty” for each of ten questions, the correct answer often falls into only five or six of them (Section [-@sec-onismeret]). There is one profession, however, that performs excellently: weather forecasters. When American meteorologists said 70% for rain, it did in fact rain in roughly 70% of cases [@murphy1977]. The reason is not talent but feedback: the forecaster states the probability every day, learns the result the next day, and over the years finds out what their own 70% means (Figure [-@fig-kalibracio-mely]).
+
+In management decisions feedback is rare and delayed, so calibration has to be practised deliberately. Three simple habits help. State in numbers how certain you are of a forecast, and write it in your decision journal. Give an interval instead of a single number. And when the result is known, compare it with your estimate: in time you will see how certain your “almost certain” is.
+
+## Swiss cheese: layers of defence and common causes of failure {#sec-svajci-sajt}
+
+::: {.kartya kartya="D30" title="Are four layers of defence safe enough?" demo="h16-stresszteszt#D30"}
+There are four layers of defence against service outage: a backup vehicle, a warranty, a dual charging plan and monitoring indicators. Each of them rarely fails. A regional power cut, however, makes two of them unusable at the same time.
+
+**The point:** Independent layers rarely fail together, but a common cause can weaken several layers at once.
+
+**Question:** Which two of your layers of defence have a common weak point?
+:::
+
+James Reason's **Swiss cheese model** describes how accidents develop as a series of layers of defence: there are “holes” (errors, deficiencies) in every layer, and trouble occurs when the holes line up and the hazard passes through every layer [@reason1990; @reason2000]. The model is one of the basic ideas of the systems approach to error: an accident is rarely the consequence of a single person or a single error, and much more often of the combined weakness of several layers (Figure [-@fig-svajci]).
+
+![The Swiss cheese model applied to the service continuity layers of CASE02. A common cause (a regional power cut) weakens several layers at once, and the holes line up.](../abrak/gen/f17-svajci.svg){#fig-svajci width=100%}
+
+The lesson of the model for decision support is the **common cause of failure**. If four layers each fail with a probability of 10% and the failures are independent, all four fail at once with a probability of only $0.1^4 = 0.0001$. If, however, a common cause such as a regional power cut makes two layers unusable at the same time, the independent calculation underestimates the risk by orders of magnitude. In CASE02 the charging plan of the electric vehicle and the charging of the backup vehicle both depend on the power supply. A more robust plan chooses a backup whose weak point is different, for example a leased hybrid vehicle.
+
+::: {.demo app="h16-stresszteszt" nezet="D30" magassag="860" title="Try it: layers of defence"}
+Set the failure probabilities of four layers of defence, and link two layers with a common cause. The app compares the results of the independent and the common-cause calculation and shows the possible failure paths.
+:::
+
+## Adaptive plan, indicators and review thresholds {#sec-adaptiv}
+
+A robust decision is not necessarily a single, final choice. An **adaptive plan** makes an initial decision and records in advance which **indicators** we monitor and at which **review threshold** we switch to an alternative path worked out beforehand [@haasnoot2013]. The plan thus exploits the advantages of the future considered most likely and at the same time protects against unfavourable futures.
+
+The analysis of CASE02 suggests such a plan (Figure [-@fig-adaptiv]). The organisation chooses candidate D, because it is the best in the baseline and in three scenarios, but on two conditions. First, it concludes a warranty agreement for battery replacement, which reduces the largest cost risk of D (Section [-@sec-mc-erzekenyseg]). Second, it sets two review thresholds: if the price of electricity stays above HUF 160/kWh for three months, or annual downtime exceeds 6 days, the organisation switches to leasing a hybrid backup vehicle (type A). A preliminary framework contract for leasing the backup is part of the plan, so the switch can be carried out quickly.
+
+![Adaptive decision plan for CASE02. The initial decision is D; when the quarterly indicators reach a review threshold, they trigger a switching path worked out beforehand.](../abrak/gen/f17-adaptiv.svg){#fig-adaptiv width=100%}
+
+The adaptive plan combines the tools of the chapter. The scenarios showed where the baseline decision is vulnerable; regret showed what this costs; the Swiss cheese model showed that the backup must have a different weak point; and the indicators and thresholds connect the decision to the follow-up plan of Chapter [-@sec-integralt-muhely].
+
+::: {.kitekintes title="Transfer example: water shortage at the shared reservoir of an industrial park (CASE06)"}
+The companies of the industrial park are deciding on the expansion of their shared reservoir. Long-term precipitation forecasts are disputed, and experts do not agree on the frequency of drought. The companies examine three scenarios (unchanged climate, more frequent drought, extreme multi-year drought) and choose the expansion option whose largest regret is the smallest. The decision is adaptive: they start with a smaller expansion and record that if the level of the reservoir falls below 20% in two consecutive summers, the second stage of the expansion begins. In Chapter [-@sec-egyuttmukodes] we examine the same reservoir from the point of view of rules of use and incentives.
+:::
+
+::: {.osszefoglalo}
+- Shell's scenarios did not predict the date of the 1973 oil crisis, but they prepared the managers for the possibility that it might happen.
+- Under deep uncertainty the probability of the visions of the future is disputed; the goal is a robust and adaptive decision, not the maximisation of expected value.
+- A scenario is a plausible vision of the future, not a forecast; the stress test uncovers the vulnerability of the proposal and the hidden assumptions of the model.
+- Maximin optimises for the worst case, minimax regret for the largest loss in hindsight; in CASE02 both choose A, although D is the best in the baseline and in three scenarios.
+- The definition of robustness always has to be named.
+- A black swan is a rare event that cannot be estimated from the past; instead of its probability we have to examine our vulnerability.
+- Risk intelligence is the realistic estimation of our own uncertainty; well-calibrated estimation can be learned with practice and feedback.
+- In the Swiss cheese model a common cause can weaken several layers of defence, so the independent calculation may underestimate the risk.
+- An adaptive plan contains an initial decision, indicators, review thresholds and an alternative path worked out beforehand.
+:::
+
+::: {.onell}
+1. What is the difference between risk and deep uncertainty?
+2. Calculate the regrets in a scenario where the values are A 60, B 66, C 55 and D 64.
+3. Why may maximin and minimax regret choose a different candidate from the one that is best in the baseline?
+4. Four independent layers of defence each fail with a probability of 5%. What is the probability that they all fail together? How does this change if two layers fail at the same time, from a common cause, with a probability of 5%?
+5. What is the role of the review threshold in an adaptive plan?
+
+::: {.megoldas}
+1. With risk, the outcomes and their probabilities are known or can be estimated well; under deep uncertainty the probabilities, and even the range of plausible visions of the future, are disputed.
+2. The best value is 66 (B). The regrets are A 6, B 0, C 11 and D 2.
+3. Because the candidate that is best in the baseline may perform much worse in one or more unfavourable scenarios; the robust rules look at the worst case or the largest regret, not at the baseline.
+4. If they are independent, $0.05^4 = 6.25\cdot10^{-6}$. If two layers fail together from a common cause with a probability of 5%, the probability of joint failure is about $0.05\cdot0.05\cdot0.05 = 1.25\cdot10^{-4}$, that is, twenty times higher.
+5. It records in advance which observable change requires the initial decision to be reviewed and the alternative path worked out beforehand to be started; the decision can thus adapt, and there is no need to manufacture a justification afterwards.
+:::
+:::
+
+::: {.forras}
+- Wack, P. (1985a; 1985b) – scenario planning at Shell [@wack1985a; @wack1985b].
+- Evans, D. (2012): *Risk Intelligence* – risk intelligence and calibration [@evans2012].
+- Lempert, R. J., Popper, S. W., Bankes, S. C. (2003); Marchau, V. A. W. J. et al. (eds, 2019) – deep uncertainty and robust decision making [@lempert2003; @marchau2019].
+- Haasnoot, M. et al. (2013): Dynamic adaptive policy pathways [@haasnoot2013].
+- Wald, A. (1950); Savage, L. J. (1951) – the maximin and minimax regret rules [@wald1950; @savage1951].
+- Reason, J. (2000): Human error: models and management [@reason2000].
+- Taleb, N. N. (2007): *The Black Swan* [@taleb2007].
+:::
+
+::: {.labor}
+In Exercise 16 of *Deciding in Practice* you can use the stress test app (H16) to add scenarios, calculate the choices of maximin and minimax regret, and try out the Swiss cheese model. Workbook E16 and notebook N16 record the scenario–alternative table, the regret table and two intervention thresholds; the report also contains the chosen definition of robustness.
+:::

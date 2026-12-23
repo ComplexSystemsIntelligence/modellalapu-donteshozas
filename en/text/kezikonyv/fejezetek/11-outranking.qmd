@@ -1,0 +1,193 @@
+# Outranking: PROMETHEE and ELECTRE {#sec-outranking}
+
+![](../abrak/gen/terkep-11.svg){width=96%}
+
+::: {.kartya kartya="F11" title="The sea is not a dustbin" demo="h11-outranking#K07" statusz="valós"}
+The Brent Spar was a decommissioned oil storage buoy, 147 metres tall, in the North Sea. After years of analysis Shell concluded that the best solution was to sink it in the deep sea: it was cheaper, less dangerous for the workers and, by the company's calculations, no worse for the environment than dismantling it on shore. The British government approved the plan.
+
+On 30 April 1995 Greenpeace activists occupied the buoy. The message of the campaign was simple: *the sea is not a dustbin*. In Germany and other countries many people boycotted Shell petrol stations, sales fell significantly, and several governments protested too. On 20 June Shell withdrew the plan. It later emerged that Greenpeace had badly overestimated the amount of oil left in the buoy, and the organisation apologised for it. In the end the buoy was dismantled in Norway, and part of it became a harbour quay [@grolin1998].
+
+The dispute was not decided by the numbers. Shell's analysis was *compensatory*: the advantages in cost and safety offset the environmental concerns. Part of the public, however, saw a *veto*: there are things that no advantage can make acceptable (Figure [-@fig-brentspar]).
+
+**The point:** The weighted sum compensates everything with everything. If a disadvantage cannot be compensated in the eyes of the decision makers, a different method is needed: one that recognises vetoes and incomparability.
+
+**Question:** Is there a criterion in your own decisions on which no advantage could offset a large disadvantage?
+:::
+
+![The Brent Spar in two readings (with illustrative scores). In the compensatory reading, sinking is better on several criteria and wins on the weighted sum. In the veto reading, a single strong objection is enough to keep it from winning.](../abrak/gen/f11-brentspar.svg){#fig-brentspar width=100%}
+
+The additive value model and TOPSIS give every candidate a single number, and the numbers determine a complete ranking. This does not always reflect well how the decision maker thinks. A difference of half a day in downtime may be within the measurement error; and a very serious disadvantage may be one that no advantage can compensate. **Outranking** methods, developed from the 1960s onwards mainly by a French research group, compare the candidates in pairs and examine whether there is enough reason to say that one is at least as good as the other [@roy1968; @roy1991]. This chapter presents the two best-known families, PROMETHEE and ELECTRE.
+
+::: {.cel}
+By the end of this chapter you will be able to
+
+- explain why it can be justified to regard two candidates as incomparable;
+- calculate preference on each criterion with an indifference and a preference threshold;
+- calculate the positive, negative and net flows of a small PROMETHEE II example;
+- write down the concordance and discordance conditions of an ELECTRE I relation, and draw the graph of the relation;
+- justify the choice of thresholds, and name a debatable pair;
+- distinguish the different constructions of PROMETHEE II, ELECTRE I and ELECTRE III.
+:::
+
+The chapter begins with the idea of incomparability. It then introduces the concepts of pairwise superiority and preference by criterion, and works through the flows of PROMETHEE II on CASE02. The fourth section discusses the role of the thresholds, the fifth the ELECTRE I relation, and the last one the boundaries between the ELECTRE variants.
+
+## Why can incomparability be justified? {#sec-osszehasonlithatatlansag}
+
+![The three possible relations of two candidates. Besides the familiar preference and indifference, outranking methods recognise a third: if there are strong arguments in both directions, the two candidates are incomparable.](../abrak/gen/f11-viszonyok.svg){#fig-viszonyok width=100%}
+
+In compensatory models two candidates can always be compared: either one is better, or they are equal. In reality, however, a decision maker may honestly be unable to say which of two options is better, and this is a sign not of inattention but of the situation. One candidate is cheap but emits a lot, the other is clean but expensive, and there is no trade-off that the decision maker would confidently accept. In such a case **incomparability** is a more honest result than a forced order.
+
+Outranking methods distinguish three possible relations between two candidates (Figure [-@fig-viszonyok]): one is **preferred** to the other, the two are **indifferent**, or they are **incomparable**. The third category is the important novelty. A partial ranking, in which some pairs are not compared, claims less, but supports what it does claim better [@roy1991; @belton2002].
+
+## Pairwise superiority and preference by criterion {#sec-paros-folény}
+
+::: {.kartya kartya="K07" title="When does a difference count as a real advantage?" demo="h11-outranking#K07"}
+One vehicle is a million forints cheaper than the other over five years. If the difference were only half a million, it would be within the uncertainty of the estimate; above two million, on the other hand, it would be a clear advantage.
+
+**The point:** Differences turn into preference gradually; the indifference and preference thresholds record this transition.
+
+**Question:** How large a cost difference would you still put down to the inaccuracy of the estimate?
+:::
+
+The **PROMETHEE** family of methods (*Preference Ranking Organization METHod for Enrichment Evaluations*) was developed by Jean-Pierre Brans and colleagues [@brans1986]. Its starting point is the comparison of two candidates, $a$ and $b$, criterion by criterion. First we unify the difference so that it is positive in favour of $a$: $d_j(a,b) = x_{aj} - x_{bj}$ for a benefit criterion and $x_{bj} - x_{aj}$ for a cost criterion. Then a **preference function** $P_j(d) \in [0, 1]$ says how strong $a$'s advantage is on this criterion. This book uses the **linear preference function with an indifference zone** (Figure [-@fig-preferencia]):
+
+$$
+P_j(d) = \begin{cases} 0, & d \le q_j, \\ \dfrac{d - q_j}{p_j - q_j}, & q_j < d < p_j, \\ 1, & d \ge p_j. \end{cases}
+$$ {#eq-promethee-p}
+
+Below the **indifference threshold** $q_j$ the difference does not count, above the **preference threshold** $p_j$ it counts in full, and in between it grows stronger gradually. We require $0 \le q_j < p_j$, and give the thresholds in the raw units.
+
+![Linear preference function with an indifference zone for the cost criterion. Below half a million forints the difference is indifferent, above two million it is full preference; the one-million-forint difference between A and D gives a preference of 0.33.](../abrak/gen/f11-preferencia.svg){#fig-preferencia width=86%}
+
+The thresholds of CASE02 are as follows. For cost $q = 0.5$, $p = 2$ million HUF; for emissions $q = 10$, $p = 50$ g/km; for range $q = 20$, $p = 100$ km; for downtime $q = 1$, $p = 4$ days; for service points $q = 1$, $p = 3$; for comfort $q = 5$, $p = 20$ points. The thresholds come from the uncertainty of measurement and estimation, and from the decision maker's judgement: half a million forints is the typical inaccuracy of the cost estimate, and one day is the year-to-year fluctuation of the downtime statistics.
+
+From the preferences by criterion, we form a **pairwise preference index** with the weights:
+
+$$
+\pi(a,b) = \sum_{j=1}^{m} w_j\,P_j\bigl(d_j(a,b)\bigr) .
+$$ {#eq-promethee-pi}
+
+::: {.pelda title="Pairwise comparison of D and A"}
+The differences between D and A in favour of D: cost $-1$ million HUF (A is cheaper), emissions $+80$ g/km, range $-150$ km, downtime $+3$ days, service points $+1$, comfort $+15$ points. The preferences of D: $P = 1$ on emissions (80 > 50), $(3-1)/(4-1) = 0.667$ on downtime, $(15-5)/(20-5) = 0.667$ on comfort, and 0 on service points, because a difference of one is exactly at the indifference threshold. Thus $\pi(\text{D},\text{A}) = 0.15\cdot1 + 0.15\cdot0.667 + 0.10\cdot0.667 = 0.317$. The preferences of A: $(1-0.5)/(2-0.5) = 0.333$ on cost and 1 on range, so $\pi(\text{A},\text{D}) = 0.35\cdot0.333 + 0.15\cdot1 = 0.267$. D therefore outranks A somewhat more strongly than the other way round, but there is superiority in both directions.
+:::
+
+## PROMETHEE II: positive, negative and net flow {#sec-promethee-aramok}
+
+From the pairwise indices we calculate two **flows** for each candidate, averaged over the other $n-1$ candidates:
+
+$$
+\phi^{+}(a) = \frac{1}{n-1}\sum_{b \ne a}\pi(a,b), \qquad \phi^{-}(a) = \frac{1}{n-1}\sum_{b \ne a}\pi(b,a), \qquad \phi(a) = \phi^{+}(a) - \phi^{-}(a) .
+$$ {#eq-promethee-aram}
+
+The **positive flow** measures how strongly the candidate outranks the others, the **negative flow** how strongly it is outranked by them. PROMETHEE I keeps the two flows separate, and calls a candidate better only if it is better on both flows; otherwise the two candidates are incomparable. **PROMETHEE II** gives a complete ranking by **net flow**. The sum of the net flows is always zero, which is a useful check.
+
+| Candidate | $\phi^{+}$ | $\phi^{-}$ | $\phi$ (net) | PROMETHEE II rank |
+|:--|--:|--:|--:|:-:|
+| A | 0.3910 | 0.2667 | 0.1243 | 2 |
+| B | 0.2778 | 0.2646 | 0.0132 | 3 |
+| C | 0.1986 | 0.4854 | −0.2868 | 4 |
+| D | 0.3257 | 0.1764 | **0.1493** | 1 |
+
+: The PROMETHEE II flows of CASE02 {#tbl-promethee}
+
+The PROMETHEE II ranking is **D > A > B > C**, the same as that of the additive model. The flows, however, show more (Figure [-@fig-aramok]): A has the largest positive flow, so it is A that outranks the others most strongly, but its negative flow is considerable too. D has the smallest negative flow: it is the one least outranked by others. According to PROMETHEE I, D and A are **incomparable**, because A's positive flow is larger and D's negative flow is smaller. This partial ranking shows honestly that there is no clear superiority between the two candidates, which agrees with the sensitivity analysis of Section [-@sec-erzekenyseg-additiv].
+
+![The positive, negative and net flows of the CASE02 candidates. A has the largest positive flow, D the smallest negative flow; by net flow D is first.](../abrak/gen/f11-aramok.svg){#fig-aramok width=92%}
+
+::: {.demo app="h11-outranking" nezet="K07" magassag="1040" title="Try it: pairwise superiority and flows"}
+First guess whether the order of D and A changes if you lower the preference threshold for cost from HUF 2 million to 1 million. Then move the thresholds and the weights, and follow the pairwise preference table, the flows and the partial ranking of PROMETHEE I.
+:::
+
+## The role of the thresholds {#sec-kuszobok}
+
+The thresholds are the most important parameters of PROMETHEE, and also the most disputed. As Figure [-@fig-preferencia] shows, cost differences between half a million and two million forints turn into preference gradually. If we lower the preference threshold from two million to one million, A's one-million-forint advantage over D becomes full preference, and A's net flow increases. The thresholds therefore need just as careful a justification as the weights.
+
+There are three sources for choosing the thresholds. **Measurement accuracy**: if the downtime figure fluctuates by $\pm 1$ day from year to year, a difference of less than a day is indifferent. **Significance for the decision**: if one extra service point hardly changes accessibility in practice, $q = 1$ is justified. **The decision maker's judgement**: the threshold $p$ is the difference above which the decision maker would “certainly” choose the better one. It is good practice to fix the thresholds together with the decision maker, before the candidates are known, and to document which source each comes from.
+
+::: {.hiba title="Confusing net flow with the partial relation"}
+The net flow of PROMETHEE II gives a complete ranking but loses part of the information: two candidates may have almost the same net flow although one of them outranks many candidates and is outranked by many, while the other outranks few and is outranked by few. The partial relation of PROMETHEE I preserves this. If the two results differ, the partial relation is the more reliable sign of where there is no clear superiority.
+:::
+
+## ELECTRE I: concordance, discordance and the relation {#sec-electre}
+
+![The graph of the ELECTRE I relation for CASE02 ($\hat c = 0.65$, $\hat d = 0.40$). D outranks B and C; there is no relation among A, B and C, so they are incomparable.](../abrak/gen/f11-electre.svg){#fig-electre width=90%}
+
+::: {.kartya kartya="K08" title="Is it enough to be better on most criteria?" demo="h11-outranking#K08"}
+One candidate is better than the other on five of the six criteria. On the sixth, however, its disadvantage is so large that part of the team thinks this alone may be a reason to exclude it.
+
+**The point:** Outranking takes two things: strong enough support from the criteria, and no overly strong objection on any single criterion.
+
+**Question:** How large a disadvantage would you accept on a single criterion if the candidate is better on the others?
+:::
+
+The first member of the **ELECTRE** family (*ELimination Et Choix Traduisant la REalité*) appeared in 1968 [@roy1968]. ELECTRE I asks two questions about every pair $(a,b)$.
+
+**Concordance** measures how much of the criteria weight supports the claim that $a$ is at least as good as $b$:
+$$
+c(a,b) = \sum_{j:\ v_{aj} \ge v_{bj}} w_j .
+$$
+
+**Discordance** measures $b$'s largest advantage over $a$, on the common 0–1 value scale:
+$$
+D(a,b) = \max_j\bigl(\max(0,\ v_{bj} - v_{aj})\bigr) .
+$$
+
+Candidate $a$ **outranks** $b$ ($a\,S\,b$) if $c(a,b) \ge \hat c$ and $D(a,b) \le \hat d$, where $\hat c$ is the concordance threshold and $\hat d$ the discordance threshold. The discordance condition carries the idea of a **veto**: if $b$ has a large enough advantage on even a single criterion, it prevents outranking, however strong the concordance.
+
+::: {.eset eset="2" title="CASE02 – ELECTRE I relation"}
+With the 0–100 values of Chapter [-@sec-ertekfuggvenyek] divided by 100, the baseline weights and the thresholds $\hat c = 0.65$, $\hat d = 0.40$, the relation contains two pairs: **D S B** and **D S C** (Figure [-@fig-electre]). D is at least as good as B on five of the six criteria (85% of the weight), and B's only advantage, range, is 25% of the scale. There is no relation between D and A: D is better than or equal to A on only 50% of the weight, and A is likewise better than D on 50%. Nor is there any relation among A, B and C; for example, the concordance of A over C is 0.6, below the threshold.
+:::
+
+The result of ELECTRE I is therefore not a ranking but a **partial relation**. From this it is usual to determine the *kernel*: the candidates that no other candidate outranks and that together outrank every other candidate. Here the kernel is {A, D}: D outranks B and C, and nobody outranks A. ELECTRE I thus says: the choice is between A and D, while B and C drop out. This conclusion agrees with the other two methods, but it claims less, and does so honestly.
+
+::: {.demo app="h11-outranking" nezet="K08" magassag="900" title="Try it: the ELECTRE I relation"}
+Change the concordance and discordance thresholds, and watch how the relation expands or shrinks. Find the pair of thresholds at which D outranks A as well, and see how much discordance you have to accept for that.
+:::
+
+## The boundaries between the ELECTRE variants {#sec-electre-valtozatok}
+
+The ELECTRE family has several members, and it is important not to mix them up. **ELECTRE I** is meant for the choice problem (selecting one candidate or a small group), with sharp thresholds. **ELECTRE II** and **III** serve for ranking. For each criterion ELECTRE III uses an indifference, a preference and a **veto threshold**, and expresses the strength of outranking with a gradual credibility index between 0 and 1 [@roy1991; @greco2016]. **ELECTRE TRI** sorts the candidates into predefined categories.
+
+The veto threshold of ELECTRE III is a different construction from the discordance threshold of ELECTRE I: it is given for each criterion, in the raw units, and weakens outranking gradually. This book uses PROMETHEE II as its main computational tool, with a fixed linear preference function, and ELECTRE I as a separate example of a relation that can be followed by hand. We do not mix the details of ELECTRE III into the formula of ELECTRE I; anyone who wants to apply that method should turn to the original sources.
+
+::: {.kitekintes title="Transfer example: a serious environmental disadvantage (CASE06)"}
+Three plans are drawn up for expanding the shared reservoir of an industrial park. One is the cheapest and stores the most water, but in a dry summer it risks drying up the nearby spring and stream. In a compensatory model the advantages in cost and capacity may offset this disadvantage. In the ELECTRE view, however, the risk of the spring and stream drying up is an objection so strong that it acts as a veto and prevents this plan from outranking the others. The choice of method is not a technical question here: it expresses whether the companies of the park and the people living nearby are willing to regard a serious environmental risk as something that money can compensate, exactly as in the dispute over the Brent Spar.
+:::
+
+::: {.osszefoglalo}
+- The dispute over the Brent Spar shows that the result of a compensatory analysis may be unacceptable if stakeholders see a veto in one of the criteria.
+- Outranking methods compare the candidates in pairs and allow incomparability.
+- PROMETHEE turns the difference on each criterion into preference with a preference function; the indifference ($q$) and preference ($p$) thresholds come from measurement accuracy and significance for the decision.
+- Positive, negative and net flows can be calculated from the pairwise preference indices; the net flows sum to zero.
+- The PROMETHEE II ranking of CASE02 is D > A > B > C; according to PROMETHEE I, D and A are incomparable.
+- ELECTRE I gives a partial relation through the concordance and discordance conditions; in CASE02, D outranks B and C, and the kernel is {A, D}.
+- The net ranking of PROMETHEE II, the partial relation of ELECTRE I and the veto of ELECTRE III are different constructions; their formulas must not be mixed.
+:::
+
+::: {.onell}
+1. What is the difference between indifference and incomparability?
+2. Calculate the value of the linear preference function for downtime ($q = 1$, $p = 4$ days) if the difference is 2.5 days.
+3. Why does PROMETHEE I give a partial ranking and PROMETHEE II a complete one?
+4. Calculate the ELECTRE I concordance of A and C ($c(\text{A},\text{C})$) in CASE02.
+5. An analyst builds the veto threshold of ELECTRE III into the discordance formula of ELECTRE I. Why is this a problem?
+
+::: {.megoldas}
+1. Indifference means that the two candidates are roughly equally good; incomparability means that the decision maker cannot say which is better, because one is better on some criteria and the other on others, and there is no accepted trade-off.
+2. $(2.5 - 1)/(4 - 1) = 0.5$.
+3. PROMETHEE I keeps the positive and the negative flow separate, and calls one candidate better only if it is better on both flows; if the flows contradict each other, the pair is incomparable. PROMETHEE II uses the difference of the two, the net flow, which always puts the candidates in order.
+4. A is at least as good as C wherever $v_\text{A} \ge v_\text{C}$: on cost (80 ≥ 40, weight 0.35), range (100 ≥ 50, 0.15) and service points (80 ≥ 70, 0.10). $c(\text{A},\text{C}) = 0.35 + 0.15 + 0.10 = 0.60$.
+5. Because the two constructions differ: the veto of ELECTRE III is given for each criterion, in the raw units, and weakens the credibility index gradually; the discordance of ELECTRE I is a single maximum taken on the common value scale, with a sharp threshold. Mixing them gives a procedure to which the properties of neither original method apply.
+:::
+:::
+
+::: {.forras}
+- Grolin, J. (1998): Corporate legitimacy in risk society – an analysis of the Brent Spar dispute [@grolin1998].
+- Brans, J.-P., Vincke, P., Mareschal, B. (1986): How to select and how to rank projects: The PROMETHEE method [@brans1986].
+- Roy, B. (1968, 1991) – the original description of the ELECTRE method and the foundations of the outranking approach [@roy1968; @roy1991].
+- Greco, S., Ehrgott, M., Figueira, J. R. (eds, 2016) – a detailed survey of the PROMETHEE and ELECTRE families [@greco2016].
+- Dodgson, J. S. et al. (2009): *Multi-Criteria Analysis: A Manual* – the place of outranking methods in practice [@dodgson2009].
+:::
+
+::: {.labor}
+In Exercise 11 of *Deciding in Practice* you can use the outranking app (H11) to examine the pairwise preferences and flows of PROMETHEE II and the relation graph of ELECTRE I. Workbook E11 and notebook N11 produce the reference flows of CASE02; both check the sum of the net flows, and the justification of the thresholds goes on a separate worksheet.
+:::

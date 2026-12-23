@@ -1,0 +1,267 @@
+# State transitions and sequential decisions {#sec-allapotvaltasok}
+
+![](../abrak/gen/terkep-19.svg){width=96%}
+
+::: {.kartya kartya="F19" title="How many lines does Copenhagen need?" demo="h19-markov#K36" statusz="valós"}
+In 1908 the Copenhagen Telephone Company hired a young mathematician, Agner Krarup Erlang, to head its newly founded laboratory. The company's network was expanding fast, and a simple-sounding question weighed on it: how many lines and how many operators should be installed in an exchange? With too few, callers get the engaged tone and are dissatisfied; with too many, much of the expensive equipment stands idle. Erlang was often seen in the streets of Copenhagen with a workman carrying a ladder: he climbed down the manholes and took the measurements himself [@brockmeyer1948].
+
+In 1909 Erlang showed that the number of calls initiated at random follows a Poisson distribution, and in 1917 he gave formulas for the proportion of calls that find the line engaged, and for the waiting time, at a given number of lines [@erlang1909; @erlang1917]. The British Post Office adopted his formula as the basis for calculating the number of lines, and the international unit of telephone traffic is still the erlang (Figure [-@fig-erlang]).
+
+**The point:** Because of random fluctuation, capacity sized for the average load is not enough. The reserve needed does not have to be guessed from experience: it can be calculated from a model of the transitions between states.
+
+**Question:** Where do you size capacity for the average load, although peaks and random fluctuation decide what the customer experiences?
+:::
+
+![Erlang's question: how many lines are needed? If an exchange carries an average of eight simultaneous conversations (8 erlangs), every fourth caller gets the engaged tone with eight lines. Serving 97% of the calls takes 13 lines.](../abrak/gen/f19-erlang.svg){#fig-erlang width=96%}
+
+The previous chapter examined how continuous quantities (stocks) change over time. Many systems, however, can be described well by a few discrete **states**: a vehicle is working, under repair or awaiting replacement; a customer is active, has paused the subscription or has cancelled it; an employee is being trained, works independently or has left. From period to period the system moves between the states at random. The **Markov chain** describes this behaviour and makes it possible to calculate where the system will be in a few periods' time, how much time it spends in each state, and what all this costs [@kemeny1960; @norris1997]. One of the most important applications of Markov chains is queueing theory, which supports the sizing of customer service centres, surgeries, telephone exchanges and servers.
+
+::: {.cel}
+By the end of this chapter you will be able to
+
+- describe a system with states and transition probabilities, and formulate the Markov assumption;
+- write down a transition matrix whose rows sum to one, and calculate two transition steps;
+- distinguish the multi-step distribution from the stationary distribution;
+- identify an absorbing state, and interpret irreducibility and periodicity;
+- calculate the expected time to absorption and the cumulative cost;
+- describe a queue as a birth–death process, calculate the average waiting time of the M/M/1 and M/M/$c$ models, and apply Little's law;
+- compare the different transitions of two policies, and recognise when the Markov assumption is inadequate.
+:::
+
+The chapter begins with the concepts of state and transition and with the Markov assumption. It then discusses the transition matrix and the multi-step distribution using the vehicle in CASE02, followed by the stationary state and the structural properties of the chain. The fourth section presents expected duration and cost, the fifth queues as birth–death processes, and the last action-dependent transitions and Markov decision processes.
+
+## State and transition: the Markov assumption {#sec-markov-feltetel}
+
+![The first Markov chain. The letters of Pushkin's novel in verse alternate between two states; the chance of the next letter depends on the present one, but hardly at all on the earlier ones.](../abrak/gen/f19-onegin.svg){#fig-onegin width=92%}
+
+The method was born of a curious calculation. In January 1913 Andrey Markov, a mathematician in St Petersburg, wrote out the first twenty thousand letters of Pushkin's *Eugene Onegin* and counted how often a vowel is followed by a vowel and how often by a consonant [@markov1913; @hayes2013]. Vowels made up 43% of the letters. If letters were independent of one another, a vowel would be followed by another vowel with a probability of 43% too. Markov found, however, that a vowel comes after a vowel with a probability of only 12.8%, but after a consonant with 66.3% (Figure [-@fig-onegin]). The text is therefore not a series of independent throws of a die, but it is not predictable either: the next letter depends on the present one, and this one-step memory is described by two numbers. This idea became the **Markov chain**, which today is present everywhere, from customer journey analysis through reliability calculations to the ranking of search engines.
+
+::: {.fogalom title="Markov assumption"}
+A system that changes state has the **Markov property** if the probability of the next state depends only on the present state and not on how the system got there: $P(X_{t+1} = j \mid X_t = i, X_{t-1}, \dots) = P(X_{t+1} = j \mid X_t = i) = p_{ij}$.
+:::
+
+The Markov assumption is a simplification, and we always have to examine how far it is justified. A vehicle's chance of breaking down probably depends on its age and on how many times it has been repaired; a simple three-state model ignores this. If the past matters, the state has to be extended (for example “working, less than two years old” and “working, older”), and the chain may then have the Markov property again. Naming a state, however, does not in itself remove the dependence on the past: if the future in the “working” state also depends on earlier repairs, the model will be wrong whatever we call the state.
+
+## The transition matrix with rows summing to one and the multi-step distribution {#sec-atmeneti-matrix}
+
+::: {.kartya kartya="K17" title="Where will the vehicle be in two months' time?" demo="h19-markov#K17"}
+In the next month a working vehicle will still be working with a probability of 85%, will go in for repair with 12%, and will need permanent replacement with 3%. It returns from repair with a probability of 60%.
+
+**The point:** From the transition probabilities, the distribution of states after several steps can be calculated by simple matrix multiplication.
+
+**Question:** Take a guess: what is the chance that the vehicle will be working in two months' time?
+:::
+
+We collect the transition probabilities in an $n\times n$ **transition matrix**, whose element $p_{ij}$ is the probability that the system moves from state $i$ to state $j$ in one step. Every row sums to 1, because the system has to end up somewhere. The book uses the **row vector convention**: if $p(t)$ is the row vector of the state probabilities at time $t$, then
+
+$$
+p(t+1) = p(t)\,P, \qquad p(t) = p(0)\,P^t .
+$$ {#eq-markov-lepes}
+
+::: {.eset eset="2" title="CASE02 – The states of the vehicle"}
+In any month the organisation's vehicle is in one of three states: working, under repair, or awaiting replacement (because of a breakdown that cannot be repaired). If maintenance is postponed, a working vehicle will be working next month with a probability of 0.85, will go in for repair with 0.12, and will need replacement with 0.03. A vehicle under repair returns to operation with a probability of 0.60, stays under repair with 0.35, and needs replacement with 0.05. The awaiting-replacement state is absorbing: the model describes the life of the current vehicle. With regular maintenance, the transitions of the working vehicle are 0.92, 0.07 and 0.01. The figures are illustrative.
+:::
+
+![The three-state Markov chain of the vehicle with postponed maintenance. The awaiting-replacement state is absorbing; every row of the transition matrix sums to 1.](../abrak/gen/f20-graf.svg){#fig-markov-graf width=100%}
+
+Starting from a working vehicle ($p(0) = (1, 0, 0)$), after one month $p(1) = (0.85, 0.12, 0.03)$, which is the first row of the transition matrix. After two months $p(2) = p(1)\,P$, element by element:
+
+$$
+\begin{aligned}
+p_1(2) &= 0.85\cdot0.85 + 0.12\cdot0.60 = 0.7945 \quad \text{(working)},\\
+p_2(2) &= 0.85\cdot0.12 + 0.12\cdot0.35 = 0.144 \quad \text{(under repair)},\\
+p_3(2) &= 0.85\cdot0.03 + 0.12\cdot0.05 + 0.03 = 0.0615 \quad \text{(awaiting replacement)}.
+\end{aligned}
+$$
+
+So in two months' time the vehicle is working with a probability of 79.5%. After twelve months of the postponement policy the figure is only 56%, and with a probability of 33% the vehicle is awaiting replacement (Figure [-@fig-markov-savok]).
+
+![State probabilities over twelve months, starting from a working vehicle, with postponed and with regular maintenance.](../abrak/gen/f20-savok.svg){#fig-markov-savok width=100%}
+
+::: {.demo app="h19-markov" nezet="K17" magassag="1000" title="Try it: Markov states"}
+First guess the probability of the vehicle working after two months. Then change the transition probabilities and the initial distribution, switch between the postponement and the maintenance policy, and follow the states and the cost over time. The app tells you if a row does not sum to 1.
+:::
+
+## Stationary state, irreducibility, periodicity and absorption {#sec-stacionarius}
+
+If every state of a chain can be reached from every other state (the chain is **irreducible**), and it does not alternate cyclically (it is **aperiodic**), then the distribution $p(t)$ tends to a **stationary distribution** $\pi$, whatever the initial state. The stationary distribution is the solution of the system of equations $\pi = \pi P$, $\sum_i \pi_i = 1$: it shows what proportion of time the system spends in each state in the long run [@norris1997].
+
+The chain in CASE02 is not irreducible, because there is no way back from the awaiting-replacement state: this is an **absorbing state**, and in the long run every vehicle ends up there. If we extend the model so that after the replacement a new, working vehicle arrives within a month (we move from the awaiting-replacement state to the working state with probability 1), the chain becomes irreducible. Its stationary distribution is $\pi = (0.817, 0.151, 0.032)$: in the long run the organisation has a working vehicle 81.7% of the time.
+
+The *existence* of the stationary distribution and *convergence* to it are two separate questions. The chain $P = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$ is irreducible and its stationary distribution is $(0.5, 0.5)$, but starting from the first state the distribution alternates from month to month between $(1, 0)$ and $(0, 1)$ and never converges. This is **periodicity**. Pure periodicity is rare in reality, but a strongly cyclical process (for example a load that alternates every half-year) may behave in a similar way.
+
+## Expected duration and cumulative cost {#sec-elnyelesi-ido}
+
+In an absorbing chain two questions are particularly important: how long does the system remain in the transient states, and how much does this cost? If $Q$ is the matrix restricted to the transient states, element $(i,j)$ of the **fundamental matrix** $N = (I - Q)^{-1}$ gives the expected number of periods the system spends in state $j$ if it starts from $i$. The expected time to absorption is the row sum of the fundamental matrix [@kemeny1960].
+
+In CASE02, starting from a working vehicle, the expected time until replacement is needed is 30.2 months with postponed maintenance and 72 months with regular maintenance. Regular maintenance therefore more than doubles the expected life of the vehicle. In the first twelve months the proportion of time in operation (availability) rises from 68.4% to 83.1%.
+
+Costs can be assigned to states and to transitions. If maintenance costs HUF 40,000 in each working month, a month under repair costs HUF 300,000 and a month of waiting for replacement HUF 500,000 (replacement vehicle and lost work), the expected cost of the first year is HUF 1.39 million with postponement and HUF 1.11 million with maintenance. Maintenance thus not only improves availability but is also cheaper, because the repairs and replacements prevented are worth more than the price of maintenance.
+
+## Queues: the birth–death process {#sec-varakozasi-sorok}
+
+::: {.kartya kartya="K36" title="Two queues or one shared queue?" demo="h19-markov#K36"}
+Réka runs the customer service office of an insurance company. In the peak season at the beginning of the year two separate queues wind their way to two counters, and customers are often annoyed that the other queue is moving faster. One of Réka's colleagues suggests having a single shared queue with numbered tickets, always calling the next customer to the counter that becomes free. Réka is sceptical: the number of counters and clerks stays the same, so why would it be faster?
+
+**The point:** Time spent queueing rises steeply with utilisation. With the same number of clerks a shared queue gives substantially shorter waits, because it can never happen that one counter stands empty while people are queueing at the other.
+
+**Question:** 16 customers arrive per hour, and serving one takes 6 minutes on average. How much time does a customer spend in the office on average with two separate queues, and how much with one shared queue?
+:::
+
+Queueing is one of the best-known dynamic phenomena of everyday life: a customer service office, a doctor's surgery, a call centre, a server, a production line. **Queueing theory** began with Erlang's 1909 work on the traffic of telephone exchanges [@erlang1909; @shortle2018]. We describe the models in David Kendall's notation: in $A/S/c$, $A$ denotes the distribution of arrivals, $S$ that of service times and $c$ the number of servers, and the letter M (Markov) refers to random, memoryless arrivals and to exponential service times, respectively [@kendall1953].
+
+In the simplest model, M/M/1, customers arrive independently of one another at an average rate of $\lambda$ per hour, and a single server serves $\mu$ customers per hour on average. The state of the system is the number of customers in it, $n = 0, 1, 2, \dots$, and this is a continuous-time Markov chain: $n$ increases by one on an arrival and decreases by one on a departure (Figure [-@fig-szulhal]). Such a chain is called a **birth–death process**. If utilisation $\rho = \lambda/\mu < 1$, the stationary distribution of the chain follows from the principle of balanced flow: in the long run the chain crosses every cut between states $n$ and $n+1$ as many times to the right as to the left, $\pi_n\lambda = \pi_{n+1}\mu$, and therefore
+$$
+\pi_n = (1-\rho)\,\rho^n, \qquad L = \frac{\rho}{1-\rho}, \qquad W = \frac{1}{\mu - \lambda} ,
+$$ {#eq-mm1}
+where $L$ is the average number in the system and $W$ the average time spent in the system. If $\rho \ge 1$, the queue grows without limit and there is no stationary distribution.
+
+![The birth–death chain of the M/M/1 queue. The stationary distribution follows from the balance of the flows across the cuts.](../abrak/gen/f20-szulhal.svg){#fig-szulhal width=100%}
+
+The relationship between $L$ and $W$ is **Little's law**: $L = \lambda W$ [@little1961]. The law is surprisingly general: it holds for any system in a stationary state, regardless of the distribution of arrival and service times and of the order of service. If a customer service centre has eight cases in progress on average, and four new ones arrive every hour, a case spends two hours in the system on average; we need to know nothing about the details. In production management the same relationship links work in progress, lead time and throughput [@hopp2008].
+
+With several servers (M/M/$c$), the probability that an arriving customer has to wait is given by the **Erlang C formula**, from which the other characteristics follow:
+$$
+P_{\text{wait}} = \frac{\dfrac{a^c}{c!\,(1-\rho)}}{\displaystyle\sum_{k=0}^{c-1}\frac{a^k}{k!} + \frac{a^c}{c!\,(1-\rho)}}, \qquad W_q = \frac{P_{\text{wait}}}{c\mu - \lambda}, \qquad W = W_q + \frac1\mu ,
+$$ {#eq-erlang-c}
+where $a = \lambda/\mu$ is the traffic, $\rho = a/c$ the utilisation and $W_q$ the average time spent in the queue [@shortle2018].
+
+In Réka's office 16 customers arrive per hour and serving one takes 6 minutes on average ($\mu = 10$ per hour), so the utilisation of the two counters is 80%. With two separate queues each counter is an M/M/1 system with a rate of $\lambda = 8$: $W = 1/(10-8)$ hours, that is, 30 minutes, of which 24 minutes are waiting. With one shared queue (M/M/2), 71% of the customers do have to wait, but the average time is only 16.7 minutes (Figure [-@fig-sor]). With the same two clerks the shared queue cuts the average time nearly in half, because it never happens that one counter stands empty while people are queueing at the other. This is the effect of **pooling**, the theoretical basis of the shared queues in banks, airports and customer service offices. Adding a third clerk (M/M/3) would reduce the average time to 7.2 minutes, of which waiting is little more than one minute. If traffic grows to 18 customers per hour, and utilisation to 90%, the average time rises to 60 minutes with separate queues and to 32 minutes with the shared queue: the nonlinearity described in Section [-@sec-torlodas] can be seen here in numbers too.
+
+![Average time spent in the system as a function of utilisation, with two clerks. The shared queue gives a shorter time at every level of utilisation, and the difference widens as the load grows.](../abrak/gen/f20-sor.svg){#fig-sor width=92%}
+
+Waiting is increased not only by utilisation but also by **variability**. According to John Kingman's approximate formula, for a single server
+$$
+W_q \approx \frac{c_a^2 + c_s^2}{2}\cdot\frac{\rho}{1-\rho}\cdot t_s ,
+$$ {#eq-kingman}
+where $t_s$ is the average service time, and $c_a$ and $c_s$ are the coefficients of variation (standard deviation divided by the mean) of the interarrival times and of the service times, respectively [@kingman1961; @hopp2008]. With exponential times $c_a = c_s = 1$, and the formula gives the exact result of the M/M/1 model. The three factors represent three ways to intervene: reducing utilisation (more capacity), reducing variability (standardised procedures, and appointments, which also even out arrivals) and shortening the service time. If, at a counter with 80% utilisation and an average service time of 6 minutes, we halve the coefficient of variation of the service time, waiting falls from 24 to about 15 minutes without a single new member of staff. The idea of reducing variation in Six Sigma (Section [-@sec-hat-szigma]) returns here in the world of services.
+
+::: {.hiba title="Full utilisation is not a goal"}
+In a service system high utilisation looks efficient, but with random arrivals waiting grows beyond all bounds as $\rho \to 1$. The management goal that “nobody should stand idle” necessarily means long waits in a queueing system. Spare capacity is not waste but the price of variability; the question is how much shorter waiting times are worth to the customers and to the organisation.
+:::
+
+::: {.demo app="h19-markov" nezet="K36" magassag="1150" title="Try it: queues"}
+First guess how much time a customer spends in the office with two separate queues. Then change the arrival and service rates, the number of counters and the way the queue is organised: the app shows the queues in an animated simulation and compares the measured average time with the Erlang formulas.
+:::
+
+::: {.pydemo title="M/M/1 and M/M/c queues, Little's law and simulation"}
+The function `mmc` calculates the Erlang C formula ([-@eq-erlang-c]); the simulation assigns each arriving customer to the counter that becomes free first, which corresponds to a shared queue served in order of arrival.
+
+```python
+import math
+import numpy as np
+
+def mmc(lam, mu, c):
+    """M/M/c queue: probability of waiting (Erlang C), Wq and W."""
+    a, rho = lam / mu, lam / (c * mu)
+    if rho >= 1:
+        return 1.0, math.inf, math.inf    # the queue grows without limit
+    terms = sum(a**k / math.factorial(k) for k in range(c))
+    last = a**c / math.factorial(c) / (1 - rho)
+    p_wait = last / (terms + last)
+    wq = p_wait / (c * mu - lam)
+    return p_wait, wq, wq + 1 / mu
+
+mu = 10.0              # 10 customers per hour per clerk
+for lam in [12, 16, 18]:
+    w1 = mmc(lam / 2, mu, 1)[2]         # two separate queues
+    p2, _, w2 = mmc(lam, mu, 2)         # one shared queue
+    w3 = mmc(lam, mu, 3)[2]             # three counters
+    print(f"lambda = {lam}/hour: separate {60 * w1:4.1f} min, "
+          f"shared {60 * w2:4.1f} min (waiting: {p2:.0%}), "
+          f"three counters {60 * w3:4.1f} min")
+
+# Little's law: L = lambda * W
+_, wq, w = mmc(16, mu, 2)
+print(f"L = {16 * w:.2f} customers in the system, "
+      f"Lq = {16 * wq:.2f} in the queue")
+
+# Check with an event-driven simulation
+def simulate(lam, mu, c, n=100_000, seed=1):
+    rng = np.random.default_rng(seed)
+    arrival = np.cumsum(rng.exponential(1 / lam, n))
+    service = rng.exponential(1 / mu, n)
+    free = np.zeros(c)          # when each counter becomes free
+    time = np.empty(n)
+    for i in range(n):
+        j = np.argmin(free)     # the counter that is free first
+        start = max(arrival[i], free[j])
+        free[j] = start + service[i]
+        time[i] = free[j] - arrival[i]
+    return time.mean()
+
+for name, lam, c in [("shared queue", 16, 2), ("separate queue", 8, 1)]:
+    print(f"simulation, {name}: "
+          f"{60 * simulate(lam, mu, c):.1f} min")
+
+# Kingman's approximation: effect of variability at one counter
+ts, rho = 6.0, 0.8                    # minutes, utilisation
+for cs in [1.0, 0.5]:
+    wq = (1 + cs**2) / 2 * rho / (1 - rho) * ts
+    print(f"coefficient of variation of service time {cs}: "
+          f"Wq = {wq:.0f} min")
+```
+
+The output: with 16 customers/hour the average time is 30.0 minutes with separate queues, 16.7 with a shared queue and 7.2 with three counters; with 18 customers/hour it is 60.0 and 31.6 minutes. For the shared queue $L = 4.44$ and $L_q = 2.84$. The simulation gives 16.8 and 30.3 minutes, respectively. According to Kingman's approximation, halving the coefficient of variation reduces waiting from 24 to 15 minutes.
+:::
+
+## Action-dependent transitions and the Markov decision process {#sec-mdp}
+
+Comparing the two policies is the simplest case of a more general idea. In a **Markov decision process** (MDP) the decision maker chooses an action in every state, and the action determines the transition probabilities and the cost [@puterman1994]. The aim is a **policy**: a rule that tells us for every state which action to choose, so that the long-term expected cost is as small as possible.
+
+In CASE02 the policy could also depend on the state: for example, carry out maintenance only when the vehicle returns from a repair. The optimal policy can be calculated with the tools of dynamic programming (value iteration, policy iteration); these go beyond the scope of this book, and the volume *Deciding in Practice* presents them on a small example with two states.
+
+The first major business application was a catalogue. At the end of the 1950s Ronald Howard, a doctoral student at MIT, was working for the mail-order company Sears, Roebuck and Company. The question was which customers were worth sending the thick, expensive catalogue in the next season. Howard sorted the customers into roughly fifty states according to when and how much they had last bought; the states changed from season to season, and every transition had an expected profit and the cost of the catalogues sent out attached to it. The action in each state was whether or not the customer should receive a catalogue. It was for this task that he developed the method of **policy iteration** [@howard1960; @howard2002]. The lesson still holds: a good decision takes into account not only today's purchase but also the customer's future states, because a catalogue that loses money today may bring a returning customer tomorrow. The idea is a repeated version of the decision trees in Chapter [-@sec-dontesi-fak]: in every period a decision is followed by a random event.
+
+::: {.hiba title="The limits of the Markov assumption and of convergence"}
+There are two common mistakes. One is to neglect dependence on the past because the names of the states conceal it: if the chance of a breakdown increases with age, a constant transition matrix underestimates later breakdowns. The other is to apply the stationary distribution to short-term behaviour: the stationary distribution is valid only in the long run, and in a chain with an absorbing state it cannot even be interpreted in the usual way.
+:::
+
+::: {.kitekintes title="Transfer example: the path of participants in an online course (CASE07)"}
+In any week the participants of the training company's new online course are in one of three states: they are actively learning, have paused, or have finished (or given up). The transitions can be estimated from weekly activity. The chain shows in how many weeks a participant can be expected to complete the course, how many drop out along the way, and which transition it would help most to improve (for example by contacting those who have paused in person). The Markov assumption is questionable here as well: someone who has already paused twice is probably more likely to give up, so it is worth extending the state with the number of pauses.
+:::
+
+::: {.osszefoglalo}
+- A Markov chain describes a system with states and transition probabilities; under the Markov assumption the future depends only on the present state.
+- Every row of the transition matrix sums to 1; with the row vector convention $p(t+1) = p(t)P$.
+- With postponed maintenance the CASE02 vehicle is working with a probability of 79.5% after two months and 56% after a year.
+- In an irreducible, aperiodic chain the distribution tends to the stationary distribution; existence and convergence are separate questions, and a periodic chain does not converge.
+- In an absorbing chain the fundamental matrix gives the expected time spent in the states; regular maintenance raises the expected time to replacement from 30 to 72 months and also reduces the cost of the first year.
+- A queue is a birth–death process; in the M/M/1 queue $W = 1/(\mu-\lambda)$, and by Little's law $L = \lambda W$. With the same number of servers a shared queue gives shorter waits, and waiting rises steeply with utilisation and variability.
+- In a Markov decision process the action determines the transitions; the aim is a policy that is optimal in the long run.
+:::
+
+::: {.onell}
+1. What does the Markov assumption mean, and when is it violated in a vehicle model?
+2. Calculate the distribution after two months under the maintenance policy, starting from a working vehicle.
+3. Why is the original chain of CASE02 not irreducible, and how can it be made so?
+4. A chain with two states: $P = \begin{pmatrix} 0.9 & 0.1 \\ 0.5 & 0.5 \end{pmatrix}$. What is its stationary distribution?
+5. On the basis of the stationary distribution an analyst claims that in the first month the vehicle is working 82% of the time. What is the mistake?
+6. A customer service centre receives 6 calls per hour, a call takes 8 minutes on average, and one person is on duty. What are the utilisation, the average time spent in the system and the average number of calls in the system (M/M/1)?
+7. An office has 12 cases in progress on average, and 30 new ones arrive every week. How long does a case take on average?
+8. Why does a shared queue shorten the average wait if the number of clerks does not change?
+
+::: {.megoldas}
+1. That the next state depends only on the present one and not on the past. It is violated if, for example, the chance of a breakdown depends on age or on the number of earlier repairs.
+2. $p(1) = (0.92, 0.07, 0.01)$. The elements of $p(2)$: $0.92\cdot0.92 + 0.07\cdot0.60 = 0.8884$ (working); $0.92\cdot0.07 + 0.07\cdot0.35 = 0.0889$ (under repair); $0.92\cdot0.01 + 0.07\cdot0.05 + 0.01 = 0.0227$ (awaiting replacement).
+3. Because there is no way back from the awaiting-replacement state (it is absorbing). If a new, working vehicle arrives after the replacement, that is, if there is a transition from awaiting replacement to working, every state can be reached from every other.
+4. $\pi_1 = 0.9\pi_1 + 0.5\pi_2$, hence $0.1\pi_1 = 0.5\pi_2$, $\pi_1 = 5\pi_2$; since $\pi_1 + \pi_2 = 1$, $\pi = (5/6, 1/6) \approx (0.833, 0.167)$.
+5. The stationary distribution is a long-run proportion; in the first month the distribution is determined by the initial state and the first row of the transition matrix (85% when starting from a working vehicle). Besides, this is not even the stationary distribution of the original absorbing chain.
+6. $\mu = 60/8 = 7.5$ calls per hour, $\rho = 6/7.5 = 0.8$; $W = 1/(7.5 - 6) \approx 0.667$ hours, that is, 40 minutes; $L = \lambda W = 6\cdot0.667 = 4$ calls.
+7. By Little's law $W = L/\lambda = 12/30 = 0.4$ weeks, which is two working days in a five-day week.
+8. With separate queues it can happen that one clerk is idle while people are queueing at the other; with a shared queue this cannot happen, so capacity is better used and random fluctuations offset one another (pooling effect).
+:::
+:::
+
+::: {.forras}
+- Markov, A. A. (1913); Hayes, B. (2013) – the first Markov chain and its history [@markov1913; @hayes2013].
+- Kemeny, J. G., Snell, J. L. (1960): *Finite Markov Chains* – the fundamental matrix and absorbing chains [@kemeny1960].
+- Norris, J. R. (1997): *Markov Chains* – the stationary distribution, irreducibility and periodicity [@norris1997].
+- Erlang, A. K. (1909); Brockmeyer, E. et al. (1948); Kendall, D. G. (1953); Shortle, J. F. et al. (2018): *Fundamentals of Queueing Theory* – the foundations of queueing theory, the M/M/1 and M/M/c models [@erlang1909; @brockmeyer1948; @kendall1953; @shortle2018].
+- Little, J. D. C. (1961); Kingman, J. F. C. (1961); Hopp, W. J., Spearman, M. L. (2008): *Factory Physics* – Little's law, the role of variability and the laws of production systems [@little1961; @kingman1961; @hopp2008].
+- Howard, R. A. (1960; 2002); Puterman, M. L. (1994): *Markov Decision Processes* – policy iteration, the story of the Sears catalogue and the theory of Markov decision processes [@howard1960; @howard2002; @puterman1994].
+:::
+
+::: {.labor}
+In Exercise 19 of the volume *Deciding in Practice* you can use the Markov app (H19) to produce a state table, a state path and a comparison of two policies, and in the queueing view you can compare separate and shared queues by simulation and with the Erlang formulas. Workbook E19 and notebook N19 use the row vector convention, check the row sums, and also contain a periodic counterexample.
+:::

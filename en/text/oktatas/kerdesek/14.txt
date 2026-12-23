@@ -1,0 +1,205 @@
+# 14. Decision trees, probability and the value of information
+
+@ sec-fa-elemei
+P: Match each type of decision tree node with its role.
+~ decision node (square) :: here the decision maker chooses among the alternatives
+~ chance node (circle) :: here the environment “chooses”, and the branches carry probabilities
+~ terminal node (triangle) :: the consequence of the whole path is recorded here
+= Read from left to right, the tree shows the order of decisions and uncertainty in time.
+
+E: Why does the order of the nodes in a decision tree matter?
++ because the decision maker already knows, at the moment of deciding, whatever lies to the left of a decision node, but not yet what lies to its right
+- because the branches on the left are always more probable
+- because the order determines the signs of the costs
+- it does not matter, a tree can be evaluated in any order
+= If a piece of information arrives before the decision, the chance node moves in front of the decision node.
+
+@ sec-valoszinuseg
+E: A chance node has three branches, with probabilities 0.5, 0.3 and 0.25. What is the problem?
++ the probabilities add up to 1.05, not 1, so the node is wrong
+- nothing, probabilities can be chosen freely
+- there are too many branches
+- the largest probability cannot be 0.5
+= The probabilities of the branches of a chance node add up to exactly 1.
+
+E: On what are the probabilities at a chance node of a decision tree conditional?
++ on the events and decisions along the path leading to it
+- on the values of the terminal nodes
+- on the risk attitude of the decision maker
+- on nothing, they are always unconditional
+= The odds at a second chance node may depend on earlier events in the tree.
+
+S: The outcomes of a chance node are HUF 200 thousand and HUF 600 thousand, with probabilities 0.6 and 0.4. What is the expected value?
+> 360 ± 0 thousand HUF
+= E[X] = 0.6 · 200 + 0.4 · 600 = 120 + 240 = 360.
+
+I+: A subjective probability (one based on expert judgement) is a fully fledged probability in decision theory.
+= Probabilities based on frequencies and subjective probabilities can both be used in a decision tree, provided we handle them consistently.
+
+@ sec-elojelek
+E: What should be written at a terminal node of a decision tree?
++ the net result of all costs and benefits along the whole path, counted once
+- only the cost of the last branch
+- the product of the probabilities
+- the expected value of the node
+= In the shipping example the end of the delay path carries 200 + 400 = 600 thousand HUF.
+
+T: Which rules help to avoid bookkeeping errors in decision trees?
++ consistent signs and a consistent objective: we either minimise cost or maximise benefit
++ the net consequence of the whole path is written at the terminal node
+- every cost is booked twice, to be on the safe side
+- the probabilities are written at the terminal nodes
+= Most errors lie not in the probabilities but in the bookkeeping of consequences.
+
+@ sec-visszagongyolites
+E: How does rollback work?
++ from the terminal nodes backwards: at a chance node we compute the expected value, at a decision node we choose the branch that is best for the objective
+- forwards from the root: at every decision we choose the cheapest branch
+- by following the most probable path
+- by taking the average of the branches at every node
+= This is Raiffa's (1968) procedure; the branches not chosen are pruned.
+
+S: In the shipping example the expected cost of road transport is 200 + 400p and the cost of air transport is HUF 400 thousand. Below what probability of delay is road transport better?
+> 0.5 ± 0.005
+= 200 + 400p < 400 ⇔ p < 0.5; the result of a decision tree is a conditional decision rule.
+
+S: The chance of a delay is 0.3, the extra cost of a replacement is HUF 500 thousand and road transport costs HUF 200 thousand. What is the expected cost of road transport?
+> 350 ± 0 thousand HUF
+= 0.7 · 200 + 0.3 · (200 + 500) = 140 + 210 = 350 < 400, so a risk-neutral decision maker chooses road transport.
+
+@ sec-hasznossag
+E: When is it justified to decide by expected value?
++ when the decision maker is risk neutral: an uncertain outcome is worth as much to them as its expected value
+- always, because expected value is objective
+- only if the probabilities are based on frequencies
+- only for one-off decisions with high stakes
+= For a risk-averse or risk-seeking decision maker the right yardstick is the principle of expected utility.
+
+E: What is the certainty equivalent?
++ the sure amount that the decision maker values equally with the uncertain prospect
+- the expected value of the uncertain prospect
+- the worst outcome
+- the parameter of risk tolerance
+= For a risk-averse decision maker facing costs, the certainty equivalent is higher than the expected cost.
+
+S: The expected cost of road transport is 360 and its certainty equivalent (with a risk tolerance of R = HUF 300 thousand) is HUF 425 thousand. What is the risk premium?
+> 65 ± 0 thousand HUF
+= 425 − 360 = 65; this is what the decision maker is willing to pay to avoid the uncertainty, and so they choose the certain air transport at HUF 400 thousand.
+
+E: Who put the principle of expected utility on an axiomatic footing?
++ John von Neumann and Oskar Morgenstern (1944)
+- Daniel Kahneman and Amos Tversky
+- Howard Raiffa
+- Kenneth Arrow
+= Kahneman and Tversky's prospect theory shows that real decisions often depart from it.
+
+I-: The company actually pays the expected cost of HUF 360 thousand.
+= Expected value is a long-run average, not an invoice: the company pays either 200 or 600. In a one-off decision with high stakes the worst case deserves separate attention.
+
+@ sec-kimenetel-ujra
+E: The company shipped by road and the delivery was late. What can we say about the decision?
++ a single unfavourable outcome does not prove that the decision was bad; what has to be examined is whether the probability estimate and the logic of the decision were right
+- the decision was bad because the outcome is bad
+- the decision was good because the expected value was lower
+- the decision cannot be evaluated
+= If delays occur more often than with a chance of 0.4, the estimate needs to be corrected; a decision journal provides the basis for this.
+
+@ sec-prior-poszterior
+E: What is the difference between a prior and a posterior probability?
++ the prior is the probability before the signal and the posterior is the probability given the signal; Bayes' theorem links the two
+- the prior is objective, the posterior subjective
+- the prior is always larger than the posterior
+- the prior is the probability of a false alarm, the posterior that of a hit
+= P(H | E) = P(E | H) P(H) / P(E).
+
+E: What does the quantity P(E | ¬H) mean in Bayes' theorem?
++ the probability of a false alarm: the signal appears even though the hypothesis is not true
+- the prior of the hypothesis
+- the posterior
+- the probability that there is no signal when the hypothesis is true
+= P(E | H) is the hit probability (the reliability of the signal).
+
+@ sec-alaprata
+E: What is base rate neglect?
++ confusing the reliability of the signal with the probability of success after a positive signal, and ignoring the prior
+- collecting too much data
+- overestimating the prior
+- taking the false alarm rate to be zero
+= Tversky and Kahneman (1974); in CASE07 the probability of success after the “80% reliable” survey is 0.727.
+
+I-: If a survey is positive with a probability of 80% when the market is a success, then the chance of success after a positive survey is 80%.
+= P(positive | success) and P(success | positive) are two different quantities; the second also depends on the base rate (with a prior of 10% it is only 0.31).
+
+@ sec-termeszetes-gyakorisag
+S: CASE07: prior 0.4, hit probability 0.8, false alarm probability 0.2. What is the probability of a positive survey?
+> 0.44 ± 0.005
+= P(positive) = 0.4 · 0.8 + 0.6 · 0.2 = 0.32 + 0.12 = 0.44; in 440 out of a thousand situations the signal is positive.
+
+S: In the same situation, what is the probability of success after a positive survey? (to three decimal places)
+> 0.727 ± 0.002
+= 0.32 / 0.44 ≈ 0.727; in 320 of the 440 positive cases the market is a success.
+
+S: Prior 0.2, hit probability 0.8, false alarm probability 0.2. What is the probability of success after a positive signal?
+> 0.5 ± 0.005
+= P(positive) = 0.2 · 0.8 + 0.8 · 0.2 = 0.32; P(success | positive) = 0.16 / 0.32 = 0.5.
+
+S: CASE07: what is the probability of success after a negative survey? (to three decimal places)
+> 0.143 ± 0.002
+= 0.4 · 0.2 / 0.56 = 0.08 / 0.56 ≈ 0.143.
+
+E: Why do natural frequencies help with Bayesian problems?
++ according to the experiments of Gigerenzer and Hoffrage, far more people solve the problem correctly in this form, because the calculation can be followed in counts
+- because they give a more accurate result than Bayes' theorem
+- because no prior is needed
+- because the false alarms disappear
+= For example: “in 440 out of a thousand similar situations the signal is positive, and in 320 of these the market is a success”.
+
+@ sec-informacio
+S: CASE07: +60 million HUF in case of success, −30 million HUF in case of failure, prior 0.4. What is the expected value of the launch without information?
+> 6 ± 0 million HUF
+= 0.4 · 60 + 0.6 · (−30) = 24 − 18 = 6; that of withdrawing is 0, so the risk-neutral decision is to launch.
+
+S: What is the expected value of perfect information (EVPI) in CASE07?
+> 18 ± 0 million HUF
+= With perfect information 0.4 · 60 + 0.6 · 0 = 24; EVPI = 24 − 6 = 18, that is, avoiding the loss of the unsuccessful case, 0.6 · 30 = 18 million HUF.
+
+E: Why is the EVPI an upper bound?
++ because no information can be better than perfect information, so it is never worth paying more for any information
+- because it gives the worst case
+- because it is always larger than the fee of the survey
+- because it is independent of the prior
+= In a risk-neutral model valued in money, 0 ≤ EVSI ≤ EVPI.
+
+S: In CASE07 the expected value of the decision re-optimised with the survey is HUF 15.6 million, compared with HUF 6 million without information; the survey costs HUF 2 million. What is the net value of the information?
+> 7.6 ± 0.05 million HUF
+= EVSI = 15.6 − 6 = 9.6; net 9.6 − 2 = 7.6 million HUF, so the survey is worth commissioning.
+
+E: A colleague calculates the value of information by assuming that the launch always goes ahead, whatever the signal. What do they get, and why is it wrong?
++ a value of information of zero, because the decision does not change; yet information is worth something precisely because after certain signals it changes the decision
+- too high a value, because they count twice
+- a negative value
+- the correct value, the method is acceptable
+= After the signal the decision has to be re-optimised on every branch.
+
+@ sec-mikor-adat
+E: When is information worth the most?
++ when the decision is most uncertain, that is, when the expected values of the two alternatives are nearly equal
+- when the prior is 0 or 1
+- when the survey is cheapest
+- it is always worth the same
+= In CASE07 the EVPI is greatest at a prior of p = 1/3 (HUF 20 million).
+
+I+: If no result of the information would change the decision, its value is zero.
+= In CASE07 the EVSI of the survey is zero for p < 0.11 and p > 0.67.
+
+S: What is the EVPI in CASE07 if the prior of a successful market is 0.5?
+> 15 ± 0 million HUF
+= Without information 0.5 · 60 − 0.5 · 30 = 15; with perfect information 0.5 · 60 = 30; EVPI = 30 − 15 = 15.
+
+@ sec-dontesi-fak
+E: From the point of view of decision trees, what does the decision on the date of the Normandy landings (June 1944), based on a weather forecast, show?
++ that a good decision depends on what you know at the moment of deciding, how probable the outcomes are and what they are worth, not on the outcome
+- that weather forecasts are infallible
+- that postponing is always the safer choice
+- that probabilities cannot be estimated in wartime
+= A decision is a tree in which choices and chance events alternate; the value of information lies in its power to change the choice.

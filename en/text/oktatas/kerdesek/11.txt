@@ -1,0 +1,124 @@
+# 11. Outranking: PROMETHEE and ELECTRE
+
+@ sec-osszehasonlithatatlansag
+E: What is the difference between indifference and incomparability?
++ under indifference the two candidates are about equally good; under incomparability we cannot say which is better, because one is better in some respects and the other in others, and there is no accepted trade-off
+- they are the same thing, only in a different method
+- under indifference data are missing, under incomparability they are not
+- under incomparability the two candidates are equal on every criterion
+= Outranking methods distinguish three relations: preference, indifference and incomparability.
+
+I+: A partial ranking in which some pairs are not compared claims less, but what it claims is better supported.
+= Incomparability is not carelessness but an honest sign of the state of affairs.
+
+@ sec-paros-folény
+S: A linear preference function for downtime: q = 1 day, p = 4 days. What is the preference for a difference of 2.5 days?
+> 0.5 ± 0.005
+= P = (d − q)/(p − q) = (2.5 − 1)/(4 − 1) = 0.5.
+
+S: The thresholds for cost are q = HUF 0.5 million and p = HUF 2 million. What is the preference for A over D if A is one million forints cheaper? (to three decimal places)
+> 0.333 ± 0.002
+= (1 − 0.5)/(2 − 0.5) = 0.333.
+
+E: What do the indifference threshold q and the preference threshold p mean in PROMETHEE?
++ below q the difference does not count, above p preference is complete, and in between it grows gradually
+- q is the minimum acceptable value and p the target
+- q is the lower and p the upper limit of the weight
+- q and p are the anchors of the criterion
+= The requirement is 0 ≤ q < p, and the thresholds are given in the raw unit.
+
+E: Why is D’s preference over A on service points 0, although D has one more service point?
++ because the difference of one is exactly at the indifference threshold (q = 1), and up to q the difference does not count
+- because the weight of service points is zero
+- because service points are a cost criterion
+- because D in fact has fewer service points
+= P(d) = 0 if d ≤ q.
+
+S: π(D, A) = 0.15 · 1 + 0.15 · 0.667 + 0.10 · 0.667. What is the pairwise preference index? (to three decimal places)
+> 0.317 ± 0.002
+= 0.15 + 0.100 + 0.067 ≈ 0.317; in the other direction π(A, D) = 0.35 · 0.333 + 0.15 · 1 ≈ 0.267.
+
+@ sec-promethee-aramok
+E: What does the positive flow (φ⁺) measure in PROMETHEE?
++ how strongly the candidate outranks the others on average
+- how strongly the candidate is outranked
+- the candidate’s weighted sum
+- the candidate’s distance from the ideal point
+= The negative flow (φ⁻) measures how strongly it is outranked; the net flow is φ = φ⁺ − φ⁻.
+
+I+: The net flows of PROMETHEE II sum to zero.
+= Every pairwise index enters once into a positive and once into a negative flow.
+
+E: What is the PROMETHEE II ranking of CASE02?
++ D > A > B > C, the same as that of the additive model
+- D > C > B > A, the same as that of TOPSIS
+- A > D > B > C
+- B > D > A > C
+= The net flow of D is 0.1493, of A 0.1243, of B 0.0132 and of C −0.2868.
+
+E: Why are D and A incomparable according to PROMETHEE I?
++ because A’s positive flow is larger but D’s negative flow is smaller, so the two flows contradict each other
+- because their net flows are exactly equal
+- because their data are missing
+- because both outrank C
+= PROMETHEE I declares a candidate better only if it is better according to both flows.
+
+@ sec-kuszobok
+T: According to the book, on what can the choice of thresholds be based?
++ measurement accuracy
++ significance for the decision
++ the decision maker’s judgement
+- the desired order, once the candidates’ results are known
+= Good practice is to fix the thresholds together with the decision maker before the candidates are known, and to document their source.
+
+E: What information does the PROMETHEE II net flow lose compared with the PROMETHEE I partial relation?
++ that of two candidates with similar net flows, one may outrank many and be outranked by many, while the other outranks few and is outranked by few
+- the effect of the weights
+- the effect of the thresholds
+- nothing; the two are equivalent
+= If the two results differ, the partial relation is the more reliable indication of where there is no clear superiority.
+
+@ sec-electre
+E: Which two conditions must hold in ELECTRE I for a to outrank b?
++ the concordance reaches the concordance threshold, and the discordance does not exceed the discordance threshold
+- the weighted sum is higher and the cost lower
+- the positive flow is larger and the negative smaller
+- it is better on every criterion
+= c(a, b) ≥ ĉ and D(a, b) ≤ d̂; the discordance condition carries the idea of a veto.
+
+S: In CASE02, A is at least as good as C on the criteria with weights 0.35, 0.15 and 0.10. What is the concordance c(A, C)?
+> 0.60 ± 0.005
+= c(A, C) = 0.35 + 0.15 + 0.10 = 0.60, which is below the threshold of 0.65.
+
+E: What is the kernel of the ELECTRE I relation in CASE02 (ĉ = 0.65, d̂ = 0.40)?
++ {A, D}: D outranks B and C, and nothing outranks A
+- {D}
+- {A, B, C, D}
+- {B, C}
+= So ELECTRE I says that the choice lies between A and D; this claims less than a ranking, but honestly.
+
+I-: The result of ELECTRE I is always a complete ranking.
+= It gives a partial relation; from it the kernel is usually determined.
+
+@ sec-electre-valtozatok
+P: Match each method with its characteristic output.
+~ PROMETHEE II :: a complete ranking by net flow
+~ PROMETHEE I :: a partial ranking based on the two flows
+~ ELECTRE I :: a partial relation for a choice problem, with sharp thresholds
+~ ELECTRE III :: ranking with a gradual veto for each criterion
+= The constructions differ; their formulas must not be mixed.
+
+E: Why is it a problem if someone builds the veto threshold of ELECTRE III into the discordance formula of ELECTRE I?
++ because the veto of ELECTRE III is set criterion by criterion in raw units and weakens gradually, while the discordance of ELECTRE I is a single maximum on the common value scale with a sharp threshold
+- because ELECTRE III uses no thresholds
+- because ELECTRE I does not know weights
+- it is not a problem; the two constructions are identical
+= Mixing them gives a procedure to which the properties of neither original method apply.
+
+@ sec-outranking
+E: What does the 1995 case of the Brent Spar buoy show about multi-criteria evaluation?
++ that stakeholders did not regard one disadvantage as compensable by any advantage; in such a case a method that knows the veto is needed
+- that deep-sea disposal was bad in every respect
+- that the weighted sum always gives the correct result
+- that the environmental aspect must always be given the largest weight
+= A weighted sum lets everything compensate for everything; outranking methods know the veto and incomparability.

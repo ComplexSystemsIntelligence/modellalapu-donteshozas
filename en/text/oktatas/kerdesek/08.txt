@@ -1,0 +1,128 @@
+# 8. Value functions, weights and additive evaluation
+
+@ sec-ertekfuggveny
+E: What does a value function do?
++ it maps raw performance onto a common, meaningful (0–100) scale between fixed anchors
+- it determines the importance of the criteria
+- it selects the best of the candidates
+- it fills in missing data
+= 0 stands for the fixed lower (worst) anchor and 100 for the upper (best) one.
+
+S: A cost criterion with a linear value function, anchors L = HUF 8 million and U = HUF 18 million. What is the value of a candidate costing HUF 11 million?
+> 70 ± 0.5 points
+= v(x) = 100 · (U − x)/(U − L) = 100 · (18 − 11)/10 = 70.
+
+S: A benefit criterion (range) with a linear value function, anchors 200 and 600 km. What is the value of a candidate with 450 km?
+> 62.5 ± 0.5 points
+= v(x) = 100 · (x − L)/(U − L) = 100 · (450 − 200)/400 = 62.5.
+
+E: Why do we fix the anchors before the decision, independently of the candidates?
++ so that adding a new candidate does not rewrite the others’ scores and the meaning of the scale stays stable
+- so that the best candidate always gets 100 points
+- so that the weights sum to one
+- because the law requires it
+= If the anchors were the candidates’ minimum and maximum, every new candidate would change the scale and with it the trade-offs.
+
+I-: A linear value function is always correct, because every unit of improvement in the range is worth the same.
+= The linear form is an assumption; a shape with diminishing marginal value (for example, range above 250 km is worth less) or a target-value shape often fits better.
+
+E: What is the bisection procedure for?
++ for determining the shape of the value function: we ask which value lies “halfway” in value between the two anchors
+- for normalising the weights
+- for filtering out dominated candidates
+- for estimating missing data
+= If the midpoint in value between 200 and 600 km is not 400 km, the value function is not linear.
+
+@ sec-swing
+E: What does a swing weight express?
++ how much it is worth to the decision maker for the criterion to jump from its worst anchor to its best, compared with the other jumps
+- how important the criterion is in general
+- the reliability of the criterion’s data
+- the criterion’s unit of measurement
+= The question “how important is cost compared with comfort?” is meaningless unless the range is given.
+
+E: Why can a weight not be given independently of the range of the criterion?
++ because for a narrower range the same weight means a stronger trade-off: the weight measures the value of traversing the whole range
+- because weights have to be whole numbers
+- because the range affects the sum of the weights
+- because the range matters only for cost criteria
+= If we narrowed the anchors of C1 from 8–18 to HUF 10–14 million but kept the weight, one million forints would be worth 8.75 final points instead of 3.5.
+
+S: The weight of cost is 0.35 and its anchors are HUF 8 and 18 million (linear). How many final points is one million forints worth?
+> 3.5 ± 0.05 points
+= The full jump (HUF 10 million) is 100 value points, weighted 0.35 · 100 = 35 final points; one million forints is therefore 3.5 final points.
+
+E: How does the swing procedure begin?
++ with an imagined alternative that stands at the worst anchor on every criterion; we then ask which criterion we would raise to its best anchor first
+- with a vote on the order of importance of the criteria
+- with an equal division of the weights
+- with choosing the best candidate
+= The most valuable jump receives 100 points, the other jumps are measured against it, and the points are then normalised to sum to one.
+
+@ sec-sulyozott-osszeg
+S: The values of candidate B in CASE02 are 60, 55, 87.5, 75, 80, 75, and the weights are 0.35, 0.15, 0.15, 0.15, 0.10, 0.10. What is its additive value?
+> 69.125 ± 0.05 points
+= 21 + 8.25 + 13.125 + 11.25 + 8 + 7.5 = 69.125.
+
+E: What is the base ranking of CASE02 under the additive model?
++ D > A > B > C
+- A > D > B > C
+- D > B > A > C
+- C > B > A > D
+= D 73.375, A 71.75, B 69.125, C 61.75 points; candidate E dropped out at screening.
+
+T: What conditions does additive evaluation rest on?
++ mutual preferential independence
++ full compensation: any disadvantage can be offset by a large enough advantage
+- identical units for the criteria
+- statistical independence of the criteria
+= Requirements that cannot be compensated for therefore have to be handled as must constraints.
+
+@ sec-erzekenyseg-additiv
+E: What does proportional renormalisation mean in one-parameter sensitivity analysis?
++ if we set the k-th weight to t, the ratios among the other weights are preserved and their sum becomes 1 − t
+- every weight is multiplied by t
+- the other weights are distributed equally
+- the k-th weight is set to zero
+= w_j(t) = w_j⁰ · (1 − t)/(1 − w_k⁰); each candidate’s value is thus a linear function of t.
+
+S: Above what cost weight does A overtake candidate D (rounded to three decimal places)?
+> 0.441 ± 0.002
+= The difference is 10t − 7.8846 (1 − t), which is zero at t* = 7.8846 / 17.8846 ≈ 0.4409.
+
+E: Why do we not read D’s lead of 1.625 points over A as strong superiority?
++ because it is smaller than what a reasonable uncertainty in a single input can cause (for example, an error of HUF 0.5 million in D’s cost means 1.75 points)
+- because scores are always whole numbers
+- because A is better on cost
+- because the weights do not sum to exactly 1
+= D’s first place can be lost through small changes of weight in several directions; the recommendation has to say so.
+
+S: With the base weights, 100 km of extra range is 25 value points on the C3 scale (weight 0.15), and one million forints is worth 3.5 final points. How many million forints are 100 km worth? (two decimal places)
+> 1.07 ± 0.02 million HUF
+= 0.15 · 25 = 3.75 final points; 3.75 / 3.5 ≈ HUF 1.07 million.
+
+@ sec-javaslat-additiv
+E: What is the proper output of additive evaluation?
++ a conditional recommendation: what we recommend, under which preferences, and what would change it
+- a single score that settles the question
+- a list of weights without justification
+- the winning candidate, with no mention of the others
+= The documentation records the anchors, the value functions, the swing procedure, the resulting trade-offs and the thresholds at which the ranking changes.
+
+I-: If you do not like the final result, the weights should be adjusted afterwards until the desired candidate wins, since weights are subjective anyway.
+= That turns the model from an argument into stage scenery; the weights have to be set, tied to the anchors, before the candidates are known.
+
+E: A colleague says that the different rankings from TOPSIS and the additive model prove that one of the calculations is wrong. What is the right answer?
++ not necessarily: the two methods rest on different assumptions, and even identical weight figures do not mean the same thing in them
+- yes, one of them is certainly wrong
+- TOPSIS is always more accurate
+- the additive model is always more accurate
+= Both calculations have to be checked and, if they are correct, one has to examine which set of assumptions suits the situation.
+
+@ sec-ertekfuggvenyek
+E: What was the essence of the success of the Oakland Athletics in 2002, with a third of the Yankees’ payroll?
++ recognising what actually contributes to winning and what the player market underprices (for example how often a player gets on base)
+- signing the most expensive star players
+- more training and stricter discipline
+- increasing the number of games
+= Every evaluation rests on two questions: how good is a performance, and how much is it worth relative to the other aspects?

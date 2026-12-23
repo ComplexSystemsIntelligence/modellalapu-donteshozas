@@ -1,0 +1,83 @@
+# The cases and data of the book {#sec-esetek}
+
+Seven running cases connect the book. All data are **synthetic**: they were created for teaching, to demonstrate the methods, and do not describe real products, organisations or prices. Every number is produced by a Python script in the `_shared/esetek` folder of the repository; the JSON output of the scripts is the common test basis for the apps, the workbooks and the notebooks. This appendix summarises the cases, their main data and the scripts that belong to them.
+
+| Case | Short description | Main chapters | Script |
+|:--|:--|:--|:--|
+| CASE01 | Laptops for a consulting team | [-@sec-modellek], [-@sec-kriteriumok], [-@sec-topsis] | `case01_laptop.py` |
+| CASE02 | Corporate mobility solution (main numerical case) | [-@sec-problema], [-@sec-kriteriumok]–[-@sec-csoport], [-@sec-dontesi-fak]–[-@sec-mely-bizonytalansag], [-@sec-allapotvaltasok], [-@sec-mi], [-@sec-integralt-muhely] | `case02_mcda.py`, `case02_mc.py`, `case02_forgatokonyv.py`, `case02_markov.py` |
+| CASE03 | Project portfolio and competition for grants | [-@sec-portfolio], [-@sec-strategiai], [-@sec-csapat] | `case03_portfolio.py`, `case03_jatek.py`, `case03_csoport.py` |
+| CASE04 | Customer service capacity and forecasting | [-@sec-adatok-oksag], [-@sec-idobeli-kovetkezmenyek], [-@sec-tanulas] | `case04_szolgaltatas.py`, `case07_tanulas.py` |
+| CASE05 | A young project manager's week | [-@sec-prioritasok], [-@sec-itelet], [-@sec-csapat] | (table in the chapter) |
+| CASE06 | The industrial park's shared reservoir and information network | [-@sec-halozatok], [-@sec-egyuttmukodes] | `case06_tartaly.py` |
+| CASE07 | Launching a new professional training service | [-@sec-alternativak], [-@sec-informacio], [-@sec-tanulas] | `case07_tanulas.py` |
+
+: The cases in the book. {#tbl-esetek}
+
+## CASE01 – Laptops for a consulting team {#sec-case01}
+
+The IT manager of a consulting firm is choosing between five laptops for colleagues who work in the field. There are three questions to answer: which is the cheapest, which lasts through a full day with a client, and which involves the lowest spending over four years (Section [-@sec-tobb-nezopont]).
+
+| Laptop | Price [thousand HUF] | Weight [kg] | Battery life [hours] | Performance [0–100] | Warranty service [years] | Display [inches] |
+|:--|--:|--:|--:|--:|--:|--:|
+| L1 | 290 | 1.2 | 14 | 62 | 3 | 13.6 |
+| L2 | 220 | 1.8 | 8 | 70 | 2 | 15.6 |
+| L3 | 410 | 1.4 | 18 | 88 | 3 | 14.0 |
+| L4 | 340 | 2.3 | 6 | 95 | 2 | 16.0 |
+| L5 | 260 | 1.5 | 11 | 74 | 3 | 14.0 |
+
+The assumptions of the four-year cost model: if battery life is shorter than 10 hours, a spare battery and a second charger (HUF 40,000); for each service year missing from the four, an extended warranty at HUF 30,000 a year; and if performance is below 70 points, a 50% chance of an early replacement costing HUF 250,000.
+
+## CASE02 – Corporate mobility solution {#sec-case02}
+
+A service organisation has to choose the vehicle its service technicians will use for five years. Annual mileage is about 25,000 km, the usual daily distance is 120–200 km, and once a week 240 km have to be covered with no opportunity to charge; the required range is therefore at least 250 km (Section [-@sec-celok-tisztazasa]).
+
+| Criterion | Symbol | Direction | Unit | Anchors | Base weight |
+|:--|:-:|:--|:--|:-:|:-:|
+| Five-year total cost of ownership | C1 | less is better | million HUF | 8 / 18 | 0.35 |
+| Life-cycle emissions | C2 | less is better | g CO₂e/km | 0 / 200 | 0.15 |
+| Range | C3 | more is better | km | 200 / 600 | 0.15 |
+| Annual downtime | C4 | less is better | days/year | 0 / 20 | 0.15 |
+| Service points available | C5 | more is better | number | 0 / 10 | 0.10 |
+| Comfort score | C6 | more is better | 0–100 | 0 / 100 | 0.10 |
+
+| Alternative | C1 | C2 | C3 | C4 | C5 | C6 | Screening |
+|:--|--:|--:|--:|--:|--:|--:|:--|
+| A – hybrid, purchased | 10 | 150 | 600 | 6 | 8 | 65 | passes |
+| B – plug-in hybrid, long-term lease | 12 | 90 | 550 | 5 | 8 | 75 | passes |
+| C – electric, long-term lease with green electricity | 14 | 30 | 400 | 4 | 7 | 85 | passes |
+| D – electric with a large battery, purchased | 11 | 70 | 450 | 3 | 9 | 80 | passes |
+| E – shared electric city car + weekly rental car | 9 | 10 | 180 | 4 | 7 | 70 | fails |
+
+: Raw data of CASE02. {#tbl-case02}
+
+**Main reference values.** Additive value: A 71.75, B 69.125, C 61.75, D 73.375 (D > A > B > C); the threshold of the cost weight is 0.44086. TOPSIS closeness: A 0.3828, B 0.4895, C 0.5924, D 0.6913. PROMETHEE II net flow: A 0.1243, B 0.0132, C −0.2868, D 0.1493. ELECTRE I kernel ($c \ge 0.65$, $d \le 0.40$): {A, D}. Rank acceptability with weights varying by ±30%: D first 83.2%, A first 16.8%. Monte Carlo: D is first in the additive model in 74.8% of cases (correlated costs). Scenarios: A by both maximin and minimax regret; D wins in three of the five scenarios. The transition matrices of the Markov model are given in Section [-@sec-atmeneti-matrix].
+
+## CASE03 – Project portfolio and competition for grants {#sec-case03}
+
+A portfolio that can be financed has to be selected from eight development projects; the budget is 12 units and the working-hour limit 15 units. P4 can only be chosen together with P2, and P1 and P7 exclude each other (Section [-@sec-portfolio-modell]).
+
+| Project | P1 | P2 | P3 | P4 | P5 | P6 | P7 | P8 |
+|:--|--:|--:|--:|--:|--:|--:|--:|--:|
+| Cost | 3 | 4 | 2 | 5 | 1 | 3 | 4 | 2 |
+| Working hours | 5 | 4 | 3 | 6 | 2 | 3 | 5 | 2 |
+| Outcome value | 8 | 10 | 6 | 14 | 3 | 7 | 11 | 5 |
+| Sustainability contribution | 4 | 5 | 2 | 8 | 1 | 6 | 7 | 3 |
+
+**Main reference values.** Of the 256 subsets, 92 are feasible; the package with the highest outcome value is P2+P3+P4+P5 (outcome 33, sustainability 16); the Pareto front of the two objectives consists of the points (33, 16) and (32, 19). In the competition for grants (Section [-@sec-jatek-elemei]) the funds available are HUF 10 million and HUF 6 million, and the extra cost of a clash is HUF 1 million; in the mixed equilibrium $q^{*} = 0.8$. The data of the project selection group are given in Section [-@sec-kozos-dontes].
+
+## CASE04 – Customer service capacity {#sec-case04}
+
+Two years of daily enquiry data from a customer service centre, with a strong weekly pattern (multipliers: Monday 1.25, Tuesday 1.10, Wednesday 1.05, Thursday 1.00, Friday 0.85, Saturday 0.35, closed on Sunday) and annual growth of about 10%. The first 469 opening days are the training data and the last 157 the test data. The full series is in the file `case04_napi_igeny.csv`. Test error (MAE): mean model 124.0, seasonal naive 27.3, regression 23.5 (Section [-@sec-hibamertek]). The parameters of the backlog model are 500 incoming cases a week, a capacity of 480 and an initial backlog of 300 cases (Section [-@sec-keszlet-aram]). In the joint forecasting example the actual value is 520 and the estimates are 480, 545 and 560 (Section [-@sec-diverzitas]).
+
+## CASE05 – A young project manager's week {#sec-case05}
+
+A week in the life of a young project manager: twelve activities requiring 38 hours, against 23 free hours; the two important quadrants together require 29 hours (Section [-@sec-eisenhower]). The full list of activities is in the case description in Chapter [-@sec-prioritasok]. The case also serves to carry over the models of self-knowledge in Section [-@sec-onismeret] and the feedback models in Section [-@sec-visszajelzes-csapat].
+
+## CASE06 – The industrial park's shared reservoir and information network {#sec-case06}
+
+The five plants of an industrial park use a shared reservoir of 120,000 m³, with an initial stock of 80,000 m³. The weekly inflow is 16,000 m³, and 5,000 m³ in weeks 9–18. Each plant has a basic need of 2,000 m³ a week (3 points per thousand m³) and can use at most 2,000 m³ extra (1 point); replacing a shortfall in the basic need from the public utility costs 4 points per thousand m³ (Section [-@sec-kozos-eroforras]). Main reference values: open access 650 points and a shortfall of 40,000 m³; state-dependent quota (below 70,000 m³) 840 points, with no shortfall; constant limit 780 points, with an overflow of 8,000 m³. The information network of the park's actors appears in Chapter [-@sec-halozatok], and the system dynamics reading of the reservoir level in Chapter [-@sec-idobeli-kovetkezmenyek].
+
+## CASE07 – Launching a new professional training service {#sec-case07}
+
+A training and consulting company is planning a new professional training service. The four attributes of the morphological box give 192 combinations, of which 130 remain after four exclusion rules (Section [-@sec-morfologia]). The launch decision: the prior probability of a successful market is 0.4, and the result of the launch is HUF +60 million in the case of success and HUF −30 million in the case of failure; the sensitivity and the specificity of the survey are both 0.8. Main reference values: EV = 6, EVPI = 18, EVSI = 9.6 (Section [-@sec-informacio]). The replicator model of the launch strategies is in Section [-@sec-replikator].

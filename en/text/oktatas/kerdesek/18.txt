@@ -1,0 +1,149 @@
+# 18. System dynamics: stocks, feedback, stability and chaos
+
+@ sec-keszlet-aram
+E: How can a stock and a flow be told apart by their units of measurement?
++ a stock is a quantity that can be measured at a given moment (for example cases), a flow is a rate per unit of time (for example cases per week)
+- a stock is always measured in money, a flow in items
+- the two have the same unit
+- a flow is always negative, a stock positive
+= Forrester (1961), Sterman (2000).
+
+S: The backlog is 300 cases, 500 cases arrive each week and the capacity is 480 cases a week. What is the backlog after two weeks?
+> 340 ± 0 cases
+= B(t+1) = B(t) + arrivals − completions: 300 + 20 + 20 = 340.
+
+E: Why does a one-off extra week reduce the backlog in CASE04 only temporarily?
++ because afterwards arrivals (500) still exceed completions (480), so the backlog again grows by 20 cases a week
+- because more cases arrive in the extra week
+- because staff work more slowly after the extra week
+- because the effect of the extra week is delayed
+= By the twentieth week it rises to 550, more than before the intervention; a lasting effect can be expected only from changing the relationship between inflow and outflow.
+
+@ sec-lenges
+E: According to the cobweb theorem, what causes the swings of the hog cycle over several years?
++ farmers react to today's price, but the effect of their decision (pigs ready for slaughter) reaches the market only months later
+- the capricious fluctuation of demand
+- the farmers' bad decisions
+- state intervention
+= Ezekiel (1938); nobody decided badly, the delay causes the oscillation.
+
+E: In the beer game customer demand rises once, slightly, and then stays constant. What happens at the end of the chain, at the brewery?
++ orders and inventories there fluctuate in the largest waves
+- orders adjust to the new level immediately
+- the brewery notices nothing of the change
+- the waves die out by the end of the chain
+= Sterman (1989); afterwards the players suspect demand, yet it was constant.
+
+T: What can you do to damp the oscillation in a supply chain with delayed feedback?
++ look at the whole chain, not just the data of your own warehouse
++ take into account the quantity already ordered but not yet delivered
++ react more patiently, in smaller steps
+- reorder the whole shortfall at once every week
+= In a system with delays, fast and strong intervention amplifies the oscillation.
+
+@ sec-ragadozo-zsakmany
+E: How did Volterra's model explain that the share of predatory fish in the Adriatic catch rose during the war years?
++ in the equilibrium of the model, suspending fishing raises the average proportion of predators and lowers that of prey
+- more prey fish died because of the war
+- predators reproduced faster during the war
+- the data of the fish market were wrong
+= Volterra (1926), an observation by D'Ancona; the average of the predator is (a − h)/b, that of the prey (d + h)/c, where h is the fishing pressure.
+
+I+: The predator–prey model produces a cycle even without an external cause, with the predator following the prey after a lag.
+= Two stocks that feed and consume each other create cycles by themselves; the roughly ten-year cycle of lynx pelts is such a case.
+
+@ sec-torlodas
+S: In a service system W = 1/(μ − λ). By what factor does the average time in the system grow if utilisation rises from 80% to 90%?
+> 2 ± 0
+= W is proportional to 1/(1 − ρ): 1/0.1 : 1/0.2 = 2; at 95% it is already four times as long.
+
+@ sec-novekedes-tipusai
+S: With compound growth of 10% per period, after how many periods does the stock double? (to one decimal place)
+> 7.3 ± 0.1 periods
+= ln 2 / ln 1.1 ≈ 7.3; in thirty periods it grows seventeenfold.
+
+I+: Exponential growth is a sign of positive feedback, but in reality some resource limits it sooner or later.
+= At first it seems slow, then it accelerates more and more; the limit causes saturation.
+
+@ sec-kesleltetes
+E: How can a delay cause oscillation in a system with negative feedback?
++ if the decision is made on the basis of the current state but takes effect only later, the decision maker easily overreacts and the system swings around the target level
+- a delay always stabilises
+- a delay matters only with positive feedback
+- a delay removes the feedback
+= Forrester's models of industrial dynamics showed this in supply chains.
+
+E: What happens to waiting in a simple queueing system if utilisation rises from 80% to 90%?
++ it doubles, because W = 1/(μ − λ) rises ever more steeply with utilisation
+- it grows by 10%
+- it does not change
+- it is halved
+= At 95% it is four times as long; a little extra capacity improves a nearly fully utilised system out of all proportion.
+
+@ sec-allapotter
+E: What does a state-space model describe?
++ the change of the state vector over time as a function of the inputs, by a difference or differential equation
+- only the equilibrium of the system
+- the output of the system without the state
+- the probability distribution of the inputs
+= x(t+1) = f(x(t), u(t)) in discrete time, ẋ = F(x, u) in continuous time; the output is y = g(x).
+
+@ sec-egyensuly
+E: When is the equilibrium of a discrete-time linear system asymptotically stable?
++ when the absolute value of every eigenvalue of the matrix is less than 1
+- when the real parts of the eigenvalues are positive
+- when the determinant of the matrix is 1
+- when an equilibrium exists
+= In continuous time the condition is that the real part of every eigenvalue is negative. Complex eigenvalues indicate oscillation.
+
+S: The eigenvalues of the backlog model are λ = 0.75 ± 0.43i. What is their absolute value? (to two decimal places)
+> 0.87 ± 0.01
+= √(0.75² + 0.43²) ≈ 0.86–0.87 < 1: it returns to the target level with a damped oscillation. At τ = 0.8 weeks |λ| = 1.06: a growing oscillation.
+
+E: Why would a manager who adjusts continuously stabilise the backlog for any τ, while one working in a weekly rhythm would not?
++ because the matrix of the continuous system has a negative trace and a positive determinant, so the real parts of the eigenvalues are always negative; the instability arises where the rule meets the weekly decision rhythm
+- because the continuous manager works faster
+- because the weekly manager uses a bad rule
+- because there is no backlog in the continuous system
+= The decision rhythm is itself part of the system.
+
+@ sec-ljapunov
+E: What is the idea behind a Lyapunov function?
++ an energy-like function that is smallest at the equilibrium and always decreases as the system moves; its existence proves convergence without calculating the path
+- the sum of the eigenvalues of the system
+- the exact formula of the path
+- the probability of the initial conditions
+= If every step reduces a bounded quantity by at least a fixed minimum, the process stops after finitely many steps.
+
+I-: If we have found the equilibrium state of a model, the system is certain to get there.
+= Convergence requires stability, which depends on the rule, the delay, the decision rhythm and the parameters.
+
+@ sec-logisztikus
+E: What is the first lesson of the Solow model for decision makers?
++ raising the savings rate raises only the level of output, not the long-run growth rate
+- increasing savings always increases consumption
+- the marginal product of capital is increasing
+- the source of lasting growth is capital accumulation
+= Doubling savings raises output only √2 ≈ 1.41 times, while consumption falls; the source of lasting growth is innovation.
+
+@ sec-bifurkacio
+E: For which values of R is the equilibrium x* = 1 − 1/R of the logistic map stable?
++ 1 < R < 3
+- R > 3
+- 0 < R < 1
+- every R
+= f′(x*) = 2 − R, and the condition of stability is |f′(x*)| < 1. At R = 3 a two-step cycle appears (period doubling).
+
+E: What does a positive Lyapunov exponent mean?
++ nearby paths diverge exponentially on average: the behaviour is chaotic and depends sensitively on the initial conditions
+- the system tends to an equilibrium
+- the system is periodic
+- the system contains random noise
+= At R = 3.9, λ ≈ 0.50, and the initial error grows on average by a factor of about 1.6 per step.
+
+I+: Even a simple deterministic rule containing no chance can be unpredictable in practice.
+= Robert May (1976) showed this with the logistic map, Lorenz (1963) with a model of the atmosphere.
+
+@ sec-idobeli-kovetkezmenyek
+I+: In GE's household appliance plants Forrester showed that the swings in production and staffing were caused by the company's own decision rules, not by fluctuations in demand.
+= The behaviour of a system is often caused by its own structure: stocks, flows, feedback and delays.

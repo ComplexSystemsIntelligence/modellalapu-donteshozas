@@ -1,0 +1,311 @@
+# Decision trees, probability and the value of information {#sec-dontesi-fak}
+
+![](../abrak/gen/terkep-14.svg){width=96%}
+
+::: {.kartya kartya="F14" title="5 June, four in the morning" demo="h14-dontesi-fa#K12" statusz="valós"}
+In June 1944 General Dwight D. Eisenhower, Supreme Commander of the Allied forces, had to decide on the largest seaborne landing in history. The tide, the moon and the dawn light were right on only a few days: around 5, 6 and 7 June, and then not again for two weeks. The chosen day was 5 June. Early on 4 June, however, the chief meteorologist, the Scot James Stagg, forecast a storm, and Eisenhower postponed the departure by a day [@stagg1971].
+
+On the evening of 4 June, with rain pouring and the wind howling outside, Stagg arrived with fresh news: a short break in the storm could be expected for 6 June. At dawn on 5 June, at his headquarters near Portsmouth, Eisenhower briefly went through the options. If he goes now and Stagg is right, the landing will be difficult but possible. If Stagg is wrong, the troops will reach the shore scattered, in a storm. If he postpones, they have to wait two weeks, during which the secret of the huge army may leak out, and nobody knows what the weather will be like on 19 June. Eisenhower chose to go rather than to postpone [@ross2014] (Figure [-@fig-dday]).
+
+On 6 June the weather did indeed become tolerable. And on 19 June, the next possible date, a storm of a kind not seen for decades broke over the Channel; it paralysed supplies to the beachhead for days and completely destroyed one of the artificial harbours.
+
+On the day of the decision Eisenhower also wrote a short message in case the landing failed, in which he took sole responsibility. The message stayed in his pocket [@eisenhower1944].
+
+**The point:** Under uncertainty a decision is a tree in which choices and chance events alternate. A good decision depends on what you know at the moment of deciding, how likely the various outcomes are, and how much they are worth to you, not on what happens in the end.
+
+**Question:** In which of your big decisions was there a piece of information that changed what you did, and how much would you have paid for it in advance?
+:::
+
+![Dawn, 5 June 1944: the tree of the decision. The square is the decision, the circles are the chance events. The forecast arrived before the decision, so it goes on the left of the tree; the weather and the fate of the secret are settled after the decision.](../abrak/gen/f14-dday.svg){#fig-dday width=100%}
+
+In the chapters so far we have treated the consequences of the candidates as known: we knew how much a vehicle costs and what its range is. In reality, consequences are often uncertain and depend on what happens after the decision: whether a shipment arrives on time, whether a pilot succeeds, whether the price of energy rises. Part Four of the book is about dealing with uncertainty. This chapter presents the basic tool, the **decision tree**: how to draw an uncertain decision, how to calculate which branch pays off better, how to take your aversion to risk into account, how to update your estimates in response to a new signal, and how much it is worth paying for a piece of information before you decide.
+
+::: {.cel}
+By the end of this chapter you will be able to
+
+- arrange an uncertain decision in a decision tree, and distinguish decision nodes from chance nodes;
+- calculate with conditional probabilities and expected value, and account for costs correctly along the paths of the tree;
+- evaluate a tree backwards, formulate a conditional decision rule and calculate a decision threshold;
+- explain risk attitude, and calculate with expected utility and the certainty equivalent;
+- update a probability using natural frequencies and a Bayes table, and avoid base rate neglect;
+- calculate the expected value of perfect (EVPI) and partial (EVSI) information, and justify when it is worth collecting more data;
+- separate the quality of a decision from its outcome.
+:::
+
+The chapter consists of four large parts. In the first you learn how to build and evaluate a decision tree on a simple shipping decision: nodes, probabilities, accounting for costs, rolling back and the decision threshold. The second part shows what to do about the fact that risk does not mean the same to everyone: utility and the certainty equivalent. The third part belongs to Bayesian updating: how a new signal should change your estimate. The fourth part connects the two and shows how much a piece of information is worth before you decide. The chapter closes with the difference between outcome and decision quality.
+
+## Building a decision tree {#sec-fa-elemei}
+
+![The three building blocks of a decision tree in a simple shipping decision. The terminal nodes show the net cost of the whole path; the expected cost of the chance node is 360, and at the decision node the branch with the lower expected cost wins.](../abrak/gen/f14-fa.svg){#fig-dontesi-fa width=100%}
+
+A decision tree shows decisions and uncertain events in chronological order, from left to right [@raiffa1968; @clemen2014]. It has three building blocks (Figure [-@fig-dontesi-fa]).
+
+- **Decision node** (square): here you choose; the branches are the possible alternatives.
+- **Chance node** (circle): here the environment “chooses”; the branches are the possible **events** or **states**, with their probabilities. The probabilities of the branches of a chance node add up to 1.
+- **Terminal node** (triangle): this shows the consequence of the whole path, for example the net cost or the net benefit.
+
+The order of the tree is not a matter of form. What lies to the left of a decision node you already know at the moment of deciding; what lies to the right you do not know yet. In Eisenhower's tree Stagg's forecast arrived before the decision, so it went on the left; how the weather actually turned out was settled after the decision, so it went on the right. If a piece of information arrives before the decision, the chance node is placed in front of the decision node, and this changes the value of the tree. The fourth part of the chapter makes use of exactly this.
+
+::: {.eset title="Shipping to the trade fair"}
+A machine manufacturer is taking its new demonstration machine to an international trade fair. Road transport costs HUF 200,000, but experience shows a probability of 0.4 that, because of border crossings and traffic jams, the machine will not get there in time for the opening; in that case a replacement has to be sent by air courier at the last moment for another HUF 400,000. Air transport costs HUF 400,000 from the outset and is certain to arrive on time. The figures are illustrative.
+:::
+
+### Probability, conditional probability and expected value {#sec-valoszinuseg}
+
+The probabilities in a decision tree can come from two kinds of source. They may be based on **frequency**: 40% of shipments were late when they were sent along this route at the time of the fair. And they may be **subjective**: an experienced expert puts the success of a pilot at 60%, or a meteorologist says that a break in the storm is “very likely”. In decision theory subjective probability is a fully legitimate concept, provided that it is consistent and that we record explicitly whose estimate it is and what it is based on [@raiffa1968]. Probabilities obey the rules summarised in Appendix [-@sec-matematika].
+
+The **conditional probability** $P(B \mid A)$ is the probability that $B$ occurs if we know that $A$ has occurred. The probabilities at a chance node of a decision tree are always conditional on the events of the path leading to it: the probability that full implementation succeeds after a pilot depends on how the pilot went.
+
+::: {.fogalom title="Expected value"}
+The **expected value** of a chance node is the average of the outcomes weighted by their probabilities: $E[X] = \sum_k p_k\,x_k$. The expected value is a long-run average: if you made the same decision many times, independently, the average of the outcomes would tend towards it.
+:::
+
+### Costs and signs along the paths of the tree {#sec-elojelek}
+
+Most mistakes in decision trees are made not in the probabilities but in accounting for the consequences. Two rules help.
+
+**A uniform sign and objective.** Decide whether you are minimising cost or maximising benefit, and stick to it. If the terminal nodes show net cost, you choose the minimum at a decision node; if they show net benefit, the maximum.
+
+**The net consequence of the whole path at the terminal node.** At the terminal node write all the costs and benefits of the entire path, once. In the shipping example road transport costs HUF 200,000; if it is late, the replacement costs a further 400,000. At the terminal node for lateness the net cost is therefore $200 + 400 = 600$ (thousand HUF), not 400 and not 200. If you deducted the 200 on the branch and also included it at the terminal node, you would count it twice.
+
+## What can you do with a finished tree? {#sec-visszagongyolites}
+
+::: {.kartya kartya="K12" title="Do we have to think backwards?" demo="h14-dontesi-fa#K12"}
+A decision tree shows events from left to right: first the mode of transport, then the journey. Yet evaluation proceeds from right to left, from the terminal nodes to the decision.
+
+**The point:** The value of a decision comes from the expected consequences of later events and decisions; the tree therefore has to be evaluated backwards from the terminal nodes.
+
+**Question:** What is the expected cost of road transport if the probability of lateness is 0.4?
+:::
+
+You can do four things with a tree once it has been drawn. You can **evaluate** it: you calculate which branch pays off better. You can read a **decision rule** from it: you learn under which conditions each branch is the better one. You can examine its **sensitivity**: you see how uncertain an estimate can be before the decision is reversed. And you can **discuss** it with others: the tree is a common language that makes visible who thinks what about the probabilities and the consequences.
+
+### Rolling back {#sec-rollback}
+
+You evaluate a decision tree by **rolling it back**: you proceed backwards from the terminal nodes. At a chance node you calculate the expected value; at a decision node you choose the best branch according to the objective and prune the others [@raiffa1968].
+
+In the shipping example (Figure [-@fig-dontesi-fa]) the expected cost of the chance node is $0.6\cdot200 + 0.4\cdot600 = 360$ thousand HUF. At the decision node, of road (360) and air transport (400), road has the lower expected cost. A risk-neutral decision maker should therefore choose road transport.
+
+With a multi-stage tree you proceed in the same way: at every decision node you choose the best branch available there, and its value goes into the node one level up. What you get at the end is not a single decision but a complete **strategy**: what you do now, and what you do later depending on what happens in the meantime.
+
+### Conditional decision rule and threshold {#sec-dontesi-kuszob}
+
+![Expected cost of road transport as a function of the probability of lateness. The decision threshold is $p^{*} = 0.5$; below this, road transport is preferable.](../abrak/gen/f14-kuszob.svg){#fig-fa-kuszob width=82%}
+
+The most valuable result of a decision tree is not a single number but a **conditional decision rule**. The expected cost of road transport is $200 + 400p$, where $p$ is the probability of lateness; this is less than 400 if $p < 0.5$ (Figure [-@fig-fa-kuszob]). So the rule is: *if the probability of lateness is below 0.5, ship by road, otherwise by air*.
+
+The rule also shows what is worth estimating precisely. You do not need to know whether the probability of lateness is exactly 0.4 or 0.42, only whether it is below 0.5. If one member of the team puts it at 0.3 and another at 0.45, there is no need to settle the argument: both estimates lead to the same decision. But if someone says 0.6, it is worth sitting down and discussing what they base it on. In this way the tree also steers the conversation towards what matters.
+
+### Who considers what important? {#sec-ki-mit-ertekel}
+
+The terminal nodes of a decision tree do not always show money, and not everyone values the same outcome in the same way. In the shipping example, lateness means an extra cost of HUF 400,000 to the finance manager. To the sales manager, however, a machine that misses the opening is a missed first impression on the most important customers, and the price of that may be much higher. If the sales manager fills in the values of the terminal nodes, air transport may easily win.
+
+In such cases the structure of the tree is shared, and only the values of the terminal nodes differ. It is worth calculating the tree with both valuations and checking whether the decision is reversed. If not, the argument is unnecessary. If so, the real question is not the probability but how much a good first impression is worth to the organisation, and that question should be asked openly, not by quietly adjusting the probabilities.
+
+### Scenarios on the tree {#sec-fa-forgatokonyv}
+
+You can also read the branches of the tree as **scenarios**. Every path from the root to a terminal node is a story: “we send it by road, it is held up at the border, the replacement machine comes by air, but it still gets there in time for the opening”. If you tell the tree to your team in this way, it turns out which story nobody has thought through, for example that the replacement may also be late. Then a new branch goes on the tree. Scenarios are discussed in more detail in Chapter [-@sec-mely-bizonytalansag]; there we examine situations in which the probabilities can no longer be estimated reliably.
+
+::: {.demo app="h14-dontesi-fa" nezet="K12" magassag="1000" title="Try it: rolling back a decision tree"}
+First guess which mode of transport you would choose with a 0.4 probability of lateness. Then change the probability, the costs and the risk attitude. The app rolls back the tree, displays the expected cost, the certainty equivalent and the decision threshold, and warns you if the probabilities of a chance node do not add up to 1.
+:::
+
+## Risk attitude and expected utility {#sec-hasznossag}
+
+![Risk-neutral, risk-averse and risk-seeking attitudes to costs. For a risk-averse decision maker a high cost means a disproportionately large loss; the certainty equivalent of road transport is HUF 425,000, more than the HUF 400,000 of air transport.](../abrak/gen/f14-hasznossag.svg){#fig-hasznossag width=86%}
+
+In 1738 the Swiss mathematician Daniel Bernoulli described a strange game that later came to be called the St Petersburg paradox [@bernoulli1954]. A coin is tossed until it comes up heads. If the first toss is heads you receive 2 ducats, if the second 4, if the third 8, and so on, the prize doubling every time. How much would you pay to play? The expected prize is infinite: $\tfrac12\cdot2 + \tfrac14\cdot4 + \tfrac18\cdot8 + \dots = 1 + 1 + 1 + \dots$ And yet nobody would pay more than a few ducats. Bernoulli's explanation was that the *value* of money does not grow in proportion to its amount: the first thousand ducats are worth much more than the thousand that come after a million. From this idea the concept of utility was born.
+
+Deciding by expected value is justified if the decision maker is **risk-neutral**: an uncertain outcome is worth as much to them as its expected value. Many people, however, are not like this. Instead of an option with an expected cost of HUF 360,000 but a 40% probability of costing HUF 600,000, they would rather pay 400,000 for certain, because HUF 600,000 would blow a tight trade-fair budget apart. They are **risk-averse**.
+
+Risk attitude is expressed by the **utility function**, which was given an axiomatic foundation by John von Neumann and Oskar Morgenstern [@vonneumann1944]. According to the principle of **expected utility**, the alternative to choose is the one for which the expected value of the utility of its outcomes is the highest. For a risk-averse decision maker the “harm” of costs grows faster than the cost itself (Figure [-@fig-hasznossag]). A frequently used form is the exponential utility function, whose single parameter, the **risk tolerance** $R$, expresses how much the decision maker avoids risk: the smaller $R$, the more risk-averse they are [@clemen2014].
+
+::: {.fogalom title="Certainty equivalent"}
+The **certainty equivalent** of an uncertain option is the certain amount that the decision maker values equally with the uncertain option. For a risk-averse decision maker facing costs, the certainty equivalent is higher than the expected cost; the difference is the **risk premium**.
+:::
+
+In the shipping example, with exponential utility written for costs and a risk tolerance of $R = 300$ thousand HUF, the certainty equivalent of road transport is
+
+$$
+\text{CE} = R\,\ln\!\left(0.6\,e^{200/R} + 0.4\,e^{600/R}\right) = 300\cdot\ln(4.124) \approx 425
+$$
+
+thousand HUF. This is more than the certain HUF 400,000 of air transport, so this decision maker chooses **air transport**. The risk premium is $425 - 360 = 65$ thousand HUF: this is how much they are willing to pay to avoid the uncertainty. The threshold value of the risk tolerance at which the two options are equivalent is $R^{*} \approx 493$ thousand HUF. With $R = 300$ the decision threshold also shifts: road transport is preferable only if the probability of lateness is below 0.34, not below 0.5.
+
+Eliciting the utility function is a practical matter: we show the decision maker simple lotteries (“would you rather pay X for certain, or 200 or 600 with a 50–50% chance?”) and estimate $R$ from the answers. Real decisions, however, may depart from the principle of expected utility; in Section [-@sec-keretezes] we saw that when facing losses we are often risk-seeking [@kahneman1979]. In decision support, expected utility is a *normative* model: it describes how it is worth deciding consistently if we accept its axioms.
+
+::: {.hiba title="The expected cost is not an actual bill"}
+Nobody ever pays the expected cost of HUF 360,000: the company pays either 200,000 or 600,000. The expected value is a long-run average, which makes sense for repeated decisions. In a one-off, high-stakes decision the distribution of the outcomes, and especially the worst case, deserves separate attention. Eisenhower did not calculate an expected value either: he looked at which bad outcome would still be bearable. This is why, alongside the decision tree, we also have to examine the risk attitude or the distribution of the outcomes (Chapter [-@sec-monte-carlo]).
+:::
+
+## Bayesian updating: what does a new signal mean? {#sec-prior-poszterior}
+
+![Natural frequencies for a screening test, using the example of a thousand women. Of the 98 positive results only 9 indicate actual disease; after a positive result the chance is roughly 1 in 10.](../abrak/gen/f14-orvosok.svg){#fig-orvosok width=96%}
+
+In 2007 the German psychologist Gerd Gigerenzer put the same question to 160 gynaecologists [@gigerenzer2007]. Of the women who take part in a screening test, 1% have the disease. If someone has the disease, the test is positive with a probability of 90%; if she is healthy, it gives a false positive result with a probability of 9%. A woman's result is positive. What is the probability that she really has the disease? The doctors' most frequent answer was 90%. The correct answer is roughly 10%.
+
+The fault lay not with the doctors but with the form of the numbers. Imagine a thousand women (Figure [-@fig-orvosok]). Ten of them have the disease, and the test is positive for nine of these. Of the 990 healthy women, 89 receive a false positive result. So there are 98 positive results altogether, and only 9 of them indicate actual disease. When Gigerenzer taught the doctors in a one-hour lecture how to translate probabilities into **natural frequencies** like these, 87% of the participants answered correctly.
+
+The lesson applies to business decisions too. A market survey with “80% reliability”, a credit-scoring model with “90% accuracy” or an experienced colleague's “good feeling” are all signals whose value also depends on how common the thing they signal is.
+
+### Prior and posterior probability {#sec-alaprata}
+
+The **prior probability** is what you think about an event before the signal; the **posterior probability** is what you think once you know the signal. Bayes' theorem connects the two:
+
+$$
+P(H \mid E) = \frac{P(E \mid H)\,P(H)}{P(E)},
+$$ {#eq-bayes}
+
+$$
+P(E) = P(E \mid H)\,P(H) + P(E \mid \neg H)\,P(\neg H) ,
+$$
+
+where $H$ is the hypothesis (for example “the market is a success”) and $E$ the signal (for example “the survey is positive”). $P(E \mid H)$ is the **hit probability** of the signal (its reliability if the hypothesis is true), and $P(E \mid \neg H)$ is the probability of a **false alarm**.
+
+The common mistake is **base rate neglect**, one of the best-known biases in judgements of probability [@tversky1974]. The probability after a positive signal depends on the hit probability *and* on the base rate (the prior). If what you are looking for is rare to begin with, many positive signals will be false alarms, as in the case of the screening test.
+
+::: {.eset eset="7" title="CASE07 – A survey before a new service"}
+A training and consultancy firm is considering the launch of a new corporate programme. According to the experts there is a 40% probability that the market will be a success. In a successful market the launch brings a net benefit of HUF 60 million over five years, in an unsuccessful one a loss of HUF 30 million; if the firm withdraws, the net result is 0. A market research company offers a survey for HUF 2 million. Past experience shows that in a successful market the survey gives a positive result with a probability of 80%, and in an unsuccessful one with a probability of 20%. The figures are illustrative.
+:::
+
+### Natural frequencies and the Bayes table {#sec-termeszetes-gyakorisag}
+
+::: {.kartya kartya="K13" title="What does a positive survey mean?" demo="h14-informacio#K13"}
+The survey signals positive with a probability of 80% if the market is good and 20% if it is bad. The market is good with a probability of 40%. The survey came out positive. What is the probability of success now?
+
+**The point:** The new signal calls for the earlier estimate to be updated, and for this we need the prior probability as well as the reliability of the signal.
+
+**Question:** Guess in advance: is the probability of success after a positive survey 80%, 73% or 50%?
+:::
+
+![Natural frequencies for the CASE07 survey. In 440 of a thousand similar situations the signal is positive, and in 320 of these the market is a success.](../abrak/gen/f15-gyakorisag.svg){#fig-gyakorisag width=92%}
+
+Imagine 1,000 similar situations (Figure [-@fig-gyakorisag]). In 400 of them the market is a success, and the survey is positive in 320 of these; in 600 it is not, and the survey is positive in 120 of these. There are 440 positive surveys altogether, and 320 of them belong to a successful market. The probability of success after a positive survey is therefore $320/440 = 0.727$, not 80%.
+
+The same calculation in a **Bayes table**:
+
+| State | Prior | $P(\text{positive} \mid \cdot)$ | Joint: prior × hit | Posterior |
+|:--|--:|--:|--:|--:|
+| successful market | 0.40 | 0.80 | 0.32 | $0.32/0.44 = 0.727$ |
+| unsuccessful market | 0.60 | 0.20 | 0.12 | $0.12/0.44 = 0.273$ |
+| total | 1.00 | | $P(\text{positive}) = 0.44$ | 1.00 |
+
+: Bayes table for the positive survey {#tbl-bayes}
+
+Similarly after a negative survey: $P(\text{success} \mid \text{negative}) = 0.4\cdot0.2/0.56 = 0.08/0.56 = 0.143$.
+
+::: {.hiba title="Reliability is not the probability of success after a positive signal"}
+$P(\text{positive} \mid \text{success}) = 0.8$ and $P(\text{success} \mid \text{positive})$ are two different quantities. The first is a property of the survey; the second is the probability needed for the decision, and it also depends on the base rate. In CASE07 the second is 0.727, not 0.8; if the prior were 10%, it would be only 0.31.
+:::
+
+## How much is information worth? {#sec-informacio}
+
+![The decision tree of CASE07 without information and after the survey. After the survey the decision depends on the signal: launch if it is positive, withdraw if it is negative.](../abrak/gen/f15-fak.svg){#fig-informacio-fak width=74%}
+
+For Eisenhower, Stagg's forecast was the key to the decision. How much was this information worth? As much as the decision he could make with it was better than the one he could make without it. This is the basic idea of the **value of information** [@howard1966; @raiffa1968]. Information costs money and time, and it is not always worth it. A decision tree shows how much to pay for it: we compare the expected value of the decision without information and with it (Figure [-@fig-informacio-fak]).
+
+**Without information.** The expected value of launching is $0.4\cdot60 + 0.6\cdot(-30) = 6$ million HUF, that of withdrawing 0. The risk-neutral decision is to launch, with an expected value of **6**.
+
+**With perfect information.** If a “clairvoyant” told you in advance whether the market will be a success, you would launch in a successful market (+60) and withdraw in an unsuccessful one (0). Since you do not yet know the clairvoyant's answer, the expected value is $0.4\cdot60 + 0.6\cdot0 = 24$.
+
+::: {.fogalom title="Expected value of perfect information (EVPI)"}
+$$
+\text{EVPI} = E[\text{value with perfect information}] - E[\text{value without information}] .
+$$
+The EVPI is an upper bound: it is not worth paying more than this for any information, because no information can be better than perfect.
+:::
+
+In CASE07 $\text{EVPI} = 24 - 6 = 18$ million HUF. The information gets its value from the fact that in the 60% of cases where the market is unsuccessful you can avoid the loss of HUF 30 million: $0.6\cdot30 = 18$.
+
+**With partial information (with a survey).** The survey is not perfect, so the decision has to be optimised again after the signal. After a positive signal the expected value of launching is $0.727\cdot60 + 0.273\cdot(-30) = 35.5$ million HUF, so you launch. After a negative signal it is $0.143\cdot60 + 0.857\cdot(-30) = -17.1$, so you withdraw (0). With the survey the expected value is $0.44\cdot35.5 + 0.56\cdot0 = 15.6$.
+
+::: {.fogalom title="Expected value of partial (sample) information (EVSI)"}
+$$
+\text{EVSI} = E[\text{value with the re-optimised decision}] - E[\text{value without information}] .
+$$
+In a risk-neutral model that values outcomes in money, $0 \le \text{EVSI} \le \text{EVPI}$. The fee for the signal is deducted separately: the **net value of information** is the EVSI minus the fee.
+:::
+
+In CASE07 $\text{EVSI} = 15.6 - 6 = 9.6$ million HUF, the fee for the survey is 2 million, and the net value of information is **HUF 7.6 million**. The survey is worth ordering. The decision strategy: *order the survey; if it is positive, launch the programme, if it is negative, withdraw*.
+
+::: {.hiba title="The value of information cannot be calculated with an unchanged base decision"}
+The most common calculation error is to assume the same decision after the information as before it (we always launch) and to modify only the probabilities. The value of the information would then come out as zero, because the expected value does not change. Information is worth something because it *changes the decision* for certain signals. After the signal, therefore, every branch has to be optimised again.
+:::
+
+::: {.demo app="h14-informacio" nezet="K13" magassag="1020" title="Try it: value of information"}
+First guess the probability of success after a positive survey. Then change the prior, the hit and false-alarm probabilities, and the fee for the survey. The app calculates the posterior, the decisions made without and with information, the EVPI, the EVSI and the net value, and in the perfect signal view it shows that in this case EVSI = EVPI.
+:::
+
+### When is it worth collecting more data? {#sec-mikor-adat}
+
+![The value of perfect and partial information as a function of the prior probability of a successful market. Information is worth most where the decision is most uncertain; the dashed line is the fee for the survey.](../abrak/gen/f15-evpi.svg){#fig-evpi width=88%}
+
+The value of information is not constant; it depends on the prior, on the consequences and on the quality of the signal (Figure [-@fig-evpi]). Three general lessons follow.
+
+**Information is worth most when the decision is most uncertain.** In CASE07 the EVPI is highest at the prior $p = 1/3$ (HUF 20 million): this is where the expected values of launching and withdrawing are equal. If success is almost certain or almost impossible, the information would hardly change the decision, so it is worth hardly anything.
+
+**If the information would not change the decision, it is worth nothing.** The EVSI of the survey is zero for $p < 0.11$ and $p > 0.67$: with such a prior the decision would be the same whatever the result of the survey. So the first question to ask before a survey is not how accurate it is, but *whether its result would change what you are going to do*.
+
+**A weak signal is worth less.** If the hit probability of the survey decreases, the EVSI decreases, and at some point it falls below the fee. For a perfect signal (100% hits, 0% false alarms) the EVSI equals the EVPI.
+
+::: {.kitekintes title="Transfer example: a special offer and a changing prior"}
+A buyer is deciding on a car fleet offer whose favourable price is valid for only a week. An expert could assess the reliability of the brand's service network in two days. It is worth recalculating the decision tree for every possible prior, because the buyer is not sure of their own prior estimate either. If the value of the information exceeds the expert's fee plus the expected cost of the two-day delay over the whole range of plausible priors, the assessment is worth carrying out; if it does so only in a narrow range, the decision is probably right even without the information.
+:::
+
+## Outcome and decision quality {#sec-kimenetel-ujra}
+
+Suppose that the company chooses road transport and the machine is late. Was it a bad decision? Not necessarily. If the probability of lateness really was 0.4, the decision was good for a risk-neutral decision maker, and the outcome was unlucky. The distinction introduced in Section [-@sec-dontesi-naplo] gains a precise meaning here: the quality of a decision is determined by whether we chose the best alternative given the probabilities, consequences and preferences known at the moment of deciding [@howard1988].
+
+The message that Eisenhower wrote in case of failure is the finest example of this idea. He did not write that the forecast had been bad, or that the soldiers had not done their duty. He wrote that he had based the decision on the best information available, and that if there was any fault, it was his alone. People who think like this can also learn after the outcome: they can tell a bad estimate from bad luck.
+
+It is the decision tree and the decision journal together that make this **learning** possible. If lateness occurs more often than with a probability of 0.4, the probability estimate was wrong, and that is what has to be corrected. If the probability was right but the outcome of HUF 600,000 proved unacceptable, the risk attitude has to be reconsidered. From a single outcome, however, neither conclusion can be drawn; that takes the experience of several similar decisions.
+
+::: {.kitekintes title="Transfer example: implementation after a pilot (CASE07)"}
+The training firm can also decide on the new corporate programme in two steps: it first runs a small pilot, then decides on the full launch once it knows the result of the pilot. The decision tree contains two decision nodes and two chance nodes: pilot or immediate launch; success of the pilot; full launch or withdrawal; favourable or unfavourable market development. Rolling back gives a conditional strategy: “let us run a pilot, and if it succeeds, launch fully; if not, withdraw”. You can calculate the value of the pilot in the same way as that of the survey: with the EVSI, deducting the cost of the pilot and the delay.
+:::
+
+::: {.osszefoglalo}
+- A decision tree shows decisions and uncertain events in chronological order; what lies to the left of the decision you already know when deciding.
+- The probabilities of the branches of a chance node add up to 1; the terminal nodes show the net consequence of the whole path, and costs have to be accounted for once, with a uniform sign.
+- Rolling back proceeds backwards from the terminal nodes: expected value at a chance node, the best branch at a decision node. The result is a conditional strategy and a decision threshold.
+- The tree is also a tool for conversation: it shows what is important to whom, and which estimate would change the decision.
+- Risk attitude is expressed by the utility function; for a risk-averse decision maker the certainty equivalent is higher than the expected cost, and the decision may be reversed.
+- Bayes' theorem updates the prior to the posterior using the hit and false-alarm probabilities of the signal; natural frequencies help to avoid base rate neglect.
+- The EVPI is the upper bound on the price of any information; the EVSI is the value calculated with re-optimisation after the signal. Information is worth most when the decision is most uncertain, and it is worth nothing if it would not change the decision.
+- The quality of a decision has to be separated from its outcome.
+:::
+
+::: {.onell}
+1. What is the difference between a decision node and a chance node, and why does the order of the nodes matter?
+2. A chance node has three branches with probabilities 0.5, 0.3 and 0.25. What is the problem?
+3. In the shipping example the probability of lateness is 0.3 and the replacement costs HUF 500,000. Which mode of transport does a risk-neutral decision maker choose?
+4. What is the risk premium, and how large is it in the shipping example with $R = 300$?
+5. Calculate the probability of success after a positive survey if the prior is 0.2, the hit probability 0.8 and the false-alarm probability 0.2.
+6. What is the EVPI in CASE07 if the prior of a successful market is 0.5?
+7. A colleague calculates the value of information by assuming a launch after every signal. What result do they get, and why is it wrong?
+8. The company shipped by road and the machine was late. According to a colleague this proves that the decision was bad. What would you answer?
+
+::: {.megoldas}
+1. At a decision node the decision maker chooses, at a chance node the environment does, according to probabilities. The order expresses what the decision maker knows at the moment of deciding: what lies to the left of the decision node is already known.
+2. The sum of the probabilities is $1.05 \ne 1$; the node is faulty, and the probabilities have to be corrected.
+3. The expected cost of road transport is $0.7\cdot200 + 0.3\cdot(200 + 500) = 140 + 210 = 350$, less than 400, so road transport.
+4. The risk premium is the difference between the certainty equivalent and the expected value; here it is $425 - 360 = 65$ thousand HUF, which is how much the decision maker is willing to pay to avoid the uncertainty.
+5. $P(\text{positive}) = 0.2\cdot0.8 + 0.8\cdot0.2 = 0.32$; $P(\text{success} \mid \text{positive}) = 0.16/0.32 = 0.5$.
+6. Without information the expected value of launching is $0.5\cdot60 - 0.5\cdot30 = 15$; with perfect information it is $0.5\cdot60 = 30$; $\text{EVPI} = 15$ million HUF.
+7. They get an information value of zero, because the expected value does not change if the decision does not change either. The error is that the value of information comes precisely from changing the decision for certain signals; the decision therefore has to be optimised again after the signal.
+8. A single unfavourable outcome does not prove that the decision was bad. If the 0.4 probability of lateness and the consequences were correct, road transport was the better decision for a risk-neutral decision maker, and the outcome was unlucky. What has to be examined is whether the probability estimate and the risk attitude were right.
+:::
+:::
+
+::: {.forras}
+- Stagg, J. M. (1971): *Forecast for Overlord*; Ross, J. (2014): *The Forecast for D-Day* – the weather decision behind the landing [@stagg1971; @ross2014].
+- Raiffa, H. (1968): *Decision Analysis* – decision trees, rolling back and the value of information [@raiffa1968].
+- Clemen, R. T., Reilly, T. (2014): *Making Hard Decisions with DecisionTools* – decision trees, utility and the value of information [@clemen2014].
+- Bernoulli, D. (1738/1954); von Neumann, J., Morgenstern, O. (1944) – the idea of utility and its axiomatic foundation [@bernoulli1954; @vonneumann1944].
+- Gigerenzer, G. et al. (2007) – natural frequencies and medical statistics [@gigerenzer2007].
+- Howard, R. A. (1966; 1988) – the value of information and decision quality [@howard1966; @howard1988].
+:::
+
+::: {.labor}
+In Exercise 14 of *Deciding in Practice* you can use the decision tree app (H14) to evaluate the shipping decision and a decision tree of your own, with risk-neutral and risk-averse attitudes; with the value-of-information app you can examine the value of the CASE07 survey and of perfect information under different priors. Workbook E14 and notebook N14 carry out the same calculations and check that the probabilities at the chance nodes add up to 1 and that $0 \le \text{EVSI} \le \text{EVPI}$.
+:::

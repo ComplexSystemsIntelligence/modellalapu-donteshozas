@@ -1,0 +1,191 @@
+# AHP: pairwise comparison {#sec-ahp}
+
+![](../abrak/gen/terkep-09.svg){width=96%}
+
+::: {.kartya kartya="F09" title="Moral algebra" demo="h09-ahp#K05" statusz="valós"}
+In the summer of 1772 Joseph Priestley, one of the best-known English chemists of the age, faced a difficult decision. The Earl of Shelburne had offered him a position as librarian and intellectual companion, which promised a secure income and plenty of free time for research. In Leeds, however, he lived comfortably and productively, and had never thought of moving. For months he could not decide, so he turned to his friend Benjamin Franklin for advice [@franklin1772].
+
+Franklin did not tell him what to do. Instead he described a method that he used himself. Divide the paper in two, write the arguments for on one side and those against on the other, and for three or four days note down whatever comes to mind. Then estimate the weight of the arguments and look for matches: if one argument on one side weighs as much as two on the other, strike out all three. If in the end nothing remains to be struck out and no new consideration occurs to you for a few days, you will see which way the scales tip. Franklin called this *moral* or *prudential algebra* (Figure [-@fig-franklin]).
+
+The brilliance of the method is that Franklin did not ask for absolute weights. He did not ask how much an argument is worth in itself, but *how much it is worth compared with another*. People can answer that far more reliably. In December Priestley finally accepted the offer.
+
+**The point:** Comparing two things is easier than evaluating everything at once. Weights can be calculated from pairwise judgements, and contradictions among the judgements become visible too.
+
+**Question:** If you compared the arguments in your next big decision in pairs, which two would cancel each other out?
+:::
+
+![Franklin's moral algebra. We compare the arguments in pairs: if one argument weighs as much as two on the other side, we strike out all three. What remains at the end shows which way the scales tip.](../abrak/gen/f09-franklin.svg){#fig-franklin width=88%}
+
+Many people find it easier to say which of two things is more important, and by how much, than to give weights to six criteria at once. The **analytic hierarchy process** (AHP) makes Franklin's idea precise. The American mathematician Thomas Saaty developed it in the 1970s [@saaty1980; @saaty1990], and it has since become one of the most widely applied multi-criteria methods. AHP does four things (Figure [-@fig-ahp]): it asks for judgements in pairs (“how many times more important?”), arranges the judgements in a reciprocal matrix, calculates weights from the matrix, and measures how well the judgements fit together.
+
+![The logic of AHP in one figure. Three pairwise judgements give a reciprocal matrix, the matrix gives weights, and an index shows how consistent the judgements are. The example uses the three groups of objectives of CASE02.](../abrak/gen/f09-ahp.svg){#fig-ahp width=100%}
+
+This chapter presents all three steps, and also what to watch out for when weights obtained with AHP are used in an additive value model.
+
+::: {.cel}
+By the end of this chapter you will be able to
+
+- arrange a decision problem in a hierarchy, and word the comparison question correctly;
+- build a positive reciprocal pairwise comparison matrix, and check the reciprocal property;
+- calculate priorities with the principal eigenvector and with the geometric mean, and explain the difference between the two;
+- calculate and interpret the consistency index and the consistency ratio;
+- distinguish full AHP from a value model with AHP weights;
+- aggregate group judgements, and name the two ways of doing so.
+:::
+
+The chapter begins with the hierarchy and the comparison question, because here too a good question is a precondition of a correct result. It then discusses the pairwise comparison matrix, the calculation of priorities and the measurement of consistency. The fourth section compares the eigenvector and geometric mean procedures, the fifth examines the relationship between AHP weights and swing weights, and the last one deals with group judgements.
+
+## Hierarchy and comparison question {#sec-ahp-hierarchia}
+
+The first step of AHP is to arrange the decision problem in a **hierarchy**: the overall goal at the top, the groups of objectives below it, the criteria below those, and the alternatives at the lowest level. This is essentially the objectives tree of Section [-@sec-celfa], with the level of the alternatives added. At each level we compare the elements that belong to the same parent in pairs, with respect to that parent: the three groups of objectives with respect to the overall goal, the two criteria of economy with respect to economy, and so on.
+
+The wording of the question is of key importance. The question “how much more important is economy than environmental impact?” falls into the same trap as the rangeless importance question in Section [-@sec-swing]: it does not say *how large* a difference in economy and environmental impact we are talking about. A well-worded question refers to the ranges: “in our decision, how much more important is the cost difference between the candidates (HUF 8–18 million) than the difference in emissions (0–200 g/km)?” This brings the AHP judgement close to the swing judgement.
+
+## The positive reciprocal matrix and the judgement scale {#sec-ahp-matrix}
+
+::: {.kartya kartya="K05" title="How much more important?" demo="h09-ahp#K05"}
+Three groups of objectives need weights: economy, environment, usability. It is hard to compare three at once, but for any two of them you can easily say which is more important, and roughly by how much.
+
+**The point:** Weights can be calculated from pairwise judgements, and the consistency of the judgements can be measured too.
+
+**Question:** How many times more important is economy to you than environmental impact in this decision?
+:::
+
+We collect the pairwise judgements in an $n\times n$ **pairwise comparison matrix**. Element $a_{ij}$ expresses how many times more important element $i$ is than element $j$. AHP uses a **judgement scale** from 1 to 9 (Figure [-@fig-ahp-skala]): 1 means equal importance, 3 moderately, 5 strongly, 7 very strongly and 9 extremely more important, while the even numbers are intermediate grades [@saaty1980].
+
+![Saaty's judgement scale. Even values are intermediate grades; the reverse comparison receives the reciprocal value.](../abrak/gen/f09-skala.svg){#fig-ahp-skala width=92%}
+
+::: {.fogalom title="Positive reciprocal matrix"}
+A matrix $A = (a_{ij})$ is **positive reciprocal** if all its elements are positive, $a_{ji} = 1/a_{ij}$ and $a_{ii} = 1$. For an $n\times n$ matrix it is therefore enough to give $n(n-1)/2$ judgements: three for three elements, fifteen for six. The matrix is **consistent** if $a_{ik} = a_{ij}\,a_{jk}$ for every $i, j, k$: if A is twice as important as B, and B twice as important as C, then A is four times as important as C.
+:::
+
+::: {.pelda title="A consistent matrix"}
+The matrix
+$$
+A = \begin{pmatrix} 1 & 2 & 4 \\ 1/2 & 1 & 2 \\ 1/4 & 1/2 & 1 \end{pmatrix}
+$$
+is consistent: $a_{13} = 4 = a_{12}\,a_{23} = 2\cdot2$. In a consistent matrix every column is proportional to the same weight vector; here the first column is $(1,\ 1/2,\ 1/4)$, normalised $(4/7,\ 2/7,\ 1/7) \approx (0.571,\ 0.286,\ 0.143)$. This is the priority vector.
+:::
+
+## Priorities from the principal eigenvector {#sec-ahp-sajatvektor}
+
+Real judgements are rarely fully consistent: someone may say that A is twice as important as B and B twice as important as C, and yet call A only three times as important as C, not exactly four times. In such a case there is no weight vector that reproduces every judgement exactly. AHP therefore calculates the priorities from the **principal right eigenvector** of the matrix, which takes all the judgements into account at once:
+
+$$
+A\,w = \lambda_{\max}\,w, \qquad \sum_i w_i = 1 ,
+$$ {#eq-ahp-sajat}
+
+where $\lambda_{\max}$ is the largest eigenvalue. By the Perron–Frobenius theorem, a positive matrix has a unique largest positive eigenvalue with a positive eigenvector. For a consistent matrix $\lambda_{\max} = n$, and the eigenvector is the weight vector above; the less consistent the matrix, the more $\lambda_{\max}$ exceeds $n$. A simple way to approximate the eigenvector is **power iteration**: we repeatedly multiply an arbitrary positive starting vector by $A$ and normalise it, until the change falls below a fixed threshold. Workbook E09 uses this procedure, without macros.
+
+::: {.eset eset="2" title="CASE02 – Weighting the groups of objectives with AHP"}
+The finance director compares the three groups of objectives. In the director's judgement, economy is three times as important as the environment, usability is also three times as important as the environment, and economy and usability are equally important. The matrix
+$$
+\begin{pmatrix} 1 & 3 & 1 \\ 1/3 & 1 & 1/3 \\ 1 & 3 & 1 \end{pmatrix}
+$$
+is consistent ($a_{13} = 1 = a_{12}\,a_{23} = 3\cdot\tfrac13$), the priority vector is $(3/7,\ 1/7,\ 3/7) \approx (0.429,\ 0.143,\ 0.429)$, and $\lambda_{\max} = 3$ (Figure [-@fig-ahp-paros], left).
+:::
+
+## Consistency index and consistency ratio {#sec-ahp-konzisztencia}
+
+AHP measures the consistency of the judgements with two indicators:
+
+$$
+\text{CI} = \frac{\lambda_{\max} - n}{n - 1}, \qquad \text{CR} = \frac{\text{CI}}{\text{RI}_n} ,
+$$ {#eq-ahp-ci}
+
+where $\text{RI}_n$ is the **random index**: the average CI of randomly filled $n\times n$ reciprocal matrices. In the original table of the method, $\text{RI}_3 = 0.58$, $\text{RI}_4 = 0.90$, $\text{RI}_5 = 1.12$ and $\text{RI}_6 = 1.24$ [@saaty1980]. Other authors have published slightly different tables, so the table used always has to be named. The often quoted limit $\text{CR} \le 0.10$ is a *practical indicator*, not a statistical test. For matrices with one or two elements CR is not defined: a single judgement cannot be inconsistent with itself.
+
+::: {.pelda title="Judgements that run in a circle"}
+According to another participant, economy is three times as important as the environment and the environment three times as important as usability, but usability is twice as important as economy. The judgements run in a circle (Figure [-@fig-ahp-paros], right). The matrix is
+$$
+\begin{pmatrix} 1 & 3 & 1/2 \\ 1/3 & 1 & 3 \\ 2 & 1/3 & 1 \end{pmatrix},
+$$
+for which $\lambda_{\max} = 4.002$, $\text{CI} = (4.002 - 3)/2 = 0.501$ and $\text{CR} = 0.501/0.58 = 0.864$. The priority vector $(0.379,\ 0.331,\ 0.289)$ is almost uniform: the circular judgements cancel each other out. The high CR signals that the judgements have to be reconsidered.
+:::
+
+![Consistent and circular pairwise judgements. The arrow points from the more important element to the less important one, and the number is the strength of the judgement. The consistency ratio signals the contradiction, but does not say which judgement should be changed.](../abrak/gen/f09-paros.svg){#fig-ahp-paros width=100%}
+
+::: {.hiba title="A low CR does not prove correctness"}
+The consistency ratio measures only whether the judgements agree *with each other*. Even a fully consistent matrix can be wrong if the decision maker consistently misjudges, or if the question was asked without a range. Conversely, a slightly higher CR is not necessarily a problem: with four or five elements, real judgements are rarely fully consistent. A high CR is an invitation to talk: in which judgement is the deviation largest, and why?
+:::
+
+::: {.demo app="h09-ahp" nezet="K05" magassag="1020" title="Try it: AHP judgements"}
+First guess what the CR will be if you reverse the third judgement. Then set the three pairwise judgements with the sliders. The app calculates the eigenvector and geometric mean priorities, $\lambda_{\max}$, CI and CR, and shows which judgement deviates most from the value implied by the others.
+:::
+
+## Eigenvector and geometric mean {#sec-ahp-geom}
+
+Besides the eigenvector, the other widespread way of calculating priorities is the **geometric mean of the rows**: we multiply the elements of each row, take the $n$-th root, and normalise [@crawford1985]:
+
+$$
+w_i = \frac{\left(\prod_{j=1}^n a_{ij}\right)^{1/n}}{\sum_k \left(\prod_{j=1}^n a_{kj}\right)^{1/n}} .
+$$ {#eq-ahp-geom}
+
+For a consistent matrix the two procedures give the same result. For an inconsistent one they generally differ slightly; for a $3\times 3$ matrix, however, the two always coincide, as the circular example above also shows. The geometric mean has two advantages: it is simple to calculate (a single formula in a spreadsheet), and it is the solution of the logarithmic least squares method, so it can also be interpreted statistically. The eigenvector is the original computation of the method, and the consistency index builds on it as well. The basic procedure of this book is the principal eigenvector; we present the geometric mean for comparison, and notebook N09 calculates both.
+
+## Full AHP and a value model with AHP weights {#sec-ahp-vs-mavt}
+
+AHP is applied in two ways, and it is important to name which one we are using.
+
+- **Full AHP** makes pairwise comparisons at every level of the hierarchy, including the alternatives: “in the mobility decision, how much better is A than B in terms of cost?” The priorities of the alternatives are added up with the weights of the criteria.
+- A **value model with AHP weights** determines only the weights of the criteria by pairwise comparison, and evaluates the alternatives with value functions, as in Chapter [-@sec-ertekfuggvenyek].
+
+A well-known and disputed property of full AHP is that adding a new, even irrelevant alternative can change the order of the existing ones (*rank reversal*). In 1983 two British researchers showed this with a startlingly simple example: if an exact copy of one of the existing candidates is added to the list, the order of the other two can be reversed, although nothing new has been learned about them. The phenomenon stems from the way the priorities are normalised [@belton1983]. In a value model with AHP weights and fixed anchors it does not occur, because the values of the alternatives do not depend on each other.
+
+![The hierarchy of CASE02 with local priorities obtained by AHP and the global weights calculated from them. A global weight is the product of the priority of the group of objectives and the local priority.](../abrak/gen/f09-hierarchia.svg){#fig-ahp-hierarchia width=100%}
+
+In CASE02 the weights of the groups of objectives are $(0.429,\ 0.143,\ 0.429)$. If the finance director considers cost twice as important as downtime within economy, and range twice as important as service points and as comfort within usability, the global weights are: cost 0.286, downtime 0.143, emissions 0.143, range 0.214, service points and comfort 0.107 each (Figure [-@fig-ahp-hierarchia]). With these weights the additive values are A 73.39, D 73.04, B 71.07 and C 62.32, so **A takes the lead**, just ahead of D.
+
+The deviation from the baseline weights (cost 0.35, range 0.15) has two sources. One is that the pairwise judgements give range a larger weight than the baseline does; in Section [-@sec-erzekenyseg-additiv] we saw that A moves ahead once the weight of range exceeds 0.1855. The other is that the AHP questions did not refer to the ranges, so it is not clear whether the judgements express the same trade-off as the swing weights. The lesson is not that one procedure is good and the other bad, but that the discrepancy has to be cleared up with the decision maker: which judgement better reflects their true trade-offs?
+
+## Group judgement and sensitivity {#sec-ahp-csoport}
+
+If several participants give pairwise judgements, there are two ways to aggregate them [@forman1998]. In the **aggregation of individual judgements** (AIJ) we form a single matrix from the element-by-element geometric mean of the participants' judgements, and calculate priorities from that. The geometric mean is the only mean that preserves the reciprocal property [@aczel1983]. In the **aggregation of individual priorities** (AIP) everyone gets their own priority vector, and we average these. AIJ is justified when the group acts as a single joint decision maker; AIP when the individuals are separate decision makers whose views we want to compare.
+
+::: {.pelda title="Aggregating two participants"}
+The priorities of the finance director are $(0.429,\ 0.143,\ 0.429)$. According to the sustainability officer, economy and environment are equally important, and usability is twice as important as either; the officer's priorities are $(0.25,\ 0.25,\ 0.50)$. The geometric mean of the judgements (AIJ) gives $(0.334,\ 0.193,\ 0.473)$, the arithmetic mean of the priorities (AIP) $(0.339,\ 0.196,\ 0.464)$. The difference here is small, but the method of aggregation always has to be named. Instead of merging the weights, it is often more informative to examine the individual profiles separately as well; Chapter [-@sec-csoport] does this.
+:::
+
+::: {.kitekintes title="Transfer example: project priorities with two stakeholder profiles (CASE03)"}
+In evaluating the eight projects of CASE03, the chief financial officer and the sustainability officer compare two groups of objectives, the benefit and the contribution to sustainability. According to the chief financial officer the benefit is three times as important ($0.75$, $0.25$); according to the sustainability officer the two are equally important ($0.5$, $0.5$). The two profiles give different project rankings. In Chapter [-@sec-portfolio] we shall see that the ranking of the projects and the package that can actually be funded may differ, so for the final decision it is the packages that have to be compared.
+:::
+
+::: {.osszefoglalo}
+- Franklin's moral algebra and AHP build on the same insight: comparing two things is easier and more reliable than giving absolute weights.
+- AHP arranges the problem in a hierarchy, calculates priorities from pairwise judgements, and measures the consistency of the judgements.
+- The pairwise comparison matrix is positive reciprocal; it is consistent if every judgement follows from the others ($a_{ik} = a_{ij}a_{jk}$).
+- The priorities are given by the principal right eigenvector; for a consistent matrix $\lambda_{\max} = n$, and $\text{CI} = (\lambda_{\max}-n)/(n-1)$, $\text{CR} = \text{CI}/\text{RI}_n$; the limit of 0.10 is a practical indicator, and the RI table used has to be named.
+- A low CR does not prove that the judgements are correct; a high CR is an invitation to talk.
+- The geometric mean procedure is simpler, and for a $3\times3$ matrix it coincides with the eigenvector.
+- Full AHP and a value model with AHP weights are different procedures; rank reversal can occur in full AHP.
+- AHP judgements without a range may express a different trade-off from swing weights; in CASE02, A takes the lead with the AHP weights.
+- Group judgements can be aggregated by the geometric mean of the judgements (AIJ) or by averaging the priorities (AIP); the method has to be named.
+:::
+
+::: {.onell}
+1. How many independent judgements are needed for a 5×5 pairwise comparison matrix?
+2. Is the following matrix consistent: $a_{12} = 2$, $a_{23} = 3$, $a_{13} = 5$? If not, what value of $a_{13}$ would make it so?
+3. The largest eigenvalue of a 4×4 matrix is 4.24. What are CI and CR with Saaty's table?
+4. What is the difference between full AHP and a value model with AHP weights, and in which of them can rank reversal occur?
+5. An analyst says that CR = 0.03 proves that the group's weights are correct. What would you object?
+
+::: {.megoldas}
+1. $n(n-1)/2 = 5\cdot4/2 = 10$ judgements.
+2. No, because $a_{12}\,a_{23} = 6 \ne 5$. It would be consistent if $a_{13} = 6$.
+3. $\text{CI} = (4.24 - 4)/3 = 0.08$; $\text{CR} = 0.08/0.90 \approx 0.089$, below the practical limit of 0.10.
+4. Full AHP compares the alternatives in pairs as well, and normalises their priorities; a value model with AHP weights determines only the criteria weights by pairwise comparison, and evaluates the alternatives with value functions that have fixed anchors. Rank reversal can occur in full AHP.
+5. CR measures only the internal consistency of the judgements, not their correctness. A set of judgements that is consistently wrong, or that answers a question asked without a range, can be consistent too. The trade-offs have to be checked separately with the decision maker.
+:::
+:::
+
+::: {.forras}
+- Franklin, B. (1772): letter to Joseph Priestley – the description of moral algebra [@franklin1772].
+- Saaty, T. L. (1980): *The Analytic Hierarchy Process*; Saaty, T. L. (1990): How to make a decision – the original descriptions of the method [@saaty1980; @saaty1990].
+- Crawford, G., Williams, C. (1985) – the geometric mean procedure [@crawford1985].
+- Aczél, J., Saaty, T. L. (1983); Forman, E., Peniwati, K. (1998) – the aggregation of group judgements [@aczel1983; @forman1998].
+- Belton, V., Gear, T. (1983) – the problem of rank reversal [@belton1983].
+:::
+
+::: {.labor}
+In Exercise 9 of *Deciding in Practice* you can use the AHP app (H09) to enter pairwise judgements and examine the priorities and the consistency. Workbook E09 calculates the eigenvector by power iteration, without macros, and notebook N09 compares the eigenvector and geometric mean procedures and checks the result of the workbook.
+:::

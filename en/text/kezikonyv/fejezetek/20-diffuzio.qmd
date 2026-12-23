@@ -1,0 +1,276 @@
+# Tipping points, diffusion and path dependence {#sec-diffuzio}
+
+![](../abrak/gen/terkep-20.svg){width=96%}
+
+::: {.kartya kartya="F20" title="What the salesman could not achieve" demo="h20-terjedes#D40b" statusz="valós"}
+Hybrid seed corn appeared in Iowa at the end of the 1920s. It gave a higher yield and stood up better to drought; the seed companies' salesmen toured the farms and handed out free samples. Even so, farmers were slow to switch: in the first years only a few pioneers tried it, then the spread suddenly accelerated, and within little more than ten years almost everybody was sowing it [@ryan1943].
+
+The sociologists Bryce Ryan and Neal Gross later asked 259 farmers in two Iowa communities when and why they had switched. Most of them had first heard of the new seed from the salesman, but it was not he who convinced them: the decisive argument was the neighbour's field, where they could see the result with their own eyes [@ryan1943; @valente1995]. On average, years passed between discovery and conversion, and most farmers first tried the new seed on a small plot only.
+
+**The point:** The spread of something new has two driving forces: external influence (advertising, a salesman) makes it known, social influence (example, contacts) convinces. The S-shaped curve is the joint imprint of the two (Figure [-@fig-kukorica]).
+
+**Question:** For your new service, who is the “neighbour” whose success the others can see with their own eyes?
+:::
+
+![The spread of hybrid corn. The salesman made it known, the neighbour convinced: after a slow start social influence accelerates the spread, which finally saturates.](../abrak/gen/f20-kukorica.svg){#fig-kukorica width=98%}
+
+A new service, technology or practice rarely spreads evenly. After a long, slow start there may be a sudden acceleration and then saturation; at other times a promising start stalls. The same product can follow quite different paths in two markets, depending on who joined first. This chapter presents models of spreading: diffusion based on contact, adoption thresholds, tipping points and path dependence. The common lesson of the models is that early steps and the structure of contacts can have a disproportionately large effect on the final outcome [@page2018; @rogers2003].
+
+::: {.cel}
+By the end of this chapter you will be able to
+
+- distinguish rapid growth from a genuine regime change (a tipping point);
+- describe contact-based spreading (diffusion, the SIS and SIR models), the basic reproduction number and the percolation threshold;
+- explain the role of individual adoption thresholds, visibility and social influence in a cascade, and separate social influence from selection;
+- separate the business framework of adopter groups from the formal diffusion model;
+- demonstrate reinforcement and lock-in using the example of the Pólya urn;
+- propose early indicators and an experiment for measuring the critical assumption.
+:::
+
+The chapter begins with percolation and contact-based spreading. It then discusses simple diffusion, the SIS and the SIR model, followed by adoption thresholds and the standing ovation model. The fourth section presents the framework of adopter groups and the chasm, the fifth the Pólya urn and lock-in. The chapter closes with rollout strategy and early indicators.
+
+::: {.eset eset="7" title="CASE07 – Introducing a digital service"}
+The training company launches an online practice and mentoring platform for its corporate clients. The target audience is a few thousand professionals at companies in the region. Some users join when a few of their colleagues already use it, others when well-known figures in their professional community recommend it. The team is considering whom to win over first. The figures are illustrative.
+:::
+
+## Percolation, contact and spreading {#sec-perkolacio}
+
+::: {.kartya kartya="K18" title="When does spreading reach across the whole network?" demo="h20-terjedes#K18"}
+In a forest, fire spreads from tree to tree. If the trees are sparse, the fire soon dies out; if they are dense, it sweeps through the forest. Within a narrow range, a small change in density decides which of the two happens.
+
+**The point:** Spreading on a network often has a sharp threshold: below it, spreading remains local; above it, it reaches the whole system.
+
+**Question:** Where do you think the threshold lies: does it take half, two thirds or three quarters of the trees to get across?
+:::
+
+**Percolation theory** studies when a connected path forms from one side of a lattice or network to the other if its elements (nodes or edges) are “open” at random with probability $p$ [@stauffer1994]. The surprising result is that there is a **critical probability** $p_c$ below which the open elements form small, isolated clusters, and above which a connected cluster spanning the whole system suddenly appears. On a square lattice in which the nodes are open, $p_c \approx 0.593$. Near the threshold a small change has a dramatic effect: this is one precise meaning of a **tipping point**.
+
+A tipping point has to be distinguished from rapid but continuous growth. The accelerating part of an exponential or logistic curve (Section [-@sec-logisztikus]) is not a tipping point: the state of the system changes continuously and predictably. At a genuine tipping point a small change in a parameter takes the system into another **regime** (global instead of local spreading, a cascade instead of a stall).
+
+::: {.demo app="h20-terjedes" nezet="K18" magassag="1040" title="Try it: spreading and reinforcement"}
+First guess the percolation threshold. Then, in the percolation view, change the density and watch when the spread gets across; in the SIS view, the infection and recovery rates; in the threshold view, the individual adoption thresholds; and in the urn view, start several runs with the same settings.
+:::
+
+## Simple diffusion and the SIS model {#sec-diffuzios-modell}
+
+In 1969 Frank Bass combined the two driving forces seen among the Iowa farmers in a single equation, and this became the best-known formal model of the spread of innovations [@bass1969]. According to it, those who have not yet adopted join for two reasons: because of an external influence (advertising, a salesman, an offer) at a rate $p$, and because of contact with those who have already adopted at a rate $q$, in proportion to the share of adopters. The cumulative share of adopters $F(t)$ is an S-shaped curve, and the number of new adopters per period is a bell-shaped curve that peaks at time $t^{*} = \ln(q/p)/(p+q)$ (Figure [-@fig-bass]).
+
+![The Bass diffusion model with $p = 0.03$, $q = 0.38$ and a potential market of 1000 people: cumulative (S-shaped) and new (bell-shaped) adopters. The number of new adopters peaks at period 6.2.](../abrak/gen/f21-bass.svg){#fig-bass width=92%}
+
+### Adopter groups and the mechanism of spreading {#sec-bass-modell}
+
+::: {.kartya kartya="D40b" title="Driven by advertising or by word of mouth?" demo="h20-terjedes#D40b"}
+Two services reach the same number of users in a year. With one, many people join in the first month because of advertising, and then it slows down; the other starts slowly, but the users invite one another, and it accelerates.
+
+**The point:** The pace of spreading is determined by the balance between external influence and contact among users; the two produce different curves and call for different interventions.
+
+**Question:** If your service starts slowly, would you spend on advertising or on a referral programme?
+:::
+
+The two parameters of the Bass model suggest two different interventions. If $p$ (external influence) dominates, advertising and direct contact speed things up. If $q$ (imitation) dominates, referral programmes, a presence in the community and the visibility of early adopters are more effective.
+
+A famous story shows the power of $q$. Hotmail, a free web-based e-mail service, was launched on 4 July 1996 with next to no advertising budget. At the suggestion of their investor, Tim Draper, a short line was added at the bottom of every message sent: “PS: I love you. Get your free e-mail at Hotmail.” Every message from every user became a recommendation as well, and the recipient could register with one click [@penenberg2009]. A year and a half later, when Microsoft bought the company, the service already had more than nine million members [@microsoft1997]. In the language of the Bass model: advertising ($p$) was almost zero, but imitation ($q$) was built into the use of the product. The **SIS model** (*susceptible–infected–susceptible*) is a variant known from epidemiology in which adopters may also give up using the product after a while: a share of adopters persists only if the ratio of the spreading rate to the abandonment rate exceeds a threshold; otherwise use dies out [@pastorsatorras2015]. For a subscription service this is a warning about the role of churn: fast spreading is no help if users leave faster than new ones arrive.
+
+The classic model of epidemiology, the **SIR model** (*susceptible–infected–recovered*), goes back to the 1927 work of William Kermack and Anderson McKendrick [@kermack1927]. The population is divided into a susceptible part ($S$), an infectious part ($I$) and a part that is no longer infectious and is protected ($R$); an infectious person passes the infection on to the susceptible at a rate $\beta$ and recovers at a rate $\gamma$:
+$$
+\dot S = -\beta S I, \qquad \dot I = \beta S I - \gamma I, \qquad \dot R = \gamma I .
+$$ {#eq-sir}
+The key quantity is the **basic reproduction number**, $R_0 = \beta/\gamma$: the number of new cases caused by one infectious person in a fully susceptible population. If $R_0 < 1$, the spread dies away; if $R_0 > 1$, an epidemic breaks out. This is a threshold similar to that of percolation: around $R_0 = 1$ a small change decides whether spreading remains local. The epidemic begins to subside when the share of the susceptible falls below $1/R_0$, so the threshold of **herd immunity** is $1 - 1/R_0$, which is 60% for $R_0 = 2.5$. A less well-known consequence of the model is that the epidemic does not infect everybody: the share $z$ of those eventually infected is the solution of the equation $z = 1 - e^{-R_0 z}$, 89% for $R_0 = 2.5$ and 58% for $R_0 = 1.5$, while at the peak 23% and 6%, respectively, are infectious at the same time. Interventions (distancing, vaccination, or checking the source in the case of a news item) push down the effective reproduction number: to curb the spread of an epidemic or of fake news it is not necessary to reach everybody, only to bring spreading below the threshold [@pastorsatorras2015].
+
+::: {.pydemo title="SIR model: peak, final size and herd immunity"}
+The system of differential equations is solved numerically by `solve_ivp`; the final size is also given by the root of the equation $z = 1 - e^{-R_0 z}$, and the two must agree.
+
+```python
+import numpy as np
+from scipy.integrate import solve_ivp
+from scipy.optimize import brentq
+
+def sir(t, y, beta, gamma):
+    S, I, R = y
+    return [-beta * S * I, beta * S * I - gamma * I, gamma * I]
+
+gamma = 0.2                      # infectious for 5 days on average
+for R0 in [1.5, 2.5]:
+    sol = solve_ivp(sir, (0, 400), [0.999, 0.001, 0.0],
+                    args=(R0 * gamma, gamma), max_step=0.5)
+    S, I, R = sol.y
+    z = brentq(lambda z: z - (1 - np.exp(-R0 * z)), 1e-6, 1)
+    print(f"R0 = {R0}: peak {I.max():.1%} on day "
+          f"{sol.t[I.argmax()]:.0f}; finally {R[-1]:.1%} "
+          f"(from the equation {z:.1%}); herd immunity {1 - 1/R0:.0%}")
+```
+
+The output: for $R_0 = 1.5$ the peak is 6.4% on day 57, 58.4% of the population is eventually infected (58.3% according to the equation), and the herd immunity threshold is 33%; for $R_0 = 2.5$ the peak is 23.4% on day 24, the final share 89.3% and the threshold 60%.
+:::
+
+::: {.demo app="h20-terjedes" nezet="D40b" magassag="860" title="Try it: diffusion curves"}
+Change the parameters of external influence and imitation, and watch the daily new and the cumulative adopters on separate curves. Find the setting at which the peak comes earliest.
+:::
+
+## Adoption thresholds and social influence {#sec-kuszobmodell}
+
+According to Mark Granovetter's **threshold model**, everyone has a threshold of their own: they join a collective action when the number of those who have already joined reaches their threshold [@granovetter1978]. The famous thought experiment of the model is a group of a hundred people whose members have thresholds of 0, 1, 2, …, 99. The first (with threshold 0) joins in any case, which triggers the one with threshold 1, and so on: in the end everybody joins. But if a single person's threshold is 2 instead of 1, the cascade stops after the first person, because nobody joins when only one person is there (Figure [-@fig-kuszob]).
+
+![Granovetter's threshold model. The blue staircase (thresholds 0, 1, 2, …) stays above the line all the way: a full cascade. In the turquoise staircase a single threshold is 2 instead of 1, the staircase meets the line at 1, and the cascade stops.](../abrak/gen/f21-kuszob.svg){#fig-kuszob width=88%}
+
+The average threshold of the two groups is almost the same, yet the outcomes differ radically. There are two lessons. The collective result is decided by the *distribution* of individual preferences, not by their average. In addition, a small change in the distribution of thresholds can cause a tipping point. In CASE07 this means that it is not enough to convince the average user: spreading depends on whether there are users with a sufficiently low threshold on every step of the staircase, and if a step is missing somewhere, it can be supplied by a targeted intervention (for example by involving a pilot group).
+
+### Standing ovation: visibility and social influence {#sec-allo-ovacio}
+
+::: {.kartya kartya="K37" title="Who decides whether the audience stands up?" demo="h20-terjedes#K37"}
+At the end of a premiere Panni applauds enthusiastically but stays seated: the performance was good, not outstanding. In the middle of the front row a few people stand up, then more and more of those sitting behind them; half a minute later Panni is standing too. On the tram home she wonders when exactly she made that decision, and whether on another evening the very same performance would have brought her to her feet.
+
+**The point:** A social cascade depends not only on thresholds but also on who sees whom. The decision of someone whom many people can see counts disproportionately; depending on where the audience sit, the same performance may receive a standing ovation or a lukewarm response.
+
+**Question:** What has more influence on whether there is a standing ovation: the quality of the performance, or who is sitting at the front?
+:::
+
+The **standing ovation model** of John Miller and Scott Page places the threshold model in space [@miller2004]. Each spectator forms their own impression of the performance (quality plus individual noise) and stands up if this exceeds a threshold. Then everybody looks around: if the majority of the spectators they see are standing, they stand up too; if the majority are sitting, they sit down. Spectators see a cone-shaped group of those in front of them, so the model reveals two phenomena. One is the asymmetry of information: those at the front see nobody but are seen by everybody, so their decision counts disproportionately. The other is that the outcome depends not only on the quality of the performance but also on where the spectators sit and on the structure of visibility.
+
+In an auditorium of 12 rows with 20 seats each, the spectators' impressions vary around a quality of 0.55 with a standard deviation of 0.15, and those whose impression is above 0.6 stand up immediately; this is 36% of the audience. If everybody follows the majority of those sitting at most four rows in front of them, then on average over forty random audiences 32% are standing at the end: the ovation dies away. But if eight guests of honour in the middle of the front row stand up immediately, a mere 4% of the audience, 66% are standing at the end on average (Figure [-@fig-ovacio]). The same performance, the same spectators; only the structure of visibility is different.
+
+![The standing ovation model in a 12 × 20 auditorium (the stage is at the top). On the left, the spectators' first decision based on their own impression; on the right, the final state after everybody has followed the majority of those they see in front of them. Top row: without guests of honour; bottom row: the same audience, but eight guests of honour in the middle of the front row stand up immediately.](../abrak/gen/f21-ovacio.svg){#fig-ovacio width=100%}
+
+The model also warns of a methodological trap, the **identification problem**: if the data show that people sitting next to each other stand up together, this may be social influence (they follow each other), but it may also be **selection** (the keen fans were sitting together to begin with). The two mechanisms produce the same pattern but call for different interventions; to separate them we need an experiment or time-ordered data at the individual level (Section [-@sec-oksag]). In CASE07 this means that if everybody in certain teams uses the platform, they have not necessarily convinced one another: perhaps the more digitally minded colleagues had ended up in the same team in the first place.
+
+::: {.demo app="h20-terjedes" nezet="K37" magassag="1100" title="Try it: standing ovation"}
+First guess what matters more: quality, or who is sitting at the front. Then start the applause with different qualities, thresholds and ranges of vision, seat guests of honour in the front row, and run forty random audiences at once: the app compares the initial and the final share of those standing.
+:::
+
+::: {.pydemo title="The standing ovation model"}
+Each spectator sees a cone-shaped group of those sitting at most `depth` rows in front of them (one seat wider on each side with every row) and follows the majority. Over forty random audiences, the code compares the evening without guests of honour with the one that starts with them.
+
+```python
+import numpy as np
+
+def ovation(q, vip=0, rows=12, cols=20, sd=0.15, threshold=0.6,
+            depth=4, seed=0):
+    """Standing ovation; row 0 is next to the stage. Returns the
+    initial and the final share of those standing."""
+    rng = np.random.default_rng(seed)
+    impression = q + sd * rng.standard_normal((rows, cols))
+    standing = impression > threshold
+    if vip:                          # guests of honour in the front row
+        k = (cols - vip) // 2
+        standing[0, k:k + vip] = True
+    initial = standing.mean()
+    for _ in range(50):
+        new = standing.copy()
+        for r in range(1, rows):
+            for c in range(cols):
+                # spectators seen: at most `depth` rows ahead,
+                # in a cone one seat wider with every row
+                seen = [standing[rr, cc]
+                        for rr in range(max(0, r - depth), r)
+                        for cc in range(cols)
+                        if abs(cc - c) <= r - rr]
+                share = np.mean(seen)
+                if share > 0.5:
+                    new[r, c] = True
+                elif share < 0.5:
+                    new[r, c] = False
+        if (new == standing).all():
+            break
+        standing = new
+    return initial, standing.mean()
+
+for vip in [0, 8]:
+    e = np.array([ovation(0.55, vip, seed=m) for m in range(40)])
+    print(f"{vip} guests of honour: initially {e[:, 0].mean():.0%}, "
+          f"at the end {e[:, 1].mean():.0%} standing")
+```
+
+The output: without guests of honour 36% of the spectators stand up at first and 32% are standing at the end; with eight guests of honour the figures are 38% initially and 66% at the end.
+:::
+
+## The chasm model and target groups {#sec-szakadek}
+
+::: {.kartya kartya="D40a" title="Why does a product stall after a good start?" demo="h20-terjedes#D40a"}
+The enthusiastic early users love the service. Yet the wider public does not join, because they are looking for a proven, predictable solution, not a novelty.
+
+**The point:** Adopter groups have different needs, and early success cannot automatically be extended to the majority.
+
+**Question:** What would the majority, who are looking for predictability, need from your service?
+:::
+
+Everett Rogers's theory of diffusion divides adopters into five groups according to when they join: innovators, early adopters, early majority, late majority and laggards (Figure [-@fig-szakadek]) [@rogers2003]. The proportions of the groups come from Rogers's original division, tied to the standard deviations of the normal distribution (2.5%, 13.5%, 34%, 34%, 16%). According to Geoffrey Moore's business book, with technology products there is a “chasm” between the early adopters and the early majority: the two groups buy for different reasons (novelty, and a predictable, proven solution, respectively), so early success does not automatically carry the product over to the majority [@moore1991].
+
+![Adopter groups according to Rogers, and Moore's “chasm” between the early adopters and the early majority.](../abrak/gen/f21-szakadek.svg){#fig-szakadek width=96%}
+
+It is important to distinguish the nature of the two frameworks. Rogers's groups are a *descriptive* categorisation whose proportions follow a convention; Moore's chasm is a *business framework* that builds on practical observation but is not a formal model. The Bass model, by contrast, describes a *mechanism* from which the curve can be derived. The three do not replace one another: the Bass model helps us think through the pace, the group framework the different needs of the target groups, and the chasm model the difficulty of the strategic transition.
+
+::: {.demo app="h20-terjedes" nezet="D40a" magassag="820" title="Try it: adopter groups"}
+Set different needs for each group (novelty, price, references, predictability), and see on what condition the spread crosses from the early adopters to the early majority.
+:::
+
+## Pólya urn, reinforcement and lock-in {#sec-polya}
+
+In the models so far the final outcome depended largely on the parameters. **Path dependence** means that the final outcome is also determined by early, chance events. Its simplest model is the **Pólya urn** [@eggenberger1923]: there is one red and one blue ball in an urn. At every step we draw one at random and put it back together with another ball of the same colour. The popular colour thus becomes more and more likely: this is **reinforcement**.
+
+A surprising property of the Pólya urn is that the share of red balls tends to a limit in the long run, but *this limit is different in every run* and is uniformly distributed between 0 and 1 (Figure [-@fig-polya]). The early draws decide where the share stabilises. W. Brian Arthur used this idea to explain technological **lock-in**: if the number of users of a technology increases its attractiveness (network effect, learning advantage), an early, accidental advantage can lead to lasting dominance, even if the other technology would have been better in the long run [@arthur1989].
+
+The classic business example is the war of the video recorders. Sony introduced the Betamax system in 1975, JVC its VHS a year later. In the opinion of many, Betamax gave a better picture, but VHS offered a longer recording time, and JVC licensed it to many manufacturers. As the number of VHS machines grew, rental shops stocked more and more VHS cassettes, this attracted further buyers to VHS, and the process reinforced itself. By the end of the 1980s VHS ruled the market, and in 1988 Sony itself began to make VHS machines [@cusumano1992]. A similar though more disputed example is the QWERTY keyboard: according to Paul David an early, accidental choice became fixed although there would have been more efficient layouts [@david1985], whereas Liebowitz and Margolis showed that the advantage of the allegedly better alternative was never convincingly demonstrated [@liebowitz1990]. The debate itself is instructive: to claim lock-in, one also has to prove that the loser really would have been better.
+
+![Six runs of the Pólya urn from the same initial state. The share of red stabilises in every run, but at a different place in each: the early, random draws decide.](../abrak/gen/f21-polya.svg){#fig-polya width=88%}
+
+For the decision maker path dependence holds two lessons. On the one hand, the value of early interventions is disproportionately large: a small advantage gained in the first weeks of a rollout is hard to make up later. On the other hand, a favourable outcome does not necessarily prove that the strategy was right; it may be the result of a lucky early streak. This is the dynamic version of the outcome bias in Section [-@sec-kepesseg-szerencse].
+
+::: {.hiba title="An S-shaped curve alone does not identify the cause"}
+An S-shaped adoption curve can come out of many kinds of mechanism: external influence and imitation (Bass), a threshold cascade, or simply the fact that individual adoption times are normally distributed. If we see only the curve, we do not know which mechanism is at work, and so we do not know either which intervention would speed it up. The mechanism has to be identified by an experiment or with individual-level data. Likewise, the results of deterministic and stochastic models have to be treated separately: a single run of a stochastic model is not the model's forecast.
+:::
+
+## Rollout strategy and early indicators {#sec-bevezetesi-strategia}
+
+Models of spreading do not prescribe a rollout strategy, but they help to formulate one, and they point out what has to be measured. In CASE07 three questions have to be clarified. *Which mechanism dominates?* If it is imitation, a referral programme and winning over the hubs of the community are what matters; if it is external influence, direct contact. *Where is there a gap in the distribution of thresholds?* If the early majority has a high threshold, involving a pilot group (for example one department of a larger company) can help to get across the gap. *How strong is the reinforcement?* If it is strong, the early steps are critical, and it is worth concentrating resources on the beginning of the rollout.
+
+**Early indicators** are the measurable quantities that test the critical assumption: the share of new users who came through an invitation (the strength of imitation), the share of users still active in the second month (churn), the time of joining relative to that of colleagues (the distribution of thresholds). The strongest evidence comes from an **experiment**: if we assign two similar companies at random to two different ways of introduction, the difference already tells us something about the mechanism.
+
+::: {.kitekintes title="Transfer example: technological lock-in and alternative rollout sequences"}
+A group of companies is choosing between two project management software packages. One is already used by a few subsidiaries, so more employees know it and more internal guides exist for it. The other is functionally better, but fewer people know it. By the logic of the Pólya urn, an early advantage reinforces itself: if the better-known software is rolled out more widely in the first year, switching later will become more and more expensive. The decision therefore has to weigh not only today's features but also the expected cost of lock-in and the possibility of switching.
+:::
+
+::: {.osszefoglalo}
+- A tipping point is a regime change triggered by a small change in a parameter; it is not the same as continuous, rapid growth.
+- Percolation has a sharp threshold below which spreading is local and above which it is global.
+- The Bass model produces an S-shaped adoption curve from the combination of external influence and imitation; the two parameters suggest different interventions. In the SIS model the ratio of spreading to abandonment decides whether use persists; in the SIR model the threshold $R_0 > 1$ decides whether an epidemic breaks out, and the herd immunity threshold is $1 - 1/R_0$.
+- In the threshold model the cascade is decided by the distribution of thresholds, not by their average; a small change can cause a tipping point.
+- In the standing ovation model the structure of visibility matters too: the decision of a few who are seen by many can even reverse the outcome of the cascade. The pattern of neighbours moving together can stem from social influence as well as from selection.
+- Rogers's groups are a descriptive categorisation, Moore's chasm is a business framework, the Bass model is a mechanism; the three have to be treated separately.
+- Through reinforcement the Pólya urn leads to path dependence and lock-in: early, random events determine the final outcome for good.
+- An S-shaped curve does not identify the cause; the mechanism has to be checked by experiment and with individual-level indicators.
+:::
+
+::: {.onell}
+1. What is the difference between a tipping point and the accelerating phase of exponential growth?
+2. Calculate the peak time of the Bass model for $p = 0.02$, $q = 0.5$.
+3. In Granovetter's example, why does the cascade stop if a single person's threshold is 2 instead of 1?
+4. What does it mean that the limit is different in every run of the Pólya urn? What lesson does it hold for decisions?
+5. From the S-shaped adoption curve of their service a team concludes that word of mouth is driving the spread. What would you object?
+6. For an infectious disease $\beta = 0.3$ per day, and patients are infectious for 5 days on average. What is $R_0$, and what percentage of the population would have to be vaccinated for herd immunity?
+7. A company finds that within any given team either everybody or nobody uses the new tool. Why does this in itself not prove that colleagues convince one another?
+
+::: {.megoldas}
+1. At a tipping point a small change in a parameter takes the system into another regime (for example global instead of local spreading); the accelerating phase of exponential growth is a continuous, predictable change without a change of regime.
+2. $t^{*} = \ln(0.5/0.02)/(0.02 + 0.5) = \ln 25/0.52 = 3.219/0.52 \approx 6.2$.
+3. Because after the first person (with threshold 0) has joined, nobody with a threshold of 1 joins, as there is no longer any such person; those with a threshold of 2 would be waiting for two people to have joined.
+4. The share of red balls tends to a limit in every run, but the limit depends on the early, random draws and differs from run to run. The lesson for decisions: the value of early steps is disproportionately large, and a favourable outcome may also be the result of a lucky early streak.
+5. An S-shaped curve can come out of many kinds of mechanism (external influence, threshold cascade, normally distributed adoption times). The role of word of mouth has to be demonstrated with individual-level data (the share of those arriving through an invitation) or by an experiment.
+6. $\gamma = 1/5 = 0.2$, so $R_0 = 0.3/0.2 = 1.5$; herd immunity requires protection of $1 - 1/1.5 \approx 33\%$.
+7. Because selection can also cause the pattern: colleagues with a similar attitude (for example digitally minded ones) may have ended up in the same team in the first place. Separating social influence from selection requires an experiment or time-ordered data at the individual level (who started using it when, and after whose joining).
+:::
+:::
+
+::: {.forras}
+- Rogers, E. M. (2003): *Diffusion of Innovations* – adopter groups and the spread of innovations [@rogers2003].
+- Ryan, B., Gross, N. C. (1943); Valente, T. W., Rogers, E. M. (1995) – the spread of hybrid corn and the birth of diffusion research [@ryan1943; @valente1995].
+- Bass, F. M. (1969) – the diffusion model [@bass1969].
+- Granovetter, M. (1978): Threshold models of collective behavior [@granovetter1978].
+- Miller, J. H., Page, S. E. (2004): The standing ovation problem – social influence with spatial visibility [@miller2004].
+- Kermack, W. O., McKendrick, A. G. (1927) – the SIR model and the epidemic threshold [@kermack1927].
+- Arthur, W. B. (1989); David, P. A. (1985); Liebowitz, S. J., Margolis, S. E. (1990); Cusumano, M. A. et al. (1992) – reinforcement, technological lock-in and the debates about it, the victory of VHS [@arthur1989; @david1985; @liebowitz1990; @cusumano1992].
+- Page, S. E. (2018): *The Model Thinker* – tipping points, percolation and path dependence [@page2018].
+:::
+
+::: {.labor}
+In Exercise 20 of the volume *Deciding in Practice* you can use the spreading app (H20) to try out percolation, the SIS model, the threshold cascade, the Pólya urn and the standing ovation model, with repeated runs. Notebook N20 simulates the Bass model and the Pólya urn; deterministic and stochastic results are marked separately, and several runs with identical parameters are shown.
+:::

@@ -1,0 +1,361 @@
+# Resource allocation and multi-objective optimisation {#sec-portfolio}
+
+![](../abrak/gen/terkep-13.svg){width=96%}
+
+::: {.kartya kartya="F13" title="The question of the Plywood Trust" demo="h13-portfolio#K11" statusz="valós"}
+In 1938 the laboratory of a plywood factory in Leningrad turned to a young mathematician, the twenty-six-year-old Leonid Kantorovich. Their question was a practical one. There are several kinds of wood and several kinds of peeling machine, each machine processes each material at a different rate, and the factory has to make various products in given proportions. How should the materials be divided among the machines so as to produce as much as possible? [@kantorovich1960]
+
+The number of possible allocations was enormous, and trying them all was out of the question. Kantorovich noticed that the problem follows a general pattern: one quantity has to be maximised while many inequalities have to hold. He worked out a method in which every scarce resource has a multiplier attached to it. These “resolving multipliers” showed how much one more unit of each scarce resource would be worth; in essence, they were prices. In a planned economy this counted as a suspicious idea, and his work stayed on the margins for decades [@gardner1990].
+
+In 1975 Kantorovich shared the Nobel Memorial Prize in Economic Sciences with the Dutch-American Tjalling Koopmans for the theory of the optimum allocation of resources. What he devised for the plywood factory is now called **linear programming**, and his multipliers are called **shadow prices**.
+
+**The point:** If several options compete for the same scarce resources, the best solution is not the list of the best items but the best *combination*. The model also shows how much it would be worth to widen each bottleneck.
+
+**Question:** Which resource is the bottleneck in your work, and how much would one more unit of it be worth?
+:::
+
+In the chapters so far we have selected a single alternative from several. In many decisions, however, we have to select not one but *several* options at the same time: which projects to fund, which products to develop, which courses to launch. The choice is limited by shared resources, and the options also affect one another: one can be implemented only together with another, while two others may exclude each other. This is the problem of **portfolio selection**. In Section [-@sec-projektportfolio] we saw that a portfolio chart does not tell us which package fits into the budget. This chapter formulates that question as an optimisation problem, and also solves it for the eight projects of CASE03 by complete enumeration.
+
+::: {.cel}
+By the end of this chapter you will be able to
+
+- distinguish the selection of one alternative from portfolio selection;
+- write down the decision variables, the objective function and the constraints (budget, capacity, mutual exclusion, dependency);
+- recognise the knapsack problem, and know when it can be solved by complete enumeration;
+- point out a dominated package, and compare two non-dominated packages;
+- distinguish the supported and unsupported points of the Pareto front, and explain the difference between the weighted sum and the epsilon constraint;
+- formulate and graphically solve a linear programming problem with two variables, and interpret the shadow prices;
+- formulate a transportation problem and an assignment problem, and solve a small assignment problem with the Hungarian method;
+- select a feasible package and justify the compromise.
+:::
+
+The chapter begins with the difference between portfolio selection and selecting a single option. It then sets out the elements of the model (decision variables, objective function, constraints) and presents the knapsack problem and complete enumeration. The fourth section discusses bi-objective and multi-objective optimisation, the Pareto front, the weighted sum and the epsilon constraint. The fifth and sixth sections present two elementary families of operations research problems: continuous resource allocation (linear programming, the transportation problem) and assignment with the Hungarian method. The chapter closes with the selection of a feasible package.
+
+## Selecting one alternative versus portfolio selection {#sec-portfolio-vs-egy}
+
+When we select a single option, the candidates exclude each other: we buy one vehicle, we accept one of the offers. In portfolio selection the options can be implemented side by side, and the object of the decision is the **package**. With eight projects there are $2^8 = 256$ possible packages, including the empty package (we implement nothing) and the full package (we implement everything).
+
+The most important difference between the two problems is that the value of a package is not always the sum of the values of its projects, and that the feasibility of a package depends on the *combined* resource needs of the projects. The best individual project is not necessarily part of the best package: if it ties up a lot of resources, it may crowd out two or three smaller projects that are worth more together. A ranking of projects, even one produced with a sophisticated multi-criteria method, is therefore no substitute for comparing packages.
+
+## Decision variables, objective functions and feasibility {#sec-portfolio-modell}
+
+::: {.kartya kartya="K11" title="Which package fits, and what does it deliver?" demo="h13-portfolio#K11"}
+Eight projects and two limits: cost and working hours. One of the projects can start only together with another, and two exclude each other. From the ranking on the wall, nobody can tell which package is the best.
+
+**The point:** Portfolio selection is optimisation under constraints; what we have to find are the feasible packages and the trade-offs between them.
+
+**Question:** How much benefit would you give up for a more sustainable package?
+:::
+
+The portfolio model consists of three elements [@kellerer2004; @ehrgott2005].
+
+**Decision variables.** We assign a binary variable to every project: $x_i = 1$ if project $P_i$ is implemented, and $x_i = 0$ if it is not.
+
+**Objective function.** It expresses what we want to maximise or minimise. With a single objective this may be, for example, the total benefit: $\max\ \sum_i e_i\,x_i$. With multiple objectives there are several objective functions, for example the benefit and the sustainability contribution.
+
+**Constraints.** They determine which packages are **feasible**. The most common types of constraint are:
+
+- **budget:** $\sum_i k_i\,x_i \le K$;
+- **capacity:** $\sum_i o_i\,x_i \le O$ (working hours, machine time, specialists);
+- **mutual exclusion:** $x_1 + x_7 \le 1$ (at most one of P1 and P7);
+- **dependency:** $x_4 \le x_2$ (P4 only together with P2).
+
+::: {.eset eset="3" title="CASE03 – The portfolio model"}
+| Project | Cost $k_i$ | Working hours $o_i$ | Benefit $e_i$ | Sustainability contribution $f_i$ |
+|:--|--:|--:|--:|--:|
+| P1 | 3 | 5 | 8 | 4 |
+| P2 | 4 | 4 | 10 | 5 |
+| P3 | 2 | 3 | 6 | 2 |
+| P4 | 5 | 6 | 14 | 8 |
+| P5 | 1 | 2 | 3 | 1 |
+| P6 | 3 | 3 | 7 | 6 |
+| P7 | 4 | 5 | 11 | 7 |
+| P8 | 2 | 2 | 5 | 3 |
+
+Constraints: $\sum k_i x_i \le 12$, $\sum o_i x_i \le 15$, $x_4 \le x_2$, $x_1 + x_7 \le 1$, $x_i \in \{0,1\}$. The data are synthetic.
+:::
+
+![The projects of CASE03 and the relationships between them. The turquoise arrow marks the dependency (P4 only with P2), the dashed line the mutual exclusion (P1 or P7).](../abrak/gen/f13-fuggoseg.svg){#fig-fuggoseg width=92%}
+
+## The knapsack problem and complete enumeration {#sec-hatizsak}
+
+The version with a single objective and a single cost constraint is the classic **knapsack problem**: which items should we put into a knapsack of limited capacity so that their total value is as large as possible [@kellerer2004]? It is one of the fundamental problems of combinatorial optimisation, and in the general case it is computationally hard (NP-hard). In practice, however, integer linear programming solvers quickly solve even problems with many thousands of variables.
+
+For a small problem the safest procedure is **complete enumeration**: we examine every possible package. In CASE03 there are 256 packages, of which **92 are feasible** (the others exceed one of the limits, or violate the dependency or the mutual exclusion). Complete enumeration is important in this book for two reasons. First, it is guaranteed to find the optimum. Second, it is a means of verification: the result of an optimiser should always be compared with it on the small case.
+
+The optimum when only the benefit is maximised is the package **P2 + P3 + P4 + P5**: its cost is 12, its working hours 15, its benefit 33 and its sustainability contribution 16. The package uses up both limits exactly, and it contains P4, because of which P2 also has to be selected. It is worth comparing with two simple *greedy* rules. If we add projects in decreasing order of benefit for as long as they fit, we obtain the package P2 + P5 + P6 + P7 with a benefit of 31. If we proceed by the ratio of benefit to cost, we obtain P2 + P3 + P5 + P7 with a benefit of 30. Both greedy rules are worse than the optimum, because they take neither the dependency nor the combinations into account.
+
+::: {.hiba title="Funding the ranking in order is not optimal"}
+Funding the projects with the highest individual scores one after the other does not guarantee a good portfolio. In CASE03, P4, which has the largest benefit, can be implemented only together with P2, and the greedy order selects P7, which excludes P1. The optimum also contains P5, the project with the smallest benefit, because it exactly fills what is left of the budget. It is the packages that have to be compared, not the projects.
+:::
+
+## Pareto front, weighted objective and epsilon constraint {#sec-pareto-front}
+
+![The 92 feasible packages of CASE03 in the space of cost and benefit, with the 13-point Pareto front. The dashed line is the convex hull of the supported points; the turquoise circles are the unsupported points, which cannot be found with a weighted sum.](../abrak/gen/f13-front.svg){#fig-portfolio-front width=96%}
+
+Most portfolio decisions have several objectives. In CASE03 the sustainability contribution matters as well as the benefit, and it also makes sense to treat cost as an objective: the budget need not be used up if a cheaper package is worth almost as much.
+
+::: {.fogalom title="Pareto-optimal package"}
+A feasible package is **Pareto-optimal** (non-dominated) if there is no other feasible package that is at least as good in every objective and strictly better in at least one. The set of objective values of the Pareto-optimal packages is the **Pareto front**.
+:::
+
+Figure [-@fig-portfolio-front] shows the 92 feasible packages in the space of cost and benefit. The Pareto front consists of 13 points: for every cost level, the package whose benefit cannot be exceeded by a cheaper one. A **dominated package** is, for example, P5 + P6 + P7 + P8 (cost 10, benefit 26): the package P1 + P2 + P3 + P5 costs the same and delivers 27, while P3 + P5 + P7 + P8 delivers 25 for 9 units. Comparing two non-dominated packages shows the real trade-off: between P2 + P3 + P4 + P5 (12 units, 33) and P3 + P5 + P7 (7 units, 20), 5 units of cost buy 13 units of benefit.
+
+There are two classic procedures for solving multi-objective problems.
+
+**Weighted sum.** We merge the objectives into a single objective function: $\max\ \alpha\cdot\text{benefit} - (1-\alpha)\cdot\text{cost}$. Different values of $\alpha$ give different Pareto points. The weighted sum, however, finds only the **supported points** of the front: those that lie on the convex hull of the front. In CASE03 only six of the 13 points on the front are supported (at costs of 0, 1, 2, 3, 7 and 12 units). The other seven, such as P1 + P3 (5 units, 14) or P2 + P3 + P4 (11 units, 30), are **unsupported**: they are not optimal under any weighting, because they lie below the convex hull. This is common in discrete problems [@ehrgott2005].
+
+**Epsilon constraint.** We optimise one of the objectives and treat the others as constraints: $\max$ benefit, subject to cost $\le \varepsilon$ [@haimes1971]. If we vary $\varepsilon$ from 0 to 12, we obtain every point of the front, including the unsupported ones. The epsilon constraint is also more natural for the decision maker: “what is the most benefit we can get from 9 units?” is easier to answer than “how much is a unit of cost worth in benefit?”.
+
+::: {.pelda title="The trade-off between benefit and sustainability"}
+If we treat cost not as an objective but as a constraint (at most 12) and look at two objectives, the benefit and the sustainability contribution, the Pareto front consists of only two points. The package P2 + P3 + P4 + P5 gives a benefit of 33 and a sustainability contribution of 16; the package P3 + P5 + P6 + P7 + P8 gives 32 and 19. By giving up one unit of benefit we gain three units of sustainability contribution. This is no longer a question of optimisation but a value judgement: the decision maker has to decide whether it is worth it.
+:::
+
+::: {.demo app="h13-portfolio" nezet="K11" magassag="1060" title="Try it: portfolio selector"}
+First guess how many of the 256 packages are feasible. Then select projects, change the limits, and switch the dependency and exclusion rules on and off. The app lists the feasible packages, draws the Pareto front, and shows what the weighted sum finds and what the epsilon constraint finds.
+:::
+
+## Continuous resource allocation: linear programming {#sec-lp}
+
+![Nóra's production plan as a graph. The feasible plans form a pentagon; the lines connecting points of equal contribution (turquoise) are parallel, and the largest contribution that is still feasible is reached at the vertex (20, 60). The sourdough constraint is not binding here: at the optimum there is slack of 20 batches.](../abrak/gen/f13-lp.svg){#fig-lp width=82%}
+
+::: {.kartya kartya="K27" title="How much bread and how many rolls?" demo="h13-portfolio#K27"}
+At dawn two products are made in Nóra's bakery: sourdough bread and cinnamon rolls. The bread earns more but takes up twice as much room in the oven, the two bakers have only so many hours, and there is only enough sourdough starter for forty batches of bread. Until now Nóra has decided by feel; this time she sits down behind the counter with a pencil and a squared notebook.
+
+**The point:** If the objective and the constraints are linear, the set of feasible plans is a polygon, and the best plan is always at one of its vertices. The shadow price shows how much one more unit of a scarce resource would be worth.
+
+**Question:** Which resource would you pay for to have one more unit of it, and for which is it not worth paying anything?
+:::
+
+In the knapsack problem the projects are indivisible: we either implement a project or we do not. In many resource allocation questions, however, the quantity can vary continuously: how many batches to make, how many hours to spend on a task, how much to ship along a route. If the objective function and the constraints are all linear functions of the decision variables, we speak of a **linear programming** (LP) problem:
+$$
+\max_{x} \; c^{\top}x \quad \text{subject to} \quad Ax \le b, \; x \ge 0 .
+$$ {#eq-lp}
+After Kantorovich's work, the American George Dantzig, working on planning problems for the US Air Force in 1947, developed the simplex method, which is still used to solve them today [@dantzig1963].
+
+::: {.pelda title="Nóra's production plan"}
+Let $x_1$ be the daily number of batches of bread and $x_2$ that of rolls. A batch of bread brings a contribution of HUF 3,000 and a batch of rolls HUF 2,000. The oven can handle 100 baking units a day (bread takes 2 units, rolls 1), the two bakers work 80 hours (one hour per batch), and there is enough starter for at most 40 batches of bread. With the contribution in thousand HUF:
+$$
+\max\; z = 3x_1 + 2x_2, \qquad 2x_1 + x_2 \le 100,\quad x_1 + x_2 \le 80,\quad x_1 \le 40,\quad x_1, x_2 \ge 0 .
+$$
+The feasible region is a pentagon (Figure [-@fig-lp]); its vertices and the corresponding contributions are (0, 0) → 0, (40, 0) → 120, (40, 20) → 160, (20, 60) → 180 and (0, 80) → 160 thousand HUF. The optimum is the vertex (20, 60): twenty batches of bread and sixty of rolls, with a contribution of HUF 180,000 a day.
+:::
+
+The graphical solution illustrates the **fundamental theorem** of linear programming: if the problem has a finite optimum, there is also an optimal vertex. The simplex method therefore moves from vertex to vertex, always stepping to a better neighbour, and quickly solves even problems with many thousands of variables [@hillier2021].
+
+For decision making, its most valuable by-product is the **shadow price** (dual variable). The shadow price shows by how much the optimal objective value would increase if the right-hand side of a constraint were raised by one unit. In Nóra's case the shadow price of both the oven and the working time is HUF 1,000, and that of the starter is 0: one more working hour is worth at most HUF 1,000, and there is no point in buying more starter as long as there is slack of 20 batches at the optimum anyway. A shadow price is valid only within a *sensitivity range*; if the extension changes which constraints are binding, we have to recalculate.
+
+::: {.hiba title="Continuous solution of an integer problem"}
+If the decision variables can take only integer values (projects, vehicles, employees), rounding the continuous LP solution may violate a constraint or end up far from the integer optimum. In such cases the continuous solution only gives a *bound* on the objective value; the real solution requires integer programming or, for a small problem, complete enumeration (Section [-@sec-hatizsak]). The transportation and assignment problems are exceptions: because of the special structure of their constraints, the LP solution is automatically integer.
+:::
+
+### The transportation problem {#sec-szallitasi}
+
+One of the first applications of linear programming was the **transportation problem**: the supply of several sites has to be matched to the demand of several points of use at the lowest transport cost [@hitchcock1941]. Nóra's two bakeries (P1: 50 crates a day, P2: 70) supply three cafés (K1: 30, K2: 40, K3: 50 crates). The transport cost per crate, in hundreds of HUF:
+
+| | K1 | K2 | K3 | supply |
+|:--|--:|--:|--:|--:|
+| P1 | 4 | 6 | 9 | 50 |
+| P2 | 5 | 3 | 7 | 70 |
+| demand | 30 | 40 | 50 | 120 |
+
+: The costs of the transportation problem (hundred HUF/crate) {#tbl-szallitasi}
+
+The decision variable $x_{ij}$ is the number of crates taken from bakery P$i$ to café K$j$; the constraints say that every bakery ships its entire supply and that the demand of every café is met. The optimal plan: P1 takes 30 crates to K1 and 20 to K3, and P2 takes 40 to K2 and 30 to K3; the daily cost is 630 (hundred HUF), that is, HUF 63,000. The plan is not a greedy allocation of the cheapest routes: K3 is supplied by both bakeries, because the rest of P1's capacity could be placed elsewhere only at a higher cost.
+
+::: {.pydemo title="Linear programming and the transportation problem"}
+`scipy.optimize.linprog` minimises, so we enter the contribution with a negative sign. The HiGHS solver also returns the dual variables (shadow prices).
+
+```python
+import numpy as np
+from scipy.optimize import linprog
+
+# Production plan: x1 bread, x2 rolls (batches/day)
+c = [-3, -2]               # profit, thousand HUF/batch (linprog minimises)
+A = [[2, 1],               # oven: 2 and 1 baking units, at most 100
+     [1, 1],               # labour: 1 working hour each, at most 80
+     [1, 0]]               # starter: at most 40 batches of bread
+b = [100, 80, 40]
+res = linprog(c, A_ub=A, b_ub=b, method="highs")
+x1, x2 = res.x
+print(f"optimum: x1 = {x1:.0f}, x2 = {x2:.0f}, "
+      f"profit = {-res.fun:.0f} thousand HUF/day")
+shadow = -res.ineqlin.marginals    # shadow prices (dual variables)
+for name, y in zip(["oven", "labour", "starter"], shadow):
+    print(f"  shadow price – {name}: {y:.2f} thousand HUF / unit")
+
+# Transportation problem: from 2 bakeries to 3 cafés (crates/day)
+supply = [50, 70]
+demand = [30, 40, 50]
+cost = np.array([[4, 6, 9],        # in HUF, per crate
+                 [5, 3, 7]])
+m, n = cost.shape
+A_eq, b_eq = [], []
+for i in range(m):                 # every bakery ships everything
+    row = np.zeros(m * n); row[i * n:(i + 1) * n] = 1
+    A_eq.append(row); b_eq.append(supply[i])
+for j in range(n):                 # the demand of every café is met
+    row = np.zeros(m * n); row[j::n] = 1
+    A_eq.append(row); b_eq.append(demand[j])
+res = linprog(cost.ravel(), A_eq=A_eq, b_eq=b_eq, method="highs")
+print("transportation plan (crates):")
+print(res.x.reshape(m, n).round().astype(int))
+print(f"total cost: {res.fun:.0f} HUF")
+```
+
+Output of the run: the optimum is $x_1 = 20$, $x_2 = 60$, HUF 180,000; the shadow price of the oven and of labour is 1 and that of the starter 0; the cost of the transportation plan is 630 (hundred HUF).
+:::
+
+## Assignment and the Hungarian method {#sec-magyar-modszer}
+
+![The steps of the Hungarian method in the example of the four colleagues. After row and column reduction three lines cover the zeros (middle); after the adjustment four independent zeros give the optimal assignment of 13 hours (bottom).](../abrak/gen/f13-magyar.svg){#fig-magyar width=100%}
+
+::: {.kartya kartya="K26" title="Who should take which task?" demo="h13-portfolio#K26"}
+On Monday morning Gergő, who leads a small team, hands out four tasks to four colleagues: updating the website, the newsletter, a data analysis and a round of customer calls. Everyone is better at something different. At first Gergő goes down the list and gives each person the free task that is shortest for them, then stops to wonder whether it could be done better.
+
+**The point:** In an assignment problem, decisions that are taken in turn and are good one by one may add up to a bad whole. The Hungarian method is guaranteed to find the matching with the lowest total cost, without having to look at every possibility.
+
+**Question:** How much better can a well-considered assignment be than the rule “everyone gets what is best for them”?
+:::
+
+In the **assignment problem**, $n$ tasks have to be assigned to $n$ people so that everyone gets exactly one task and the total cost (time, money) is as small as possible. With binary variables ($x_{ij} = 1$ if person $i$ gets task $j$):
+$$
+\min \sum_{i=1}^{n}\sum_{j=1}^{n} c_{ij}\,x_{ij}, \qquad \sum_{j} x_{ij} = 1 \;\;\forall i, \qquad \sum_{i} x_{ij} = 1 \;\;\forall j, \qquad x_{ij} \in \{0, 1\} .
+$$
+The number of possible assignments is $n!$: 24 for four people, already 3.6 million for ten, and more than $2 \cdot 10^{18}$ for twenty. Complete enumeration soon becomes hopeless, and the greedy rule “everyone gets what is best for them” is not reliable either.
+
+::: {.pelda title="Four colleagues, four tasks"}
+The estimated working times in hours:
+
+| | website | newsletter | data | calls |
+|:--|--:|--:|--:|--:|
+| Anna | 3 | 8 | 7 | 4 |
+| Bence | 5 | 7 | 5 | 3 |
+| Csilla | 2 | 6 | 6 | 8 |
+| Dani | 3 | 2 | 7 | 7 |
+
+: Working-time matrix of the assignment problem (hours) {#tbl-hozzarendeles}
+
+Under the greedy rule Anna gets the website (3 hours), Bence the customer calls (3), Csilla the newsletter from what remains (6) and Dani the data analysis (7): 19 hours in total. The optimal assignment is Anna – calls (4), Bence – data (5), Csilla – website (2), Dani – newsletter (2), 13 hours in total. We save six hours even though none of the colleagues gets the task that is shortest for them, except Csilla and Dani.
+:::
+
+The **Hungarian method** was published by Harold Kuhn in 1955. He gave it this name as a tribute to the 1931 results of two Hungarian mathematicians, Dénes Kőnig and Jenő Egerváry [@kuhn1955; @konig1931; @egervary1931]. It rests on two simple observations. The first: if we subtract the same number from every element of a row or column of the matrix, the cost of every possible assignment changes by the same amount, so the optimal assignment does not change. The second is Kőnig's theorem: the smallest number of lines (rows and columns) covering the zeros of a matrix equals the largest number of independent zeros (zeros in different rows and columns). The procedure (Figure [-@fig-magyar]):
+
+1. **Row reduction:** from every row we subtract the smallest element of the row; **column reduction:** from every column the smallest element of the column.
+2. **Covering:** we cover the zeros with as few lines as possible. If the number of lines is $n$, there are $n$ independent zeros, and these give the optimal assignment.
+3. **Adjustment:** if fewer lines are enough, we subtract the smallest uncovered element from the uncovered elements and add it to the elements covered twice; then we return to step 2.
+
+In the example, three lines (the rows of Bence and Dani and the website column) cover the zeros after the reduction, so one adjustment is needed; the uncovered minimum is 1. After that there are four independent zeros, which give the 13-hour assignment. The procedure runs in polynomial time proportional to $n^3$ [@munkres1957], so it can also be used for problems with several hundred participants.
+
+The assignment model can be extended flexibly. If we want to maximise (for example the satisfaction of the colleagues), we subtract every element from the largest element of the matrix. If there are more tasks than people, we add dummy people at zero cost; for a forbidden pair we enter a very high cost. The model turns up in many places, from shift scheduling through matching vehicles with loads to putting together examination boards.
+
+::: {.kitekintes title="Matching with preferences: stable matching"}
+The assignment problem minimises a single total cost. In other situations both sides have preferences of their own: students and supervisors, residents and hospitals, schools and applicants. Here the aim is a **stable matching**: there should be no pair whose two members would both rather be with each other than with the partners assigned to them. The 1962 algorithm of David Gale and Lloyd Shapley always finds such a matching [@gale1962]; in 2012 Shapley and Alvin Roth received the Nobel Memorial Prize in Economic Sciences for the theory of stable matchings and its practical application.
+:::
+
+::: {.demo app="h13-portfolio" nezet="K26" magassag="1150" title="Try it: the Hungarian method step by step"}
+First guess the smallest total working time. Then follow the row and column reduction, the covering and the adjustment step by step. Edit the matrix, and compare the optimum with the greedy assignment and with complete enumeration.
+:::
+
+::: {.pydemo title="Assignment: Hungarian method, greedy rule and complete enumeration"}
+`scipy.optimize.linear_sum_assignment` implements an efficient variant of the Hungarian method. For a small problem, complete enumeration also serves as a check.
+
+```python
+import itertools
+import numpy as np
+from scipy.optimize import linear_sum_assignment
+
+colleagues = ["Anna", "Bence", "Csilla", "Dani"]
+tasks = ["website", "newsletter", "data", "calls"]
+C = np.array([[3, 8, 7, 4],          # estimated working time (hours)
+              [5, 7, 5, 3],
+              [2, 6, 6, 8],
+              [3, 2, 7, 7]])
+
+row, col = linear_sum_assignment(C)  # a variant of the Hungarian method
+for i, j in zip(row, col):
+    print(f"{colleagues[i]:7s} -> {tasks[j]:10s} {C[i, j]} hours")
+print("optimum:", C[row, col].sum(), "hours")
+
+# Check by complete enumeration (4! = 24 possibilities)
+perm = min(itertools.permutations(range(4)),
+           key=lambda p: sum(C[i, p[i]] for i in range(4)))
+print("complete enumeration:", sum(C[i, perm[i]] for i in range(4)))
+
+# Greedy rule: in turn, everyone takes the shortest free task
+free, greedy = set(range(4)), 0
+for i in range(4):
+    j = min(free, key=lambda j: C[i, j])
+    free.remove(j)
+    greedy += C[i, j]
+print("greedy rule:", greedy, "hours")
+
+# First step of the Hungarian method: row, then column reduction
+R = C - C.min(axis=1, keepdims=True)
+R = R - R.min(axis=0, keepdims=True)
+print("reduced matrix:")
+print(R)
+```
+
+Output of the run: Anna – calls, Bence – data, Csilla – website, Dani – newsletter, 13 hours in total (complete enumeration also gives 13); the greedy rule gives 19 hours. The reduced matrix is identical to the middle matrix of Figure [-@fig-magyar].
+:::
+
+## Selecting a feasible project package {#sec-vegrehajthato}
+
+The result of the optimisation is not a decision but a *narrowed-down choice*: the packages of the Pareto front, from which the decision maker chooses. The choice weighs up four considerations.
+
+1. **The trade-off between the objectives.** How much is one unit of sustainability contribution worth compared with the benefit? This can be recorded with the tools of Chapter [-@sec-ertekfuggvenyek].
+2. **The reserve.** A package that uses up the limits completely leaves no reserve for cost overruns. P2 + P3 + P4 (11 units, 30) leaves a reserve of one unit, at the price of three units of benefit.
+3. **The risk.** The failure of a large project (P4) affects a large part of the portfolio; several smaller projects may mean a more balanced risk. This can be quantified by the simulation in Chapter [-@sec-monte-carlo].
+4. **The practicability.** Considerations not included in the model, such as the availability of project managers or the timing of the projects.
+
+The proposal is therefore a comparison of a small number of packages on the front, with the considerations weighed explicitly. In CASE03 a reasonable proposal is the package P2 + P3 + P4 + P5, with the addition that if the sustainability commitments become stronger, the package P3 + P5 + P6 + P7 + P8 gives three units of sustainability contribution for one unit of benefit.
+
+::: {.kitekintes title="Transfer example: allocating service capacity (CASE04)"}
+A customer service department divides its staff among four channels (telephone, chat, email, in person). The objectives are cost and waiting time. Waiting time does not grow linearly with utilisation but more and more steeply (Chapter [-@sec-idobeli-kovetkezmenyek]), so the Pareto front is strongly curved: a little extra capacity improves an overloaded channel a great deal and an underloaded one hardly at all. Here too the weighted sum leads to supported points, while the epsilon constraint asks a natural question: what is the lowest cost if the average wait must not exceed three minutes?
+:::
+
+::: {.osszefoglalo}
+- Kantorovich's problem at the plywood factory shows the essence of the chapter: when options compete for scarce resources, the question is the best combination, and the value of the bottlenecks can be measured as a shadow price.
+- Portfolio selection chooses several options at once under shared resource constraints; a ranking of projects is no substitute for comparing packages.
+- The elements of the model are the binary decision variables, the objective function and the constraints (budget, capacity, mutual exclusion, dependency).
+- The knapsack problem is hard in the general case, but for a small problem complete enumeration is guaranteed to solve it and is also a means of verification; of the 256 packages of CASE03, 92 are feasible, and the benefit optimum is P2 + P3 + P4 + P5 (33).
+- Greedy rules do not take dependencies and combinations into account, so they may give a worse package.
+- The Pareto front is the set of non-dominated packages; the weighted sum finds only the supported points, the epsilon constraint the unsupported ones as well.
+- Linear programming works with continuous variables, a linear objective and linear constraints; the optimum is at a vertex of the feasible region, and the shadow price shows the value of one more unit of a scarce resource.
+- The LP solution of the transportation and assignment problems is integer; the Hungarian method (row and column reduction, covering, adjustment) solves the assignment in polynomial time, and it can be considerably better than the greedy assignment.
+- Optimisation gives a narrowed-down choice; selecting the final package means weighing the trade-off between the objectives, the reserve, the risk and the practicability.
+:::
+
+::: {.onell}
+1. What is the difference between selecting one alternative and portfolio selection?
+2. Write down the constraints “at least one of P3 and P8 has to be implemented” and “P6 only if P3 as well”.
+3. Is the package P1 + P2 + P4 feasible? If so, what is its benefit?
+4. Why does the weighted sum not find the package P1 + P3, although it is on the Pareto front?
+5. A manager wants to fund the first four projects of the ranking (P4, P7, P2, P1). What problem do they run into?
+6. In Nóra's bakery the working time increases from 80 to 81 hours. By how much does the daily contribution change, and why would it not change if the starter limit rose from 40 to 41 batches?
+7. In the assignment example Dani falls ill and is replaced by Erika, whose working time is 4 hours for each of the four tasks. Do the tasks of Anna, Bence and Csilla change?
+
+::: {.megoldas}
+1. When selecting a single option, the candidates exclude each other and we choose one; in portfolio selection several options can be implemented at the same time, and the object of the decision is the package, whose feasibility depends on the combined resource needs of the projects and the relationships between them.
+2. $x_3 + x_8 \ge 1$ and $x_6 \le x_3$.
+3. Cost $3 + 4 + 5 = 12$, working hours $5 + 4 + 6 = 15$; the dependency is satisfied (P2 is included) and P7 is not included. It is feasible, and its benefit is $8 + 10 + 14 = 32$.
+4. Because the point P1 + P3 (5 units, 14) lies below the convex hull of the supported points: on the segment connecting the supported points at 3 and 7 units, the value at 5 units would be $9 + (20-9)\cdot2/4 = 14.5$, and 14 is less than this. This package will therefore not be the best under any weighting, although it is not dominated.
+5. The cost of the four projects is $5 + 4 + 4 + 3 = 16$, while the budget is 12; moreover, P1 and P7 exclude each other. The package is infeasible on two counts.
+6. The shadow price of working time is HUF 1,000, so the contribution increases by about HUF 1,000 (the new optimum is $x_1 = 19$, $x_2 = 62$, $z = 181$). The starter constraint is not binding (there is slack of 20 batches at the optimum), its shadow price is 0, and raising the limit changes nothing.
+7. No. Erika does any of the tasks in 4 hours, and according to complete enumeration the only optimum is Anna – calls (4), Bence – data (5), Csilla – website (2), Erika – newsletter (4), 15 hours in total. Erika thus takes Dani's place; the assignment of the others stays the same because their working times have not changed, and the newsletter is no more expensive for Erika than any other task.
+:::
+:::
+
+::: {.forras}
+- Kantorovich, L. V. (1960); Gardner, R. (1990) – the birth of linear programming in the plywood factory and the resolving multipliers [@kantorovich1960; @gardner1990].
+- Kellerer, H., Pferschy, U., Pisinger, D. (2004): *Knapsack Problems.* Springer – the knapsack problem and its variants [@kellerer2004].
+- Ehrgott, M. (2005): *Multicriteria Optimization* – Pareto optimality, supported and unsupported points [@ehrgott2005].
+- Haimes, Y. Y., Lasdon, L. S., Wismer, D. A. (1971) – the epsilon-constraint method [@haimes1971].
+- Hillier, F. S., Lieberman, G. J. (2021): *Introduction to Operations Research* – linear programming, transportation and assignment problems [@hillier2021].
+- Kuhn, H. W. (1955): The Hungarian method for the assignment problem – the Hungarian method [@kuhn1955].
+:::
+
+::: {.labor}
+In Exercise 13 of *Deciding in Practice* you can examine all 256 packages with the portfolio selector (H13) and compare the results of the weighted sum and the epsilon constraint. In view K27 you can follow the linear programming problem of the production plan graphically, and in view K26 the Hungarian method step by step. Workbook E13 carries out the complete enumeration with formulas, without Solver; notebook N13 does the same calculation in Python and checks the dominance test with the directions of the objectives taken into account; it also runs the LP and assignment demos of this chapter.
+:::

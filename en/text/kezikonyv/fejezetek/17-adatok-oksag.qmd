@@ -1,0 +1,196 @@
+# Data, forecasting, causality and model validation {#sec-adatok-oksag}
+
+![](../abrak/gen/terkep-17.svg){width=96%}
+
+::: {.kartya kartya="F17" title="A flu detector that also measured winter" demo="h17-elorejelzes#K15" statusz="valós"}
+In 2008 Google launched its *Flu Trends* service. The idea was simple and captivating: if many people are searching for words such as fever, cough or flu, many people are probably ill. From fifty million search terms the engineers selected the forty-five whose frequency moved most closely with the influenza data of the US public health agency. The model showed where the illness was spreading a week or two ahead of the official reports [@ginsberg2009].
+
+A few years later the wonder had evaporated. The system missed the non-seasonal H1N1 epidemic of 2009 completely, and in February 2013 it indicated more than twice as many flu-related doctor visits as the agency measured. It turned out afterwards that some of the selected terms simply went together with winter, not with influenza: the model was “part flu detector, part winter detector”. Meanwhile the search engine had changed, and so had the habits of its users [@lazer2014].
+
+The lesson is not that big data is useless. The lesson is that things occurring together does not tell you *why* they occur together, and if you do not know why, you do not know when they will stop doing so either.
+
+**The point:** The accuracy of a data model in the past is no guarantee for the future. You need to know what the data measure, which question the model answers, and what holds the observed relationship together.
+
+**Question:** Which of your indicators do you rely on without really knowing what drives it?
+:::
+
+Part Five of the book examines how the system in which we intervene with a decision behaves. We often rely on data for this: we estimate the future from past demand, waiting times and costs, and draw conclusions about the effects of interventions. This chapter separates two questions that are often confused. **Forecasting** asks what will happen if everything goes on as before. The **causal** question asks what would happen if we *intervened*. A model can be excellent at the first and completely misleading at the second [@shmueli2010].
+
+This chapter is not a manual of data analysis. It is about how to *think* about data and models before you base a decision on them: what data can and cannot tell you, when a relationship means a cause, and how to check a forecasting model. The methods of data analysis, from regression through decision trees and neural networks to clustering, are covered in detail, with Python examples, in the open textbook *Data Science – A Tool for Efficiency* [@abonyi2026adat].
+
+::: {.cel}
+By the end of this chapter you will be able to
+
+- assess the quality, representativeness and measurement error of data;
+- separate the question of estimation from the question of intervention;
+- choose a simple baseline model (mean model, seasonal naive) and measure a more complex model against it;
+- compare the test errors of models using a time-ordered training–test split, without data leakage;
+- recognise a common cause in a causal diagram, and explain why correlation does not justify a causal interpretation;
+- describe the role of feedback, data drift and monitoring.
+:::
+
+The chapter starts with the difference between causality and association: three types of question and two instructive stories. It then turns to data quality and to checking forecasting models, using CASE04. The fourth section deals with causal diagrams and black-box models, the fifth with keeping track of models in use. The chapter closes with a short map of methods, showing which technique to look for with which question.
+
+## What do we see, and what causes it? {#sec-oksag-letra}
+
+![The ladder of causation. Three different questions, each requiring more knowledge of the system than the last: what goes together, what happens if I intervene, and what would have happened if I had decided otherwise.](../abrak/gen/f17-letra.svg){#fig-letra width=96%}
+
+Questions about data fall into three levels (Figure [-@fig-letra]) [@pearl2018]. The first level is **association**: what do I see? How often do two things occur together? Data can answer this question on their own, and most forecasting models are built on it. The second level is **intervention**: what happens if I do it? Data answer this question only if we know how they came about. The third level is the **counterfactual** question: what would have happened if I had decided otherwise? This requires a model of how the system works. Management decisions are almost always about the second and third levels, whereas the available data are mostly about the first.
+
+Confusing the levels has led to famous mistakes. In the Second World War the American air force studied where it would be worth putting armour on its bombers. The aircraft that returned had the most bullet holes in the fuselage and the wings, so it seemed obvious to reinforce them there. Abraham Wald, a mathematician born in Hungary, in Kolozsvár (today Cluj-Napoca, Romania), pointed out that the data covered only the aircraft that *made it home*. The places to armour are those where the returning aircraft show *no* damage, such as the engines, because the aircraft hit there did not come back [@mangel1984]. The data did not lie; they were simply not about what the question was about.
+
+Another example comes from medicine. For decades many observational studies showed that heart disease was less common among women receiving hormone replacement therapy during the menopause. The obvious conclusion was that hormone replacement protects the heart. But when the results of a large randomised trial were published in 2002, it turned out that the treatment did not reduce the risk of cardiovascular events but increased it [@rossouw2002]. In the observational data, the women who chose hormone replacement had a healthier lifestyle to begin with: the common cause, not the treatment, explained the association. The same trap is present in every organisation where a measure is chosen by people who behave differently in the first place.
+
+## Data quality, representativeness and measurement error {#sec-adatminoseg}
+
+A data model cannot be better than its data. Before fitting any model, we have to ask three questions. **What exactly do the data measure?** “Waiting time” may be the time from arrival to the start of service or to its end; “demand” may be the number of enquiries received or the number served, and the two differ if many people give up on overloaded days. **Are the data representative of the decision situation?** Customer service data collected during an epidemic do not necessarily describe demand today. **How large is the measurement error, and is there a systematic bias?** Times recorded by hand are rounded; missing days are not random if it was precisely on the busiest days that nobody had time to record anything.
+
+In Section [-@sec-ertekelesi-tablazat] we treated missing data as a separate status; the same applies to data models. For every data set, the book states whether the data are measured, estimated, expert-based or synthetic, and when they were recorded.
+
+## Category models, linear regression and nonlinearity {#sec-regresszio}
+
+The simplest forecasting models are **category models**: we divide the data into groups (for example by day of the week) and predict the group mean for every group. A category is good if the variation within the groups is small compared with the variation between them [@page2018]. **Linear regression** describes the target variable (demand) as a linear combination of explanatory variables (day of the week, trend) and estimates the coefficients by the method of least squares [@hastie2009]. Regression also contains the category model: the days of the week are included as so-called dummy variables.
+
+Real relationships are often nonlinear: waiting time rises ever more steeply as utilisation grows (Chapter [-@sec-idobeli-kovetkezmenyek]). Nonlinearity can be handled with transformed variables or with more flexible models, but every additional degree of flexibility brings the risk of **overfitting**: the model also learns the noise in the training data and performs worse on new data. This is why models have to be checked on data that are independent of the training data.
+
+## Training and test data, splitting by time {#sec-idorendi-felosztas}
+
+::: {.kartya kartya="K15" title="Is the model good, or does it just remember?" demo="h17-elorejelzes#K15"}
+A forecasting model fits past data almost perfectly. Yet in its first real month it is often wrong, because the future data reserved for testing had also been used in the fitting.
+
+**The point:** A forecasting model has to be checked on data that were not used for fitting; in a time series, these must be set apart in chronological order.
+
+**Question:** Where would you draw the line between training and test data in a two-year time series?
+:::
+
+The quality of a forecasting model is measured by its error on previously unseen data. To obtain this, we split the data into **training** and **test data**: we fit the model on the training data only, and use the test data for evaluation only. With time series the split must be **time-ordered**: the training data are the past, the test data the future. With a random split the model would also learn from future data, which is impossible in reality [@hyndman2021].
+
+::: {.eset eset="4" title="CASE04 – Forecasting daily demand"}
+A customer service centre examines two years of daily enquiry data. Demand has a strong weekly pattern (highest on Mondays, low on Saturdays, closed on Sundays) and grows moderately, by about 10% a year. The first 18 months (469 opening days) are the training data, the last six months (157 days) the test data (Figure [-@fig-felosztas]). The data are synthetic.
+:::
+
+![Weekly average of the daily demand in CASE04 over two years, with the time-ordered training–test split. The models are fitted on the green section only and evaluated on the turquoise section.](../abrak/gen/f18-felosztas.svg){#fig-felosztas width=100%}
+
+We compare three models. The **mean model** predicts the average of the training data for every day. The **seasonal naive** model predicts the value of the same day one week earlier. The **regression** uses the days of the week and a linear trend. The first two are **baseline models**: every more complex model has to beat them, otherwise there is no point in having it.
+
+## Error measures and the uncertainty range {#sec-hibamertek}
+
+We use two common error measures. The **mean absolute error** $\text{MAE} = \frac1n\sum|y_i - \hat y_i|$ is the average size of the errors in the original unit of measurement. The **root mean squared error** $\text{RMSE} = \sqrt{\frac1n\sum(y_i - \hat y_i)^2}$ penalises large errors more heavily.
+
+| Model | MAE (enquiries/day) | RMSE |
+|:--|--:|--:|
+| mean model | 124.0 | 146.1 |
+| seasonal naive | 27.3 | 33.9 |
+| regression (days of the week + trend) | **23.5** | **28.2** |
+| regression with data leakage (incorrect) | 22.0 | 26.3 |
+
+: Test error of the CASE04 models (157 days) {#tbl-elorejelzes}
+
+The mean model is very weak because it ignores the weekly pattern. The seasonal naive model is already good: it simply repeats last week's value. The regression is somewhat better, because it averages out random fluctuation and also follows the trend. The difference from the seasonal naive model is about 14% (MAE), a noticeable but not dramatic improvement in a capacity plan.
+
+The last row of the table is a warning. If we fit the regression on *all* the data and only then evaluate it on the test set, the error looks smaller (22.0). This is **data leakage**: information from the test data has found its way into the model, so the test error paints too rosy a picture [@kaufman2012]. In reality future data are not available, so the future error will be closer to 23.5. Subtler forms of leakage are also common, for example when the parameters of normalisation are calculated from the full data set.
+
+A forecast is never a single number. An **uncertainty range** can also be estimated from the test residuals: if the errors are roughly normally distributed, twice the RMSE is approximately the half-width of the 95% range. In CASE04, a forecast of 450 enquiries for an average day therefore comes with a range of $\pm 56$, and the capacity plan has to be ready for this too.
+
+::: {.demo app="h17-elorejelzes" nezet="K15" magassag="1000" title="Try it: forecast checker"}
+First guess which model will be best on the test. Then move the training–test boundary, switch models, and turn on fitting with leakage. The app shows the test errors and how leakage distorts the evaluation.
+:::
+
+## Correlation, causal diagrams and intervention {#sec-oksag}
+
+The new head of the customer service centre goes through last year's data and is surprised: more agents were working on the crowded days, yet waiting times were longer. Their first thought is that the extra people just get in each other's way. Then they remember that the rota was drawn up on the basis of expected traffic. This is what happens in CASE04 too: managers schedule more agents on days that are expected to be busy. If we look at the relationship between staffing and waiting time in past data, we find a *positive* association: more agents go together with longer waits (slope $+0.22$ minutes per person, correlation 0.22). One could conclude from this that increasing staff numbers makes things worse. That is wrong.
+
+The **causal diagram** (Figure [-@fig-oksagi]) shows what is going on. Demand is a **common cause** (*confounder*): it increases staffing (the manager schedules more people) and waiting as well (more customers, a longer queue). The true effect of staffing on waiting is *negative*: at the same demand, each additional agent cuts the wait by 1.5 minutes. If we include demand in the regression, the coefficient of staffing becomes $-1.43$, close to the true effect.
+
+![Causal diagram of the relationship between staffing and waiting in CASE04. Demand is the common cause; the raw association is positive, the effect adjusted for demand is negative. Synthetic data.](../abrak/gen/f18-oksagi.svg){#fig-oksagi width=82%}
+
+Causal modelling makes a precise distinction between **observation** ($P(Y \mid X = x)$: what we see when staffing is $x$) and **intervention** ($P(Y \mid \text{do}(X = x))$: what happens if we *set* staffing to $x$) [@pearl2009]. The two agree only if there is no common cause, or if we take it into account. The causal diagram is a tool for deciding which variables have to be included in the adjustment and which must not be [@hernan2020].
+
+::: {.hiba title="A good predictor is not necessarily a good intervention model"}
+A coefficient and good test accuracy do not in themselves justify a causal interpretation. A model that predicts waiting superbly from staffing (because staffing signals demand) can be completely wrong about an intervention. A causal conclusion requires a claim about the causal structure, supported by data, an experiment or expert knowledge.
+:::
+
+### Black-box models {#sec-fekete-doboz}
+
+::: {.kartya kartya="D41" title="What do you know about a model you cannot see into?" demo="h17-elorejelzes#D41"}
+Two forecasting models are equally accurate on past data. One predicts from demand, the other from the number of staff on the rota. When management takes on two new colleagues for the quiet days, the two models give opposite forecasts.
+
+**The point:** The accuracy of a model's output does not reveal which relationships it relies on, nor, therefore, how it will behave after an intervention.
+
+**Question:** What would you ask the maker of a model before basing an intervention on its predictions?
+:::
+
+We may know the inputs and outputs of a system without understanding how it works inside. This is particularly common with data-driven models. Two cultures have long lived side by side in statistical modelling: one aims to describe the mechanism, the other to predict as accurately as possible [@breiman2001]. Black-box models (complex neural networks, for example) are often more accurate, but they do not say which relationships they are built on, just as Google's flu model did not say that part of what it measured was winter. For high-stakes decisions it is therefore better, where possible, to use a model that is interpretable from the start than to explain a black box afterwards [@rudin2019]. Figure [-@fig-feketedoboz] shows why: two models are equally accurate on past data but lead to opposite conclusions about an intervention.
+
+![The different internal assumptions of two models that are equally accurate on past data. After an intervention they give opposite forecasts.](../abrak/gen/f18-feketedoboz.svg){#fig-feketedoboz width=96%}
+
+::: {.demo app="h17-elorejelzes" nezet="D41" magassag="860" title="Try it: two black boxes"}
+Two models predict the same past data with nearly the same error. Reveal their internal assumptions, then apply an intervention (two new colleagues on the quiet days) and see what they predict.
+:::
+
+## Feedback, data drift and monitoring {#sec-monitorozas}
+
+Once a forecasting model is in use, it continues to operate in a changing environment. Three phenomena need watching. **Feedback:** if we make decisions on the basis of the model's forecast (scheduling more agents, for example), the decision changes the future data (waiting falls), and the model may learn its own effect. **Data drift** and *concept drift*: the structure of demand changes, for example because a new online service means that fewer people come in person, and the model is wrong more and more often [@gama2014]. **Monitoring:** the error of the model must be tracked continuously, and the size of error at which it has to be refitted or rethought must be fixed in advance. This is the data-model version of the review thresholds in Section [-@sec-adaptiv].
+
+::: {.kitekintes title="Transfer example: cost and mileage (CASE02)"}
+In the data on the CASE02 organisation's earlier vehicles, those with higher mileage had lower maintenance costs per kilometre. One could conclude that more driving reduces the unit cost of maintenance. The causal diagram, however, warns of a common cause: the more reliable vehicles were assigned to the long journeys, and these needed fewer repairs to begin with. The effect of an operational intervention (such as increasing mileage) cannot be estimated from the raw association.
+:::
+
+## A map of methods: which tool for which question? {#sec-modszerterkep}
+
+The toolkit of data analysis is vast, and a manager does not have to know all of it. What is worth knowing is which method to look for with which question, and what to ask the analyst. The table below lists the most common types of question and the names of the techniques that belong to them; a detailed treatment can be found in the textbook *Data Science – A Tool for Efficiency* [@abonyi2026adat].
+
+| Question | Typical methods | What to ask the analyst |
+|:--|:--|:--|
+| What can we expect if everything goes on as it is? | baseline models (mean, seasonal naive), exponential smoothing, ARIMA, regression, decision trees and tree ensembles, neural networks | Which baseline model did it beat, and on what time-ordered test? |
+| Who resembles whom? | clustering (k-means, hierarchical, fuzzy), dimensionality reduction (principal component analysis) | Which distance measure, how many groups, and what makes the grouping stable? |
+| What deviates from the usual? | anomaly detection, control charts | What is the rate of false alarms? |
+| What happens if I intervene? | randomised experiment, A/B test, causal diagram and adjustment, matching | What is the common cause, and how did we rule it out? |
+| What would have happened if we had not intervened? | natural experiment, difference-in-differences, regression discontinuity, instrumental variable | What is the control group, and why does it resemble the treated group? |
+
+: Types of question, families of methods and the checking questions that go with them {#tbl-modszerterkep}
+
+The third column of the table is the most important. A good analysis does not only deliver a result; it also tells you what it measured itself against, what it ruled out, and when it would cease to be valid.
+
+::: {.osszefoglalo}
+- Questions about data have three levels: association, intervention and the counterfactual question; management decisions are mostly about the second and third.
+- The stories of Wald's bombers and of hormone replacement show that the selection of data and a common cause can paint a picture quite different from the true effect.
+- Before building a data model, clarify what the data measure, whether they are representative, and how large the measurement error is.
+- The forecasting question and the causal question are different; a good predictor is not necessarily a good intervention model.
+- Every more complex model must be measured against baseline models (mean, seasonal naive); in CASE04 the regression, with an MAE of 23.5, is somewhat better than the seasonal naive model with 27.3.
+- Time series need a time-ordered training–test split; data leakage shows an error that is too optimistic.
+- A common cause can even turn a correlation in the direction opposite to the causal effect; the causal diagram shows what has to be adjusted for.
+- The accuracy of black-box models does not reveal how they behave after an intervention; when the stakes are high, an interpretable model has the advantage.
+- A model in use has to be monitored because of feedback and data drift.
+:::
+
+::: {.onell}
+1. What is the difference between the probability of observation and of intervention, $P(Y \mid X = x)$ and $P(Y \mid \text{do}(X = x))$?
+2. Why must a time series not be split randomly into training and test data?
+3. Calculate the MAE and the RMSE if the three test errors are 10, −20 and 30.
+4. In CASE04, why is the raw association between staffing and waiting positive if the true effect of staffing is negative?
+5. An analyst calculates the mean and standard deviation for normalisation from the full data set, then splits it into training and test data in time order. What is the problem?
+
+::: {.megoldas}
+1. The first describes what we observe in the cases where $X = x$ held; the second describes what would happen if we set $X$ to $x$ by intervening. If there is a common cause, the two differ.
+2. Because the model would then also learn from future data, which is impossible in real forecasting; the test error would be too optimistic.
+3. $\text{MAE} = (10 + 20 + 30)/3 = 20$; $\text{RMSE} = \sqrt{(100 + 400 + 900)/3} = \sqrt{466.7} \approx 21.6$.
+4. Because demand is a common cause: on busy days there are more agents and the queue is longer too. The raw association reflects demand, not the effect of staffing.
+5. Data leakage: information from the test data gets into the model through the normalisation parameters. The parameters must be calculated from the training data only, and the test data transformed with those same parameters.
+:::
+:::
+
+::: {.forras}
+- Lazer, D. et al. (2014): The parable of Google Flu – the traps of big data [@lazer2014].
+- Pearl, J., Mackenzie, D. (2018): *The Book of Why* – the ladder of causation [@pearl2018].
+- Abonyi, J. (2026): *Data Science – A Tool for Efficiency* – a detailed, practical treatment of the methods of data analysis [@abonyi2026adat].
+- Shmueli, G. (2010): To explain or to predict? – the difference between explanatory and predictive modelling [@shmueli2010].
+- Hyndman, R. J., Athanasopoulos, G. (2021): *Forecasting: Principles and Practice* – baseline models, time-ordered validation [@hyndman2021].
+- Pearl, J. (2009): *Causality*; Hernán, M. A., Robins, J. M. (2020): *Causal Inference: What If* [@pearl2009; @hernan2020].
+- Kaufman, S. et al. (2012) – the forms of data leakage [@kaufman2012].
+- Rudin, C. (2019) – interpretable models for high-stakes decisions [@rudin2019].
+:::
+
+::: {.labor}
+In Exercise 17 of the volume *Deciding in Practice* you can use the forecast checker (H17) to compare the CASE04 models with a time-ordered split, and try out the effect of data leakage and of a common cause. Notebook N17 carries out the full analysis: data sheet, baseline models, regression, test error and a causal example; the preprocessing of the test set uses the parameters of the training data only.
+:::

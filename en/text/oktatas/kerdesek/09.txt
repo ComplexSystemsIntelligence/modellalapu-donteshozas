@@ -1,0 +1,140 @@
+# 9. AHP: pairwise comparison
+
+@ sec-ahp-hierarchia
+E: What levels does an AHP hierarchy consist of?
++ the overall goal, groups of objectives, criteria, and at the lowest level the alternatives
+- alternatives, risks, costs, benefits
+- decision makers, stakeholders, experts, analysts
+- facts, assumptions, judgements, decisions
+= It is essentially the objectives tree with a level of alternatives added.
+
+E: What is wrong with the question “How much more important is economy than environmental impact?”
++ it does not say how large the differences in economy and environmental impact are, so it falls into the same trap as an importance question without ranges
+- it is too long, so respondents do not understand it
+- it compares only two elements when it should compare three
+- environmental impact cannot be quantified
+= A good question names the differences being compared; otherwise the meaning of the judgement is uncertain.
+
+@ sec-ahp-matrix
+S: How many independent pairwise judgements are needed for a 6 × 6 pairwise comparison matrix?
+> 15 ± 0 judgements
+= n(n − 1)/2 = 6 · 5 / 2 = 15; the other elements follow from the reciprocal property and the ones on the diagonal.
+
+E: What does it mean that a pairwise comparison matrix is positive reciprocal?
++ all its elements are positive, a_ji = 1/a_ij, and there is 1 on the diagonal
+- each of its rows sums to 1
+- it is symmetric: a_ji = a_ij
+- all its elements are integers between 1 and 9
+= It is therefore enough to give the elements above the main diagonal.
+
+S: In a matrix a₁₂ = 2 and a₂₃ = 3. What value of a₁₃ would make the matrix consistent?
+> 6 ± 0
+= Consistency: a₁₃ = a₁₂ · a₂₃ = 2 · 3 = 6. If the value given is 5, the matrix is not consistent.
+
+E: What does a judgement of 5 mean on Saaty’s scale?
++ one element is strongly more important than the other
+- the two elements are equally important
+- one element is moderately more important
+- one element is absolutely more important
+= 1: equal, 3: moderately, 5: strongly, 7: very strongly, 9: absolutely; the even numbers are intermediate grades.
+
+S: What is the first element of the priority vector of the consistent matrix A = (1, 2, 4; 1/2, 1, 2; 1/4, 1/2, 1) (to three decimal places)?
+> 0.571 ± 0.002
+= For a consistent matrix, any normalised column gives the priorities: (1, 1/2, 1/4) → (4/7, 2/7, 1/7) ≈ (0.571, 0.286, 0.143).
+
+@ sec-ahp-sajatvektor
+E: What guarantees that a positive pairwise comparison matrix has a unique positive priority vector?
++ the Perron–Frobenius theorem: a positive matrix has a unique largest positive eigenvalue and a positive eigenvector
+- Bayes’ theorem
+- the central limit theorem
+- the von Neumann–Morgenstern theorem
+= The priorities are given by the principal right eigenvector: A w = λ_max w, with components summing to 1.
+
+I+: The largest eigenvalue of a consistent n × n matrix is exactly n.
+= This is why departure from consistency can be measured by the size of λ_max − n.
+
+@ sec-ahp-konzisztencia
+S: The largest eigenvalue of a 4 × 4 matrix is 4.24. What is the consistency index (CI)?
+> 0.08 ± 0.002
+= CI = (λ_max − n)/(n − 1) = (4.24 − 4)/3 = 0.08.
+
+S: For the previous matrix (CI = 0.08, n = 4), what is the consistency ratio using Saaty’s RI table (RI₄ = 0.90)? (to three decimal places)
+> 0.089 ± 0.002
+= CR = CI / RI₄ = 0.08 / 0.90 ≈ 0.089, below the practical limit of 0.10.
+
+E: What does a circular set of judgements show (economy three times more important than environment, environment three times more than usability, usability twice more than economy)?
++ a strong contradiction: CR ≈ 0.86, far above the 0.10 warning value
+- perfect consistency
+- that the three elements are equally important
+- that the matrix is not reciprocal
+= λ_max = 4.002, CI = 0.501, CR = 0.501 / 0.58 ≈ 0.864. CR flags the contradiction but does not say which judgement should be changed.
+
+E: An analyst says that CR = 0.03 proves that the group’s weights are correct. What is the right objection?
++ CR measures only the internal consistency of the judgements, not their correctness: a consistently wrong set of judgements can also be consistent
+- 0.03 is too low and therefore suspicious
+- CR is meaningful only for a 3 × 3 matrix
+- CR has to be exactly 0
+= The trade-offs have to be checked separately with the decision maker; a high CR, on the other hand, is an invitation to talk.
+
+I+: The table of random indices used to calculate the consistency ratio has to be named.
+= The RI values differ slightly depending on how the simulation was run; the limit of 0.10 is a practical rule of thumb.
+
+@ sec-ahp-geom
+E: How does the geometric mean procedure calculate priorities?
++ multiply the elements of each row, take the n-th root, then normalise the resulting values to sum to one
+- add up the elements of each column and normalise
+- normalise the elements on the diagonal of the matrix
+- take the arithmetic mean of the judgements
+= This is the procedure of Crawford and Williams (1985); it is simpler than the eigenvector.
+
+I+: For a 3 × 3 matrix the geometric mean procedure and the eigenvector procedure always give the same priority vector, even if the matrix is inconsistent.
+= For larger inconsistent matrices the two generally differ slightly; for consistent matrices they always agree.
+
+@ sec-ahp-vs-mavt
+E: What is the difference between full AHP and a value model weighted with AHP?
++ full AHP also compares the alternatives pairwise; the weighted value model determines only the criterion weights this way and evaluates the alternatives with value functions that have fixed anchors
+- full AHP does not use a hierarchy
+- the AHP-weighted value model does not calculate consistency
+- they are the same thing under different names
+= It is important to say which one you are using.
+
+E: In which procedure can rank reversal occur, and why?
++ in full AHP, because the priorities of the alternatives are normalised, so a new alternative can change the order of the existing ones
+- in the AHP-weighted value model, because the anchors are fixed
+- in both, because of the consistency ratio
+- in neither
+= Belton and Gear (1983) were the first to point this out; with fixed anchors the values of the alternatives do not depend on one another.
+
+S: In CASE02 the weight of the usability group of objectives is 0.429, and within it range is twice as important as service points and as comfort. What is the global weight of range? (to three decimal places)
+> 0.214 ± 0.002
+= Local priorities (2, 1, 1)/4 = (0.5, 0.25, 0.25); global weight 0.429 · 0.5 ≈ 0.214.
+
+E: What happens to the CASE02 ranking with the weights obtained from AHP?
++ A comes top, narrowly ahead of D (73.39 and 73.04 points)
+- D stays top by a wide margin
+- C comes top
+- the ranking does not change
+= The reason: the pairwise judgements give range a larger weight than the base case (A overtakes above a range weight of 0.1855), and the AHP questions did not refer to the ranges.
+
+@ sec-ahp-csoport
+P: Match each method of group aggregation with its description.
+~ AIJ :: a single matrix is formed from the element-wise geometric mean of the judgements
+~ AIP :: the separately calculated priority vectors of the participants are averaged
+~ circular judgements :: flagged by a high consistency ratio
+~ consistent matrix :: every judgement follows from the others
+= According to Forman and Peniwati (1998), the method of aggregation should always be stated.
+
+E: Why are individual judgements aggregated in AIJ with the geometric (and not the arithmetic) mean?
++ because the geometric mean preserves the reciprocal property: the averaged matrix remains positive reciprocal
+- because the geometric mean is always larger
+- because this makes the consistency ratio zero
+- because the arithmetic mean is not defined for positive numbers
+= The arithmetic mean of 3 and 1/3 is 1.67, and that of their reciprocals is also 1.67, which is a contradiction; the geometric mean is 1 in both directions.
+
+@ sec-ahp
+E: What is the essence of Benjamin Franklin’s “moral algebra”?
++ write the arguments for and against in two columns, strike out arguments or groups of arguments of equal weight in pairs, and see which way the balance tips
+- assign a score to every argument and add them up
+- consider only the strongest argument
+- make the decision by drawing lots
+= Comparing two things is easier than weighing everything at once; this is the basic idea of pairwise comparison.

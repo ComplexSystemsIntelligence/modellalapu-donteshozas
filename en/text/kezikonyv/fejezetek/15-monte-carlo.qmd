@@ -1,0 +1,372 @@
+# Monte Carlo simulation and uncertain consequences {#sec-monte-carlo}
+
+![](../abrak/gen/terkep-15.svg){width=96%}
+
+::: {.kartya kartya="F15" title="A game of solitaire in Los Alamos" demo="h15-szimulacio#D38" statusz="valós"}
+In 1946 the Polish-born mathematician Stanisław Ulam was convalescing from a severe case of encephalitis. He played solitaire in bed, and after a while he began to wonder what the chances were that a Canfield solitaire laid out with 52 cards would come out. He tried to calculate it, but the number of possible deals and moves was hopelessly large. Then it occurred to him that it would be much simpler to play it a hundred times and count how often it came out [@eckhardt1987].
+
+Ulam was working in Los Alamos at the time, where they had to calculate how neutrons spread through matter, a problem that was just as hopeless with formulas. He realised that the idea of the solitaire could be carried over: the computer can “play out” the random paths of many thousands of neutrons, and the answer can be read from the average of the many trials. He developed the method together with John von Neumann on the first electronic computers. Its name came from their colleague Nicholas Metropolis, after an uncle of Ulam's who borrowed money from relatives because he “just had to go to Monte Carlo” [@metropolis1987].
+
+The idea is older, however. In 1777 the French naturalist Georges-Louis Leclerc de Buffon described how, if a needle is dropped on a floor ruled with parallel lines, the probability that it crosses a line depends on the number $\pi$ [@buffon1777]. So if we drop a needle often enough and count the crossings, we can also estimate the value of $\pi$: we are measuring a geometric constant with random experiments (Figure [-@fig-buffon]).
+
+**The point:** What is hard to calculate is often easy to play out many times. The distribution of many random trials can answer even questions for which there is no formula.
+
+**Question:** In which of your decisions would it help if you could play out the next five years a thousand times and see how often the worst case occurs?
+:::
+
+![Measuring with chance. On the left, Buffon's needles: the proportion of needles that cross a line depends on $\pi$, so $\pi$ can be estimated by dropping needles. On the right, the area of an irregular lake: of the random points scattered over the square, the proportion that falls in the lake is the proportion of the area.](../abrak/gen/f15-buffon.svg){#fig-buffon width=100%}
+
+A decision tree describes uncertainty with a few discrete events. In many decisions, however, the uncertain quantities are continuous (energy price, mileage, demand), and there are many of them at once. In such situations we estimate the distribution of the consequences by **Monte Carlo simulation**: we draw random samples from the uncertain inputs many times, calculate the consequence for each sample, and analyse the distribution of the values obtained. The first scientific description of the method appeared in 1949 [@metropolis1949]; today it is one of the basic tools of risk analysis [@vose2008]. In this chapter we simulate the five-year cost of CASE02 and connect the result to the multi-criteria evaluation. As with Ulam's solitaire, what matters here is not the formula but the picture that emerges from the many futures played out: what the average is, and how frequent a very bad year is.
+
+::: {.cel}
+By the end of this chapter you will be able to
+
+- choose justified distributions for the uncertain inputs of a decision problem;
+- handle dependence between inputs and common risk factors;
+- formulate and run a simple simulation model with a fixed random seed;
+- summarise the distribution of the results (mean, standard deviation, quantiles, exceedance probability);
+- distinguish input uncertainty from the error of the Monte Carlo estimate itself;
+- explain the central limit theorem and the conditions for applying it;
+- calculate process capability indices ($C_p$, $C_{pk}$) and defect rates, and interpret the Six Sigma target and its assumptions;
+- recognise the characteristics of a random walk, and relate winning streaks to the number of those who try;
+- connect the result of a simulation to a multi-criteria evaluation.
+:::
+
+The chapter begins with uncertain inputs and the choice of distributions. It then discusses the role of dependence and common risk factors, followed by sampling, repeatability and simulation error. The fourth section presents the central limit theorem: why the sum of many small effects is close to normal, and when it is not. Next come the summary of the results and then process capability and Six Sigma, which translates the tails of the normal distribution into the language of quality management. The chapter closes with sensitivity, the random walk (luck and skill) and finally the link between simulation and evaluation.
+
+## Uncertain inputs and distributions {#sec-eloszlasok}
+
+::: {.kartya kartya="D38" title="What comes out if you play it a thousand times?" demo="h15-szimulacio#D38"}
+The cost table contains a single number each for the energy price, the mileage and the repairs. All three are uncertain. If you could play out the five years a thousand times, the total cost would be different every time.
+
+**The point:** Simulation produces the full distribution of the consequences from the uncertain inputs.
+
+**Question:** What cost would you prepare for if you wanted to exceed the budget no more than once in twenty times?
+:::
+
+![The structure of the CASE02 cost simulation. We calculate the cost of the candidates from the uncertain inputs through common samples; the prices of fuel and electricity are linked by a common factor.](../abrak/gen/f16-folyamat.svg){#fig-mc-folyamat width=96%}
+
+The first step of a simulation is to identify the uncertain inputs and to specify a **probability distribution** for each. We choose the distribution on the basis of data, knowledge of the mechanism or expert judgement [@vose2008]. The most common choices are:
+
+- **triangular distribution:** if we know only the smallest, the most likely and the largest value (common with expert judgement);
+- **lognormal distribution:** for positive, right-skewed quantities such as prices, where relative changes matter;
+- **Bernoulli distribution:** for rare yes–no events, such as a major repair;
+- **normal distribution:** for the sum of many small, independent effects, provided that negative values cause no problem.
+
+::: {.eset eset="2" title="CASE02 – Simulation model of the total cost of ownership"}
+The five-year cost consists of a fixed part (purchase, maintenance, insurance, minus the residual value), the cost of energy, and a rare, large repair item. The uncertain inputs are as follows. Annual mileage has a triangular distribution (20, 25 and 32 thousand km); the price of fuel is lognormal with a mean of HUF 600/l and a relative standard deviation of 15%; the price of electricity is lognormal with a mean of HUF 80/kWh and a relative standard deviation of 25%. The probability of a major repair within five years is 15% for A (HUF 1.5 million), 10% for B (1.2 million), 5% for C (0.5 million, mostly covered by the lease) and 8% for D (3.0 million, battery replacement). We chose the fixed part so that the expected cost equals the deterministic C1 value (HUF 10, 12, 14 and 11 million); this is an initial assumption of the model, not an adjustment made afterwards. The figures are illustrative.
+:::
+
+## Dependence and common risk factors {#sec-fuggoseg}
+
+Inputs are rarely independent of each other. The prices of fuel and electricity move together during an energy market shock; mileage and maintenance costs grow together. If we ignore dependence, the simulation misjudges the risk: it shows the distribution of the results as too narrow or too wide, and it misjudges the comparison of the candidates.
+
+In CASE02 the two energy prices are linked by a **common energy price factor**: the logarithm of each price consists of a common and an individual random component, with a common weight of $\rho = 0.6$. The other important principle is the use of **common random numbers**: in a given sample the same mileage and the same energy market situation apply to every candidate. The simulation thus measures how the candidates behave *in the same future*, and does not mix up the difference between the candidates with random variation between samples.
+
+The effect of dependence is moderate here but clearly visible. With correlated prices the probability that D is cheaper than A over five years is 16.4%; with independent prices it is 18.6%. Because of the correlation the energy costs of the two candidates move together, so the difference between them varies less, and D gets ahead of A less often.
+
+::: {.hiba title="Independent sampling is no substitute for common risk"}
+If we simulate every candidate with separate, independent samples, or treat the inputs as independent although they have a common cause, the simulation gives a false picture. An energy market shock affects every candidate at the same time, and it has to be described that way in the model too. An input distribution that is too narrow likewise gives a result that looks precise but is misleading: a simulation cannot be more certain than its inputs.
+:::
+
+## Sampling, repeatability and simulation error {#sec-szimulacios-hiba}
+
+A simulation takes $N$ samples. The mean obtained as a result is itself random: another set of $N$ samples would give a slightly different one. This is the **Monte Carlo error**, measured by the **standard error**: $\text{SE} = s/\sqrt{N}$, where $s$ is the sample standard deviation. The standard error decreases with the square root of the sample size: four times as many samples halve the error (Figure [-@fig-konvergencia]).
+
+![Estimate of the mean cost difference between D and A as a function of the sample size, with twice the standard error. The estimate tends to the theoretical HUF 1.0 million, and the error decreases at a rate of $1/\sqrt{N}$.](../abrak/gen/f16-konvergencia.svg){#fig-konvergencia width=82%}
+
+It is important to distinguish between two kinds of uncertainty. **Input uncertainty** is a property of the world (we do not know what the price of energy will be); the simulation *describes* it, and it does not decrease with more samples. **Monte Carlo error** is a property of the calculation; with more samples it can be made as small as we like. In CASE02, with 20,000 samples, the standard error of the mean costs is HUF 0.004–0.007 million, whereas their standard deviation is HUF 0.5–1.0 million: the calculation is precise, the world is uncertain.
+
+For **repeatability** we need a fixed random *seed*: the same seed gives the same result. A random seed, however, does not guarantee identical samples across programs and platforms (Excel, Python and the browser use different random number generators). To check one format against another, the book therefore uses a **fixed sample table**: 1,000 pre-generated samples that the H15 app, the E15 workbook and the N15 notebook all read, and on which they must give exactly the same result. The “native” run, with the program's own random numbers, is a separate mode whose result we examine with a statistical tolerance.
+
+## The sum of many small effects: the central limit theorem {#sec-clt}
+
+::: {.kartya kartya="K28" title="Why is the sum of many small effects bell-shaped?" demo="h15-szimulacio#K28"}
+Sunday afternoon, a board game. Bálint is rolling three dice, and his grandmother, who has been playing for fifty years, remarks: “ten or eleven, that's what comes up most; I've never seen an eighteen.” At first Bálint suspects loaded dice, then he takes out a sheet of paper and starts counting up the possibilities.
+
+**The point:** The sum of many independent small effects has a nearly normal (bell-shaped) distribution, whatever the distribution of the individual effects; the standard deviation of the sum grows only with the square root of the number of terms.
+
+**Question:** What shape will the distribution of the sum of thirty dice have, and what about that of the mean of a simulation with twenty thousand samples?
+:::
+
+The standard error in the previous section, $s/\sqrt N$, is a consequence of a deeper regularity. If $X_1, X_2, \dots, X_n$ are independent, identically distributed random variables with expected value $\mu$ and finite variance $\sigma^2$, then their sum has expected value $n\mu$ and standard deviation $\sigma\sqrt n$, and according to the **central limit theorem** the distribution of the standardised sum tends to the standard normal distribution as $n$ increases:
+$$
+\frac{X_1 + \dots + X_n - n\mu}{\sigma\sqrt{n}} \;\xrightarrow{\;n \to \infty\;}\; \mathcal N(0, 1) .
+$$ {#eq-clt}
+The theorem also holds without identical distributions, provided that the terms are independent and none of them dominates the sum [@feller1968]. This is why a normal approximation can describe many measurement errors, the variation in the weight of a product or the cost of a portfolio made up of many small items: each is the sum of many tiny effects that are independent of one another [@page2018].
+
+::: {.pelda title="Bálint's dice"}
+One die has an expected value of 3.5 and a variance of $35/12 \approx 2.92$. Of the 216 outcomes of three dice, 27 give a sum of ten and 27 a sum of eleven, so their combined probability is 25%; the combined probability of three and eighteen is only 0.9%. Grandmother was right, then, and there is nothing wrong with the dice. The sum of thirty dice has an expected value of 105 and a standard deviation of $\sqrt{30 \cdot 35/12} \approx 9.35$. The probability that the sum is at most 87 is 3.05% by exact calculation and 3.07% by the normal approximation; the difference is negligible (Figure [-@fig-clt]).
+:::
+
+![The central limit theorem at work. Top row: the exact distribution of the sum of one, two, five and thirty dice (bars) and the normal approximation (turquoise curve). Bottom row: the same for terms with a strongly skewed, exponential distribution; the skewness gradually disappears through summation.](../abrak/gen/f16-clt.svg){#fig-clt width=100%}
+
+The theorem has two lessons for decision making. First, it explains why the mean and the standard deviation are so often enough: these two numbers describe the sum of many small, independent effects well. Second, it shows when they are *not* enough. If a single term dominates the sum (like the rare but expensive battery replacement in CASE02), if the terms move together through a common factor (Section [-@sec-fuggoseg]), or if the individual terms have a heavy-tailed distribution with infinite variance, the normal approximation underestimates the probability of extreme outcomes. In such cases we have to rely on the quantiles of the simulated distribution, as the next section does.
+
+::: {.pydemo title="Sum of dice: exact distribution, normal approximation and simulation"}
+The exact distribution is obtained by repeated convolution: the distribution of the sum of two independent variables is the convolution of their distributions. In the normal approximation the continuity correction ($87.5$) takes account of the difference between a discrete and a continuous distribution.
+
+```python
+import numpy as np
+import matplotlib.pyplot as plt
+from scipy.stats import norm
+
+die = np.ones(6) / 6                    # one die: uniform on 1..6
+mu, var = 3.5, 35 / 12                  # expected value and variance
+
+def sum_distribution(n):
+    """Exact distribution of the sum of n dice by convolution."""
+    p = np.array([1.0])
+    for _ in range(n):
+        p = np.convolve(p, die)
+    return np.arange(n, 6 * n + 1), p    # values and probabilities
+
+vals, p = sum_distribution(3)
+p10_11 = p[vals == 10][0] + p[vals == 11][0]
+p3_18 = p[vals == 3][0] + p[vals == 18][0]
+print(f"3 dice: P(10 or 11) = {p10_11:.3f}, "
+      f"P(3 or 18) = {p3_18:.4f}")
+
+n = 30
+vals, p = sum_distribution(n)
+m, s = n * mu, np.sqrt(n * var)
+exact = p[vals <= 87].sum()
+approx = norm.cdf((87.5 - m) / s)        # with continuity correction
+print(f"30 dice: mean {m:.0f}, std. dev. {s:.2f}; P(sum <= 87): "
+      f"exact {exact:.4f}, normal approximation {approx:.4f}")
+
+# The same by simulation: 20,000 series of rolls
+rng = np.random.default_rng(7)
+sample = rng.integers(1, 7, size=(20000, n)).sum(axis=1)
+print(f"simulation: mean {sample.mean():.2f}, std. dev. {sample.std():.2f}")
+
+fig, axs = plt.subplots(1, 4, figsize=(9, 2.4))
+for ax, k in zip(axs, [1, 2, 5, 30]):
+    e, q = sum_distribution(k)
+    ax.bar(e, q, color="lightsteelblue")
+    x = np.linspace(e[0], e[-1], 200)
+    ax.plot(x, norm.pdf(x, k * mu, np.sqrt(k * var)), color="C1")
+    ax.set_title(f"Number of dice: {k}"); ax.set_yticks([])
+plt.tight_layout(); plt.show()
+```
+
+Output of the run: for three dice $P(10 \text{ or } 11) = 0.250$ and $P(3 \text{ or } 18) = 0.0093$; for thirty dice the exact probability is 0.0305, the normal approximation 0.0307, and the simulation has a mean of 105.08 and a standard deviation of 9.37.
+:::
+
+## Quantiles, loss thresholds and exceedance probability {#sec-kvantilis}
+
+The result of the simulation is a distribution, which we summarise with a few measures:
+
+- **mean and standard deviation:** the expected value and the spread;
+- **quantiles:** P5 and P95 are the values below which 5% and 95% of the samples lie; P95 is the “bad case that occurs once in twenty times”;
+- **exceedance probability:** the probability that the cost exceeds a threshold (budget).
+
+| Candidate | Mean | Std. dev. | P5 | P50 | P95 | P(cost > HUF 13 M) |
+|:--|--:|--:|--:|--:|--:|--:|
+| A | 10.00 | 0.88 | 8.79 | 9.87 | 11.64 | 0.3% |
+| B | 12.00 | 0.63 | 11.14 | 11.91 | 13.19 | 7.6% |
+| C | 14.00 | 0.51 | 13.29 | 13.94 | 14.93 | 99.7% |
+| D | 11.00 | 0.97 | 10.04 | 10.75 | 13.53 | 7.7% |
+
+: Simulated distribution of the five-year cost in CASE02 (million HUF, 20,000 samples, correlated energy prices) {#tbl-mc}
+
+The table answers the question of the opening card (Figure [-@fig-hisztogram]). The mean of D is only one million forints higher than that of A, but its P95 value is almost two million higher: the battery replacement, with its 8% probability, gives the distribution a long right tail. If the organisation must not exceed a budget of HUF 13 million, D exceeds it with a probability of 7.7% and A with 0.3%. For a risk-averse decision maker this difference may matter more than the difference between the means. For D the median (P50) is lower than the mean: in most cases the cost of D is around 10.8 million, but the rare major repair pulls up the mean.
+
+![Simulated distribution of the five-year cost of candidates A and D. The right tail of D's distribution is the consequence of the rare battery replacement; the dashed line is the tolerance limit of HUF 13 million.](../abrak/gen/f16-hisztogram.svg){#fig-hisztogram width=100%}
+
+::: {.demo app="h15-szimulacio" nezet="D38" magassag="1020" title="Try it: simulated distribution"}
+First guess which candidate is more likely to exceed the budget of HUF 13 million. Then change the sample size, the width of the input distributions, the correlation and the repair risk. The app draws the distributions, calculates the quantiles and the exceedance probability, and in fixed sample table mode it gives the reference values of the book.
+:::
+
+## Process capability and Six Sigma {#sec-hat-szigma}
+
+::: {.kartya kartya="K29" title="How many defects per million bars?" demo="h15-szimulacio#K29"}
+Évi is the quality manager of a confectionery company in Veszprém, Hungary. The big supermarket chain wants chocolate bars of between 48 and 52 grams; the packaging machine delivers 50.3 grams on average with a standard deviation of 0.6 grams. According to the buyer, “they expect six sigma”. Évi is wondering what this means for their machine, and what the better first step would be: centring the machine or reducing the standard deviation.
+
+**The point:** Process capability measures how many times the natural variation of the process fits into the tolerance specified by the customer. Six Sigma is a strict target for this: the tolerance limit should be six standard deviations from the mean.
+
+**Question:** Which step reduces defects more: centring the machine, or reducing the standard deviation?
+:::
+
+In quality management the customer specifies **tolerance limits** for a characteristic of the product: a lower (LSL) and an upper (USL) limit. The process has its own natural variation, shaped by many small, independent effects; because of the central limit theorem we often describe it with a normal distribution. The two most common **process capability indices** are [@kane1986; @montgomery2020]:
+$$
+C_p = \frac{\text{USL} - \text{LSL}}{6\sigma}, \qquad
+C_{pk} = \frac{\min(\text{USL} - \mu,\; \mu - \text{LSL})}{3\sigma} .
+$$ {#eq-cpk}
+$C_p$ shows whether the $\pm 3\sigma$ band of the process would fit into the tolerance if it were centred; $C_{pk}$ also takes into account where the mean actually is. $C_{pk} \ge 1.33$ is the usual industrial requirement, and $C_{pk} = 2$ corresponds to Six Sigma.
+
+::: {.pelda title="Évi's packaging machine"}
+For the current machine $C_p = 4/(6\cdot0.6) = 1.11$, but because the mean is closer to the upper limit, $C_{pk} = \min(1.7,\, 2.3)/(3\cdot 0.6) = 0.94$. According to the normal distribution, about 2,370 of a million bars fall outside the tolerance, almost all of them above the upper limit. If the machine is centred ($\mu = 50$), $C_p = C_{pk} = 1.11$, and defects fall to about 860 ppm. If the standard deviation is also reduced to 0.4 grams, $C_p = C_{pk} = 1.67$, and defects fall to about 0.6 ppm (Figure [-@fig-sigma]). Centring is cheap and quick, but the big improvement comes from reducing the standard deviation.
+:::
+
+![Process capability in the example of the packaging machine. The mean of the current machine has shifted towards the upper tolerance limit, and its standard deviation is large: the red tail is the defects. The distribution of the centred machine with the smaller standard deviation fits comfortably into the tolerance.](../abrak/gen/f16-sigma.svg){#fig-sigma width=96%}
+
+**Six Sigma** is a quality improvement programme that took shape at Motorola in the 1980s and was later made known worldwide by General Electric [@harry2000]. The name expresses the goal: the tolerance limit should be six standard deviations from the mean of the process. For a centred process this would mean only two defects per billion items. The programme, however, reckons with the possibility that in the long run the mean of the process may drift by one and a half standard deviations; this assumption yields the well-known target of **3.4 defects per million opportunities** (DPMO). The shift of one and a half standard deviations is an empirical convention, not a constant of nature, and it is disputed in the literature [@montgomery2020]; as a decision maker it is enough to know that the 3.4 ppm behind “six sigma” rests on an assumption.
+
+The methodological core of the programme is a five-step improvement cycle, **DMAIC** (Figure [-@fig-dmaic]): define the problem and the customer requirement, measure current performance reliably, analyse the sources of variation, improve, and finally control the improved state. The tool of the last step is the **control chart** introduced by Walter Shewhart, which plots the measured values of the process with control limits at $\pm 3\sigma$ [@shewhart1931]. The chart separates variation due to *common* causes (many small causes that belong to the system) from variation due to *special* causes (identifiable, one-off): for the first, only changing the system helps; for the second, the cause has to be found. The same idea returns in the monitoring of models (Section [-@sec-monitorozas]).
+
+![The DMAIC cycle, the improvement process of Six Sigma. Every step has a measurable output; after the control phase, the cycle starts again if there is a new defect or a new customer requirement.](../abrak/gen/f16-dmaic.svg){#fig-dmaic width=100%}
+
+::: {.hiba title="Process capability is meaningful only for a stable process"}
+$C_p$ and $C_{pk}$ assume that the process is statistically stable (there is no special cause on the control chart) and that the distribution of the characteristic is well approximated by a normal distribution. The index of a process that drifts, or that fluctuates between two shifts, is misleading: a fine number describes a stretch of the past, not the future. In a changing environment, reducing variation is not always a goal in itself either: as Chapter [-@sec-tanulas] explains, variety is the raw material of learning systems.
+:::
+
+::: {.demo app="h15-szimulacio" nezet="K29" magassag="1150" title="Try it: process capability and Six Sigma"}
+First guess how many defects there are per million bars with the current machine. Then move the mean and the standard deviation, switch on the long-term shift of one and a half standard deviations, and watch how $C_p$, $C_{pk}$ and the defect rate change.
+:::
+
+::: {.pydemo title="Process capability indices and defect rate"}
+The defect rate is the two tails of the normal distribution: `norm.cdf` gives the probability below the lower limit, `norm.sf` (1 − distribution function) that above the upper limit.
+
+```python
+import numpy as np
+from scipy.stats import norm
+
+def capability(lower, upper, mean, sd):
+    """Process capability indices and defects in ppm."""
+    cp = (upper - lower) / (6 * sd)
+    cpk = min(upper - mean, mean - lower) / (3 * sd)
+    defects = norm.cdf(lower, mean, sd) + norm.sf(upper, mean, sd)
+    return cp, cpk, 1e6 * defects
+
+# Chocolate bar: the customer wants 48–52 g
+lower, upper = 48.0, 52.0
+for name, mean, sd in [("current machine", 50.3, 0.6),
+                       ("centred", 50.0, 0.6),
+                       ("smaller std. dev.", 50.0, 0.4)]:
+    cp, cpk, ppm = capability(lower, upper, mean, sd)
+    print(f"{name:18s} Cp = {cp:.2f}  Cpk = {cpk:.2f}  "
+          f"defects = {ppm:7.1f} ppm")
+
+# Six Sigma: the tolerance limit is six standard deviations from the mean
+print(f"±6σ, centred:     {2e6 * norm.sf(6):.4f} ppm")
+print(f"±6σ, 1.5σ shift:  {1e6 * (norm.sf(4.5) + norm.cdf(-7.5)):.2f} ppm")
+```
+
+Output of the run: for the current machine $C_p = 1.11$, $C_{pk} = 0.94$ and defects are 2,366.5 ppm; when centred, 858.1 ppm; with the smaller standard deviation, 0.6 ppm. At six sigma the figure is 0.002 ppm for a centred process and 3.4 ppm with a shift of one and a half standard deviations.
+:::
+
+## Input and structural sensitivity {#sec-mc-erzekenyseg}
+
+After the simulation it is worth looking at *which* input's uncertainty accounts for the larger part of the uncertainty of the result. The simplest procedure is to fix the inputs one by one at their expected values and see by how much the standard deviation of the result decreases. For D in CASE02 the largest part of the standard deviation comes from the rare battery replacement; if we fixed this, the standard deviation would fall to roughly half. This suggests that a warranty or insurance agreement would do most to reduce the risk of D. The formal extensions of such analyses are the methods of global sensitivity analysis, which decompose the variance over the whole input space [@saltelli2008].
+
+**Structural sensitivity** concerns the construction of the model: what happens if we choose a different distribution or describe a mechanism differently? If, for example, the probability of battery replacement is not 8% but 15%, or the price of electricity is not lognormal but follows a much wider distribution, the conclusion may change. Structural uncertainty cannot be reduced with more samples; it has to be handled with scenarios and by debating the assumptions of the model (Chapter [-@sec-mely-bizonytalansag]).
+
+## Random walk: luck, prices and competition {#sec-bolyongas}
+
+::: {.kartya kartya="K30" title="Skilled or lucky?" demo="h15-szimulacio#K30"}
+The investment committee of a company pension fund is looking for a new fund manager. One of the candidates proudly shows that their fund has beaten the market five years in a row, which in their view proves the excellence of their team. One committee member is quietly doing mental arithmetic: out of a thousand fund managers, how many would achieve the same by sheer luck?
+
+**The point:** If many people try, chance also produces long winning streaks. Past results on their own are weak evidence of skill, especially if the winner is selected afterwards.
+
+**Question:** Of a thousand fund managers with no special skill at all, how many would beat the market five years in a row?
+:::
+
+The **random walk** is the simplest dynamic probability model: at every step a quantity changes by an independent random shock, $S_t = S_{t-1} + \varepsilon_t$. If the shocks have an expected value of zero and a standard deviation of $\sigma$, then after $t$ steps the expected value is also zero, but the standard deviation is $\sigma\sqrt t$: the walk does not return to a “normal” level but roams over an ever wider band [@feller1968]. Among its surprising properties is that the walk may spend long periods on one side of zero, and that these stretches are easily interpreted as the sign of a hidden cause, a “trend”.
+
+In finance, the **efficient market hypothesis** holds that prices reflect all available information; future price changes therefore depend on new, unforeseeable information, and to a good approximation prices follow a random walk [@fama1970; @malkiel2019]. The lesson of the card follows from this: if each of a thousand fund managers beats the market with a probability of 50% every year, on average $1000/2^5 \approx 31$ managers can expect five winning years in a row. In a ten-year simulation with a thousand managers, 28 won in each of the first five years, and 106 had a winning streak of at least five years somewhere (Figure [-@fig-bolyongas]), all of it by sheer luck.
+
+![The excess of wins of a thousand fund managers without skill over ten years (60 randomly selected paths). The blue paths show five consecutive winning years; the turquoise dashed line is the $\pm 2\sqrt t$ band of the random walk.](../abrak/gen/f16-bolyongas.svg){#fig-bolyongas width=94%}
+
+Performance is a mixture of skill and luck, and this has a less intuitive consequence. In 1941 Ted Williams finished the American baseball season with a batting average of .406, and nobody has managed to get above .400 since. This is not because players have become worse but precisely because everyone has become better: as skills became more and more uniform, the spread of performances decreased and outstanding results disappeared [@gould1996]. The more uniformly trained the competitors, the greater the role of luck in the differences between them; this is *the paradox of skill* [@mauboussin2012]. For the decision maker this means three practical rules. Success has to be related to the number of those who try: a list of the “top ten” from a large field will also fill up with lucky chances. The sign of skill is persistence over many independent trials, not one spectacular streak. Finally, after extreme results **regression to the mean** can be expected: an outstandingly good year is often followed by a weaker one if the outstanding result was partly luck. Section [-@sec-kepesseg-szerencse] presented the same phenomenon from the perspective of personal decisions.
+
+::: {.demo app="h15-szimulacio" nezet="K30" magassag="1100" title="Try it: luck and skill in competition"}
+First guess how many of a thousand fund managers will have five winning years in a row by sheer luck. Then give a small group some skill, and watch how long it takes for the skilled to really separate from the lucky.
+:::
+
+::: {.pydemo title="Winning streaks and the random walk"}
+The code simulates ten years of a thousand managers; every year a coin toss decides who beats the market. The cumulative excess of wins ($+1$ for a win, $-1$ for a loss) is a random walk.
+
+```python
+import numpy as np
+import matplotlib.pyplot as plt
+
+rng = np.random.default_rng(2026)
+funds, years = 1000, 10
+# Every fund manager beats the market with 50% probability every year,
+# that is, nobody has any special skill
+wins = rng.random((funds, years)) < 0.5
+
+def longest_streak(row):
+    length = best = 0
+    for g in row:
+        length = length + 1 if g else 0
+        best = max(best, length)
+    return best
+
+streak = np.array([longest_streak(s) for s in wins])
+print("at least 5 consecutive winning years:",
+      (streak >= 5).sum(), "fund managers out of", funds)
+print("winners in each of the first five years:",
+      wins[:, :5].all(axis=1).sum(), "(expected: 1000/32 = 31.25)")
+
+# Random walk: cumulative excess of wins (+1 / -1 per year)
+paths = np.cumsum(np.where(wins, 1, -1), axis=1)
+print("standard deviation of the excess after year 10:",
+      paths[:, -1].std().round(2), "(theoretical: sqrt(10) = 3.16)")
+plt.plot(range(1, years + 1), paths[:40].T, color="gray", lw=0.7)
+t = np.arange(1, years + 1)
+plt.plot(t, 2 * np.sqrt(t), "C1--", t, -2 * np.sqrt(t), "C1--")
+plt.xlabel("year"); plt.ylabel("cumulative excess of wins")
+plt.show()
+```
+
+Output of the run: 106 managers had a winning streak of at least five years, 28 won in each of the first five years (expected value 31.25), and the standard deviation of the excess after the tenth year is 3.23 (theoretical value $\sqrt{10} \approx 3.16$).
+:::
+
+## Linking the simulation to the evaluation {#sec-mc-mcda}
+
+The result of the simulation can be built directly into the multi-criteria evaluation. According to Section [-@sec-erzekenyseg-additiv], in the additive model D is ahead of A if the difference between the five-year costs of the two candidates is less than HUF 1.464 million ($V_\text{D} - V_\text{A} = 3.5\,(c_\text{A} - c_\text{D}) + 5.125$, which is positive if $c_\text{D} - c_\text{A} < 1.464$). Based on the simulated costs, the probability of this is **74.8%**. With the baseline weights, then, D remains first in about three quarters of cases under cost uncertainty, and in one quarter A gets ahead.
+
+This result is similar to the rank acceptability of Section [-@sec-rangelfogadottsag], but it comes from a different source: there it is the uncertainty of the weights that makes the ranking variable, here the uncertainty of the consequences. The two analyses together give a fuller picture of the stability of the proposal. The CASE02 decision memo may therefore say: “With the baseline weights and the expected costs, D is first; it remains first with a probability of 75% under cost uncertainty and 83% under ±30% uncertainty in the weights. The main risk of D is battery replacement; covering this by warranty is a condition of the proposal.”
+
+::: {.kitekintes title="Transfer example: spare capacity under uncertain demand (CASE04)"}
+The daily demand on a customer service department is uncertain: 400 enquiries on average, but on some days as many as 550. The manager is considering how much capacity to maintain. A simulation samples daily demand from a fitted distribution and calculates the proportion of unserved enquiries and the waiting time for every capacity level. The result is not a single optimal capacity but a curve: how much extra cost ensures what level of service. The decision maker has to choose the acceptable compromise on this curve, as on the Pareto front in Section [-@sec-pareto-front].
+:::
+
+::: {.osszefoglalo}
+- Ulam's solitaire and Buffon's needles show the same thing: what is hard to calculate can be estimated with many random trials.
+- Monte Carlo simulation produces the full distribution of the consequences by sampling the uncertain inputs.
+- We choose the distribution on the basis of data, the mechanism or expert judgement; a distribution that is too narrow gives a misleadingly precise result.
+- Dependent inputs have to be modelled with a common factor, and the comparison of candidates with common random numbers.
+- Monte Carlo error decreases at a rate of $s/\sqrt N$; input uncertainty does not decrease with more samples. Checking one format against another requires a fixed sample table.
+- We summarise the result with the mean, the standard deviation, quantiles and the exceedance probability; in CASE02 the mean of D is only slightly higher than that of A, but its P95 value and its probability of exceeding the budget are considerably higher.
+- According to the central limit theorem, the sum of many independent small effects has a nearly normal distribution; with a dominant term, a common factor or heavy-tailed terms the approximation underestimates the extremes.
+- $C_p$ measures the relationship between the tolerance and the natural variation, $C_{pk}$ also the position of the mean; the 3.4 ppm target of Six Sigma rests on the assumption of a long-term shift of one and a half standard deviations. The DMAIC cycle and the control chart are the tools of improvement and of a stable state.
+- The standard deviation of a random walk grows with the square root of the number of steps; among many who try, luck also produces long winning streaks, so performance has to be related to the size of the field and to many independent trials.
+- The simulation can also be built into the evaluation: under cost uncertainty D remains first in the additive model with a probability of 74.8%.
+:::
+
+::: {.onell}
+1. What is the difference between input uncertainty and Monte Carlo error? Which one decreases with more samples?
+2. In a simulation with 2,500 samples the standard error of the mean is 0.04. How many samples are needed for a standard error of 0.01?
+3. Why is it important to simulate every candidate with the same samples?
+4. Why is the P95 value of D higher than that of A if their means hardly differ?
+5. An analyst treats the energy prices as independent because “it is simpler that way”. In what direction may this distort the comparison of the candidates?
+6. A process has a tolerance of 10 ± 0.3 mm, a mean of 10.1 mm and a standard deviation of 0.05 mm. What are $C_p$ and $C_{pk}$, and at which limit are defects to be expected?
+7. A newsletter presents “the ten best investment funds”, which have beaten the market continuously for three years, out of five hundred funds. What would you ask before putting money into any of them?
+
+::: {.megoldas}
+1. Input uncertainty is a property of the world, which the simulation describes but does not reduce; Monte Carlo error is the imprecision of the estimate, which decreases with more samples.
+2. The standard error decreases at a rate of $1/\sqrt N$; to reduce it to a quarter, 16 times as many samples are needed, that is, 40,000.
+3. Because in this way the candidates are compared in the same future (with the same mileage and energy market situation), and the difference between them is not mixed up with random variation between samples.
+4. Because for D the rare but expensive battery replacement (8%, HUF 3 million) gives the distribution a long right tail, which raises the mean a little and the upper quantile a lot.
+5. With independent prices the energy costs of the candidates move together less, so the difference between them varies more; the analyst overestimates the probability that the more expensive candidate will be cheaper (in CASE02, 18.6% instead of 16.4%).
+6. $C_p = 0.6/(6\cdot0.05) = 2.0$; $C_{pk} = \min(10.3-10.1,\; 10.1-9.7)/(3\cdot0.05) = 0.2/0.15 = 1.33$. The upper limit is closer (four standard deviations), so that is where defects are to be expected; with centring, $C_{pk}$ would also be 2.
+7. With a 50% chance each year, on average $500/8 \approx 62$ of five hundred funds would manage three winning years in a row by sheer luck, so the existence of ten such funds proves nothing. I would ask whether they are also better over a longer term and in independent periods, what they cost, and whether the list consists of winners selected afterwards.
+:::
+:::
+
+::: {.forras}
+- Eckhardt, R. (1987); Metropolis, N. (1987) – the birth of the Monte Carlo method in Los Alamos [@eckhardt1987; @metropolis1987].
+- Metropolis, N., Ulam, S. (1949): The Monte Carlo method [@metropolis1949].
+- Vose, D. (2008): *Risk Analysis: A Quantitative Guide* – choosing distributions, dependence, summarising results [@vose2008].
+- Saltelli, A. et al. (2008): *Global Sensitivity Analysis: The Primer* – decomposing input uncertainty [@saltelli2008].
+- Feller, W. (1968): *An Introduction to Probability Theory and Its Applications* – the central limit theorem and the random walk [@feller1968].
+- Montgomery, D. C. (2020): *Introduction to Statistical Quality Control* – process capability, control charts, Six Sigma [@montgomery2020].
+- Mauboussin, M. J. (2012): *The Success Equation* – skill and luck [@mauboussin2012].
+:::
+
+::: {.labor}
+In Exercise 15 of *Deciding in Practice* you can use the simulation app (H15) to examine the cost distribution of CASE02 under different input assumptions; view K28 shows the central limit theorem with an animation, K29 process capability and Six Sigma, and K30 the relationship between luck and skill. Workbook E15 has a “fixed example” and a “new experiment” mode; notebook N15 checks on the fixed sample table that the three tools agree and also carries out a convergence test; it runs the Python demos of this chapter as well.
+:::

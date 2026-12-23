@@ -1,0 +1,14 @@
+{
+ "Páros fölény', leiras: 'PROMETHEE-preferenciafüggvények és áramok, ELECTRE I-reláció a CASE02 adataival (11. fejezet": "Pairwise dominance', leiras: 'PROMETHEE preference functions and flows, the ELECTRE I relation with the CASE02 data (Chapter 11",
+ "-áramok": " flows",
+ "Változik-e D és A sorrendje, ha a költség preferenciaküszöbét 2-ről 1 millió Ft-ra csökkented?', opciok: ['igen, A kerül előre', 'nem, D marad előtte'], valasz: () => { const q = C2.QP.map(x => x.slice()); q[0] = [0.5, 1]; const p = C2.promethee(C2.W, q); return 'Igen: A nettó árama ' + f2(p.net[0], 4) + ', D-é ' + f2(p.net[3], 4) + ' lesz; A egymillió forintos költségelőnye teljes preferenciává válik": "Does the order of D and A change if you lower the preference threshold for cost from HUF 2 million to 1 million?', opciok: ['yes, A moves ahead', 'no, D stays ahead'], valasz: () => { const q = C2.QP.map(x => x.slice()); q[0] = [0.5, 1]; const p = C2.promethee(C2.W, q); return 'Yes: the net flow of A becomes ' + f2(p.net[0], 4) + ' and that of D ' + f2(p.net[3], 4) + '; A’s cost advantage of HUF 1 million becomes full preference",
+ "közömbösségi": "indifference",
+ "preferencia": "preference",
+ "súly": "weight",
+ "A súlyokat a számítás 1-re normálja (összegük most ${f2(o, 2)}).</p><p><b>Páros preferenciatábla": "The calculation normalises the weights to 1 (their sum is now ${f2(o, 2)}).</p><p><b>Pairwise preference table",
+ "Jelölt', 'Φ⁺', 'Φ⁻', 'Φ (nettó": "Candidate', 'Φ⁺', 'Φ⁻', 'Φ (net",
+ "rangsor:</b> ${C2.rangsor(p.net, idx)} · a nettó áramok összege: ${f2(p.net.reduce((s, x) => s + x, 0), 6)}</p><p><b>PROMETHEE I (részleges):</b> ${P1.join(', ') || 'nincs egyértelmű preferencia'}; a többi pár összehasonlíthatatlan": "ranking:</b> ${C2.rangsor(p.net, idx)} · sum of the net flows: ${f2(p.net.reduce((s, x) => s + x, 0), 6)}</p><p><b>PROMETHEE I (partial):</b> ${P1.join(', ') || 'no clear preference'}; the other pairs are incomparable",
+ "-reláció": " relation",
+ "Konkordanciaküszöb ĉ', 0.3, 1, 0.01, S.c, v => { S.c = v; ment(); rajz(); }, v => f2(v, 2)); csuszka(vez, 'Diszkordanciaküszöb": "Concordance threshold ĉ', 0.3, 1, 0.01, S.c, v => { S.c = v; ment(); rajz(); }, v => f2(v, 2)); csuszka(vez, 'Discordance threshold",
+ "Reláció:</b> ${rel.join(', ') || 'üres'} · <b>nem túlszárnyalt jelöltek:</b> {${kern.join(', ')}}</p><p class=\"megj\">A gráf irányát a táblázat adja (a sor túlszárnyalja az oszlopot). D akkor szárnyalja túl A-t, ha ĉ ≤ 0,50 és d̂ ≥ 0,375: ehhez el kell fogadni, hogy a súlyok fele A mellett szól": "Relation:</b> ${rel.join(', ') || 'empty'} · <b>candidates not outranked:</b> {${kern.join(', ')}}</p><p class=\"megj\">The table gives the direction of the graph (the row outranks the column). D outranks A if ĉ ≤ 0.50 and d̂ ≥ 0.375: this means accepting that half of the weight speaks for A"
+}

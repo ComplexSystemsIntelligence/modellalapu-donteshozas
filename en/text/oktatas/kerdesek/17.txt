@@ -1,0 +1,143 @@
+# 17. Data, forecasting, causality and model validation
+
+@ sec-adatminoseg
+T: What questions should be asked about a dataset before a model is fitted to it?
++ What exactly do the data measure?
++ Are they representative of the decision situation?
++ How large is the measurement error, and is there a systematic bias?
+- How many columns does the table have?
+= A data model cannot be better than its data.
+
+E: Why can the data on “demand” at an overloaded customer service be misleading?
++ because the number of requests received and the number served differ if many people give up on overloaded days
+- because demand can always be measured exactly
+- because demand does not depend on the day
+- because demand can only be estimated
+= It has to be clarified what exactly the data measure.
+
+@ sec-regresszio
+E: When is the system of categories of a category model good?
++ when the spread within the groups is small compared with that between the groups
+- when there are as many categories as possible
+- when every category has the same number of observations
+- when the categories are in alphabetical order
+= For every group we predict the group mean (for example by day of the week).
+
+E: What is overfitting?
++ the model learns the noise in the training data as well and performs worse on new data
+- the model is too simple and learns nothing
+- the model is evaluated on too much test data
+- the coefficients of the model are too small
+= This is why models have to be checked on data independent of the training data.
+
+@ sec-idorendi-felosztas
+E: Why must the data of a time series not be split at random into training and test data?
++ because the model would then also learn from future data, which is impossible in real forecasting, and the test error would be too optimistic
+- because time series are too short
+- because random splitting is slow
+- because there is no noise in a time series
+= In CASE04 the first 18 months are the training data and the last six months the test data.
+
+E: What does the seasonal naive model predict for the daily demand of CASE04?
++ it repeats the value of the same day a week earlier
+- the overall mean of the training data
+- yesterday's value
+- the value of a linear trend
+= A simple baseline model against which every more complex model has to be measured.
+
+@ sec-hibamertek
+S: Three test errors are 10, −20 and 30. What is the MAE?
+> 20 ± 0
+= MAE = (10 + 20 + 30)/3 = 20.
+
+S: What is the RMSE for the same three errors? (to one decimal place)
+> 21.6 ± 0.1
+= RMSE = √((100 + 400 + 900)/3) = √466.7 ≈ 21.6; it penalises large errors more heavily.
+
+E: What is the main lesson of the test errors in CASE04?
++ the regression (MAE 23.5) is only a little better than the seasonal naive model (27.3), and the mean model (124.0) is very weak
+- the regression is many times better than every baseline model
+- the mean model is the best
+- the models perform equally well
+= Every more complex model has to be measured against baseline models.
+
+E: Why does the row “regression with data leakage” show a smaller error (MAE 22.0)?
++ because the regression was fitted on the whole data set, including the test data, so the error is too optimistic
+- because it is a better model
+- because it uses more variables
+- because the test data are shorter
+= Data leakage smuggles into the model information that is not available in reality.
+
+S: The test RMSE of the regression is 28.2. Assuming normal errors, what is approximately the half-width of the 95% uncertainty range? (to a whole number)
+> 56 ± 1
+= Twice the RMSE: 2 · 28.2 ≈ 56; a forecast of 450 comes with a range of ±56.
+
+E: An analyst computes the mean and standard deviation used for normalisation from the whole data set and then splits it by time into training and test data. What is the problem?
++ data leakage: information from the test data gets into the model through the normalisation parameters
+- nothing, normalisation does not affect the model
+- the model becomes too simple
+- the test data are lost
+= The parameters may be computed from the training data only, and the test data have to be transformed with the same ones.
+
+@ sec-oksag
+E: Why is the raw correlation between staffing and waiting in CASE04 positive, although the true effect of staffing is negative?
++ because demand is a common cause: on busy days there are more clerks and the queue is longer too
+- because more clerks work more slowly
+- because the data are wrong
+- because waiting was measured badly
+= The effect adjusted for demand is negative: more clerks mean shorter waiting.
+
+E: What is the difference between P(Y | X = x) and P(Y | do(X = x)) in Pearl's framework?
++ the first describes what we observe when X = x has occurred; the second, what would happen if we set X to x by intervention
+- the two are always equal
+- the first is the intervention, the second the observation
+- the second can be interpreted only in an experiment, the first never
+= With a common cause the two differ (Pearl, 2009).
+
+I-: If a model predicts waiting from staffing with excellent test accuracy, then it also predicts correctly the effect of increasing staff as an intervention.
+= A good predictive model is not necessarily a good model of intervention: here staffing signals demand. Causal inference requires a claim about the causal structure, and support for that claim.
+
+E: What does the black-box model warn us about?
++ two models that are equally accurate on past data may give opposite predictions after an intervention, because their internal assumptions differ
+- black-box models are always inaccurate
+- knowing the inner workings is unnecessary
+- black-box models cannot be used for forecasting
+= When the stakes are high, an interpretable model has the advantage.
+
+@ sec-monitorozas
+P: Match each phenomenon with its description.
+~ feedback :: the decision based on the model changes future data
+~ data drift :: the structure of demand changes and the model is wrong by more and more
+~ monitoring :: regular tracking of the model's error while it is in use
+~ data leakage :: information from the test period gets into the learning
+= A model in use has to be monitored because of feedback and data drift.
+
+@ sec-adatok-oksag
+E: Why was Google's flu trends service badly wrong in 2013?
++ because some of the chosen search terms went together with winter rather than with flu, and the model did not know what was driving the indicator
+- because it worked from too little data
+- because the data of the public health authority were wrong
+- because the search engine went down
+= Past accuracy is no guarantee: you have to know what the data measure and what holds the relationship together.
+
+@ sec-oksag-letra
+P: Match each rung of the ladder of causation with its question.
+~ association :: what do I see, what goes with what?
+~ intervention :: what happens if I do it?
+~ counterfactual :: what would have happened if I had decided differently?
+= Management decisions are almost always about the second and third rungs, while the available data are mostly about the first.
+
+E: According to Abraham Wald, where should armour be put on the bombers of the Second World War?
++ where the returning aircraft have no bullet holes, for example on the engines, because the aircraft hit there did not return
+- where the returning aircraft had the most bullet holes
+- evenly over the whole aircraft
+- nowhere, because armour is too heavy
+= The data were only about the aircraft that got home; because of survivorship bias they were not about what the question was about.
+
+@ sec-modszerterkep
+E: To which type of question do randomised experiments and A/B tests belong?
++ what will happen if I intervene?
+- what can be expected if everything carries on as before?
+- who resembles whom?
+- what departs from the usual?
+= The question worth asking an analyst is: what is the common cause, and how have we ruled it out?

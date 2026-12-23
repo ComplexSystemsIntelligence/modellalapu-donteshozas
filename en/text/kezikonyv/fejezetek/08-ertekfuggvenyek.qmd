@@ -1,0 +1,235 @@
+# Value functions, weights and additive evaluation {#sec-ertekfuggvenyek}
+
+![](../abrak/gen/terkep-08.svg){width=96%}
+
+::: {.kartya kartya="F08" title="As many wins for a third of the money" demo="h08-ertekelo#K04" statusz="valós"}
+In 2002 the total payroll of the Oakland Athletics baseball team was roughly 40 million dollars; that of the New York Yankees was three times as much. At the end of the regular season both teams had 103 wins, and along the way Oakland had won twenty games in a row, something nobody in the American League had ever managed before [@lewis2003] (Figure [-@fig-moneyball]).
+
+The secret lay not in money but in a question. Billy Beane, who ran the team, and the analyst Paul DePodesta asked: *what really contributes to winning, and how much does the market pay for it?* In the market for players it was spectacular performance (lots of hits, big hitting) that was expensive. According to the data, however, how often a batter gets on base, even by patiently waiting out four bad pitches, mattered at least as much and cost next to nothing. Oakland bought cheaply what the others did not value.
+
+Economists later tested the claim. They found that getting on base contributed more than twice as much to winning as hitting power did, yet it barely showed up in salaries, until word of the method spread and the other teams reached for it too [@hakes2006].
+
+**The point:** An evaluation rests on two questions: how good a performance is, and how much it is worth compared with the other criteria. If the weights are wrong, even the most accurate data lead to a bad decision.
+
+**Question:** Which criterion is overrated in your environment, and which one does nobody notice?
+:::
+
+![2002: as many wins for a third of the payroll. The two teams won the same number of games in the regular season; what made the difference was that Oakland bought the skills that the market undervalued.](../abrak/gen/f08-moneyball.svg){#fig-moneyball width=96%}
+
+In the previous chapter we completed the performance table of CASE02: four candidates, six criteria, with units. There is no dominance among the candidates, so the order is decided by the preferences. This chapter shows how preferences can be put into a transparent, verifiable form. **Multi-attribute value theory** (MAVT) works in two steps: first, a **value function** on each criterion expresses how good a performance is; then the **weights** say how much moving through the full range of each criterion is worth relative to the others. Together the two give an additive value model, which will be the basic numerical pattern of this book (Figure [-@fig-mavt]).
+
+![The two steps of additive evaluation on a single criterion. The value function tells us how good the performance is; the swing weight tells us how much this criterion is worth compared with the others. The sum of the contributions of the six criteria is the candidate's final value.](../abrak/gen/f08-mavt.svg){#fig-mavt width=100%}
+
+::: {.cel}
+By the end of this chapter you will be able to
+
+- write down linear, target-value and piecewise linear value functions with fixed reference points;
+- determine the weights with the swing procedure, and explain why the meaning of a weight depends on the range of the criterion;
+- calculate a candidate's additive value and its contributions by criterion;
+- state the conditions of the additive model (preferential independence, full compensation);
+- determine the threshold of a rank change as a weight varies;
+- document the choice of weights, and formulate a conditional recommendation.
+:::
+
+The chapter first introduces reference points and value functions, then swing weighting. It goes on to discuss the weighted sum and its conditions, with a complete calculation of CASE02 that can be followed by hand. The fourth section deals with compensation and sensitivity, and derives the threshold of the first rank change. The chapter closes with formulating the recommendation and documenting the choice of weights. This is the model chapter of the book: the H08 app, the E08 workbook and the N08 notebook that belong to it use the same data and formulas, and give the same numbers.
+
+## Reference points and value functions {#sec-ertekfuggveny}
+
+::: {.kartya kartya="K03" title="How much are 450 kilometres worth?" demo="h08-ertekelo#K03"}
+One vehicle covers 450 kilometres on a single charge, the other 550. The longest trip of the week is 240 kilometres. Is the extra worth it, and if so, how much?
+
+**The point:** The value of a performance depends on what we compare it with, and further improvement is not always worth the same.
+
+**Question:** Where would you draw the line above which additional kilometres of range are worth hardly anything?
+:::
+
+![Types of value function. The linear benefit and cost functions (the turquoise dots are the CASE02 candidates), the target-value screen size from CASE01, and a piecewise linear function with diminishing marginal value for service points, whose linear counterpart is shown by the dashed line.](../abrak/gen/f08-ertekfuggvenyek.svg){#fig-ertekfuggvenyek width=88%}
+
+::: {.fogalom title="Value function"}
+The **value function** $v_j(x)$ of criterion $j$ maps raw performance onto a common, interpreted scale. In this book we use a 0–100 scale: 0 means the fixed lower (worst) anchor of the criterion, 100 the upper (best) anchor. The value function expresses two things: the range between the anchors, and how value increases within that range.
+:::
+
+The simplest is the **linear** value function. For a benefit criterion (larger is better)
+
+$$
+v_j(x) = 100\,\frac{x - L_j}{U_j - L_j},
+$$ {#eq-linearis-haszon}
+
+for a cost criterion (smaller is better)
+
+$$
+v_j(x) = 100\,\frac{U_j - x}{U_j - L_j},
+$$ {#eq-linearis-koltseg}
+
+where $L_j$ and $U_j$ are the fixed lower and upper anchors. The anchors of CASE02 are recorded in the criteria dictionary of Section [-@sec-kriteriumszotar]. For example, candidate A's cost of HUF 10 million is worth $v_1 = 100\cdot(18-10)/(18-8) = 80$ points, and its range of 600 km $v_3 = 100\cdot(600-200)/(600-200) = 100$ points.
+
+We fix the anchors before the decision, independently of the candidates. There are two reasons for this. First, the values then do not change when a new candidate joins the list; if we took the anchors from the smallest and largest values among the candidates, a new candidate could rewrite every score. Second, the interpretation of the weights is tied to the range between the anchors, as we shall see in the next section. A value outside the range signals a problem: either the anchors have to be reviewed, or a truncation rule fixed in advance has to be applied. If $U_j = L_j$, the criterion does not discriminate between the candidates, and instead of dividing we have to treat it as a constant.
+
+The linear value function is an assumption: it claims that every unit of improvement within the range is worth the same. Often this is not true (Figure [-@fig-ertekfuggvenyek]). For a **target-value** criterion an intermediate value is the best: among the laptops of CASE01 the 14-inch screen gets 100 points, 12.5 and 17 inches get 0, and in between the value changes linearly. A value function with **diminishing marginal value** (concave) expresses that the first few units are worth a lot and further units less and less: the first three service points in the region mean a great deal, the tenth hardly anything. In practice such functions are given in **piecewise linear** form: we ask the decision maker at a few points how much the performance is worth, and interpolate linearly between the points [@belton2002; @goodwin2014].
+
+The simplest way to determine the shape of a value function is **bisection**: we ask which range lies halfway in value between 200 and 600 km, that is, the point at which an improvement from 200 km up to it is worth as much as an improvement from it up to 600 km [@vonwinterfeldt1986]. If the answer is 400 km, the function is linear; if it is 320 km, the function is concave, because the first 120 km are worth as much as the 280 km that follow. Answers to questions of this kind give a measurable value function, in which differences are meaningful too [@dyer1979].
+
+::: {.demo app="h08-ertekelo" nezet="K03" magassag="980" title="Try it: value function and anchors"}
+First guess how many points a range of 450 km is worth with a linear value function. Then move the bisection point and the anchors, and watch how the candidates' scores change. In the swing view you can also try determining the weights.
+:::
+
+## Swing weighting and the importance of the scale range {#sec-swing}
+
+![Swing weighting for CASE02. Each bar shows how much the full swing of the criterion from the worst to the best anchor is worth compared with the most valuable swing (100 points).](../abrak/gen/f08-swing.svg){#fig-swing width=94%}
+
+The weight is the most frequently misunderstood concept in multi-criteria evaluation. The everyday question “how important is cost compared with comfort?” is meaningless until we say *how large* a difference in cost and *how large* a difference in comfort we are talking about. A cost difference of 100 forints matters to nobody, one of 10 million forints to everybody. The weight therefore has to be tied to the **range** of the criterion. This is how Oakland's managers thought as well: they did not ask whether getting on base “was important”, but how much it is worth to a team to get on base that much more often over a season.
+
+::: {.fogalom title="Swing weight"}
+The **swing weight** $w_j$ of criterion $j$ is proportional to how much it is worth to the decision maker if this criterion swings from its worst to its best anchor while every other criterion stays unchanged. The weights are non-negative and sum to 1.
+:::
+
+The steps of the **swing procedure** [@vonwinterfeldt1986; @edwards1994]:
+
+1. Imagine an alternative that is at the worst anchor on every criterion (HUF 18 million, 200 g/km, 200 km, 20 days of downtime, 0 service points, 0 comfort points).
+2. If we could raise a single criterion to its best anchor, which would we choose? This one gets 100 points.
+3. We measure the swing of the other criteria against it: “what fraction of the value of the cost falling from HUF 18 million to 8 million is the improvement in emissions from 200 to 0 g/km worth?”
+4. We divide the points by their sum, so that the weights add up to 1.
+
+::: {.eset eset="2" title="CASE02 – Determining the baseline weights"}
+The finance director and the service manager carry out the swing procedure together. They consider the fall in cost from HUF 18 million to HUF 8 million the most valuable swing (100 points). They rate the full swings of emissions, range and downtime at $3/7$ of the cost swing each (about 42.9 points), and those of service points and comfort at $2/7$ (about 28.6 points). The points add up to $100 + 3\cdot\tfrac{300}{7} + 2\cdot\tfrac{200}{7} = \tfrac{2000}{7}$, so the weights are $w_1 = 0.35$, $w_2 = w_3 = w_4 = 0.15$, $w_5 = w_6 = 0.10$ (Figure [-@fig-swing]).
+:::
+
+A swing weight expresses a **trade-off**, and this trade-off can be read off directly. The full swing of cost (HUF 10 million) is 100 value points on the C1 scale and, weighted, $0.35\cdot100 = 35$ points on the final scale; one million forints is thus worth $3.5$ final points. The full swing of downtime (20 days) is worth $0.15\cdot100 = 15$ final points, one day $0.75$ points. One day less downtime is therefore worth $0.75/3.5 \approx 0.214$ million forints, about **HUF 214,000**, to the decision maker. This number is the best check on the weights, because it can be compared with the decision maker's own experience: if the decision maker believes that a day of downtime really costs HUF 400,000 (replacement vehicle, lost work), then the weights do not reflect their true preferences and have to be reviewed.
+
+::: {.hiba title="A weight cannot be given independently of the range"}
+If we narrowed the anchors of C1 from 8–18 to HUF 10–14 million but left the weight at 0.35, one million forints would be worth $0.35\cdot100/4 = 8.75$ final points instead of $3.5$: cost would become two and a half times more important without anyone noticing. Whenever the range changes, the weights have to be determined again. The term “importance weight” is therefore misleading; *range-dependent trade-off weight* would be more accurate.
+:::
+
+## The weighted sum and its conditions {#sec-sulyozott-osszeg}
+
+![The additive scores of the CASE02 candidates broken down into contributions by criterion. The length of each segment is the weighted value; the total score is in brackets.](../abrak/gen/f08-hozzajarulas.svg){#fig-hozzajarulas width=100%}
+
+::: {.kartya kartya="K04" title="What makes up the winner's score?" demo="h08-ertekelo#K04"}
+According to the table, D wins with 73.4 points, and A is second with 71.8. The management asks: in what way is D better, and how big is the difference really?
+
+**The point:** The additive score is built up from contributions by criterion; the parts make it visible what drives the ranking.
+
+**Question:** Which criterion's contribution separates D from A the most?
+:::
+
+The **additive value** of a screened alternative $a$ is
+
+$$
+V(a) = \sum_{j=1}^{m} w_j\, v_j(x_{aj}), \qquad w_j \ge 0, \qquad \sum_{j=1}^m w_j = 1 .
+$$ {#eq-additiv}
+
+The terms $w_j v_j(x_{aj})$ are the **contributions** by criterion. The complete calculation of CASE02 can be followed by hand. The value functions give
+
+| Candidate | $v_1$ | $v_2$ | $v_3$ | $v_4$ | $v_5$ | $v_6$ | $V$ |
+|:--|--:|--:|--:|--:|--:|--:|--:|
+| A | 80 | 25 | 100 | 70 | 80 | 65 | 71.75 |
+| B | 60 | 55 | 87.5 | 75 | 80 | 75 | 69.125 |
+| C | 40 | 85 | 50 | 80 | 70 | 85 | 61.75 |
+| D | 70 | 65 | 62.5 | 85 | 90 | 80 | **73.375** |
+
+: The values and additive scores of CASE02 with the baseline weights {#tbl-case02-ertekek}
+
+The value of candidate A, for example, is
+
+$$
+\begin{aligned}
+V(\text{A}) &= 0.35\cdot80 + 0.15\cdot25 + 0.15\cdot100 + 0.15\cdot70 + 0.10\cdot80 + 0.10\cdot65 \\
+&= 28 + 3.75 + 15 + 10.5 + 8 + 6.5 = 71.75 .
+\end{aligned}
+$$
+
+The baseline ranking is **D > A > B > C**; candidate E was eliminated in the screening, so it has no position in the ranking. Figure [-@fig-hozzajarulas] shows the contributions. The difference between D and A is 1.625 points. A is ahead of D on cost (28 against 24.5) and range (15 against 9.375), while D is better on emissions (9.75 against 3.75), downtime, service points and comfort. The ranking, then, is not decided by a single criterion, but by the fact that D's many smaller advantages together are worth slightly more than A's two big ones.
+
+The additive model rests on two important conditions. The first is **mutual preferential independence**: the trade-off between two criteria must not depend on the levels of the other criteria [@keeney1976]. If the value of range depends on how many service points there are, the condition is violated (Section [-@sec-redundancia-kettos]). The second is **full compensation**: a disadvantage on any criterion can be offset by a large enough advantage elsewhere. This is why non-compensatory requirements have to be handled as must constraints before scoring (Section [-@sec-kotelezo-korlat]). If either condition fails, a different model is needed: the outranking methods of Chapter [-@sec-outranking] offer a partially compensatory approach.
+
+::: {.demo app="h08-ertekelo" nezet="K04" magassag="1040" title="Try it: weighted evaluator"}
+First guess which candidate would win if you raised the weight of cost to 0.50. Then move the weights; the others are renormalised in their previous proportions. Watch the contribution bars, the ranking and the threshold at which two candidates change places.
+:::
+
+## Dominance, compensation and sensitivity {#sec-erzekenyseg-additiv}
+
+![Additive values as a function of the cost weight, with the other weights renormalised proportionally. The dashed vertical lines mark the baseline weight and the threshold of the A–D rank change; at the top is the complete ranking in each interval.](../abrak/gen/f08-kuszob.svg){#fig-kuszob width=96%}
+
+The baseline ranking is the result of a single weight profile. Before we make a recommendation, we have to examine how sensitive it is to the weights. The simplest approach is **one-way sensitivity analysis**: we vary a single weight and renormalise the others in their original proportions to each other.
+
+::: {.fogalom title="Renormalisation rule"}
+If weight $k$ is set to $t$, the other weights are
+$$
+w_j(t) = w_j^{0}\,\frac{1 - t}{1 - w_k^{0}}, \qquad j \ne k,
+$$
+so that they sum to $1 - t$ and their proportions to each other do not change.
+:::
+
+With this rule the value of every candidate is a linear function of $t$: $V_a(t) = t\,v_{ak} + (1-t)\,S_a/(1-w^0_k)$, where $S_a = \sum_{j\ne k} w^0_j v_{aj}$. For the cost weight ($k = 1$, $w^0_1 = 0.35$) the difference between A and D is
+
+$$
+V_\text{A}(t) - V_\text{D}(t) = t\,(80 - 70) + \frac{1-t}{0.65}\sum_{j=2}^{6} w^0_j\,(v_{\text{A}j} - v_{\text{D}j}) .
+$$
+
+The sum in the second term is $0.15\cdot(-40) + 0.15\cdot37.5 + 0.15\cdot(-15) + 0.10\cdot(-10) + 0.10\cdot(-15) = -5.125$, so the difference is $10t - 7.8846\,(1-t)$, which is zero at
+
+$$
+t^{*} = \frac{7.8846}{17.8846} = 0.44086
+$$
+
+If the cost weight rises above 0.4409, A overtakes D (Figure [-@fig-kuszob]). The baseline weight is 0.35, so the cost weight would have to rise by about 9 percentage points for the rank change. The figure also shows that the complete ranking changes at several points: below 0.14 the order is D > B > C > A, between 0.14 and 0.26 D > B > A > C, between 0.26 and 0.44 D > A > B > C, and above 0.44 A > D > B > C. D is therefore first throughout the range 0–0.44.
+
+A similar analysis can be done for the other criteria, with instructive results. According to the calculation, D's first place can change in three more ways besides cost: if the weight of emissions falls from 0.15 to below 0.1145, if the weight of range rises above 0.1855, or if the weight of downtime falls below 0.047. In all three cases A takes the lead. For emissions and range a change of just 3.5 percentage points in the weight is enough, which is within the usual uncertainty of weight elicitation. D's first place is thus relatively stable with respect to the cost weight, but sensitive to the weights of emissions and range. This is not a flaw in the model but important information for the decision maker: the choice hinges on how much lower emissions are worth compared with a longer range. In Chapter [-@sec-csoport] we pursue this question further by varying several weights at once and by using rank acceptability.
+
+We therefore do not interpret the 1.625-point difference between D and A as strong superiority. The difference is smaller than what reasonable uncertainty in a single input can cause: if D's five-year cost were HUF 11.5 million instead of 11, D's value would fall by $0.35\cdot5 = 1.75$ points, and A would move ahead. The uncertainty of the cost estimate is handled by the simulation in Chapter [-@sec-monte-carlo].
+
+## Documenting the recommendation and the choice of weights {#sec-javaslat-additiv}
+
+The result of an additive evaluation is not a single number but a **conditional recommendation**: what we recommend, under what preferences, and what would change it. For CASE02 it could read like this:
+
+> With the baseline weights (cost 0.35; emissions, range and downtime 0.15; service points and comfort 0.10), candidate D (purchase of an electric vehicle) receives the highest value (73.4 points), just ahead of A (purchase of a hybrid, 71.8 points). D keeps first place as long as the cost weight stays below 0.44, the weight of range below 0.185 and the weight of emissions above 0.115. The ranking therefore hinges on how much lower emissions are worth to the organisation compared with a longer range; the decision maker has to confirm this explicitly. The difference between the two candidates is small: an extra cost of half a million forints for D would already reverse it. We therefore recommend refining the cost estimates of offers D and A and quantifying the uncertainty before the final decision.
+
+The documentation of the choice of weights should contain at least the following: the anchors and the reasons for them; the shapes of the value functions; the course of the swing procedure, its participants and the points; the check on the resulting trade-offs (for example “a day of downtime is worth HUF 214,000”); the examination of preferential independence; and the result of the sensitivity analysis with the rank-change thresholds. If the decision maker does not accept a trade-off, it is not the final result that should be touched up: the weights or the value functions have to be determined again.
+
+::: {.kitekintes title="Transfer example: a target-value attribute in the choice of a laptop (CASE01)"}
+In CASE01 screen size is a target-value criterion: 14 inches is the best (100 points), while 12.5 and 17 inches get 0 points. L3 and L5 (14 inches) get 100 points, L1 (13.6 inches) 73.3, L2 (15.6 inches) 46.7 and L4 (16 inches) 33.3. If we treated the screen as a linear benefit criterion (“larger is better”), L4 would get the most points, although for consultants who travel a lot a large screen comes at the expense of portability. The shape of the value function is therefore no technical detail: it expresses the essence of the preference.
+:::
+
+::: {.hiba title="“Adjusting” the result afterwards"}
+If the final result is not to our liking, it is tempting to keep twisting the weights until the desired candidate wins. That turns the model from an argument into stage scenery. The weights have to be determined before the candidates are known, tied to the anchors, and any changes justified in the decision journal. Sensitivity analysis serves precisely to show honestly under what preferences the other candidate would win; this should be put before the decision maker, not hidden.
+:::
+
+::: {.osszefoglalo}
+- The story of the Oakland Athletics shows that the weights decide: from the same data, different weights put together an entirely different team.
+- The value function maps raw performance onto a 0–100 scale tied to fixed anchors; it can be linear, target-value or piecewise linear, and its shape is determined by the decision maker's preferences.
+- We fix the anchors independently of the candidates, so that a new candidate does not rewrite the scores.
+- A swing weight expresses a trade-off tied to moving through the full range of the criterion; its meaning depends on the range, so it has to be determined again when the range changes.
+- The additive value is the sum of the contributions by criterion; the baseline ranking of CASE02 is D (73.375) > A (71.75) > B (69.125) > C (61.75).
+- The additive model requires mutual preferential independence and full compensation; non-compensatory requirements have to be handled as constraints.
+- One-way sensitivity analysis with proportional renormalisation is linear; in CASE02, A overtakes D when the cost weight rises above $t^{*} = 0.4409$, but a change of 3.5 percentage points in the weight of emissions or range is enough too.
+- The result is a conditional recommendation that names the preferences, the thresholds and the further analyses needed.
+:::
+
+::: {.onell}
+1. What does a swing weight mean, and why can it not be given independently of the range of the criterion?
+2. Calculate the additive value of candidate B with the baseline weights, and check it against the table.
+3. With the baseline weights, how many forints are 100 km of extra range worth to the decision maker?
+4. If the value function of range is not linear but slowly saturates above 250 km, how might the order of A and D change? Give a qualitative explanation.
+5. A colleague says that the different rankings given by TOPSIS and the additive model prove that one of the calculations is wrong. What would you reply?
+
+::: {.megoldas}
+1. A swing weight is proportional to how much the swing from the worst to the best anchor of the criterion is worth compared with the other swings. As the size of the swing depends on the range between the anchors, so does the weight: with a narrower range, the same weight means a stronger trade-off.
+2. $0.35\cdot60 + 0.15\cdot55 + 0.15\cdot87.5 + 0.15\cdot75 + 0.10\cdot80 + 0.10\cdot75 = 21 + 8.25 + 13.125 + 11.25 + 8 + 7.5 = 69.125$.
+3. 100 km is 25 value points on the C3 scale and, weighted, $0.15\cdot25 = 3.75$ final points. One million forints is worth 3.5 final points, so 100 km is worth $3.75/3.5 \approx 1.07$ million forints.
+4. If range above 250 km is worth hardly any more, the difference in value between A's 600 km and D's 450 km shrinks. As range is where A gained a large advantage over D, A's score falls in relative terms and D's lead grows.
+5. A different ranking is not automatically a calculation error: the two methods build on different assumptions about geometry and preferences, and even identical weight numbers do not mean the same thing in them. Both calculations have to be checked against the reference values and, if they are correct, we have to examine which assumption better reflects the decision maker's preferences (Chapter [-@sec-topsis]).
+:::
+:::
+
+::: {.forras}
+- Lewis, M. (2003): *Moneyball*; Hakes, J. K., Sauer, R. D. (2006) – the undervaluation of getting on base in the market for players [@lewis2003; @hakes2006].
+- Keeney, R. L., Raiffa, H. (1976): *Decisions with Multiple Objectives* – the theory of the additive value model and preferential independence [@keeney1976].
+- von Winterfeldt, D., Edwards, W. (1986): *Decision Analysis and Behavioral Research* – eliciting value functions and swing weights [@vonwinterfeldt1986].
+- Edwards, W., Barron, F. H. (1994): SMARTS and SMARTER [@edwards1994].
+- Belton, V., Stewart, T. J. (2002), Chapter 5; Goodwin, P., Wright, G. (2014), Chapter 3 – a practical introduction [@belton2002; @goodwin2014].
+- HM Treasury and DESNZ (2024) – documenting weighting and sensitivity analysis in the public sector [@hmt2024mcda].
+:::
+
+::: {.labor}
+In Exercise 8 of *Deciding in Practice* you can use the weighted evaluator (H08) to try out the complete calculation of CASE02, changes in the weights and the rank-change thresholds. Workbook E08 performs the same calculation with visible formulas, and notebook N08 works through it in Python, plots the threshold, and checks that the results of the three tools agree to within $10^{-8}$ points.
+:::

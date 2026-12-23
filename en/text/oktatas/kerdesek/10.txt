@@ -1,0 +1,119 @@
+# 10. TOPSIS and closeness to the ideal solution
+
+@ sec-idealpont
+E: What is the positive ideal in TOPSIS?
++ an imagined candidate that takes the best value among the candidates on every criterion
+- the real candidate with the most points
+- a vector of target values given by the decision maker
+- the average of the candidates
+= The negative ideal is its opposite: the worst value on every criterion.
+
+E: How does TOPSIS based on Euclidean distance differ from the additive model in handling disadvantages?
++ in Euclidean distance large individual differences count quadratically, so one large disadvantage hurts more than several small ones
+- TOPSIS ignores disadvantages
+- TOPSIS adds disadvantages linearly and the additive model quadratically
+- not at all: the two methods always give the same ranking
+= In the additive model disadvantages add up linearly and compensation is full.
+
+I+: TOPSIS begins with normalisation, because distance is meaningful only on a common scale.
+= The distance between criteria with different units (HUF, km, g/km) would be meaningless without normalisation.
+
+@ sec-topsis-lepesek
+E: What is the correct order of the four steps of TOPSIS?
++ vector normalisation → weighting → determining the ideals → distances and relative closeness
+- weighting → ideals → normalisation → ranking
+- ideals → distances → normalisation → weighting
+- normalisation → distances → weighting → ideals
+= This is the procedure of Hwang and Yoon (1981).
+
+S: In the hand-worked example the three cost values are HUF 10, 14 and 11 million. What is the denominator of the vector normalisation (to two decimal places)?
+> 20.42 ± 0.02
+= √(10² + 14² + 11²) = √417 ≈ 20.42.
+
+E: For a cost criterion, what are the positive and the negative ideal?
++ the positive ideal is the smallest and the negative ideal the largest value of the weighted normalised column
+- the positive ideal is the largest value and the negative the smallest
+- both are the average of the column
+- the positive ideal is zero and the negative ideal one
+= For a benefit criterion it is the other way round: the positive ideal is the maximum.
+
+S: In the hand-worked example, D’s distance from the positive ideal is d⁺ = 0.0916 and from the negative ideal d⁻ = 0.0791. What is D’s relative closeness? (to three decimal places)
+> 0.464 ± 0.002
+= C = d⁻/(d⁺ + d⁻) = 0.0791 / (0.0916 + 0.0791) ≈ 0.464.
+
+E: What is the relative closeness if a candidate coincides with the positive ideal?
++ 1
+- 0
+- 0.5
+- it is undefined
+= Then d⁺ = 0, so C = d⁻/d⁻ = 1; for a candidate coinciding with the negative ideal C = 0.
+
+@ sec-topsis-case02
+E: What is the TOPSIS ranking of CASE02 with the base weights?
++ D > C > B > A
+- D > A > B > C
+- A > D > C > B
+- C > D > B > A
+= The additive ranking is D > A > B > C; D comes first under both methods, while A and C swap places.
+
+E: Why does A end up last in the TOPSIS ranking although it is second in the additive model?
++ because it is very far from the best value on emissions (150 g/km against 30 g/km), and this large gap counts quadratically in the distance
+- because A is the most expensive candidate
+- because TOPSIS ignores range
+- because a calculation error was made
+= In the additive model the same disadvantage is compensated for linearly by its advantage in cost and range.
+
+@ sec-topsis-normalizalas
+E: Why can the TOPSIS score of an existing candidate change when a new candidate is added?
++ because the normalisation and the ideals are calculated from the candidates
+- because the weights have to be recalculated
+- because the new candidate always becomes the positive ideal
+- because TOPSIS is random
+= In CASE01, adding a sixth laptop that is worse in every respect raises the closeness of L1 from 0.634 to 0.698, because the negative ideal moves further away.
+
+I-: If the newly added candidate is worse than the existing ones in every respect, the TOPSIS scores of the existing ones do not change.
+= They do change: the dominated candidate shifts the negative ideal, so the scores of the existing ones are altered and, in a close contest, their order too.
+
+T: Which errors have to be avoided when applying TOPSIS?
++ applying the weights twice (to the normalised matrix and again in the distance formula)
++ dividing by zero if every element of a column is zero
+- vector normalisation
+- calculating the negative ideal
+= Double weighting would apply the squares of the weights; a column of zeros does not distinguish between the candidates and must therefore be left out.
+
+E: What is the effect if someone applies the weights both to the normalised matrix and in the distance formula?
++ the squares of the weights take effect, which disproportionately amplifies the criteria with large weights
+- nothing, because the weights sum to 1
+- the ranking is reversed
+- the relative closeness rises above 1
+= The weights may be applied only once.
+
+@ sec-topsis-vs-additiv
+T: Which sources explain the different rankings of TOPSIS and the additive model?
++ geometry: linear summation or Euclidean distance
++ scaling: fixed anchors or vector normalisation calculated from the candidates
++ the meaning of the weights: the same weight figure is tied to a different scale
+- a calculation error in one of the methods
+= Identical weight figures do not mean identical preferences in different methods.
+
+E: Which result is the “correct” one if TOPSIS and the additive model give different rankings?
++ neither is a model-independent truth; one has to decide which method’s assumptions suit the decision maker’s preferences
+- always TOPSIS, because it is mathematically more sophisticated
+- always the additive model, because it is simpler
+- the average of the two rankings
+= In CASE02, D comes first under all three methods examined (additive, TOPSIS, PROMETHEE II), which strengthens the recommendation.
+
+P: Match each concept with its role in TOPSIS.
+~ vector normalisation :: brings the criteria to a common scale
+~ positive ideal :: the best value on every criterion
+~ negative ideal :: the worst value on every criterion
+~ relative closeness :: d⁻/(d⁺ + d⁻), the basis of the ranking
+= The ranking is the decreasing order of relative closeness.
+
+@ sec-topsis
+E: What did Xerox learn at the end of the 1970s, when a competitor offered an equivalent machine at what it cost Xerox to make one?
++ to measure regularly how far it is from the best, even the best in another industry (benchmarking)
+- to cut labour costs
+- to withdraw from the copier market
+- to imitate only the Japanese competitors
+= Distance from the best is the basic idea of ideal point methods; the result also depends on whom we compare ourselves with.

@@ -1,0 +1,184 @@
+# The integrated decision: from the question to a conditional recommendation {#sec-integralt-muhely}
+
+![](../abrak/gen/terkep-27.svg){width=96%}
+
+::: {.kartya kartya="F27" title="One-way and two-way doors" demo="h27-feljegyzes#F27" statusz="valós"}
+In the shareholder letter for the 2015 business year Jeff Bezos, the founder of Amazon, distinguished two types of decision. Decisions of the first type are consequential and hard to reverse. They are like a one-way door: if you walk through and do not like what is waiting on the other side, you cannot go back. These have to be made methodically, carefully, slowly, after a good deal of consultation. Most decisions, however, are not like that: they can be changed and reversed, like a two-way door. These should be made quickly, by individuals or small teams with good judgement. According to Bezos one of the ailments of large organisations is that they apply to every decision the cumbersome procedure meant for one-way doors [@bezos2016].
+
+A year later came an addition: most decisions should be made with roughly 70% of the information we would like to have; those who wait for 90% are in most cases slow [@bezos2017].
+
+**The point:** The weight of the decision process has to match the weight of the decision. The full toolkit of this book is needed for one-way doors; for two-way doors a simple model, an experiment and a review fixed in advance are enough (Figure [-@fig-ajtok]).
+
+**Question:** Of the decisions facing you, which is a one-way door and which a two-way door? On which of them do you spend too much time in analysis?
+:::
+
+![One-way and two-way doors. An irreversible decision calls for careful, methodical analysis; a reversible one is best made quickly, in a small team, with a review point.](../abrak/gen/f27-ajtok.svg){#fig-ajtok width=98%}
+
+Each chapter of the book has presented a model or a family of methods, most often on the same case. This closing chapter fits them together. On the mobility decision of CASE02 it goes through the whole decision process, from the formulation of the task to the conditional recommendation and the follow-up plan, and then provides a framework for working out a decision project of your own. The main message of the chapter is that **listing many methods is no substitute for justifying their use**: to resolve differing results we have to go back to the assumptions.
+
+::: {.cel}
+By the end of this chapter you will be able to
+
+- specify a decision task and the models that suit it in a defensible way;
+- document how data and preferences were elicited;
+- link consequence models and evaluation models;
+- compare the results of different methods, and trace the differences back to the assumptions;
+- prepare a conditional recommendation, a management memo and a follow-up plan with conditions for reopening;
+- hand over a reproducible analysis package, and check your own work against the assessment criteria.
+:::
+
+The chapter starts with the cycle of the decision process, then follows the steps of CASE02: specification, elicitation of data and preferences, linking the models, comparing sensitivity and methods, the conditional recommendation and follow-up. After that come the organisation of work (three complete work cycles) and the assessment criteria for your own project.
+
+## The decision process as a whole {#sec-dontesi-folyamat}
+
+![The cycle of the decision process. Every stage has a document to hand over (in italics), and from every stage it is possible to step back to an earlier one if an assumption changes.](../abrak/gen/f28-korfolyamat.svg){#fig-korfolyamat width=88%}
+
+Figure [-@fig-korfolyamat] summarises the structure of the book in a single process. The process is not linear: sensitivity analysis often leads us to rethink the criteria or the data, and follow-up reopens the decision when a condition laid down in advance is met. Every stage closes with a **document to hand over**, without which the next stage cannot be started; this way the analysis can be reviewed at any time.
+
+## Specifying the decision task and the choice of model {#sec-specifikacio}
+
+The decision question of CASE02: which mobility solution should the organisation choose for the next five years, while ensuring the range needed for its work (Chapter [-@sec-problema])? The stakeholders are the financial management, the staff who use the vehicle and the sustainability officer; the system boundary is five years of use, from purchase to residual value.
+
+The choice of models is justified by the structure of the problem, not by the popularity of the methods (Section [-@sec-modellszerepek]):
+
+- because of the **required range**, pre-screening is needed (Chapter [-@sec-kriteriumok]);
+- because of the **six criteria with different units** and the meaningful trade-offs between them, the main evaluation method is the additive value model (Chapter [-@sec-ertekfuggvenyek]), supplemented with a comparison method that rests on different assumptions (TOPSIS, PROMETHEE; Chapters [-@sec-topsis] and [-@sec-outranking]);
+- because of the differing priorities of **three stakeholder groups**, profiles and rank acceptability (Chapter [-@sec-csoport]);
+- because of the **uncertainty of the cost**, Monte Carlo simulation (Chapter [-@sec-monte-carlo]), and because of the external factors under deep uncertainty (energy price, infrastructure), scenarios (Chapter [-@sec-mely-bizonytalansag]);
+- for choosing the **maintenance strategy**, a Markov model (Chapter [-@sec-allapotvaltasok]).
+
+::: {.hiba title="Many methods are no substitute for justification"}
+An analysis is not good because it applies ten methods. Every method has to answer a question that the others do not. If two methods give different results, the task is not a “majority vote” but understanding which assumption causes the difference, and which assumption fits the situation better.
+:::
+
+## Eliciting data and preferences {#sec-adat-preferencia}
+
+The origin of the data is documented in a data sheet: for every value it gives the source, the method of measurement, the date and the uncertainty (Section [-@sec-adatminoseg]). The data of CASE02 are synthetic; in a real decision the sources would be the quotations, the technical data sheets and the organisation's own fleet data.
+
+The preferences are elicited by a documented procedure: value functions with the anchors of the criteria (Section [-@sec-ertekfuggveny]) and weights by the swing weighting method (Section [-@sec-swing]), separately from each stakeholder group. The record of the elicitation states who took part, what questions they were asked and where they were uncertain.
+
+## Linking consequence models and evaluation models {#sec-modellek-osszekapcsolasa}
+
+The models build on one another. Pre-screening excludes solution E (a range of 180 km instead of the required 250 km). The cost model (TCO) also takes the monetary value of downtime into account: one day of downtime corresponds to about HUF 214,000 (Section [-@sec-erzekenyseg-additiv]). The Markov model showed that preventive maintenance improves availability from 68.4% to 83.1% and also reduces the 12-month cost (Chapter [-@sec-allapotvaltasok]); this is not the choice of vehicle but a decision about operating the vehicle chosen, yet through the criterion of downtime it feeds back into the evaluation. The Monte Carlo simulation carries the uncertainty of the cost estimates over into the ranking (Section [-@sec-mc-mcda]).
+
+## Sensitivity and comparison of different methods {#sec-modszerek-osszevetese}
+
+![Comparison of the analyses of CASE02. Most analyses put D first; the AHP weights, the Condorcet comparison and the rules that look at the worst case put A first.](../abrak/gen/f28-osszevetes.svg){#fig-osszevetes width=100%}
+
+Figure [-@fig-osszevetes] summarises the analyses carried out in this book. The picture is not clear-cut, but it can be interpreted:
+
+- with the base weights the additive model, PROMETHEE II and the Borda count all put D first; so does TOPSIS, although it orders the other alternatives differently because it measures geometric closeness;
+- with the weights of the AHP hierarchy A comes first (73.39 against the 73.04 of D), because these weights put more emphasis on cost; this agrees with the finding that A overtakes D when the weight of cost is above 0.4409 (Section [-@sec-erzekenyseg-additiv]);
+- the ELECTRE I kernel contains both A and D: neither outranks the other strongly enough;
+- in the pairwise comparison of the three stakeholder profiles A is the Condorcet winner, whereas on the Borda score D leads (Section [-@sec-szavazas]);
+- with a weight uncertainty of ±30% D is first in 83.2% of cases, and under cost uncertainty in 74.8%;
+- D wins three of the five scenarios, but the rules that look at the worst case (maximin, minimax regret) choose A, because A suffers less in the scenarios of an energy price jump and an infrastructure outage.
+
+The differences can thus be traced back to **two assumptions**: how large the weight of cost is, and how much we want to protect ourselves against unfavourable external scenarios. These two questions are the responsibility of the decision maker, not of the methods.
+
+If many alternatives and many methods have to be compared, the question “which method is closest to the others?” can be quantified with the sum of ranking differences (SRD): the reference is the consensus of the methods (for example the average rank), and comparison with random rankings shows which method differs substantially (Section [-@sec-srd]). For the four pre-screened candidates of CASE02 this is not needed, and it would not be informative either, because with four objects the random distribution is too coarse; in a project of your own with a larger set of candidates, however, it is a good, verifiable tool for comparing methods.
+
+## Decision memo, implementation and follow-up {#sec-feljegyzes}
+
+The result of the analysis is a **conditional recommendation**: the alternative proposed, the conditions under which it is proposed, and the signs that mean the decision has to be reopened. The core of the management memo for CASE02:
+
+::: {.pelda title="The conditional recommendation of CASE02 (extract from the management memo)"}
+**Recommendation:** solution D (purchase of an electric vehicle with a large battery), with a preventive maintenance contract.
+
+**Justification:** with the base preferences D is the best (73.4 points), and it remains first in 83% of cases with weight changes of ±30%, and in 75% under cost uncertainty. The second candidate is A (purchase of a hybrid), which suffers less in the worst scenarios.
+
+**Conditions:** the recommendation is valid if the weight of cost does not exceed 0.44, and the charging infrastructure at the organisation's site is in place by the time of purchase.
+
+**Conditions for reopening:** (1) if the management gives cost a weight greater than 0.44; (2) if the price of electricity rises permanently above the level of the “energy price jump” scenario; (3) if the outage of the charging point exceeds 3 days in a quarter. In any of these cases the additive model and the scenario analysis have to be run again.
+
+**Remaining disagreement:** the sustainability officer would keep solution C in the running too, if the price of the green electricity contract falls.
+:::
+
+The form of the memo is not a side issue. Since 2004 there have been no slide presentations at Amazon's management meetings; instead, whoever makes a proposal writes a memo of at most six pages in continuous prose, and the meeting starts with the participants reading it through in silence [@lashinsky2012]. The reason given by Bezos is that full sentences are harder to write than bullet points, because sentences have verbs and paragraphs have a line of thought: a well-written, coherent memo forces clear thinking. Bezos added that a good memo is not finished in a day or two; it has to be rewritten several times, and shown to colleagues who can improve it [@bezos2018]. The management memo of CASE02 serves the same purpose: the recommendation, the justification, the conditions and the signs for reopening appear in coherent prose, not as a heap of tables and figures.
+
+The implementation is given responsible persons, deadlines and indicators, and the follow-up plan specifies who monitors the conditions for reopening, and how often (Section [-@sec-monitorozas]). Gary Klein's ***pre-mortem*** is useful here too: the team imagines that a year from now the decision has failed, and collects the possible causes (Section [-@sec-ellenorzo-eszkozok]) [@klein2007].
+
+::: {.demo app="h27-feljegyzes" nezet="F27" magassag="1000" title="Try it: decision memo and follow-up plan"}
+The app puts together a draft management memo from the CASE02 results of the book. Change the weight of cost and the scenario, and watch how the text of the recommendation and the conditions changes. Enter your own conditions for reopening, and the app shows which analysis has to be run again if they are met.
+:::
+
+## Learning afterwards and reopening the decision {#sec-ujranyitas}
+
+After the decision, learning takes place on two levels (Section [-@sec-felfedezes]). Single-loop learning asks whether we carried out the decision well; double-loop learning asks whether our assumptions were right. For this purpose the decision journal (Section [-@sec-dontesi-naplo]) contains the assumptions, estimates and expectations recorded at the time of the decision, so that we do not judge the decision afterwards by its outcome (Section [-@sec-kimenetel-ujra]): a good decision can have a bad outcome, and vice versa.
+
+## Three complete work cycles {#sec-eredmenyoptimalizalas}
+
+::: {.kartya kartya="D49" title="One long run-up or three short rounds?" demo="h27-feljegyzes#D49"}
+You leave an analysis to the last week before the management meeting, and want to get it perfect in one long run-up. The errors come to light the night before the meeting, when there is no time left to correct them.
+
+**The point:** Three complete work cycles, each building on the last, show the errors earlier, and there is always a result to hand over.
+
+**Question:** When will the first complete version of your next piece of work, one you can walk through from start to finish, be ready?
+:::
+
+The **output optimisation model** suggests that a piece of work should be done not in one long run-up but in three complete rounds, each building on the last: the first round produces a rough but complete version, the second corrects the errors of content and usability, and the third improves reliability and finish (Figure [-@fig-ciklusok]) [@krogerus2011]. The idea is related to the iterative, risk-driven models of software development, such as Barry Boehm's spiral model [@boehm1988]. In a decision project this means that a simple but complete analysis is ready in the very first week (question, alternatives, a simple additive model, an outline recommendation), and the further rounds refine it.
+
+![Comparison of one long work period and three complete work cycles. Each of the three rounds closes with a result that can be handed over. An illustration, not a schedule.](../abrak/gen/f28-ciklusok.svg){#fig-ciklusok width=96%}
+
+::: {.demo app="h27-feljegyzes" nezet="D49" magassag="720" title="Try it: work cycles"}
+Choose one long work cycle or three completed ones, and set the probability that a fundamental error comes to light during the work. The app shows the assumed rework and the time in reserve before the deadline.
+:::
+
+## Your own project and its assessment criteria {#sec-sajat-projekt}
+
+The closing task of the book is a decision project of your own: the full analysis of an institutional, professional or personal decision, with appropriate data protection and clear authority to decide. The minimum content of the project: a precise decision question; at least four substantive alternatives; at least five justified criteria; mandatory conditions; the origin of the data; documented preference elicitation; one evaluation method worked out in detail; one justified comparison or consequence model; a sensitivity analysis; a decision proposal; an implementation and review plan. The package to be submitted consists of a management memo of at most two pages, the calculation annex, the data sheet, the uncertainty report and the follow-up plan. The number of methods is justified by the problem.
+
+The assessment criteria below help you to check your own work and, in a course, support the instructor's assessment too. The levels can be rated from 0 to 3, and the weighted score is `weight × level / 3`; the criteria have to be adapted to the local rules of the course in question.
+
+| Criterion | Weight | 1: partial | 3: thorough and critical |
+|:--|:-:|:--|:--|
+| Problem and alternatives | 15 | vague question or almost identical alternatives | the system boundary, the stakeholders and the omitted options are justified too |
+| Criteria and preferences | 15 | the scales and weights are partly unclear | dependence, double counting and a critique of the preference elicitation also appear |
+| Calculation and model correctness | 15 | a material error has remained | a reference value and an extreme case have been checked too |
+| Uncertainty and sensitivity | 15 | a single, unjustified change | threshold, model error and the consequence for the decision appear together |
+| Choice of model | 10 | method chosen out of habit | an alternative approach and the limits of the methods are compared too |
+| Conclusion and communication | 10 | overconfident recommendation | contradictions and remaining questions are handled clearly |
+| Implementation and follow-up | 10 | general intention | there are conditions for reopening and adaptive steps too |
+| Reproducibility | 10 | can be rerun in part | can be verified in another environment too |
+
+: Assessment criteria for your own decision project (level 0 means that the item is missing, level 2 that it is independently adequate). {#tbl-szempontok}
+
+A faulty basic model has to be corrected even if the other criteria would add up to a high score. Exercise 27 of *Deciding in Practice* gives sample prompts for the steps of the project, and a flow chart.
+
+::: {.osszefoglalo}
+- The decision process is a cycle: task, alternatives, criteria and data, models, sensitivity, recommendation, follow-up; every stage closes with a document to hand over, and it is possible to step back.
+- The choice of model is justified by the structure of the problem; every method has to answer a question that the others do not.
+- In CASE02 most of the analyses yield D, while those more sensitive to cost and to the worst case yield A; the difference can be traced back to two assumptions (the weight of cost, protection against unfavourable scenarios).
+- The recommendation is conditional: it contains the conditions, the signs for reopening and the remaining disagreements.
+- Three complete work cycles show the errors earlier than one long run-up.
+- The assessment criteria for your own project range from the problem to reproducibility; a faulty basic model has to be corrected in every case.
+:::
+
+::: {.onell}
+1. Why does every stage of the decision process close with a document to hand over?
+2. The analyses of CASE02 put both D and A in first place. How can we decide which one to recommend?
+3. What is the difference between a ranking and a conditional recommendation?
+4. Give a condition for reopening CASE02, and say which analysis has to be run again in that case.
+5. Why are three complete work cycles better than one long one?
+
+::: {.megoldas}
+1. Because this makes every step of the analysis open to review, and if something changes later it is clear exactly which stage we have to return to.
+2. By clarifying the assumptions that cause the difference: how large the weight of cost is, and how much the decision maker wants to protect against unfavourable scenarios. If the weight of cost stays below 0.44 and the decision maker accepts the risk of the scenarios, D; otherwise A.
+3. A ranking is the result of a given set of assumptions; a conditional recommendation states the assumptions, the conditions, the second-best candidate and the signs that mean the decision has to be reopened.
+4. For example: if the management gives cost a weight greater than 0.44, the additive model and the rank acceptability analysis have to be run again; if the energy price jumps permanently, the scenario analysis.
+5. Because at the end of every round there is a complete result to hand over, and fundamental errors come to light in the very first round, when there is still time to correct them.
+:::
+:::
+
+::: {.forras}
+- Keeney, R. L. (1992): *Value-Focused Thinking* – a value-focused decision process [@keeney1992].
+- Belton, V., Stewart, T. J. (2002): *Multiple Criteria Decision Analysis: An Integrated Approach* [@belton2002].
+- Page, S. E. (2018): *The Model Thinker* – many-model thinking [@page2018].
+- Bezos, J. P. (2016; 2017; 2018); Lashinsky, A. (2012) – one-way and two-way doors, six-page memos at Amazon [@bezos2016; @bezos2017; @bezos2018; @lashinsky2012].
+- Klein, G. (2007): Performing a project premortem [@klein2007].
+- Boehm, B. W. (1988): A spiral model of software development and enhancement [@boehm1988].
+:::
+
+::: {.labor}
+In Exercise 27 of *Deciding in Practice* you can use the decision memo app (H27) to put together the conditional recommendation and the follow-up plan of CASE02. The E27 workbook contains the full CASE02 analysis (screening, additive model, sensitivity, scenarios) in one file, with visible formulas; the N27 notebook reproduces all the CASE02 calculations of the book in a single run, and checks the reference values. The workshop also contains the flow chart of your own project and sample prompts for each step.
+:::

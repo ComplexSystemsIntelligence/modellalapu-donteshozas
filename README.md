@@ -15,6 +15,7 @@ Nyílt hozzáférésű tankönyv arról, hogyan válasszunk és használjunk mod
 | Olvasás és gyakorlás | |
 |:--|:--|
 | A webhely nyitóoldala | <https://complexsystemsintelligence.github.io/modellalapu-donteshozas/> |
+| Angol kiadás (English edition) | <https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/> – leírás és munkarend: [en/](en/README.md) |
 | Tankönyv – webkönyv (kereshető) | <https://complexsystemsintelligence.github.io/modellalapu-donteshozas/kezikonyv/> |
 | Tankönyv – PDF (B5) | [modellalapu-donteshozas.pdf](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/kezikonyv/modellalapu-donteshozas.pdf) |
 | Tankönyv – EPUB | [modellalapu-donteshozas.epub](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/kezikonyv/modellalapu-donteshozas.epub) |

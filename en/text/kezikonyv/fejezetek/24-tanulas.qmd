@@ -1,0 +1,201 @@
+# Learning, collective forecasting and many-model thinking {#sec-tanulas}
+
+![](../abrak/gen/terkep-24.svg){width=96%}
+
+::: {.kartya kartya="F24" title="How many pounds does the ox weigh?" demo="h24-tanulas#K22" statusz="valós"}
+In the autumn of 1906 the 84-year-old Francis Galton visited the West of England Fat Stock and Poultry Exhibition in Plymouth. A fat ox was on display, and for sixpence anyone could guess what the animal would weigh once slaughtered and dressed; the best guesses won prizes. After the competition Galton asked for the 787 legible tickets. The question was how far people go wrong when “the voice of the people” decides a matter that calls for expertise: there were butchers and farmers among the guessers, but also many who knew nothing about cattle [@galton1907].
+
+The result came as a surprise. When the guesses were put in order, the middlemost value was 1,207 pounds, and the weight of the dressed ox was 1,198 pounds: the “voice of the people” was less than 1% out, more accurate than the vast majority of the guessers. A later re-analysis of the original worksheets confirmed this; what is more, the mean of the guesses differed from the true weight by only one pound [@wallis2014].
+
+**The point:** Pooling many independent estimates is often more accurate than the typical individual estimate. A simple identity tells us exactly when, and by how much (Figure [-@fig-galton]).
+
+**Question:** Which of your important estimates do you leave to a single person, although you could collect several opinions independent of one another?
+:::
+
+![Galton's ox. The distribution curve of the 787 guesses, from Galton's own table: the guesses were scattered, yet the middlemost guess hardly differs from the true weight.](../abrak/gen/f24-galton.svg){#fig-galton width=98%}
+
+A decision maker not only decides but also learns: from experience, from the success of others, from their own mistakes and from the estimates of others. This chapter presents a few formal models of learning. **Replicator dynamics** describes how successful rules spread by imitation. The dilemma of **exploration and exploitation** and **double-loop learning** are two key questions of organisational learning. The **diversity prediction theorem** states exactly when the estimate of a group is better than that of the individuals. Finally, many-model thinking expresses a lesson that runs through all the chapters: instead of a single model, a multitude of models often gives a more reliable picture [@page2018].
+
+::: {.cel}
+By the end of this chapter you will be able to
+
+- calculate a replicator step and interpret the discrete selection identity;
+- explain why a strategy that nobody follows at the start cannot appear through imitation;
+- distinguish single-loop from double-loop learning in the case of an organisational error;
+- check the diversity prediction theorem on a small example, and distinguish diversity from accuracy;
+- recognise the danger of correlated errors and conformity in group estimation;
+- put together a model portfolio, and justify the choice of model on the basis of the assumptions.
+:::
+
+The chapter begins with replicator dynamics, then turns to exploration, exploitation and double-loop learning. The third section covers individual learning and spaced recall. The fourth and fifth sections present the mathematics and the pitfalls of collective forecasting, and the last one many-model thinking.
+
+## Replicator dynamics: how successful rules spread {#sec-replikator}
+
+**Replicator dynamics** is the basic model of evolutionary game theory [@taylor1978; @hofbauer1998]. Several strategies (rules of behaviour) exist side by side in a population; the share of each strategy grows in proportion to how much more successful it is than the average. One step of the discrete-time version is
+
+$$
+p_i' = p_i \,\frac{f_i}{\bar f}, \qquad \bar f = \sum_j p_j f_j,
+$$
+
+where $p_i$ is the share of strategy $i$, $f_i$ its success (“fitness”), and $\bar f$ the average success. In the language of organisations: organisations or employees imitate the practices that have proved more successful around them.
+
+::: {.eset eset="7" title="CASE07 – Imitating launch strategies"}
+The organisations of a sector introduce new services with three kinds of strategy: **A** fast, full-scale launch; **B** gradual launch; **C** pilot launch. At the start 50, 30 and 20% of the organisations follow the three strategies. Every quarter the organisations move towards the more successful strategies. A fourth strategy, **D** (platform-based launch), is followed by nobody at the start. The success values are illustrative.
+:::
+
+In the first 12 quarters the success values are $f = (1.0,\ 1.3,\ 1.1)$. In the first step the average success is $\bar f = 0.5\cdot1.0 + 0.3\cdot1.3 + 0.2\cdot1.1 = 1.11$, and the new shares are
+
+$$
+p' = \left(\frac{0.5\cdot1.0}{1.11},\ \frac{0.3\cdot1.3}{1.11},\ \frac{0.2\cdot1.1}{1.11}\right) = (0.4505,\ 0.3514,\ 0.1982).
+$$
+
+With the new shares the average success rises to 1.1252. The increase (0.01523) is exactly equal to the variance of success divided by its mean: $\operatorname{Var}_p(f)/\bar f = 0.0169/1.11 = 0.01523$. This is the **discrete selection identity**: with constant success values, the average success increases in one step by exactly $\operatorname{Var}_p(f)/\bar f$. The relationship is a simple version of Ronald Fisher's **fundamental theorem of natural selection** [@fisher1930]; the general case is described by the Price equation, which also includes the change in success itself [@price1970].
+
+::: {.hiba title="Fisher's theorem holds under precise conditions"}
+The statement “average success always increases” is true only if the success values do not change and do not depend on the shares of the strategies. If the environment changes, or if the success of a strategy depends on how many follow it (as in the games of Chapter [-@sec-strategiai]), average success can also fall. The theorem does not say that imitation always brings improvement, but that under fixed conditions the size of the improvement depends on diversity.
+:::
+
+::: {.kitekintes title="Fisher's theorem and Six Sigma: a contradiction?"}
+According to Fisher's theorem the rate of improvement is proportional to diversity: the greater the variance of success, the faster the average grows. Six Sigma (Section [-@sec-hat-szigma]), on the other hand, aims precisely at reducing variation. The two pieces of advice do not contradict each other, however; they apply to different situations [@page_modelthinking]. If the goal is known and stable (for example the weight tolerance of a packaging machine), variation is a loss, and reducing it improves performance. If the environment is changing, or we do not yet know which solution is the best, variety is the raw material of learning, and diversity that is eradicated too early hinders later adaptation. In the terms of Section [-@sec-felfedezes]: Six Sigma follows the logic of *exploitation*, Fisher's theorem that of *exploration* [@march1991]. An organisation that works well keeps the two apart: it standardises its proven processes, and deliberately maintains variety in the areas where it experiments.
+:::
+
+![Shares of the launch strategies under replicator dynamics. In quarter 12 the environment changes, and D becomes the most successful strategy. Without replenishment D never appears (a); with 2% replenishment, 89% of the organisations follow D by quarter 30 (b).](../abrak/gen/f25-replikator.svg){#fig-replikator width=100%}
+
+Figure [-@fig-replikator] also shows the change of environment after quarter 12: the success values become $f = (1.2,\ 0.9,\ 1.0,\ 1.5)$. Strategy B, which had attracted 86% of the organisations at the time of the change, is quickly pushed back. The most important lesson, however, is about strategy D: although it is the most successful after the change, **without replenishment it never appears**, because a share of zero remains zero in the replicator step. The population chooses the best of the existing strategies (A), and 89% of the organisations follow it. If, on the other hand, 2% of the organisations try out a new strategy at random in every step (replenishment, “mutation”), D reaches a share of 89% by quarter 30. **Imitation only chooses among options that have already been tried; for something new, exploration is needed.**
+
+## Exploration, exploitation and double-loop learning {#sec-felfedezes}
+
+James March described the tension between **exploration** (looking for new possibilities, experimenting) and **exploitation** (refining existing knowledge and applying it efficiently) as the basic dilemma of organisational learning [@march1991]. The returns of exploitation are fast and certain, those of exploration slow and uncertain; organisations therefore tend to focus too much on exploitation, which in the long run leads to a “success trap”. Figure [-@fig-replikator] shows the same thing: replenishment is exploration, without which the population locks itself into the best existing solution.
+
+::: {.kartya kartya="D51" title="Do you fix the error, or rethink the goal as well?" demo="h24-tanulas#D51"}
+A project keeps slipping. Every time, the team draws up a tighter schedule, but the delay remains. Finally someone asks: are we sure we have set the right goal?
+
+**The point:** Besides correcting the error, it is worth reviewing the goals and the underlying assumptions too.
+
+**Question:** Behind which of your recurring problems might there be a wrong assumption?
+:::
+
+In the distinction drawn by Chris Argyris and Donald Schön, **single-loop learning** modifies the action while leaving the goals and the assumptions unchanged, whereas **double-loop learning** also reviews the goals, the norms and the underlying assumptions [@argyris1978; @krogerus2011]. A thermostat is a single-loop learner: it adjusts the heating to the set temperature, but does not ask whether the set value is right.
+
+![Single-loop and double-loop learning. Single-loop learning adjusts the action; double-loop learning also reviews the goals and the assumptions.](../abrak/gen/f25-ketthurku.svg){#fig-ketthurku width=92%}
+
+Figure [-@fig-ketthurku] shows the two loops. For the slipping project, the single-loop answer is a tighter schedule; the double-loop question is whether the goal was realistic, whether the workload was estimated correctly, and whether the order of the tasks is right. Double-loop learning needs a safe climate in which questioning the assumptions does not count as an attack; this is the subject of Chapter [-@sec-csapat]. The decision journal (Section [-@sec-dontesi-naplo]) is a tool of double-loop learning: the recorded assumptions can later be compared with experience.
+
+::: {.demo app="h24-tanulas" nezet="D51" magassag="760" title="Try it: single-loop and double-loop learning"}
+Choose a recurring error, and decide whether to modify the action or the goal or assumption. The app uses a simple model to show how the effect of the two responses develops over several rounds.
+:::
+
+## Spaced recall: individual learning {#sec-felidezes}
+
+::: {.kartya kartya="D21" title="When should you review what you have learnt?" demo="h24-tanulas#D21"}
+You learn the concepts of a new field the night before an important client meeting. A month later you remember almost nothing; your colleague, who went over them every few days, does.
+
+**The point:** Repetition spread over time gives more lasting memory than the same amount of time in one block.
+
+**Question:** Which part of your knowledge would you review regularly, and at what intervals?
+:::
+
+It has been known since Hermann Ebbinghaus's experiments of 1885, with Ebbinghaus as the only subject, that the probability of recalling learnt material falls rapidly with time (the **forgetting curve**), and that repetition slows down forgetting [@ebbinghaus1885]; a modern replication has confirmed the result [@murre2015]. The **spacing effect** is one of the best-supported phenomena of cognitive psychology: practice spread over time gives more lasting memory than the same amount of practice in one block [@cepeda2006]. The SuperMemo method, for example, schedules repetitions at increasing intervals [@wozniak1994].
+
+![Illustrative forgetting curves. After each repetition forgetting slows down (the half-life doubles). The curves show the mechanism, not a generally optimal schedule.](../abrak/gen/f25-felejtes.svg){#fig-felejtes width=92%}
+
+Figure [-@fig-felejtes] shows a simple model: the probability of recall is $R(t) = e^{-t/s}$, where the “stability” $s$ doubles after each repetition. In reality the optimal interval between repetitions also depends on how long the knowledge has to be retained: in the large experiment by Cepeda and co-authors the optimal gap was about 20–40% of the retention period for one week's retention, but only 5–10% for one year's [@cepeda2008].
+
+::: {.hiba title="The illustrative schedule is not a general optimum"}
+The repetition times in the figure are illustrative. The optimal schedule depends on the material, the learner, the desired retention period and how successful recall is; for a concrete schedule, follow the research literature on learning.
+:::
+
+::: {.demo app="h24-tanulas" nezet="D21" magassag="720" title="Try it: spaced recall"}
+Place the repetition times on the forgetting curve, and watch how the probability of recall changes on an exam day of your choice. The app points out that the assumption of the model (the doubling of stability) is an illustration.
+:::
+
+## Collective forecasting and the diversity prediction theorem {#sec-diverzitas}
+
+::: {.kartya kartya="K22" title="Beans in a jar" demo="h24-tanulas#K22" statusz="valós"}
+Jack Treynor, a former editor of the financial analysts' journal, took a jar of beans to two university classes and asked the students to guess, independently of one another, how many beans were in it. In both classes the mean of the guesses was very close to the true number, and only one or two students guessed better than the mean [@treynor1987]. Decades later Michael Mauboussin repeated the experiment with 73 business school students. The guesses ranged from 250 to 4,100, the true number was 1,116, the mean of the guesses was 1,151 – and only two students guessed better than the group [@mauboussin2009].
+
+**The point:** The estimate of the group is better the more accurate the individuals are and the more their estimates differ from one another. Errors cancel each other out if they are independent.
+
+**Question:** How would you collect your team's estimates so that they remain independent?
+:::
+
+Galton's ox and Treynor's jar of beans show the same thing; James Surowiecki popularised the phenomenon under the name “the wisdom of crowds” [@surowiecki2004]. When it works is stated by a simple but exact identity.
+
+::: {.fogalom title="Diversity prediction theorem"}
+Let $x_1,\dots,x_n$ be the individual estimates, $\bar x$ their mean and $\theta$ the true value. Then
+
+$$
+\underbrace{(\bar x - \theta)^2}_{\text{error of the group}} \;=\; \underbrace{\frac1n\sum_{i=1}^n (x_i - \theta)^2}_{\text{average individual error}} \;-\; \underbrace{\frac1n\sum_{i=1}^n (x_i - \bar x)^2}_{\text{diversity}}.
+$$
+
+The squared error of the group mean equals the average individual squared error minus the diversity (variance) of the estimates [@page2007; @hong2004; @krogh1995].
+:::
+
+Although the literature calls it a **theorem**, the relationship is an identity. Mathematically it is simple – a decomposition of the squared error – but its consequence goes deep: the accuracy of the group rests on two independent factors, the knowledge of the individuals and the diversity of the estimates.
+
+![The diversity prediction theorem on the example of CASE04. The average of the individual errors (1275.0) is the sum of the diversity (1205.6) and the error of the group mean (69.4).](../abrak/gen/f25-diverzitas.svg){#fig-diverzitas width=100%}
+
+In the customer service case of CASE04 (Chapter [-@sec-adatok-oksag]) three forecasters estimate the number of customers for the next day: 480, 545 and 560; the actual value is 520 (Figure [-@fig-diverzitas]). The average of the individual squared errors is $(40^2 + 25^2 + 40^2)/3 = 1275.0$. The mean of the estimates is 528.3, and its squared error is 69.4. The diversity is 1205.6, and indeed $1275.0 = 1205.6 + 69.4$; the discrepancy in the numerical check is of the order of $10^{-12}$, that is, machine precision. The group is therefore much better than its average member, because the estimates differ considerably and **err in opposite directions**.
+
+Two consequences of the identity are important. First, the group mean is **never worse** than the average individual (diversity is not negative). Second, the group is good if the individuals are accurate **and** different. Diversity alone is not enough, and neither is accuracy.
+
+## Correlated errors, conformity and group discussion {#sec-korrelalt}
+
+If the forecasters err in the same direction, diversity is small and averaging hardly helps. If the three estimates are 540, 548 and 556, the average individual error is 826.7, the diversity only 42.7, and the error of the group mean 784.0: the group is hardly better than its average member. Typical sources of correlated errors are a shared data source, shared training and methods, and **social influence**.
+
+In the experiment by Lorenz and co-authors, information about nothing more than the estimates of the others was enough to impair the participants' estimates: the estimates moved closer together, diversity fell, the accuracy of the group did not improve, and meanwhile the participants grew more confident [@lorenz2011]. Irving Janis described the phenomenon of **groupthink**: cohesive groups tend to suppress dissenting opinions and to overestimate the correctness of their own decisions [@janis1972].
+
+The practical lesson concerns the order in which estimates are collected. **Independent individual estimates first**, discussion only afterwards. The value of the discussion is that it brings to the surface the information and the arguments behind the differing estimates; if we talk first and estimate only afterwards, the diversity may be lost. In Philip Tetlock's forecasting tournaments the best results were achieved by teams that started from independent estimates, then got to know one another's arguments and updated their estimates [@tetlock2015].
+
+::: {.demo app="h24-tanulas" nezet="K22" magassag="900" title="Try it: collective forecasting and the replicator step"}
+First enter your own estimate of the number of customers for the next day, then move the estimates of the three forecasters and the actual value. The app continuously checks the diversity prediction theorem. In the replicator view you can set the success values, the time of the change of environment and the rate of replenishment.
+:::
+
+## Model portfolio and assumption-based model choice {#sec-modellportfolio}
+
+The diversity prediction theorem holds not only for human estimates but also for models. If we apply several models resting on different assumptions to the same question, and compare or average their results, the differing errors of the models partly cancel each other out. This is the basic idea of **many-model thinking** [@page2018].
+
+The best-known business evidence for the idea is the Netflix Prize. In October 2006 Netflix offered one million dollars to whoever could predict users' film ratings at least 10% more accurately than the company's own recommender system, and published some one hundred million anonymised ratings for the purpose. The competition lasted almost three years, and more than forty thousand teams from 186 countries took part [@netflix2009]. The winner, a team called BellKor's Pragmatic Chaos, was itself an alliance of three earlier competitors, and its solution was a combination of several hundred different models: neighbourhood methods, matrix factorisations and models handling temporal effects [@koren2009]. The runner-up, a team with the telling name The Ensemble, achieved an equally accurate result; what decided the matter was that the winners had submitted their solution 20 minutes earlier. The two best teams thus proved the same lesson: what won was not a single model, however sophisticated, but the combination of many models making different errors. The chapters of this book have followed the same practice: we analysed the vehicle choice of CASE02 with the additive value model, AHP, TOPSIS, PROMETHEE and ELECTRE as well, and in Chapter [-@sec-csoport] the comparison of the results showed how robust the ranking is.
+
+There are three considerations when putting together a model portfolio. **Difference in assumptions:** the models should capture different mechanisms (for example a Markov model and a system dynamics model); the errors of models that differ only in their parameters are strongly correlated. **Accuracy:** every model has to be reliable within its own range of validity. **Assumption-based choice:** if the models disagree, we should not average blindly, but ask which model's assumptions fit the concrete situation better; this is double-loop learning at the level of models.
+
+::: {.osszefoglalo}
+- In replicator dynamics the share of the strategies changes in proportion to their relative success; with constant success values the average success increases in one step by exactly $\operatorname{Var}_p(f)/\bar f$.
+- A strategy that nobody follows at the start never appears through imitation: for something new, exploration (replenishment) is needed.
+- The balance between exploration and exploitation is the basic question of organisational learning; double-loop learning also reviews the goals and the assumptions.
+- Repetition spread over time gives more lasting knowledge; the concrete schedule depends on the retention goal.
+- According to the diversity prediction theorem, the error of the group mean is the average individual error minus the diversity; the group is good if its members are accurate and different.
+- Correlated errors and social influence reduce diversity; independent estimates first, discussion afterwards.
+- A model portfolio consists of models that differ in their assumptions and are accurate within their own range; where they disagree, they prompt us to review the assumptions.
+:::
+
+::: {.onell}
+1. Calculate a replicator step with the shares $p = (0.6,\ 0.4)$ and the success values $f = (1.0,\ 1.5)$.
+2. Why does strategy D not appear without replenishment, although it is the most successful?
+3. What is the difference between single-loop and double-loop learning in the case of a recurring delay?
+4. Four estimates: 90, 100, 110, 120; the true value is 100. Check the diversity prediction theorem.
+5. Why is it worth collecting the estimates before the discussion?
+
+::: {.megoldas}
+1. $\bar f = 0.6 + 0.6 = 1.2$; $p' = (0.6/1.2,\ 0.6/1.2) = (0.5,\ 0.5)$.
+2. Because the replicator step multiplies the share by the success: a share of zero remains zero. The population chooses only among strategies that are already being followed.
+3. Single-loop learning modifies the action (a tighter schedule); double-loop learning also reviews the goal and the assumptions (whether the goal is realistic, whether the estimate of the workload is right).
+4. Mean 105, error of the group $5^2 = 25$. Average individual error $(100 + 0 + 100 + 400)/4 = 150$. Diversity $(225 + 25 + 25 + 225)/4 = 125$. Indeed $25 = 150 - 125$.
+5. Because discussion brings the estimates closer together, reduces diversity, and may increase the error of the group mean. Once the independent estimates have been collected, discussion brings to the surface the arguments behind the differences.
+:::
+:::
+
+::: {.forras}
+- Page, S. E. (2018): *The Model Thinker* – many-model thinking, replicator dynamics, diversity prediction theorem [@page2018].
+- March, J. G. (1991): Exploration and exploitation in organizational learning [@march1991].
+- Argyris, C., Schön, D. A. (1978): *Organizational Learning* – double-loop learning [@argyris1978].
+- Cepeda, N. J. et al. (2006, 2008) – the spacing effect [@cepeda2006; @cepeda2008].
+- Galton, F. (1907); Wallis, K. F. (2014) – the ox-weighing competition and its re-analysis [@galton1907; @wallis2014].
+- Treynor, J. L. (1987); Mauboussin, M. J. (2009) – the bean jar experiment [@treynor1987; @mauboussin2009].
+- Lorenz, J. et al. (2011): How social influence can undermine the wisdom of crowd effect [@lorenz2011].
+- Koren, Y. (2009); Netflix (2009) – the Netflix Prize and the combination of models [@koren2009; @netflix2009].
+:::
+
+::: {.labor}
+In Exercise 24 of *Deciding in Practice* you can use the learning app (H24) to try out replicator dynamics, double-loop learning, spaced recall and the diversity prediction theorem. The E24 workbook calculates the diversity prediction theorem and a replicator step with visible formulas; the N24 notebook simulates the replicator paths with a change of environment and replenishment.
+:::

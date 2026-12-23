@@ -1,0 +1,173 @@
+# 7. Criteria, measurement scales and exclusion conditions
+
+@ sec-kriteriumszotar
+E: What does the criteria dictionary record for a criterion besides its definition?
++ its direction, unit, range and anchors, data source and owner
+- only the criterion’s weight and the ranking of the candidates
+- the decision maker’s final choice and its justification
+- the candidates’ raw data and their average
+= For each criterion the criteria dictionary records the definition, direction, unit, range and anchors, data source and owner, so that everyone understands the criterion in the same way.
+
+E: In CASE02 the anchors of five-year cost (C1) are HUF 8 and 18 million. What do they express?
++ a range fixed in advance and considered realistic, not derived from the current candidates
+- the values of the cheapest and the most expensive offers among the candidates
+- the weight of the cost criterion relative to the other criteria
+- the lower and upper limits of a must constraint
+= The anchors are not the candidates’ minimum and maximum but a range fixed in advance; so adding a new candidate does not rearrange the scale.
+
+@ sec-skalak
+P: Match the measurement scales with the operations that are meaningful on them.
+~ nominal scale :: only equality or difference
+~ ordinal scale :: order, but not the size of the differences
+~ interval scale :: differences, but not ratios
+~ ratio scale :: both differences and ratios
+= The type of scale determines the permissible operations; weighted summation requires values measured at least on an interval scale and transformed to a common scale.
+
+I-: Grades from 1 to 5 can be averaged and added up with weights without a second thought, since they are numbers.
+= Grades lie on an ordinal scale, so the result depends on which numbers we assigned to the levels. Before scoring, the levels have to be anchored with observable descriptions.
+
+E: Which CASE02 criterion is a cost criterion, that is, one where a lower value is better?
++ emissions (g CO₂e/km)
+- range (km)
+- number of service points
+- comfort score
+= For a cost criterion the lower value is better (cost, emissions, downtime); range and the number of service points are benefit criteria.
+
+E: What does it mean for a criterion to be a target-value criterion?
++ a result close to a given value is best, and the rating worsens in both directions away from it
+- the larger the value, the better
+- the smaller the value, the better
+- the criterion can be used only as a must constraint
+= For a target-value criterion the best value lies inside the range, so its value function is not monotonic.
+
+@ sec-kotelezo-korlat
+E: Why is it not enough to treat range as a criterion with a large weight if the weekly long trip is 240 km?
++ because weighted summation is compensatory, so a large enough advantage elsewhere could offset a range unfit for the task
+- because range can be measured on an ordinal scale
+- because the weights cannot sum to more than one
+- because data on range are always incomplete
+= A must constraint cannot be compensated for: below the limit no other advantage counts. A criterion, however large its weight, can be compensated for, so a cheap candidate that cannot do the job could also win.
+
+E: Where does a must constraint belong in the evaluation process?
++ before scoring: an excluded candidate receives no rank, and the reason for exclusion goes into the log
+- after weighting, when the final ranking is checked
+- in the sensitivity analysis, as an optional step
+- only if two candidates are tied
+= Screening takes place before scoring; the log of the option set records the reason for exclusion and also what change would require the candidate to be examined again.
+
+T: Which three properties characterise a good must constraint?
++ justified: there is a real requirement behind it
++ measurable: it can be decided unambiguously who meets it
++ minimal: it filters out no more than necessary
+- compensable: another advantage can offset it
+- adjusted to the average of the candidates
+= Every constraint is a strong value judgement, so it must be justified, measurable and minimal.
+
+E: In CASE02 candidate E is the cheapest and the cleanest, but its range is 180 km. What happens to it?
++ screening excludes it because of the 250 km must constraint, and the reason goes into the log
+- since it is the cheapest, it is certain to come first in the ranking
+- we rank it among the others by increasing the weight of range
+- it is given a separate status as missing data
+= A must constraint cannot be compensated for: candidate E drops out before scoring, however good it is in other respects.
+
+@ sec-redundancia-kettos
+E: When do we speak of double counting?
++ when the same consequence appears in two criteria, for example the financial effect of consumption both in cost and as a separate criterion
+- when two criteria have the same unit
+- when two decision makers give a criterion the same weight
+- when a candidate is the best on two criteria
+= The financial effect of energy consumption is already included in the five-year cost; as a separate criterion it would enter the score twice. The environmental effect is a different value and can be a criterion of its own.
+
+I+: Redundancy is not necessarily an error, but it increases the effective weight of the underlying attribute.
+= If two criteria are two manifestations of the same attribute (for example engine power and acceleration), that attribute is weighted twice.
+
+E: What does additive evaluation assume about preferential independence?
++ that the evaluation on one criterion does not depend on the levels of the other criteria
+- that the criterion values are statistically independent
+- that every criterion has the same weight
+- that the criteria have the same unit
+= The additive model is valid only if preference within one criterion does not depend on the levels of the others; this is a subtler condition than the absence of redundancy.
+
+@ sec-ertekelesi-tablazat
+E: When does alternative a dominate alternative b?
++ when it is at least as good on every criterion and strictly better on at least one
+- when its weighted total score is higher
+- when it is better on the majority of criteria
+- when it is better on the most important criterion
+= This is the definition of dominance. Under any non-negative weighting a dominated alternative can at best tie for first place, so it can be excluded before ranking.
+
+E: A new candidate, F: cost 11, emissions 80, range 440, downtime 4, service points 8, comfort 75. The values of candidate D are 11, 70, 450, 3, 9, 80. What is true?
++ D dominates F
+- F dominates D
+- neither dominates the other
+- it cannot be decided without weights
+= D has the same cost and is better on every other criterion (emissions, range, downtime, service points, comfort), so D dominates F.
+
+I-: There is a dominated candidate among the four candidates of CASE02, so at least one can be excluded before ranking.
+= There is no dominance among the four candidates of CASE02: each is better than any other on at least one criterion, so the final order is decided by the preferences, that is, by the weights and value functions.
+
+E: A spreadsheet treats a missing downtime figure as zero. What is the consequence?
++ the candidate gets the best value (0 days of downtime), which gives it an unjustified advantage
+- the candidate automatically drops out of the evaluation
+- nothing, because zero is a neutral value
+- the weight of the downtime criterion falls to zero
+= Missing data are a separate status, not zero: for downtime zero would mean the best value, for range the worst. Flag them, fill them in, or handle them with a sensitivity analysis.
+
+E: Why is it misleading to examine dominance on the basis of only two criteria (for example cost and downtime)?
++ because the “dominated” candidate may be better on the other criteria and so is not dominated on the full set
+- because dominance cannot be defined for two criteria
+- because dominance is meaningful only on a ratio scale
+- because with two criteria every candidate is dominated
+= In the two chosen dimensions a candidate may fall in the dominated region and still not be dominated if it is better on other criteria. Dominance has to be examined on the full set of criteria.
+
+@ sec-pareto-hatekonysag
+E: What is the Pareto front?
++ the image of the non-dominated alternatives in criterion space
+- the alternative with the highest weighted total score
+- the point made up of the best value on each criterion
+- the set of dominated alternatives
+= The image of the Pareto-efficient alternatives in criterion space is the Pareto front; the point made up of the best value on each criterion is the ideal point.
+
+I-: The ideal point, which combines the best attainable value on every criterion, is usually feasible.
+= The ideal point is generally not attainable because the criteria conflict; this is why weighing up is needed within the front.
+
+S: Of Nóra’s eleven website offers, four are dominated. How many offers make up the three-dimensional Pareto front?
+> 7 ± 0 offers
+= Pairwise comparison finds four dominated offers (D, F, G, I); the remaining seven (A, B, C, E, H, J, K) form the front.
+
+S: Moving on the front from C to A, we gain 15 quality points for HUF 70 thousand. How many thousand forints does one quality point cost? (Round to one decimal place.)
+> 4.7 ± 0.1 thousand HUF/point
+= 70 / 15 ≈ HUF 4.7 thousand per point; this is the rate of exchange within the front.
+
+E: What does it mean that “innovation shifts the front”?
++ a new solution brings an offer that dominates points of the previous front, so the front moves towards the ideal point
+- we choose a cheaper offer within the front
+- we delete the dominated offers from the table
+- we change the weights of the criteria
+= Choosing within the front always means giving something up; real progress comes when a new method or technology moves the front itself.
+
+E: What is the decoy effect?
++ the presence of a dominated “decoy” offer shifts the choice towards the offer that dominates it
+- the cheapest offer is always more attractive than a dearer one
+- the decision maker chooses the offer seen last
+- faced with many offers, the decision maker chooses none
+= According to the experiments of Huber and colleagues (1982), a dominated decoy increases the share choosing the dominating offer; this is why Pareto screening should be done in writing at the start of the decision.
+
+@ sec-szubjektiv-tengelyek
+E: What is the main methodological lesson of the music matrix (two subjective axes)?
++ different definitions may lie behind placements on a subjective axis
+- musical taste can be measured precisely on two axes
+- subjective aspects cannot be modelled
+- the two axes are always independent of each other
+= The framework is illustrative positioning, not a measuring instrument; without a precise definition of the axes, placements cannot be compared.
+
+E: What is the right thing to do if a table would require adding up millions of forints, kilometres and grades from 1 to 5?
++ first transform every criterion to a common, meaningful scale and document this value judgement
+- it is enough to add the raw numbers if the weights sum to one
+- drop the column with the largest numbers
+- convert every value into thousands of forints
+= A raw sum depends on the units and is therefore meaningless; the transformation to a common scale is itself a value judgement, which is the subject of Chapter 8.
+
+@ sec-kriteriumok
+I+: Wells Fargo’s target of “eight products per customer” shows that a metric can be met while the very aim it is meant to measure gets worse.
+= Employees opened accounts without the customers’ knowledge; the definition of a criterion not only measures but also shapes behaviour.

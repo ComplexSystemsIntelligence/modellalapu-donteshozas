@@ -1,0 +1,131 @@
+# 19. State transitions and sequential decisions
+
+@ sec-markov-feltetel
+E: What does the Markov assumption state?
++ the probability of the next state depends only on the current state, not on how the system got there
+- every state of the system is equally likely
+- the transition probabilities change over time
+- the system always returns to the initial state
+= P(Xₜ₊₁ = j | Xₜ = i, Xₜ₋₁, …) = pᵢⱼ.
+
+E: Why may the Markov assumption of the three-state vehicle model in CASE02 be a simplification?
++ because the chance of a breakdown probably depends on the age of the vehicle and the number of earlier repairs, which the model neglects
+- because three states are too many
+- because the state awaiting replacement does not exist
+- because the probabilities do not add up to 1
+= The Markov assumption always has to be examined.
+
+@ sec-atmeneti-matrix
+E: What is true of every row of a transition matrix?
++ the elements add up to 1, because the system has to get somewhere
+- the elements add up to 0
+- the element on the main diagonal is always the largest
+- the elements of the row are equal
+= pᵢⱼ is the chance of getting from state i to state j in one step.
+
+S: A working vehicle is working next month with a chance of 0.85 and goes into repair with a chance of 0.12; one under repair returns to working with a chance of 0.60. What is the probability that a vehicle working today is working in two months' time? (to four decimal places)
+> 0.7945 ± 0.001
+= 0.85 · 0.85 + 0.12 · 0.60 = 0.7225 + 0.072 = 0.7945.
+
+E: How do we obtain the state distribution after t steps?
++ p(t) = p(0) Pᵗ: we multiply the initial distribution by the t-th power of the transition matrix
+- p(t) = t · P
+- p(t) = p(0) + t · P
+- from the main diagonal of the matrix
+= After twelve months under the deferral policy the vehicle is working with a chance of only 56%.
+
+@ sec-stacionarius
+E: When does the distribution of a Markov chain tend to a stationary distribution that is independent of the initial state?
++ when the chain is irreducible (every state can be reached from every other) and aperiodic
+- when it has an absorbing state
+- always
+- when the transition matrix is symmetric
+= The stationary distribution is the solution of the system of equations π = πP, Σπᵢ = 1.
+
+E: Why is the original chain of CASE02 not irreducible?
++ because there is no way back from the state awaiting replacement: it is an absorbing state, and in the long run every vehicle ends up there
+- because it has three states
+- because a vehicle cannot go into repair from the working state
+- because it is periodic
+= If we add to the model that a new, working vehicle arrives after replacement, the chain becomes irreducible.
+
+E: The stationary distribution of the chain P = (0, 1; 1, 0) is (0.5, 0.5). Why does the distribution starting from the first state not tend to it?
++ because the chain is periodic: the distribution alternates between (1, 0) and (0, 1)
+- because the chain has no stationary distribution
+- because the chain is not irreducible
+- because it has an absorbing state
+= The existence of a stationary distribution and convergence to it are two separate questions.
+
+@ sec-elnyelesi-ido
+E: What does the fundamental matrix N = (I − Q)⁻¹ give in an absorbing chain?
++ how many periods the system is expected to spend in each transient state before absorption
+- the probability of absorption in one step
+- the stationary distribution
+- the eigenvalues of the transition matrix
+= Q is the matrix restricted to the transient states.
+
+E: How much does the expected time until replacement becomes necessary change in CASE02 with regular maintenance?
++ it more than doubles: from 30.2 months to 72 months
+- it decreases
+- it does not change
+- it exactly doubles
+= The expected cost of the first year falls too: HUF 1.11 million instead of 1.39 million.
+
+I+: In CASE02 regular maintenance not only improves availability but is also cheaper.
+= The repairs and replacements prevented are worth more than the maintenance fee.
+
+@ sec-varakozasi-sorok
+S: M/M/1 queue: λ = 8 customers per hour, μ = 10 customers per hour. What is the average time in the system in minutes?
+> 30 ± 0 minutes
+= W = 1/(μ − λ) = 1/2 hour = 30 minutes, of which 24 minutes are waiting.
+
+E: What does Little's law state?
++ L = λW: the average number in the system is the product of the arrival rate and the average time spent in the system
+- L = μ − λ
+- W = λ/μ
+- the length of the queue is always the number of servers
+= It holds for any stationary system, irrespective of the distributions and the order of service (Little, 1961).
+
+S: With a shared queue 16 customers arrive per hour and the average time in the system is 16.7 minutes. How many customers are in the office on average? (to two decimal places)
+> 4.45 ± 0.03
+= Little's law: L = λW = 16 · 16.7/60 ≈ 4.45 (the exact value is 4.44).
+
+E: Why does a shared queue (M/M/2) almost halve the average time with the same two clerks?
++ because it cannot happen that one counter stands idle while people are queuing at the other (pooling)
+- because the clerks work faster
+- because fewer customers arrive
+- because nobody has to wait in a shared queue
+= 30 minutes with separate queues, 16.7 with a shared one; 71% of customers still have to wait even in a shared queue.
+
+E: What follows from Kingman's approximation formula?
++ besides utilisation, variability (the relative standard deviation of the arrival and service times) also increases waiting
+- waiting depends only on utilisation
+- variability reduces waiting
+- service time does not affect waiting
+= Halving the relative standard deviation cuts waiting from 24 to 15 minutes.
+
+I-: In a service system full utilisation (nobody ever idle) is an efficient goal.
+= With random arrivals, waiting grows without limit as ρ → 1; spare capacity is the price of variability.
+
+@ sec-mdp
+E: What is a Markov decision process (MDP)?
++ a model in which the decision maker chooses an action in every state, and the action determines the transition probabilities and costs
+- a Markov chain without decisions
+- a decision tree without probabilities
+- a deterministic optimisation problem
+= The optimal policy can be computed by dynamic programming (value or policy iteration).
+
+T: Which mistakes are common when Markov models are used?
++ neglecting dependence on the past, for example when the chance of a breakdown increases with age
++ applying the stationary distribution to short-run behaviour
+- setting the row sums of the transition matrix to 1
+- identifying the absorbing state
+= A constant transition matrix may underestimate later breakdowns; the stationary distribution holds only in the long run.
+
+@ sec-allapotvaltasok
+E: What question was Erlang trying to answer at the Copenhagen telephone company?
++ how many lines are needed for calls arriving at random to find the lines busy only rarely
+- how to reduce call charges
+- how many telephone exchanges the city needs
+- how to predict who is calling
+= Capacity sized for the average load is too little because of random fluctuation; the necessary reserve can be calculated from a model of state transitions.

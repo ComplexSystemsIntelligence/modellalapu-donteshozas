@@ -1,0 +1,146 @@
+# AI support in the decision process {#sec-mi}
+
+![](../abrak/gen/terkep-26.svg){width=96%}
+
+::: {.kartya kartya="F26" title="Six rulings that never existed" demo="h26-mi-ellenorzes#K23" statusz="valós"}
+In early 2023 a New York law firm filed a brief against the airline Avianca in a passenger's claim for damages. The brief cited six earlier court decisions, with exact numbers, quotations and the names of judges. The lawyers on the other side could not find any of them, and neither could the judge. It turned out that one of the lawyers had had ChatGPT look for the citations and, when doubts arose, had asked the program itself whether the rulings were real; it answered yes.
+
+On 22 June 2023 federal judge P. Kevin Castel imposed a fine of 5,000 dollars on the firm and the two lawyers. According to the reasoning, the fault was not that they had used AI, but that they had abandoned their own responsibility: they did not check the sources, and stood by them even when the court questioned them [@mata2023].
+
+**The point:** AI is fast and confident, but fluent text is not evidence. A proposal has to be tied to a source and to a calculation that can be checked, and it is the human being who is responsible for the decision (Figure [-@fig-avianca]).
+
+**Question:** Which piece of your work made with AI have you passed on without checking every claim in it?
+:::
+
+![Mata v. Avianca. The fault was not the use of AI but the missing check: nobody looked up the citations in the original source.](../abrak/gen/f26-avianca.svg){#fig-avianca width=100%}
+
+Large language models and other artificial intelligence (AI) tools can be used quickly and well in many steps of the decision process: they suggest alternatives and criteria, structure data, formulate counter-arguments, and write an intelligible explanation of the result of a calculation. At the same time they produce fluent, confident text even when the content is wrong or made up. This chapter shows how AI can be fitted into the decision process built up in this book in such a way that **responsibility for the decision stays with people**, and every claim has a status that can be checked.
+
+::: {.hiba title="Two “AIs” in this book"}
+The AI model in Chapter [-@sec-csapat] is an abbreviation of *Appreciative Inquiry* (strengths-based inquiry). This chapter is about artificial intelligence, and here AI always means that.
+:::
+
+::: {.cel}
+By the end of this chapter you will be able to
+
+- break a decision task down into steps that AI can support and steps that remain a human responsibility;
+- ask an AI tool for candidate alternatives and criteria, and evaluate them with the filters of the earlier chapters;
+- tie the AI's factual and numerical claims to a source and to a tested calculation;
+- separate a generated proposal from a verified result, and assign a status to every claim;
+- use AI to formulate counter-arguments and to criticise assumptions;
+- put together an AI-supported workflow that is reproducible, logged and open to review.
+:::
+
+The chapter starts with task breakdown and the question of responsibility. It then goes through the steps of the decision process where AI can help: generating candidates, structuring data, linking calculation and explanation, and criticising assumptions. The last section is about logging, reproducibility and the regulatory framework.
+
+## Task breakdown and human responsibility for the decision {#sec-mi-feladatbontas}
+
+::: {.kartya kartya="K23" title="Which step do you entrust to AI, and which not?" demo="h26-mi-ellenorzes#K23"}
+You are preparing a procurement decision. You can ask the AI for ideas, a summary, a calculation and a recommendation as well. If you leave every step to it, you will no longer be able to say which claim comes from where.
+
+**The point:** AI support is useful where its contribution can be checked; responsibility for the decision and for the checking lies with people.
+
+**Question:** In your own decision process, the result of which step would be the easiest for you to check?
+:::
+
+The first question about AI support is not what the tool can do, but what kind of contribution, in which step of the decision process, **can be checked**. Figure [-@fig-mi-folyamat] shows such a workflow. Formulating the question and making the decision are human tasks; generating candidates and writing the explanation can be well supported by AI; the numerical result, however, is supplied by a **tested calculation** (code or a workbook), not by the language model.
+
+![AI-supported decision workflow. The AI supplies candidates and explanation, the numerical result is produced by a tested calculation; every claim has a status: generated, verified or rejected.](../abrak/gen/f27-folyamat.svg){#fig-mi-folyamat width=100%}
+
+There is also an empirical reason for stressing human responsibility. **Automation bias** means that people tend to accept the suggestion of an automated system uncritically and pay less attention to contradictory signs; the phenomenon can be observed in experts too [@parasuraman2010]. In a field experiment by Dell'Acqua and co-authors, consultants worked faster and to a higher standard with AI on tasks that lay within its capabilities, but on a task that lay outside them those using AI reached a wrong conclusion more often than those working without it [@dellacqua2023]. The boundary of AI's capabilities is therefore uneven, and not always visible.
+
+Nor can the organisation shift responsibility onto the machine. In November 2022 a Canadian passenger was told by the chatbot on Air Canada's website that the reduced bereavement fare could be claimed back even after the journey. The airline's policy did not allow this, and in the dispute the company argued that it was not responsible for the information given by the chatbot. In February 2024 the Civil Resolution Tribunal of British Columbia rejected this argument: the company is responsible for all the information on its website, whether it comes from a static page or a chatbot, and it has to compensate the passenger for the loss [@moffatt2024].
+
+## Generating alternatives and criteria {#sec-mi-generalas}
+
+The strength of AI is fast, wide-ranging idea generation. The methods of Chapter [-@sec-alternativak] (morphological box, SCAMPER, change of viewpoint) are well complemented by asking the AI for further alternatives or candidate criteria. The generated candidates, however, have to be evaluated with the same filters as any other proposal: whether they satisfy the must constraints (Section [-@sec-kotelezo-korlat]), and whether they meet the requirements for criteria (completeness, non-redundancy, measurability, preferential independence; Chapter [-@sec-kriteriumok]).
+
+::: {.prompt title="Sample prompt: asking for candidate criteria"}
+“We are choosing a new vehicle for an organisation's fleet from five alternatives. Our current criteria are: total cost of ownership, CO₂ emissions, range, downtime. Suggest at most five further candidate criteria. For each one state: what it measures, how it could be measured, and whether it overlaps with any of the existing criteria. Do not invent numerical data or references; if a claim is uncertain, mark it.”
+:::
+
+::: {.eset eset="2" title="CASE02 – The AI proposes a criterion and a ranking"}
+For the mobility decision of CASE02 the team asked the AI for candidate criteria and a preliminary ranking. The AI suggested charging time as a new criterion, and put solution E (small shared electric city car + weekly rental car) in first place because it has the lowest cost.
+:::
+
+Figure [-@fig-mi-allitasok] shows five claims made by the AI and the result of checking them. The first place of solution E is **rejected**: with its range of 180 km, E does not satisfy the must constraint of 250 km (Section [-@sec-eloszures]), so it cannot appear in the ranking. Charging time remains a **candidate**: it is relevant, but may overlap with downtime, and the team has to decide whether to include it. This is the situation of the opening card: a confident, fluent proposal that ignored a basic constraint.
+
+![Five claims made by the AI in CASE02, and how they were checked. Some of the claims are verified, others are rejected or awaiting a source.](../abrak/gen/f27-allitasok.svg){#fig-mi-allitasok width=100%}
+
+## Structuring data and checking sources {#sec-mi-forras}
+
+Language models are prone to **hallucination**: they generate content that is fluent and plausible, but contradicts the source material or is made up, including references that do not exist [@ji2023]. Every factual claim supplied by the AI therefore has to be tied to a source. If no source can be given, the claim has the status **awaiting source**, and cannot go into the decision document. In Figure [-@fig-mi-allitasok] the claim “the maintenance of an electric car costs half as much” is of this kind: it may be true, but it does not appear in our own data, and the AI gave no source.
+
+On the other hand, AI is well suited to **structuring existing data**: arranging the data of quotations, contracts and e-mails in a table. Checking is simple in this case: every cell of the table can be traced back to the original document. It is good practice to make a spot check (for example every tenth cell) and to compare the totals of the whole table with the source.
+
+## Linking a calculation tool with a verbal explanation {#sec-mi-szamitas}
+
+Language models can also make mistakes in arithmetic, and do not always signal that the result of a calculation is uncertain. The reliable solution is a **division of labour**: the numerical result is supplied by a tested calculation (the Python scripts in the `_shared/esetek` folder of the book, the workbooks of *Deciding in Practice*, or the apps), and the language model writes an explanation from the result of the calculation. In CASE02 the claim “the value of D is 73.4, that of A is 71.8” is **verified**, because it matches the result of the tested calculation (73.375 and 71.75).
+
+The relationship between a model's confidence and its correctness is called **calibration** (Section [-@sec-ellenorzo-eszkozok]). Modern neural networks are often poorly calibrated, generally overconfident [@guo2017]. Under certain conditions language models are able to indicate how sure they are of an answer [@kadavath2022], but a confidently worded text is **not a calibrated decision probability**. If a probability is needed, it has to be derived from a model, from data or from a calibrated expert estimate.
+
+::: {.prompt title="Sample prompt: an explanation from the result of the calculation"}
+“The table below is the result of a tested additive value model (alternatives, weights, partial scores, total score). Write an explanation of at most 150 words from it for an executive summary. Use only the figures in the table; do not recalculate anything, and do not add any new claim. At the end list the assumptions on which the result depends most.”
+:::
+
+## Sensitivity, counter-arguments and criticism of assumptions {#sec-mi-kritika}
+
+One of the most useful roles of AI is that of a **critical partner**: raising counter-arguments, missing considerations and hidden assumptions. This is a practical application of the multi-perspective thinking of Section [-@sec-tobb-nezopont] and of the warning in Section [-@sec-korrelalt]: the AI can be one more, independent “estimator”, provided that we do not ask it to repeat our own opinion.
+
+The last claim in Figure [-@fig-mi-allitasok] (“the first place of D is certain”) is **rejected**, because according to the rank acceptability analysis of Section [-@sec-rangelfogadottsag], with weight changes of ±30% D is first in only 83.2% of cases, and A in the rest. The ranking is therefore robust, but not certain. We can ask the AI sensitivity questions (“with what weights would the order change?”), but the answer has to be checked by calculation.
+
+::: {.prompt title="Sample prompt: criticism of assumptions"}
+“I have been given the following decision proposal: [proposal]. List the five assumptions on which the proposal depends most. For each one describe what data or observation would refute it, and what would happen to the decision if the assumption did not hold. Do not evaluate the proposal as a whole; examine only the assumptions.”
+:::
+
+::: {.kitekintes title="Transfer example: an overconfident launch proposal"}
+For the launch of the new service in CASE07 the AI firmly recommended an “immediate, full-scale launch”. According to the decision tree of Chapter [-@sec-informacio], the expected value of the survey (EVSI = 9.6) exceeds its cost, and the replicator model of Chapter [-@sec-tanulas] warns that when the environment changes, a previously successful strategy can quickly lose ground. Taken together, therefore, several models justify a more cautious, stepwise launch; the confidence of the AI is no substitute for this analysis.
+:::
+
+## Logging, reproducibility and review {#sec-mi-naplo}
+
+You can stand behind an AI-supported decision if it can be **traced** afterwards: what question we asked, with what tool (and what version of it), what it answered, what we checked, and what the status of the claims turned out to be. The decision journal of Section [-@sec-dontesi-naplo] is extended with this AI log. For the sake of reproducibility the code and the data of the calculations are kept under version control, and the answers of the language model are kept verbatim, with the date.
+
+The regulatory frameworks follow the same direction. The AI Risk Management Framework of the American NIST defines four functions (govern, map, measure, manage) for trustworthy AI [@nist2023airmf], and its supplementary profile for generative AI deals separately with confabulation, that is, false content presented with confidence [@nist2024genai]. The EU AI Act (2024/1689) introduced risk-based regulation [@euaiact2024]; the “Digital Omnibus” amendment adopted in July 2026 postponed the application of the obligations for high-risk systems under Annex III (among them applications in education and recruitment) to 2 December 2027 [@euomnibus2026]. At the level of the organisation the ISO/IEC 42001 standard provides a framework for an AI management system [@iso42001]. The details of the regulation always have to be checked against the text in force at the time of application.
+
+::: {.demo app="h26-mi-ellenorzes" nezet="K23" magassag="980" title="Try it: checking AI proposals"}
+The app works with pre-recorded AI answers, without any external service or key. First mark which claims you would accept, then run the checks (constraints, recalculation, source, sensitivity). The app assigns a status to every claim, and produces an error correction log. In the two other views you can try out the generation of alternatives and the criticism of assumptions.
+:::
+
+::: {.osszefoglalo}
+- AI is useful in the steps of the decision process that can be checked: generating candidates, structuring data, explanation, counter-arguments; the question and the decision are a human responsibility.
+- Every AI claim has a status: generated, verified (supported by a source or a tested calculation) or rejected.
+- Generated candidates have to be filtered with the same constraints and requirements for criteria as any other proposal.
+- The numerical result is supplied by a tested calculation, and the language model writes the explanation; confident text is not a calibrated probability.
+- As a critical partner the AI can raise counter-arguments and assumptions, but claims about sensitivity have to be checked by calculation.
+- An AI-supported decision is logged, reproducible and open to review; the regulatory frameworks (NIST AI RMF, EU AI Act, ISO/IEC 42001) expect the same.
+:::
+
+::: {.onell}
+1. Why is it not the language model that supplies the numerical result in the proposed workflow?
+2. What check would catch the error of the AI putting an excluded alternative in first place?
+3. What is the difference between a claim with the status “awaiting source” and one with the status “rejected”?
+4. Why is a confident AI answer no substitute for a probability estimate?
+5. What has to be recorded in an entry of an AI log?
+
+::: {.megoldas}
+1. Because language models can also make mistakes in arithmetic, and do not always signal the error; the tested calculation is reproducible and can be checked.
+2. Checking the must constraints (pre-screening): the range of solution E (180 km) does not reach the constraint of 250 km.
+3. A claim “awaiting source” may be true, but is not yet supported, so it cannot go into the decision document; a “rejected” claim has turned out to be wrong, impossible to check, or in breach of a constraint.
+4. Because the confidence of language models is often poorly calibrated; a decision probability has to be derived from a model, from data or from a calibrated expert estimate.
+5. The question (prompt), the tool and its version, the date, the verbatim answer, the checks carried out and the status of the claims, as well as what was included in the decision.
+:::
+:::
+
+::: {.forras}
+- Mata v. Avianca (2023); Moffatt v. Air Canada (2024) – two rulings on responsibility for false information produced with AI [@mata2023; @moffatt2024].
+- Ji, Z. et al. (2023): Survey of hallucination in natural language generation [@ji2023].
+- Parasuraman, R., Manzey, D. H. (2010) – automation bias [@parasuraman2010].
+- Dell'Acqua, F. et al. (2023) – the uneven boundary of AI's capabilities in knowledge work [@dellacqua2023].
+- NIST (2023, 2024): AI RMF 1.0 and the generative AI profile [@nist2023airmf; @nist2024genai].
+- Regulation (EU) 2024/1689 and its 2026 amendment [@euaiact2024; @euomnibus2026].
+:::
+
+::: {.labor}
+In Exercise 26 of *Deciding in Practice* you can use the AI checking app (H26) to check pre-recorded AI answers and produce an error correction log. The N26 notebook runs the calculations of CASE02 and compares them with the answer of an optional external AI call (switched off by default). The outcome of the workshop is a checked workflow, an error correction log and a rejected AI proposal with the reasons for the rejection.
+:::

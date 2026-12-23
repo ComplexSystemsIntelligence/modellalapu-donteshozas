@@ -1,0 +1,133 @@
+# 12. Group decisions, sensitivity and robustness
+
+@ sec-profilok
+E: According to the book, what is the best preparation for a joint discussion when several stakeholders assign weights?
++ recording the individual weight profiles and comparing them: where they differ and what difference in the ranking this leads to
+- immediately calculating a single common weight vector by averaging
+- accepting the weights of the most senior participant
+- leaving out the weighting
+= An average would hide the fact that the participants may differ widely.
+
+E: What emerges from the three stakeholder profiles of CASE02?
++ the finance and user sides would choose A and the sustainability officer D; D’s worst value is higher than the worst value of any other candidate
+- all three profiles would choose D
+- all three profiles would choose A
+- none of the profiles gives a clear winner
+= The base profile (the joint judgement of the finance director and the service manager) also chooses D.
+
+@ sec-szavazas
+S: Four candidates, Borda count. The ranking of two participants is A > D > B > C, that of one is D > C > B > A. How many Borda points does D get?
+> 7 ± 0 points
+= First place gets 3, second 2, third 1 and fourth 0 points: D 2 + 2 + 3 = 7, A 3 + 3 + 0 = 6. The Borda winner is D.
+
+E: Who is the Condorcet winner in CASE02 (two rankings A > D > B > C, one D > C > B > A)?
++ A, because it beats every other candidate by two votes to one in pairwise majority voting
+- D, because it gets the most Borda points
+- there is no Condorcet winner
+- B, because it is always in the middle of the field
+= Here the Borda and Condorcet methods give different winners: D and A respectively.
+
+E: What is the Condorcet paradox?
++ pairwise majority voting on consistent individual rankings can produce a circular, intransitive group preference
+- the majority always chooses the worst candidate
+- the sum of the Borda points is always odd
+- voters are unable to rank
+= With X > Y > Z, Y > Z > X and Z > X > Y, for example, there is no Condorcet winner.
+
+I+: According to Arrow’s impossibility theorem, with three or more candidates no voting rule satisfies a few reasonable requirements simultaneously for every possible set of individual rankings.
+= The requirements include the Pareto principle, independence of irrelevant alternatives and the absence of a dictator.
+
+@ sec-aggregalas
+E: What does the maximin rule choose if every candidate is evaluated under every profile?
++ the candidate whose value under its worst profile is the highest
+- the one with the highest average value
+- the one that most profiles put first
+- the one whose value under its best profile is the highest
+= In CASE02 this is D (its worst value is 71.75).
+
+T: According to the book, in what ways can the profiles of several participants be combined?
++ by averaging the weights
++ by aggregating the judgements or the priorities
++ by applying a decision rule (for example maximin) after evaluating profile by profile
+- by excluding the most dissatisfied participant
+= The third, often more informative option does not merge the profiles.
+
+@ sec-sulytartomanyok
+E: What does the one-parameter sensitivity analysis of CASE02 show about D’s first place?
++ D stays first as long as the cost weight is below 0.4409, the emissions weight above 0.1145, the range weight below 0.1855 and the downtime weight above 0.047
+- D is first under every weighting
+- D is first only with the base weights
+- D’s first place does not depend on any weight
+= Varying one weight at a time does not show what happens when several weights change at once.
+
+E: What is the rank acceptability index?
++ the frequency with which a candidate takes r-th place when the weights are sampled from a distribution given in advance
+- the probability that the candidate is the right choice
+- the sum of the candidates’ pairwise preferences
+- the distance between the ranking and the reference
+= This is the basic idea of SMAA (stochastic multicriteria acceptability analysis) (Lahdelma et al., 1998).
+
+@ sec-rangelfogadottsag
+E: In CASE02, with a uniform weight perturbation of ±30%, D is first in 83% of cases. What does this mean?
++ under the chosen weight distribution, D receives the highest value for 83% of the weight vectors
+- D is the right choice with 83% probability
+- 83% of decision makers would choose D
+- the value of D is 83 points
+= A different weight distribution would give a different number; the distribution assumed for the weights is a modelling decision that has to be documented and justified.
+
+E: What does uniform sampling of the whole weight space show in CASE02?
++ if we knew nothing about the preferences, even C could win (first with a chance of D 57.5%, A 22.7%, C 12.7%, B 7.2%)
+- D is always first
+- the weights do not affect the ranking
+- C is always last
+= Eliciting preferences is therefore no formality: it is what narrows down the possible results.
+
+@ sec-srd
+S: One ranking gives four objects the ranks (2, 1, 3, 4), the reference gives (1, 2, 3, 4). What is the sum of ranking differences (SRD)?
+> 2 ± 0
+= SRD = |2 − 1| + |1 − 2| + 0 + 0 = 2. For four objects SRD_max = 4²/2 = 8, so the normalised SRD is 25%.
+
+S: What is the largest possible SRD for ten objects?
+> 50 ± 0
+= For even n, SRD_max = n²/2 = 100/2 = 50.
+
+E: Why does SRD have to be compared with the distribution of random rankings (CRRN)?
++ because an SRD value says little on its own: for ten objects even a random ranking is on average about 33 rank points from the reference
+- because SRD is always zero
+- because the reference is always random
+- because SRD can also be negative
+= A value below the 5% quantile indicates a significantly close order, one above the 95% quantile a systematically opposite one.
+
+E: In the reviewer example, the SRD of B4 is 48 (96%) and Spearman’s ρ = −0.86. What is the right conclusion?
++ B4’s order is systematically opposite; ask about their criteria, because they may have assessed an aspect the others ignored (for example risk)
+- B4’s scores should be discarded
+- B4 is wrong, and SRD proves it
+- B4 is the best reviewer, being the most original
+= SRD measures disagreement, not error.
+
+I+: If the conclusion is reversed by changing the reference (for example the median instead of the mean), the result is not robust.
+= Choosing the reference is itself a modelling decision; a large group that agrees but is wrong can pull the average its way.
+
+P: Match each family of ranking procedures with its example.
+~ scoring, compensatory :: weighted sum
+~ distance-based :: TOPSIS
+~ based on pairwise comparison :: PROMETHEE, ELECTRE
+~ positional :: Borda
+~ probabilistic :: rank acceptability
+= Each family is sensitive to a different assumption.
+
+@ sec-ellentetek
+T: According to the book, what is the benefit of documenting minority views?
++ it makes visible that the decision is not unanimous and therefore needs attention during implementation
++ it preserves arguments that may become important when circumstances change
++ it respects the participants, which is a condition of later cooperation
+- it shifts legal responsibility onto the minority
+= A good decision memo also records the remaining disagreements: who reached a different result, on account of which aspect and under which assumption.
+
+@ sec-csoport
+E: In the 2002 Olympic figure skating final, the order of Kwan and Hughes was reversed after both had finished their free skates. What caused this?
++ the scoring rule: a third competitor’s result changed the two skaters’ placing relative to each other
+- the judges’ subsequent reassessment
+- a points deduction for Kwan
+- a technical fault in the scoreboard
+= Aggregation rules have hidden properties; this is a violation of independence of irrelevant alternatives.

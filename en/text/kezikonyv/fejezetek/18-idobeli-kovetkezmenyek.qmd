@@ -1,0 +1,436 @@
+# System dynamics: stocks, feedback, stability and chaos {#sec-idobeli-kovetkezmenyek}
+
+![](../abrak/gen/terkep-18.svg){width=96%}
+
+::: {.kartya kartya="F18" title="The wave that came from within" demo="h18-keszlet#F18" statusz="valós"}
+In the mid-1950s the managers of General Electric's household appliance plants in Kentucky were struggling with a strange phenomenon. Employment rose and fell in waves of roughly three years: at one time they were running three or four shifts and hiring continuously, and a few years later half the plant had to be laid off. The managers suspected the business cycle, but that did not explain the size of the swings [@forrester1995].
+
+Jay Forrester, a newly appointed MIT professor, had previously designed computers and control systems. He asked the managers what rules they followed when deciding on hiring, production and inventory. Then, on a notebook page and by hand, he worked out how production, inventory and employment would develop from week to week if everybody followed exactly these rules. The calculation produced waves even when he took customer demand to be almost constant [@forrester1995].
+
+So the wave did not come from outside, but from the plant's own decision rules: from information that arrived late, from hiring that took weeks, and from managers who also wanted to refill the depleted warehouse. This insight gave birth to **system dynamics** [@forrester1961].
+
+**The point:** The behaviour of a system is often caused by its own structure – its stocks, flows, feedbacks and delays – and not by an external disturbance. Those who understand the structure can also change the behaviour.
+
+**Question:** Which of your recurring problems do you believe comes from outside, although it may be caused by your own rules?
+:::
+
+![The wave comes from within (illustrative simulation). Customer demand rises once, slightly; because of the company's own rules, production and employment swing for months before they settle.](../abrak/gen/f18-forrester.svg){#fig-forrester width=96%}
+
+The consequences of many decisions unfold over time, not in a single moment. A capacity expansion takes weeks to have an effect, an investment takes years to pay back, the user base of a service grows gradually and eventually saturates. In such situations the value of a decision depends on how the state of the system develops over several time steps. This chapter presents the foundations of **system dynamics**. The state of a system is described by **stocks** (state variables), which are filled and drained by **flows**. Stocks and flows are linked in **feedback loops**, and the loops contain **delays**. These few elements are enough to understand why a cleared backlog grows back, why a well-intentioned control rule oscillates, why cycles repeat without any external cause, when a system returns to its equilibrium, and how a very simple rule can lead to chaotic, unpredictable behaviour [@sterman2000; @meadows2008; @strogatz2015].
+
+::: {.cel}
+By the end of this chapter you will be able to
+
+- write down a stock balance, and tell a stock from a flow by its unit of measurement;
+- recognise how delayed feedback causes oscillation and cycles, and how two interacting stocks produce a closed cycle;
+- compare additive (linear) and compound (exponential) growth, and recognise the role of a resource limit;
+- recognise the effect of delays and feedback loops on an intervention;
+- write down a simple state-space model with difference and differential equations;
+- define equilibrium and stability, and decide the stability of a linear system from its eigenvalues;
+- explain the essence of Lyapunov's idea and the conditions of convergence;
+- demonstrate bifurcation and chaotic behaviour on the logistic map, and interpret the Lyapunov exponent.
+:::
+
+The chapter begins with the concepts of stocks and flows and illustrates them with the backlog in CASE04. It goes on to the basic types of growth, to feedback and to delay, with two classic stories of oscillation, and then to predator–prey cycles. The next part presents the state-space model, the precise concepts of equilibrium and stability, and Lyapunov's idea. The last two sections deal with models of saturating growth (the logistic and the Solow model) and show how the same simple equation leads to bifurcation and chaos.
+
+## Stock, flow and unit of measurement {#sec-keszlet-aram}
+
+::: {.kartya kartya="K16" title="What stays in the bath?" demo="h18-keszlet#K16"}
+Ten litres a minute run into the bath and eight run out. You can open the drain wider for one minute, but afterwards the water level goes on rising just as it did before.
+
+**The point:** The level of a stock is determined not by a one-off intervention but by the lasting difference between inflow and outflow.
+
+**Question:** How large a lasting change would be needed for the level to stop rising?
+:::
+
+The two basic concepts of dynamic systems are the **stock** and the **flow** [@forrester1961; @sterman2000]. A stock is a quantity that can be measured at a given moment: the backlog (cases), the inventory (units), the balance of a bank account (forints), the number of users (people). A flow is the change in a stock per unit of time: incoming cases (cases/week), completions (cases/week), deposits (forints/month). The simplest check is the **unit of measurement**: a stock has no unit of time in it, a flow does. Another test: if everything stopped for a moment, the stock would remain (the goods are still in the warehouse) and the flow would vanish (there are no more deliveries). Stocks are therefore the **state variables** of the system: they carry the memory of the past, and the future arises from them and from the decision rules.
+
+A stock accumulates the difference between inflow and outflow. With discrete time steps,
+
+$$
+B(t+1) = B(t) + \text{arrivals}(t) - \text{completions}(t) .
+$$ {#eq-keszletmerleg}
+
+::: {.eset eset="4" title="CASE04 – The growing backlog"}
+The customer service centre receives 500 cases a week, and its present capacity is 480 cases a week. The initial backlog is 300 cases. In the fourth week management organises an extra effort: that week 150 additional cases are processed. In another version they create a lasting additional capacity of 40 cases a week (by hiring a part-time colleague), which takes effect two weeks after the decision. The figures are illustrative.
+:::
+
+Figure [-@fig-keszlet] shows the structure of the system, Figure [-@fig-hatralek] the effect of the two interventions. After the extra effort the backlog falls from 380 to 250, but since arrivals (500) still exceed completions (480), it then grows again by 20 cases a week and reaches 550 by the twentieth week, more than before the intervention. The lasting expansion works with a delay of two weeks: until then the backlog keeps growing (to 420), but afterwards, since completions (520) exceed arrivals, it falls by 20 cases a week and is down to 140 by the twentieth week.
+
+![The stock-and-flow structure of the CASE04 backlog. The decision to expand capacity affects completions with a delay.](../abrak/gen/f19-keszlet.svg){#fig-keszlet width=100%}
+
+![The backlog under two interventions. The one-off extra effort reduces the backlog only temporarily; the small, lasting additional capacity works with a delay, but its effect lasts.](../abrak/gen/f19-hatralek.svg){#fig-hatralek width=92%}
+
+The lesson answers the question on the opening card: what keeps a backlog low is not a one-off campaign but a change in the *lasting* relationship between inflow and outflow. To achieve that, either completions have to be raised permanently, or arrivals reduced (for example with a self-service online interface that answers the frequent questions). The same “bathtub logic” holds for a bank account, for the carbon dioxide accumulating in the atmosphere, or for the knowledge of a company: the level is shaped by the lasting difference between inflow and outflow, not by a few big, one-off efforts.
+
+::: {.demo app="h18-keszlet" nezet="K16" magassag="1000" title="Try it: stock and feedback"}
+First guess where the backlog will be in the twentieth week after a one-off extra effort. Then change the arrivals, the capacity, the form of the intervention and the delay. The app draws the time path and tells you if the system does not reach a stable state.
+:::
+
+## Additive and compound change {#sec-novekedes-tipusai}
+
+Growth has two basic types (Figure [-@fig-novekedes]). In **additive** (linear) growth the same amount is added to the stock in every period: $x(t+1) = x(t) + a$. In **compound** (exponential) growth the amount added is proportional to the stock: $x(t+1) = (1+r)\,x(t)$, so $x(t) = x(0)\,(1+r)^t$. Exponential growth looks slow at first and then keeps accelerating: at 10% growth per period the stock doubles in about seven periods ($\ln 2/\ln 1.1 \approx 7.3$) and grows seventeenfold in thirty.
+
+Exponential growth is the sign of **positive feedback**: the larger the stock, the faster it grows. In reality this never lasts for ever, because sooner or later some resource limits it. The last two sections of the chapter are about this.
+
+![Additive, compound and logistic growth. Compound growth is slower than additive growth at first, then quickly overtakes it; logistic growth saturates towards a capacity limit.](../abrak/gen/f19-novekedes.svg){#fig-novekedes width=88%}
+
+## Delay and the feedback loop {#sec-kesleltetes}
+
+The two most important structural elements of dynamic systems are the **feedback loop** and the **delay** [@sterman2000]. **Negative** (balancing) feedback steers the system towards a target state: if the backlog grows, management assigns more capacity to it, and the backlog falls. **Positive** (reinforcing) feedback drives it away from the target state: if the backlog grows, the staff are overloaded, more of them fall ill, capacity drops, and the backlog grows further.
+
+A **delay** is the time that passes between an intervention and its effect. Because of the delay even negative feedback can cause fluctuation: if management decides on the basis of the present backlog but the decision takes effect only two weeks later, it can easily overreact; the backlog then falls below the desired level, and rises above it again once capacity has been cut. This is exactly what happened in General Electric's plants too (Figure [-@fig-forrester]): delayed but well-intentioned decisions generated strong fluctuations [@forrester1961].
+
+### Two classic oscillations: the hog cycle and the beer game {#sec-lenges}
+
+Agriculture has long known the phenomenon. When the price of pigs is high, many farmers expand their herds. But it takes months for piglets to become pigs ready for slaughter, and when they all reach the market at once, the price falls. The farmers then reduce their herds, later there is a shortage, and the price shoots up again. For decades, therefore, the pig market swung in cycles of several years; economics described the phenomenon as the **cobweb theorem** [@ezekiel1938]. Nobody made a bad decision: everybody reacted sensibly to today's price, only the effect of the decision arrived late.
+
+The second story became famous through a classroom game. The **beer game** has been played at MIT since the 1960s: four players form a simple supply chain (retailer, wholesaler, distributor, brewery), each sees only their own inventory, and each places a weekly order with their supplier. Customer demand rises once, slightly, at the beginning of the game and then stays constant. Yet orders and inventories begin to swing in huge waves, and the waves are largest at the end of the chain, at the brewery. When the players are asked about it afterwards, most of them suspect erratic fluctuations in customer demand, although it was constant [@sterman1989]. The lesson is the same as Forrester's: people systematically underestimate delayed feedback, and attribute the wave of their own reactions to the outside world.
+
+What can you do in such a case? Three things. See the whole chain, not just your own warehouse; take account of what is already on its way (the quantity ordered but not yet received); and react more patiently, in smaller steps, because in a delayed system fast, strong intervention amplifies the oscillation.
+
+### Predator and prey: a cycle from two stocks {#sec-ragadozo-zsakmany}
+
+![Predator and prey. Two interacting stocks: the prey feeds the predator, the predator consumes the prey. Plotted against time they form cycles shifted relative to each other; on the state plane, a closed loop.](../abrak/gen/f18-lotka.svg){#fig-lotka width=100%}
+
+After the First World War the Italian biologist Umberto D'Ancona noticed something odd in the fish market data of the Adriatic ports: in the war years, when there was hardly any fishing, the share of predatory fish such as sharks in the catch had gone up. His father-in-law, the mathematician Vito Volterra, explained the phenomenon with a simple model [@volterra1926]. There are two stocks: the prey and the predator. The prey reproduces by itself and is consumed by the predator; the predator lives on the prey and dies out without it. When prey is plentiful, predators multiply; this makes the prey decline, so later the predators dwindle too, and the prey multiplies again (Figure [-@fig-lotka]). The model produces a cycle without any external cause, in which the predator follows the prey with a lag of a quarter of a period. In the model, a pause in fishing increases precisely the share of predators, just as in D'Ancona's data.
+
+A similar cycle can be seen in the fur trade records of the Hudson's Bay Company: for nearly a hundred years the number of Canadian lynx pelts peaked roughly every ten years [@elton1942]. Real ecosystems are more complicated, of course, but the lesson of the structure is general: if two stocks feed and consume each other, cycles arise. The same pattern may appear on the market between a successful product and the imitators that build on it, or in an organisation between workload and the energy of the staff.
+
+### Congestion and the nonlinearity of utilisation {#sec-torlodas}
+
+In a service system waiting does not grow linearly with utilisation but ever more steeply. In the simplest queueing model the average time spent in the system is $W = 1/(\mu - \lambda)$, where $\lambda$ is the arrival rate and $\mu$ the service rate; if utilisation $\rho = \lambda/\mu$ rises from 80% to 90%, waiting doubles, and at 95% it quadruples. This is why a small amount of additional capacity brings a disproportionately large improvement in a system that is almost fully utilised, as the capacity expansion example in Section [-@sec-tobb-nezopont] also showed. Models of queues, Little's law and the advantage of a shared queue are discussed in detail in Section [-@sec-varakozasi-sorok].
+
+## State space: difference and differential equations {#sec-allapotter}
+
+::: {.kartya kartya="K33" title="Why does the backlog swing more and more?" demo="h18-keszlet#K33"}
+Orsi has been running the customer service centre of an energy supplier for two months. Every Monday morning she looks at the backlog and, on that basis, asks for more or fewer temporary staff for the following week. In the first weeks she was patient: she wanted to work off the excess in two weeks, and the backlog settled nicely. Then, after a bad month, she resolved that from now on she would make it disappear within a week. Since then the backlog has been swinging ever more widely, although every week Orsi does exactly what seems sensible at the time.
+
+**The point:** The behaviour of a system is determined not only by the individual decisions but by the way the decision rule and the states are linked. A rule that is too strong and acts with a delay can make even a well-intentioned intervention unstable.
+
+**Question:** What happens to the backlog if Orsi wants to work off the excess in less than a week?
+:::
+
+In the models so far a single stock was changing. Most systems, however, are described by several interacting quantities: backlog and capacity, inventory and the orders outstanding at the supplier, capital and employment. The **state** is the set of quantities whose knowledge, together with the future inputs, determines the further behaviour of the system; every other detail of the past is, in this sense, superfluous. The same idea lies behind the Markov assumption in Chapter [-@sec-allapotvaltasok], applied there to discrete states and random transitions [@luenberger1979; @astrom2021].
+
+::: {.fogalom title="State-space model"}
+A **state-space model** describes how the state vector $x(t)$ changes over time as a function of the inputs $u(t)$ (interventions, external effects). In discrete time a **difference equation** gives the next state; in continuous time a **differential equation** gives the rate of change:
+$$
+x(t+1) = f\bigl(x(t), u(t)\bigr), \qquad \dot x(t) = \frac{\mathrm{d}x}{\mathrm{d}t} = F\bigl(x(t), u(t)\bigr) .
+$$ {#eq-allapotter}
+The observed output is a function of the state: $y(t) = g\bigl(x(t)\bigr)$. In the linear case $x(t+1) = A\,x(t) + B\,u(t)$ and $\dot x = A\,x + B\,u$, respectively.
+:::
+
+Figure [-@fig-allapotter] shows the structure. The state update calculates the next state from the present state and the input; the decision maker intervenes on the basis of the observed output, and this feedback closes the loop. The stock balance in Section [-@sec-keszlet-aram], Equation ([-@eq-keszletmerleg]), was a difference equation with one state; the next example links two states.
+
+![The structure of the state-space model. The state is the “memory” of the system: the next state can be calculated from it and from the input. The decision rule intervenes on the basis of the observed output and so closes a feedback loop.](../abrak/gen/f19-allapotter.svg){#fig-allapotter width=100%}
+
+Let us describe the customer service centre of CASE04 with two states: $x_1$ is the deviation of the backlog from its target level (cases), $x_2$ the deviation of capacity from arrivals, that is, the excess capacity (cases/week). The deviation of the backlog falls by the amount of the excess capacity. Every week the manager adjusts capacity towards the level that would work off the excess backlog in $\tau$ weeks, making up a fraction $\alpha$ of the shortfall:
+$$
+x_1(t+1) = x_1(t) - x_2(t), \qquad x_2(t+1) = x_2(t) + \alpha\Bigl(\frac{x_1(t)}{\tau} - x_2(t)\Bigr),
+$$ {#eq-hatralek-allapot}
+that is, $x(t+1) = A\,x(t)$ with the matrix $A = \begin{pmatrix} 1 & -1 \\ \alpha/\tau & 1-\alpha \end{pmatrix}$. The target state is $x^* = (0, 0)$: no excess backlog and no excess capacity.
+
+The relationship between the continuous and the discrete model is simple. If we approximate the differential equation $\dot x = F(x)$ with a step size of $\Delta t$, the **Euler method** gives the difference equation $x(t+\Delta t) \approx x(t) + \Delta t\,F\bigl(x(t)\bigr)$. The model above is precisely the version with a one-week step of the continuous system $\dot x_1 = -x_2$, $\dot x_2 = \alpha(x_1/\tau - x_2)$, and here the step size is the rhythm of decisions: Orsi looks at the backlog once a week and makes her changes then. The next section will show that this seemingly technical detail is decisive for stability.
+
+## Equilibrium and stability {#sec-egyensuly}
+
+The **equilibrium** of a dynamic system is a state in which the stocks do not change: inflow and outflow are equal. In the backlog model there is an equilibrium when arrivals equal completions; the backlog can then remain constant at any level.
+
+The existence of an equilibrium, however, does not mean that the system will get there, or stay there (Figure [-@fig-stabilitas]). An equilibrium is **stable** if the system returns to it after a small displacement, and **unstable** if even a small displacement drives it away. A ball resting at the bottom of a valley is in stable equilibrium, a ball balancing on top of a hill in unstable equilibrium: both can stay at rest, but only the first returns after a small push.
+
+![Stable and unstable equilibrium. The ball can stay at rest in both positions, but only in the one on the left does it return after a small displacement.](../abrak/gen/f19-stabilitas.svg){#fig-stabilitas width=88%}
+
+::: {.fogalom title="Equilibrium and stability"}
+The state $x^*$ is an **equilibrium** (rest point or fixed point) if the system does not move away from it: $f(x^*) = x^*$ in discrete time, $F(x^*) = 0$ in continuous time. The equilibrium is
+
+- **stable** (in the sense of Lyapunov) if for every $\varepsilon > 0$, however small, there is a $\delta > 0$ such that trajectories starting closer to $x^*$ than $\delta$ remain closer to it than $\varepsilon$ throughout;
+- **asymptotically stable** if it is stable and trajectories starting nearby tend to $x^*$;
+- **unstable** if it is not stable: after an arbitrarily small displacement there is still a trajectory that moves away from it.
+:::
+
+In practice stability is mostly decided by **linearisation** [@luenberger1979; @strogatz2015]. In a small neighbourhood of the equilibrium the system is well approximated by a linear one, and the behaviour of the linear system is determined by the eigenvalues $\lambda_i$ of the matrix. The equilibrium is asymptotically stable if
+$$
+\text{in discrete time } |\lambda_i| < 1, \qquad \text{in continuous time } \operatorname{Re}\lambda_i < 0 \qquad \text{for all } i ;
+$$ {#eq-stabilitas}
+and unstable if any eigenvalue has an absolute value greater than 1 (or a positive real part, respectively). In the case of a single variable, $x(t+1) = f\bigl(x(t)\bigr)$, the condition is $|f'(x^*)| < 1$. Complex eigenvalues indicate oscillation: damped if their absolute value is less than 1, growing if it is greater.
+
+In the simplest case, with one variable, stability can be seen directly. If, following a balancing rule, management changes capacity every week by $k$ times the deviation from the target level, the deviation of the backlog from the target is $e(t+1) = (1-k)\,e(t)$. The system returns to the target level if $|1-k| < 1$, that is, $0 < k < 2$. If $k > 1$, the system overshoots and oscillates, but the oscillation dies away; if $k \ge 2$, it does not die away, and the intervention does more harm than good.
+
+In the backlog model with two states ([-@eq-hatralek-allapot]) the eigenvalues are the roots of the equation $\lambda^2 - (2-\alpha)\lambda + 1 - \alpha + \alpha/\tau = 0$. With $\alpha = 0.5$ and $\tau = 2$ weeks, $\lambda = 0.75 \pm 0.43\,i$, with an absolute value of 0.87: the backlog returns to the target level with a damped oscillation (Figure [-@fig-fazis]). If Orsi is impatient and wants to work off the excess in $\tau = 0.8$ weeks, $|\lambda| = 1.06$, so the oscillation grows from week to week. A short calculation shows that for $0 < \alpha < 2$ the system is stable exactly when $\tau > 1$ week: when the manager does not try to work off the excess faster than the rhythm of their own decisions allows. This is the answer to the question on the card: too fast a target does not speed up the recovery but becomes the source of the oscillation.
+
+![Trajectories of the backlog model with two states, starting from an excess backlog of 40 cases. On the left, the deviation of the backlog over time; on the right, the same trajectories on the state plane, where a point is the joint state of the backlog and the excess capacity. The stable trajectories spiral into the target state (the origin), the unstable one spirals outwards.](../abrak/gen/f19-fazis.svg){#fig-fazis width=100%}
+
+It is worth comparing this with the continuous-time version. The matrix of the system $\dot x_1 = -x_2$, $\dot x_2 = \alpha(x_1/\tau - x_2)$ has trace $-\alpha < 0$ and determinant $\alpha/\tau > 0$, so both eigenvalues have a negative real part: a manager who adjusted continuously, at every moment, would stabilise the backlog for any $\tau$. The instability is therefore caused not by the rule itself but by the combination of the rule and the weekly rhythm of decisions. This is the precise form of the lesson about delays in Section [-@sec-kesleltetes]: the less often we measure and intervene, the more cautious the rule has to be.
+
+::: {.demo app="h18-keszlet" nezet="K33" magassag="1150" title="Try it: state space and stability"}
+First guess what happens if Orsi wants to work off the excess in less than a week. Then change the pace of adjustment ($\alpha$) and the clearing time ($\tau$): the app draws the time path and the state plane, calculates the eigenvalues, and compares the weekly and the continuous rhythm of decisions.
+:::
+
+::: {.pydemo title="State-space model, eigenvalues and stability"}
+The code calculates the eigenvalues of the matrix of model ([-@eq-hatralek-allapot]), then draws the trajectory by repeating the multiplication $x(t+1) = A\,x(t)$. The last part examines the continuous-time version, whose matrix is $A - I$.
+
+```python
+import numpy as np
+import matplotlib.pyplot as plt
+
+def system(alpha, tau):
+    """State: (deviation of the backlog, excess capacity).
+    alpha: weekly pace of capacity adjustment,
+    tau: time allowed for clearing the excess backlog (weeks)."""
+    return np.array([[1.0, -1.0],
+                     [alpha / tau, 1.0 - alpha]])
+
+for tau in [2.0, 1.2, 0.8]:
+    lam = np.linalg.eigvals(system(0.5, tau))
+    r = np.abs(lam).max()
+    print(f"tau = {tau}: |lambda| = {r:.3f} ->",
+          "stable" if r < 1 else "unstable")
+
+fig, ax = plt.subplots(figsize=(6, 3))
+for tau, colour in [(2.0, "C0"), (0.8, "C3")]:
+    A, x = system(0.5, tau), np.array([40.0, 0.0])
+    path = [x[0]]
+    for week in range(20):
+        x = A @ x                    # x(t+1) = A x(t)
+        path.append(x[0])
+    ax.plot(path, "o-", color=colour, label=f"tau = {tau} weeks")
+ax.axhline(0, color="gray", lw=0.8)
+ax.set_xlabel("week"); ax.set_ylabel("deviation of the backlog (cases)")
+ax.legend(); plt.show()
+
+# The continuous-time version (dx/dt = (A - I) x) is always stable
+for tau in [2.0, 0.8]:
+    lam_c = np.linalg.eigvals(system(0.5, tau) - np.eye(2))
+    print(f"continuous, tau = {tau}: Re(lambda) =",
+          np.round(lam_c.real, 3))
+```
+
+The output: for $\tau = 2$ weeks $|\lambda| = 0.866$, for $\tau = 1.2$ weeks $0.957$ (both stable), for $\tau = 0.8$ weeks $1.061$ (unstable). The real part of the eigenvalues of the continuous version is $-0.25$ in both cases.
+:::
+
+## Lyapunov's idea and convergence {#sec-ljapunov}
+
+For more complicated, nonlinear systems stability cannot always be derived so simply. The idea of the Russian mathematician Aleksandr Lyapunov was to look in such cases for an “energy-like” function that is smallest at the equilibrium and always decreases as the system moves. If such a **Lyapunov function** exists, the system converges to the equilibrium, even if we cannot calculate its trajectory [@strogatz2015].
+
+The idea is useful in decision making as well. If every step of a process reduces a bounded quantity (for example the dissatisfaction of the participants or the length of a task list), and every step reduces it by at least some fixed minimum, then the process stops after a finite number of steps [@page2018]. This explains, for example, why voluntary barter (where every exchange benefits both parties) reaches a state in which no further exchange takes place.
+
+::: {.hiba title="The existence of an equilibrium does not prove convergence"}
+It is a common mistake to find the equilibrium of a model and to assume that the system will get there. Convergence requires stability, and stability depends on the intervention rule, the delay, the rhythm of decisions and the parameters. Extrapolating a constant growth rate is not a mechanism either: it claims that the past pace will continue, but does not say why, or for how long.
+:::
+
+## Growth models and the resource limit {#sec-logisztikus}
+
+If a resource limits an exponentially growing process, growth slows down and the stock saturates towards a **capacity limit**. The simplest model of this kind is **logistic** growth: $x(t+1) = x(t) + r\,x(t)\,(1 - x(t)/K)$, where $K$ is the capacity (Figure [-@fig-novekedes]). At first, when $x$ is small, growth is close to exponential; as $x$ approaches $K$, growth slows down. The logistic curve is S-shaped, and it returns in Chapter [-@sec-diffuzio] as a model of the spread of innovations. At a high rate of growth per time step, however, the same equation behaves quite differently; the last section of the chapter is about this.
+
+### The Solow model: accumulation and innovation {#sec-solow}
+
+::: {.kartya kartya="K34" title="Why did the factory's growth slow down?" demo="h18-keszlet#K34"}
+Year after year the management of a manufacturing company installed new production lines and reinvested a good part of the profit, and in the first years output grew spectacularly. Later, although they went on buying machines, growth became slower and slower. The new strategy director would like to understand why before approving the next five-year investment plan.
+
+**The point:** If the marginal product of capital is diminishing, accumulation slows down towards an equilibrium level. Only improving productivity, that is, innovation, can bring lasting growth.
+
+**Question:** If the savings rate rises from 25% to 50%, by what factor does output per head grow in the long run?
+:::
+
+Solow's growth model shows the same saturating structure in the capital accumulation of an economy [@solow1956]. In its simplified form without population growth, capital per head is $k$ and output is $y = A\,k^\alpha$, where $0 < \alpha < 1$, so the marginal product of capital is diminishing. A fraction $s$ of output is invested, and a fraction $\delta$ of capital becomes obsolete every year:
+$$
+k(t+1) = k(t) + s\,A\,k(t)^\alpha - \delta\,k(t), \qquad k^* = \Bigl(\frac{sA}{\delta}\Bigr)^{1/(1-\alpha)} .
+$$ {#eq-solow}
+At the equilibrium, investment exactly replaces depreciation (Figure [-@fig-solow]). When capital is below $k^*$, investment is the larger of the two and capital grows; when it is above, depreciation is larger and capital shrinks. The equilibrium is therefore stable, and the rate of growth slows down as it is approached: with $\alpha = 1/3$, $s = 0.25$, $\delta = 0.05$, $A = 1$ and $k(0) = 1$, output per head grows by 6.3% in the first year, by 2.4% in the tenth and by only 0.3% in the fiftieth.
+
+![The equilibrium of the Solow model. The intersection of the investment curve and the depreciation line is the equilibrium capital stock; the arrows show that the system moves towards it from both sides. Innovation (a larger $A$) shifts the investment curve upwards and brings a higher equilibrium.](../abrak/gen/f19-solow.svg){#fig-solow width=90%}
+
+Two conclusions follow from the model that matter to decision makers as well. The first is that raising the savings rate raises only the level, not the lasting rate of growth. With twice the savings, equilibrium capital rises from 11.2 to 31.6, but output only from 2.24 to 3.16, that is, by a factor of $\sqrt 2 \approx 1.41$, while consumption *falls* from 1.68 to 1.58. Equilibrium consumption is maximised by the savings rate $s = \alpha$; this is the so-called golden rule of accumulation [@phelps1961]. The second conclusion is that the source of lasting growth is the improvement of productivity, $A$: a technology that is 10% better raises equilibrium output by 15%, and repeated innovation brings repeated growth. Paul Krugman used this line of reasoning to argue that growth based mainly on drawing in capital and labour, whether in Soviet-type economies or in some East Asian countries, slows down sooner or later [@krugman1994]. The lesson about innovation in Section [-@sec-pareto-hatekonysag] returns here at the macro level: shifting the front, here the equilibrium level, is worth more than optimising within the existing limits.
+
+::: {.demo app="h18-keszlet" nezet="K34" magassag="1050" title="Try it: the Solow model"}
+First guess by what factor equilibrium output grows with twice the savings. Then change the savings rate, depreciation and the returns to capital, and launch an innovation boost: the app draws the paths of capital, output and the growth rate.
+:::
+
+::: {.pydemo title="The equilibrium and the slowing growth of the Solow model"}
+Equilibrium capital is given by the equation $s A k^\alpha = \delta k$; the path is calculated by repeating the difference equation ([-@eq-solow]).
+
+```python
+import numpy as np
+
+alpha, delta = 1 / 3, 0.05       # capital share, depreciation
+
+def equilibrium(s, A):
+    """Equilibrium capital and output: s*A*k^alpha = delta*k."""
+    k = (s * A / delta) ** (1 / (1 - alpha))
+    return k, A * k ** alpha
+
+for name, s, A in [("baseline", 0.25, 1.0),
+                   ("twice the savings", 0.50, 1.0),
+                   ("10% better technology", 0.25, 1.1)]:
+    k, y = equilibrium(s, A)
+    print(f"{name:25s} k* = {k:5.2f}  y* = {y:4.2f}  "
+          f"consumption = {(1 - s) * y:4.2f}")
+
+# The path: the rate of growth gradually slows down
+k = 1.0
+y_prev = k ** alpha
+for year in range(1, 51):
+    k = k + 0.25 * k ** alpha - delta * k
+    y = k ** alpha
+    if year in (1, 10, 50):
+        print(f"year {year}: growth {y / y_prev - 1:.1%}")
+    y_prev = y
+```
+
+The output: in the baseline case $k^* = 11.18$, $y^* = 2.24$; with twice the savings $k^* = 31.62$, $y^* = 3.16$, and consumption falls from 1.68 to 1.58; with better technology $y^* = 2.58$. The growth rate in years 1, 10 and 50 is 6.3%, 2.4% and 0.3%.
+:::
+
+## Bifurcation and chaos: the logistic map {#sec-bifurkacio}
+
+::: {.kartya kartya="K35" title="Can unpredictability have a single, simple cause?" demo="h18-keszlet#K35"}
+For forty years the head of a fish farm has been recording how much fish they catch in their ponds each year. There was a decade when the numbers settled nicely, at other times good and poor years alternated, and lately they have been swinging almost unpredictably, although the way the farm is run has hardly changed. The head looks for an external cause: weather, disease, poachers. The farm's young analyst wonders whether an external cause is needed at all.
+
+**The point:** A change in a single parameter, here the rate of reproduction, can bring qualitatively different behaviour: equilibrium, periodic fluctuation or chaotic swings. Even a simple rule that contains no randomness can be unpredictable in practice.
+
+**Question:** What happens to the long-term behaviour if the reproduction parameter gradually rises from 2.8 to 4?
+:::
+
+Let us return to the logistic growth of Section [-@sec-logisztikus], but now look at a population whose generations follow one another year by year, such as an insect or fish population. With the new variable $y = r\,x/\bigl((1+r)K\bigr)$, the discrete logistic model $x(t+1) = x(t) + r\,x(t)\,\bigl(1 - x(t)/K\bigr)$ can be brought to the form of the **logistic map**:
+$$
+y(t+1) = R\,y(t)\,\bigl(1 - y(t)\bigr), \qquad R = 1 + r .
+$$ {#eq-logisztikus-lekepezes}
+In 1976 the Australian physicist and ecologist Robert May used precisely this seemingly innocent equation to show that even a simple deterministic rule can produce extremely complicated behaviour [@may1976]. In what follows we denote the variable by $x$ again.
+
+The equation has two equilibria: $x^* = 0$ and $x^* = 1 - 1/R$. The stability of the second is decided by the derivative: $f'(x^*) = R(1 - 2x^*) = 2 - R$, so the equilibrium is stable for $1 < R < 3$. Figure [-@fig-pokhalo] shows the trajectories on **cobweb plots**: stepping from the parabola to the diagonal and back to the parabola gives the successive values. At $R = 2.8$ the trajectory tends to the equilibrium. At $R = 3$ the derivative is $-1$, the equilibrium loses its stability, and a stable two-step cycle appears in its place: at $R = 3.3$ the population alternates between a good year (0.82) and a poor one (0.48). This is **period doubling**.
+
+![Cobweb plots of the logistic map. The parabola gives the value for the next year, and the dashed diagonal is used to step forward. As R increases, the trajectory tends first to an equilibrium, then to a two-step cycle, and finally becomes chaotic; in the bottom right panel, two trajectories whose starting values differ by only 0.0001 are completely different after a few dozen steps.](../abrak/gen/f19-pokhalo.svg){#fig-pokhalo width=96%}
+
+::: {.fogalom title="Bifurcation and chaos"}
+We speak of **bifurcation** when a small change in a parameter, as it passes through a critical value, causes a qualitative change in the long-term behaviour of the system: the number or the stability of the equilibria or cycles changes. **Chaos** is long-term, non-periodic behaviour of a deterministic system that depends sensitively on the initial conditions: two trajectories starting from arbitrarily close initial states move apart over time [@strogatz2015].
+:::
+
+If we increase $R$ further, the doublings follow one another at ever shorter intervals: a cycle of four appears at $R = 1 + \sqrt6 \approx 3.449$, a cycle of eight at about 3.544, and the sequence ends at $R_\infty \approx 3.5699$ (Figure [-@fig-bifurkacio]). Mitchell Feigenbaum discovered that the ratio of the lengths of successive doubling intervals tends to a universal constant, $\delta \approx 4.669$, which is the same for a whole family of maps with a parabola-like shape [@feigenbaum1978]. Above $R_\infty$ the behaviour is mostly chaotic but interrupted by periodic windows; the most conspicuous is the period-three window around $R \approx 3.83$. The bifurcation diagram is, moreover, self-similar: magnify one of its branches and you see a reduced copy of the whole diagram, which makes it a relative of the fractals presented in Section [-@sec-eletjatek].
+
+![The bifurcation diagram (top) and the Lyapunov exponent (bottom) of the logistic map. For every value of R we have plotted the values after the initial transient. The dashed lines mark the first two doublings and the onset of chaos; where the Lyapunov exponent is positive, the behaviour is chaotic.](../abrak/gen/f19-bifurkacio.svg){#fig-bifurkacio width=96%}
+
+It was a meteorologist who first noticed sensitive dependence. In 1961 Edward Lorenz was running a simple weather model on his computer and wanted to restart a simulation halfway through. He typed in the starting value from the printed results, rounded to three decimal places instead of six: 0.506 instead of 0.506127. When he came back after a cup of coffee, the new calculation was already showing, after a few simulated weeks, completely different weather from the original. Lorenz realised that the machine had not broken down: the model itself had amplified a deviation of a fraction of a thousandth [@gleick1987]. This later became the image of the **butterfly effect**: the flap of a butterfly's wings in Brazil could in principle set off a tornado in Texas.
+
+How can sensitive dependence on the initial conditions be measured? If two trajectories are initially $\varepsilon_0$ apart, the distance changes on average as $\varepsilon_t \approx \varepsilon_0\,e^{\lambda t}$, where $\lambda$ is the **Lyapunov exponent**:
+$$
+\lambda = \lim_{n\to\infty} \frac1n \sum_{t=0}^{n-1} \ln\bigl|f'(x_t)\bigr| .
+$$ {#eq-ljapunov-exponens}
+With a negative exponent nearby trajectories converge (to an equilibrium or a cycle), with a positive one they diverge: this is the quantitative criterion of chaos (Figure [-@fig-bifurkacio], bottom panel). The measure bears the name of the same Lyapunov whose idea about stability was presented in Section [-@sec-ljapunov]: it was he who introduced the exponents that characterise the exponential growth rate of solutions. At $R = 3.9$, $\lambda \approx 0.50$, so the initial error grows by a factor of about 1.6 per step on average; at $R = 4$, $\lambda = \ln 2$, and the error doubles at every step. The practical consequence is the **forecast horizon**: at $R = 3.9$, a forecast started from an initial state known to an accuracy of 0.0001 is already off by more than 0.1 at step 16 (Figure [-@fig-pokhalo], bottom right panel), and even a tenfold improvement in measurement accuracy extends the horizon by only about five steps.
+
+Chaos is not a peculiarity of the logistic map. In 1963 Lorenz discovered the same sensitivity in a system of three differential equations that roughly approximates atmospheric flow, and inferred from it that weather forecasting has a limit in principle [@lorenz1963]. In a continuous-time system chaos needs at least three state variables, because in two dimensions trajectories cannot cross and can therefore only tend to an equilibrium or a cycle; in discrete time, by contrast, a single variable is enough [@strogatz2015]. Laboratory experiments have also confirmed that the behaviour of real populations can change from equilibrium to cycles and chaos in the way the model predicts: Costantino and co-workers set adult mortality high and, by varying the recruitment rate experimentally, moved the size of flour beetle populations from equilibrium through quasiperiodic cycles to chaotic behaviour [@costantino1997].
+
+::: {.kitekintes title="What does chaos mean for a decision maker?"}
+There are three lessons. First: an irregular time series does not necessarily have an external cause or randomness behind it; a simple rule with feedback can also produce such behaviour, so besides looking for a “culprit” it is worth examining the structure of the system. Second: in a chaotic system accurate long-term forecasting is impossible in principle, but the statistical characteristics (mean, range of fluctuation) can be forecast. The aim of planning is then a robust decision sized for the range, not for an exact trajectory (Chapter [-@sec-mely-bizonytalansag]). Third: behaviour can change suddenly as a function of a parameter. Near its critical value, a slowly changing factor (the rate of reproduction, the strength of a rule, utilisation) can bring a qualitative turn even with a small change, as the tipping points in Chapter [-@sec-diffuzio] also show.
+:::
+
+::: {.demo app="h18-keszlet" nezet="K35" magassag="1200" title="Try it: bifurcation and chaos"}
+First guess at which value of R the long-term behaviour starts to alternate between two values. Then move the parameter R: the cobweb plot draws the trajectory step by step, a marker shows where you are on the bifurcation diagram, and two trajectories started from very close initial values illustrate sensitive dependence on the initial conditions.
+:::
+
+::: {.pydemo title="The logistic map: period doubling, chaos and the Lyapunov exponent"}
+The code first prints the long-term behaviour for a few values of R, then compares the trajectories of two nearby starting values, calculates the Lyapunov exponent, and finally draws the bifurcation diagram.
+
+```python
+import numpy as np
+import matplotlib.pyplot as plt
+
+def trajectory(R, x0, n):
+    """The logistic map: x(t+1) = R x(t) (1 - x(t))."""
+    x = np.empty(n)
+    x[0] = x0
+    for t in range(n - 1):
+        x[t + 1] = R * x[t] * (1 - x[t])
+    return x
+
+# Long-term behaviour for different values of R
+for R in [2.8, 3.3, 3.5, 3.9]:
+    print(f"R = {R}:", np.round(trajectory(R, 0.2, 1000)[-6:], 3))
+
+# Sensitive dependence on the starting value
+a, b = trajectory(3.9, 0.2, 60), trajectory(3.9, 0.2001, 60)
+step = np.argmax(np.abs(a - b) > 0.1)
+print("the difference of 0.0001 exceeds 0.1 after", step, "steps")
+
+# Lyapunov exponent: mean of ln|f'(x)| = ln|R (1 - 2x)|
+for R in [2.8, 3.5, 3.9, 4.0]:
+    x = trajectory(R, 0.2, 20000)[1000:]
+    lyap = np.mean(np.log(np.abs(R * (1 - 2 * x))))
+    print(f"R = {R}: Lyapunov exponent {lyap:+.3f}")
+
+# Bifurcation diagram: values after the initial transient for every R
+Rs = np.linspace(2.5, 4.0, 1500)
+x = np.full_like(Rs, 0.2)
+for _ in range(600):
+    x = Rs * x * (1 - x)
+points = []
+for _ in range(150):
+    x = Rs * x * (1 - x)
+    points.append(x.copy())
+plt.figure(figsize=(6, 3.2))
+plt.plot(np.tile(Rs, 150), np.ravel(points), ",", alpha=0.3)
+plt.xlabel("R"); plt.ylabel("long-term values of x")
+plt.show()
+```
+
+The output: at $R = 2.8$ the trajectory settles at 0.643, at $R = 3.3$ it alternates between 0.824 and 0.479, at $R = 3.5$ four values repeat, and at $R = 3.9$ there is no repetition. The difference of 0.0001 takes 16 steps to exceed 0.1. The Lyapunov exponent is $-0.22$ at $R = 2.8$, $-0.87$ at $3.5$, $+0.50$ at $3.9$, and $+0.69 = \ln 2$ at $4$.
+:::
+
+::: {.kitekintes title="Transfer example: the renewal of a common-pool resource (CASE06)"}
+Every week rainwater and stream water flow into the shared reservoir of an industrial park, and the companies in the park draw water from it. The level of the reservoir is a stock; inflow and withdrawal are flows. If withdrawal persistently exceeds inflow, the reservoir runs dry; if the park regulates withdrawal on the basis of the level (at a low level less may be drawn), negative feedback is created, which stabilises the level. Delay matters here too: if the level is measured only once a month, the rule reacts too late. Chapter [-@sec-egyuttmukodes] also examines this situation from the point of view of individual incentives.
+:::
+
+::: {.osszefoglalo}
+- A stock is a quantity measurable at a given moment, a flow is the rate at which it changes; the unit of measurement (whether it contains a unit of time) is a simple check.
+- A stock is shaped by the lasting difference between inflow and outflow; a one-off intervention has only a temporary effect if the relationship between the flows does not change.
+- The behaviour of a system is often caused by its own structure: delayed feedback generates oscillation even without an external disturbance, as in GE's plants, the hog cycle and the beer game.
+- Two interacting stocks (predator and prey) produce a cycle even without an external cause.
+- Additive growth is linear, compound growth exponential; exponential growth is a sign of positive feedback, and it cannot be sustained if resources are limited.
+- Delay can make even balancing feedback fluctuate; waiting in service systems grows nonlinearly with utilisation.
+- A state-space model describes the change of state with a difference or differential equation; the decision rule closes a feedback loop.
+- The existence of an equilibrium does not mean stability. In the linear approximation an equilibrium is stable if every eigenvalue has an absolute value less than 1 (discrete time) or a negative real part (continuous time); an infrequent rhythm of decisions can make unstable a rule that is stable in continuous time.
+- According to Lyapunov's idea, a bounded quantity that decreases at every step guarantees convergence.
+- Logistic growth is an S-shaped path saturating towards a capacity limit; in the Solow model accumulation slows down to an equilibrium, and lasting growth comes from improving productivity.
+- As the reproduction parameter increases, the logistic map passes from equilibrium through period doublings to chaos. With a positive Lyapunov exponent the initial error grows exponentially, and the horizon of accurate forecasting is finite.
+:::
+
+::: {.onell}
+1. Which of these are stocks and which are flows: inventory, monthly sales, number of users, new registrations per day?
+2. The backlog is 200 cases, 300 arrive every week, and capacity is 280. How large will the backlog be in ten weeks' time without intervention?
+3. Why does the backlog grow again after the one-off extra effort?
+4. Under a balancing rule $e(t+1) = (1-k)\,e(t)$. What happens if $k = 0.5$, $k = 1.5$ and $k = 2.5$?
+5. An analyst extrapolates the 8% monthly growth in the number of users over the past two years to the next five years. What would you object?
+6. In the beer game the retailer one week orders twice as much as they sold, because their warehouse is empty. What happens to the other members of the chain?
+7. In the predator–prey model fishing is suspended. Why does the share of predators in the catch go up?
+8. Is the equilibrium $(0, 0)$ of the system $x(t+1) = A\,x(t)$ stable if $A = \begin{pmatrix} 0.5 & 0.4 \\ 0 & 1.1 \end{pmatrix}$?
+9. In the logistic map $R = 2.5$. Where is the non-zero equilibrium, is it stable, and how does the trajectory approach it?
+10. Why can the state of a chaotic system not be forecast accurately in the long run, even if its rule is known exactly?
+
+::: {.megoldas}
+1. Stocks: inventory, number of users. Flows: monthly sales, new registrations per day.
+2. $200 + 10\cdot(300 - 280) = 400$ cases.
+3. Because the extra effort reduced the stock only once, and the lasting difference between arrivals (500) and completions (480) did not change; afterwards the backlog again grows by 20 cases a week.
+4. $k = 0.5$: the deviation is halved every week, monotonic convergence. $k = 1.5$: the deviation changes sign and is halved, damped oscillation. $k = 2.5$: the deviation changes sign and grows by a factor of one and a half, the system is unstable.
+5. Extrapolating exponential growth is not a mechanism; over five years, monthly growth of 8% would mean more than a hundredfold increase, which the size of the market and other resources almost certainly limit. A saturating (for example logistic) model and naming the limiting factor would be better justified.
+6. The wholesaler perceives the larger order as growth in demand and also orders more, in order to refill their own warehouse. The wave is amplified along the chain and is largest at the brewery; when the over-ordered goods arrive later, orders collapse.
+7. Fishing thins out both prey and predators. If it is suspended, one source of losses for the predators disappears, and at the equilibrium of the model the average number of predators rises while that of the prey falls. This is because the equilibrium number of prey depends on the parameters of the predator, and that of the predator on the reproduction of the prey and on fishing.
+8. It is not stable. The matrix is triangular, so its eigenvalues are the elements of the main diagonal: 0.5 and 1.1. Since $|1.1| > 1$, the second state variable grows by 10% at every step and pulls the first one along with it.
+9. $x^* = 1 - 1/2.5 = 0.6$; $f'(x^*) = 2 - 2.5 = -0.5$, so $|f'(x^*)| < 1$ and the equilibrium is stable. Because the derivative is negative, the deviation changes sign and is roughly halved at every step: the trajectory approaches with a damped oscillation.
+10. Because we never know the initial state perfectly, and in a chaotic system the initial error grows on average as $e^{\lambda t}$ (positive Lyapunov exponent). After a while the error becomes comparable to the full range of the variable; improving the measurement extends the horizon only logarithmically.
+:::
+:::
+
+::: {.forras}
+- Sterman, J. D. (2000): *Business Dynamics* – stocks, flows, feedback and delay [@sterman2000].
+- Meadows, D. H. (2008): *Thinking in Systems* – an accessible introduction to systems thinking [@meadows2008].
+- Forrester, J. W. (1961; 1995) – industrial dynamics and the birth of system dynamics [@forrester1961; @forrester1995].
+- Ezekiel, M. (1938); Sterman, J. D. (1989) – the cobweb theorem, and the beer game and the misperception of feedback, respectively [@ezekiel1938; @sterman1989].
+- Volterra, V. (1926); Elton, C., Nicholson, M. (1942) – the predator–prey model and the lynx cycle [@volterra1926; @elton1942].
+- Luenberger, D. G. (1979): *Introduction to Dynamic Systems*; Åström, K. J., Murray, R. M. (2021): *Feedback Systems* – state-space models, eigenvalues, stability and feedback [@luenberger1979; @astrom2021].
+- Strogatz, S. H. (2015): *Nonlinear Dynamics and Chaos* – equilibrium, stability, Lyapunov functions, bifurcation and chaos [@strogatz2015].
+- May, R. M. (1976); Feigenbaum, M. J. (1978); Lorenz, E. N. (1963); Gleick, J. (1987) – the logistic map, universality and sensitive dependence [@may1976; @feigenbaum1978; @lorenz1963; @gleick1987].
+- Solow, R. M. (1956); Phelps, E. S. (1961); Krugman, P. (1994) – the neoclassical growth model, the golden rule and the limits of growth based on accumulation [@solow1956; @phelps1961; @krugman1994].
+:::
+
+::: {.labor}
+In Exercise 18 of the volume *Deciding in Practice* you can use the stock model app (H18) to study the CASE04 backlog and the stability of balancing rules, the state-space model with two states, the Solow model and the bifurcations of the logistic map. Workbook E18 contains the stock balance calculated week by week, and notebook N18 covers linear, exponential and logistic growth, the effect of the step size and the Python demos of the chapter; every flow has a unit of time.
+:::

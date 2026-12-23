@@ -1,0 +1,160 @@
+# 15. Monte Carlo simulation and uncertain consequences
+
+@ sec-eloszlasok
+P: Match each distribution with its typical use.
+~ triangular distribution :: expert judgement with a minimum, a most likely and a maximum value
+~ lognormal distribution :: positive, right-skewed quantities, for example prices
+~ Bernoulli distribution :: a rare yes–no event, for example a major repair
+~ normal distribution :: the sum of many small, independent effects
+= The distribution is chosen from data, from knowledge of the mechanism or from expert judgement (Vose, 2008).
+
+E: Why are the energy prices of CASE02 modelled with a lognormal distribution?
++ because prices are positive and right-skewed, and it is their relative change that matters
+- because prices fluctuate symmetrically
+- because prices can take only two values
+- because the lognormal distribution can also take negative values
+= The fuel price has a mean of HUF 600 per litre and a relative standard deviation of 15%, the electricity price a mean of HUF 80 per kWh and a relative standard deviation of 25%.
+
+@ sec-fuggoseg
+E: What is the principle of common random numbers?
++ in a given sample every candidate is calculated with the same input values (the same energy price, the same mileage), so the differences come from the candidates and not from the sampling
+- every candidate is simulated with independent samples
+- the samples are averaged across the candidates
+- only one sample is taken
+= A shock on the energy market affects every candidate at once; the model has to describe it in the same way.
+
+I-: If we treat the inputs as independent although they have a common cause, this only makes the simulation more conservative.
+= It gives a false picture: ignoring dependence leads to a wrong estimate of the risk. In CASE02 the chance that D is cheaper than A is 16.4% with correlated prices and 18.6% with independent ones.
+
+I+: A simulation cannot be more certain than its inputs: too narrow an input distribution gives a result that looks precise but is misleading.
+= The width of the input distributions has to be justified just as much as their mean.
+
+@ sec-szimulacios-hiba
+S: The standard error falls at the rate 1/√N. If the standard error with 2500 samples is HUF 0.04 million, how many samples are needed for an error of HUF 0.01 million?
+> 40000 ± 0 samples
+= Cutting the error to a quarter takes 4² = 16 times as many samples: 16 · 2500 = 40,000.
+
+E: What is the difference between input uncertainty and Monte Carlo error?
++ input uncertainty is a property of the world and does not shrink with more samples; Monte Carlo error is the error of the estimate itself and decreases as the sample size grows
+- the two are the same
+- input uncertainty shrinks with the number of samples, Monte Carlo error does not
+- Monte Carlo error is the expert's mistake
+= Monte Carlo error is measured by the standard error: SE = s/√N.
+
+E: Why does the book use a fixed sample table to check one format against another?
++ because the same random seed gives different samples in different programs (Excel, Python, browser), so identical results can be verified only on a shared sample table
+- because using a random seed is forbidden
+- because a sample table is more accurate than simulation
+- because then no distribution has to be chosen
+= Within one program a fixed seed ensures repeatability.
+
+@ sec-clt
+E: What does the central limit theorem state?
++ the standardised sum of many independent random variables with finite variance is approximately normally distributed, provided that no single term dominates the sum
+- every random variable is normally distributed
+- the mean is always equal to the median
+- the standard deviation of a sum of many variables tends to zero
+= It holds even without identical distributions, if the terms are independent and none of them dominates the sum (Feller, 1968).
+
+S: What is the standard deviation of the sum of thirty fair dice? (to two decimal places)
+> 9.35 ± 0.02
+= The variance of one die is 35/12 ≈ 2.92; that of thirty dice is 30 · 35/12 = 87.5; the standard deviation is √87.5 ≈ 9.35.
+
+S: Of the 216 outcomes of the sum of three dice, 27 give ten and 27 give eleven. What is their combined chance in per cent?
+> 25 ± 0.1 per cent
+= 54 / 216 = 0.25; Grandma was right, there is nothing wrong with the dice.
+
+T: When is the normal approximation not good enough to describe a sum?
++ when an individual term dominates the sum (for example a rare, major repair)
++ when the terms move together through a common factor
++ when the distribution of the terms is heavy-tailed with infinite variance
+- when the terms are numerous and independent
+= In such cases the normal approximation underestimates the chance of extreme outcomes, and one has to rely on the quantiles of the simulated distribution.
+
+@ sec-kvantilis
+E: What does the P95 value of a cost mean?
++ the value below which 95% of the samples lie: the threshold of the “one in twenty bad case”
+- the expected value of the cost with a probability of 95%
+- the largest simulated cost
+- 95% of the cost
+= P5 and P95 are quantiles; the exceedance probability is the chance of going above a threshold.
+
+E: Why is the P95 value of D nearly two million HUF higher than that of A, although their means differ by only one million?
++ because for D the battery replacement, with a chance of 8% and a cost of HUF 3 million, gives the distribution a long right tail
+- because the mean cost of D is higher
+- because D consumes more
+- because the distribution of A is left-skewed
+= A rare, large item raises the mean only a little but the upper quantile a lot. D exceeds the budget of HUF 13 million with a chance of 7.7%, A with 0.3%.
+
+@ sec-hat-szigma
+S: The tolerance is 48–52 g and the standard deviation of the process is 0.6 g. What is Cp? (to two decimal places)
+> 1.11 ± 0.01
+= Cp = (USL − LSL)/(6σ) = 4/(6 · 0.6) ≈ 1.11.
+
+S: On the same machine the mean is 50.3 g (USL − μ = 1.7, μ − LSL = 2.3). What is Cpk? (to two decimal places)
+> 0.94 ± 0.01
+= Cpk = min(1.7, 2.3)/(3 · 0.6) = 1.7/1.8 ≈ 0.94; the defect rate is about 2370 ppm, almost all of it above the upper limit.
+
+E: On what is the well-known Six Sigma target of 3.4 DPMO based?
++ on the assumption that in the long run the process mean may drift by one and a half standard deviations
+- on the process being perfectly centred
+- on the requirement Cpk = 1.33
+- on the empirical observation of a sample of one million
+= For a centred process, a tolerance of ±6σ would mean only two defective items per billion (0.002 ppm).
+
+E: What does the acronym DMAIC stand for?
++ define the problem, measure, analyse, improve, control
+- plan, do, check, act
+- collect data, model, analyse, integrate, check
+- decide, measure, audit, manage, communicate
+= Define, Measure, Analyze, Improve, Control; the tool of the last step is Shewhart's control chart.
+
+@ sec-mc-erzekenyseg
+E: What does it tell us that the larger part of the spread of D's cost comes from the rare battery replacement?
++ that the risk of D would be reduced most by a warranty or insurance agreement
+- that D has to be ruled out
+- that the simulation needs to run longer
+- that the energy price does not affect the cost
+= If the battery replacement were held fixed, the standard deviation would fall to about half.
+
+E: How can structural uncertainty (a different distribution, a different mechanism) be handled?
++ with scenarios and by debating the assumptions of the model, because it does not shrink with more samples
+- with more samples
+- with a fixed random seed
+- by reducing the standard deviation of the inputs
+= If the chance of a battery replacement is 15% instead of 8%, the conclusion may change.
+
+@ sec-bolyongas
+S: Each of a thousand fund managers beats the market with a 50% chance every year, without any skill. How many of them, on average, win five years in a row? (rounded to a whole number)
+> 31 ± 1 managers
+= 1000 / 2⁵ = 1000 / 32 ≈ 31; among many who try, luck too produces long winning streaks.
+
+E: How does the standard deviation of a random walk grow with the number of steps?
++ with the square root of the number of steps: σ√t after t steps
+- linearly: tσ
+- it does not grow, it is constant
+- exponentially
+= A random walk does not return to a “normal” level; it roams within an ever wider band.
+
+E: What does Mauboussin's “paradox of skill” say?
++ the more alike the competitors are in skill, the greater the part luck plays in the differences between them
+- the most skilled always wins
+- in the long run luck always evens out with skill
+- skill cannot be measured
+= The sign of skill is persistence over many independent trials, not one spectacular streak.
+
+@ sec-mc-mcda
+E: How can the cost simulation be linked to the multi-criteria evaluation in CASE02?
++ from the simulated costs one can calculate the chance that D remains first in the additive model: 74.8%
+- simulation replaces weighting
+- the result of the simulation cannot be built into the evaluation
+- only the mean cost can be carried over
+= D overtakes A if the five-year cost difference is less than HUF 1.464 million.
+
+@ sec-monte-carlo
+E: How did the idea of the Monte Carlo method arise?
++ while playing patience, Ulam realised that a probability that is hard to calculate can also be estimated from many games played out, and he carried this over to the diffusion of neutrons
+- from calculating the odds of winning in a casino
+- from a computer check of Buffon's needle experiment in 1946
+- from the analysis of financial markets
+= The idea is older: as early as 1777 Buffon described how π can be estimated with needles dropped at random.

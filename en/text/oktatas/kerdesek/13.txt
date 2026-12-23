@@ -1,0 +1,141 @@
+# 13. Resource allocation and multi-objective optimisation
+
+@ sec-portfolio-vs-egy
+E: What is the essential difference between portfolio selection and a single choice?
++ options can be carried out side by side, and what is decided is the package, whose value and feasibility depend on the joint properties of the projects
+- in a portfolio only one project is ever chosen
+- portfolio selection has no budget constraint
+- a single choice always takes more objectives into account
+= The best individual project is not necessarily part of the best package.
+
+S: How many possible packages are there with eight projects?
+> 256 ± 0 packages
+= Each project is either in or out: 2⁸ = 256.
+
+@ sec-portfolio-modell
+P: Match each type of portfolio constraint with its formula.
+~ budget :: Σ kᵢ xᵢ ≤ K
+~ mutual exclusion :: x₁ + x₇ ≤ 1
+~ dependency :: x₄ ≤ x₂
+~ binary decision :: xᵢ ∈ {0, 1}
+= The dependency expresses that P4 can be carried out only together with P2.
+
+E: What does the constraint x₄ ≤ x₂ express?
++ P4 can be carried out only if P2 is carried out too
+- P2 can be carried out only together with P4
+- at most one of P2 and P4 can be carried out
+- P4 costs less than P2
+= If x₂ = 0, then x₄ can only be 0; if x₂ = 1, x₄ is free.
+
+@ sec-hatizsak
+E: Which package maximises the outcome value alone in CASE03?
++ P2 + P3 + P4 + P5: cost 12, working hours 15, outcome value 33
+- P2 + P5 + P6 + P7: outcome 31
+- P2 + P3 + P5 + P7: outcome 30
+- P1 + P3: outcome 14
+= The package uses up both limits exactly and, because of P4, also contains P2.
+
+E: Why is it not optimal to fund projects in order of their individual scores?
++ because it ignores dependencies, exclusions and combinations; in CASE03 the greedy rule gives an outcome of 31 instead of the optimum of 33
+- because it is too slow
+- because it always chooses the cheapest projects
+- because it takes only one objective into account, although there are always two
+= The optimum also includes P5, which has the smallest outcome, because it exactly fills what remains of the budget. Packages have to be compared, not projects.
+
+I+: For a small problem, complete enumeration is the safest solution method.
+= Of the 256 packages of CASE03, 92 are feasible; every one of them can be evaluated.
+
+@ sec-pareto-front
+E: When is a feasible package Pareto optimal (non-dominated)?
++ when there is no other feasible package at least as good on every objective and strictly better on at least one
+- when it has the highest outcome value
+- when it is the cheapest
+- when it is better than every other package on every objective
+= The set of objective values of the Pareto-optimal packages is the Pareto front; in CASE03 it consists of 13 points.
+
+E: What does the weighted sum method find of the Pareto front?
++ only the supported points, which lie on the convex hull of the front
+- every point of the front
+- only dominated points
+- only the two end points of the front
+= Only six of the 13 front points of CASE03 are supported; P2 + P3 + P4 (11 units, 30), for example, is not optimal under any weighting.
+
+E: Why is the epsilon-constraint method advantageous?
++ it also finds the unsupported front points and asks the decision maker a more natural question (“what is the largest outcome obtainable from 9 units?”)
+- because it needs no constraint
+- because it always gives a single solution
+- because it is faster than complete enumeration
+= Haimes et al. (1971); varying ε from 0 to 12 produces every point of the front.
+
+S: With a cost of at most 12, the package P2 + P3 + P4 + P5 gives an outcome of 33 and a sustainability contribution of 16, while P3 + P5 + P6 + P7 + P8 gives 32 and 19. How many units of sustainability contribution can be gained by giving up one unit of outcome?
+> 3 ± 0
+= 19 − 16 = 3 units for 33 − 32 = 1 unit of outcome; this is no longer a question of optimisation but of value judgement.
+
+@ sec-lp
+E: What does the fundamental theorem of linear programming state?
++ if the problem has a finite optimum, then there is also an optimal vertex
+- every LP problem has a single optimum
+- the optimum is always inside the feasible region
+- the feasible region is always a triangle
+= This is why the simplex method (Dantzig, 1947) moves from vertex to vertex.
+
+S: Nóra’s production plan: max 3x₁ + 2x₂ subject to 2x₁ + x₂ ≤ 100, x₁ + x₂ ≤ 80, x₁ ≤ 40. What is the maximum daily contribution margin in thousand forints?
+> 180 ± 0 thousand HUF
+= The optimum is the vertex (20, 60): 3 · 20 + 2 · 60 = 180.
+
+E: What does the shadow price (dual variable) show?
++ how much the optimal objective value would grow if the right-hand side of a constraint were increased by one unit (within the sensitivity range)
+- the selling price of a product
+- the lower bound of the variables
+- the number of simplex steps
+= For Nóra the shadow price of the oven and of working time is HUF 1 thousand and that of the sourdough 0, because at the optimum there is a reserve of 20 batches of sourdough.
+
+I-: With integer decision variables (project, vehicle, employee), rounding the continuous LP solution always gives the integer optimum.
+= It may violate a constraint or be far from the optimum; the continuous solution only provides a bound. The exceptions are the transportation and assignment problems, where the LP solution is integral.
+
+E: Why does K3 get deliveries from both bakeries in the optimal plan of the transportation problem?
++ because the rest of P1’s capacity could be placed elsewhere only at a higher cost; the optimum is not a greedy allocation of the cheapest routes
+- because K3 is the nearest café
+- because the constraints require it
+- because K3 has the smallest demand
+= The daily cost of the optimal plan is 630 hundred forints, that is, HUF 63 thousand.
+
+@ sec-magyar-modszer
+S: How many possible allocations are there in an assignment problem with four people?
+> 24 ± 0
+= n! = 4! = 24; with ten people there are already 3.6 million.
+
+E: On which two observations is the Hungarian method based?
++ subtracting the same number from every element of a row or column does not change the optimal assignment; and Kőnig’s theorem: the smallest number of lines covering the zeros equals the largest number of independent zeros
+- greedy allocation is always optimal and the rows can be interchanged
+- the determinant and the trace of the matrix
+- the smallest element is always part of the solution
+= Harold Kuhn published it in 1955, paying tribute to the 1931 results of Dénes Kőnig and Jenő Egerváry.
+
+S: In the example of the four colleagues, greedy allocation gives 19 hours. How many hours does the optimal assignment obtained by the Hungarian method save?
+> 6 ± 0 hours
+= The optimum is 13 hours (Anna: calls, Bence: data, Csilla: website, Dani: newsletter); 19 − 13 = 6.
+
+E: What is the aim of stable matching?
++ that there is no pair whose two members would both rather be with each other than with their assigned partners
+- minimising the total cost
+- that everyone gets their first choice
+- that the pairs are random
+= The 1962 algorithm of Gale and Shapley always finds such a matching.
+
+@ sec-vegrehajthato
+T: What does the decision maker weigh up when choosing among the packages on the Pareto front?
++ the trade-off between objectives
++ the slack
++ the risk
++ feasibility
+- automatically choosing the package with the most projects
+= The result of optimisation is not a decision but a narrowed choice.
+
+@ sec-portfolio
+E: What did Kantorovich’s “resolving multipliers” show in the plywood factory problem?
++ how much one additional unit of each scarce resource would be worth under optimal production
+- which machine is the fastest
+- which product is the most popular
+- how many workers need to be hired
+= The shadow prices of linear programming show the value of the bottlenecks.

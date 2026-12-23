@@ -1,0 +1,241 @@
+# Strategic interactions {#sec-strategiai}
+
+![](../abrak/gen/terkep-22.svg){width=96%}
+
+::: {.kartya kartya="F22" title="The war decided by a single announcement" demo="h22-strategia#K20" statusz="valós"}
+In 2006 two new high-definition disc formats reached the shops: Blu-ray, led by Sony, and HD DVD, led by Toshiba. The film studios were divided and the customers held back: nobody wanted to buy a player for which no more films would be released a few years later. The two camps spent millions on discounts and marketing, and for two years the market went nowhere.
+
+On 4 January 2008 Warner Bros., which until then had released its films in both formats, announced that from now on it would publish on Blu-ray only. The dominoes fell quickly. In February Netflix and the largest American electronics retail chains also sided with Blu-ray, and on 19 February Toshiba announced that it was ending the production of HD DVD [@computerworld2008].
+
+**The point:** If the outcome depends on what the others choose, you have to analyse your own decision together with the decisions you expect from them. In a coordination situation a single credible commitment can tip the whole market (Figure [-@fig-formatum]).
+
+**Question:** In your market, which decision depends most on what your competitors, partners or customers choose?
+:::
+
+![The format war as a coordination game. As long as the major players are divided, everybody waits; after the Warner Bros. announcement it took only weeks to settle which equilibrium would come about.](../abrak/gen/f22-formatum.svg){#fig-formatum width=98%}
+
+In the chapters so far the decision maker faced “nature”: the uncertain circumstances did not react to the decision. In many situations, however, the outcome also depends on the decisions of other thinking actors, who are themselves weighing up our likely moves. These situations are the subject of **game theory** [@vonneumann1944; @osborne2004]. This chapter introduces the basic concepts of strategic interaction: the payoff table, the best response, the Nash equilibrium, coordination games, the role of how deeply the others think, the mixed strategy, the Colonel Blotto game of resource allocation, and the role of the order of moves.
+
+::: {.cel}
+By the end of this chapter you will be able to
+
+- describe a strategic situation in terms of players, strategies and payoffs;
+- find the best responses and the pure Nash equilibria of a two-player game;
+- distinguish coordination games from anti-coordination games, and interpret culture as a coordination equilibrium;
+- use the beauty contest game to show how actual strategic thinking departs from the Nash equilibrium (level-k thinking, race to the bottom);
+- calculate a simple mixed equilibrium and interpret the indifference condition;
+- explain why the Blotto game has no best pure allocation of resources, and what this means for the weaker side;
+- solve a simple sequential game by backward induction, and judge whether a threat is credible;
+- name the assumptions and the limits of the game-theoretic model.
+:::
+
+The chapter starts with a two-player competition for grants, which we develop from the portfolio of CASE03. The second section covers the Nash equilibrium and coordination games, the third the beauty contest game and limited strategic thinking, and the fourth mixed strategies. The fifth section is about the Blotto game, the sixth about sequential games and commitment. The last section summarises the assumptions and limits of the model; cooperation and repeated games are left for Chapter [-@sec-egyuttmukodes].
+
+## Describing the strategic situation {#sec-jatek-elemei}
+
+A **game** is defined by three elements: the **players**, the players' **strategies** (their possible plans of action), and the **payoffs**, which state for every combination of strategies what the outcome is worth to each player. The payoff may be money, but it may also be the utility introduced in Section [-@sec-hasznossag]. A two-player game with finitely many strategies is described by a **payoff table**: the rows are the strategies of one player, the columns those of the other, and each cell contains the two payoffs.
+
+::: {.eset eset="3" title="CASE03 – Two firms after the same grants"}
+Besides running its portfolio, the technology firm of Chapter [-@sec-portfolio] also wants to apply for innovation grant funding. There are two calls: one with a large budget (HUF 10 million) and one with a small budget (HUF 6 million). A competing firm is preparing for the same two calls, and each side can write only one application of good quality. If the two organisations choose the same call, the reviewer splits the budget between them, and both incur an extra cost of HUF 1 million for organising a stronger consortium. The figures are illustrative.
+:::
+
+The payoff table of the situation is shown in Figure [-@fig-kifizetes]. If both choose the large grant, each receives $10/2 - 1 = 4$ million HUF; if both choose the small one, each receives $6/2 - 1 = 2$. If they choose different grants, each receives the full budget.
+
+![Payoff table of the grant competition. There are two pure Nash equilibria: the two firms “separate”, each aiming for a different grant.](../abrak/gen/f23-kifizetes.svg){#fig-kifizetes width=88%}
+
+A **dominant strategy** is a strategy that is at least as good as any other strategy whatever the other side chooses. If there is one, the decision is easy. In the grant competition, however, there is none: if the competitor chooses the large grant, the small one is better for us ($6 > 4$); if the competitor chooses the small one, the large one is better ($10 > 2$). The right decision therefore depends on the decision we expect from the other side, and this is the essence of a strategic situation.
+
+## Best response and Nash equilibrium {#sec-nash}
+
+::: {.fogalom title="Nash equilibrium"}
+A combination of strategies is a **Nash equilibrium** if every player's strategy in it is a **best response** to the strategies of the others, in other words, if no player can increase their own payoff by changing their strategy alone [@nash1950].
+:::
+
+A simple way of finding the equilibrium is to mark the best responses. In Figure [-@fig-kifizetes] underlining shows which choice is best against a given choice of the other side. Where both numbers are underlined, there is a pure Nash equilibrium. The grant competition has two such cells: (large, small) and (small, large). In both of them the two firms “separate” and together win HUF 16 million, as against the HUF 8 million of the (large, large) outcome.
+
+A Nash equilibrium does not mean that the outcome is the best possible one for the participants, only that a unilateral deviation does not pay. If a game has several equilibria, the model on its own does not tell us which one will come about. Thomas Schelling introduced the concept of the **focal point** for this: players often agree tacitly on a solution that stands out for some reason, for example because of earlier practice, a tradition or a public announcement [@schelling1960]. In the grant competition an early, public declaration of intent (“we are preparing for the large call”) can create such a focal point.
+
+### Coordination games and culture {#sec-koordinacio}
+
+The grant competition is an **anti-coordination** game: both sides do well if they choose *differently*. In **coordination games** it is the other way round: they do well if they choose *the same*. Which side of the road we drive on, which software or file format we use, in which language and in what form we hold our meetings: these games too have several equilibria, and often none of them is better than the others; what matters is being coordinated. It is not worth leaving an established equilibrium alone even if another equilibrium would be better overall (for example, instead of an outdated system that everybody uses): this is the strategic side of the lock-in described in Section [-@sec-polya].
+
+Coordination equilibria that develop on many questions at once may also be called **culture**: the members of a community give similar answers to many mutually independent questions because they have to coordinate with the same people. In Robert Axelrod's model the actors live on a grid and have several cultural features, each of which can take several possible values. The more features two neighbours share, the more likely they are to interact, and when they do, one of them adopts one of the other's differing features [@axelrod1997]. Surprisingly, local convergence leads to lasting global diversity: internally uniform, sharply separated regions emerge, with no interaction left between them because they do not share a single feature. According to the simulations, the number of separate regions falls when there are more features, and rises when there are more possible values per feature. Organisational silos (Section [-@sec-schelling]) and team cultures (Chapter [-@sec-csapat]) may follow a similar logic: frequent local coordination makes people alike, and the loss of common points drives them apart.
+
+::: {.hiba title="A Nash equilibrium is not a prediction"}
+The equilibrium describes a stable state that nobody gains by leaving alone. Whether the players actually get there depends on learning, on communication, on earlier experience, and on how rational they are and how well they know each other's payoffs. In experiments participants often deviate from the equilibrium, especially in the first rounds.
+:::
+
+## How many steps ahead do we think? The beauty contest game {#sec-szepsegverseny}
+
+::: {.kartya kartya="K40" title="What is two thirds of the average?" demo="h22-strategia#K40" statusz="valós"}
+In June 1997 readers of the *Financial Times* came across an unusual competition in the paper. At the request of the behavioural economist Richard Thaler, anyone could send in a whole number between 0 and 100, and the winner would be the person whose number was closest to two thirds of the average of all the numbers sent in. In the same month, knowing nothing of this, Spanish researchers ran the same competition in a Barcelona business daily [@thaler2000; @bosch2002]. According to economics the “correct” answer is zero. The readers' average, however, was 18.9, and the winning number was 13.
+
+**The point:** In a strategic situation the question is not what the logically correct answer is, but how deeply the others think. If you think too few steps ahead you lose, and if you think too many you lose just the same.
+
+**Question:** What number would you have sent in, and what do you think the winning number would have been among your colleagues?
+:::
+
+In 1936 John Maynard Keynes compared stock market investors to the entrants of a newspaper beauty contest in which the winner is the person who picks the faces that most people pick. In such a case it does not matter whom we find beautiful; what matters is what we think the others think the others think [@keynes1936]. The simplest formal version of the idea is the ***p*-beauty contest**: everyone chooses a number between 0 and 100, and the winner is the person whose number is closest to $p$ times the average of all the numbers, for example two thirds of it [@nagel1995].
+
+The only Nash equilibrium of the game is that everybody chooses 0. The argument proceeds step by step. The average is at most 100, so it makes no sense to choose a number above 67; if everybody knows this, the average is at most 67, so it is not worth going above 44 either, and so on, by the repeated elimination of dominated strategies, all the way down to 0. In experiments, however, hardly anybody chooses 0 in the first round. In Rosemarie Nagel's experiments the guesses clustered around $50\cdot 2/3 \approx 33$ and $50\cdot(2/3)^2 \approx 22$: the participants thought one or two steps ahead [@nagel1995].
+
+This behaviour is described by the model of **level-k thinking**. A level-0 player chooses at random (50 on average), a level-1 player gives the best response to level-0 players (33.3), a level-2 player to level-1 players (22.2), and so on. In the **cognitive hierarchy** model of Colin Camerer, Teck-Hua Ho and Juin-Kuan Chong, each level responds to a mixture of the lower levels, and the levels follow a Poisson distribution; the data of many different games are fitted by an average of one and a half steps of thinking [@camerer2004]. With an average depth of one and a half steps, the model gives an average of 33.5 and a winning number of about 22 (Figure [-@fig-szepsegverseny]). The readers of the *Financial Times* thought more deeply than this: their average was 18.9, which corresponds to two or three steps of reasoning, and many of them did send in zero. The lesson is not that people are irrational, but that the best decision depends on the *actual* depth of thinking of the *others*: whoever writes zero is sure to lose in a group whose average is around 30, and among the readers of a business daily as well.
+
+![The two-thirds beauty contest. a) The guesses of the levels of thinking and the average according to the cognitive hierarchy model (with an average depth of one and a half steps). b) In a repeated game, if everybody adjusts to the average of the previous round, the guesses slide towards zero round by round.](../abrak/gen/f23-szepsegverseny.svg){#fig-szepsegverseny width=100%}
+
+If the same group repeats the game several times and everybody adjusts to the result of the previous round, the guesses fall round by round and tend to zero; this slide was clearly visible in Nagel's four-round experiments [@nagel1995]. This is the **race to the bottom** [@page_modelthinking]. Price wars, discounts that keep outbidding one another, or the gradual loosening of deadlines or quality requirements may follow a similar logic, in which everybody wants to offer something slightly “better” than the move they expect from the others. For the decision maker the model raises two questions: how many steps ahead do my competitors think, and how far does the slide go before some limit (cost, regulation, reputation) stops it?
+
+::: {.demo app="h22-strategia" nezet="K40" magassag="1050" title="Try it: the beauty contest game"}
+First guess the winning number. Then set the multiplier and the depth of thinking, play several rounds, and watch how fast the guesses slide towards zero; also see what happens if the multiplier is greater than 1.
+:::
+
+::: {.pydemo title="Cognitive hierarchy and the race to the bottom"}
+The code calculates the guesses and the average according to the cognitive hierarchy model, then simulates five rounds of a group of fifty in which everybody guesses two thirds of the previous round's average, with a small individual deviation.
+
+```python
+import numpy as np
+from math import exp, factorial
+
+def cognitive_hierarchy(tau, p=2/3, K=12):
+    """Poisson-distributed levels of thinking: level k gives
+    the best response to a mixture of the levels below it."""
+    f = np.array([exp(-tau) * tau**k / factorial(k)
+                  for k in range(K)])
+    f /= f.sum()
+    guess = [50.0]                         # level 0: 50 on average
+    for k in range(1, K):
+        w = f[:k] / f[:k].sum()
+        guess.append(p * np.dot(w, guess))  # best response
+    guess = np.array(guess)
+    return guess, np.dot(f, guess)
+
+guess, average = cognitive_hierarchy(1.5)
+print("guesses by level:", np.round(guess[:5], 1))
+print(f"average {average:.1f}, winning number {2 / 3 * average:.1f}")
+
+# Repeated game: everybody guesses 2/3 of the previous average,
+# with a small individual deviation -> race towards zero
+rng = np.random.default_rng(4)
+guesses = np.clip(rng.normal(average, 15, 50), 0, 100)
+for rnd in range(1, 6):
+    target = 2 / 3 * guesses.mean()
+    print(f"round {rnd}: average {guesses.mean():5.1f}, "
+          f"winning number {target:5.1f}")
+    guesses = np.clip(target * rng.lognormal(0, 0.3, 50), 0, 100)
+```
+
+The result of the run: the guesses of the levels are 50, 33.3, 26.7, 23.9 and 22.8, the average is 33.5 and the winning number 22.3. In the repeated game the average falls from 32.1 to 8.4 over five rounds.
+:::
+
+## Mixed strategy and indifference {#sec-kevert}
+
+If the two firms cannot consult each other and neither equilibrium stands out, each is uncertain about the other's choice. This is where the concept of the **mixed strategy** helps: the player chooses among their strategies with certain probabilities. In a mixed equilibrium each player sets their own probabilities so that the **other side is indifferent** between its strategies; otherwise the other side would simply choose the better one.
+
+Let $q$ denote the probability that the competitor chooses the large grant. Our own expected payoff is $4q + 10(1-q)$ with the large grant and $6q + 2(1-q)$ with the small one. The two are equal if
+
+$$
+4q + 10(1-q) = 6q + 2(1-q) \quad\Longrightarrow\quad q^{*} = 0.8.
+$$
+
+Figure [-@fig-vegyes] shows this: if the competitor aims for the large grant with a probability below 80%, the large one is our best response; if the probability is higher, the small one is. In the symmetric mixed equilibrium both organisations apply for the large grant with probability 0.8, and their expected payoff is HUF 5.2 million.
+
+![Our own expected payoff as a function of the probability of the competitor's choice. The two lines intersect at $q^{*}=0.8$.](../abrak/gen/f23-vegyes.svg){#fig-vegyes width=88%}
+
+An instructive consequence of the mixed equilibrium is that the two firms choose the same grant in 68% of cases ($0.8^2 + 0.2^2 = 0.68$), and both do worse than in either of the pure equilibria. A lack of coordination is therefore costly, which explains why in practice the players try to avoid a clash through signals, prior consultation or a division of labour.
+
+::: {.pelda title="What does random choice mean for an organisation?"}
+An organisation rarely tosses a coin. A better interpretation of the mixed strategy is that the competitor **cannot predict** our decision, or that in a population of many similar organisations 80% choose the large grant. The model tells us the proportion at which it no longer pays anybody to change.
+:::
+
+## Allocating resources: the Blotto game {#sec-blotto}
+
+::: {.kartya kartya="K20" title="Where do you put your resources if the other side is choosing too?" demo="h22-strategia#K20"}
+Two firms compete in three market segments, and both have the same number of salespeople to distribute among them. A segment is won by the firm that sends more people there, and the winner is the firm that captures more segments.
+
+**The point:** In a contest of resource allocation there is no best pure allocation; being predictable is a disadvantage, and the weaker side has to concentrate.
+
+**Question:** If you have fewer resources, which front would you deliberately give up?
+:::
+
+The **Colonel Blotto game** was formulated by Émile Borel in 1921 [@borel1921]. Two players distribute finite resources over several fronts (markets, segments, constituencies); a front is won by the player who has put more there, and the game is won by the player who captures more fronts. The game is the strategic version of resource allocation: in the portfolio of Chapter [-@sec-portfolio] the value of the projects was fixed, whereas here it depends on how much the competitor puts in the same place.
+
+![a) In the Blotto game every pure allocation has an answer that beats it (A → B → C → (0, 1, 5) → A), so there is no best pure allocation. b) The guaranteed expected result of the weaker side on three fronts as a function of the resource ratio (win 1, draw 0.5).](../abrak/gen/f23-blotto.svg){#fig-blotto width=96%}
+
+The upper part of Figure [-@fig-blotto] shows the most important property of the game: **winning is not transitive**. With three fronts and 6 units each, the even allocation (2, 2, 2) is beaten by (3, 3, 0), that is beaten by (4, 0, 2), and that by (0, 1, 5), which in turn is beaten by the even allocation. Every predictable allocation has an antidote, so equilibrium can only be reached with a mixed strategy. In one of the equilibria, calculated by linear programming (Appendix [-@sec-matematika]), both sides choose the allocations (4, 2, 0), (0, 4, 2) and (2, 0, 4) with equal probability; the even allocation is not among them. (The equilibrium mixed strategy is not unique, but the value of the game is: in the symmetric case it is 0.)
+
+The lower part of the figure shows an asymmetric version: the stronger side has 10 units, the weaker one 6–10. If the weaker side has at most 6 units, it always loses. With 7 units its guaranteed expected result is 0.117, with 8 it is 0.267, with 9 it is 0.361. At 7 and 8 units its optimal strategy **gives up one front** in every case and concentrates on the remaining two. Brian Roberson derived the equilibrium strategies in general for the continuous version, and showed that the weaker side can stay in contention by giving up some of the fronts at random and concentrating on the rest [@roberson2006]. The game has since been extended to alliances and to many fronts [@kovenock2012].
+
+::: {.demo app="h22-strategia" nezet="K20" magassag="980" title="Try it: strategy workshop"}
+In the grant view, change the two budgets and the cost of a clash, and watch how the indifference point moves. In the Blotto view, first guess which allocation is the strongest, then play against the computer: the app shows which of your allocations can be beaten, and calculates the mixed equilibrium.
+:::
+
+## Order of moves and commitment {#sec-sorrendi}
+
+In many situations the players do not move simultaneously but one after the other, and the later player sees the decision of the earlier one. Such a **sequential game** is described by a game tree and solved by the **backward induction** introduced in Section [-@sec-visszagongyolites]: working backwards from the last decision, at every decision point we select the move that is best for the player deciding there.
+
+![Entry game. The incumbent will accommodate once the entrant is in the market, so the threat of a price war is not credible, and the entrant enters.](../abrak/gen/f23-jatekfa.svg){#fig-jatekfa width=92%}
+
+In Figure [-@fig-jatekfa] a new service provider (the entrant) is considering whether to enter a market where one firm (the incumbent) already operates. The incumbent threatens a price war. Once the entrant is in, however, accommodating is better for the incumbent (5 > 2), so the threat is **not credible**: the entrant foresees this, and enters. The solution obtained by backward induction is the **subgame perfect equilibrium**; with this concept Reinhard Selten screened out the Nash equilibria that rest on empty threats [@selten1975].
+
+The lesson for the decision maker is the role of **commitment** [@schelling1960]. The incumbent could deter the entrant if it made its threat credible, for example by investing in advance in capacity that would make a price war genuinely better for it than accommodating. Paradoxically, narrowing our own options can improve our position, because it changes the expectations of the other side. In the grant competition the early, public declaration of intent plays the same role.
+
+::: {.hiba title="Commitment works only if the other side notices it and believes it"}
+An internal decision that the competitor does not know about does not change the competitor's behaviour. A commitment has to be visible, costly and hard to reverse. An announcement that can be withdrawn cheaply is not a credible signal.
+:::
+
+## Assumptions and limits of the game-theoretic model {#sec-jatek-hatarok}
+
+Game-theoretic models rest on strong assumptions, and these have to be examined in every application [@osborne2004; @page2018]:
+
+- **known players and strategies:** in reality we do not always know who the competitors are and what options they have;
+- **known payoffs:** often we can only estimate the goals and values of the other side; if the payoffs are uncertain, the model needs a sensitivity analysis (Chapter [-@sec-monte-carlo]);
+- **rationality and common knowledge of rationality:** everybody maximises their own payoff and assumes that the others do the same; in reality bounded rationality (Section [-@sec-korlatozott-racionalitas]) and learning are often more important;
+- **a one-off game:** if the same players meet repeatedly, the future relationship changes the incentives; this is the subject of Chapter [-@sec-egyuttmukodes].
+
+The value of the model therefore rarely lies in accurate prediction. It lies much more in forcing us to think through the point of view of the other side: what they want, what they know about us, and how they would respond to our possible moves.
+
+::: {.osszefoglalo}
+- A strategic situation is described by players, strategies and payoffs; in the two-player case, by a payoff table.
+- In a Nash equilibrium every strategy is a best response to those of the others; where there are several equilibria, focal points and communication decide the outcome.
+- In coordination games what matters is being coordinated; culture is a coordination equilibrium that has developed on many questions, and local convergence can lead to lasting global diversity.
+- In the beauty contest game the equilibrium is 0, but people think one or two steps ahead on average; the best decision depends on the actual depth of thinking of the others, and with repetition the guesses slide towards the bottom.
+- In a mixed equilibrium the probabilities make the other side indifferent; a lack of coordination leads to frequent clashes and losses (68% in the example).
+- The Blotto game has no best pure allocation; the optimal course for the weaker side is to give up some fronts and concentrate on the rest.
+- A sequential game is solved by backward induction; an empty threat has no effect, a visible and costly commitment does.
+- The assumptions of the model (known payoffs, rationality, a one-off game) are rarely met exactly; its main benefit is thinking through the point of view of the other side.
+:::
+
+::: {.onell}
+1. Why is there no dominant strategy in the grant competition?
+2. What is the difference between a Nash equilibrium and the outcome that is best for the participants?
+3. The competitor applies for the large grant with a probability of 60%. Which grant is the best response, and what is our expected payoff?
+4. Why is the even, “the same everywhere” allocation a disadvantage in the Blotto game?
+5. What makes a threat credible in a sequential game?
+6. In a beauty contest game the multiplier is $p = 1/2$. What does a level-2 thinker guess, and what is the Nash equilibrium?
+7. Why is it not worth switching alone to a better piece of software that nobody uses yet, in a team where everybody uses the same outdated system?
+
+::: {.megoldas}
+1. Because the best choice depends on the decision of the other side: the best response to the competitor's large grant is the small one, and to the small one the large one.
+2. In a Nash equilibrium no player gains by deviating alone, but the outcome may be worse than another, coordinated outcome. In the grant competition the expected value of the mixed equilibrium (5.2) is worse for both sides than either of the pure equilibria.
+3. $q = 0.6 < 0.8$, therefore the large grant: $4\cdot0.6 + 10\cdot0.4 = 6.4$ million HUF (with the small one it would be $6\cdot0.6 + 2\cdot0.4 = 4.4$).
+4. Because it is predictable: an allocation that concentrates on two fronts and gives up the third always beats it.
+5. That carrying out the threat is also in the interest of the one who made it when the time comes; this can be brought about by a prior commitment that is visible and costly (for example an investment in capacity).
+6. Level 0 guesses 50 on average, level 1 guesses $50/2 = 25$, and level 2 guesses $25/2 = 12.5$. The Nash equilibrium is still 0.
+7. Because this is a coordination game: the value of the system also depends on how many people use the same one. Whoever switches alone has to bear the cost of coordination (file exchange, joint work), so the better equilibrium can only be reached by a joint, coordinated change.
+:::
+:::
+
+::: {.forras}
+- Osborne, M. J. (2004): *An Introduction to Game Theory* – an introductory textbook of game theory [@osborne2004].
+- The end of the format war between Blu-ray and HD DVD [@computerworld2008].
+- Nash, J. F. (1950): Equilibrium points in n-person games [@nash1950].
+- Schelling, T. C. (1960): *The Strategy of Conflict* – focal points and commitment [@schelling1960].
+- Axelrod, R. (1997): The dissemination of culture – local convergence and global diversity [@axelrod1997].
+- Keynes, J. M. (1936); Nagel, R. (1995); Thaler, R. H. (2000); Bosch-Domènech, A. et al. (2002); Camerer, C. F., Ho, T.-H., Chong, J.-K. (2004) – the beauty contest game, the newspaper experiments and the cognitive hierarchy [@keynes1936; @nagel1995; @thaler2000; @bosch2002; @camerer2004].
+- Roberson, B. (2006): The Colonel Blotto game [@roberson2006].
+- Selten, R. (1975) – the subgame perfect equilibrium [@selten1975].
+:::
+
+::: {.labor}
+In Exercise 22 of *Deciding in Practice* you can use the strategy app (H22) to try out the grant competition, the Blotto game and the beauty contest game, and find the indifference point for other budgets as well. The N22 notebook calculates the mixed equilibrium of the Blotto game by linear programming and checks the figures in this chapter.
+:::

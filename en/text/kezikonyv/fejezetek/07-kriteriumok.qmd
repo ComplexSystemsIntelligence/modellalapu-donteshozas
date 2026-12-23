@@ -1,0 +1,342 @@
+# Criteria, measurement scales and exclusion conditions {#sec-kriteriumok}
+
+![](../abrak/gen/terkep-07.svg){width=96%}
+
+::: {.kartya kartya="F07" title="Eight is great" demo="h07-kriteriumok#K02" statusz="valós"}
+For decades the American bank Wells Fargo was the textbook example of cross-selling: it proudly reported how many products (current account, savings account, credit card, online service) each of its customers used on average. The target was eight products per customer, simply because *eight* rhymes with *great* [@senate2016]. Branches were given daily targets, progress was checked several times a day, and bonuses and jobs depended on the numbers.
+
+The metric grew nicely. Then, in September 2016, it came out what lay behind it: according to the bank's own analysis, between 2011 and 2015 its employees had opened some one and a half million deposit accounts and applied for more than half a million credit cards without the customers' knowledge. The regulators imposed fines totalling 185 million dollars, the bank had by then dismissed about 5,300 employees, and the chief executive soon resigned [@cfpb2016; @senate2016] (Figure [-@fig-wellsfargo]).
+
+The goal, a deep and lasting customer relationship, was a good one. The metric, the number of products, was at first a good indicator of it. But when the metric itself became the goal, it came adrift from what it was supposed to measure. The British anthropologist Marilyn Strathern summed up the phenomenon in a single sentence: once a measure is turned into a target, it stops being a good measure [@strathern1997].
+
+**The point:** The definition of a criterion does not merely measure reality, it also shapes it. Before you score anything, be clear about what you really want to achieve, and how the metric could be met while the goal suffers.
+
+**Question:** Which of your metrics could be improved in a way that makes the thing it is meant to measure worse?
+:::
+
+![When a metric becomes a target. A metric indicates the real goal; if quotas and bonuses are built on the metric, behaviour adapts to the metric, and the report parts company with reality.](../abrak/gen/f07-wellsfargo.svg){#fig-wellsfargo width=100%}
+
+Multiple criteria decision analysis (MCDA) is the central part of this book. Over seven chapters we examine how many different and often conflicting criteria can be compared in a transparent and verifiable way. The first step is neither the weighting nor the formula, but clarifying *what we measure* and *what we value*. This chapter discusses the definition of criteria, measurement scales, must constraints and the structure of the performance table. A large share of errors arises right here, and no method, however sophisticated, can correct them afterwards.
+
+::: {.cel}
+By the end of this chapter you will be able to
+
+- turn an objectives tree into a criteria dictionary: definition, direction, unit, range, data source and person responsible;
+- distinguish quantitative, ordinal and categorical scales, and know which operations are permitted on them;
+- tell apart benefit, cost and target-value criteria;
+- apply must constraints before scoring, and document the screening so that it can be traced;
+- recognise redundancy, double counting and preferential dependence;
+- check for dominance, and treat missing data as a separate status;
+- determine the Pareto front of a set of offers, interpret the trade-offs along the front, and recognise when an innovation pushes the front outwards.
+:::
+
+The chapter begins with the path from the objectives tree to the criteria dictionary. It then discusses measurement scales and the direction of criteria, followed by must constraints and acceptability thresholds. The fourth section deals with overlaps and dependencies between criteria, the fifth with the complete performance table, dominance and missing data. The sixth section moves from dominance to the concept of the Pareto front, using an example of price, quality and delivery time, and shows how an innovation shifts the front. The chapter closes with two short positioning frameworks that show the limits of using subjective axes.
+
+## From the objectives tree to the criteria dictionary {#sec-kriteriumszotar}
+
+![The “identity card” of a criterion. The criteria dictionary records six elements for every criterion; shown here is the cost criterion of CASE02.](../abrak/gen/f07-szotar.svg){#fig-szotar width=96%}
+
+In Section [-@sec-celfa] we broke the objectives tree of CASE02 down into three sub-objectives and six measurable criteria. A criterion is usable if everyone understands the same thing by it and it can be measured unambiguously on the candidates. This is ensured by the **criteria dictionary**, which records six elements for each criterion (Figure [-@fig-szotar]):
+
+- **definition:** what exactly we measure (for example “five-year total cost of ownership at constant prices: purchase, energy, maintenance and insurance, less the residual value”);
+- **direction:** whether a larger or a smaller value is better, or a target value;
+- **unit:** million HUF, g CO₂e/km, km, days/year, number, points;
+- **range and anchors:** between what values the candidates fall, and against what fixed reference points we measure;
+- **data source:** where the value comes from (offer, measurement, estimate, expert judgement);
+- **person responsible:** who collects the data and who checks them.
+
+::: {.eset eset="2" title="CASE02 – The criteria dictionary"}
+| Criterion | Symbol | Direction | Unit | Lower / upper anchor | Data source |
+|:--|:--|:--|:--|:--|:--|
+| Five-year total cost of ownership | C1 | smaller is better | million HUF, constant prices | 8 / 18 | offers and own calculation |
+| Estimated life-cycle emissions | C2 | smaller is better | g CO₂e/km | 0 / 200 | estimate with a uniform system boundary |
+| Range | C3 | larger is better | km | 200 / 600 | manufacturer's data, corrected for winter |
+| Annual downtime | C4 | smaller is better | days/year | 0 / 20 | service statistics, estimate |
+| Accessible service points | C5 | larger is better | number in the region | 0 / 10 | partner lists |
+| Comfort score | C6 | larger is better | 0–100 points | 0 / 100 | anchored rating |
+
+Must constraint: range of at least 250 km. Anchors of the comfort scale: 0 = unacceptable for the job; 50 = meets the basic requirement; 100 = the highest level desired for the job in question. The data are synthetic.
+:::
+
+The anchors are the least conspicuous elements, but among the most important ones. The anchors of C1 (HUF 8 and 18 million) are not the minimum and maximum of the candidates but a range fixed in advance: the set of values that the decision maker considers realistic for a decision of this kind. In Chapter [-@sec-ertekfuggvenyek] we shall see that the meaning of the weights depends on these anchors: if we narrow the range, the same weight comes to mean something else.
+
+::: {.kartya kartya="K02" title="Would you choose the cheapest offer?" demo="h07-kriteriumok#K02"}
+You are choosing among five mobility solutions for the next five years. At the meeting, the cheapest offer gets most of the attention. Only at the end does it turn out that the range of this vehicle is not enough even for the regular weekly job.
+
+**The point:** The first thing to clarify is which options meet the indispensable conditions.
+
+**Question:** Which requirement would you check before you start scoring the offers?
+:::
+
+## Measurement scales and the direction of criteria {#sec-skalak}
+
+![The four measurement scales and the operations permitted on them. A weighted sum needs values measured at least on an interval scale and transformed to a common scale.](../abrak/gen/f07-skalak.svg){#fig-skalak width=100%}
+
+Measurement is more than assigning numbers: the operations we can perform on the numbers depend on the type of scale (Figure [-@fig-skalak]). On a **nominal** (categorical) scale only equality is meaningful: “hybrid” and “electric” are neither smaller nor larger than each other. On an **ordinal** scale the order is meaningful but the size of the differences is not: if we measure comfort with the grades “poor, adequate, excellent”, we do not know whether the difference between adequate and excellent is the same as that between poor and adequate. On an **interval scale** differences can be compared, but zero is arbitrary. On a **ratio scale** there is a true zero, and ratios are meaningful too: 400 km is twice as much as 200 km.
+
+The practical consequence is that ordinal values (grades from 1 to 5) must not be averaged or added up with weights without thinking, because the result depends on which numbers we assigned to the grades. If we have to score all the same, we **anchor** the grades: we attach an observable description to each of them (“3 = in the driver's seat, 4 hours of driving a day causes no complaints even among half of the test drivers”), and confirm with the decision maker that the differences between the grades are roughly equal. This turns the ordinal scale into an interval scale, but doing so is a *value judgement* that has to be documented.
+
+A criterion can have one of three **directions**. For a **benefit criterion** a larger value is better (range, service points), for a **cost criterion** a smaller one (cost, emissions, downtime). For a **target-value criterion** an intermediate value is the best, and value falls off in both directions: the screen size of the laptops in CASE01 is like this, because a 14-inch screen strikes the best balance between portability and comfort, a 13-inch one is already small, and a 16-inch one is heavy. A target-value criterion is given a non-monotonic value function (Chapter [-@sec-ertekfuggvenyek]).
+
+::: {.demo app="h07-kriteriumok" nezet="K02" magassag="1080" title="Try it: criteria editor and screening"}
+First guess how many candidates remain with a minimum range of 300 km. Then change the direction and scale of the criteria and the value of the must constraint. The app shows the screened performance table and the data quality list, and in the dominance view the dominated candidates.
+:::
+
+## Must constraints and acceptability thresholds {#sec-kotelezo-korlat}
+
+![The place of screening in the evaluation process. A must constraint filters before scoring; an excluded candidate gets no position in the ranking, and the reason for exclusion is entered in the log of the option set.](../abrak/gen/f07-szuro.svg){#fig-szuro width=96%}
+
+::: {.fogalom title="Must constraint and compensation"}
+A **must constraint** is a condition that every acceptable alternative has to satisfy. **Compensation** means that a poor result on one criterion can be offset by a good result on another. The weighted sum is *fully compensatory*: a large enough advantage on any criterion offsets any disadvantage on any other. A must constraint, by contrast, is *non-compensatory*.
+:::
+
+In CASE02 candidate E is the cheapest (HUF 9 million) and the cleanest (10 g/km), and its downtime is small too. Its range, however, is only 180 km, while the long weekly trip is 240 km. If we treat range as just another criterion to be scored, E may come out on top of the ranking thanks to its excellent cost and emissions, although it cannot do the job. The minimum range is therefore a **must constraint**: screening excludes E before scoring (Figure [-@fig-szuro]).
+
+Constraints must be chosen with care, because every constraint is a strong value judgement: it claims that below the limit no other advantage counts. A good constraint has three properties. It is **justified:** there is a real requirement behind the limit (the 240 km weekly trip), not just habit. It is **measurable:** it can be decided unambiguously who meets it. And it is **minimal:** we introduce only as many constraints as are truly indispensable; every other consideration appears as a criterion, in a compensatory way. In Section [-@sec-rejtett-korlatok] we saw that an unnecessary constraint can exclude good options just as a missing constraint can let bad ones in.
+
+::: {.pelda title="The screening log in CASE02"}
+| Candidate | Range | Screening | Note |
+|:--|--:|:--|:--|
+| A | 600 km | passes | |
+| B | 550 km | passes | |
+| C | 400 km | passes | |
+| D | 450 km | passes | |
+| E | 180 km | **fails** | the 240 km weekly trip cannot be made; to be re-examined if the schedule can be reorganised |
+| current state | 520 km | **fails** | would exceed the contractual mileage limit over five years |
+
+The log also records *what change* would require an excluded candidate to be re-examined.
+:::
+
+## Redundancy, double counting and preferential dependence {#sec-redundancia-kettos}
+
+![Recognising double counting. The financial effect of energy consumption is already included in cost; as a separate criterion it would enter the score twice. The environmental effect is a different value, so it can be a criterion in its own right.](../abrak/gen/f07-kettos.svg){#fig-kettos width=100%}
+
+A list of criteria is good if every important consideration is on it and none appears twice. **Double counting** occurs when the same consequence shows up in two criteria (Figure [-@fig-kettos]). In CASE02 energy consumption is already included in cost C1 (the price of energy is part of the total cost of ownership). If we added consumption as a separate criterion, its financial effect would enter the score twice, and consumption would get a disproportionately large weight. Emissions C2, on the other hand, are not double counting, because they represent a different value: the environmental effect, not the cost. If we later built a carbon price into the cost, the two criteria would partly overlap, and that would have to be discussed.
+
+**Redundancy** is a broader concept: two criteria move closely together across the candidates because they are two manifestations of the same underlying property (such as engine power and acceleration). Redundancy is not always an error, but it increases the effective weight of the underlying property. The practical test: if we merged the two criteria, would the thing we want to measure change?
+
+**Preferential dependence** is a subtler problem. Additive evaluation (Chapter [-@sec-ertekfuggvenyek]) assumes that the evaluation of one criterion does not depend on the levels of the others. This is not always true: a longer range may be worth less if there are plenty of service points and charging stations, because a shorter range is then less of a nuisance. If we detect such a dependence, we have three options: redefine the criteria (for example “feasibility of the weekly route” as a single criterion), choose a model that also allows interaction, or handle the dependence with sensitivity analysis. The precise conditions of preferential independence were worked out in the classic work of multi-attribute utility theory [@keeney1976].
+
+## The performance table, dominance and missing data {#sec-ertekelesi-tablazat}
+
+After screening, the **performance table** (also called a consequence table) shows the raw performance of the candidates on each criterion, with units. The table for CASE02:
+
+| Candidate | C1 [million HUF] | C2 [g/km] | C3 [km] | C4 [days/year] | C5 [number] | C6 [points] |
+|:--|--:|--:|--:|--:|--:|--:|
+| A hybrid, purchase | 10 | 150 | 600 | 6 | 8 | 65 |
+| B plug-in hybrid, lease | 12 | 90 | 550 | 5 | 8 | 75 |
+| C electric, lease with green electricity | 14 | 30 | 400 | 4 | 7 | 85 |
+| D electric, purchase | 11 | 70 | 450 | 3 | 9 | 80 |
+
+: The performance table of CASE02 after screening (synthetic data) {#tbl-case02-nyers}
+
+Every candidate in the table has a weakness: A is the cheapest and has the longest range, but it emits the most; C is the cleanest and most comfortable, but the most expensive; D has the least downtime and the most service points, but its range is middling. This is the typical multi-criteria situation: no candidate is best at everything.
+
+::: {.fogalom title="Dominance"}
+Alternative $a$ **dominates** alternative $b$ if it is at least as good on every criterion and strictly better on at least one. Under any non-negative weighting, a dominated alternative can at best tie for first place, so it can be excluded before ranking.
+:::
+
+Among the four candidates of CASE02 **there is no dominance**: whichever two we look at, each is better than the other on at least one criterion. This matters because it means that the final order is decided by the preferences, that is, by the weights and the value functions. Figure [-@fig-dominancia] also warns of a trap: if we look at only two criteria (cost and downtime), D dominates both B and C. When all six criteria are considered, however, this dominance disappears, because B and C are better than D on emissions and comfort. Dominance must therefore always be examined on the full set of criteria.
+
+![Dominance on two criteria. Candidate X, which falls in the area dominated by D, can be excluded; in these two dimensions B and C also fall in the dominated area, but when all six criteria are considered they are not dominated. The axes are reversed so that better is to the right and upwards.](../abrak/gen/f07-dominancia.svg){#fig-dominancia width=72%}
+
+**Missing data** need special treatment. The most common mistake is that the spreadsheet takes an empty cell as zero: a missing downtime figure would then receive the best value (0 days), a missing range the worst (0 km). Missing data are therefore *a separate status*. We can choose among three sound procedures: obtain the data before calculating; stop the calculation affected and indicate that the result cannot be interpreted; or prepare a documented imputation scenario (for example with the most favourable and the least favourable realistic value) and see whether the ranking changes.
+
+::: {.kitekintes title="Transfer example: subjective rating in the choice of a laptop (CASE01)"}
+The office manager of the consulting team rates the keyboards of the laptops on a scale of 1 to 5. Before putting the ratings into a weighted sum, the manager attaches a description to each grade: 1 = unsuitable for typing for more than an hour; 3 = comfortable throughout a lecture with note-taking; 5 = comfortable even for a full day of writing. The next question is whether the difference between 3 and 4 is worth as much as that between 1 and 2. As it is not, the manager assigns an uneven value scale to the grades 1–5 (0, 40, 70, 90, 100), and enters this choice in the decision journal as well.
+:::
+
+## Pareto efficiency: price, quality and time {#sec-pareto-hatekonysag}
+
+::: {.kartya kartya="K24" title="Fast, good or cheap?" demo="h07-kriteriumok#K24"}
+Nóra opened a small bakery in the spring and would like a website. Eleven offers arrive: one is cheap but takes two months; another is fast and beautiful but costs half a month's revenue. A friend laughs and quotes the old saying: “fast, good, cheap: pick two”.
+
+**The point:** If one offer is at least as good as another in every respect and better in something, we can let the weaker one go without regret. What remains, the Pareto front, is the real choice; along the front there are only trade-offs.
+
+**Question:** Which of the eleven offers would you exclude at once, and between which ones do you really have to weigh things up?
+:::
+
+![The website offers in the plane of price and quality. The thick blue line is the Pareto front; below it and to its right lies the dominated area, where for every offer there is one that is both cheaper *and* better. Offers L and M, produced with a new way of working, push the front outwards (turquoise dashed line) and make four earlier front points (A, B, H, K) dominated.](../abrak/gen/f07-pareto.svg){#fig-pareto width=100%}
+
+One of the oldest lessons of project management is that cost, time and quality conflict with each other: this is the “iron triangle” [@atkinson1999]. The concept of dominance from the previous section makes this lesson precise. Consider a set of alternatives $A$ and $k$ criteria, summarised by the vector $f(a) = (f_1(a), \dots, f_k(a))$; for simplicity we want to maximise each of them (a cost criterion is taken with the opposite sign).
+
+::: {.fogalom title="Pareto efficiency and the Pareto front"}
+Alternative $a$ **dominates** $b$ ($a \succ b$) if $f_i(a) \ge f_i(b)$ for every $i$ and $f_j(a) > f_j(b)$ for at least one $j$. Alternative $a \in A$ is **Pareto efficient** (non-dominated) if there is no $b \in A$ that dominates it. The set of Pareto-efficient alternatives is
+$$
+P = \{\, a \in A : \nexists\, b \in A,\; b \succ a \,\},
+$$
+and their image in the space of the criteria, $f(P)$, is the **Pareto front**. The **ideal point** consists of the best attainable value on each criterion; it usually cannot be realised, because the criteria conflict.
+:::
+
+The concept bears the name of the Italian economist Vilfredo Pareto, who studied a state of economic welfare in which nobody's position can be improved without making somebody else's worse [@pareto1906]. Multi-objective optimisation applies the same idea to criteria: along the front, one criterion can be improved only at the expense of another [@ehrgott2005].
+
+::: {.pelda title="Eleven offers for a website"}
+Nóra's eleven offers on three criteria:
+
+| Offer | A | B | C | D | E | F | G | H | I | J | K |
+|:--|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|
+| price (thousand HUF) ↓ | 450 | 600 | 380 | 520 | 700 | 400 | 650 | 480 | 550 | 820 | 590 |
+| quality (points) ↑ | 70 | 85 | 55 | 68 | 92 | 52 | 80 | 78 | 75 | 95 | 74 |
+| delivery time (working days) ↓ | 30 | 25 | 40 | 35 | 20 | 45 | 30 | 28 | 40 | 15 | 18 |
+
+: Website offers by price, quality and delivery time (illustrative data) {#tbl-pareto-ajanlatok}
+
+Pairwise comparison finds four dominated offers. D is dominated by both A and H (each of them is cheaper, better and faster), F by C, G by B, and I by H. The remaining seven offers (A, B, C, E, H, J and K) form the three-dimensional Pareto front: improving on any of them in one respect means losing out in another.
+:::
+
+Figure [-@fig-pareto] shows the offers in the plane of price and quality. Two lessons can be read from it. The first is the **trade-off**: as we move along the front, a quality point costs more and more. Stepping from C to A we gain 15 points for HUF 70,000 (about HUF 4,700 per point), from B to E 7 points for HUF 100,000 (about HUF 14,000), and from E to J only 3 points for HUF 120,000 (HUF 40,000 per point). The front thus shows *diminishing returns*, and at this stage the decision is about how much one more quality point is worth to us; the value functions and weights of Chapter [-@sec-ertekfuggvenyek] make this question measurable. The second lesson comes from offer K: in the price–quality plane it is dominated by H, yet it lies on the three-dimensional front, because it is the second fastest offer. This is the same warning as with Figure [-@fig-dominancia]: leaving out a criterion leads to false exclusion.
+
+**Innovation shifts the front.** Choosing along the front always involves giving something up: we pay for better quality with time or money. Real progress is when the front itself moves towards the ideal point. Suppose two agencies make offers using a new way of working, based on templates and automated testing: L for HUF 420,000, with a quality of 80 points, in 20 days; M for HUF 520,000, with 90 points, in 15 days. The new front will be C, L, M, E and J: L dominates A and H, and M dominates B and K. Four offers that used to be efficient lose their point in a single step, although none of them has got worse; a better option has simply appeared. The same picture holds in business competition: improving operational effectiveness pushes the **productivity frontier** outwards, whereas strategy is about where a company positions itself on that frontier [@porter1996]. The most successful new offerings often break precisely the accustomed trade-off. In the 1980s Cirque du Soleil gave up the two most expensive elements of the traditional circus, animal acts and star performers, and offered in return a theatrical experience of story, music and spectacle. It became cheaper and more valuable than its competitors at the same time, so it did not choose a point on the front but pushed the front outwards [@kim2005]. The methods for generating alternatives in Chapter [-@sec-alternativak] therefore do not search only along the front; they can also aim at shifting it. The Solow model in Chapter [-@sec-idobeli-kovetkezmenyek] shows the same thing for the economy as a whole.
+
+::: {.hiba title="A dominated alternative can influence the choice too"}
+In principle we can drop a dominated offer without a second thought, yet behavioural experiments show that its presence shifts the choice. If an offer is accompanied by a “decoy” that is slightly worse and clearly dominated by it, more people choose the dominating offer than without the decoy; this is the *decoy effect* [@huber1982]. It is therefore worth carrying out Pareto screening at the start of the decision, in writing, and logging the excluded offers with reasons: once the decoy has disappeared from the table, it no longer frames the comparison (cf. Section [-@sec-keretezes]).
+:::
+
+::: {.demo app="h07-kriteriumok" nezet="K24" magassag="1150" title="Try it: the Pareto front and how it shifts"}
+First guess how many offers remain on the three-dimensional front. Then switch axes (price–quality, price–delivery time, quality–delivery time) and watch which points land on the front in the projection. Finally, turn on the innovation: the app shows which earlier front points become dominated.
+:::
+
+::: {.pydemo title="Pareto screening and shifting the front"}
+The code checks dominance directly from the definition: it compares every offer with every other. The vector `direction` indicates on which criteria a smaller value is better; there the code calculates with the opposite sign, so that it can maximise everything.
+
+```python
+import numpy as np
+import matplotlib.pyplot as plt
+
+names = list("ABCDEFGHIJK")
+# price (thousand HUF), quality (points), delivery time (working days)
+X = np.array([[450, 70, 30], [600, 85, 25], [380, 55, 40],
+              [520, 68, 35], [700, 92, 20], [400, 52, 45],
+              [650, 80, 30], [480, 78, 28], [550, 75, 40],
+              [820, 95, 15], [590, 74, 18]], dtype=float)
+direction = np.array([-1, 1, -1])   # -1: smaller is better
+
+def dominates(a, b, sgn):
+    """True if a is at least as good as b in every respect
+    and strictly better in at least one."""
+    a, b = a * sgn, b * sgn        # so we maximise everything
+    return np.all(a >= b) and np.any(a > b)
+
+def pareto(X, sgn):
+    return [i for i in range(len(X))
+            if not any(dominates(X[j], X[i], sgn)
+                       for j in range(len(X)) if j != i)]
+
+front = pareto(X, direction)
+print("Pareto front:", " ".join(names[i] for i in front))
+for i in range(len(X)):
+    by = [names[j] for j in range(len(X))
+          if dominates(X[j], X[i], direction)]
+    if by:
+        print(f"  {names[i]} is dominated by: {by}")
+
+# Innovation: two new offers using a new way of working
+X2 = np.vstack([X, [[420, 80, 20], [520, 90, 15]]])
+names2 = names + ["L", "M"]
+front2 = pareto(X2, direction)
+print("New front:", " ".join(names2[i] for i in front2))
+
+# Front in the price–quality plane before and after the innovation
+fig, ax = plt.subplots(figsize=(6, 4))
+ax.scatter(X2[:, 0], X2[:, 1], color="lightgray")
+for Y, nm, colour in [(X, names, "C0"), (X2, names2, "C1")]:
+    f2 = sorted(pareto(Y[:, :2], direction[:2]), key=lambda i: Y[i, 0])
+    ax.step(Y[f2, 0], Y[f2, 1], where="post", color=colour)
+    for i in f2:
+        ax.annotate(nm[i], Y[i, :2], xytext=(4, 4),
+                    textcoords="offset points")
+ax.set_xlabel("price (thousand HUF)"); ax.set_ylabel("quality (points)")
+plt.show()
+```
+
+The output: the front is A, B, C, E, H, J and K; D is dominated by A and H, F by C, G by B, and I by H. After the innovation the front is C, E, J, L and M.
+:::
+
+## Subjective axes and preference spaces {#sec-szubjektiv-tengelyek}
+
+Some criteria cannot be measured with an instrument: “familiarity”, “customer satisfaction” or “convenience” are the result of a judgement. The next two frameworks show how hard it is to put such criteria on a scale, and how much the result depends on the definition of the axis. Both are *illustrative positioning*, not measuring instruments.
+
+### What does “well known” mean? {#sec-zenei-matrix}
+
+::: {.kartya kartya="D16" title="What does it mean to be well known?" demo="h07-kriteriumok#D16"}
+A product team places six of its products on two axes: how well customers know them, and how satisfied they are with them. The marketing person's map turns out quite different from the salesperson's, and soon the argument is about what “well known” means in the first place: that customers mention the product unprompted, or that it appears a lot in our campaigns.
+
+**The point:** On subjective axes, placement also depends on how the axis is interpreted; the disagreement is often about the definition, not about the products.
+
+**Question:** How would you define one of the axes so that everyone understands the same thing by it?
+:::
+
+The difference between the two maps is not about the products but about the axis. One person is thinking of customers' unprompted mentions, the other of how visible the products are in advertising, and the two can give quite different orders. The same problem appears in multi-criteria evaluation when “comfort” or “user experience” is scored without anchoring. The solution is the same: every grade of the axis needs an observable description, and the method of measurement has to be written into the criteria dictionary.
+
+::: {.demo app="h07-kriteriumok" nezet="D16" magassag="780" title="Try it: subjective axes"}
+Place six products on two subjective axes, then change the definition of the “well known” axis. Watch how much the arrangement changes, and which groupings survive.
+:::
+
+### Preference space: two vendors on the beach {#sec-politikai-iranytu}
+
+::: {.kartya kartya="D22" title="Are they closer, or did we just ask differently?" demo="h07-kriteriumok#D22"}
+A customer survey places customer groups along two dimensions, price sensitivity and demand for convenience. Two groups end up surprisingly far apart, although they answered most questions alike. It turns out that one group took the “flexibility” question to be about delivery times, the other about paying in instalments.
+
+**The point:** Distance in a preference space also depends on the choice of dimensions and questions.
+
+**Question:** Rewording which question would change the distance between the two groups the most?
+:::
+
+![Hotelling's beach. For the customers it would be best if the two vendors stood at the quarter points of the beach; in competition, however, both drift towards the middle until they end up side by side.](../abrak/gen/f07-hotelling.svg){#fig-hotelling width=100%}
+
+In 1929 the American economist Harold Hotelling used a simple image to explain why competing products resemble each other so much [@hotelling1929]. Imagine a long beach with bathers spread evenly along it, and two ice-cream vendors who sell the same ice cream at the same price. Everyone goes to the nearer vendor. For the customers it would be best if one vendor stood a quarter of the way along the beach and the other three quarters of the way: then nobody would have to walk more than a quarter of the beach (Figure [-@fig-hotelling]). For the vendors, however, it pays to drift a little towards the middle, because that way they win over some of the other's customers. In the end both stand side by side in the middle of the beach, and those lying at the two ends have to walk half its length.
+
+The beach is a one-dimensional **preference space**: customers and products are located along an axis, and everyone chooses the one nearest to them. The idea was later applied to political competition too, to explain why party programmes converge [@downs1957], but it is just as useful in business practice: segmentation, product positioning and pricing all think in such a space. The methodological lesson is twofold. Distance depends on the selection and interpretation of the questions, and two dimensions often hide differences that would show up in a third. In Chapter [-@sec-topsis] the TOPSIS method likewise builds on distance from an ideal point, and there too we shall see that distance depends on the scales and weights chosen.
+
+::: {.demo app="h07-kriteriumok" nezet="D22" magassag="780" title="Try it: distance in a preference space"}
+Place two customer groups in a two-dimensional space, then modify the interpretation of the “flexibility” question. The app calculates the distance and shows which dimension is responsible for the change.
+:::
+
+::: {.hiba title="Adding up different units directly"}
+You often see a table in which millions of forints, kilometres and grades from 1 to 5 are added up directly. The result is meaningless, because it depends on the units we measured in: if cost is written in thousands of forints, it dwarfs every other criterion. Before adding up, every criterion has to be transformed to a common, interpreted scale, and this transformation is itself a value judgement. That is what the next chapter is about.
+:::
+
+::: {.osszefoglalo}
+- A criterion not only measures behaviour but also shapes it: when a metric becomes a target, it can come adrift from what it was supposed to measure.
+- For every criterion, the criteria dictionary records the definition, the direction, the unit, the range and anchors, the data source and the person responsible.
+- The type of measurement scale determines which operations are permitted; ordinal values may be added up only after anchoring and a documented value judgement.
+- A criterion can be a benefit, a cost or a target-value criterion; a target-value criterion is given a non-monotonic value function.
+- A must constraint is non-compensatory, so it filters before scoring; the constraint has to be justified, measurable and minimal, and the screening has to be logged.
+- Double counting takes the same consequence into account twice; redundancy and preferential dependence threaten the conditions of the additive model.
+- Dominance has to be examined on the full set of criteria; there is no dominance among the four candidates of CASE02, so the final order is decided by the preferences.
+- Missing data are a separate status, not zero.
+- The non-dominated alternatives form the Pareto front; along the front there are only trade-offs, and real progress is a shift of the front, which a new solution (an innovation) can bring about.
+:::
+
+::: {.onell}
+1. What is the difference between a must constraint and a criterion? Why is it not enough to treat range as a criterion with a large weight?
+2. On what scales do we measure the six criteria of CASE02? Which of them needed anchoring, and why?
+3. A new candidate, F: cost 11, emissions 80, range 440, downtime 4, service points 8, comfort 75. Is it dominated by any of the CASE02 candidates?
+4. An analyst would include both “consumption” and “five-year cost” as criteria. When is this double counting, and when is it not?
+5. A spreadsheet takes a missing downtime figure as zero. In which direction does this distort the result, and what should be done instead?
+6. Nóra receives a twelfth offer: HUF 500,000, 72 points, 26 working days. Does it get onto the Pareto front (alongside the eleven offers before the innovation), and if so, which offer does it make dominated?
+
+::: {.megoldas}
+1. A must constraint is a condition that every acceptable candidate has to meet; nothing compensates for violating it. A criterion is compensatory: a poor result can be offset by an advantage elsewhere. A criterion can be compensated for however large its weight, so a candidate that is cheap and clean enough could win even though it cannot do the job.
+2. C1–C5 on ratio scales (with a true zero), C6 on an anchored 0–100 scale that can be treated as an interval scale. Comfort needed anchoring because it is originally a subjective rating in grades.
+3. D dominates F: D's cost is 11 (equal), its emissions 70 (better), its range 450 (better), its downtime 3 (better), its service points 9 (better), its comfort 80 (better). F can therefore be excluded.
+4. It is double counting if we include consumption because of its financial effect, since the price of energy is already part of the total cost of ownership. It is not if consumption represents a different value that does not appear in the cost, such as uncertainty of energy supply; that, however, has to be justified separately.
+5. Downtime is a cost criterion, so zero is the best value: the missing data give the candidate an unjustified advantage. Instead, the data should be obtained, or the calculation stopped, or the sensitivity of the ranking examined with a documented imputation scenario.
+6. It does, because none of the offers dominates it: H is cheaper and better but slower (28 > 26 days); A is cheaper but worse and slower; the offers that are faster (B, E, J, K) are all more expensive. The new offer dominates D (520, 68, 35), which, however, was already dominated before, so it does not push any front point out.
+:::
+:::
+
+::: {.forras}
+- Belton, V., Stewart, T. J. (2002): *Multiple Criteria Decision Analysis*, Chapters 3–4 – problem structuring and criteria [@belton2002].
+- Keeney, R. L., Raiffa, H. (1976): *Decisions with Multiple Objectives* – preferential independence [@keeney1976].
+- Dodgson, J. S. et al. (2009): *Multi-Criteria Analysis: A Manual* – the performance table and the practical handling of criteria [@dodgson2009].
+- HM Treasury and DESNZ (2024) – the official British guidance on multi-criteria analysis [@hmt2024mcda].
+- Ehrgott, M. (2005): *Multicriteria Optimization* – the mathematical treatment of Pareto efficiency and the front [@ehrgott2005].
+- U.S. Senate (2016) and CFPB (2016) – documents of the Wells Fargo case [@senate2016; @cfpb2016].
+- Hotelling, H. (1929): Stability in Competition – the beach and spatial competition [@hotelling1929].
+- Porter, M. E. (1996): What is strategy? – the productivity frontier and strategic position [@porter1996].
+:::
+
+::: {.labor}
+In Exercise 7 of *Deciding in Practice* you can use the criteria editor (H07) to prepare the criteria dictionary of CASE02 or of a decision of your own, apply the must constraints and examine dominance; in the K24 view you can also try out the Pareto front and how it shifts. Workbook E07 contains the criteria dictionary, the data quality table and the screening log; empty cells do not turn into zeros but are flagged separately. Notebook N07 runs the Python demo of this chapter.
+:::

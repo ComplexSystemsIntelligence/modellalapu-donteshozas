@@ -1,0 +1,176 @@
+# A short guide to Python {#sec-python}
+
+The Python demos in this book are short, self-contained programs: in a few lines they compute the result of a model and, where it helps, draw a figure. This appendix is not a programming textbook. It covers as much of the Python language and the packages used as you need to read, run and boldly modify the demos. We look first at how to run them, then at the basic elements of the language, and finally at the four scientific packages (NumPy, pandas, Matplotlib, SciPy); the appendix closes with a procedure for modifying demos, the most common errors and a few sample prompts. If you would like to go deeper into the language, you can continue with the official Python tutorial [@python_tutorial] and Jake VanderPlas's freely available data science handbook [@vanderplas2016].
+
+## Running the demos {#sec-py-futtatas}
+
+There are two ways to run the demos. The **simplest** is Google Colab: the chapter notebooks of the practice volume *Deciding in Practice* contain all the Python demos of the corresponding handbook chapter unchanged, so you can click the Colab link on the exercise page and run them from the browser without installing anything (Runtime → Run all). A demo from the handbook also runs straight away if you copy it into a new code cell. **On your own computer** you need Python 3.10 or later, and a single command installs the four packages:
+
+```bash
+pip install numpy scipy pandas matplotlib
+```
+
+After that, save the demo in a `.py` file and run it with the command `python demo.py`, or run it in a cell of a Jupyter notebook. The `requirements.txt` file of the repository contains the full list of packages needed to regenerate the notebooks.
+
+## Values, variables and data structures {#sec-py-alapok}
+
+In Python we give a value a name with the equals sign; the name can then be used anywhere in the code. Text after a `#` is a comment, which the computer ignores.
+
+```python
+price = 450_000         # whole number (int); the _ only groups digits
+weight = 0.35           # decimal number (float): always a POINT!
+name = "Bori"           # text (str)
+candidates = ["A", "B", "C"]        # list
+cost = {"A": 12.0, "B": 9.5}        # dictionary: key -> value
+print(candidates[0], candidates[-1], len(candidates))   # A C 3
+print(f"{name}: weight {weight:.0%}, price of A: HUF {cost['A']:.1f} M")
+```
+
+List items are numbered from 0: `candidates[0]` is the first item and `candidates[-1]` the last. A dictionary returns a value by its key. In a **formatted string** of the form `f"..."`, the value of the expression between the curly brackets is inserted into the text; the format follows the colon: `.1f` means one decimal place, `.0%` a percentage with no decimals, and `,` a thousands separator. The output here is `Bori: weight 35%, price of A: HUF 12.0 M`. The decimal sign is a point in the code and in the output, just as in the text of the book.
+
+## Branching, loops and functions {#sec-py-vezerles}
+
+Python uses **indentation** to mark which lines belong to a function, a loop or a branch; a colon at the end of a line opens such a block. The expected cost of the shipping decision (Section [-@sec-dontesi-kuszob]), written as a function:
+
+```python
+def expected_cost(p, road=200, replacement=400):
+    """Expected cost of road transport (thousand HUF) if p is the probability of delay."""
+    return (1 - p) * road + p * (road + replacement)
+
+for p in [0.2, 0.4, 0.6]:           # probability of delay
+    EV = expected_cost(p)
+    if EV < 400:                     # the certain price of air freight
+        print(p, "road transport:", round(EV))
+    else:
+        print(p, "air freight:", round(EV))
+```
+
+The output is three lines: `0.2 road transport: 280`, `0.4 road transport: 360`, `0.6 air freight: 440`. The sign for multiplication is `*` and for exponentiation `**` (`^` means something else!); `def` introduces a new function, `return` gives back the result, and the parameters of a function can have default values (`road=200`). The same in one line, with a **list comprehension**: `[round(expected_cost(p)) for p in (0.2, 0.4, 0.6)]`, which gives the list `[280, 360, 440]`.
+
+## NumPy: calculating with arrays {#sec-py-numpy}
+
+NumPy is the package for vectors and matrices. Operations apply to the whole array at once, so most formulas can be written without a loop, close to their mathematical form. A weighted sum (Chapter [-@sec-ertekfuggvenyek]):
+
+```python
+import numpy as np
+
+w = np.array([0.35, 0.40, 0.25])        # weights
+V = np.array([[80, 60, 70],             # rows: alternatives
+              [65, 90, 50]])            # columns: criteria
+score = V @ w                           # matrix-vector product
+print(score, score.argmax())            # [69.5  71.25] 1
+print(V.mean(axis=0), V.max(axis=1))   # column means, row maxima
+```
+
+The `@` sign is matrix multiplication, `*` is element-by-element multiplication. With `axis=0` we calculate by column, with `axis=1` by row. Indexing starts from 0 here too: `V[1, 0]` is the first criterion of the second alternative (65), and `V[:, 2]` is the whole third column. Other functions used often in the book are `np.linspace` (evenly spaced grid), `np.cumsum` (cumulative sum), `np.where` (conditional choice), `np.roll` (shifting, in the Game of Life) and `np.linalg.eigvals` (eigenvalues, in AHP and in stability analysis).
+
+## Random numbers and simulation {#sec-py-veletlen}
+
+Simulations (Chapter [-@sec-monte-carlo]) use a random number generator. A **fixed seed** makes the run repeatable: the same seed always gives the same sequence, so the numbers in the book can be reproduced.
+
+```python
+rng = np.random.default_rng(42)          # fixed seed
+k = rng.normal(10, 1.5, size=100_000)    # 100,000 costs
+print(round(k.mean(), 2), round(np.quantile(k, 0.95), 2))
+print((k > 13).mean())                   # probability of overrun
+```
+
+The output is `9.99 12.47`, then `0.02326`. The expression `k > 13` gives a logical array (true or false for each element); its mean is the proportion of true values, that is, the estimated probability of an overrun (the theoretical value is 2.28%). If you change the seed, the third or fourth decimal place fluctuates: this is the simulation error made visible. Other common distributions: `rng.integers`, `rng.exponential`, `rng.lognormal`, `rng.permutation`.
+
+## Tables: pandas {#sec-py-pandas}
+
+The pandas package handles labelled tables (*DataFrames*): rows and columns can be accessed by name, which is convenient for evaluation tables (Section [-@sec-ertekelesi-tablazat]).
+
+```python
+import pandas as pd
+
+df = pd.DataFrame({"price": [12.0, 9.5, 11.0],
+                   "range": [420, 300, 380]},
+                  index=["A", "B", "C"])
+lo, hi = df["price"].min(), df["price"].max()
+df["price_score"] = 100 * (hi - df["price"]) / (hi - lo)
+print(df.sort_values("price_score", ascending=False))
+print(df["range"].rank(ascending=False))     # ranks
+```
+
+The new column is created by a formula written for a whole column: here it is the linear value function of price, where less is better (B 100, C 40, A 0 points). The `rank` method gives the ranks, using average ranks for ties, as rank correlation and SRD require (Section [-@sec-srd]). Data can be loaded from a file by calling `pd.read_csv("data.csv")`.
+
+## Figures: Matplotlib {#sec-py-abrak}
+
+```python
+import matplotlib.pyplot as plt
+
+Q = np.linspace(100, 2000, 200)
+K = 3600 / Q * 5000 + Q / 2 * 200        # total EOQ cost
+plt.plot(Q, K, label="total annual cost")
+plt.axvline(eoq(3600, 5000, 200), ls="--", label="Q*")
+plt.xlabel("order quantity (units)")
+plt.ylabel("HUF/year")
+plt.legend()
+plt.show()
+```
+
+The function `plt.plot` draws a line chart, `plt.scatter` a scatter plot, `plt.hist` a histogram and `plt.imshow` an image (a cellular automaton or the Mandelbrot set, for example). For several panels you need the form `fig, ax = plt.subplots(1, 2)`; `ax[0].plot(...)` then draws on the first panel.
+
+## SciPy: optimisation, distributions and equations {#sec-py-scipy}
+
+SciPy is a collection of tools for scientific computing. The book uses the following functions:
+
+| Task | Module | Function | Chapter |
+|:--|:--|:--|:--|
+| normal distribution function and its inverse | `scipy.stats` | `norm.cdf`, `norm.ppf` | [-@sec-monte-carlo], [-@sec-idobeli-kovetkezmenyek] |
+| ranks and rank correlation | `scipy.stats` | `rankdata`, `spearmanr` | [-@sec-csoport] |
+| linear program | `scipy.optimize` | `linprog` | [-@sec-portfolio] |
+| assignment (Hungarian method) | `scipy.optimize` | `linear_sum_assignment` | [-@sec-portfolio] |
+| root of an equation in an interval | `scipy.optimize` | `brentq` | [-@sec-diffuzio] |
+| system of differential equations | `scipy.integrate` | `solve_ivp` | [-@sec-diffuzio] |
+
+: SciPy functions used in the book {#tbl-scipy}
+
+Two examples from Chapter [-@sec-portfolio]. The function `linprog` always *minimises*, so for maximisation we give the negatives of the objective coefficients; for assignment we pass the cost matrix, and the function returns the row and column indices.
+
+```python
+from scipy.optimize import linear_sum_assignment, linprog
+
+C = np.array([[3, 8, 7, 4], [5, 7, 5, 3],    # working hours
+              [2, 6, 6, 8], [3, 2, 7, 7]])
+row, col = linear_sum_assignment(C)
+print(col, C[row, col].sum())                # [3 2 0 1] 13
+
+# max 3x + 2y,  x + y <= 4,  x + 3y <= 6,  x, y >= 0
+r = linprog(c=[-3, -2], A_ub=[[1, 1], [1, 3]], b_ub=[4, 6])
+print(r.x, -r.fun)                           # [4. 0.] 12.0
+```
+
+The first result is the optimal allocation of 13 hours: Anna gets the calls, Bence the data analysis, Csilla the website and Dani the newsletter (Section [-@sec-magyar-modszer]).
+
+## How to read and modify a demo {#sec-py-modositas}
+
+The demos all have the same structure. The imports come first, then the **parameters** (the inputs of the model, mostly variables with short, telling names and a comment), then the calculation and the printed output or the figure. The best way to experiment is to change one parameter at a time and to guess the result before running the program (Figure [-@fig-python-folyamat]): the same cycle that the interactive views of the book follow.
+
+![How to modify a Python demo. First we run it unchanged and compare it with the numbers in the book; then we change one parameter at a time, guessing the result beforehand; finally we state which assumption was responsible for the difference.](../abrak/gen/fb-python.svg){#fig-python-folyamat width=100%}
+
+::: {.hiba title="Common errors"}
+- **Decimal comma.** Writing `weight = 0,35` does not give an error message but creates a pair of two elements (`(0, 35)`); in code you always need a point.
+- **Exponentiation.** `2 ^ 3` is not 8 but a bitwise operation (its result is 1); the sign for powers is `**`.
+- **Indentation.** The body of a loop or function must start consistently four spaces further in, otherwise the answer is an `IndentationError`.
+- **Cell order.** In Colab, a `NameError` usually means that an earlier cell (the one with the imports, for example) has not been run; the Run all command solves this.
+- **Copying an array.** `b = a` does not make a copy, it only gives the same array a new name; if we modify `b`, `a` changes too. To copy, use `b = a.copy()`.
+- **Random numbers without a seed.** Without a seed every run gives different numbers; this is not an error, but the result matches the numbers in the book only with the given seed.
+:::
+
+## Sample prompts for an AI assistant {#sec-py-promptok}
+
+A language model is a good companion for understanding and rewriting code, provided we say exactly what we expect and check the result by running it (Chapter [-@sec-mi]).
+
+::: {.prompt}
+Explain line by line, to a reader who is new to programming, what the Python code below does. For every variable, say which quantity of the model it represents and in what unit. If you cannot establish the role of a line with certainty, say so. [code]
+:::
+
+::: {.prompt}
+Modify the demo below so that it varies the holding cost between 100 and 800 and plots the optimal order quantity as a function of the holding cost. Do not rewrite the rest of the code, mark your changes with comments, and give me one value that I can check by hand to satisfy myself that it is correct. [code]
+:::
+
+::: {.prompt}
+The code below gives this error message: [error message]. Explain the cause of the error and correct only the faulty line. Do not invent functions or packages that do not exist; if you are unsure about the parameters of a function, tell me where to look it up in the official documentation. [code]
+:::

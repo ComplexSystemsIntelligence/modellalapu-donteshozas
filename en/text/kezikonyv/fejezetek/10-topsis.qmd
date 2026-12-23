@@ -1,0 +1,173 @@
+# TOPSIS and closeness to the ideal solution {#sec-topsis}
+
+![](../abrak/gen/terkep-10.svg){width=96%}
+
+::: {.kartya kartya="F10" title="How far are we from the best?" demo="h10-topsis#K06" statusz="valós"}
+One Sunday morning in the late 1970s, Xerox's vice president of manufacturing read in the newspaper that a competitor was offering a photocopier equivalent to one of Xerox's own machines for exactly what it cost Xerox to *produce* it. The company, which a decade earlier had almost had the market to itself, was by then losing customers fast to Japanese manufacturers [@camp1989].
+
+Xerox took the competitors' machines apart and looked at how its Japanese subsidiary manufactured. It turned out that the difference lay not in cheap labour but in the details of manufacturing and design. Out of this grew what was later called **benchmarking**: regularly measuring *how far we are from the best*. The company did not stop at its competitors. It learned warehouse order picking from L.L. Bean, a mail-order clothing company, because theirs was the best process for it, whatever it was they sold [@camp1989].
+
+Behind benchmarking there is simple geometry. For each criterion we find the best known performance, put these together into an imaginary “best”, and measure how far we are from it, and how far from the worst.
+
+**The point:** A candidate can also be evaluated by how close it is to an imagined ideal and how far from the worst. The result, however, depends on how we measure distance and whom we compare ourselves with.
+
+**Question:** On which criterion are you furthest from the best, and who is the best at it, perhaps in an entirely different industry?
+:::
+
+The additive value model asks *how much value* a candidate collects over the criteria. Another vivid question can also be asked: *how close* is a candidate to an imagined ideal solution, and how far from the worst? This is the basis of **TOPSIS** (*Technique for Order of Preference by Similarity to Ideal Solution*), developed in 1981 [@hwang1981] (Figure [-@fig-topsis]).
+
+![The idea of TOPSIS in one figure. The best value on each criterion gives a positive ideal, the worst values a negative ideal. A candidate's position is given by the ratio of its distances from the two ideals.](../abrak/gen/f10-topsis.svg){#fig-topsis width=100%}
+
+The method is simple and easy to picture geometrically, so it is widely used [@behzadian2012]. On CASE02, however, it gives a different ranking from the additive model, and this is one of the main lessons of the chapter: the discrepancy between the two results is not an error but a consequence of the different assumptions of the methods.
+
+::: {.cel}
+By the end of this chapter you will be able to
+
+- explain the idea of the ideal point and the negative ideal, and the role of the choice of distance;
+- write down the weighted normalised matrix using vector normalisation and weighting;
+- determine the positive and the negative ideal for benefit and cost criteria;
+- calculate the distances and the relative closeness in a small example that can be followed by hand;
+- show how the result changes with the normalisation and with the set of alternatives;
+- interpret the different rankings given by TOPSIS and the additive value model.
+:::
+
+The chapter first presents the idea of the ideal point. It then goes through the four computational steps of TOPSIS on a hand-worked example with three candidates and two criteria, and after that on the whole of CASE02. The fourth section examines the effect of normalisation and of changes in the set of alternatives; the fifth compares the result with the additive model.
+
+## The ideal point and the choice of distance {#sec-idealpont}
+
+::: {.kartya kartya="K06" title="Close to the best or far from the worst?" demo="h10-topsis#K06"}
+Two candidates are equally far from the ideal solution, but one of them is much closer to the worst. A third is mediocre at everything, yet does well.
+
+**The point:** TOPSIS measures closeness to the ideal and distance from the worst at the same time; the ratio of the two gives the ranking.
+
+**Question:** Which matters more to you: avoiding the worst, or getting close to the best?
+:::
+
+If we pick the best value among the candidates on every criterion, we get a **positive ideal**: an imaginary candidate that is best at everything. In CASE02 it would cost HUF 10 million, emit 30 g/km, travel 600 km, be out of service for 3 days a year, and have 9 service points and 85 comfort points. There is no such candidate. In the same way, a **negative ideal** can be made from the worst values. The basic idea of TOPSIS is that a good candidate is close to the positive and far from the negative ideal (Figure [-@fig-topsis-ideal]).
+
+“Close” and “far” presuppose a **concept of distance**, and the choice has consequences. The basic version of TOPSIS uses Euclidean distance, in which large deviations count quadratically: one large disadvantage on a single criterion harms the position more than several smaller ones. This is a sharp contrast with the additive model, in which disadvantages add up linearly. Distance, moreover, can be interpreted only if the criteria are on a common scale, so TOPSIS begins with normalisation.
+
+## The steps of the calculation {#sec-topsis-lepesek}
+
+TOPSIS calculates in four steps [@hwang1981].
+
+**1. Vector normalisation.** We divide each column by its length:
+$$
+r_{ij} = \frac{x_{ij}}{\sqrt{\sum_{i} x_{ij}^2}} .
+$$ {#eq-topsis-norm}
+
+**2. Weighting.** We multiply the normalised values by the weights once: $z_{ij} = w_j\,r_{ij}$.
+
+**3. Ideals.** The positive ideal is the maximum of the column for a benefit criterion and its minimum for a cost criterion; the negative ideal is the other way round:
+$$
+z_j^{+} = \begin{cases}\max_i z_{ij} & \text{benefit criterion}, \\ \min_i z_{ij} & \text{cost criterion},\end{cases}
+$$
+$$
+z_j^{-} = \begin{cases}\min_i z_{ij} & \text{benefit criterion}, \\ \max_i z_{ij} & \text{cost criterion}.\end{cases}
+$$
+
+**4. Distances and relative closeness.** Euclidean distance from both ideals, then their ratio:
+$$
+d_i^{+} = \sqrt{\sum_j (z_{ij} - z_j^{+})^2}, \qquad d_i^{-} = \sqrt{\sum_j (z_{ij} - z_j^{-})^2},
+$$
+$$
+C_i = \frac{d_i^{-}}{d_i^{+} + d_i^{-}} .
+$$ {#eq-topsis-c}
+
+$C_i$ lies between 0 and 1: it is 1 if the candidate coincides with the positive ideal, and 0 if it coincides with the negative one. The ranking is the descending order of $C_i$.
+
+::: {.pelda title="Hand-worked example: three candidates, two criteria"}
+Take three candidates of CASE02 with only two criteria, cost (C1, a cost criterion) and range (C3, a benefit criterion), with equal weights of 0.5: A (10, 600), C (14, 400), D (11, 450).
+
+*Step 1.* The column lengths are $\sqrt{10^2 + 14^2 + 11^2} = \sqrt{417} = 20.42$ and $\sqrt{600^2 + 400^2 + 450^2} = 850$. The normalised values: A (0.4897, 0.7059), C (0.6856, 0.4706), D (0.5387, 0.5294).
+
+*Step 2.* The weighted values are half of the numbers above: A (0.2449, 0.3529), C (0.3428, 0.2353), D (0.2693, 0.2647).
+
+*Step 3.* The positive ideal is (0.2449, 0.3529), because for cost the smaller and for range the larger value is better; the negative ideal is (0.3428, 0.2353). A is the best on both of these criteria, so it coincides with the positive ideal; C is the worst on both.
+
+*Step 4.* For D, $d^{+} = \sqrt{0.0244^2 + 0.0882^2} = 0.0916$ and $d^{-} = \sqrt{0.0735^2 + 0.0294^2} = 0.0791$, so $C_\text{D} = 0.0791/(0.0916 + 0.0791) = 0.464$. For A, $C = 1$; for C, $C = 0$.
+:::
+
+![The positive and the negative ideal in the weighted normalised space of the hand-worked example, with the two distances of D. The horizontal axis is reversed so that better is to the right.](../abrak/gen/f10-ideal.svg){#fig-topsis-ideal width=100%}
+
+## The TOPSIS ranking of CASE02 {#sec-topsis-case02}
+
+For the whole of CASE02, with the screened candidates A–D, the raw data and the baseline weights (0.35, 0.15, 0.15, 0.15, 0.10, 0.10), the result is:
+
+| Candidate | $d^{+}$ | $d^{-}$ | $C$ | TOPSIS rank | Additive rank |
+|:--|--:|--:|--:|:-:|:-:|
+| A | 0.1071 | 0.0664 | 0.3828 | 4 | 2 |
+| B | 0.0654 | 0.0627 | 0.4895 | 3 | 3 |
+| C | 0.0692 | 0.1006 | 0.5924 | 2 | 4 |
+| D | 0.0414 | 0.0926 | 0.6913 | 1 | 1 |
+
+: The TOPSIS result of CASE02 compared with the additive ranking {#tbl-topsis-case02}
+
+The TOPSIS ranking is **D > C > B > A**, the additive ranking D > A > B > C. D is first by both methods, but A and C change places: A is second in the additive model and last in TOPSIS. The explanation lies in Euclidean distance. On emissions A falls very far from the best value (150 g/km against C's 30 g/km), and this large deviation counts quadratically in the distance, so A has the largest $d^{+}$. C, on the other hand, coincides with the ideal on emissions and with the negative ideal on cost, but on the other criteria it is more balanced than A.
+
+::: {.demo app="h10-topsis" nezet="K06" magassag="1040" title="Try it: the geometry of TOPSIS"}
+First guess which candidate will be last according to TOPSIS. Then change the weights and the direction of the criteria; the app shows the normalised and the weighted matrix, the ideals, the distances and the relative closeness, as well as a two-dimensional picture of a chosen pair of criteria.
+:::
+
+## The role of normalisation and the set of alternatives {#sec-topsis-normalizalas}
+
+An important property of TOPSIS is that every candidate's score also depends on the *other candidates*, because the normalisation and the ideals are calculated from the candidates. This has two consequences.
+
+The first is that adding a new candidate changes the scores of the existing ones, even if the new candidate is worse than all of them. Among the laptops of CASE01, for example (with a weight of 0.4 for price and 0.2 for each of the other three criteria), the closeness of L1 is 0.634. If we add a sixth machine that is worse in every respect (HUF 480,000, 2.6 kg, 4 hours, 58 points), the closeness of L1 rises to 0.698, because the negative ideal moves further away. The order does not change in this case.
+
+The second consequence is that in a close contest the order can change as well. In CASE02 the closeness of B and C is 0.49 and 0.59. If we add a candidate F (HUF 12 million, 200 g/km, 250 km, 8 days, 7 service points, 60 comfort points), which B dominates in every respect, the order of the four original candidates changes from D > C > B > A to **D > B > C > A**: B and C change places, although the new candidate is no match for either of them. This is **rank reversal**, which we also saw with full AHP in Section [-@sec-ahp-vs-mavt]. In the additive value model with fixed anchors it cannot happen.
+
+::: {.hiba title="Double weighting and the special cases"}
+In TOPSIS the weights must be applied once: either to the normalised matrix or in the distance formula, but not in both places. Double weighting would apply the squares of the weights, which amplifies the criteria with large weights without anyone noticing. Two further special cases need handling. If every element of a column is zero, normalisation would divide by zero; the criterion then does not discriminate between the candidates and has to be left out. If two candidates are identical on every criterion, or only one candidate remains, $d^{+} + d^{-} = 0$ may occur; the correct result is then “cannot be distinguished”, not an arbitrarily chosen ranking. The basic version assumes non-negative data; other scales need a separate transformation rule.
+:::
+
+## Comparison with the additive value model {#sec-topsis-vs-additiv}
+
+Figure [-@fig-rangsorok] shows the ranking of CASE02 by three methods: the additive value model, TOPSIS, and the PROMETHEE II method of the next chapter. D is first by all three methods, which strengthens the recommendation. In second place, however, they differ.
+
+![The ranking of CASE02 by three methods, with identical data and identical weight numbers. D is first by all three; in TOPSIS the positions of A and C are swapped.](../abrak/gen/f10-rangsorok.svg){#fig-rangsorok width=88%}
+
+The difference has three sources. The first is **geometry**: the additive model adds up values linearly, while TOPSIS, through Euclidean distance, penalises large individual deviations. The second is **scaling**: the additive model measures against fixed anchors given by the decision maker, TOPSIS against a vector normalisation calculated from the candidates. The third is the **meaning of the weights**: in Section [-@sec-swing] a weight was a trade-off tied to the range between the anchors; in TOPSIS the same 0.35 is tied to the vector-normalised scale, so it expresses a different trade-off. Identical weight numbers, then, do not mean identical preferences.
+
+Which result is “correct”? Neither is a truth independent of the model. If the decision maker accepts that disadvantages can be compensated, and has deliberately fixed the trade-offs tied to the anchors, the additive model is the more consistent choice. If it matters to them that no criterion should be very far from the best, the geometry of TOPSIS may express their preferences better. The choice has to be made together with the decision maker, after discussing the assumptions, and justified in the decision memo.
+
+::: {.kitekintes title="Transfer example: the effect of a dominated alternative (CASE01)"}
+In the choice of a laptop, the office manager adds a sixth machine to the list that is worse in every respect, because a colleague recommended it. All the TOPSIS scores change, although this time the order does not. If the manager recalculates the result two weeks later with a longer list, it should be no surprise that the numbers have changed. A TOPSIS result should therefore always be accompanied by a note of the set of candidates it was calculated on. If the comparison has to be independent of the set of candidates, value functions with fixed anchors are needed.
+:::
+
+::: {.osszefoglalo}
+- Benchmarking and TOPSIS ask the same thing: how far we are from the best and from the worst; the answer depends on the concept of distance and on whom we compare ourselves with.
+- TOPSIS ranks the candidates by the ratio of their distances from the positive and the negative ideal, the relative closeness.
+- The four steps of the calculation: vector normalisation, weighting once, determining the ideals according to direction, and calculating the distances and the relative closeness.
+- Euclidean distance penalises large individual deviations quadratically; this is the main geometric difference between TOPSIS and the additive model.
+- The normalisation and the ideals are calculated from the candidates, so a new candidate, even a dominated one, can change the scores and, in a close contest, the order too.
+- The TOPSIS ranking of CASE02 is D > C > B > A, that of the additive model D > A > B > C; the discrepancy comes from the geometry, the scaling and the different meaning of the weights, not from a calculation error.
+- Identical weight numbers do not mean identical preferences in different methods.
+:::
+
+::: {.onell}
+1. What are the positive and the negative ideal for a cost criterion?
+2. Calculate $d^{+}$, $d^{-}$ and $C$ for A in the hand-worked example.
+3. Why does A end up at the bottom of the TOPSIS ranking when it is second in the additive model?
+4. What does it mean that rank reversal can occur in TOPSIS? Why does it not occur in the additive model with fixed anchors?
+5. A colleague applies the weights both to the normalised matrix and in the distance formula. What effect does this have?
+
+::: {.megoldas}
+1. For a cost criterion the positive ideal is the smallest and the negative ideal the largest value of the weighted normalised column.
+2. A coincides with the positive ideal: $d^{+} = 0$; $d^{-} = \sqrt{(0.2449-0.3428)^2 + (0.3529-0.2353)^2} = \sqrt{0.00958 + 0.01383} = 0.1530$; $C = 0.1530/(0 + 0.1530) = 1$.
+3. Because on emissions (and on comfort) it falls very far from the best value, and in Euclidean distance this large deviation counts quadratically; in the additive model the same disadvantage is compensated linearly by its large advantage on cost and range.
+4. Adding a new candidate (even a dominated one) can change the order of the existing ones, because the normalisation and the ideals are calculated from the candidates. In the additive model with fixed anchors, the value of each candidate depends only on its own data and on the anchors, so a new candidate does not affect the values of the existing ones.
+5. The squares of the weights take effect, which disproportionately amplifies the criteria with large weights; the weights must be applied only once.
+:::
+:::
+
+::: {.forras}
+- Camp, R. C. (1989): *Benchmarking* – the story of benchmarking at Xerox [@camp1989].
+- Hwang, C.-L., Yoon, K. (1981): *Multiple Attribute Decision Making: Methods and Applications.* Springer – the original description of TOPSIS [@hwang1981].
+- Behzadian, M. et al. (2012): A state-of-the-art survey of TOPSIS applications [@behzadian2012].
+- Greco, S., Ehrgott, M., Figueira, J. R. (eds, 2016): *Multiple Criteria Decision Analysis: State of the Art Surveys* – a comparison of the families of methods [@greco2016].
+:::
+
+::: {.labor}
+In Exercise 10 of *Deciding in Practice* you can use the TOPSIS app (H10) to follow every step of the calculation, and try out the effect of normalisation by adding a dominated candidate. Workbook E10 and notebook N10 produce the reference values of CASE02, and handle the special cases of a column with zero norm and of identical candidates.
+:::

@@ -1,0 +1,291 @@
+# Group decisions, sensitivity and robustness {#sec-csoport}
+
+![](../abrak/gen/terkep-12.svg){width=96%}
+
+::: {.kartya kartya="F12" title="The third competitor" demo="h12-stabilitas#K09" statusz="valós"}
+On 21 February 2002, in the women's figure skating final at the Salt Lake City Winter Olympics, three of the four favourites had already finished their free skate. Michelle Kwan was at the top of the scoreboard, with Sarah Hughes behind her. The last to take the ice was Irina Slutskaya of Russia. Under the scoring rules, her free skate would decide who won gold: if she placed ahead of Kwan, Hughes would be champion; if behind, Kwan would [@time2002].
+
+Slutskaya skated well, and in the free skate she placed ahead of Kwan. In the final result Hughes came first, Slutskaya second and Kwan third (Figure [-@fig-korcsolya]). Nothing had changed between Kwan and Hughes after both had finished their programmes. Yet their order was reversed, because of a third competitor.
+
+At that time the scoring was based on pairwise comparison of the judges' rankings, and aggregation rules of this kind have an unpleasant property: the position of two candidates relative to each other may depend on who else is on the list. At the same Olympics a judging scandal also broke out in the pairs event, and within a few years the international federation had moved to an entirely new, points-based system.
+
+**The point:** When we merge the judgements of several people into a single ranking, the aggregation rule itself influences the result. Every rule has hidden properties that you need to know in advance.
+
+**Question:** How are the opinions of committee members combined in your organisation, and could the order of two candidates change because of a third?
+:::
+
+![Salt Lake City, 2002. Before the last competitor took the ice, Kwan was ahead of Hughes; at the end of the competition Hughes had won and Kwan was third. Nothing had changed between the two of them; a third competitor had simply come in between.](../abrak/gen/f12-korcsolya.svg){#fig-korcsolya width=94%}
+
+In the chapters so far we have worked with a single weight profile belonging to a single decision maker. In reality, decisions are often made or influenced by several people with different values, and the weights are uncertain even for one person. Two questions arise. How can differing preferences be taken into account in a joint decision? And how stable is the proposal if the weights change within the acceptable range? This chapter looks for an answer to both. We travel from the paradoxes of voting rules through weight ranges to sampling-based rank acceptability.
+
+::: {.cel}
+By the end of this chapter you will be able to
+
+- elicit and compare individual preference profiles in preparation for a joint discussion;
+- calculate a Borda ranking, recognise a Condorcet cycle, and explain the limitations of voting rules;
+- distinguish between aggregating judgements and aggregating priorities;
+- use one-way sensitivity analysis and analysis of several weights at once to state where the recommendation remains stable;
+- calculate rank acceptability by sampling and interpret it correctly;
+- survey ranking procedures by family, compare two rankings using rank correlation and the sum of ranking differences (SRD), and interpret the difference relative to random rankings;
+- document the remaining differences of opinion and minority concerns.
+:::
+
+The chapter begins with individual profiles and joint discussion. It then presents voting rules, the Borda method and the Condorcet paradox. The third section summarises the ways of aggregating. The fourth and fifth sections deal with sensitivity and rank acceptability. The sixth section surveys the families of ranking procedures and shows how the distance between two rankings can be measured by rank correlation and by the sum of ranking differences (SRD). The last section is about documenting the disagreements that remain.
+
+## Individual preference profiles and joint discussion {#sec-profilok}
+
+![Additive value of the CASE02 candidates under the three stakeholder profiles and the baseline profile. A is first in two profiles and D in one; the worst value of D is higher than the worst value of any other candidate.](../abrak/gen/f12-profilok.svg){#fig-profilok width=96%}
+
+Three stakeholders take part in the CASE02 decision: finance, the user side representing the service staff, and the sustainability officer. Each of them carries out the swing procedure (Section [-@sec-swing]) and provides their own weight profile.
+
+::: {.eset eset="2" title="CASE02 – Three stakeholder weight profiles"}
+| Criterion | Finance | Users | Sustainability | Baseline |
+|:--|--:|--:|--:|--:|
+| C1 cost | 0.50 | 0.20 | 0.20 | 0.35 |
+| C2 emissions | 0.10 | 0.05 | 0.40 | 0.15 |
+| C3 range | 0.10 | 0.25 | 0.10 | 0.15 |
+| C4 downtime | 0.15 | 0.20 | 0.10 | 0.15 |
+| C5 service points | 0.10 | 0.10 | 0.10 | 0.10 |
+| C6 comfort | 0.05 | 0.20 | 0.10 | 0.10 |
+| **Ranking** | A > D > B > C | A > D > B > C | D > C > B > A | D > A > B > C |
+| Value of the first-ranked | A 74.25 | A 77.25 | D 71.75 | D 73.375 |
+:::
+
+The result is surprising (Figure [-@fig-profilok]). Finance and the user side would both choose A, the sustainability officer D, and the baseline profile, which was the joint judgement of the finance director and the service manager, also D. So two of the three stakeholders prefer A. At the same time, D is among the top two in all three profiles, and its worst value (71.75) is higher than the worst value of A (57.5 in the sustainability profile).
+
+Comparing individual profiles is the best preparation for a joint discussion. Instead of immediately looking for a single common weight vector, it is worth understanding first *where* the profiles differ and what difference this makes to the ranking. Here the main difference lies in the weight of emissions (0.05–0.40). If the discussion makes it clear that emissions cannot be neglected because of the organisation's sustainability commitments, the finance and user profiles may also move closer.
+
+## Voting, Borda and the Condorcet cycle {#sec-szavazas}
+
+::: {.kartya kartya="K09" title="Why does the will of the majority go round in circles?" demo="h12-stabilitas#K09"}
+Three colleagues vote on three plans, two at a time. X beats Y, Y beats Z, and Z beats X. All three votes were fair, yet the group has no consistent ranking.
+
+**The point:** Pairwise majority decisions can go round in a circle even if the preferences of every participant are consistent.
+
+**Question:** What rule would you suggest so that the group can still reach a decision?
+:::
+
+![The Condorcet cycle. Under pairwise majority voting, three consistent individual rankings produce a group preference that goes round in a circle.](../abrak/gen/f12-condorcet.svg){#fig-condorcet width=96%}
+
+If we know only the rankings, we can also aggregate them with a voting rule. The **Borda method** awards points in every participant's ranking: with $n$ candidates the first receives $n-1$ points, the second $n-2$ and the last 0, and the points are added up. From the three stakeholder rankings (A > D > B > C twice, D > C > B > A once) the Borda scores are: A $3+3+0 = 6$, B $1+1+1 = 3$, C $0+0+2 = 2$, D $2+2+3 = 7$. The Borda winner is D.
+
+The **Condorcet method** compares in pairs: the winner is the candidate that beats every other candidate in a pairwise majority vote. In CASE02, A beats B, C and D by two votes to one, so A is the **Condorcet winner**. The two rules thus give different winners: Borda gives D, Condorcet A. This is not a calculation error. Borda also takes into account *how badly* a candidate is placed in a ranking (A is last in the sustainability profile), whereas Condorcet considers only which of two candidates the majority prefers.
+
+The Condorcet method also has a famous limitation. If the preferences of three participants are X > Y > Z, Y > Z > X and Z > X > Y, the pairwise majority goes round in a circle (Figure [-@fig-condorcet]): there is no Condorcet winner, and the group's preference is not transitive although everyone is individually consistent. This is the **Condorcet paradox**.
+
+In 1951 the American economist Kenneth Arrow proved that with three or more candidates there is no voting rule that satisfies a few reasonable requirements simultaneously for every possible set of individual rankings [@arrow1951; @gaertner2009]. These requirements include the Pareto principle (if everyone considers X better than Y, so does the group), the absence of a dictator, and the **independence of irrelevant alternatives**: the order of X and Y should not depend on where a third candidate stands. It was this last one that was violated in Salt Lake City (Figure [-@fig-korcsolya]). According to Arrow's theorem, one of the requirements always has to be given up. The lesson for decision support is not that group decisions are hopeless. It is that the choice of rule is itself a value judgement, and that instead of rankings it is worth talking about the values and trade-offs behind them.
+
+::: {.demo app="h12-stabilitas" nezet="K09" magassag="980" title="Try it: voting rules"}
+First guess whether Borda and Condorcet give the same winner for the three profiles of CASE02. Then change the individual rankings and look for the arrangement in which the pairwise majority goes round in a circle.
+:::
+
+## Aggregating judgements and aggregating priorities {#sec-aggregalas}
+
+If we want to merge the profiles into a single common weight vector, there are three options. **Averaging the weights** is the simplest, but it hides the fact that the participants may differ widely. With the AHP we saw that aggregating the **judgements** and aggregating the **priorities** are both possible, using the geometric or the arithmetic mean (Section [-@sec-ahp-csoport]). The third, often more informative option is not to merge the profiles at all, but to evaluate every candidate under every profile and apply the decision rule to the results: for example, choosing the one whose worst value across the profiles is the highest (*maximin*). In CASE02 this is D (its worst value is 71.75). This rule anticipates the robust approach to decisions in Chapter [-@sec-mely-bizonytalansag].
+
+## Weight ranges, rank changes and scenarios {#sec-sulytartomanyok}
+
+::: {.kartya kartya="K10" title="How much does a weight have to change?" demo="h12-stabilitas#K10"}
+D wins with the baseline weights, but nobody would claim that the weight of cost is exactly 0.35. It may be 0.30, or even 0.40.
+
+**The point:** A proposal is stable if the winner does not change within the acceptable range of the weights either.
+
+**Question:** Within what range could the weight of cost move in this decision, in your opinion?
+:::
+
+In Section [-@sec-erzekenyseg-additiv] we changed the weights one at a time, renormalising the others proportionally. In CASE02, D keeps first place as long as the weight of cost stays below 0.4409, the weight of emissions above 0.1145, the weight of range below 0.1855 and the weight of downtime above 0.047. These **rank-change thresholds** are the first, simple measures of stability. If the range of weights that the decision maker finds acceptable is far from every threshold, the proposal is stable; if a threshold falls within the range, the proposal depends on that one preference, and it has to be clarified.
+
+One-at-a-time analysis, however, does not show what happens when *several* weights change simultaneously. There are two tools for this. **Scenarios** examine a few meaningfully formulated weight profiles (for example the three stakeholder profiles). **Sampling** draws weight vectors at random from the whole range of the weights and looks at how often a candidate ends up in a given position.
+
+::: {.fogalom title="Rank acceptability"}
+The **rank acceptability index** $b_i^r$ is the frequency with which candidate $i$ takes rank $r$ when the weights are sampled from a distribution specified in advance. It is the basic idea of stochastic multicriteria acceptability analysis (SMAA) [@lahdelma1998].
+:::
+
+::: {.demo app="h12-stabilitas" nezet="K10" magassag="1000" title="Try it: weight range and rank acceptability"}
+Set how far the weights may deviate from the baseline and start the sampling. The app shows how often each candidate comes first, second, third and fourth, together with the results of the individual stakeholder profiles.
+:::
+
+## Rank acceptability by sampling {#sec-rangelfogadottsag}
+
+For CASE02 we ran two samplings, each with 20,000 weight vectors. In the first, every weight was drawn uniformly from a range of ±30% around its baseline value and the weights were then renormalised. The result (Figure [-@fig-rangelfogadottsag]): D is first in 83% of cases and second in 17%; A is first in 17% and second in 80%; B is third in 96%; C is always last. In the second sampling the weights were drawn uniformly from the full space of possible weight vectors (this models the case where we know nothing about the preferences). D then comes first with a probability of 57.5%, A with 22.7%, C with 12.7% and B with 7.2%.
+
+![Rank acceptability in CASE02 under uniform perturbation of the baseline weights by ±30%, with a sample of 20,000. D is first in 83% of cases; C is always last.](../abrak/gen/f12-rangelfogadottsag.svg){#fig-rangelfogadottsag width=96%}
+
+Taken together, the two results show that the proposal is fairly stable near the baseline, but not unconditional: a deliberate change in the weights, in particular lowering the weight of emissions and raising that of range, can bring A to the front. Uniform sampling of the full weight space is a warning too: if we knew nothing about the preferences, even C could win. Eliciting preferences is therefore not a formality: it is what narrows down the possible results.
+
+::: {.hiba title="Rank acceptability is not the probability of being right"}
+A first-rank acceptability of 83% does not mean that D is the “right” choice with a probability of 83%. It means that under the *chosen* weight distribution (±30% around the baseline, uniform), D receives the highest value for 83% of the weight vectors. A different distribution would give a different number. The distribution assumed for the weights is a *modelling decision*, which has to be documented and justified just like the baseline weights. Similarly, agreement between different methods (the identical ranking given by the additive model and PROMETHEE II) is not independent evidence: they are built on the same data and weights, so they may share the same errors.
+:::
+
+## Comparing rankings: rank correlation and the sum of ranking differences {#sec-srd}
+
+::: {.kartya kartya="K25" title="Who on the committee thinks differently?" demo="h12-stabilitas#K25"}
+Zsófi, the secretary of a foundation, is compiling the scores given by five reviewers to ten applications. In the evening, poring over the table, she notices that one reviewer's ranking is almost a mirror image of the others', while another's looks as if it had been made by rolling dice. Tomorrow morning she has to summarise for the board of trustees what she sees.
+
+**The point:** The difference between two rankings can be measured with a single number. Whether a difference deserves attention can be decided by comparing it with the distribution of random rankings.
+
+**Question:** How large a difference would you still attribute to chance, and when would you ask the reviewer about their criteria?
+:::
+
+The book has presented several ranking procedures so far. Before comparing two rankings, it is worth reviewing the principles on which they are built (Table [-@tbl-rangsorcsaladok]). The families are not equally sensitive to scales and to compensation, so they may give different rankings on the same data; this is not an error but a consequence of the choice of model.
+
+| Family | Principle | Examples in the book | Sensitive to what? |
+|:--|:--|:--|:--|
+| scoring, compensatory | a single aggregate value | weighted sum (Ch. 8), AHP (Ch. 9) | the weights and the value functions |
+| distance-based | distance from an ideal point | TOPSIS (Ch. 10) | the normalisation and the set of alternatives |
+| based on pairwise comparison | pairwise superiority or majority | PROMETHEE, ELECTRE (Ch. 11), Condorcet (Ch. 12) | the thresholds; cycles may also arise |
+| positional | points awarded for positions | Borda (Ch. 12) | the presence of the other candidates |
+| probabilistic | frequency of ranks under a weight distribution | rank acceptability (Ch. 12) | the chosen weight distribution |
+
+: The main families of ranking procedures {#tbl-rangsorcsaladok}
+
+If several methods or several reviewers give different rankings, two questions arise: how similar are two rankings to each other, and which is closest to an accepted **reference**? The first question is answered by the classical **rank correlation coefficients**. For $n$ items, if $d_i$ is the difference between the two ranks of item $i$, Spearman's coefficient is $\rho = 1 - 6\sum d_i^2 / \big(n(n^2-1)\big)$ [@spearman1904], while Kendall's $\tau$ is the difference between the numbers of concordant and discordant pairs of items, divided by the total number of pairs [@kendall1938]. Both equal $+1$ for identical and $-1$ for reversed orders.
+
+For the second question, the **sum of ranking differences** (SRD) method of Károly Héberger gives an answer that is simple and easy to validate [@heberger2010]. The rows of the data matrix are the objects (applications, candidates), and its columns are the solutions (reviewers, methods, models). We designate a reference column: this may be an accepted standard or a consensus formed from the data, for example the row-wise mean or median.
+
+::: {.fogalom title="Sum of ranking differences (SRD)"}
+Rank the objects both by solution $j$ and by the reference (using the average rank for ties); let $r_{ij}$ and $r_i^{\text{ref}}$ be the two ranks of object $i$. The distance of solution $j$ from the reference is
+$$
+\mathrm{SRD}_j = \sum_{i=1}^{n} \bigl| r_{ij} - r_i^{\text{ref}} \bigr| .
+$$
+For comparability we divide by the largest possible value: $\mathrm{SRD}_{\max} = n^2/2$ for even and $(n^2-1)/2$ for odd $n$. A smaller SRD means a solution closer to the reference.
+:::
+
+An SRD value does not say much on its own: with ten objects, even a completely random ranking is on average about 33 rank points away from the reference. The method therefore prescribes two validation steps [@heberger2011; @kollar2013]. **Comparison of ranks with random numbers** (CRRN) compares the reference with many random permutations and gives the random distribution of the SRD. If the SRD of a solution lies below the 5% quantile of the distribution, the solution is significantly closer to the reference than a random ranking; a value between 5% and 95% cannot be distinguished from chance, and one above 95% indicates a systematically opposite order. The second step, **cross-validation**, examines whether the difference between the SRDs of two solutions is real [@sziklai2021].
+
+::: {.pelda title="Five reviewers, ten applications"}
+In the committee on the card, the reference is the mean score of the ten applications. For ten objects the 5% quantile of the SRD of random rankings is 21 rank points and the 95% quantile is 44 ($\mathrm{SRD}_{\max} = 50$). The result (Figure [-@fig-srd]):
+
+| Reviewer | SRD | normalised SRD | random ranking at least this close | Spearman $\rho$ |
+|:--|--:|--:|--:|--:|
+| B3 | 2 | 4% | < 0.1% | +0.99 |
+| B1 | 8 | 16% | < 0.1% | +0.92 |
+| B2 | 10 | 20% | 0.1% | +0.92 |
+| B5 | 27 | 54% | 23% | +0.25 |
+| B4 | 48 | 96% | 99% | −0.86 |
+
+: The reviewers' sum of ranking differences from the consensus (CRRN with 20,000 random permutations) {#tbl-srd-biralok}
+
+B1, B2 and B3 are significantly close to the consensus. B5's ranking cannot be distinguished from chance: 23% of rankings put together at random are at least as close to the consensus. B4's ranking is systematically opposite. This does not prove that B4 is wrong: they may have assessed an aspect (risk, for example) that the others ignored. The right conclusion for Zsófi's memo is therefore not that B4's scores should be dropped, but that B4 should be asked about their criteria, and that the scoring guidelines B5 worked from also need clarifying.
+:::
+
+![The normalised SRD of the reviewers relative to the distribution of random rankings. The green band is the range below the 5% quantile, the red band the range above the 95% quantile. B1–B3 are significantly close to the consensus, B5 cannot be distinguished from chance, and B4 is systematically opposite.](../abrak/gen/f12-srd.svg){#fig-srd width=96%}
+
+SRD is used today in many fields, from chemometrics to the evaluation of grant applications and sports competitions [@sziklai2020]. The Complex Systems Monitoring Research Group of the University of Pannonia has developed the method further as a tool for multi-criteria decision support. SRD-based parallel coordinates order the axes of high-dimensional data by their closeness to the reference, so that variables that rank similarly end up next to each other; we demonstrated this on greenhouse gas emission data [@ipkovich2021]. In another study, SRD supports the PROMETHEE–GAIA procedure when there are many partly overlapping criteria: recognising redundant criteria makes the ranking more transparent [@abonyi2022srd]. The generalisation based on utility functions (uSRD) first converts the indicators into utility values, and in this way reveals the hidden relationships of forty emission and economic indicators and the ranking of countries [@ipkovich2024].
+
+::: {.hiba title="The choice of reference is itself a modelling decision"}
+If the reference is the mean of all solutions, extreme solutions also have a say in the consensus: a large group whose members agree with each other but are mistaken can pull the reference towards itself. It is therefore worth justifying the reference and varying it: the median, a leave-one-out mean (without the solution under examination) or, if there is one, an external standard. If the conclusion is reversed when the reference is replaced, the result is not robust. With a small number of objects (a few candidates) the random distribution is coarse and the test has little sensitivity; SRD is therefore meant for comparing many objects and many solutions.
+:::
+
+::: {.demo app="h12-stabilitas" nezet="K25" magassag="1250" title="Try it: comparing reviewers and methods with SRD"}
+First guess which reviewer is furthest from the consensus. Then change how the reference is formed (mean, median, leave-one-out mean, maximum), edit the scores, and watch how the reviewers move relative to the distribution of random rankings.
+:::
+
+::: {.pydemo title="Sum of ranking differences and CRRN validation"}
+The ranks are calculated by `scipy.stats.rankdata` (with average ranks for ties); because of the negative sign, the highest score receives rank 1. The validation approximates the SRD distribution of random rankings with 20,000 random permutations.
+
+```python
+import numpy as np
+import matplotlib.pyplot as plt
+from scipy.stats import rankdata, spearmanr
+
+# Scores of five reviewers (B1–B5) for ten applications (P1–P10), from 1 to 10
+scores = np.array([[9, 8, 9, 4, 6], [8, 9, 7, 5, 4], [8, 7, 8, 3, 7],
+                   [7, 7, 6, 6, 5], [6, 7, 7, 5, 8], [6, 5, 6, 7, 7],
+                   [5, 5, 4, 6, 6], [4, 5, 5, 8, 5], [4, 3, 3, 7, 7],
+                   [2, 3, 2, 9, 4]], dtype=float)
+n, m = scores.shape
+ref = scores.mean(axis=1)        # reference: the mean of the scores
+
+def rank(x):
+    """The largest value receives rank 1;
+    tied items receive the average rank."""
+    return rankdata(-x)
+
+def srd(column, ref):
+    return np.abs(rank(column) - rank(ref)).sum()
+
+srd_max = n * n // 2 if n % 2 == 0 else (n * n - 1) // 2
+
+# Validation: SRD distribution of random rankings (CRRN)
+rng = np.random.default_rng(2026)
+r_ref = rank(ref)
+random_srd = np.array([np.abs(rng.permutation(n) + 1 - r_ref).sum()
+                       for _ in range(20000)])
+q5, q95 = np.percentile(random_srd, [5, 95])
+print(f"Random rankings: 5% quantile {q5:.0f}, "
+      f"95% quantile {q95:.0f}, SRD_max = {srd_max}")
+
+for j in range(m):
+    d = srd(scores[:, j], ref)
+    p = (random_srd <= d).mean()
+    rho = spearmanr(scores[:, j], ref)[0]
+    print(f"B{j+1}: SRD = {d:4.1f} ({100 * d / srd_max:3.0f}%), "
+          f"p = {p:.3f}, Spearman rho = {rho:+.2f}")
+
+fig, ax = plt.subplots(figsize=(6, 3))
+ax.hist(100 * random_srd / srd_max, bins=30, color="lightsteelblue")
+for x in (q5, q95):
+    ax.axvline(100 * x / srd_max, ls="--", color="gray")
+for j in range(m):
+    x = 100 * srd(scores[:, j], ref) / srd_max
+    ax.axvline(x, color="C1" if x > 100 * q95 / srd_max else "C0")
+    ax.text(x + 1, ax.get_ylim()[1] * 0.9, f"B{j + 1}")
+ax.set_xlabel("SRD (%)"); ax.set_yticks([])
+plt.show()
+```
+
+Output of the run: the 5% and 95% quantiles of random rankings are 21 and 44; the SRD of B3 is 2 (4%), of B1 8 (16%), of B2 10 (20%), of B5 27 (54%, $p \approx 0.23$) and of B4 48 (96%).
+:::
+
+## Documenting disagreements and minority concerns {#sec-ellentetek}
+
+At the end of a group decision, everyone rarely agrees. A good decision memo therefore records not only the majority proposal but also the **remaining differences of opinion**: who reached a different result, because of which criterion and under which assumption. In CASE02, for example, the memo might read: “The finance and user profiles prefer A, mainly because of its lower cost and longer range. The reason for the proposal (D) is its stability across the profiles: D is among the top two in all three profiles, and its worst value is the highest. If the organisation's sustainability commitments change, the decision has to be reviewed.”
+
+Documenting minority concerns has three benefits. It makes visible that the decision is not unanimous and so needs special attention during implementation. It preserves arguments that may become important when circumstances change. Finally, it shows respect for the participants, which is a condition of later cooperation (Chapter [-@sec-csapat]).
+
+::: {.kitekintes title="Transfer example: ranking and fundable package (CASE03)"}
+Two stakeholders rank the eight projects of CASE03 with different weights. The first four projects in the finance manager's ranking would cost 16 units together; the budget is 12. If we simply funded the projects in order, a less valuable but cheap project might get in at the end of the budget instead of a better but more expensive one. The order of the projects and the package that can actually be funded may therefore differ; comparing packages is the task of Chapter [-@sec-portfolio].
+:::
+
+::: {.osszefoglalo}
+- The figure skating final in Salt Lake City showed that an aggregation rule can reverse the order of two candidates because of a third.
+- Comparing individual weight profiles shows where the participants differ and with what consequences; this is the best preparation for a joint discussion.
+- The Borda and Condorcet methods may give different winners; the pairwise majority can go round in a circle (Condorcet paradox), and according to Arrow's theorem no voting rule satisfies every requirement.
+- The profiles can be merged by averaging the weights, the judgements or the priorities, or by applying a decision rule (for example maximin) after evaluating profile by profile.
+- Rank-change thresholds are the measures of one-way stability; scenarios and sampling examine simultaneous changes in several weights.
+- Rank acceptability shows the frequency of ranks under the chosen weight distribution; it is not the probability of being right, and the weight distribution is a modelling decision.
+- The ranking procedures (scoring, distance-based, based on pairwise comparison, positional, probabilistic) are sensitive to different assumptions. The similarity of two rankings can be measured by rank correlation, and their distance from a reference by the sum of ranking differences (SRD); the SRD has to be compared with the distribution of random rankings (CRRN), and the choice of reference has to be justified.
+- The remaining differences of opinion and minority concerns have to be documented in the decision memo.
+:::
+
+::: {.onell}
+1. Calculate the Borda scores of four candidates if the ranking of two participants is D > A > C > B and that of one participant is A > B > D > C.
+2. What is the Condorcet paradox, and what does it mean for group decisions?
+3. Why do the Borda and Condorcet methods give different winners for the three profiles of CASE02?
+4. According to an analyst, D's first-rank acceptability of 83% means that D is the right decision with a probability of 83%. What would you object?
+5. Which candidate would the maximin rule choose on the basis of the three stakeholder profiles, and why?
+6. The ranks of four objects are 1, 2, 3, 4 according to the reference and 2, 1, 4, 3 according to a solution. What are the SRD and the normalised SRD? Why is it not worth testing significance with so few objects?
+
+::: {.megoldas}
+1. With four candidates the first receives 3 points, the second 2, the third 1 and the fourth 0. D: $3+3+1 = 7$; A: $2+2+3 = 7$; C: $1+1+0 = 2$; B: $0+0+2 = 2$. D and A are tied.
+2. Even if every participant has an individually consistent ranking, pairwise majority voting may give a circular, non-transitive group preference. The majority principle is therefore not enough for a group decision; the choice of rule is itself a value judgement.
+3. The Condorcet method looks only at the pairwise majority: A is ahead of D in two profiles, so it wins 2:1. Borda also takes into account that A is last in the sustainability profile while D is among the top two in all three profiles, so D collects more points.
+4. Rank acceptability is a frequency under the chosen weight distribution, not the probability of being right; a different weight distribution would give a different number. The weight distribution is a modelling decision that has to be justified.
+5. D: the worst values across the profiles are A 57.5, B 65.75, C 56.75 and D 71.75, and D's is the highest of these.
+6. $\mathrm{SRD} = 1+1+1+1 = 4$, $\mathrm{SRD}_{\max} = 4^2/2 = 8$, and the normalised value is 50%. Four objects have only 24 permutations, so the random distribution is very coarse and the test can detect almost nothing; SRD is meant for comparing many objects.
+:::
+:::
+
+::: {.forras}
+- Arrow, K. J. (1951): *Social Choice and Individual Values*; Gaertner, W. (2009): *A Primer in Social Choice Theory* – voting rules and the impossibility theorem [@arrow1951; @gaertner2009].
+- Lahdelma, R., Hokkanen, J., Salminen, P. (1998): SMAA – acceptability analysis by sampling [@lahdelma1998].
+- Belton, V., Stewart, T. J. (2002), Chapters 6 and 8 – sensitivity analysis and group decision support [@belton2002].
+- Saltelli, A. et al. (2008): *Global Sensitivity Analysis: The Primer* [@saltelli2008].
+- Héberger, K. (2010): Sum of ranking differences compares methods or models fairly; Héberger, K., Kollár-Hunek, K. (2011) – SRD and CRRN validation [@heberger2010; @heberger2011].
+- Ipkovich, Á., Héberger, K., Abonyi, J. (2021); Abonyi, J. et al. (2022); Ipkovich, Á. et al. (2024) – further developments of SRD in multi-criteria decision support [@ipkovich2021; @abonyi2022srd; @ipkovich2024].
+:::
+
+::: {.labor}
+In Exercise 12 of *Deciding in Practice* you can use the stability app (H12) to compare the three stakeholder profiles, try out the Borda and Condorcet rules, and calculate rank acceptability by sampling; in view K25 you can compare the rankings of reviewers or methods with SRD. Workbook E12 works through the profiles and the rank-change thresholds, and notebook N12 carries out the sampling analysis with a fixed random seed; both print the sampling and renormalisation rules. The notebook also runs the SRD demo of this chapter.
+:::
