@@ -87,8 +87,6 @@
 | K28 | Miért harang alakú a sok kis hatás összege? | [-@sec-clt] | `h15-szimulacio#K28` |
 | K29 | Hány selejt jut egymillió szeletre? | [-@sec-hat-szigma] | `h15-szimulacio#K29` |
 | K30 | Ügyes vagy szerencsés? | [-@sec-bolyongas] | `h15-szimulacio#K30` |
-| K31 | Hány kiló kávét rendeljen egyszerre Lili? | [-@sec-keszletezes] | `h18-keszlet#K31` |
-| K32 | Hány csokrot rendeljen Kinga anyák napjára? | [-@sec-ujsagarus] | `h18-keszlet#K32` |
 | K33 | Miért hullámzik egyre jobban a hátralék? | [-@sec-allapotter] | `h18-keszlet#K33` |
 | K34 | Miért lassult le a gyár növekedése? | [-@sec-solow] | `h18-keszlet#K34` |
 | K35 | Lehet-e egyetlen, egyszerű oka a kiszámíthatatlanságnak? | [-@sec-bifurkacio] | `h18-keszlet#K35` |

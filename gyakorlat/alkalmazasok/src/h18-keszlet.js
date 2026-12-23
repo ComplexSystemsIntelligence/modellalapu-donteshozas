@@ -1,18 +1,7 @@
-// H18 – Készletek, stabilitás és káosz (F18): hátralék, készletezés, állapottér, Solow-modell, logisztikus leképezés
-// Normális eloszlás: sűrűség, eloszlásfüggvény (Abramowitz–Stegun 26.2.17) és kvantilis (Acklam-közelítés)
-const phi = z => Math.exp(-0.5 * z * z) / Math.sqrt(2 * Math.PI);
-function Phi(z) { const t = 1 / (1 + 0.2316419 * Math.abs(z)), p = phi(z) * t * (0.319381530 + t * (-0.356563782 + t * (1.781477937 + t * (-1.821255978 + t * 1.330274429)))); return z >= 0 ? 1 - p : p; }
-function normInv(p) { if (p <= 0) return -Infinity; if (p >= 1) return Infinity;
-  const a = [-3.969683028665376e+01, 2.209460984245205e+02, -2.759285104469687e+02, 1.383577518672690e+02, -3.066479806614716e+01, 2.506628277459239e+00],
-    b = [-5.447609879822406e+01, 1.615858368580409e+02, -1.556989798598866e+02, 6.680131188771972e+01, -1.328068155288572e+01],
-    c = [-7.784894002430293e-03, -3.223964580411365e-01, -2.400758277161838e+00, -2.549732539343734e+00, 4.374664141464968e+00, 2.938163982698783e+00],
-    d = [7.784695709041462e-03, 3.224671290700398e-01, 2.445134137142996e+00, 3.754408661907416e+00], pl = 0.02425;
-  const farok = q => (((((c[0] * q + c[1]) * q + c[2]) * q + c[3]) * q + c[4]) * q + c[5]) / ((((d[0] * q + d[1]) * q + d[2]) * q + d[3]) * q + 1);
-  if (p < pl) return farok(Math.sqrt(-2 * Math.log(p))); if (p > 1 - pl) return -farok(Math.sqrt(-2 * Math.log(1 - p)));
-  const q = p - 0.5, r = q * q; return (((((a[0] * r + a[1]) * r + a[2]) * r + a[3]) * r + a[4]) * r + a[5]) * q / (((((b[0] * r + b[1]) * r + b[2]) * r + b[3]) * r + b[4]) * r + 1); }
+// H18 – Rendszerdinamika (F18): hátralék, belülről jövő hullám, ragadozó–zsákmány, állapottér, Solow-modell, logisztikus leképezés
 function hatralek(S) { const B = [S.B0]; for (let h = 0; h < S.hetek; h++) { let k = S.kap + (S.forma === 'egyszeri' && h === S.het ? S.extra : 0); if (S.forma === 'tartos' && h >= S.het + S.kes) k += S.tartos;
   if (S.forma === 'visszacs' && h >= S.kes) k += Math.max(0, S.gain * (B[Math.max(0, B.length - 1 - S.kes)] - S.cel)); B.push(Math.max(0, B[B.length - 1] + S.be - k)); } return B; }
-inditas({kulcs: 'h18', cim: 'Készletek, stabilitás és káosz', leiras: 'Hátralék mint készlet, készletezési modellek (gazdaságos tételnagyság, biztonsági készlet, újságárus-modell), állapottér és stabilitás, Solow-modell, bifurkáció és káosz (18. fejezet).',
+inditas({kulcs: 'h18', cim: 'Rendszerdinamika: készletek, visszacsatolás, stabilitás és káosz', leiras: 'Hátralék mint készlet, a késleltetett visszacsatolás okozta hullám, ragadozó–zsákmány ciklus, állapottér és stabilitás, Solow-modell, bifurkáció és káosz (18. fejezet).',
   nezetek: {
     K16: {cim: 'Hátralékpálya', alap: {B0: 300, be: 500, kap: 480, forma: 'egyszeri', het: 4, extra: 150, tartos: 40, kes: 2, gain: 0.3, cel: 200, hetek: 20},
       tipp: {kerdes: 'Hol lesz a hátralék a 20. héten, ha a 4. héten egyszer 150-nel több ügyet zárnak le (beérkezés 500, kapacitás 480, kezdő hátralék 300)?', egyseg: 'ügy', valasz: () => '550: az egyszeri pluszhét a hátralékot 250-re viszi le, de utána hetente +20-szal nő tovább, mert a kapacitás tartósan kisebb a beérkezésnél.'},
@@ -26,89 +15,57 @@ inditas({kulcs: 'h18', cim: 'Készletek, stabilitás és káosz', leiras: 'Hátr
           const v = B.slice(-5), d = v.map((x, i) => i ? x - v[i - 1] : 0).slice(1), stab = d.every(x => Math.abs(x) < 1), osc = d.some((x, i) => i && Math.sign(x) !== Math.sign(d[i - 1]) && Math.abs(x) > 5);
           m.innerHTML = `<p>A 20. héten: <b>${f2(B[20], 0)}</b> ügy · nettó áram a végén: ${f2(d[d.length - 1], 0)} / hét</p>` + (stab ? '<p class="ok">A rendszer stabil állapotba ért.</p>' : osc ? '<p class="hiba">A pálya leng: a késleltetett, erős visszacsatolás túllövést okoz.</p>' : '<p class="hiba">A rendszer nem érte el a stabil állapotot: a hátralék tartósan változik.</p>'); }
         rajz(); }},
-    K31: {cim: 'Rendelési politika és biztonsági készlet', alap: {D: 1000, S: 20000, h: 4000, Q: 100, R: 28.2, L: 1, sd: 5, mag: 1},
-      tipp: {kerdes: 'Lili évente 1000 kg kávét használ el, egy rendelés 20 000 Ft-ba kerül, egy kilogramm egyévi tartása 4000 Ft. Hány kilogrammot rendeljen egyszerre?', egyseg: 'kg',
-        valasz: () => '100 kg: Q* = √(2 · 1000 · 20 000 / 4000) = 100, évi 10 rendelés, 400 ezer Ft/év. Havi rendelésnél (kb. 83 kg) a költség csak 1,7%-kal nagyobb, heti rendelésnél 2,7-szeres.'},
-      fn(t, S, ment) {
-        const vez = el('div', {class: 'racs'}), gs = el('div', {class: 'gombsor'}), ki = el('div', {class: 'diagram'}), m = el('div'), ki2 = el('div', {class: 'diagram'}); t.append(vez, gs, ki, m, ki2);
-        const ft = x => Math.round(x).toLocaleString('hu-HU'), inp = {};
-        inp.D = csuszka(vez, 'Éves igény, D (kg/év)', 200, 3000, 50, S.D, v => { S.D = v; ment(); rajz(); }, v => ft(v));
-        inp.S = csuszka(vez, 'Rendelési költség, S (Ft/rendelés)', 2000, 60000, 1000, S.S, v => { S.S = v; ment(); rajz(); }, v => ft(v));
-        inp.h = csuszka(vez, 'Tartási költség, h (Ft/kg/év)', 500, 10000, 250, S.h, v => { S.h = v; ment(); rajz(); }, v => ft(v));
-        inp.Q = csuszka(vez, 'Tételnagyság, Q (kg)', 10, 400, 1, S.Q, v => { S.Q = v; ment(); rajz(); }, v => ft(v));
-        inp.R = csuszka(vez, 'Újrarendelési pont, R (kg)', 0, 150, 0.5, S.R, v => { S.R = v; ment(); rajz(); }, v => f2(v, 1));
-        inp.L = csuszka(vez, 'Átfutási idő, L (hét)', 0, 4, 1, S.L, v => { S.L = v; ment(); rajz(); });
-        inp.sd = csuszka(vez, 'A heti igény szórása (kg)', 0, 15, 0.5, S.sd, v => { S.sd = v; ment(); rajz(); }, v => f2(v, 1));
-        const allit = (k, v, txt) => { S[k] = v; inp[k].value = v; inp[k].previousSibling.querySelector('b').textContent = txt; };
-        gomb(gs, 'Képlet szerinti Q* és 95%-os újrarendelési pont', () => { const q = Math.round(Math.sqrt(2 * S.D * S.S / S.h)), r = Math.round(2 * (S.D / 50 * S.L + 1.645 * S.sd * Math.sqrt(S.L))) / 2;
-          allit('Q', q, ft(q)); allit('R', r, f2(r, 1)); ment(); rajz(); });
-        gomb(gs, 'Új véletlen év', () => { S.mag = (S.mag || 1) + 1; ment(); rajz(); }, 'masodlagos');
-        function szimulal() {
-          const r = rng(1000 + S.mag), d = S.D / 350, sdn = S.sd / Math.sqrt(7), Ln = Math.round(7 * S.L);
-          let keszlet = S.R + S.Q, uton = [], db = 0, hiany = 0, ossz = 0, kiszolg = 0, osszK = 0, ciklusHiany = 0, ebben = false; const pont = [[0, keszlet]];
-          for (let n = 1; n <= 350; n++) {
-            uton = uton.filter(o => { if (o.erk === n) { keszlet += o.q; ebben = false; return false; } return true; });
-            const ig = Math.max(0, d + sdn * normalis(r)), kiad = Math.min(ig, keszlet); ossz += ig; kiszolg += kiad; keszlet -= kiad;
-            if (ig > kiad + 1e-9) { hiany += ig - kiad; if (!ebben) { ciklusHiany++; ebben = true; } }
-            if (keszlet + uton.reduce((a, o) => a + o.q, 0) <= S.R) { db++; if (Ln === 0) { keszlet += S.Q; ebben = false; } else uton.push({q: S.Q, erk: n + Ln}); }
-            osszK += keszlet; pont.push([n / 7, keszlet]); }
-          return {pont, db, hiany, ossz, kiszolg, atlag: osszK / 350, ciklusHiany}; }
+    F18: {cim: 'Belülről jövő hullám', alap: {D0: 100, D1: 110, het: 10, L: 6, Ti: 4, Ts: 4, beta: 0, fedez: 2, hetek: 120},
+      tipp: {kerdes: 'A vevői kereslet a 10. héten egyszer, 10%-kal megnő, utána állandó. A gyár a rendelést a raktárhiány alapján igazítja, de nem veszi számba, ami a hathetes gyártásban már úton van. Hogyan alkalmazkodik a termelés az új, heti 110-es kereslethez?', opciok: ['néhány hét alatt beáll 110-re', 'egyszer túllő, aztán beáll', 'hónapokig lengve hullámzik'],
+        valasz: () => 'Hónapokig lengve hullámzik: a termelés 129-ig fut fel, aztán 95-ig, a kiinduló szint alá esik vissza, és több mint száz hét kell, amíg 1%-on belül beáll. Ha az úton lévő mennyiséget is számba veszed (β = 1), kb. 23 hét alatt beáll.'},
+      fn(t, S, ment) { const vez = el('div', {class: 'racs'}), ki = el('div', {class: 'racs szeles'}), m = el('div'); t.append(vez, ki, m);
+        csuszka(vez, 'Kereslet a lépés után', 90, 140, 1, S.D1, v => { S.D1 = v; ment(); rajz(); });
+        csuszka(vez, 'Gyártási átfutás, L (hét)', 1, 12, 1, S.L, v => { S.L = v; ment(); rajz(); });
+        csuszka(vez, 'Raktár-igazítási idő (hét)', 1, 12, 0.5, S.Ti, v => { S.Ti = v; ment(); rajz(); }, v => f2(v, 1));
+        csuszka(vez, 'Keresletsimítás ideje (hét)', 1, 12, 0.5, S.Ts, v => { S.Ts = v; ment(); rajz(); }, v => f2(v, 1));
+        csuszka(vez, 'Az úton lévő mennyiség figyelembevétele, β', 0, 1, 0.05, S.beta, v => { S.beta = v; ment(); rajz(); }, v => f2(v, 2));
+        csuszka(vez, 'Kívánt raktárfedezet (hét)', 1, 6, 0.5, S.fedez, v => { S.fedez = v; ment(); rajz(); }, v => f2(v, 1));
+        const d1 = el('div', {class: 'diagram'}), d2 = el('div', {class: 'diagram'}); ki.append(d1, d2);
         function rajz() {
-          const q = Math.sqrt(2 * S.D * S.S / S.h), K = Q => S.D / Q * S.S + Q / 2 * S.h, d = S.D / 50, sim = szimulal();
-          const bk = S.R - d * S.L, sig = S.sd * Math.sqrt(S.L), csl = sig > 0 ? Phi(bk / sig) : (bk >= 0 ? 1 : 0), simK = sim.db * S.S + sim.atlag * S.h;
-          vonaldiagram(ki, {sorok: [{nev: 'készlet', pontok: sim.pont, vastag: 1.6}, {nev: 'újrarendelési pont', pontok: [[0, S.R], [50, S.R]], szin: '#00B0B9', szaggatott: true}], xcimke: 'hét', ycimke: 'készlet (kg)', ymin: 0, xmin: 0, xmax: 50, mag: 280});
-          m.innerHTML = tablaHTML(['', 'képlet (átlagos igény)', 'szimuláció (egy év)'], [
-            ['tételnagyság', ft(q) + ' kg (Q*)', ft(S.Q) + ' kg'],
-            ['rendelések száma évente', f2(S.D / q, 1), String(sim.db)],
-            ['rendelési + tartási költség', ft(K(q)) + ' Ft', ft(simK) + ' Ft'],
-            ['a választott Q költsége a képlet szerint', ft(K(S.Q)) + ' Ft (+' + szazalek(K(S.Q) / K(q) - 1) + ')', '–'],
-            ['biztonsági készlet, R − dL', f2(bk, 1) + ' kg', '–'],
-            ['ciklus-kiszolgálási szint', szazalek(csl), sim.db ? szazalek(1 - sim.ciklusHiany / sim.db) : '–'],
-            ['kielégített igény aránya', '–', szazalek(sim.kiszolg / Math.max(1e-9, sim.ossz))]], {szam: [1, 2]}) +
-            (sim.ciklusHiany ? `<p class="hiba">Ebben a szimulált évben ${sim.ciklusHiany} rendelési ciklusban fogyott ki a készlet (összesen ${f2(sim.hiany, 1)} kg kielégítetlen igény).</p>` : '<p class="ok">Ebben a szimulált évben egyszer sem fogyott ki a készlet.</p>') +
-            '<p class="megj">A szimuláció napi bontásban, véletlen igénnyel számol, egy év 50 hét; a szimulált költség a biztonsági készlet tartását is tartalmazza. A rendelést akkor adjuk le, amikor a raktárkészlet és a már megrendelt mennyiség együtt az újrarendelési pont alá esik. A képlet oszlop a determinisztikus EOQ-modellt és a normális közelítést mutatja.</p>';
-          const ym = 3 * K(q) / 1000, sor = f => { const p = []; for (let Q = 10; Q <= 400; Q += 5) { const y = f(Q) / 1000; if (y <= ym) p.push([Q, y]); } return p; };
-          vonaldiagram(ki2, {sorok: [{nev: 'összes', pontok: sor(K), vastag: 2.4}, {nev: 'rendelési', pontok: sor(Q => S.D / Q * S.S), szin: '#7A5C99'}, {nev: 'tartási', pontok: sor(Q => Q / 2 * S.h), szin: '#3E8E63'},
-            {nev: 'választott Q', pontok: [[S.Q, 0], [S.Q, Math.min(ym, K(S.Q) / 1000)]], szin: '#00B0B9', szaggatott: true}], xcimke: 'tételnagyság, Q (kg)', ycimke: 'éves költség (ezer Ft)', ymin: 0, ymax: ym, xmin: 0, xmax: 400, mag: 260}); }
+          const L = Math.round(S.L); let Dv = S.D0, I = S.fedez * S.D0; const pipe = Array(L).fill(S.D0);
+          const K = [], P = [], R = [];
+          for (let h = 0; h <= S.hetek; h++) { const D = h >= S.het ? S.D1 : S.D0;
+            const kesz = pipe.shift(); I = I + kesz - D; Dv = Dv + (D - Dv) / S.Ts;
+            const SL = pipe.reduce((a, b) => a + b, 0), Icel = S.fedez * Dv, SLcel = L * Dv;
+            const O = Math.max(0, Dv + (Icel - I) / S.Ti + S.beta * (SLcel - SL) / S.Ti); pipe.push(O);
+            K.push([h, D]); P.push([h, kesz]); R.push([h, I]); }
+          vonaldiagram(d1, {sorok: [{nev: 'vevői kereslet', pontok: K, szin: '#9aa3ad', szaggatott: true}, {nev: 'termelés (beérkezés a raktárba)', pontok: P, szin: '#285780'}], xcimke: 'hét', ycimke: 'heti mennyiség', ymin: 0, mag: 280, szel: 440});
+          vonaldiagram(d2, {sorok: [{nev: 'raktárkészlet', pontok: R, szin: '#00B0B9'}], xcimke: 'hét', ycimke: 'darab', mag: 280, szel: 440});
+          const csucs = Math.max(...P.map(p => p[1])), lent = Math.min(...P.slice(S.het).map(p => p[1]));
+          let be = -1; for (let h = P.length - 1; h >= 0; h--) if (Math.abs(P[h][1] - S.D1) > 0.01 * S.D1 + 0.05) { be = h + 1; break; }
+          const beall = be > S.hetek ? 'a vizsgált időszakban nem áll be' : `a lépés után kb. ${be - S.het} hét alatt beáll (±1%)`;
+          m.innerHTML = `<p>A termelés csúcsa <b>${f2(csucs, 0)}</b> (a kereslet ${f2(S.D1, 0)}), legalacsonyabb értéke a lépés után ${f2(lent, 0)}. A termelés <b>${beall}</b>.</p>` +
+            (csucs > S.D1 + 0.25 * Math.abs(S.D1 - S.D0) + 1 ? '<p class="hiba">A hullám belülről jön: a késleltetés és a raktár visszatöltése miatt a termelés túllő, majd visszaesik.</p>' : '<p class="ok">A termelés túllövés nélkül igazodik az új kereslethez.</p>') +
+            '<p class="megj">A rendelési szabály: várható kereslet + (kívánt raktár − raktár)/igazítási idő + β·(kívánt úton lévő − úton lévő)/igazítási idő. A β = 0 a sörjáték játékosainak tipikus viselkedése: a már megrendelt, de még meg nem érkezett mennyiséget nem veszik számba.</p>'; }
         rajz(); }},
-    K32: {cim: 'Újságárus-modell', alap: {p: 10000, c: 4000, v: 1000, mu: 120, sd: 30, Q: 120},
-      tipp: {kerdes: 'Kinga 4000 Ft-ért veszi és 10 000 Ft-ért adja a csokrokat, a maradék hétfőn 1000 Ft-ot ér, a várható igény 120 csokor. Kevesebbet, pontosan 120-at vagy többet rendeljen?', opciok: ['kevesebbet', 'pontosan 120-at', 'többet'],
-        valasz: () => 'Többet: a kritikus hányados (10 000 − 4000)/(10 000 − 1000) = 0,667 > 0,5, ezért az optimum a várható igény fölött van: Q* ≈ 120 + 0,43 · 30 ≈ 133 csokor, kb. 622 ezer Ft várható nyereséggel (120 csokornál 612 ezer).'},
-      fn(t, S, ment) {
-        const vez = el('div', {class: 'racs'}), ki = el('div', {class: 'diagram'}), m = el('div'), ki2 = el('div', {class: 'diagram'}); t.append(vez, ki, m, ki2);
-        const ft = x => Math.round(x).toLocaleString('hu-HU');
-        csuszka(vez, 'Eladási ár, p (Ft)', 2000, 20000, 250, S.p, v => { S.p = v; ment(); rajz(); }, v => ft(v));
-        csuszka(vez, 'Beszerzési ár, c (Ft)', 500, 15000, 250, S.c, v => { S.c = v; ment(); rajz(); }, v => ft(v));
-        csuszka(vez, 'Maradványérték, v (Ft)', 0, 8000, 250, S.v, v => { S.v = v; ment(); rajz(); }, v => ft(v));
-        csuszka(vez, 'Várható igény, μ (csokor)', 20, 300, 5, S.mu, v => { S.mu = v; ment(); rajz(); });
-        csuszka(vez, 'Az igény szórása, σ (csokor)', 0, 80, 1, S.sd, v => { S.sd = v; ment(); rajz(); });
-        csuszka(vez, 'Rendelt mennyiség, Q (csokor)', 0, 400, 1, S.Q, v => { S.Q = v; ment(); rajz(); });
-        const eladas = Q => { if (S.sd <= 0) return Math.min(S.mu, Q); const z = (Q - S.mu) / S.sd; return S.mu - S.sd * (phi(z) - z * (1 - Phi(z))); };
-        const nyer = Q => (S.p - S.v) * eladas(Q) - (S.c - S.v) * Q;
-        const elfogy = Q => S.sd > 0 ? 1 - Phi((Q - S.mu) / S.sd) : (Q <= S.mu ? 1 : 0);
-        function rajz() {
-          if (S.c >= S.p) { ki.innerHTML = ki2.innerHTML = ''; m.innerHTML = '<p class="hiba">A beszerzési ár nem kisebb az eladási árnál: nem érdemes rendelni.</p>'; return; }
-          if (S.v >= S.c) { ki.innerHTML = ki2.innerHTML = ''; m.innerHTML = '<p class="hiba">A maradványérték eléri a beszerzési árat: a maradék nem okoz veszteséget, így a modell szerint korlátlanul érdemes rendelni. Csökkentsd a maradványértéket.</p>'; return; }
-          const cr = (S.p - S.c) / (S.p - S.v), z = normInv(cr), qs = S.sd > 0 ? Math.max(0, S.mu + S.sd * z) : S.mu;
-          const xmax = Math.max(S.mu + 4 * S.sd, S.Q, qs) * 1.1, pts = []; for (let i = 0; i <= 200; i++) { const Q = xmax * i / 200; pts.push([Q, nyer(Q) / 1000]); }
-          const ymin = Math.min(0, ...pts.map(p => p[1])), ymax = 1.05 * Math.max(...pts.map(p => p[1]));
-          vonaldiagram(ki, {sorok: [{nev: 'várható nyereség', pontok: pts, vastag: 2.4}, {nev: 'optimum, Q*', pontok: [[qs, ymin], [qs, nyer(qs) / 1000]], szin: '#3E8E63', szaggatott: true},
-            {nev: 'választott Q', pontok: [[S.Q, ymin], [S.Q, nyer(S.Q) / 1000]], szin: '#00B0B9', szaggatott: true}, {nev: 'várható igény', pontok: [[S.mu, ymin], [S.mu, ymax]], szin: '#6B7280', szaggatott: true}],
-            xcimke: 'rendelt mennyiség (csokor)', ycimke: 'várható nyereség (ezer Ft)', ymin, ymax, xmin: 0, xmax, mag: 280});
-          const sorok = [S.Q, qs, S.mu].map(Q => [Q, eladas(Q)]);
-          m.innerHTML = tablaHTML(['', 'választott Q', 'optimum, Q*', 'Q = μ'], [
-            ['rendelés (csokor)', ...sorok.map(([Q]) => ft(Q))],
-            ['várható nyereség', ...sorok.map(([Q]) => ft(nyer(Q)) + ' Ft')],
-            ['várható eladás', ...sorok.map(([, e]) => f2(e, 1))],
-            ['várható maradék', ...sorok.map(([Q, e]) => f2(Q - e, 1))],
-            ['várható elmaradt eladás', ...sorok.map(([, e]) => f2(S.mu - e, 1))],
-            ['minden csokor elfogy (esély)', ...sorok.map(([Q]) => szazalek(elfogy(Q), 0))]], {szam: [1, 2, 3]}) +
-            `<p>Kritikus hányados: (p − c)/(p − v) = ${ft(S.p - S.c)} / ${ft(S.p - S.v)} = <b>${f2(cr, 3)}</b>, z = ${f2(z, 2)}. ` +
-            (cr > 0.5 ? 'Mivel 0,5-nél nagyobb, a várható igénynél <b>többet</b> érdemes rendelni: a hiány drágább, mint a maradék.' : cr < 0.5 ? 'Mivel 0,5-nél kisebb, a várható igénynél <b>kevesebbet</b> érdemes rendelni: a maradék drágább, mint a hiány.' : 'Pontosan 0,5: a várható igényt érdemes rendelni.') + '</p>';
-          if (S.sd > 0) { const dens = [], dm = 100 * phi(0) / S.sd; for (let i = 0; i <= 200; i++) { const x = xmax * i / 200; dens.push([x, 100 * phi((x - S.mu) / S.sd) / S.sd]); }
-            vonaldiagram(ki2, {sorok: [{nev: 'az igény sűrűségfüggvénye', pontok: dens, szin: '#4F7FAD'}, {nev: 'optimum, Q*', pontok: [[qs, 0], [qs, dm]], szin: '#3E8E63', szaggatott: true}, {nev: 'választott Q', pontok: [[S.Q, 0], [S.Q, dm]], szin: '#00B0B9', szaggatott: true}],
-              xcimke: 'igény (csokor)', ycimke: 'esély csokronként (%)', ymin: 0, xmin: 0, xmax, mag: 200}); }
-          else ki2.innerHTML = '<p class="megj">Szórás nélkül az igény biztos, és az optimum maga a várható igény.</p>'; }
+    LV: {cim: 'Ragadozó és zsákmány', alap: {a: 1, b: 0.1, c: 0.02, d: 0.5, x0: 40, y0: 9, hal: 0, ido: 40},
+      tipp: {kerdes: 'A halászat szünetel (a halászati nyomás 0,2-ről 0-ra csökken). Hogyan változik a ragadozók átlagos aránya a fogásban?', opciok: ['csökken', 'nem változik', 'nő'],
+        valasz: () => 'Nő: a modell egyensúlyában a ragadozó átlagos száma (a − h)/b, a zsákmányé (d + h)/c. A halászat megszűnésével a ragadozók átlaga nő, a zsákmányé csökken – ahogy D’Ancona adataiban.'},
+      fn(t, S, ment) { const vez = el('div', {class: 'racs'}), ki = el('div', {class: 'racs szeles'}), m = el('div'); t.append(vez, ki, m);
+        csuszka(vez, 'Zsákmány szaporodása, a', 0.2, 2, 0.05, S.a, v => { S.a = v; ment(); rajz(); }, v => f2(v, 2));
+        csuszka(vez, 'Ragadozás erőssége, b', 0.02, 0.3, 0.01, S.b, v => { S.b = v; ment(); rajz(); }, v => f2(v, 2));
+        csuszka(vez, 'Ragadozó gyarapodása, c', 0.005, 0.06, 0.001, S.c, v => { S.c = v; ment(); rajz(); }, v => f2(v, 3));
+        csuszka(vez, 'Ragadozó pusztulása, d', 0.1, 1.5, 0.05, S.d, v => { S.d = v; ment(); rajz(); }, v => f2(v, 2));
+        csuszka(vez, 'Halászati nyomás, h', 0, 0.4, 0.02, S.hal, v => { S.hal = v; ment(); rajz(); }, v => f2(v, 2));
+        csuszka(vez, 'Kezdeti zsákmány', 5, 100, 1, S.x0, v => { S.x0 = v; ment(); rajz(); });
+        csuszka(vez, 'Kezdeti ragadozó', 1, 30, 1, S.y0, v => { S.y0 = v; ment(); rajz(); });
+        const d1 = el('div', {class: 'diagram'}), d2 = el('div', {class: 'diagram'}); ki.append(d1, d2);
+        function rajz() { const dt = 0.01, a = S.a - S.hal, d = S.d + S.hal; let x = S.x0, y = S.y0; const X = [[0, x]], Y = [[0, y]], F = [[x, y]];
+          const f = (x, y) => [a * x - S.b * x * y, S.c * x * y - d * y];
+          for (let k = 1; k <= S.ido / dt; k++) { const k1 = f(x, y), k2 = f(x + dt / 2 * k1[0], y + dt / 2 * k1[1]), k3 = f(x + dt / 2 * k2[0], y + dt / 2 * k2[1]), k4 = f(x + dt * k3[0], y + dt * k3[1]);
+            x += dt / 6 * (k1[0] + 2 * k2[0] + 2 * k3[0] + k4[0]); y += dt / 6 * (k1[1] + 2 * k2[1] + 2 * k3[1] + k4[1]); x = Math.max(x, 1e-6); y = Math.max(y, 1e-6);
+            if (k % 10 === 0) { X.push([k * dt, x]); Y.push([k * dt, y]); F.push([x, y]); } }
+          vonaldiagram(d1, {sorok: [{nev: 'zsákmány', pontok: X, szin: '#00B0B9'}, {nev: 'ragadozó', pontok: Y, szin: '#285780'}], xcimke: 'idő (év)', ycimke: 'egyedszám', ymin: 0, mag: 280, szel: 440});
+          vonaldiagram(d2, {sorok: [{nev: 'pálya az állapotsíkon', pontok: F}], xcimke: 'zsákmány', ycimke: 'ragadozó', xmin: 0, ymin: 0, mag: 280, szel: 440});
+          const xs = d / S.c, ys = a / S.b;
+          m.innerHTML = a <= 0 ? '<p class="hiba">A halászat erősebb, mint a zsákmány szaporodása: a zsákmány, és vele a ragadozó is eltűnik.</p>' :
+            `<p>Egyensúly: zsákmány <b>${f2(xs, 1)}</b>, ragadozó <b>${f2(ys, 1)}</b> (a ragadozók aránya ${f2(100 * ys / (xs + ys), 0)}%). Az egyensúly körül a pályák zárt görbék: a ragadozó negyed periódussal lemaradva követi a zsákmányt.</p>` +
+            '<p class="megj">A modell: zsákmány′ = (a − h)·x − b·x·y, ragadozó′ = c·x·y − (d + h)·y. A halászat (h) mindkét fajt gyéríti; a ragadozók átlaga (a − h)/b, a zsákmányé (d + h)/c.</p>'; }
         rajz(); }},
     K33: {cim: 'Állapottér és stabilitás', alap: {alfa: 0.5, tau: 2, x0: 40, het: 30, folyt: false},
       tipp: {kerdes: 'Orsi a kapacitást hetente igazítja (α = 0,5). Mi történik a 40 ügyes többlethátralékkal, ha τ = 0,8 hét alatt akarja ledolgozni?', opciok: ['gyorsabban visszaáll a célszintre', 'lengve, de visszaáll', 'egyre nagyobb lengésekkel távolodik'],

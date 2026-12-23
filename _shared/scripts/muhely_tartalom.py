@@ -379,19 +379,20 @@ _bovit(15,
         ("Mit jelent a hat szigma 3,4 ppm-es célértéke?", "A ±6σ-s tűrés melletti selejtarányt arra az esetre, ha a folyamat átlaga hosszú távon 1,5σ-t elvándorol; középre állított folyamatnál a selejt kb. 0,002 ppm lenne.")])
 
 _bovit(18,
- cel=["gazdaságos tételnagyságot, biztonsági készletet és az újságárus-modell optimumát számítani", "állapottér-modell stabilitását sajátértékekkel megítélni", "bifurkációt és kaotikus viselkedést felismerni és jellemezni"],
- feladat=["A **K31** nézetben tippeld meg Lili gazdaságos tételnagyságát (100 kg), majd állítsd be a képlet szerinti értékeket. Hány kifogyás történik egy szimulált évben, és mi változik, ha az igény szórását megduplázod?",
-          "A **K32** nézetben keresd meg Kinga optimális rendelését (133 csokor). Hogyan változik, ha a maradék semmit sem ér (kb. 128), illetve ha a beszerzési ár 5000 Ft (kb. 124)?",
+ cel=["felismerni, hogyan kelt a késleltetett visszacsatolás belülről jövő hullámot, és mit tehetsz ellene", "két egymásra ható készlet ciklusát értelmezni", "állapottér-modell stabilitását sajátértékekkel megítélni", "bifurkációt és kaotikus viselkedést felismerni és jellemezni"],
+ feladat=["Az **F18** nézetben a vevői kereslet a 10. héten egyszer, 10%-kal megnő. Figyeld meg, mennyit lő túl a termelés (129), és hány hét alatt áll be. Ezután növeld az úton lévő mennyiség figyelembevételét (β) 0-ról 1-re, és rövidítsd a raktár-igazítási időt 4-ről 2 hétre. Mi történik?",
+          "Az **LV** nézetben állítsd a halászati nyomást 0,2-re, majd 0-ra. Hogyan változik a ragadozók átlagos aránya, és hogyan magyarázza ez D'Ancona megfigyelését?",
           "A **K33** nézetben keresd meg azt a lebontási időt, amelynél a heti döntésekkel működő rendszer elveszíti stabilitását (τ = 1 hét). Kapcsold be a folytonos összevetést: miért stabil az minden τ mellett?",
           "A **K34** nézetben emeld a megtakarítási rátát 25%-ról 50%-ra, majd állítsd az aranyszabály szerinti s = α értékre. Mi történik az egyensúlyi fogyasztással? Adj egy 20%-os innovációs lökést a 80. évben.",
           "A **K35** nézetben lépkedj végig az R = 2,8; 3,2; 3,5; 3,83 és 3,9 értékeken. Hány érték ismétlődik hosszú távon, mekkora a Ljapunov-exponens, és hány lépés után válik el a két közeli pálya?"],
- szemp=["A készletezési modellekben a költségek mértékegysége (Ft/év, Ft/darab) következetes, és a kiszolgálási szint jelentése meg van nevezve.",
+ szemp=["A modellben a készletek és az áramok elkülönülnek, minden áramhoz időegység tartozik, és a késleltetések meg vannak nevezve.",
+        "A lengés magyarázata a rendszer szerkezetére (késleltetés, visszacsatolás, úton lévő mennyiség) épül, nem külső zavarra.",
         "A stabilitás megítélése a sajátértékeken alapul, és a döntési ritmus hatása meg van vizsgálva.",
         "A kaotikus viselkedés megállapítása a Ljapunov-exponensen vagy a közeli pályák széttartásán alapul, nem egyetlen szabálytalannak látszó idősoron."],
- onell=[("Miért lapos a költséggörbe a gazdaságos tételnagyság körül, és mi ennek a gyakorlati haszna?", "Mert az optimumban a rendelési és a tartási költség változása kiegyenlíti egymást; ezért egy kerekített vagy kényelmes rendelési ritmus (például havi) csak kis többletköltséggel jár."),
+ onell=[("Miért csillapítja a lengést, ha a rendelésnél az úton lévő mennyiséget is figyelembe veszed?", "Mert a raktárhiányt így nem rendeled meg újra minden héten, amíg az első rendelés még a gyártásban van; a túlrendelés elmarad, és a termelés túllövés nélkül igazodik az új kereslethez."),
         ("Mi okozza a hátralékmodell instabilitását τ < 1 hét esetén?", "A heti döntési ritmus: a folytonos változat minden τ mellett stabil, a heti igazítás viszont túlkorrigál, ha a vezető egy hétnél rövidebb idő alatt akarja ledolgozni a többletet."),
         ("Mit jelent a pozitív Ljapunov-exponens?", "Hogy a közeli pályák átlagosan exponenciálisan távolodnak egymástól: a rendszer kaotikus, és a pontos előrejelzés horizontja véges.")],
- prompt=["Egy készletezési helyzetet írok le [termék, éves igény, rendelési és tartási költség, átfutási idő, heti igényingadozás]. Számold ki a gazdaságos tételnagyságot és a 95%-os kiszolgálási szinthez tartozó újrarendelési pontot, és sorold fel, mely feltevések (egyenletes igény, független heti igények, állandó átfutási idő) nem teljesülnek valószínűleg ebben a helyzetben. Jelöld, ha egy adatot becsültél, és ne találj ki hivatkozást."])
+ prompt=["Egy ismétlődő hullámzást írok le a szervezetünkben [mi ingadozik, milyen ütemben, milyen döntések kapcsolódnak hozzá, mennyi idő alatt hatnak]. Rajzold fel szövegesen a készleteket, az áramokat, a visszacsatolási hurkokat és a késleltetéseket, és mondd meg, melyik hurok okozhatja belülről a hullámot. Jelöld, ha egy kapcsolatot csak feltételezel, és ne találj ki hivatkozást."])
 
 _bovit(19,
  cel=["várakozási sort születési–halálozási folyamatként modellezni és a Little-törvényt alkalmazni"],

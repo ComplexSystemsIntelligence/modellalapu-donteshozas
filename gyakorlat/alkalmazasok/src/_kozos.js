@@ -36,7 +36,7 @@ function vonaldiagram(tarolo, o) {
   else { if (ymax === ymin) { ymax += 1; } if (o.ymin === undefined && ymin > 0 && ymin < 0.3 * ymax) ymin = 0; }
   const X = x => m.b + (x - xmin) / (xmax - xmin) * (W - m.b - m.j);
   const Y = y => { const v = o.logy ? Math.log10(y) : y; return H - m.a - (v - ymin) / (ymax - ymin) * (H - m.a - m.f); };
-  let s = `<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:${W}px" role="img">`;
+  let s = `<svg viewBox="0 0 ${W} __MAGASSAG__" width="100%" style="max-width:${W}px" role="img">`;
   const xt = tengelyLepes(xmin, xmax, 6);
   const yt = o.logy ? Array.from({length: ymax - ymin + 1}, (_, i) => ymin + i) : tengelyLepes(ymin, ymax, 5);
   for (const t of yt) { const yy = o.logy ? H - m.a - (t - ymin) / (ymax - ymin) * (H - m.a - m.f) : Y(t);
@@ -48,8 +48,11 @@ function vonaldiagram(tarolo, o) {
   o.sorok.forEach((sr, i) => { const szin = sr.szin || SZINEK[i % SZINEK.length];
     const d = sr.pontok.filter(p => isFinite(p[1]) && (!o.logy || p[1] > 0)).map((p, k) => (k ? 'L' : 'M') + X(p[0]).toFixed(1) + ',' + Y(p[1]).toFixed(1)).join('');
     s += `<path d="${d}" fill="none" stroke="${szin}" stroke-width="${sr.vastag || 2}" ${sr.szaggatott ? 'stroke-dasharray="6 4"' : ''}/>`; });
-  let ly = m.f + 4; o.sorok.forEach((sr, i) => { if (!sr.nev) return; const szin = sr.szin || SZINEK[i % SZINEK.length];
-    s += `<line x1="${W - m.j - 190}" x2="${W - m.j - 170}" y1="${ly + 6}" y2="${ly + 6}" stroke="${szin}" stroke-width="2.5" ${sr.szaggatott ? 'stroke-dasharray="6 4"' : ''}/><text x="${W - m.j - 165}" y="${ly + 10}" font-size="11" fill="#1F2933">${sr.nev}</text>`; ly += 16; });
+  // jelmagyarázat a diagram alatt, hogy ne takarja a görbéket
+  let lx = m.b, ly = H + 4, sorok = 0; o.sorok.forEach((sr, i) => { if (!sr.nev) return; const szin = sr.szin || SZINEK[i % SZINEK.length];
+    const w = 34 + 6.4 * sr.nev.length; if (lx > m.b && lx + w > W - m.j) { lx = m.b; ly += 18; } if (!sorok) sorok = 1; else if (lx === m.b) sorok++;
+    s += `<line x1="${lx}" x2="${lx + 20}" y1="${ly + 6}" y2="${ly + 6}" stroke="${szin}" stroke-width="2.5" ${sr.szaggatott ? 'stroke-dasharray="6 4"' : ''}/><text x="${lx + 25}" y="${ly + 10}" font-size="11" fill="#1F2933">${sr.nev}</text>`; lx += w + 10; });
+  s = s.replace('__MAGASSAG__', String(H + (sorok ? (ly - H) + 18 : 0)));
   tarolo.innerHTML = s + '</svg>';
 }
 // Vízszintes oszlopdiagram. adatok: [{nev, ertek, szin}], log: logaritmikus tengely
