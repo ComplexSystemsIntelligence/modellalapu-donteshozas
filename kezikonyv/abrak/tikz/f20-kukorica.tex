@@ -1,0 +1,19 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{peabra}
+% Ryan–Gross: a hibrid kukorica terjedése Iowában (szemléltető S-görbe). ~132 mm
+\begin{document}
+\begin{tikzpicture}[nincs elvalasztas]
+\begin{axis}[width=78mm, height=60mm, xmin=1926.5, xmax=1941.5, ymin=0, ymax=105, axis lines=left,
+  xlabel={év}, ylabel={áttért gazdák aránya [\%]}, every axis label/.style={font=\small}, ticklabel style={font=\small},
+  xtick={1927,1930,1933,1936,1939,1941}, xticklabel style={/pgf/number format/1000 sep={}}, ytick={0,25,50,75,100}, grid=major, grid style={peSzurkeH}]
+  \addplot[peKek, line width=1.8pt, smooth] coordinates {(1927.00,0.0) (1927.25,0.0) (1927.50,0.0) (1927.75,0.0) (1928.00,0.1) (1928.25,0.1) (1928.50,0.1) (1928.75,0.1) (1929.00,0.1) (1929.25,0.2) (1929.50,0.2) (1929.75,0.3) (1930.00,0.3) (1930.25,0.4) (1930.50,0.5) (1930.75,0.7) (1931.00,0.9) (1931.25,1.1) (1931.50,1.4) (1931.75,1.7) (1932.00,2.2) (1932.25,2.8) (1932.50,3.5) (1932.75,4.4) (1933.00,5.5) (1933.25,6.8) (1933.50,8.5) (1933.75,10.6) (1934.00,13.0) (1934.25,15.9) (1934.50,19.4) (1934.75,23.4) (1935.00,27.9) (1935.25,32.9) (1935.50,38.3) (1935.75,44.1) (1936.00,50.0) (1936.25,55.9) (1936.50,61.7) (1936.75,67.1) (1937.00,72.1) (1937.25,76.6) (1937.50,80.6) (1937.75,84.1) (1938.00,87.0) (1938.25,89.4) (1938.50,91.5) (1938.75,93.2) (1939.00,94.5) (1939.25,95.6) (1939.50,96.5) (1939.75,97.2) (1940.00,97.8) (1940.25,98.3) (1940.50,98.6) (1940.75,98.9) (1941.00,99.1)};
+  \node[font=\small, text=peSzurke, anchor=west, align=left] at (axis cs:1927.2,14) {lassú kezdet:\\kevés úttörő};
+  \node[font=\small, text=peKek, anchor=east, align=right] at (axis cs:1935.6,62) {a szomszédok\\példája gyorsít};
+  \node[font=\small, text=peSzurke, anchor=east, align=right] at (axis cs:1941.2,76) {telítődés};
+\end{axis}
+\node[doboz=38mm, anchor=north west, align=left] (a) at (72mm,50mm) {\textbf{Honnan hallottak róla?}\\az ügynöktől\\{\normalfont\small külső hatás}};
+\node[kiemeltdoboz=38mm, anchor=north west, align=left] (b) at (72mm,24mm) {\textbf{Mi győzte meg őket?}\\a szomszéd termése\\{\normalfont\small utánzás}};
+\draw[nyil] (a) -- (b);
+\node[felirat, text width=124mm] at (56mm,-15mm) {Szemléltető görbe a Ryan–Gross-vizsgálat alapján: 1927 táján jelent meg a hibrid vetőmag, és alig több mint tíz év alatt szinte minden gazda áttért rá.};
+\end{tikzpicture}
+\end{document}
