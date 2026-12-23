@@ -30,22 +30,22 @@ A lista elemeit 0-tól számozzuk: `jeloltek[0]` az első, `jeloltek[-1]` az uto
 
 ## Elágazás, ciklus és függvény {#sec-py-vezerles}
 
-A Python a **behúzással** jelöli, mely sorok tartoznak egy függvényhez, ciklushoz vagy elágazáshoz; a sor végi kettőspont nyit egy ilyen blokkot. A gazdaságos rendelési tételt ([-@sec-keszletezes]. szakasz) függvénybe írva:
+A Python a **behúzással** jelöli, mely sorok tartoznak egy függvényhez, ciklushoz vagy elágazáshoz; a sor végi kettőspont nyit egy ilyen blokkot. A szállítási döntés várható költségét ([-@sec-dontesi-kuszob]. szakasz) függvénybe írva:
 
 ```python
-def eoq(D, S, h):
-    """Gazdaságos rendelési tétel: Q* = gyök(2DS/h)."""
-    return (2 * D * S / h) ** 0.5
+def varhato_koltseg(p, kozut=200, potlas=400):
+    """A közúti szállítás várható költsége (ezer Ft), ha p a késés esélye."""
+    return (1 - p) * kozut + p * (kozut + potlas)
 
-for h in [100, 200, 400]:          # tartási költség, Ft/db/év
-    Q = eoq(D=3600, S=5000, h=h)
-    if Q >= 500:
-        print(h, "nagy tétel:", round(Q))
+for p in [0.2, 0.4, 0.6]:           # a késés valószínűsége
+    EV = varhato_koltseg(p)
+    if EV < 400:                     # a légi szállítás biztos díja
+        print(p, "közúti szállítás:", round(EV))
     else:
-        print(h, "kis tétel:", round(Q))
+        print(p, "légi szállítás:", round(EV))
 ```
 
-A kimenet három sor: `100 nagy tétel: 600`, `200 kis tétel: 424`, `400 kis tétel: 300`. A hatványozás jele a `**` (a `^` mást jelent!), a `def` új függvényt vezet be, a `return` adja vissza az eredményt. Ugyanez egy sorban, **listaértelmezéssel**: `[round(eoq(3600, 5000, h)) for h in (100, 200, 400)]`, amely a `[600, 424, 300]` listát adja.
+A kimenet három sor: `0.2 közúti szállítás: 280`, `0.4 közúti szállítás: 360`, `0.6 légi szállítás: 440`. A szorzás jele a `*`, a hatványozásé a `**` (a `^` mást jelent!), a `def` új függvényt vezet be, a `return` adja vissza az eredményt, a függvény paramétereinek pedig alapértéke is lehet (`kozut=200`). Ugyanez egy sorban, **listaértelmezéssel**: `[round(varhato_koltseg(p)) for p in (0.2, 0.4, 0.6)]`, amely a `[280, 360, 440]` listát adja.
 
 ## NumPy: számolás tömbökkel {#sec-py-numpy}
 
