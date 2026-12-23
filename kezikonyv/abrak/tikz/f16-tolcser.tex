@@ -1,0 +1,32 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{peabra}
+% Előrejelzés kontra forgatókönyvek: a jövő tölcsére. ~132 mm
+\begin{document}
+\begin{tikzpicture}[x=0.88mm,y=1mm, nincs elvalasztas]
+  \begin{scope}
+    \node[font=\cimbetu\small, text=peSotet, anchor=west] at (0,52) {egy előrejelzés};
+    \draw[nyil, peSotet] (0,0) -- (58,0) node[below left, font=\small, text=peSzoveg] {idő};
+    \draw[peSotet] (0,0) -- (0,48);
+    \draw[peKek, line width=1.6pt] plot[smooth] coordinates {(0,18) (10,20) (20,21) (28,22)};
+    \draw[peKek, line width=1.6pt, dash pattern=on 5pt off 3pt] (28,22) -- (56,27);
+    \fill[peKek!12] (28,22) -- (56,31) -- (56,23) -- cycle;
+    \node[font=\small, text=peKek, anchor=west, align=left] at (30,36) {„a legvalószínűbb\\jövő”, szűk sávval};
+    \draw[peSzurke] (28,0) -- (28,46); \node[font=\footnotesize, text=peSzurke, anchor=south] at (28,46) {ma};
+  \end{scope}
+  \begin{scope}[shift={(72,0)}]
+    \node[font=\cimbetu\small, text=peSotet, anchor=west] at (0,52) {forgatókönyvek};
+    \draw[nyil, peSotet] (0,0) -- (58,0) node[below left, font=\small, text=peSzoveg] {idő};
+    \draw[peSotet] (0,0) -- (0,48);
+    \fill[peKiemelH] (28,22) -- (56,46) -- (56,3) -- cycle;
+    \draw[peKek, line width=1.6pt] plot[smooth] coordinates {(0,18) (10,20) (20,21) (28,22)};
+    \draw[peZold, line width=1.4pt] plot[smooth] coordinates {(28,22) (40,30) (56,40)};
+    \draw[peLila, line width=1.4pt] plot[smooth] coordinates {(28,22) (40,23) (56,24)};
+    \draw[pePiros, line width=1.4pt] plot[smooth] coordinates {(28,22) (36,21) (42,12) (56,7)};
+    \node[font=\small, text=peZold, anchor=west] at (57,40) {A};
+    \node[font=\small, text=peLila, anchor=west] at (57,24) {B};
+    \node[font=\small, text=pePiros, anchor=west] at (57,7) {C: a törés};
+    \draw[peSzurke] (28,0) -- (28,46); \node[font=\footnotesize, text=peSzurke, anchor=south] at (28,46) {ma};
+  \end{scope}
+  \node[draw=peKiemel, fill=peKiemelH, rounded corners=3pt, text width=116mm, align=left, font=\small, anchor=north west] at (0,-8) {A forgatókönyv nem jóslat: néhány belsőleg következetes, egymástól érdemben eltérő jövő, amelyekre a döntést próbára tesszük. A legfontosabb gyakran az, amelyik a jelenlegi gondolkodással a legjobban ütközik.};
+\end{tikzpicture}
+\end{document}

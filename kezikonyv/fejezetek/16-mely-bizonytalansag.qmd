@@ -2,13 +2,19 @@
 
 ![](../abrak/gen/terkep-16.svg){width=100%}
 
-::: {.kartya kartya="F16" title="Mi történik, ha a jövő másképp alakul?" demo="h16-stresszteszt#K14"}
-Teréz büszke volt a gondosan pontozott költségtervre. Aztán egy viharos héten napokig nem volt áram a telephelyen, és kiderült, hogy a legjobbnak pontozott megoldás ilyenkor szinte használhatatlan. Erre a forgatókönyvre korábban senki sem gondolt.
+::: {.kartya kartya="F16" title="Felkészülni arra, amit senki sem jósolt meg" demo="h16-stresszteszt#K14" statusz="valós"}
+Az 1960-as évek végén az olajipar a világ egyik legkiszámíthatóbb iparágának számított. Az olajár évek óta alacsony és stabil volt, a kereslet évről évre nőtt, a cégek pedig egyszerűen meghosszabbították a múlt trendjeit. A Royal Dutch/Shell londoni tervezési csoportjában egy francia közgazdász, Pierre Wack, és kollégája, Ted Newland, másként gondolkodott. Nem azt kérdezték, mi lesz a *legvalószínűbb* jövő, hanem azt, milyen eltérő jövők *lehetségesek*, és mi következne belőlük [@wack1985a].
 
-**A lényeg:** Egy újabb, hihető forgatókönyv feltárhatja a korábbi ajánlás sérülékenységét és egy tartalékmegoldás értékét.
+1972-ben a csoport olyan forgatókönyveket mutatott be a cég vezetőinek, amelyekben az olajtermelő országok átveszik az irányítást a készleteik fölött, és az ár hirtelen megugrik. Ez akkor sokak számára elképzelhetetlennek tűnt. Wack és társai azt is megtanulták, hogy egy forgatókönyv csak akkor ér valamit, ha megváltoztatja a vezetők gondolkodását: ha elég részletes és hihető ahhoz, hogy a vezetők végiggondolják, mit tennének benne [@wack1985b].
 
-**Kérdés:** Melyik kimaradt eseménnyel terhelnéd meg először a saját tervedet?
+1973 októberében kitört az olajválság, az ár néhány hónap alatt a többszörösére nőtt. A Shell vezetése nem tudta, *mikor* jön a válság, de felkészült arra, *hogy* jöhet. A cég gyorsabban alkalmazkodott, mint a versenytársai, és az évtized végére az iparág egyik legerősebb szereplőjévé vált [@wack1985a].
+
+**A lényeg:** Ha a jövő valószínűségeit nem lehet megbízhatóan megbecsülni, nem érdemes egyetlen előrejelzésre építeni. Olyan döntés kell, amely sok hihető jövőben megállja a helyét, és amely módosítható, ha a jövő másként alakul.
+
+**Kérdés:** Melyik jövőt tartod ma elképzelhetetlennek a saját szakterületeden – és mit tennél, ha mégis bekövetkezne?
 :::
+
+![Egy előrejelzés és a forgatókönyvek. Az előrejelzés egyetlen „legvalószínűbb” pályát rajzol, szűk sávval. A forgatókönyvek néhány, egymástól érdemben eltérő jövőt dolgoznak ki, köztük azt is, amelyik a mostani gondolkodással a legjobban ütközik.](../abrak/gen/f16-tolcser.svg){#fig-tolcser width=100%}
 
 A döntési fa és a Monte Carlo-szimuláció egyaránt feltételezi, hogy a bizonytalanságot valószínűségekkel le tudjuk írni. Sok fontos döntésnél ez nem teljesül. Nem tudjuk, mekkora eséllyel duplázódik meg az energiaár, milyen szabályozás jön öt év múlva, vagy bekövetkezik-e egy tartós regionális infrastruktúra-kiesés. A szakértők sem értenek egyet abban, milyen jövőképek hihetők, és mekkora az esélyük. Az ilyen helyzetet **mély bizonytalanságnak** (*deep uncertainty*) nevezzük [@lempert2003; @marchau2019]. Ez a fejezet olyan eszközöket mutat be, amelyekkel valószínűségek nélkül is megalapozott, robusztus és felülvizsgálható döntés hozható.
 
@@ -27,7 +33,7 @@ A fejezet az ismert kockázat és a mély bizonytalanság különbségével kezd
 
 ## Ismert kockázat és vitatott jövőkép {#sec-kockazat-vs-melybiz}
 
-A közgazdaságtan régóta megkülönbözteti a **kockázatot**, amelynél a lehetséges kimenetelek és a valószínűségeik ismertek, és a **bizonytalanságot**, amelynél nem. A döntéstámogatásban ez a különbség fokozatos. Egy vonat lekésési esélye a tapasztalatokból jól becsülhető: ez kockázat. Az energiaár öt év múlva bizonytalan, de a lehetséges értékek tartományáról van elképzelésünk: ez egy szimulációval kezelhető bizonytalanság. Egy új szabályozás tartalma, egy technológiai áttörés vagy egy tartós infrastruktúra-kiesés viszont olyan, amelynél a szakértők sem értenek egyet abban, mi hihető, és egy valószínűség megadása önkényes lenne. Ez a **mély bizonytalanság**.
+A közgazdaságtan régóta megkülönbözteti a **kockázatot**, amelynél a lehetséges kimenetelek és a valószínűségeik ismertek, és a **bizonytalanságot**, amelynél nem. A döntéstámogatásban ez a különbség fokozatos. Egy szállítmány késésének esélye a tapasztalatokból jól becsülhető: ez kockázat. Az energiaár öt év múlva bizonytalan, de a lehetséges értékek tartományáról van elképzelésünk: ez egy szimulációval kezelhető bizonytalanság. Egy új szabályozás tartalma, egy technológiai áttörés vagy egy tartós infrastruktúra-kiesés viszont olyan, amelynél a szakértők sem értenek egyet abban, mi hihető, és egy valószínűség megadása önkényes lenne. Ez a **mély bizonytalanság**.
 
 Mély bizonytalanságnál a döntéstámogatás célja megváltozik. Nem a várható értéket maximalizáljuk egy bizonytalan valószínűség-eloszlás alapján, hanem olyan döntést keresünk, amely sok hihető jövőben elfogadhatóan teljesít (**robusztus**), és amely módosítható, ha a jövő a vártnál másként alakul (**adaptív**) [@lempert2003; @haasnoot2013].
 
@@ -41,7 +47,7 @@ A bázisszámítás szerint D a legjobb. Négy stresszforgatókönyvben újrasz�
 **Kérdés:** Inkább a bázisban legjobb megoldást választanád, vagy azt, amelyik a legrosszabb esetben is elfogadható?
 :::
 
-A **forgatókönyv** egy hihető, belsőleg következetes jövőkép, amely nem előrejelzés, hanem egy „mi lenne, ha” kérdés kidolgozása. A **stresszteszt** egy döntési javaslatot kedvezőtlen, de hihető forgatókönyvekkel terhel meg, és azt vizsgálja, hol válik sérülékennyé. A forgatókönyvek kiválasztásánál nem az a cél, hogy a legvalószínűbbeket fedjük le, hanem az, hogy a döntés szempontjából *különböző* jövőket vizsgáljunk.
+A **forgatókönyv** egy hihető, belsőleg következetes jövőkép, amely nem előrejelzés, hanem egy „mi lenne, ha” kérdés kidolgozása ([-@fig-tolcser]. ábra). A **stresszteszt** egy döntési javaslatot kedvezőtlen, de hihető forgatókönyvekkel terhel meg, és azt vizsgálja, hol válik sérülékennyé. A forgatókönyvek kiválasztásánál nem az a cél, hogy a legvalószínűbbeket fedjük le, hanem az, hogy a döntés szempontjából *különböző* jövőket vizsgáljunk.
 
 ::: {.eset eset="2" title="CASE02 – Négy stresszforgatókönyv"}
 A bázis mellett négy forgatókönyvet vizsgálunk, mindegyiket a nyers adatok módosításával, a bázissúlyokkal és a rögzített horgonyokkal értékelve.
@@ -88,9 +94,13 @@ Egy szolgáltatás évek óta zavartalanul működik, a kockázati táblázat sz
 **Kérdés:** Mi lenne a te rendszered „sosem látott” eseménye, és mennyire bírná ki?
 :::
 
-Nassim Nicholas Taleb **fekete hattyúnak** nevezi azt a ritka, nagy hatású eseményt, amely a korábbi tapasztalatok alapján váratlan, utólag mégis magyarázhatónak tűnik [@taleb2007]. Az elnevezés arra utal, hogy Európában sokáig minden ismert hattyú fehér volt, és ebből arra következtettek, hogy minden hattyú fehér, amíg Ausztráliában fekete hattyúkat nem találtak. A gondolat a döntéstámogatás számára két tanulságot hordoz.
+Európában évszázadokig minden ismert hattyú fehér volt, és a „fekete hattyú” a lehetetlen dolgok szinonimája lett. 1697-ben aztán egy holland expedíció Nyugat-Ausztráliában fekete hattyúkat látott. Egyetlen megfigyelés elég volt ahhoz, hogy évszázadok tapasztalata érvényét veszítse. Ma **fekete hattyúnak** nevezzük azt a ritka, nagy hatású eseményt, amely a korábbi tapasztalatok alapján váratlan, utólag mégis magyarázhatónak tűnik [@taleb2007].
 
-Az első **ismeretelméleti**: a múltbeli adatokból nem lehet megbecsülni annak a valószínűségét, ami még soha nem fordult elő. Egy pontosnak látszó kockázati szám ilyenkor hamis biztonságot ad. A második **gyakorlati**: ha az esemény valószínűségét nem tudjuk megbecsülni, a *sérülékenységünket* akkor is vizsgálhatjuk. Mi történne a rendszerrel, ha egy ilyen esemény bekövetkezne? Mennyire tudna alkalmazkodni? A stresszteszt éppen ezt a kérdést teszi fel. A *The Decision Book* is ebből a szemszögből tárgyalja a fekete hattyú modellt [@krogerus2011].
+A jelenség lényegét egy egyszerű kép mutatja meg. Egy pulykát ezer napon át minden reggel megetetnek. Minden nap újabb bizonyíték arra, hogy az ember a barátja, és a pulyka magabiztossága napról napra nő. Az ezeregyedik nap hálaadás napja. A pulyka számára a legnagyobb biztonság érzése éppen a legnagyobb veszély pillanatában érkezett [@taleb2007].
+
+A vállalati és a mérnöki világban is ismerjük ezt. A fukusimai atomerőművet olyan szökőárra tervezték, amilyet a korábbi adatok alapján reálisnak tartottak; 2011 márciusában a hullám ennél jóval magasabb volt, elárasztotta a telephelyet, és a tartalék áramellátás is leállt [@iaea2015]. A gondolat a döntéstámogatás számára két tanulságot hordoz.
+
+Az első **ismeretelméleti**: a múltbeli adatokból nem lehet megbecsülni annak a valószínűségét, ami még soha nem fordult elő. Egy pontosnak látszó kockázati szám ilyenkor hamis biztonságot ad. A második **gyakorlati**: ha az esemény valószínűségét nem tudjuk megbecsülni, a *sérülékenységünket* akkor is vizsgálhatjuk. Mi történne a rendszerrel, ha egy ilyen esemény bekövetkezne? Mennyire tudna alkalmazkodni? A stresszteszt éppen ezt a kérdést teszi fel.
 
 ::: {.demo app="h16-stresszteszt" nezet="D39" magassag="860" title="Próbáld ki: egy hiányzó stresszeset"}
 A bázismodellből egy forgatókönyv hiányzik. Add hozzá, és figyeld meg, mennyire változik az ajánlás, és mekkora lesz a korábbi nyertes megbánása.
@@ -99,6 +109,16 @@ A bázismodellből egy forgatókönyv hiányzik. Add hozzá, és figyeld meg, me
 ::: {.hiba title="Ismeretlen szélsőségnek ne adjunk önkényes pontos valószínűséget"}
 Csábító egy ritka eseménynek „egy a tízezerhez” valószínűséget adni, hogy beférjen a várható értékes számításba. Ha ennek a számnak nincs alapja, a számítás pontosnak látszik, de valójában egy önkényes feltevést rejt el. Mély bizonytalanságnál őszintébb a forgatókönyvet valószínűség nélkül, stressztesztként kezelni, és megkérdezni, mit tennénk, ha bekövetkezne.
 :::
+
+## Kockázati intelligencia: mennyire ismered a saját bizonytalanságodat? {#sec-kockazati-intelligencia}
+
+![Kalibráció: a kimondott valószínűség és a tényleges gyakoriság (szemléltető). A jól kalibrált előrejelző pontjai az átló mentén vannak; a túlzottan magabiztos szakértő 90%-os bizonyossága csak kétharmados találatot jelent.](../abrak/gen/f16-kalibracio.svg){#fig-kalibracio-mely width=78%}
+
+A mély bizonytalanság nem jelenti azt, hogy semmit sem tudunk. Azt jelenti, hogy pontosan kell tudnunk, *mennyit* tudunk. Ezt a képességet a brit filozófus, Dylan Evans **kockázati intelligenciának** nevezte el: annak a képességét, hogy reálisan meg tudd becsülni, mennyire vagy biztos valamiben [@evans2012].
+
+Kiderült, hogy ebben a legtöbb szakértő rosszabb, mint gondolná. Ha tíz kérdésre adnak „90%-os biztonsággal” egy-egy intervallumot, gyakran csak öt-hat esik bele a helyes válaszba ([-@sec-onismeret]. szakasz). Van azonban egy szakma, amelyik kiválóan teljesít: az időjárás-előrejelzőké. Amikor az amerikai meteorológusok 70% esőt mondtak, az esetek nagyjából 70%-ában esett is [@murphy1977]. Ennek oka nem a tehetség, hanem a visszajelzés: az előrejelző minden nap kimondja a valószínűséget, másnap megtudja az eredményt, és évek alatt megtanulja, mit jelent a saját 70%-a ([-@fig-kalibracio-mely]. ábra).
+
+A vezetői döntésekben a visszajelzés ritka és késleltetett, ezért a kalibrációt tudatosan kell gyakorolni. Három egyszerű szokás segít. Mondd ki számmal, mennyire vagy biztos egy előrejelzésben, és írd fel a döntési naplóba. Adj intervallumot egyetlen szám helyett. És amikor kiderül az eredmény, vesd össze a becsléseddel: idővel látni fogod, hogy a te „szinte biztos”-od mennyire szinte biztos.
 
 ## Svájci sajt: védelmi rétegek és közös hibaforrások {#sec-svajci-sajt}
 
@@ -135,12 +155,14 @@ Egy kis közösség közös víztartályának bővítéséről dönt. A hosszú 
 :::
 
 ::: {.osszefoglalo}
+- A Shell forgatókönyvei nem jósolták meg az 1973-as olajválság időpontját, de felkészítették a vezetőket arra, hogy bekövetkezhet.
 - Mély bizonytalanságnál a jövőképek valószínűsége vitatott; a cél robusztus és adaptív döntés, nem a várható érték maximalizálása.
 - A forgatókönyv hihető jövőkép, nem előrejelzés; a stresszteszt a javaslat sérülékenységét és a modell rejtett feltevéseit tárja fel.
 - A maximin a legrosszabb esetre, a minimax megbánás a legnagyobb utólagos veszteségre optimalizál; a CASE02-ben mindkettő A-t választja, bár D a bázisban és három forgatókönyvben a legjobb.
 - A robusztusság definícióját mindig meg kell nevezni.
 - A fekete hattyú a múltból nem becsülhető ritka esemény; valószínűsége helyett a sérülékenységünket kell vizsgálni.
-- A svájcisajt-modell szerint egy közös ok több védelmi réteget is gyengíthet, ezért a független számítás alábecsülheti a kockázatot.
+- A kockázati intelligencia a saját bizonytalanságunk reális becslése; a jól kalibrált becslés gyakorlással és visszajelzéssel tanulható.
+- A svájcisajt-modellben egy közös ok több védelmi réteget is gyengíthet, ezért a független számítás alábecsülheti a kockázatot.
 - Az adaptív terv kezdő döntést, jelzőszámokat, felülvizsgálati küszöböket és előre kidolgozott alternatív utat tartalmaz.
 :::
 
@@ -161,6 +183,8 @@ Egy kis közösség közös víztartályának bővítéséről dönt. A hosszú 
 :::
 
 ::: {.forras}
+- Wack, P. (1985a; 1985b) – a Shell forgatókönyv-tervezése [@wack1985a; @wack1985b].
+- Evans, D. (2012): *Risk Intelligence* – a kockázati intelligencia és a kalibráció [@evans2012].
 - Lempert, R. J., Popper, S. W., Bankes, S. C. (2003); Marchau, V. A. W. J. és mtsai (szerk., 2019) – a mély bizonytalanság és a robusztus döntéshozatal [@lempert2003; @marchau2019].
 - Haasnoot, M. és mtsai (2013): Dynamic adaptive policy pathways [@haasnoot2013].
 - Wald, A. (1950); Savage, L. J. (1951) – a maximin és a minimax megbánás szabálya [@wald1950; @savage1951].
@@ -169,5 +193,5 @@ Egy kis közösség közös víztartályának bővítéséről dönt. A hosszú 
 :::
 
 ::: {.labor}
-A Döntési műhely 16. műhelyében a stresszteszt-alkalmazással (H16) forgatókönyveket adhatsz hozzá, kiszámíthatod a maximin és a minimax megbánás választását, és kipróbálhatod a svájcisajt-modellt. Az E16 munkafüzet és az N16 notebook a forgatókönyv–alternatíva táblát, a megbánástáblát és két beavatkozási küszöböt rögzíti; a jelentés a robusztusság választott definícióját is tartalmazza.
+A *Döntés közben* kötet 16. gyakorlatában a stresszteszt-alkalmazással (H16) forgatókönyveket adhatsz hozzá, kiszámíthatod a maximin és a minimax megbánás választását, és kipróbálhatod a svájcisajt-modellt. Az E16 munkafüzet és az N16 notebook a forgatókönyv–alternatíva táblát, a megbánástáblát és két beavatkozási küszöböt rögzíti; a jelentés a robusztusság választott definícióját is tartalmazza.
 :::
