@@ -2,15 +2,21 @@
 
 ![](../abrak/gen/terkep-15.svg){width=100%}
 
-::: {.kartya kartya="F15" title="Elég összehasonlítani a két átlagot?" demo="h15-szimulacio#D38"}
-Imre két ajánlat közül választ a kis cég járműveinek fenntartására. Az átlagos éves költség szinte azonos, de az egyiknél ritkán előfordulhat egy nagy javítási tétel, a másiknál egyenletesebb a kiadás. Imre tudja, hogy egyetlen rossz év a cég teljes tartalékát elvinné.
+::: {.kartya kartya="F15" title="Egy pasziánsz Los Alamosban" demo="h15-szimulacio#D38" statusz="valós"}
+1946-ban Stanisław Ulam lengyel származású matematikus egy súlyos agyvelőgyulladásból lábadozott. Az ágyban pasziánszozott, és egy idő után az kezdte foglalkoztatni, mekkora az esélye, hogy egy Canfield-pasziánsz kijön az 52 lapból. Megpróbálta kiszámolni, de a lehetséges leosztások és lépések száma reménytelenül nagy volt. Aztán eszébe jutott, hogy sokkal egyszerűbb lenne százszor lejátszani, és megszámolni, hányszor jön ki [@eckhardt1987].
 
-**A lényeg:** Az átlag mellett az eredmények eloszlása és a nagy veszteségek lehetősége is számít.
+Ulam ekkor Los Alamosban dolgozott, ahol a neutronok anyagbeli terjedését kellett kiszámolniuk – egy olyan feladatot, amely ugyanígy reménytelen volt képletekkel. Rájött, hogy a pasziánsz gondolata ide is átvihető: a számítógép „lejátszhatja” sok ezer neutron véletlenszerű útját, és a sok kísérlet átlagából kiolvasható a válasz. Neumann Jánossal közösen dolgozták ki a módszert az első elektronikus számítógépeken. A nevét a kollégájuk, Nicholas Metropolis adta, Ulam egyik nagybátyja után, aki rokonaitól kért kölcsön, mert „muszáj volt elmennie Monte Carlóba” [@metropolis1987].
 
-**Kérdés:** Melyik költségpályát választanád, ha egy nagy javítás meghiúsítaná az éves tervedet?
+A gondolat azonban régebbi. 1777-ben Georges-Louis Leclerc de Buffon francia természettudós leírta, hogy ha egy tűt párhuzamos vonalakkal csíkozott padlóra ejtünk, annak esélye, hogy a tű metsz egy vonalat, a $\pi$ számtól függ [@buffon1777]. Ha tehát elég sokszor ejtünk el egy tűt, és megszámoljuk a metszéseket, a $\pi$ értékét is megbecsülhetjük – egy geometriai állandót mérünk véletlen kísérletekkel ([-@fig-buffon]. ábra).
+
+**A lényeg:** Amit nehéz kiszámolni, azt gyakran könnyű sokszor lejátszani. A sok véletlen kísérlet eloszlásából olyan kérdésekre is válasz kapható, amelyekre nincs képlet.
+
+**Kérdés:** Melyik döntésedben segítene, ha ezerszer lejátszhatnád a következő öt évet, és megnéznéd, milyen gyakran fordul elő a legrosszabb eset?
 :::
 
-A döntési fa néhány diszkrét eseménnyel írja le a bizonytalanságot. Sok döntésben azonban a bizonytalan mennyiségek folytonosak (energiaár, futásteljesítmény, kereslet), és sok van belőlük egyszerre. Az ilyen helyzetekben a következmények eloszlását **Monte Carlo-szimulációval** becsüljük: a bizonytalan bemenetekből sokszor, véletlenszerűen mintát veszünk, mindegyik mintára kiszámítjuk a következményt, és a kapott értékek eloszlását elemezzük. A módszert Nicholas Metropolis és Stanisław Ulam írta le először 1949-ben [@metropolis1949]; ma a kockázatelemzés egyik alapeszköze [@vose2008]. Ez a fejezet a CASE02 ötéves költségét szimulálja, és összekapcsolja az eredményt a többkritériumos értékeléssel.
+![Mérés véletlennel. Bal oldalon Buffon tűi: a vonalakat metsző tűk aránya a $\pi$-től függ, így a tűk ejtegetésével a $\pi$ megbecsülhető. Jobb oldalon egy szabálytalan tó területe: a négyzetbe szórt véletlen pontok közül a tóba esők aránya a terület aránya.](../abrak/gen/f15-buffon.svg){#fig-buffon width=100%}
+
+A döntési fa néhány diszkrét eseménnyel írja le a bizonytalanságot. Sok döntésben azonban a bizonytalan mennyiségek folytonosak (energiaár, futásteljesítmény, kereslet), és sok van belőlük egyszerre. Az ilyen helyzetekben a következmények eloszlását **Monte Carlo-szimulációval** becsüljük: a bizonytalan bemenetekből sokszor, véletlenszerűen mintát veszünk, mindegyik mintára kiszámítjuk a következményt, és a kapott értékek eloszlását elemezzük. A módszer első tudományos leírása 1949-ben jelent meg [@metropolis1949]; ma a kockázatelemzés egyik alapeszköze [@vose2008]. Ebben a fejezetben a CASE02 ötéves költségét szimuláljuk, és összekapcsoljuk az eredményt a többkritériumos értékeléssel. Ahogy Ulam pasziánszánál, itt sem a képlet a lényeg, hanem az, hogy a sok lejátszott jövőből milyen kép rajzolódik ki: mennyi az átlag, és milyen gyakori a nagyon rossz év.
 
 ::: {.cel}
 A fejezet végére képes leszel
@@ -38,6 +44,8 @@ A költségtáblázatban egyetlen szám áll az energiaárra, a futásra és a j
 **Kérdés:** Mekkora költségre készülnél fel, ha húszból egyszer sem akarnál a keret fölé kerülni?
 :::
 
+![A CASE02 költségszimulációjának szerkezete. A bizonytalan bemenetekből közös mintákon keresztül számoljuk a jelöltek költségét; az üzemanyag- és a villamosenergia-árat egy közös tényező köti össze.](../abrak/gen/f16-folyamat.svg){#fig-mc-folyamat width=96%}
+
 A szimuláció első lépése a bizonytalan bemenetek azonosítása és mindegyikhez egy **valószínűségeloszlás** megadása. Az eloszlást az adatokból, a mechanizmus ismeretéből vagy szakértői becslésből választjuk [@vose2008]. A leggyakoribb választások:
 
 - **háromszög-eloszlás:** ha csak a legkisebb, a legvalószínűbb és a legnagyobb értéket ismerjük (szakértői becslésnél gyakori);
@@ -48,8 +56,6 @@ A szimuláció első lépése a bizonytalan bemenetek azonosítása és mindegyi
 ::: {.eset eset="2" title="CASE02 – A teljes birtoklási költség szimulációs modellje"}
 Az ötéves költség négy részből áll: egy fix részből (beszerzés, karbantartás, biztosítás, mínusz a maradványérték), az energiaköltségből, és egy ritka, nagy javítási tételből. A bizonytalan bemenetek: az éves futás háromszög-eloszlású (20, 25 és 32 ezer km); az üzemanyagár lognormális, 600 Ft/l átlaggal és 15%-os relatív szórással; a villamosenergia-ár lognormális, 80 Ft/kWh átlaggal és 25%-os relatív szórással. A nagy javítás esélye öt év alatt A-nál 15% (1,5 millió Ft), B-nél 10% (1,2 millió), C-nél 5% (0,5 millió, a bérlet nagyrészt fedezi), D-nél 8% (3,0 millió, akkumulátorcsere). A fix részt úgy választottuk meg, hogy a várható költség megegyezzen a determinisztikus C1 értékkel (10, 12, 14, 11 millió Ft); ez a modell kiinduló feltevése, nem utólagos igazítás. A számértékek szemléltetők.
 :::
-
-![A CASE02 költségszimulációjának szerkezete. A bizonytalan bemenetekből közös mintákon keresztül számoljuk a jelöltek költségét; az üzemanyag- és a villamosenergia-árat egy közös tényező köti össze.](../abrak/gen/f16-folyamat.svg){#fig-mc-folyamat width=100%}
 
 ## Függőség és közös kockázati tényezők {#sec-fuggoseg}
 
@@ -175,7 +181,7 @@ Előbb tippeld meg, melyik jelöltnél nagyobb az esélye a 13 millió forintos 
 ## Folyamatképesség és hat szigma {#sec-hat-szigma}
 
 ::: {.kartya kartya="K29" title="Hány selejt jut egymillió szeletre?" demo="h15-szimulacio#K29"}
-Évi egy kis veszprémi édességüzem minőségügyi munkatársa. A nagy áruházlánc 48 és 52 gramm közötti csokoládészeletet kér, a csomagológép átlagosan 50,3 grammot ad, 0,6 gramm szórással. A beszerző szerint „hat szigmát várnak el”; Évi azon gondolkodik, mit jelent ez a gépükre lefordítva, és mi a jobb első lépés: a gép középre állítása vagy a szórás csökkentése.
+Évi egy veszprémi édességgyártó cég minőségügyi vezetője. A nagy áruházlánc 48 és 52 gramm közötti csokoládészeletet kér, a csomagológép átlagosan 50,3 grammot ad, 0,6 gramm szórással. A beszerző szerint „hat szigmát várnak el”; Évi azon gondolkodik, mit jelent ez a gépükre lefordítva, és mi a jobb első lépés: a gép középre állítása vagy a szórás csökkentése.
 
 **A lényeg:** A folyamatképesség azt méri, hányszor fér el a folyamat természetes szórása a vevő által megadott tűrésben. A hat szigma ennek egy szigorú célértéke: a tűréshatár hat szórásnyira legyen az átlagtól.
 
@@ -249,7 +255,7 @@ A **szerkezeti érzékenység** a modell felépítésére vonatkozik: mi törté
 ## Véletlen bolyongás: szerencse, árfolyam és verseny {#sec-bolyongas}
 
 ::: {.kartya kartya="K30" title="Ügyes vagy szerencsés?" demo="h15-szimulacio#K30"}
-Karácsonykor Dávid nagybátyja büszkén meséli, hogy a befektetési alapja öt éve egymás után veri a piacot, és ez a kezelő zsenialitását bizonyítja. Dávid, aki most tanul statisztikát, csendben fejben számol: ezer alapkezelő közül hánynak sikerülne ugyanez puszta szerencséből?
+Egy cég nyugdíjpénztárának befektetési bizottsága új alapkezelőt keres. Az egyik jelölt büszkén mutatja, hogy az alapja öt éve egymás után veri a piacot, és ez szerinte a csapata kiválóságát bizonyítja. A bizottság egyik tagja csendben fejben számol: ezer alapkezelő közül hánynak sikerülne ugyanez puszta szerencséből?
 
 **A lényeg:** Ha sokan próbálkoznak, a véletlen is produkál hosszú sikerszériákat. A múltbeli eredmény önmagában gyenge bizonyíték a képességre, különösen ha a győztest utólag választjuk ki.
 
@@ -262,7 +268,7 @@ A pénzügyekben a **hatékony piacok hipotézise** szerint az árak minden elé
 
 ![Ezer, képesség nélküli alapkezelő győzelmi többlete tíz év alatt (60 véletlenszerűen kiválasztott pálya). A kék pályák öt év sorozatos győzelmet mutatnak; a türkiz szaggatott vonal a véletlen bolyongás $\pm 2\sqrt t$-s sávja.](../abrak/gen/f16-bolyongas.svg){#fig-bolyongas width=94%}
 
-Michael Mauboussin a teljesítményt a képesség és a szerencse keverékeként írja le, és egy kevéssé intuitív következményre figyelmeztet: minél egyformábban képzettek a versenyzők, annál nagyobb a szerencse szerepe a különbségekben (*a képesség paradoxona*) [@mauboussin2012]. A döntéshozó számára ez három gyakorlati szabályt jelent. A sikert a próbálkozók számához kell viszonyítani: a „legjobb tíz” listája egy nagy mezőnyből szerencsés véletlenekkel is megtelik. A képesség jele a tartósság sok, független próbán, nem egy látványos sorozat. Végül a szélsőséges eredmények után **regresszió az átlaghoz** várható: egy kiugróan jó év után a következő gyakran gyengébb, ha a kiugrás részben szerencse volt. A [-@sec-kepesseg-szerencse]. szakasz ugyanezt a jelenséget a személyes döntések felől mutatta be.
+A teljesítmény a képesség és a szerencse keveréke, és ennek van egy kevéssé intuitív következménye. 1941-ben Ted Williams 0,406-os ütési átlaggal zárta az idényt az amerikai baseballban, és azóta senkinek sem sikerült 0,400 fölé jutnia. Nem azért, mert a játékosok rosszabbak lettek, hanem éppen azért, mert mindenki jobb lett: ahogy a képességek egyre egyformábbá váltak, a teljesítmények szórása csökkent, és a kiugró eredmények eltűntek [@gould1996]. Minél egyformábban képzettek a versenyzők, annál nagyobb a szerencse szerepe a köztük lévő különbségekben – ez *a képesség paradoxona* [@mauboussin2012]. A döntéshozó számára ez három gyakorlati szabályt jelent. A sikert a próbálkozók számához kell viszonyítani: a „legjobb tíz” listája egy nagy mezőnyből szerencsés véletlenekkel is megtelik. A képesség jele a tartósság sok, független próbán, nem egy látványos sorozat. Végül a szélsőséges eredmények után **regresszió az átlaghoz** várható: egy kiugróan jó év után a következő gyakran gyengébb, ha a kiugrás részben szerencse volt. A [-@sec-kepesseg-szerencse]. szakasz ugyanezt a jelenséget a személyes döntések felől mutatta be.
 
 ::: {.demo app="h15-szimulacio" nezet="K30" magassag="1100" title="Próbáld ki: szerencse és képesség a versenyben"}
 Előbb tippeld meg, ezer alapkezelőből hánynak lesz öt egymást követő győztes éve pusztán szerencséből. Ezután add hozzá a képességet egy kis csoportnak, és figyeld, mennyi idő kell ahhoz, hogy a képességesek valóban elváljanak a szerencsésektől.
@@ -319,6 +325,7 @@ Egy ügyfélszolgálat napi kereslete bizonytalan: átlagosan 400 megkeresés, d
 :::
 
 ::: {.osszefoglalo}
+- Ulam pasziánsza és Buffon tűi ugyanazt mutatják: amit nehéz kiszámolni, azt sok véletlen kísérlettel meg lehet becsülni.
 - A Monte Carlo-szimuláció a bizonytalan bemenetek mintavételezésével a következmények teljes eloszlását állítja elő.
 - Az eloszlást az adatokból, a mechanizmusból vagy szakértői becslésből választjuk; a túl szűk eloszlás félrevezetően pontos eredményt ad.
 - A függő bemeneteket közös tényezővel, a jelöltek összevetését közös mintákkal kell modellezni.
@@ -351,6 +358,7 @@ Egy ügyfélszolgálat napi kereslete bizonytalan: átlagosan 400 megkeresés, d
 :::
 
 ::: {.forras}
+- Eckhardt, R. (1987); Metropolis, N. (1987) – a Monte Carlo-módszer születése Los Alamosban [@eckhardt1987; @metropolis1987].
 - Metropolis, N., Ulam, S. (1949): The Monte Carlo method [@metropolis1949].
 - Vose, D. (2008): *Risk Analysis: A Quantitative Guide* – eloszlások választása, függőségek, eredmények összegzése [@vose2008].
 - Saltelli, A. és mtsai (2008): *Global Sensitivity Analysis: The Primer* – a bemeneti bizonytalanság felbontása [@saltelli2008].
@@ -360,5 +368,5 @@ Egy ügyfélszolgálat napi kereslete bizonytalan: átlagosan 400 megkeresés, d
 :::
 
 ::: {.labor}
-A Döntési műhely 15. műhelyében a szimulációs alkalmazással (H15) a CASE02 költségeloszlását vizsgálhatod különböző bemeneti feltevések mellett; a K28 nézet animációval mutatja a centrális határeloszlás-tételt, a K29 a folyamatképességet és a hat szigmát, a K30 a szerencse és a képesség viszonyát. Az E15 munkafüzetben „rögzített példa” és „új kísérlet” mód van; az N15 notebook a rögzített mintatáblán ellenőrzi a három eszköz egyezését, és konvergenciavizsgálatot is végez; a fejezet Python-demóit is futtatja.
+A *Döntés közben* kötet 15. gyakorlatában a szimulációs alkalmazással (H15) a CASE02 költségeloszlását vizsgálhatod különböző bemeneti feltevések mellett; a K28 nézet animációval mutatja a centrális határeloszlás-tételt, a K29 a folyamatképességet és a hat szigmát, a K30 a szerencse és a képesség viszonyát. Az E15 munkafüzetben „rögzített példa” és „új kísérlet” mód van; az N15 notebook a rögzített mintatáblán ellenőrzi a három eszköz egyezését, és konvergenciavizsgálatot is végez; a fejezet Python-demóit is futtatja.
 :::
