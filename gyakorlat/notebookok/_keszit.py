@@ -67,7 +67,7 @@ ts = np.linspace(0, 0.9, 181); VA = [V[0] @ ujrasulyoz(W, 0, t) for t in ts]; VD
 d0, d1 = (V[0] - V[3]) @ ujrasulyoz(W, 0, 0), (V[0] - V[3]) @ ujrasulyoz(W, 0, 1)
 kuszob = d0 / (d0 - d1); print("A és D egyenlő, ha a költségsúly t* =", hu(kuszob, 5))
 plt.plot(ts, VA, label="A"); plt.plot(ts, VD, label="D"); plt.axvline(kuszob, ls="--", color=PE["szurke"]); plt.xlabel("költségsúly"); plt.ylabel("összesített érték"); plt.legend(); plt.tight_layout()'''),
- ("md", "**Feladat.** Ismételd meg a küszöbszámítást a kibocsátás súlyára (tankönyv: D elveszíti az első helyet, ha a kibocsátás súlya 0,1145 alá csökken)!\n\n## Ellenőrzés a tankönyv referenciaértékeivel"),
+ ("md", "**Feladat.** Ismételd meg a küszöbszámítást a kibocsátás súlyára (tankönyv: D elveszíti az első helyet, ha a kibocsátás súlya 0,1140 alá csökken)!\n\n## Ellenőrzés a tankönyv referenciaértékeivel"),
  ("code", '''ref = referencia("case02_eredmenyek.json")
 all([egyezik(f"V({a})", v, ref["additiv"][a]) for a, v in zip(AF, Vt)] + [egyezik("költségsúly-küszöb", kuszob, ref["kuszob_koltsegsuly_A_D"])])'''),
 ])
@@ -404,14 +404,27 @@ pd.DataFrame(naplo, columns=["státusz", "indoklás"])'''),
 ])
 NB["N27.ipynb"] = nb("27. gyakorlat – A CASE02 teljes elemzése egy futtatással", "A notebook a tankönyv összes CASE02-számítását reprodukálja (előszűrés, additív modell, TOPSIS, PROMETHEE, ELECTRE, profilok, rangelfogadottság, Monte Carlo, forgatókönyvek, Markov), és ellenőrzi a referenciaértékeket. Ez a saját projekt reprodukálható csomagjának mintája.", [
  ("code", '''for f in ["case02_mcda.py", "case02_mc.py", "case02_forgatokonyv.py", "case02_markov.py"]: sys.path.insert(0, str(betolt(f).parent))
-import case02_mcda as c2, case02_mc as mc
+import case02_mcda as c2, case02_mc as mc, case02_forgatokonyv as fk, case02_markov as mk
 E = c2.fo(); print("additív:", {k: round(v, 3) for k, v in E["additiv"].items()}); print("TOPSIS:", {k: round(v, 4) for k, v in E["topsis"].items()})
 print("PROMETHEE nettó:", {k: round(v["netto"], 4) for k, v in E["promethee"].items()}); print("profilok:", {k: v["rangsor"] for k, v in E["profilok"].items()}, "· Borda:", E["borda"])
+S, AF = E["electre1"]["S"], E["electre1"]["alt"]
+print("ELECTRE I, túlszárnyalás:", ", ".join(f"{a} S {b}" for i, a in enumerate(AF) for j, b in enumerate(AF) if S[i][j]), "· nem túlszárnyalt:", [b for j, b in enumerate(AF) if not any(s[j] for s in S)])
 print("rangelfogadottság ±30% (D első):", round(E["rangelfogadottsag_pm30"]["D"][0], 3)); M = mc.osszegez(mc.tco(*mc.mintak(20000))); print("MC: P(D<A) =", round(M["P(D<A)"], 4))'''),
+ ("code", '''FK, MK = fk.fo(), mk.fo()
+print("forgatókönyvek, legjobb jelölt:", FK["nyertes"]); print("maximin:", FK["maximin"], "· minimax megbánás:", FK["minimax_megbanas"], FK["max_megbanas"])
+POL = dict(zip(["halasztott karbantartás", "megelőző karbantartás"], MK.values()))
+for nev, p in POL.items(): print(f"Markov, {nev}: rendelkezésre állás {p['rendelkezesre_allas_12']:.1%}, várható idő a cseréig {p['varhato_ido_elnyelesig']:.1f} hónap, 12 havi költség {p['koltseg_12']:.2f} M Ft")'''),
  ("md", "## Ellenőrzés: minden referenciaérték"),
  ("code", '''ref = referencia("case02_eredmenyek.json"); refmc = referencia("case02_mc_eredmenyek.json")
 eredm = [egyezik(f"additív {a}", E["additiv"][a], ref["additiv"][a]) for a in E["additiv"]] + [egyezik(f"TOPSIS {a}", E["topsis"][a], ref["topsis"][a]) for a in E["topsis"]]
 eredm += [egyezik("költségsúly-küszöb", E["kuszob_koltsegsuly_A_D"], 0.44086), egyezik("P(D<A)", M["P(D<A)"], refmc["fuggo"]["P(D<A)"])]
+eredm += [egyezik(f"PROMETHEE nettó {a}", E["promethee"][a]["netto"], ref["promethee"][a]["netto"]) for a in AF] + [egyezik(f"rangelfogadottság ±30%, {a} első", E["rangelfogadottsag_pm30"][a][0], ref["rangelfogadottsag_pm30"][a][0]) for a in AF]
+reffk, refmk = referencia("case02_forgatokonyv.json"), referencia("case02_markov.json")
+eredm += [egyezik(f"legnagyobb megbánás {a}", FK["max_megbanas"][a], reffk["max_megbanas"][a]) for a in AF]
+for (nev, p), r in zip(POL.items(), refmk.values()): eredm += [egyezik(f"Markov, {nev}: rendelkezésre állás", p["rendelkezesre_allas_12"], r["rendelkezesre_allas_12"]), egyezik(f"Markov, {nev}: költség", p["koltseg_12"], r["koltseg_12"])]
+azonos = {"ELECTRE I-reláció": S == ref["electre1"]["S"], "profilok rangsora": [p["rangsor"] for p in E["profilok"].values()] == [p["rangsor"] for p in ref["profilok"].values()],
+          "maximin": FK["maximin"] == reffk["maximin"], "minimax megbánás": FK["minimax_megbanas"] == reffk["minimax_megbanas"]}
+for nev, ok in azonos.items(): eredm.append(ok); print(f"{'megfelel' if ok else 'ELTÉR':10s} {nev}")
 print("Minden ellenőrzés megfelel:", all(eredm))'''),
 ])
 

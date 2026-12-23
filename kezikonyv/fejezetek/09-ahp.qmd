@@ -75,7 +75,7 @@ $$
 A\,w = \lambda_{\max}\,w, \qquad \sum_i w_i = 1 ,
 $$ {#eq-ahp-sajat}
 
-ahol $\lambda_{\max}$ a legnagyobb sajátérték. Pozitív mátrixnak a Perron–Frobenius-tétel szerint van egyértelmű legnagyobb pozitív sajátértéke és pozitív sajátvektora. Konzisztens mátrixnál $\lambda_{\max} = n$, és a sajátvektor a fenti súlyvektor; minél kevésbé konzisztens a mátrix, annál nagyobb $\lambda_{\max}$ az $n$-nél. A sajátvektor egyszerű közelítő számítása a **hatványiteráció**: egy tetszőleges pozitív kiinduló vektort ismételten megszorzunk $A$-val és normálunk, amíg a változás egy rögzített küszöb alá nem esik. Az E09 munkafüzet makró nélkül ezt az eljárást használja.
+ahol $\lambda_{\max}$ a legnagyobb sajátérték. Pozitív mátrixnak a Perron–Frobenius-tétel szerint van egyértelmű legnagyobb pozitív sajátértéke és pozitív sajátvektora. Konzisztens mátrixnál $\lambda_{\max} = n$, és a sajátvektor a fenti súlyvektor; minél kevésbé konzisztens a mátrix, annál nagyobb $\lambda_{\max}$ az $n$-nél. A sajátvektor egyszerű közelítő számítása a **hatványiteráció**: egy tetszőleges pozitív kiinduló vektort ismételten megszorzunk $A$-val és normálunk, amíg a változás egy rögzített küszöb alá nem esik. Az E09 munkafüzet az egyszerűbb geometriai átlaggal számol, amely $3\times 3$-as mátrixnál pontosan a fő sajátvektort adja ([-@sec-ahp-geom]. szakasz).
 
 ::: {.eset eset="2" title="CASE02 – A célcsoportok súlyozása AHP-val"}
 A gazdasági igazgató a három célcsoportot hasonlítja össze. Ítélete szerint a gazdaságosság háromszor fontosabb a környezetnél, a használhatóság szintén háromszor, a gazdaságosság és a használhatóság pedig egyformán fontos. A mátrix
@@ -103,7 +103,7 @@ $$
 amelyre $\lambda_{\max} = 4{,}002$, $\text{CI} = (4{,}002 - 3)/2 = 0{,}501$ és $\text{CR} = 0{,}501/0{,}58 = 0{,}864$. A prioritásvektor $(0{,}379;\ 0{,}331;\ 0{,}289)$ szinte egyenletes: a körbe futó ítéletek kioltják egymást. A magas CR jelzi, hogy az ítéleteket újra kell gondolni.
 :::
 
-![Következetes és körbe futó páros ítéletek. A nyíl a fontosabb elem felé mutat, a szám az ítélet erőssége. A konzisztenciaarány jelzi az ellentmondást, de nem mondja meg, melyik ítéletet kell módosítani.](../abrak/gen/f09-paros.svg){#fig-ahp-paros width=100%}
+![Következetes és körbe futó páros ítéletek. A nyíl a fontosabb elemtől a kevésbé fontos felé mutat, a szám az ítélet erőssége. A konzisztenciaarány jelzi az ellentmondást, de nem mondja meg, melyik ítéletet kell módosítani.](../abrak/gen/f09-paros.svg){#fig-ahp-paros width=100%}
 
 ::: {.hiba title="Az alacsony CR nem bizonyítja a helyességet"}
 A konzisztenciaarány csak azt méri, hogy az ítéletek *egymással* összhangban vannak-e. Egy teljesen konzisztens mátrix is lehet téves, ha a döntéshozó következetesen rosszul ítél, vagy ha a kérdést tartomány nélkül tette fel. Fordítva, egy kissé magasabb CR nem feltétlenül baj: négy-öt elemnél a valódi ítéletek ritkán teljesen konzisztensek. A magas CR beszélgetésre hív: melyik ítéletben a legnagyobb az eltérés, és miért?
@@ -136,7 +136,7 @@ A teljes AHP egyik ismert, vitatott tulajdonsága, hogy egy új, akár irrelevá
 
 A CASE02-ben a célcsoportok súlya $(0{,}429;\ 0{,}143;\ 0{,}429)$. Ha a gazdasági igazgató szerint a gazdaságosságon belül a költség kétszer olyan fontos, mint a kiesés, a használhatóságon belül pedig a hatótávot kétszer olyan fontosnak, mint a szervizpontokat és a komfortot, a globális súlyok: költség 0,286, kiesés 0,143, kibocsátás 0,143, hatótáv 0,214, szervizpont és komfort 0,107 ([-@fig-ahp-hierarchia]. ábra). Ezekkel a súlyokkal az additív értékek: A 73,39, D 73,04, B 71,07, C 62,32, vagyis **A kerül az élre**, alig megelőzve D-t.
 
-Az eltérés a bázissúlyoktól (költség 0,35, hatótáv 0,15) két forrásból ered. Az egyik, hogy a páros ítéletek a hatótávnak a bázisnál nagyobb súlyt adnak; a [-@sec-erzekenyseg-additiv]. szakaszban láttuk, hogy 0,1855 fölötti hatótávsúlynál A kerül előre. A másik, hogy az AHP-kérdések nem hivatkoztak a tartományokra, így nem világos, hogy az ítéletek ugyanazt az átváltást fejezik-e ki, mint a swing-súlyok. A tanulság nem az, hogy az egyik eljárás jó, a másik rossz, hanem az, hogy az eltérést a döntéshozóval tisztázni kell: melyik ítélet tükrözi jobban a valódi átváltásait?
+Az eltérés a bázissúlyoktól (költség 0,35, hatótáv 0,15) két forrásból ered. Az egyik, hogy a páros ítéletek a hatótávnak a bázisnál nagyobb súlyt adnak; a [-@sec-erzekenyseg-additiv]. szakaszban láttuk, hogy 0,1853 fölötti hatótávsúlynál A kerül előre. A másik, hogy az AHP-kérdések nem hivatkoztak a tartományokra, így nem világos, hogy az ítéletek ugyanazt az átváltást fejezik-e ki, mint a swing-súlyok. A tanulság nem az, hogy az egyik eljárás jó, a másik rossz, hanem az, hogy az eltérést a döntéshozóval tisztázni kell: melyik ítélet tükrözi jobban a valódi átváltásait?
 
 ## Csoportos ítélet és érzékenység {#sec-ahp-csoport}
 
@@ -187,5 +187,5 @@ A CASE03 nyolc projektjének értékelésekor a pénzügyi vezető és a fenntar
 :::
 
 ::: {.labor}
-A *Döntés közben* kötet 9. gyakorlatában az AHP-alkalmazással (H09) páros ítéleteket adhatsz meg, és vizsgálhatod a prioritásokat és a konzisztenciát. Az E09 munkafüzet hatványiterációval, makró nélkül számolja a sajátvektort, az N09 notebook pedig a sajátvektoros és a geometriai átlagos eljárást veti össze, és ellenőrzi a munkafüzet eredményét.
+A *Döntés közben* kötet 9. gyakorlatában az AHP-alkalmazással (H09) páros ítéleteket adhatsz meg, és vizsgálhatod a prioritásokat és a konzisztenciát. Az E09 munkafüzet makró nélkül, a sorok geometriai átlagából számolja a prioritásokat (ez $3\times 3$-as mátrixnál megegyezik a fő sajátvektorral), az N09 notebook pedig a sajátvektoros és a geometriai átlagos eljárást veti össze, és ellenőrzi a munkafüzet eredményét.
 :::

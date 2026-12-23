@@ -3,7 +3,7 @@ A muhelyek.py ebből állítja elő a gyakorlat/muhelyek/NN.qmd oldalakat."""
 T = {}
 T[1] = dict(cel=["ugyanazt a döntést legalább két modellnézőpontból megvizsgálni", "egy modell feltevéseit és az elhagyott szempontokat megnevezni", "saját tanulási tervet készíteni a tudástérkép alapján"],
  feladat=["Az **F01** nézetben rögzítsd a saját választásodat, majd válts a három nézőpont között. Melyik nézőpontban melyik gép nyer, és mit hagy el az adott modell?",
-          "A jövőbeli nézőpontban állítsd a csereesélyt 20%-ra. Hogyan változik a sorrend? Ellenőrizd a kézikönyv 1. fejezetének 3. önellenőrző kérdésével.",
+          "A jövőbeli nézőpontban állítsd a csereesélyt 20%-ra. Hogyan változik a sorrend? Ellenőrizd a kézikönyv 1. fejezetének 4. önellenőrző kérdésével.",
           "A **D17** nézetben kapcsold ki egyenként a feltevéseket. Írj mindegyik mellé egy jelzőszámot, amely időben jelezné, hogy már nem érvényes.",
           "A **D29** nézetben helyezd el a módszereket a saját munkád alapján, és fogalmazz meg egy kéthetes tanulási lépést a gyors haszon mezőből.",
           "A **D52** nézetben hasonlítsd össze a három nézetet: mit mutat meg és mit hagy el a táblázat, a hálózat és az idősor?"],
@@ -19,7 +19,7 @@ T[2] = dict(cel=["döntési helyzetlapot kitölteni és a hiányzó elemeket azo
           "Az érintetti térképen indokold minden érintett bevonásának módját.",
           "A **D10** nézetben keresd meg a legkésőbbi döntési pontot, amely még belefér a beszerzési átfutásba. Mit veszítünk, ha tovább várunk?",
           "A **D24** nézetben rögzíts egy saját korábbi döntést és két tanulságát. Mely feltevéseket vinnéd át a mostani helyzetlapra?",
-          "Az **E02** munkafüzetben töltsd ki a helyzetlapot egy saját döntéseddel; az Ellenőrzés lap jelzi a hiányzó elemeket."],
+          "Az **E02** munkafüzetben töltsd ki a helyzetlapot egy saját döntéseddel; a Számítás lap jelzi a hiányzó elemeket."],
  prompt=["Segíts kitölteni egy döntési helyzetlapot a következő mezőkkel: döntési kérdés, döntéshozó, határidő, célok, kötelező korlátok, alternatívák, érintettek, fő bizonytalanságok, hiányzó információ, rendszerhatár. A helyzet: [leírás]. Ahol nincs elég információm, ne töltsd ki, hanem írj tisztázó kérdést.",
          "Az alábbi célokat fogalmaztuk meg [célok]. Bontsd mindegyiket mérhető kritériumjelöltre (mértékegység, irány), és jelezd, ha két jelölt ugyanazt méri."],
  szemp=["A döntési kérdés egy mondat, és tartalmazza, mi között választunk.", "A kötelező korlátok elkülönülnek a pontozandó szempontoktól.", "A célokból mérhető kritériumjelöltek lettek, mértékegységgel és iránnyal.", "Az érintettek bevonása indokolt, nem formális.", "A rendszerhatár kimondja, mi nem tartozik a döntéshez."],
@@ -56,7 +56,7 @@ T[5] = dict(cel=["a heti feladatokat fontosság és sürgősség szerint rendezn
           "A **D05** nézetben pontosíts egy saját homályos célt; a **D06** nézetben rendezz egy saját dilemmát.",
           "A **D13**, **D20** és **D23** nézetben készíts önreflexiós profilt, és fogalmazz meg egy kipróbálható változtatást.",
           "A **D36** nézetben add meg tíz-tizenkét feladatod becsült hozzájárulását egy célhoz. Hány százalék adja az eredmény 80%-át?",
-          "Az **E05** munkafüzetben készítsd el a saját heti tervedet; az Ellenőrzés lap jelzi a túlterhelt napokat."],
+          "Az **E05** munkafüzetben készítsd el a saját heti tervedet; a Számítás lap jelzi a túlterhelt napokat."],
  prompt=["A következő heti feladatlistám van (feladat, óraigény, határidő) [lista], és [N] szabad órám. Rendezd a feladatokat fontosság és sürgősség szerint, majd mutasd meg, beférnek-e. Ha nem, sorold fel a halasztható feladatokat indoklással; a fontosságot ne döntsd el helyettem, kérdezz rá.",
          "Ez a célom: [cél]. Tegyél fel négy kérdést, amelyek segítenek pontosítani: hol tartok most, mi pontosan az elérendő állapot és mikorra, mi a következő lépés, és miből látszik, hogy elértem."],
  szemp=["A kapacitás és az igény számszerűen össze van vetve.", "A halasztási döntés indokolt (határidő, tartalék).", "A pontosított cél mérhető és határidős.", "A koncentráció mérése saját adatokon alapul, nem a 20/80 szabályon."],
@@ -146,7 +146,7 @@ T[12] = dict(cel=["érintetti profilok rangsorait szavazási szabályokkal össz
 T[13] = dict(cel=["bináris portfólióválasztási feladatot felírni és teljes felsorolással megoldani", "a Pareto-frontot és a támogatott pontokat azonosítani", "a súlyozott összeg és az epszilon-korlát különbségét megmutatni"],
  feladat=["Tippeld meg a megengedett csomagok számát, majd ellenőrizd a **K11** nézetben (92).",
           "Kapcsold ki a függőségi és a kizárási szabályt: hány csomaggal több lesz megengedett, és változik-e az optimum?",
-          "Keress olyan Pareto-pontot, amelyet a súlyozott összeg semmilyen súlynál nem talál meg, az epszilon-korlát viszont igen.",
+          "Emeld a költségkeretet 16-ra, a munkaórakeretet 20-ra, és keress olyan Pareto-pontot, amelyet a súlyozott összeg semmilyen súlynál nem talál meg, az epszilon-korlát viszont igen.",
           "Hasonlítsd össze a mohó (eredmény/költség arány szerinti) választást az optimummal.",
           "Az **E13** munkafüzetben és az **N13** notebookban sorold fel a 256 csomagot, és ellenőrizd a P2+P3+P4+P5 optimumot (33; 16)."],
  prompt=["Nyolc projekt adatai és a keretek: [táblázat]. Írd fel a bináris programozási modellt (változók, célfüggvény, korlátok, függőségek) matematikai alakban. Ne oldd meg; csak a modellt fogalmazd meg, és jelöld, ha egy feltétel nem egyértelmű.",
@@ -180,7 +180,7 @@ T["14b"] = dict(cel=["Bayes-tétellel priorból poszteriort számítani", "a tö
         ("Mikor ér az információ a legtöbbet?", "Amikor a döntés a prior mellett bizonytalan, vagyis a jelzés megváltoztathatja a választást; ha a döntés minden jelzés mellett ugyanaz, az információ értéke nulla."),
         ("Mi a P(+) a CASE07-ben?", "0,8 · 0,4 + 0,2 · 0,6 = 0,44.")])
 T[15] = dict(cel=["Monte Carlo-szimulációt bemeneti eloszlásokkal és függőséggel felépíteni", "kvantiliseket, túllépési esélyt és szimulációs hibát értelmezni", "a korreláció hatását a döntésre kimutatni"],
- feladat=["Tippeld meg, melyik jelöltnél legnagyobb a keret túllépésének esélye, majd ellenőrizd a **D38** nézetben.",
+ feladat=["Tippeld meg, az A, a B és a D közül melyik jelöltnél legnagyobb a keret túllépésének esélye, majd ellenőrizd a **D38** nézetben.",
           "Kapcsold be a rögzített mintatáblát: egyeznek-e a számok a munkafüzettel és a notebookkal?",
           "Állítsd a korrelációt 0-ra: hogyan változik a P(D olcsóbb, mint A)? (16,4% helyett 18,6%)",
           "Növeld a javítási esélyt: melyik jelölt kockázata nő a legjobban?",
@@ -363,11 +363,11 @@ _bovit(12,
 
 _bovit(13,
  cel=["lineáris programozási feladatot grafikusan megoldani és az árnyékárakat értelmezni", "hozzárendelési feladatot a magyar módszerrel megoldani"],
- feladat=["A **K27** nézetben keresd meg Nóra optimális termelési programját (20 kenyér, 60 csiga, 180 ezer Ft), és olvasd le az árnyékárakat. Mennyivel nő a nyereség, ha a munkaidő-korlát 80-ról 81-re nő?",
+ feladat=["A **K27** nézetben keresd meg Nóra optimális termelési programját (20 kenyér- és 60 csigatétel, 180 ezer Ft), és olvasd le az árnyékárakat. Mennyivel nő a fedezet, ha a munkaidő-korlát 80-ról 81-re nő?",
           "A **K26** nézetben futtasd lépésenként a magyar módszert Gergő csapatára. Mennyivel jobb az optimum (13 óra) a mohó hozzárendelésnél (19 óra)?"],
  szemp=["Az LP célfüggvénye és korlátai helyesen felírtak, és az optimum a megengedett tartomány egy csúcspontjában van.", "A hozzárendelés összköltsége ellenőrzött, a mohó megoldás eltérése kimutatott."],
  onell=[("Mit mutat egy korlát árnyékára?", "Mennyivel javulna az optimális célfüggvényérték, ha a korlát jobb oldala egységnyivel nőne; a nem szoros korlát árnyékára nulla."),
-        ("Miért marad el a mohó hozzárendelés az optimumtól?", "Mert minden lépésben a pillanatnyilag legolcsóbb párt választja, és ezzel összességében jobb párosításokat zárhat ki; a magyar módszer a teljes költséget optimalizálja.")])
+        ("Miért marad el a mohó hozzárendelés az optimumtól?", "Mert sorban haladva mindenkinek a számára pillanatnyilag legjobb szabad feladatot adja, és ezzel összességében jobb párosításokat zárhat ki; a magyar módszer a teljes költséget optimalizálja.")])
 
 _bovit(15,
  cel=["a centrális határeloszlás-tételt szimulációval szemléltetni és feltételét felismerni", "folyamatképességi mutatókat (Cp, Cpk) és selejtarányt számítani", "sikersorozatok szerencse által magyarázható gyakoriságát becsülni"],

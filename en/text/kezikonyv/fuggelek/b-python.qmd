@@ -4,7 +4,7 @@ The Python demos in this book are short, self-contained programs: in a few lines
 
 ## Running the demos {#sec-py-futtatas}
 
-There are two ways to run the demos. The **simplest** is Google Colab: the chapter notebooks of the practice volume *Deciding in Practice* contain all the Python demos of the corresponding handbook chapter unchanged, so you can click the Colab link on the exercise page and run them from the browser without installing anything (Runtime → Run all). A demo from the handbook also runs straight away if you copy it into a new code cell. **On your own computer** you need Python 3.10 or later, and a single command installs the four packages:
+There are two ways to run the demos. The **simplest** is Google Colab: in the practice volume *Deciding in Practice* every chapter that has Python demos also has a notebook, which contains all the demos of that chapter unchanged, so you can click the Colab link on the exercise page and run them from the browser without installing anything (Runtime → Run all). A demo from the handbook also runs straight away if you copy it into a new code cell. **On your own computer** you need Python 3.10 or later, and a single command installs the four packages:
 
 ```bash
 pip install numpy scipy pandas matplotlib
@@ -100,10 +100,11 @@ The new column is created by a formula written for a whole column: here it is th
 ```python
 import matplotlib.pyplot as plt
 
+D, S, h = 3600, 5000, 200      # annual demand, ordering and holding cost
 Q = np.linspace(100, 2000, 200)
-K = 3600 / Q * 5000 + Q / 2 * 200        # total EOQ cost
+K = D / Q * S + Q / 2 * h      # ordering + holding cost
 plt.plot(Q, K, label="total annual cost")
-plt.axvline(eoq(3600, 5000, 200), ls="--", label="Q*")
+plt.axvline(np.sqrt(2 * D * S / h), ls="--", label="Q*")   # the minimum
 plt.xlabel("order quantity (units)")
 plt.ylabel("HUF/year")
 plt.legend()

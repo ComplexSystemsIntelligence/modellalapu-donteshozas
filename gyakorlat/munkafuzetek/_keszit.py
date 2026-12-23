@@ -73,11 +73,12 @@ TEV = [['ügyfélprezentáció', 5, 3, 1], ['heti státuszjelentés', 2, 1, 1], 
        ['nyelvvizsgára készülés', 3, 40, 1], ['pihenés', 3, 7, 1], ['projektegyeztetés', 1.5, 1, 0], ['e-mailek', 2.5, 2, 0], ['dokumentumok rendezése', 2, 14, 0], ['online kurzus videói', 3, 14, 0]]
 def e05():
     m = Munkafuzet("E05", "Prioritás és heti kapacitás", 5, "A heti feladatok Eisenhower-szerű rendezése és összevetése a rendelkezésre álló idővel (CASE05).",
-                   ["A Bemenet lapon add meg a feladatokat (óra, határidő napokban, fontos 1/0), a kapacitást és a sürgősségi határt.", "A Számítás lap mezőkbe sorol és összegez.", "Az Eredmény lap jelzi, beférnek-e a fontos feladatok.", "A nap oszlopban (H, K, Sze, Cs, P, Szo, V vagy „jövő hét”) oszd el a feladatokat; a Számítás lap a napi terhelést is mutatja."])
+                   ["A Bemenet lapon add meg a feladatokat (óra, határidő napokban, fontos 1/0), a kapacitást és a sürgősségi határt.", "A Számítás lap mezőkbe sorol és összegez.", "Az Eredmény lap jelzi, beférnek-e a fontos feladatok.", "A nap oszlopban (H, K, Sze, Cs, P, Szo, V vagy „jövő hét”) oszd el a feladatokat; a Számítás lap a napi terhelést is mutatja, és jelzi a túlterhelt napokat."])
     m.cim(B, 1, 1, "CASE05 – egy fiatal projektvezető hete"); m.fej(B, 3, 1, ["Tevékenység", "Óra", "Határidő (nap)", "Fontos (1/0)", "Nap"], [30, 8, 14, 12, 10])
     for i, t in enumerate(TEV, 4):
         m.be(B, i, 1, t[0]); m.be(B, i, 2, t[1]); m.be(B, i, 3, t[2]); m.be(B, i, 4, t[3]); m.be(B, i, 5, None)
     m.k(B, 18, 1, "Heti szabad órák"); m.be(B, 18, 2, 23); m.k(B, 19, 1, "Sürgős, ha a határidő legfeljebb (nap)"); m.be(B, 19, 2, 3)
+    m.k(B, 20, 1, "Túlterhelt nap: a napi átlag ennyiszerese fölött"); m.be(B, 20, 2, 1.5)
     dv = DataValidation(type="list", formula1='"H,K,Sze,Cs,P,Szo,V,jövő hét"', allow_blank=True); m.lap(B).add_data_validation(dv); dv.add("E4:E15")
     m.fej(SZ, 1, 1, ["Tevékenység", "Sürgős", "Fontos", "Mező", "Óra"], [30, 9, 9, 20, 8])
     for i in range(12):
@@ -86,18 +87,21 @@ def e05():
         m.k(SZ, r, 4, f'=IF(AND(C{r}=1,B{r}=1),"most elvégezni",IF(C{r}=1,"időt foglalni rá",IF(B{r}=1,"rövidíteni, átadni","elhagyni")))'); m.k(SZ, r, 5, f"={q(B, f'B{b}')}")
     for k, mezo in enumerate(["most elvégezni", "időt foglalni rá", "rövidíteni, átadni", "elhagyni"]):
         m.k(SZ, 16 + k, 1, mezo); m.k(SZ, 16 + k, 2, f'=SUMIFS(E2:E13,D2:D13,"{mezo}")', "0.0")
-    m.fej(SZ, 22, 1, ["Nap", "Óra"])
+    m.fej(SZ, 22, 1, ["Nap", "Óra", "Jelzés"])
     for k, n in enumerate(["H", "K", "Sze", "Cs", "P", "Szo", "V", "jövő hét"]):
         m.k(SZ, 23 + k, 1, n); m.k(SZ, 23 + k, 2, f'=SUMIFS({q(B, "$B$4:$B$15")},{q(B, "$E$4:$E$15")},"{n}")', "0.0")
+        if k < 7: m.k(SZ, 23 + k, 3, f'=IF(B{23 + k}>{q(B, "$B$18")}/7*{q(B, "$B$20")},"túlterhelt","")')
     m.cim(ER, 1, 1, "Összegzés"); m.lap(ER).column_dimensions["A"].width = 34; m.lap(ER).column_dimensions["B"].width = 50
     rows = [("Összes igény (óra)", f"=SUM({q(SZ, 'E2:E13')})"), ("Kapacitás (óra)", f"={q(B, 'B18')}"), ("A két fontos mező (óra)", f"={q(SZ, 'B16')}+{q(SZ, 'B17')}"),
-            ("Hiány a fontos feladatoknál (óra)", "=MAX(0,B5-B4)"), ("Értékelés", '=IF(B6>0,"A fontos feladatok sem férnek be: halasztani kell","A fontos feladatok beférnek")')]
-    for i, (n, f) in enumerate(rows, 3): m.k(ER, i, 1, n); m.k(ER, i, 2, f, "0.0")
+            ("Hiány a fontos feladatoknál (óra)", "=MAX(0,B5-B4)"), ("Értékelés", '=IF(B6>0,"A fontos feladatok sem férnek be: halasztani kell","A fontos feladatok beférnek")'),
+            ("Túlterhelt napok száma", f'=COUNTIF({q(SZ, "C23:C29")},"túlterhelt")')]
+    for i, (n, f) in enumerate(rows, 3): m.k(ER, i, 1, n); m.k(ER, i, 2, f, "0" if n == "Túlterhelt napok száma" else "0.0")
     grafikon(m, ER, "Óraigény mezőnként", Reference(m.lap(SZ), min_col=1, min_row=16, max_row=19), Reference(m.lap(SZ), min_col=2, min_row=15, max_row=19), "A10")
     m.k(SZ, 15, 2, "óra")
     m.fej(ERZ, 1, 1, ["Kapacitás (óra)", "Hiány a fontos feladatoknál"], [16, 26])
     for k, c in enumerate(range(15, 41, 1)): m.k(ERZ, k + 2, 1, c); m.k(ERZ, k + 2, 2, f"=MAX(0,{q(ER, '$B$5')}-A{k+2})", "0.0")
     m.feltevés("Sürgős az a feladat, amelynek határideje legfeljebb 3 nap (a Bemenet lapon módosítható).")
+    m.feltevés("Túlterhelt az a nap, amelyre a heti szabad órák egy napra jutó átlagának másfélszeresénél több jut (az arány a Bemenet lapon módosítható).")
     m.feltevés("A fontosság a projektvezető saját ítélete; a mátrix elrendez, de nem ellenőrzi az időt – ezért kell a kapacitás-összevetés.")
     m.forras("Covey, S. R. (1989): The 7 Habits of Highly Effective People. Free Press.")
     for nev, c, v in [("most elvégezni (óra)", "B16", 7), ("időt foglalni rá (óra)", "B17", 22), ("rövidíteni, átadni (óra)", "B18", 4), ("elhagyni (óra)", "B19", 5)]: m.ellenoriz(nev, f"={q(SZ, c)}", v)
@@ -582,8 +586,8 @@ def e22():
     m.fej(SZ, 1, 1, ["saját \\ versenytárs", "nagy (N)", "kis (K)"], [22, 12, 12])
     m.k(SZ, 2, 1, "nagy (N)"); m.k(SZ, 2, 2, f"={N}/2-{c}"); m.k(SZ, 2, 3, f"={N}"); m.k(SZ, 3, 1, "kis (K)"); m.k(SZ, 3, 2, f"={K}"); m.k(SZ, 3, 3, f"={K}/2-{c}")
     m.k(SZ, 5, 1, "legjobb válasz a versenytárs N-jére"); m.k(SZ, 5, 2, '=IF(B2>=B3,"N","K")'); m.k(SZ, 6, 1, "legjobb válasz a versenytárs K-jára"); m.k(SZ, 6, 2, '=IF(C2>=C3,"N","K")')
-    m.k(SZ, 7, 1, "közömbösségi pont q*"); m.k(SZ, 7, 2, "=(C3-C2)/(B2-C2-B3+C3)", "0.000"); m.k(SZ, 8, 1, "várható kifizetés a kevert egyensúlyban"); m.k(SZ, 8, 2, "=B2*B7+C2*(1-B7)", "0.00")
-    m.k(SZ, 9, 1, "ütközés esélye"); m.k(SZ, 9, 2, "=B7^2+(1-B7)^2", "0.0%")
+    m.k(SZ, 7, 1, "közömbösségi pont q*"); m.k(SZ, 7, 2, '=IF(AND(B3>B2,C2>C3),(C3-C2)/(B2-C2-B3+C3),"nincs")', "0.000"); m.k(SZ, 8, 1, "várható kifizetés a kevert egyensúlyban"); m.k(SZ, 8, 2, '=IF(ISNUMBER(B7),B2*B7+C2*(1-B7),"–")', "0.00")
+    m.k(SZ, 9, 1, "ütközés esélye"); m.k(SZ, 9, 2, '=IF(ISNUMBER(B7),B7^2+(1-B7)^2,"–")', "0.0%")
     m.fej(SZ, 11, 1, ["ellenfél f1", "f2", "f3", "saját nyert front", "ellenfél nyert front", "eredmény"], None)
     r = 12
     for a in range(7):
@@ -592,14 +596,16 @@ def e22():
             m.k(SZ, r, 4, f"=({q(B, '$A$9')}>A{r})+({q(B, '$B$9')}>B{r})+({q(B, '$C$9')}>C{r})"); m.k(SZ, r, 5, f"=({q(B, '$A$9')}<A{r})+({q(B, '$B$9')}<B{r})+({q(B, '$C$9')}<C{r})")
             m.k(SZ, r, 6, f'=IF(D{r}>E{r},"nyer",IF(D{r}<E{r},"veszít","döntetlen"))'); r += 1
     m.cim(ER, 1, 1, "Összegzés"); m.lap(ER).column_dimensions["A"].width = 40; m.lap(ER).column_dimensions["B"].width = 20
-    m.k(ER, 3, 1, "Tiszta egyensúlyok"); m.k(ER, 3, 2, f'=IF(AND({q(SZ, "B6")}="N",{q(SZ, "B5")}="K"),"(N; K) és (K; N)","más szerkezet")')
+    m.k(ER, 3, 1, "Tiszta egyensúlyok"); m.k(ER, 3, 2, f'=IF(AND({q(SZ, "B6")}="N",{q(SZ, "B5")}="K"),"(N; K) és (K; N)",IF(AND({q(SZ, "B2")}>{q(SZ, "B3")},{q(SZ, "C2")}>{q(SZ, "C3")}),"(N; N)","más szerkezet"))')
     m.k(ER, 4, 1, "Közömbösségi pont q*"); m.k(ER, 4, 2, f"={q(SZ, 'B7')}", "0.000"); m.k(ER, 5, 1, "Várható kifizetés"); m.k(ER, 5, 2, f"={q(SZ, 'B8')}", "0.00")
     m.k(ER, 6, 1, "Az elosztásodat legyőző ellenfél-elosztások"); m.k(ER, 6, 2, f'=COUNTIF({q(SZ, "F12:F39")},"veszít")'); m.k(ER, 7, 1, "Az elosztásod által legyőzöttek"); m.k(ER, 7, 2, f'=COUNTIF({q(SZ, "F12:F39")},"nyer")')
-    m.fej(ERZ, 1, 1, ["Nagy keret", "q*", "Várható kifizetés"], [12, 10, 18])
+    m.fej(ERZ, 1, 1, ["Nagy keret", "q*", "Várható kifizetés", "Egyensúly"], [12, 10, 18, 44])
     for i, n in enumerate(range(6, 21, 2)):
         rr = i + 2; m.k(ERZ, rr, 1, n); A, Bk, C_, D_ = f"(A{rr}/2-{c})", f"A{rr}", f"{K}", f"({K}/2-{c})"
-        m.k(ERZ, rr, 2, f"=IFERROR(({D_}-{Bk})/({A}-{Bk}-{C_}+{D_}),\"–\")", "0.000"); m.k(ERZ, rr, 3, f"=IFERROR({A}*B{rr}+{Bk}*(1-B{rr}),\"–\")", "0.00")
+        m.k(ERZ, rr, 2, f'=IF(AND({C_}>{A},{Bk}>{D_}),({D_}-{Bk})/({A}-{Bk}-{C_}+{D_}),"nincs")', "0.000"); m.k(ERZ, rr, 3, f'=IF(ISNUMBER(B{rr}),{A}*B{rr}+{Bk}*(1-B{rr}),"–")', "0.00")
+        m.k(ERZ, rr, 4, f'=IF(ISNUMBER(B{rr}),"kevert egyensúly a két tiszta mellett",IF(AND({A}={C_},{Bk}>{D_}),"határeset: a nagy pályázat már nem rosszabb",IF(AND({A}>{C_},{Bk}>{D_}),"(N; N): a nagy pályázat domináns","más szerkezet")))')
     m.feltevés("Ütközés esetén a keretet megosztják, és mindkét félnek többletköltsége keletkezik; a számok szemléltetők (CASE03).")
+    m.feltevés("Kevert egyensúly csak akkor van, ha a versenytárs nagy pályázatára a kis pályázat, a kis pályázatára a nagy a jobb válasz; ha a nagy keret elég nagy, a nagy pályázat domináns, és q* nem értelmezett.")
     m.feltevés("Blotto: három front, 6–6 egység; egy frontot a nagyobb erő nyer, a játékot a több front.")
     m.forras("Nash, J. F. (1950): Equilibrium points in n-person games. PNAS 36(1), 48–49."); m.forras("Roberson, B. (2006): The Colonel Blotto game. Economic Theory 29(1), 1–24.")
     m.ellenoriz("q*", f"={q(SZ, 'B7')}", 0.8); m.ellenoriz("Várható kifizetés", f"={q(SZ, 'B8')}", 5.2); m.ellenoriz("Ütközés esélye", f"={q(SZ, 'B9')}", 0.68)

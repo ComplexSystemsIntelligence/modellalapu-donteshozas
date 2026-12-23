@@ -5,17 +5,22 @@
 \begin{axis}[width=118mm, height=70mm, xmin=0, xmax=0.8, ymin=45, ymax=86, axis lines=left,
   xlabel={a költség súlya, $t = w_1$ (a többi súly arányosan normálva)}, ylabel={additív érték $V$},
   every axis label/.style={font=\small}, ticklabel style={font=\small}, grid=major, grid style={peSzurkeH},
-  legend style={font=\small, draw=none, at={(0.02,0.03)}, anchor=south west, legend columns=4}]
+  legend style={font=\small, draw=none, at={(0.5,-0.24)}, anchor=north, legend columns=4, /tikz/every even column/.append style={column sep=4mm}}]
   \addplot[peKek, line width=1.4pt, domain=0:0.8] {67.3077+12.6923*x}; \addlegendentry{A}
   \addplot[peZold, line width=1.4pt, domain=0:0.8] {74.0385-14.0385*x}; \addlegendentry{B}
   \addplot[peLila, line width=1.4pt, domain=0:0.8] {73.4615-33.4615*x}; \addlegendentry{C}
   \addplot[peKiemel, line width=1.4pt, domain=0:0.8] {75.1923-5.1923*x}; \addlegendentry{D}
   \addplot[peSzurke, dashed] coordinates {(0.35,45) (0.35,82)};
-  \addplot[pePiros, dashed] coordinates {(0.4409,45) (0.4409,82)};
-  \node[font=\small, anchor=south west, text=peSzurke] at (axis cs:0.352,76.5) {bázis: 0,35};
+  % rangsorváltások: C = A (t = 0,1333), B = A (t = 0,2518); forrás: _shared/esetek/case02_mcda.py
+  \addplot[peSotet, dotted, line width=0.8pt] coordinates {(0.1333,69.0) (0.1333,86)};
+  \addplot[peSotet, dotted, line width=0.8pt] coordinates {(0.2518,70.5) (0.2518,86)};
+  \node[font=\small, anchor=south west, text=peSotet] at (axis cs:0.135,77.5) {0,133};
+  \node[font=\small, anchor=south west, text=peSotet] at (axis cs:0.2535,77.5) {0,252};
+  \addplot[pePiros, dashed] coordinates {(0.4409,45) (0.4409,86)};
+  \node[font=\small, anchor=south east, text=peSzurke] at (axis cs:0.348,46) {bázis: 0,35};
   \node[font=\small, anchor=south west, text=pePiros] at (axis cs:0.443,79) {$t^{*} = 0{,}4409$: A $=$ D};
-  \node[font=\small, text=peSotet, align=center] at (axis cs:0.07,84) {D\,B\,C\,A}; \node[font=\small, text=peSotet] at (axis cs:0.2,84) {D\,B\,A\,C};
-  \node[font=\small, text=peSotet] at (axis cs:0.30,84) {D\,A\,B\,C}; \node[font=\small, text=peSotet] at (axis cs:0.6,84) {A\,D\,B\,C};
+  \node[font=\small, text=peSotet, align=center] at (axis cs:0.0667,84) {D\,B\,C\,A}; \node[font=\small, text=peSotet] at (axis cs:0.1925,84) {D\,B\,A\,C};
+  \node[font=\small, text=peSotet] at (axis cs:0.3463,84) {D\,A\,B\,C}; \node[font=\small, text=peSotet] at (axis cs:0.62,84) {A\,D\,B\,C};
 \end{axis}
 \end{tikzpicture}
 \end{document}

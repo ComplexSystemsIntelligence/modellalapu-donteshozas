@@ -52,7 +52,7 @@ inditas({kulcs: 'h20', cim: 'Terjedés és megerősítés', leiras: 'Perkoláci�
         rajz(); }},
     K37: {cim: 'Álló ováció', alap: {q: 0.55, sd: 0.15, kusz: 0.6, X: 0.5, mely: 4, vip: 0, mag: 1},
       tipp: {kerdes: 'Ugyanaz az előadás, ugyanaz a 240 fős közönség. Hogyan változik a végén állók aránya, ha az első sor közepén nyolc díszvendég azonnal feláll?', opciok: ['alig változik', 'néhány százalékponttal nő', 'nagyjából a duplájára nő'],
-        valasz: () => 'Nagyjából a duplájára nő: a tankönyv negyven véletlen közönségének átlagában díszvendégek nélkül a végén 32%, nyolc díszvendéggel 66% áll, pedig ők a közönség mindössze 4%-át teszik ki (az alkalmazás saját véletlen közönségeivel hasonló arányt kapsz). Akit sokan látnak, annak a döntése aránytalanul sokat számít.'},
+        valasz: () => 'Nagyjából a duplájára nő: a tankönyv negyven véletlen közönségének átlagában díszvendégek nélkül a végén 32%, nyolc díszvendéggel 66% áll, pedig ők a közönség alig több mint 3%-át teszik ki (az alkalmazás saját véletlen közönségeivel hasonló arányt kapsz). Akit sokan látnak, annak a döntése aránytalanul sokat számít.'},
       fn(t, S, ment) {
         const vez = el('div', {class: 'racs'}), gs = el('div', {class: 'gombsor'}), cv = el('div'), m = el('div'), m2 = el('div'); t.append(vez, gs, cv, m, m2);
         csuszka(vez, 'Az előadás minősége, q', 0.3, 0.8, 0.01, S.q, v => { S.q = v; ment(); uj(); }, v => f2(v, 2));
@@ -77,7 +77,7 @@ inditas({kulcs: 'h20', cim: 'Terjedés és megerősítés', leiras: 'Perkoláci�
           for (let r = 0; r < R; r++) for (let c = 0; c < C; c++) { const x = 28 + c * 29.5, y = 44 + r * 23.5, vip = r === 0 && c >= k && c < k + S.vip;
             ctx.fillStyle = vip ? '#00B0B9' : all[r][c] ? (kezdo[r][c] ? '#285780' : '#7FA7CF') : (kezdo[r][c] ? '#F4C7A6' : '#E3E7EC');
             if (all[r][c]) { ctx.fillRect(x - 7, y - 10, 14, 20); } else { ctx.beginPath(); ctx.arc(x, y + 3, 7, 0, 2 * Math.PI); ctx.fill(); } }
-          ctx.fillStyle = '#4b5563'; ctx.font = '11px sans-serif'; ctx.fillText('téglalap: áll · kör: ül · sötétkék: saját benyomása alapján állt fel · világoskék: később állt fel', 8, H - 22); ctx.fillText('halvány türkiz: később leült · türkiz: díszvendég', 8, H - 7); }
+          ctx.fillStyle = '#4b5563'; ctx.font = '11px sans-serif'; ctx.fillText('téglalap: áll · kör: ül · sötétkék: saját benyomása alapján állt fel · világoskék: később állt fel', 8, H - 22); ctx.fillText('halvány narancs: később leült · türkiz: díszvendég', 8, H - 7); }
         function szoveg() { m.innerHTML = `<p>Kezdetben a nézők <b>${szazalek(arany(kezdo), 0)}</b>-a áll, most <b>${szazalek(arany(all), 0)}</b>-a (${lepesek} körülnézés után).</p>`; }
         const ind = gomb(gs, '▶ Taps!', () => { if (fut()) { animacioLeallit(); ind.textContent = '▶ Taps!'; return; } ind.textContent = '❚❚ Megállítás';
           animacio(() => { const [u, valt] = lep(all); all = u; lepesek++; rajz(); szoveg(); if (!valt || lepesek > 60) { animacioLeallit(); ind.textContent = '▶ Taps!'; m.insertAdjacentHTML('beforeend', '<p class="megj">A közönség megnyugodott: senki sem vált tovább.</p>'); } }, 450); });

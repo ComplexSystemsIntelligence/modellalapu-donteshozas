@@ -75,7 +75,7 @@ $$
 A\,w = \lambda_{\max}\,w, \qquad \sum_i w_i = 1 ,
 $$ {#eq-ahp-sajat}
 
-where $\lambda_{\max}$ is the largest eigenvalue. By the Perron–Frobenius theorem, a positive matrix has a unique largest positive eigenvalue with a positive eigenvector. For a consistent matrix $\lambda_{\max} = n$, and the eigenvector is the weight vector above; the less consistent the matrix, the more $\lambda_{\max}$ exceeds $n$. A simple way to approximate the eigenvector is **power iteration**: we repeatedly multiply an arbitrary positive starting vector by $A$ and normalise it, until the change falls below a fixed threshold. Workbook E09 uses this procedure, without macros.
+where $\lambda_{\max}$ is the largest eigenvalue. By the Perron–Frobenius theorem, a positive matrix has a unique largest positive eigenvalue with a positive eigenvector. For a consistent matrix $\lambda_{\max} = n$, and the eigenvector is the weight vector above; the less consistent the matrix, the more $\lambda_{\max}$ exceeds $n$. A simple way to approximate the eigenvector is **power iteration**: we repeatedly multiply an arbitrary positive starting vector by $A$ and normalise it, until the change falls below a fixed threshold. Workbook E09 uses the simpler geometric mean, which for a $3\times 3$ matrix gives exactly the principal eigenvector (Section [-@sec-ahp-geom]).
 
 ::: {.eset eset="2" title="CASE02 – Weighting the groups of objectives with AHP"}
 The finance director compares the three groups of objectives. In the director's judgement, economy is three times as important as the environment, usability is also three times as important as the environment, and economy and usability are equally important. The matrix
@@ -136,7 +136,7 @@ A well-known and disputed property of full AHP is that adding a new, even irrele
 
 In CASE02 the weights of the groups of objectives are $(0.429,\ 0.143,\ 0.429)$. If the finance director considers cost twice as important as downtime within economy, and range twice as important as service points and as comfort within usability, the global weights are: cost 0.286, downtime 0.143, emissions 0.143, range 0.214, service points and comfort 0.107 each (Figure [-@fig-ahp-hierarchia]). With these weights the additive values are A 73.39, D 73.04, B 71.07 and C 62.32, so **A takes the lead**, just ahead of D.
 
-The deviation from the baseline weights (cost 0.35, range 0.15) has two sources. One is that the pairwise judgements give range a larger weight than the baseline does; in Section [-@sec-erzekenyseg-additiv] we saw that A moves ahead once the weight of range exceeds 0.1855. The other is that the AHP questions did not refer to the ranges, so it is not clear whether the judgements express the same trade-off as the swing weights. The lesson is not that one procedure is good and the other bad, but that the discrepancy has to be cleared up with the decision maker: which judgement better reflects their true trade-offs?
+The deviation from the baseline weights (cost 0.35, range 0.15) has two sources. One is that the pairwise judgements give range a larger weight than the baseline does; in Section [-@sec-erzekenyseg-additiv] we saw that A moves ahead once the weight of range exceeds 0.1853. The other is that the AHP questions did not refer to the ranges, so it is not clear whether the judgements express the same trade-off as the swing weights. The lesson is not that one procedure is good and the other bad, but that the discrepancy has to be cleared up with the decision maker: which judgement better reflects their true trade-offs?
 
 ## Group judgement and sensitivity {#sec-ahp-csoport}
 
@@ -187,5 +187,5 @@ In evaluating the eight projects of CASE03, the chief financial officer and the 
 :::
 
 ::: {.labor}
-In Exercise 9 of *Deciding in Practice* you can use the AHP app (H09) to enter pairwise judgements and examine the priorities and the consistency. Workbook E09 calculates the eigenvector by power iteration, without macros, and notebook N09 compares the eigenvector and geometric mean procedures and checks the result of the workbook.
+In Exercise 9 of *Deciding in Practice* you can use the AHP app (H09) to enter pairwise judgements and examine the priorities and the consistency. Workbook E09 calculates the priorities without macros, from the geometric means of the rows (for a $3\times 3$ matrix this equals the principal eigenvector), and notebook N09 compares the eigenvector and geometric mean procedures and checks the result of the workbook.
 :::

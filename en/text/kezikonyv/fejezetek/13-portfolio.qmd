@@ -171,7 +171,7 @@ import numpy as np
 from scipy.optimize import linprog
 
 # Production plan: x1 bread, x2 rolls (batches/day)
-c = [-3, -2]               # profit, thousand HUF/batch (linprog minimises)
+c = [-3, -2]               # contribution, thousand HUF/batch (linprog minimises)
 A = [[2, 1],               # oven: 2 and 1 baking units, at most 100
      [1, 1],               # labour: 1 working hour each, at most 80
      [1, 0]]               # starter: at most 40 batches of bread
@@ -179,7 +179,7 @@ b = [100, 80, 40]
 res = linprog(c, A_ub=A, b_ub=b, method="highs")
 x1, x2 = res.x
 print(f"optimum: x1 = {x1:.0f}, x2 = {x2:.0f}, "
-      f"profit = {-res.fun:.0f} thousand HUF/day")
+      f"contribution = {-res.fun:.0f} thousand HUF/day")
 shadow = -res.ineqlin.marginals    # shadow prices (dual variables)
 for name, y in zip(["oven", "labour", "starter"], shadow):
     print(f"  shadow price – {name}: {y:.2f} thousand HUF / unit")
@@ -187,7 +187,7 @@ for name, y in zip(["oven", "labour", "starter"], shadow):
 # Transportation problem: from 2 bakeries to 3 cafés (crates/day)
 supply = [50, 70]
 demand = [30, 40, 50]
-cost = np.array([[4, 6, 9],        # in HUF, per crate
+cost = np.array([[4, 6, 9],        # hundred HUF/crate
                  [5, 3, 7]])
 m, n = cost.shape
 A_eq, b_eq = [], []
@@ -200,7 +200,7 @@ for j in range(n):                 # the demand of every café is met
 res = linprog(cost.ravel(), A_eq=A_eq, b_eq=b_eq, method="highs")
 print("transportation plan (crates):")
 print(res.x.reshape(m, n).round().astype(int))
-print(f"total cost: {res.fun:.0f} HUF")
+print(f"total cost: {res.fun:.0f} hundred HUF")
 ```
 
 Output of the run: the optimum is $x_1 = 20$, $x_2 = 60$, HUF 180,000; the shadow price of the oven and of labour is 1 and that of the starter 0; the cost of the transportation plan is 630 (hundred HUF).

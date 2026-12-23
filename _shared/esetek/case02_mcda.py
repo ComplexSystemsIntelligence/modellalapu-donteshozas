@@ -144,7 +144,15 @@ def fo():
         for t in np.arange(0, 0.9501, 0.0005):
             r = "".join(np.array(af)[np.argsort(-(V @ ujrasulyoz(W, j, t)))])
             valt.append((round(float(t), 4), r))
-        kuszob[KRIT[j]] = [(t, r) for (t, r), (t0, r0) in zip(valt[1:], valt[:-1]) if r != r0]
+        # a rácson talált váltást intervallumfelezéssel pontosítjuk
+        kuszob[KRIT[j]] = []
+        for (t1, r), (t0, r0) in zip(valt[1:], valt[:-1]):
+            if r != r0:
+                for _ in range(40):
+                    tk = (t0 + t1) / 2
+                    if "".join(np.array(af)[np.argsort(-(V @ ujrasulyoz(W, j, tk)))]) == r0: t0 = tk
+                    else: t1 = tk
+                kuszob[KRIT[j]].append((round(float(t1), 4), r))
     E["rangvaltasok"] = kuszob
     # dominancia az előszűrt halmazon
     dom = []

@@ -1,7 +1,7 @@
 # Portfólióválasztó {#sec-muhely-13}
 
-::: {.helyzet title="Döntés közben: Hét jó projekt, pénz négyre"}
-A fejlesztési bizottság elé hét projektjavaslat kerül. Mind jó, de a költségkeret és a munkaóra-keret együtt legfeljebb négyre elég, és két projekt egymástól is függ. A bizottság szokása az, hogy a legjobb pontszámú javaslatokat sorban finanszírozza, amíg a pénz tart. Ebben a gyakorlatban megmutatod, miért nem ez a legjobb csomag, és két további erőforrás-elosztási feladatot is megoldasz: egy termelési programot és egy feladatkiosztást.
+::: {.helyzet title="Döntés közben: Nyolc jó projekt, pénz legfeljebb ötre"}
+A fejlesztési bizottság elé nyolc projektjavaslat kerül. Mind jó, de a költségkeret és a munkaóra-keret együtt legfeljebb ötre elég, és néhány projekt egymástól is függ. A bizottság szokása az, hogy a legjobb pontszámú javaslatokat sorban finanszírozza, amíg a pénz tart. Ebben a gyakorlatban megmutatod, miért nem ez a legjobb csomag, és két további erőforrás-elosztási feladatot is megoldasz: egy termelési programot és egy feladatkiosztást.
 :::
 
 ::: {.cel}
@@ -45,7 +45,7 @@ Minden nézet ugyanazt az ívet követi: előbb rögzíted a tippedet, aztán k�
 Minden gyakorlat egy döntési helyzettel indul. Előbb oldd meg a feladatot, és csak utána nyisd le az eredmény értelmezését.
 
 ::: {.eset eset="5" title="1. gyakorlat – Hány csomag fér bele?"}
-**A helyzet.** A hét projektből 256 csomag állítható össze. A két keret és a két szabály (P4 csak P2-vel, P1 és P7 kizárja egymást) sokat kizár.
+**A helyzet.** A nyolc projektből 256 csomag állítható össze. A két keret és a két szabály (P4 csak P2-vel, P1 és P7 kizárja egymást) sokat kizár.
 
 **A feladat.** Tippeld meg a megengedett csomagok számát, majd ellenőrizd a **K11** nézetben. Ezután kapcsold ki a függőségi és a kizárási szabályt: hány csomaggal több lesz megengedett, és változik-e az optimum?
 
@@ -67,10 +67,10 @@ A mohó sorrend elmarad az optimumtól, mert nem veszi figyelembe a keretek kit�
 ::: {.eset eset="4" title="3. gyakorlat – A hatékony, de rejtett csomag"}
 **A helyzet.** A bizottság súlyozott pontszámmal (eredmény és fenntarthatóság) választana. Te gyanítod, hogy van olyan jó kompromisszum, amelyet semmilyen súlyozás nem hoz ki.
 
-**A feladat.** A **K11** nézetben keress olyan Pareto-pontot, amelyet a súlyozott összeg semmilyen súlynál nem talál meg, az epszilon-korlát viszont igen.
+**A feladat.** Az alapkereteknél a front mindössze két pontból áll, és mindkettő elérhető súlyozással. A **K11** nézetben emeld ezért a költségkeretet 16-ra, a munkaórakeretet 20-ra, és keress olyan Pareto-pontot, amelyet a súlyozott összeg semmilyen súlynál nem talál meg, az epszilon-korlát viszont igen.
 
 ::: {.ertelmezes}
-A súlyozott összeg optimuma mindig a front konvex burkán van; a burkon belül fekvő hatékony csomagokat egyetlen súly sem hozza ki. Az epszilon-korlát (egy előre megadott fenntarthatósági szint mellett a legnagyobb eredmény) megtalálja őket. Ha a bizottság egy minimális fenntarthatósági szintet akar, az epszilon-korlát a természetes megfogalmazás, és jobb kompromisszumot adhat, mint bármelyik súlypár.
+A súlyozott összeg optimuma mindig a front konvex burkán van; a burkon belül fekvő hatékony csomagokat egyetlen súly sem hozza ki. Az epszilon-korlát (egy előre megadott fenntarthatósági szint mellett a legnagyobb eredmény) megtalálja őket. A bővített keretnél a front három pontból áll: (42; 26), (43; 24) és (44; 23). A középsőt, a P2 + P4 + P5 + P7 + P8 csomagot egyetlen súly sem hozza ki, a legalább 24-es fenntarthatósági korlát viszont igen. Ha a bizottság egy minimális fenntarthatósági szintet akar, az epszilon-korlát a természetes megfogalmazás, és jobb kompromisszumot adhat, mint bármelyik súlypár.
 :::
 :::
 
@@ -90,7 +90,7 @@ Az optimum 20 kenyér- és 60 csigatétel, napi 180 ezer Ft fedezettel. A sütő
 **A feladat.** A **K26** nézetben futtasd lépésenként a magyar módszert. Mennyivel jobb az optimum a mohó hozzárendelésnél?
 
 ::: {.ertelmezes}
-Az optimum 13 óra: Anna – hívások (4), Bence – adatok (5), Csilla – honlap (2), Dani – hírlevél (2). A mohó kiosztás, amely minden lépésben a pillanatnyilag leggyorsabb párt választja, 19 órát adna. A különbség 6 óra, csaknem a fele: a mohó lépés jobb párosításokat zár ki. A magyar módszer a teljes költséget nézi, és ezért nyer.
+Az optimum 13 óra: Anna – hívások (4), Bence – adatok (5), Csilla – honlap (2), Dani – hírlevél (2). A mohó kiosztás, amelyben sorban mindenki a neki leggyorsabb, még szabad feladatot kapja, 19 órát adna. A különbség 6 óra, az optimum csaknem fele: a mohó lépés jobb párosításokat zár ki. A magyar módszer a teljes költséget nézi, és ezért nyer.
 :::
 :::
 
@@ -142,6 +142,6 @@ A Pareto-front pontjai: [lista]. Magyarázd el egy pénzügyi döntéshozónak, 
 2. Az arány szerinti sorrend nem veszi figyelembe a keret kitöltését és a függőségeket, ezért elmaradhat az optimumtól.
 3. Hogy a P4 csak akkor választható, ha a P2-t is választjuk.
 4. Mennyivel javulna az optimális célfüggvényérték, ha a korlát jobb oldala egységnyivel nőne; a nem szoros korlát árnyékára nulla.
-5. Mert minden lépésben a pillanatnyilag legolcsóbb párt választja, és ezzel összességében jobb párosításokat zárhat ki; a magyar módszer a teljes költséget optimalizálja.
+5. Mert sorban haladva mindenkinek a számára pillanatnyilag legjobb szabad feladatot adja, és ezzel összességében jobb párosításokat zárhat ki; a magyar módszer a teljes költséget optimalizálja.
 :::
 :::

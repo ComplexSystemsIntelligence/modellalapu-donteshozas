@@ -7,21 +7,21 @@
   every axis label/.style={font=\small}, ticklabel style={font=\small},
   xtick={0,10,...,60}, ytick={0,20,...,100}, grid=major, grid style={peSzurkeH}, clip=false]
   \addplot[fill=peHalvany, draw=peKek, line width=0.9pt] coordinates {(0,0) (40,0) (40,20) (20,60) (0,80)} -- cycle;
-  \addplot[peKozep, line width=0.7pt, domain=10:52] {100-2*x};
-  \node[font=\small, text=peKozep, anchor=west] at (axis cs:46,14) {sütő: $2x_1+x_2\le 100$};
+  \addplot[peKozep, line width=0.7pt, domain=10:50] {100-2*x};
+  \node[font=\small, text=peKozep, anchor=west] at (axis cs:54.5,10) {sütő: $2x_1+x_2\le 100$};
   \addplot[peLila, line width=0.7pt, domain=0:62] {80-x};
   \node[font=\small, text=peLila, anchor=south west] at (axis cs:50,31) {munka: $x_1+x_2\le 80$};
   \addplot[peZold, line width=0.7pt] coordinates {(40,0) (40,95)} node[pos=1, right, font=\small, text=peZold, align=left] {kovász:\\ $x_1\le 40$};
-  \addplot[peKiemel, dashed, line width=0.8pt, domain=0:40] {(120-3*x)/2} node[pos=0.02, right, font=\small, text=peKiemelS, yshift=-6pt] {$z = 120$};
+  \addplot[peKiemel, dashed, line width=0.8pt, domain=0:40] {(120-3*x)/2} node[pos=0.02, right, font=\small, text=peKiemelS, yshift=8pt] {$z = 120$};
   \addplot[peKiemel, line width=1.1pt, domain=0:60] {(180-3*x)/2} node[pos=0.02, right, font=\small, text=peKiemelS, yshift=5pt] {$z = 3x_1+2x_2 = 180$};
   \addplot[only marks, mark=*, mark size=2.2pt, peKek] coordinates {(0,0) (40,0) (40,20) (0,80)};
   \addplot[only marks, mark=*, mark size=3.2pt, peKiemel] coordinates {(20,60)};
   \node[font=\small\bfseries, text=peKiemelS, above right] at (axis cs:20,60) {optimum (20; 60)};
-  \node[font=\small, below left] at (axis cs:40,20) {(40; 20)};
-  \node[font=\small, right] at (axis cs:0,80) {(0; 80)};
-  \node[font=\small, above right] at (axis cs:40,0) {(40; 0)};
-  \node[font=\small, text=peKek, align=center] at (axis cs:16,28) {megengedett\\termelési programok};
-  \draw[-{Stealth[length=2mm]}, peKiemel, line width=0.8pt] (axis cs:8,72) -- (axis cs:13,79.5) node[right, font=\small, text=peKiemelS] {nő a nyereség};
+  \node[font=\footnotesize, below left, inner sep=2.5pt] at (axis cs:40,20) {(40; 20)};
+  \node[font=\small, anchor=north west, inner sep=2pt] at (axis cs:0,73.5) {(0; 80)};
+  \node[font=\footnotesize, above right, inner sep=2.5pt] at (axis cs:40,0) {(40; 0)};
+  \node[font=\small, text=peKek, align=center] at (axis cs:11.5,13) {megengedett\\termelési programok};
+  \draw[-{Stealth[length=2mm]}, peKiemel, line width=0.8pt] (axis cs:8,72) -- (axis cs:13,79.5) node[right, font=\small, text=peKiemelS] {nő a fedezet};
 \end{axis}
 \end{tikzpicture}
 \end{document}

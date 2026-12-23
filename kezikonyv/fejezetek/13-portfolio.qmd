@@ -171,7 +171,7 @@ import numpy as np
 from scipy.optimize import linprog
 
 # Termelési program: x1 kenyér, x2 csiga (tétel/nap)
-c = [-3, -2]               # nyereség ezer Ft/tétel (linprog minimalizál)
+c = [-3, -2]               # fedezet ezer Ft/tétel (linprog minimalizál)
 A = [[2, 1],               # sütő: 2 és 1 sütési egység, legfeljebb 100
      [1, 1],               # munka: 1-1 munkaóra, legfeljebb 80
      [1, 0]]               # kovász: legfeljebb 40 tétel kenyér
@@ -179,7 +179,7 @@ b = [100, 80, 40]
 res = linprog(c, A_ub=A, b_ub=b, method="highs")
 x1, x2 = res.x
 print(f"optimum: x1 = {x1:.0f}, x2 = {x2:.0f}, "
-      f"nyereség = {-res.fun:.0f} ezer Ft/nap")
+      f"fedezet = {-res.fun:.0f} ezer Ft/nap")
 arnyek = -res.ineqlin.marginals    # árnyékárak (duális változók)
 for nev, y in zip(["sütő", "munka", "kovász"], arnyek):
     print(f"  árnyékár – {nev}: {y:.2f} ezer Ft / egység")
@@ -187,7 +187,7 @@ for nev, y in zip(["sütő", "munka", "kovász"], arnyek):
 # Szállítási feladat: 2 pékségből 3 kávézóba (rekesz/nap)
 kinal = [50, 70]
 kereslet = [30, 40, 50]
-kolts = np.array([[4, 6, 9],       # Ft-ban, rekeszenként
+kolts = np.array([[4, 6, 9],       # száz Ft/rekesz
                   [5, 3, 7]])
 m, n = kolts.shape
 A_eq, b_eq = [], []
@@ -200,7 +200,7 @@ for j in range(n):                 # minden kávézó igénye teljesül
 res = linprog(kolts.ravel(), A_eq=A_eq, b_eq=b_eq, method="highs")
 print("szállítási terv (rekesz):")
 print(res.x.reshape(m, n).round().astype(int))
-print(f"összköltség: {res.fun:.0f} Ft")
+print(f"összköltség: {res.fun:.0f} száz Ft")
 ```
 
 A futás eredménye: az optimum $x_1 = 20$, $x_2 = 60$, 180 ezer forint; a sütő és a munka árnyékára 1, a kovászé 0; a szállítási terv költsége 630 (száz forint).
@@ -208,7 +208,7 @@ A futás eredménye: az optimum $x_1 = 20$, $x_2 = 60$, 180 ezer forint; a süt�
 
 ## Hozzárendelés és a magyar módszer {#sec-magyar-modszer}
 
-![A magyar módszer lépései a négy kolléga példáján. A sor- és oszlopredukció után három vonal fedi le a nullákat (balra), a kiigazítás után négy független nulla adja az optimális, 13 órás kiosztást (jobbra).](../abrak/gen/f13-magyar.svg){#fig-magyar width=100%}
+![A magyar módszer lépései a négy kolléga példáján. A sor- és oszlopredukció után három vonal fedi le a nullákat (középen), a kiigazítás után négy független nulla adja az optimális, 13 órás kiosztást (alul).](../abrak/gen/f13-magyar.svg){#fig-magyar width=100%}
 
 ::: {.kartya kartya="K26" title="Ki melyik feladatot vigye?" demo="h13-portfolio#K26"}
 Hétfő reggel Gergő, a kis csapat vezetője négy feladatot oszt ki négy kollégának: a honlap frissítését, a hírlevelet, egy adatelemzést és egy sor ügyfélhívást. Mindenki máshoz ért jobban. Gergő először úgy osztja ki, hogy sorban mindenki a neki legrövidebb, még szabad feladatot kapja – aztán elgondolkodik, nem lehetne-e jobban.

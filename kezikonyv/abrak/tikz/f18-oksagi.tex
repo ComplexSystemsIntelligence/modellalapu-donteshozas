@@ -2,12 +2,12 @@
 \usepackage{peabra}
 \begin{document}
 \begin{tikzpicture}[nincs elvalasztas, every node/.append style={font=\small}]
-  \node[kiemeltdoboz=26mm] (k) at (0,2.2) {\textbf{kereslet}\\(közös ok)};
-  \node[doboz=24mm] (l) at (-2.6,0) {\textbf{létszám}};
-  \node[doboz=24mm] (v) at (2.6,0) {\textbf{várakozás}};
-  \draw[nyil] (k) -- node[left, align=right] {a vezető több\\embert oszt be} (l);
-  \draw[nyil] (k) -- node[right, align=left] {több ügyfél,\\hosszabb sor} (v);
-  \draw[nyil, draw=peZold, line width=1.2pt] (l) -- node[below, text=peZold] {valódi hatás: $-1{,}5$ perc/fő} (v);
-  \node[pirosdoboz=50mm] at (0,-1.6) {nyers együttjárás: $+0{,}22$ perc/fő\\a keresletre kiigazítva: $-1{,}43$ perc/fő};
+  \node[kiemeltdoboz=26mm] (k) at (0,2.7) {\textbf{kereslet}\\(közös ok)};
+  \node[doboz=24mm] (l) at (-3.5,0) {\textbf{létszám}};
+  \node[doboz=24mm] (v) at (3.5,0) {\textbf{várakozás}};
+  \draw[nyil] (k.west) -| node[pos=0.82, right, align=left] {a vezető több\\embert oszt be} (l.north);
+  \draw[nyil] (k.east) -| node[pos=0.82, left, align=right] {több ügyfél,\\hosszabb sor} (v.north);
+  \draw[nyil, draw=peZold, line width=1.2pt] (l) -- node[below=0.5mm, text=peZold] {valódi hatás: $-1{,}5$ perc/fő} (v);
+  \node[pirosdoboz=64mm] at (0,-1.6) {nyers együttjárás: $+0{,}22$ perc/fő\\a keresletre kiigazítva: $-1{,}43$ perc/fő};
 \end{tikzpicture}
 \end{document}

@@ -85,7 +85,7 @@ Take three candidates of CASE02 with only two criteria, cost (C1, a cost criteri
 
 *Step 3.* The positive ideal is (0.2449, 0.3529), because for cost the smaller and for range the larger value is better; the negative ideal is (0.3428, 0.2353). A is the best on both of these criteria, so it coincides with the positive ideal; C is the worst on both.
 
-*Step 4.* For D, $d^{+} = \sqrt{0.0244^2 + 0.0882^2} = 0.0916$ and $d^{-} = \sqrt{0.0735^2 + 0.0294^2} = 0.0791$, so $C_\text{D} = 0.0791/(0.0916 + 0.0791) = 0.464$. For A, $C = 1$; for C, $C = 0$.
+*Step 4.* For D, $d^{+} = \sqrt{0.0244^2 + 0.0882^2} = 0.0916$ and $d^{-} = \sqrt{0.0735^2 + 0.0294^2} = 0.0791$, so $C_\text{D} = 0.0791/(0.0916 + 0.0791) = 0.464$ (calculated with unrounded distances). For A, $C = 1$; for C, $C = 0$.
 :::
 
 ![The positive and the negative ideal in the weighted normalised space of the hand-worked example, with the two distances of D. The horizontal axis is reversed so that better is to the right.](../abrak/gen/f10-ideal.svg){#fig-topsis-ideal width=100%}
@@ -103,7 +103,7 @@ For the whole of CASE02, with the screened candidates A–D, the raw data and th
 
 : The TOPSIS result of CASE02 compared with the additive ranking {#tbl-topsis-case02}
 
-The TOPSIS ranking is **D > C > B > A**, the additive ranking D > A > B > C. D is first by both methods, but A and C change places: A is second in the additive model and last in TOPSIS. The explanation lies in Euclidean distance. On emissions A falls very far from the best value (150 g/km against C's 30 g/km), and this large deviation counts quadratically in the distance, so A has the largest $d^{+}$. C, on the other hand, coincides with the ideal on emissions and with the negative ideal on cost, but on the other criteria it is more balanced than A.
+The TOPSIS ranking is **D > C > B > A**, the additive ranking D > A > B > C. D is first by both methods, but A and C change places: A is second in the additive model and last in TOPSIS. The explanation lies in Euclidean distance. On emissions A falls very far from the best value (150 g/km against C's 30 g/km), and this large deviation counts quadratically in the distance, so A has the largest $d^{+}$. C, on the other hand, coincides with the ideal on emissions. On cost, range and the number of service points it does coincide with the negative ideal, but on the normalised, weighted scale the combined distance of these shortfalls (0.067) is smaller than A's shortfall on emissions (0.094).
 
 ::: {.demo app="h10-topsis" nezet="K06" magassag="1040" title="Try it: the geometry of TOPSIS"}
 First guess which candidate will be last according to TOPSIS. Then change the weights and the direction of the criteria; the app shows the normalised and the weighted matrix, the ideals, the distances and the relative closeness, as well as a two-dimensional picture of a chosen pair of criteria.

@@ -7,12 +7,12 @@
   \foreach \v in {0,10,...,100} { \draw[peSotet, line width=0.8pt] (\v,-1.5) -- (\v,1.5); \node[font=\small, text=peSzurke, below] at (\v,-2) {\v\%}; }
   \node[font=\small\bfseries, text=peSotet, anchor=east] at (-3,0) {becslés};
   % horgonyok
-  \foreach \a/\m/\sz/\y in {10/25/peKek/14, 65/45/peKiemelS/30} {
+  \foreach \a/\m/\sz/\y in {10/25/peKek/24, 65/45/peKiemelS/24} {
     \node[draw=\sz, fill=\sz!12, rounded corners=2pt, font=\small\bfseries, text=\sz, inner sep=2pt] (h) at (\a,\y) {a kerék: \a};
     \fill[\sz] (\m,0) circle (1.6);
-    \draw[-{Stealth[length=3mm]}, \sz, line width=1.4pt] (h.south) to[out=-90, in=90] (\m,2.5);
-    \node[font=\small\bfseries, text=\sz, anchor=south, fill=white, inner sep=1pt] at ([xshift=-7mm]\m,3) {medián: \m\%};
+    \draw[-{Stealth[length=3mm]}, \sz, line width=1.4pt, rounded corners=2pt] (h.south) -- (\a,15) -- (\m,15) -- (\m,9);
+    \node[font=\small\bfseries, text=\sz, anchor=south, inner sep=1pt] at (\m,3) {medián: \m\%};
   }
-  \node[font=\footnotesize, text=peSzurke, align=center, text width=105mm] at (50,-11) {Kérdés: az afrikai országok hány százaléka tagja az ENSZ-nek? A kerék száma semmit sem mond erről, mégis elhúzza a becsléseket.};
+  \node[font=\footnotesize, text=peSzurke, align=center, text width=105mm, anchor=north] at (50,-9) {Kérdés: az ENSZ tagjainak hány százaléka afrikai ország?\\A kerék száma semmit sem mond erről, mégis maga felé húzza a becsléseket.};
 \end{tikzpicture}
 \end{document}

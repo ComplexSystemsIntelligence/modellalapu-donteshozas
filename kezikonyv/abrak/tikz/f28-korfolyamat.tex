@@ -4,22 +4,21 @@
 \begin{tikzpicture}[nincs elvalasztas, every node/.append style={font=\small},
   lep/.style={doboz=34mm, minimum height=14mm, font=\small},
   dok/.style={font=\small\itshape, text=peKiemelS, align=center, text width=30mm}]
-  \def\R{4.7}
-  \foreach \i/\t/\d [count=\k from 0] in {
-    1/{1. döntési feladat,\\rendszerhatár, érintettek}/{helyzetlap, célfa},
-    2/{2. alternatívák,\\kötelező korlátok}/{alternatívalista, szűrési tábla},
-    3/{3. kritériumok,\\adatok, preferenciák}/{kritériumszótár, adatlap},
-    4/{4. következmény- és\\értékelő modellek}/{számítási melléklet},
-    5/{5. érzékenység,\\módszerek összevetése}/{bizonytalansági jelentés},
-    6/{6. feltételes ajánlás,\\vezetői feljegyzés}/{2 oldalas feljegyzés},
-    7/{7. végrehajtás,\\követés, újranyitás}/{követési terv, napló}}{
-    \pgfmathsetmacro{\ang}{90-\k*360/7}
-    \ifnum\k=6 \def\fc{peZoldH}\else\def\fc{peHalvany}\fi
-    \node[lep, fill=\fc] (n\i) at (\ang:\R) {\t\\[1pt]{\color{peKiemel!80!black}\itshape \d}};
+  % két sor, a 4. lépés a jobb oldalon: minden összekötő vonal vízszintes vagy függőleges (cm)
+  \foreach \i/\x/\y/\t/\d in {
+    1/0/0/{1. döntési feladat,\\rendszerhatár, érintettek}/{helyzetlap, célfa},
+    2/4.4/0/{2. alternatívák,\\kötelező korlátok}/{alternatívalista, szűrési tábla},
+    3/8.8/0/{3. kritériumok,\\adatok, preferenciák}/{kritériumszótár, adatlap},
+    4/8.8/-2.9/{4. következmény- és\\értékelő modellek}/{számítási melléklet},
+    5/8.8/-5.8/{5. érzékenység,\\módszerek összevetése}/{bizonytalansági jelentés},
+    6/4.4/-5.8/{6. feltételes ajánlás,\\vezetői feljegyzés}/{2 oldalas feljegyzés},
+    7/0/-5.8/{7. végrehajtás,\\követés, újranyitás}/{követési terv, napló}}{
+    \ifnum\i=7 \def\fc{peZoldH}\else\def\fc{peHalvany}\fi
+    \node[lep, fill=\fc] (n\i) at (\x,\y) {\t\\[1pt]{\color{peKiemel!80!black}\itshape \d}};
   }
   \foreach \i/\j in {1/2,2/3,3/4,4/5,5/6,6/7,7/1}{\draw[nyil, peKek] (n\i) -- (n\j);}
-  \draw[nyil, pePiros, szaggatott] (n5) to[bend left=18] node[pos=0.62, fill=white, inner sep=1pt, text=pePiros] {feltevések újra} (n3);
-  \draw[nyil, pePiros, szaggatott] (n7) to[bend left=18] node[pos=0.3, fill=white, inner sep=1pt, text=pePiros, align=center] {újranyitási\\feltétel teljesül} (n4);
-  \node[sotetdoboz=28mm] at (1.95,0.8) {CASE02\\feltételes ajánlás:\\D, ha \ldots};
+  \draw[nyil, pePiros, szaggatott] (n5.east) -- ++(0.5,0) |- node[pos=0.25, right, rotate=90, anchor=north, text=pePiros] {feltevések újra} (n3.east);
+  \draw[nyil, pePiros, szaggatott] ([xshift=1cm]n7.north) |- node[pos=0.77, below, text=pePiros] {újranyitási feltétel teljesül} ([yshift=-5mm]n4.west);
+  \node[sotetdoboz=28mm] at (4.4,-2.2) {CASE02\\feltételes ajánlás:\\D, ha \ldots};
 \end{tikzpicture}
 \end{document}

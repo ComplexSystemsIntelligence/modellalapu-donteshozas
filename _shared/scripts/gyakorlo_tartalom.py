@@ -117,7 +117,7 @@ G[2] = dict(
         gy("A saját döntésed helyzetlapja",
            "Te is hozol most egy döntést, amely pár héten belül esedékes: egy beszerzést, egy új munkatárs felvételét "
            "vagy egy szolgáltatás bevezetését.",
-           "Az **E02** munkafüzetben töltsd ki a helyzetlapot a saját döntéseddel; az *Ellenőrzés* lap jelzi a hiányzó elemeket.",
+           "Az **E02** munkafüzetben töltsd ki a helyzetlapot a saját döntéseddel; a *Számítás* lap jelzi a hiányzó elemeket.",
            "Ha a munkafüzet hiányt jelez, ne töltsd ki találgatással: írj a mezőbe tisztázó kérdést, és nevezd meg, kitől "
            "kapod meg a választ. Egy őszintén jelölt hiány többet ér egy szépen kitöltött, de kitalált mezőnél, mert "
            "megmutatja, hol kell még információt szerezni a döntés előtt."),
@@ -272,7 +272,7 @@ G[5] = dict(
         gy("A saját heti terved",
            "A jövő hetedet tervezed. Tudod, hogy a naptárad nagy részét mások töltik ki, és szeretnéd, ha legalább a fontos "
            "feladataid helyet kapnának.",
-           "Az **E05** munkafüzetben készítsd el a saját heti tervedet; az *Ellenőrzés* lap jelzi a túlterhelt napokat.",
+           "Az **E05** munkafüzetben készítsd el a saját heti tervedet; a *Számítás* lap jelzi a túlterhelt napokat.",
            "Ha a munkafüzet túlterhelt napot jelez, ne a tervet szépítsd: csökkentsd a vállalást, vagy tégy át egy feladatot "
            "egy másik napra. A jó heti terv tartalékot is tartalmaz, mert a hét közben érkező kérések nem kérdezik meg, van-e "
            "rájuk időd."),
@@ -306,9 +306,9 @@ G[6] = dict(
            "igényre cseréled, a „fejőstehén” szónak nincs többé értelme. A vita tehát gyakran nem a termékről, hanem arról "
            "szól, ki milyen tengelyen gondolkodik. A mezőhöz tartozó kérdés (például: mire fordítsuk a termelt pénzt?) többet "
            "ér az elnevezésnél."),
-        gy("Hét projekt, két keret",
-           "A fejlesztési igazgató hét projektjavaslatot kapott. A költségkeret 12 egység, a munkaóra-keret 15 egység, és "
-           "két projekt csak egymással együtt vagy egymást kizárva választható.",
+        gy("Nyolc projekt, két keret",
+           "A fejlesztési igazgató nyolc projektjavaslatot kapott. A költségkeret 12 egység, a munkaóra-keret 15 egység, és "
+           "a projektek nem függetlenek: a P4 csak a P2-vel együtt indulhat, a P1 és a P7 kizárja egymást.",
            "A **D04** nézetben állíts össze egy megengedett csomagot a CASE03 projektjeiből, és vesd össze a 13. gyakorlat optimumával.",
            "A térképen a legnagyobb buborékok csábítóak, de a csomag megengedettsége az *együttes* erőforrásigénytől és a "
            "függőségektől múlik. A csak eredményértéket maximalizáló optimum a P2 + P3 + P4 + P5 csomag (eredmény 33, "
@@ -503,8 +503,8 @@ G[10] = dict(
            "bünteti, így az egyetlen nagyon rossz értéket többre számolja, mint a súlyozott összeg. Ez a módszer "
            "tulajdonsága, és akkor jó, ha a döntéshozó valóban így gondolkodik a kiugróan rossz értékekről."),
         gy("Egy esélytelen jelölt felborítja a sorrendet",
-           "Az utolsó pillanatban beérkezik egy hatodik ajánlat, az F. Mindenki látja, hogy esélytelen: a B minden "
-           "szempontból jobb nála.",
+           "Az utolsó pillanatban beérkezik egy hatodik ajánlat, az F. Mindenki látja, hogy esélytelen: a B "
+           "egyetlen szempontból sem rosszabb nála, és a költség kivételével mindenben jobb.",
            "Az **E10** munkafüzetben és az **N10** notebookban számold újra a közelségeket, és add hozzá az F jelöltet "
            "(12 millió Ft, 200 g/km, 250 km, 8 nap, 7 szervizpont, 60 komfortpont). Mi történik a sorrenddel?",
            "Az eredeti négy jelölt sorrendje D > C > B > A-ról D > B > C > A-ra változik: a B és a C helyet cserél, pedig "
@@ -601,14 +601,14 @@ G[12] = dict(
 
 # ---------------------------------------------------------------- 13. fejezet
 G[13] = dict(
-    nyito=("Hét jó projekt, pénz négyre",
-           "A fejlesztési bizottság elé hét projektjavaslat kerül. Mind jó, de a költségkeret és a munkaóra-keret együtt "
-           "legfeljebb négyre elég, és két projekt egymástól is függ. A bizottság szokása az, hogy a legjobb pontszámú "
+    nyito=("Nyolc jó projekt, pénz legfeljebb ötre",
+           "A fejlesztési bizottság elé nyolc projektjavaslat kerül. Mind jó, de a költségkeret és a munkaóra-keret együtt "
+           "legfeljebb ötre elég, és néhány projekt egymástól is függ. A bizottság szokása az, hogy a legjobb pontszámú "
            "javaslatokat sorban finanszírozza, amíg a pénz tart. Ebben a gyakorlatban megmutatod, miért nem ez a legjobb "
            "csomag, és két további erőforrás-elosztási feladatot is megoldasz: egy termelési programot és egy feladatkiosztást."),
     gyak=[
         gy("Hány csomag fér bele?",
-           "A hét projektből 256 csomag állítható össze. A két keret és a két szabály (P4 csak P2-vel, P1 és P7 kizárja "
+           "A nyolc projektből 256 csomag állítható össze. A két keret és a két szabály (P4 csak P2-vel, P1 és P7 kizárja "
            "egymást) sokat kizár.",
            "Tippeld meg a megengedett csomagok számát, majd ellenőrizd a **K11** nézetben. Ezután kapcsold ki a függőségi és "
            "a kizárási szabályt: hány csomaggal több lesz megengedett, és változik-e az optimum?",
@@ -626,11 +626,13 @@ G[13] = dict(
         gy("A hatékony, de rejtett csomag",
            "A bizottság súlyozott pontszámmal (eredmény és fenntarthatóság) választana. Te gyanítod, hogy van olyan jó "
            "kompromisszum, amelyet semmilyen súlyozás nem hoz ki.",
-           "A **K11** nézetben keress olyan Pareto-pontot, amelyet a súlyozott összeg semmilyen súlynál nem talál meg, az "
+           "Az alapkereteknél a front mindössze két pontból áll, és mindkettő elérhető súlyozással. A **K11** nézetben emeld ezért a "
+           "költségkeretet 16-ra, a munkaórakeretet 20-ra, és keress olyan Pareto-pontot, amelyet a súlyozott összeg semmilyen súlynál nem talál meg, az "
            "epszilon-korlát viszont igen.",
            "A súlyozott összeg optimuma mindig a front konvex burkán van; a burkon belül fekvő hatékony csomagokat egyetlen "
            "súly sem hozza ki. Az epszilon-korlát (egy előre megadott fenntarthatósági szint mellett a legnagyobb eredmény) "
-           "megtalálja őket. Ha a bizottság egy minimális fenntarthatósági szintet akar, az epszilon-korlát a természetes "
+           "megtalálja őket. A bővített keretnél a front három pontból áll: (42; 26), (43; 24) és (44; 23). A középsőt, a "
+           "P2 + P4 + P5 + P7 + P8 csomagot egyetlen súly sem hozza ki, a legalább 24-es fenntarthatósági korlát viszont igen. Ha a bizottság egy minimális fenntarthatósági szintet akar, az epszilon-korlát a természetes "
            "megfogalmazás, és jobb kompromisszumot adhat, mint bármelyik súlypár."),
         gy("Kenyér vagy csiga?",
            "Nóra pékségében egy kenyértétel 3, egy csigatétel 2 ezer Ft fedezetet hoz. A sütő naponta 100 egységet bír "
@@ -646,8 +648,8 @@ G[13] = dict(
            "alatt végez az egyes feladatokkal, és a csapat a teljes időt minimalizálná.",
            "A **K26** nézetben futtasd lépésenként a magyar módszert. Mennyivel jobb az optimum a mohó hozzárendelésnél?",
            "Az optimum 13 óra: Anna – hívások (4), Bence – adatok (5), Csilla – honlap (2), Dani – hírlevél (2). A mohó "
-           "kiosztás, amely minden lépésben a pillanatnyilag leggyorsabb párt választja, 19 órát adna. A különbség 6 óra, "
-           "csaknem a fele: a mohó lépés jobb párosításokat zár ki. A magyar módszer a teljes költséget nézi, és ezért nyer."),
+           "kiosztás, amelyben sorban mindenki a neki leggyorsabb, még szabad feladatot kapja, 19 órát adna. A különbség 6 óra, "
+           "az optimum csaknem fele: a mohó lépés jobb párosításokat zár ki. A magyar módszer a teljes költséget nézi, és ezért nyer."),
         gy("Mind a 256 csomag",
            "A bizottság a döntés előtt a teljes listát kéri, hogy lássa, nincs-e a választott csomagnál jobb.",
            "Az **E13** munkafüzetben és az **N13** notebookban sorold fel a 256 csomagot, és ellenőrizd az optimumot.",
@@ -726,9 +728,10 @@ G[15] = dict(
     gyak=[
         gy("Kinél a legnagyobb a túllépés esélye?",
            "A D jelölt átlagos ötéves költsége kisebb, mint a B-é. A flottafelelős ezért azt mondja, a D a biztonságosabb választás.",
-           "Tippeld meg, melyik jelöltnél a legnagyobb a 13 millió Ft-os keret túllépésének esélye, majd ellenőrizd a **D38** "
+           "Tippeld meg, az A, a B és a D közül melyik jelöltnél a legnagyobb a 13 millió Ft-os keret túllépésének esélye, majd ellenőrizd a **D38** "
            "nézetben. Növeld a javítási esélyt: melyik jelölt kockázata nő a legjobban?",
-           "A D-nél a legnagyobb (kb. 7,7%), de a B is közel van (kb. 7,6%); az A-nál csak 0,3%. A D átlaga kisebb, de a ritka, "
+           "A D-nél a legnagyobb (kb. 7,7%), de a B is közel van (kb. 7,6%); az A-nál csak 0,3%. (A C átlaga eleve 14 millió Ft, "
+           "így szinte mindig, 99,7%-os eséllyel túllépi a keretet.) A D átlaga kisebb, mint a B-é, de a ritka, "
            "nagy javítási tétel miatt vastagabb a jobb oldali farka. A javítási esély növelése ezért a D kockázatát emeli a "
            "legjobban. A tanulság: az átlag és a kockázat két külön kérdés, és a keret túllépéséről a farok mond valamit, nem "
            "a közép."),
@@ -1026,7 +1029,7 @@ G[20] = dict(
            "A **K37** nézetben tippeld meg, mennyit számítanak a díszvendégek. Futtass negyven véletlen közönséget "
            "díszvendégekkel és nélkülük, majd csökkentsd a látótávolságot egy sorra.",
            "A végén állók aránya nagyjából a duplájára nő: díszvendégek nélkül átlagosan 32%, nyolc díszvendéggel 66%, pedig "
-           "ők a közönség mindössze 4%-át teszik ki. Az első sorban ülők senkit sem látnak, ezért a saját benyomásuk alapján "
+           "ők a közönség alig több mint 3%-át teszik ki. Az első sorban ülők senkit sem látnak, ezért a saját benyomásuk alapján "
            "döntenek, őket viszont szinte mindenki látja. Egy szervezetben is azok döntése számít aránytalanul sokat, akik "
            "láthatók, és akiket mások figyelnek – nem feltétlenül a legmagasabb rangúaké."),
         gy("Ugyanaz a beállítás, más kimenet",
@@ -1046,12 +1049,12 @@ G[21] = dict(
            "ágensalapú modellekkel vizsgálod, hogyan születnek egyszerű helyi szabályokból rendszerszintű minták."),
     gyak=[
         gy("A két híd",
-           "A nyolc fős projektcsapat két csoportból áll. Mindenkinek három kollégával van közvetlen kapcsolata, a "
+           "A nyolc fős projektcsapat két csoportból áll. Hat tagnak három, kettőnek két kollégával van közvetlen kapcsolata, a "
            "vezető mégis úgy érzi, két ember nélkül megállna a munka.",
            "Tippeld meg, melyik csomópontnak a legnagyobb a közöttisége, majd ellenőrizd a **K19** nézetben. Ezután építs egy "
            "második hidat a két csoport közé.",
            "A 4. és az 5. csomópontnak (0,571): rajtuk halad át a két csoport közötti összes legrövidebb út, pedig a "
-           "fokszámuk ugyanannyi, mint a többieké. A második híd csökkenti a közöttiségüket és az átlagos úthosszt is: a "
+           "fokszámuk (3) nem nagyobb, mint a legtöbb kollégáé. A második híd csökkenti a közöttiségüket és az átlagos úthosszt is: a "
            "csapat kevésbé sérülékeny, ha valamelyikük szabadságra megy. A fokszám a népszerűséget, a közöttiség a "
            "közvetítő szerepet méri – a kockázat az utóbbiban rejlik."),
         gy("Enyhe preferencia, erős elkülönülés",
@@ -1263,7 +1266,7 @@ G[25] = dict(
            "készítesz, és olyan megbeszélést tervezel, amelyből megállapodás és felelős is születik."),
     gyak=[
         gy("Miről szól valójában a vita?",
-           "A CASE03 bizottságának öt tagja más-más projektet indítana elsőként. Mindenki külön megadta a súlyait és a "
+           "A CASE03 bizottságának három tagja nem ugyanazt a projektet indítaná elsőként. Mindenki külön megadta a súlyait és a "
            "kockázatbecslését.",
            "Az **F25** nézetben vizsgáld meg az egyéni értékeléseket: a becslések vagy a súlyok eltérése okozza a vitát?",
            "Ha a közös (medián) kockázatbecslés után a súlyok eltérése nem változtat a sorrenden, a vita információs volt: "

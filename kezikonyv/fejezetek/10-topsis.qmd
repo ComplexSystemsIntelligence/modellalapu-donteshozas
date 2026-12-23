@@ -85,7 +85,7 @@ Vegyük a CASE02 három jelöltjét csak két kritériummal, a költséggel (C1,
 
 *3. lépés.* A pozitív ideál (0,2449; 0,3529), mert a költségnél a kisebb, a hatótávnál a nagyobb a jobb; a negatív ideál (0,3428; 0,2353). Ebben a két kritériumban A mindkettőben a legjobb, ezért egybeesik a pozitív ideállal; C mindkettőben a legrosszabb.
 
-*4. lépés.* D-re $d^{+} = \sqrt{0{,}0244^2 + 0{,}0882^2} = 0{,}0916$, $d^{-} = \sqrt{0{,}0735^2 + 0{,}0294^2} = 0{,}0791$, így $C_\text{D} = 0{,}0791/(0{,}0916 + 0{,}0791) = 0{,}464$. A-ra $C = 1$, C-re $C = 0$.
+*4. lépés.* D-re $d^{+} = \sqrt{0{,}0244^2 + 0{,}0882^2} = 0{,}0916$, $d^{-} = \sqrt{0{,}0735^2 + 0{,}0294^2} = 0{,}0791$, így $C_\text{D} = 0{,}0791/(0{,}0916 + 0{,}0791) = 0{,}464$ (kerekítetlen távolságokkal számolva). A-ra $C = 1$, C-re $C = 0$.
 :::
 
 ![A kézi példa súlyozott normált terében a pozitív és a negatív ideál, valamint D két távolsága. A vízszintes tengely fordított, hogy jobbra legyen a jobb.](../abrak/gen/f10-ideal.svg){#fig-topsis-ideal width=100%}
@@ -103,7 +103,7 @@ A teljes CASE02-re, az előszűrt A–D jelöltekkel, a nyers adatokkal és a b�
 
 : A CASE02 TOPSIS-eredménye és az additív rangsor összevetése {#tbl-topsis-case02}
 
-A TOPSIS-rangsor **D > C > B > A**, az additív rangsor D > A > B > C. D mindkét módszer szerint első, de A és C helyet cserél: A az additív modellben a második, a TOPSIS-ban az utolsó. A magyarázat az euklideszi távolságban van. A kibocsátásban nagyon messze esik a legjobb értéktől (150 g/km a C 30 g/km-ével szemben), és ez a nagy eltérés a távolságban négyzetesen számít, így A $d^{+}$ értéke a legnagyobb. C viszont a kibocsátásban egybeesik az ideállal, a költségben pedig a negatív ideállal, de a többi kritériumban kiegyensúlyozottabb, mint A.
+A TOPSIS-rangsor **D > C > B > A**, az additív rangsor D > A > B > C. D mindkét módszer szerint első, de A és C helyet cserél: A az additív modellben a második, a TOPSIS-ban az utolsó. A magyarázat az euklideszi távolságban van. A kibocsátásban nagyon messze esik a legjobb értéktől (150 g/km a C 30 g/km-ével szemben), és ez a nagy eltérés a távolságban négyzetesen számít, így A $d^{+}$ értéke a legnagyobb. C viszont a kibocsátásban egybeesik az ideállal. A költségben, a hatótávban és a szervizpontok számában ugyan a negatív ideállal esik egybe, de ezek együttes távolsága a normált, súlyozott skálán (0,067) kisebb, mint A kibocsátási hátránya (0,094).
 
 ::: {.demo app="h10-topsis" nezet="K06" magassag="1040" title="Próbáld ki: TOPSIS-geometria"}
 Előbb tippeld meg, melyik jelölt lesz az utolsó a TOPSIS szerint. Ezután változtasd a súlyokat és a kritériumok irányát; az alkalmazás megmutatja a normált és a súlyozott mátrixot, az ideálokat, a távolságokat és a relatív közelséget, valamint egy választott kritériumpár kétdimenziós képét.
@@ -115,7 +115,7 @@ A TOPSIS egyik fontos tulajdonsága, hogy minden jelölt pontszáma a *többi je
 
 Az első, hogy egy új jelölt felvétele megváltoztatja a meglévők pontszámát, akkor is, ha az új jelölt rosszabb mindegyiknél. A CASE01 laptopjainál például (ár 0,4, a többi három kritérium 0,2 súllyal) L1 közelsége 0,634. Ha egy minden szempontból rosszabb hatodik gépet veszünk fel (480 ezer Ft, 2,6 kg, 4 óra, 58 pont), L1 közelsége 0,698-ra nő, mert a negatív ideál távolabb kerül. A sorrend ebben az esetben nem változik.
 
-A második következmény, hogy szoros helyzetben a sorrend is megváltozhat. A CASE02-ben B és C közelsége 0,49 és 0,59. Ha a jelöltek közé egy F jelöltet veszünk fel (12 millió Ft, 200 g/km, 250 km, 8 nap, 7 szervizpont, 60 komfortpont), amelyet B minden szempontból dominál, a négy eredeti jelölt sorrendje D > C > B > A-ról **D > B > C > A**-ra változik: B és C helyet cserél, pedig az új jelölt egyikükkel sem versenyképes. Ez a **rangsorfordulás**, amelyet a [-@sec-ahp-vs-mavt]. szakaszban a teljes AHP-nál is láttunk. Az additív értékmodellben, rögzített horgonyokkal, ilyen nem fordulhat elő.
+A második következmény, hogy szoros helyzetben a sorrend is megváltozhat. A CASE02-ben B és C közelsége 0,49 és 0,59. Ha a jelöltek közé egy F jelöltet veszünk fel (12 millió Ft, 200 g/km, 250 km, 8 nap, 7 szervizpont, 60 komfortpont), amelyet B dominál, a négy eredeti jelölt sorrendje D > C > B > A-ról **D > B > C > A**-ra változik: B és C helyet cserél, pedig az új jelölt egyikükkel sem versenyképes. Ez a **rangsorfordulás**, amelyet a [-@sec-ahp-vs-mavt]. szakaszban a teljes AHP-nál is láttunk. Az additív értékmodellben, rögzített horgonyokkal, ilyen nem fordulhat elő.
 
 ::: {.hiba title="Kétszeres súlyozás és a speciális esetek"}
 A súlyokat a TOPSIS-ban egyszer kell alkalmazni: vagy a normált mátrixra, vagy a távolság képletében, de nem mindkét helyen. A kétszeres súlyozás a súlyok négyzetét alkalmazná, ami a nagy súlyú kritériumokat észrevétlenül felerősíti. Két további speciális esetet is kezelni kell. Ha egy oszlop minden eleme nulla, a normalizálás nullával osztana; ilyenkor a kritérium nem különbözteti meg a jelölteket, és ki kell hagyni. Ha két jelölt minden kritériumban azonos, vagy egyetlen jelölt maradt, $d^{+} + d^{-} = 0$ lehet; ekkor a helyes eredmény az, hogy „nem különböztethető meg”, nem egy önkényesen választott rangsor. Az alapváltozat nemnegatív adatokat feltételez, más skálákhoz külön transzformációs szabály kell.

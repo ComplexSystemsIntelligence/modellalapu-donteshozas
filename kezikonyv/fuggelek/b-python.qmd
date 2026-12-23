@@ -4,7 +4,7 @@ A könyv Python-demói rövid, önálló programok: néhány sorban kiszámoljá
 
 ## A demók futtatása {#sec-py-futtatas}
 
-A demók kétféleképpen futtathatók. A **legegyszerűbb** a Google Colab: a *Döntés közben* gyakorlókötet minden fejezethez tartozó notebookja a kézikönyv adott fejezetének összes Python-demóját változtatás nélkül tartalmazza, így a műhelyoldal Colab-linkjére kattintva, telepítés nélkül, böngészőből futtathatók (Futtatási környezet → Az összes futtatása). Egy kézikönyvbeli demó egy új kódcellába másolva is azonnal fut. **Saját gépen** Python 3.10 vagy újabb változat kell, és a négy csomag egyetlen paranccsal telepíthető:
+A demók kétféleképpen futtathatók. A **legegyszerűbb** a Google Colab: a *Döntés közben* gyakorlókötetben minden olyan fejezethez tartozik notebook, amelyben Python-demó van, és ez a fejezet összes demóját változtatás nélkül tartalmazza; a műhelyoldal Colab-linkjére kattintva így telepítés nélkül, böngészőből futtathatók (Futtatási környezet → Az összes futtatása). Egy kézikönyvbeli demó egy új kódcellába másolva is azonnal fut. **Saját gépen** Python 3.10 vagy újabb változat kell, és a négy csomag egyetlen paranccsal telepíthető:
 
 ```bash
 pip install numpy scipy pandas matplotlib
@@ -100,10 +100,11 @@ Az új oszlop egy egész oszlopra felírt képlettel jön létre: itt a csökken
 ```python
 import matplotlib.pyplot as plt
 
+D, S, h = 3600, 5000, 200      # éves igény, rendelési és tartási költség
 Q = np.linspace(100, 2000, 200)
-K = 3600 / Q * 5000 + Q / 2 * 200        # EOQ-összköltség
+K = D / Q * S + Q / 2 * h      # rendelési + tartási költség
 plt.plot(Q, K, label="éves összköltség")
-plt.axvline(eoq(3600, 5000, 200), ls="--", label="Q*")
+plt.axvline(np.sqrt(2 * D * S / h), ls="--", label="Q*")   # a minimum
 plt.xlabel("rendelési tétel (db)")
 plt.ylabel("Ft/év")
 plt.legend()

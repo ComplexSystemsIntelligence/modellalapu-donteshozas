@@ -289,7 +289,7 @@ const KIS = {n: 8, E: [[0, 1], [0, 2], [1, 2], [2, 3], [1, 3], [3, 4], [4, 5], [
 inditas({kulcs: 'h21', cim: 'Hálózati és ágensműhely', leiras: 'Központiság, kicsi világ, hosszú farok, Schelling-modell, Életjáték, elemi sejtautomaták, fraktálok, ajánlási fa és kapcsolati célábra (21. fejezet).',
   nezetek: {
     K19: {cim: 'Központiság, Schelling, sejtautomata', alap: {mod: 'graf', E: null, kusz: 0.34, frissit: 'sorban', szabaly: 90, mag: 7},
-      tipp: {kerdes: 'A nyolccsúcsú, két csoportból álló hálózatban melyik csomópontnak a legnagyobb a közöttisége?', opciok: ['1', '3', '4', '5', '6'], valasz: () => 'A 4. és az 5. csomópontnak (0,571): rajtuk halad át a két csoport közötti összes legrövidebb út, pedig a fokszámuk ugyanannyi (3), mint a többieké.'},
+      tipp: {kerdes: 'A nyolccsúcsú, két csoportból álló hálózatban melyik csomópontnak a legnagyobb a közöttisége?', opciok: ['1', '3', '4', '5', '6'], valasz: () => 'A 4. és az 5. csomópontnak (0,571): rajtuk halad át a két csoport közötti összes legrövidebb út, pedig a fokszámuk (3) nem nagyobb, mint a legtöbb csomóponté.'},
       fn(t, S, ment) { if (!S.E) S.E = KIS.E.map(e => e.slice()); const vez = el('div', {class: 'racs'}), ki = el('div', {class: 'diagram'}), m = el('div'); t.append(vez, ki, m);
         valaszto(vez, 'Nézet', [['graf', 'központiság'], ['schelling', 'Schelling-modell'], ['ca', 'egydimenziós sejtautomata'], ['elet', 'Életjáték']], S.mod, v => { S.mod = v; ment(); epit(); });
         const p = el('div'); vez.append(p);
