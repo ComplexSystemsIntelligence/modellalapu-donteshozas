@@ -85,51 +85,51 @@ Interactive apps, Excel workbooks, Colab notebooks and sample prompts for the te
 
 **I. Understanding the decision situation**
 
-- [Viewpoint and assumption switcher](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/practice/exercises/01.html)
-- [Decision situation sheet](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/practice/exercises/02.html)
-- [Framing and judgement](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/practice/exercises/03.html)
-- [Morphological matrix](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/practice/exercises/04.html)
+- [01](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/practice/exercises/01.html)
+- [02](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/practice/exercises/02.html)
+- [03](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/practice/exercises/03.html)
+- [04](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/practice/exercises/04.html)
 
 **II. Personal and strategic overview**
 
-- [Priorities and weekly capacity](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/practice/exercises/05.html)
-- [Portfolio map](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/practice/exercises/06.html)
+- [05](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/practice/exercises/05.html)
+- [06](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/practice/exercises/06.html)
 
 **III. Multi-criteria decision support**
 
-- [Criteria editor](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/practice/exercises/07.html)
-- [Weighted evaluator](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/practice/exercises/08.html)
-- [AHP judgements](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/practice/exercises/09.html)
-- [TOPSIS geometry](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/practice/exercises/10.html)
-- [Pairwise outranking](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/practice/exercises/11.html)
-- [Stakeholders and stability](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/practice/exercises/12.html)
-- [Portfolio selector](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/practice/exercises/13.html)
+- [07](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/practice/exercises/07.html)
+- [08](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/practice/exercises/08.html)
+- [09](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/practice/exercises/09.html)
+- [10](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/practice/exercises/10.html)
+- [11](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/practice/exercises/11.html)
+- [12](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/practice/exercises/12.html)
+- [13](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/practice/exercises/13.html)
 
 **IV. Uncertainty and information**
 
-- [Rolling back the decision tree](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/practice/exercises/14.html)
-- [Simulated distribution](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/practice/exercises/15.html)
-- [Stress test and regret](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/practice/exercises/16.html)
+- [14](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/practice/exercises/14.html)
+- [15](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/practice/exercises/15.html)
+- [16](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/practice/exercises/16.html)
 
 **V. Data, time and complex systems**
 
-- [Forecast checker](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/practice/exercises/17.html)
-- [Stocks, stability and chaos](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/practice/exercises/18.html)
-- [Markov states and queues](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/practice/exercises/19.html)
-- [Diffusion and reinforcement](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/practice/exercises/20.html)
-- [Networks and agents](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/practice/exercises/21.html)
+- [17](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/practice/exercises/17.html)
+- [18](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/practice/exercises/18.html)
+- [19](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/practice/exercises/19.html)
+- [20](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/practice/exercises/20.html)
+- [21](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/practice/exercises/21.html)
 
 **VI. Other actors, cooperation and learning**
 
-- [Strategic response](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/practice/exercises/22.html)
-- [Common-pool resource and incentives](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/practice/exercises/23.html)
-- [Joint forecasting and learning](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/practice/exercises/24.html)
-- [Teamwork and reflection](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/practice/exercises/25.html)
+- [22](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/practice/exercises/22.html)
+- [23](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/practice/exercises/23.html)
+- [24](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/practice/exercises/24.html)
+- [25](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/practice/exercises/25.html)
 
 **VII. AI support and integrated decision practice**
 
-- [Checking AI answers](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/practice/exercises/26.html)
-- [Integrated decision memo](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/practice/exercises/27.html)
+- [26](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/practice/exercises/26.html)
+- [27](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/practice/exercises/27.html)
 
 ---
 
