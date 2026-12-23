@@ -1,0 +1,15 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{peabra}
+% Mata kontra Avianca (2023): hol hiányzott az ellenőrzés? ~132 mm
+\begin{document}
+\begin{tikzpicture}[nincs elvalasztas, every node/.append style={font=\small}]
+  \node[doboz=29mm, minimum height=20mm] (a) at (0,0) {\textbf{1.} az ügyvéd a ChatGPT-vel keres korábbi ítéleteket};
+  \node[doboz=29mm, minimum height=20mm] (b) at (3.3,0) {\textbf{2.} a beadványban hat nem létező döntés szerepel};
+  \node[doboz=29mm, minimum height=20mm] (c) at (6.6,0) {\textbf{3.} senki sem találja őket; a ChatGPT „megerősíti”, hogy valódiak};
+  \node[pirosdoboz=29mm, minimum height=20mm] (d) at (9.9,0) {\textbf{4.} 2023.\,június 22.: 5000 dolláros bírság a cégnek és az ügyvédeknek};
+  \draw[nyil] (a) -- (b); \draw[nyil] (b) -- (c); \draw[nyil] (c) -- (d);
+  \node[kiemeltdoboz=122mm] (e) at (4.95,-2.35) {Ami hiányzott: minden hivatkozást az eredeti forrásban kell megkeresni. Az MI javaslatot ad, a felelősség és az ellenőrzés az emberé marad.};
+  \draw[nyilv, peKiemelS, dashed] (e.north -| b) -- (b.south);
+  \draw[nyilv, peKiemelS, dashed] (e.north -| c) -- (c.south);
+\end{tikzpicture}
+\end{document}

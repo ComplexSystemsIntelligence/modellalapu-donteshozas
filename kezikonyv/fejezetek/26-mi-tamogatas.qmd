@@ -1,14 +1,18 @@
 # MI-támogatás a döntési folyamatban {#sec-mi}
 
-![](../abrak/gen/terkep-26.svg){width=100%}
+![](../abrak/gen/terkep-26.svg){width=96%}
 
-::: {.kartya kartya="F26" title="A magabiztos javaslatot is ellenőrzöd?" demo="h26-mi-ellenorzes#K23"}
-Mira késő este kéri meg a nyelvi modellt, hogy rangsorolja a beérkezett ajánlatokat. A válasz gyors és magabiztos, Mira már továbbküldené. Reggel, a táblázat újraszámításakor derül ki, hogy a modell egy kizárt ajánlatot tett az első helyre.
+::: {.kartya kartya="F26" title="Hat ítélet, amely sosem létezett" demo="h26-mi-ellenorzes#K23" statusz="valós"}
+2023 elején egy New York-i ügyvédi iroda egy utas kártérítési perében nyújtott be beadványt az Avianca légitársaság ellen. A beadvány hat korábbi bírósági döntésre hivatkozott, pontos számokkal, idézetekkel és bírók neveivel. Az ellenérdekű fél ügyvédei egyiket sem találták, és a bíró sem. Kiderült, hogy a hivatkozásokat az egyik ügyvéd a ChatGPT-vel kerestette, és amikor kételyei támadtak, a programtól kérdezte meg, valódiak-e az ítéletek; az igennel felelt.
 
-**A lényeg:** Az MI javaslatát a felhasznált adatokhoz, korlátokhoz és ellenőrizhető számításokhoz kell kapcsolni.
+2023. június 22-én P. Kevin Castel szövetségi bíró 5000 dolláros bírságot szabott ki az irodára és a két ügyvédre. Az indoklás szerint nem az volt a hiba, hogy MI-t használtak, hanem az, hogy feladták a saját felelősségüket: nem ellenőrizték a forrásokat, és akkor is kitartottak mellettük, amikor a bíróság rákérdezett [@mata2023].
 
-**Kérdés:** Melyik három ellenőrzést végeznéd el a javaslat elfogadása előtt?
+**A lényeg:** Az MI gyors és magabiztos, de a folyékony szöveg nem bizonyíték. A javaslatot forráshoz és ellenőrizhető számításhoz kell kötni, és a döntésért az ember felel ([-@fig-avianca]. ábra).
+
+**Kérdés:** Melyik MI-vel készült anyagodat küldted már tovább úgy, hogy nem ellenőrizted minden állítását?
 :::
+
+![Mata kontra Avianca. A hiba nem az MI használata volt, hanem a hiányzó ellenőrzés: a hivatkozásokat senki sem kereste meg az eredeti forrásban.](../abrak/gen/f26-avianca.svg){#fig-avianca width=100%}
 
 A nagy nyelvi modellek és más mesterségesintelligencia-eszközök (MI) a döntési folyamat sok lépésében gyorsan és jól használhatók: alternatívákat és kritériumokat javasolnak, adatokat strukturálnak, ellenérveket fogalmaznak meg, és érthető magyarázatot írnak egy számítás eredményéről. Ugyanakkor folyékony, magabiztos szöveget akkor is adnak, ha a tartalom hibás vagy kitalált. Ez a fejezet azt mutatja be, hogyan illeszthető az MI a könyvben eddig felépített döntési folyamatba úgy, hogy a **döntési felelősség az embernél maradjon**, és minden állításnak ellenőrizhető státusza legyen.
 
@@ -44,6 +48,8 @@ Az MI-támogatás első kérdése nem az, hogy mit tud az eszköz, hanem az, hog
 ![MI-támogatott döntési munkafolyamat. Az MI jelölteket és magyarázatot ad, a számszerű eredményt tesztelt számítás állítja elő; minden állításnak státusza van: generált, igazolt vagy elutasított.](../abrak/gen/f27-folyamat.svg){#fig-mi-folyamat width=100%}
 
 Az emberi felelősség hangsúlyozásának empirikus oka is van. Az **automatizálási torzítás** (*automation bias*) azt jelenti, hogy az emberek hajlamosak egy automatizált rendszer javaslatát kritika nélkül elfogadni, és kevésbé figyelni az ellentmondó jelekre; a jelenség szakértőknél is megfigyelhető [@parasuraman2010]. Dell'Acqua és szerzőtársai terepkísérletében tanácsadók az MI képességein belül eső feladatokban gyorsabban és jobb minőségben dolgoztak MI-vel, egy azon kívül eső feladatban viszont az MI-t használók gyakrabban jutottak hibás következtetésre, mint a nélküle dolgozók [@dellacqua2023]. Az MI képességeinek határa tehát egyenetlen, és nem mindig látható.
+
+A felelősséget a szervezet sem háríthatja át a gépre. 2022 novemberében egy kanadai utas az Air Canada honlapjának csevegőrobotjától azt a tájékoztatást kapta, hogy a gyászeset miatti kedvezményes jegyárat az utazás után is visszaigényelheti. A légitársaság szabályzata ezt nem engedte, és a cég a vitában azzal érvelt, hogy nem felel a csevegőrobot által adott információért. A brit columbiai polgári vitarendezési testület 2024 februárjában elutasította ezt az érvelést: a cég felel a honlapján közölt minden információért, akár statikus oldal, akár csevegőrobot adja azt, és meg kell térítenie az utas kárát [@moffatt2024].
 
 ## Alternatívák és kritériumok generálása {#sec-mi-generalas}
 
@@ -127,6 +133,7 @@ Az alkalmazás előre rögzített MI-válaszokkal dolgozik, külső szolgáltat�
 :::
 
 ::: {.forras}
+- Mata kontra Avianca (2023); Moffatt kontra Air Canada (2024) – két ítélet az MI-vel előállított hibás információért viselt felelősségről [@mata2023; @moffatt2024].
 - Ji, Z. és mtsai (2023): Survey of hallucination in natural language generation [@ji2023].
 - Parasuraman, R., Manzey, D. H. (2010) – automatizálási torzítás [@parasuraman2010].
 - Dell'Acqua, F. és mtsai (2023) – az MI egyenetlen képességhatára tudásmunkában [@dellacqua2023].
