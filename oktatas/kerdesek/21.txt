@@ -1,119 +1,125 @@
-# 21. Fordulópontok, diffúzió és útfüggőség
+# 21. Hálózatok, aggregáció és emergens következmények
 
-@ sec-perkolacio
-E: Mit jelent a perkoláció kritikus valószínűsége (p_c)?
-+ azt a küszöböt, amely alatt a nyitott elemek kis, elszigetelt csoportokat alkotnak, fölötte pedig hirtelen kialakul egy az egész rendszert átfogó összefüggő csoport
-- a terjedés átlagos sebességét
-- annak valószínűségét, hogy egy elem nyitott
+@ sec-graf
+E: Mit mér a közöttiségi központiság (betweenness)?
++ a csomópontpárok közötti legrövidebb utak mekkora része halad át egy adott csomóponton, vagyis a közvetítő szerepet
+- a csomópont közvetlen kapcsolatainak számát
+- a szomszédok egymás közötti kapcsolódását
+- a csomópont távolságát a hálózat közepétől
+= A 22.1. ábrán a 2–7. csomópont fokszáma azonos, de a híd két végének (4., 5.) közöttisége 0,571, a többieké legfeljebb 0,119.
+
+E: Mit mér a csoportosulási együttható?
++ azt, hogy egy csomópont szomszédai milyen arányban kapcsolódnak egymáshoz is („a barátaim barátai egymás barátai-e”)
+- a legrövidebb utak átlagos hosszát
+- a kapcsolatok számát
 - a hálózat csomópontjainak számát
-= Négyzetrácson, nyitott csomópontokkal p_c ≈ 0,593.
+= Az átlagos úthossz (L) és a csoportosulás (C) a kicsi világ jelenség két mérőszáma.
 
-E: Mi a különbség egy fordulópont és egy exponenciális növekedés gyorsuló szakasza között?
-+ a fordulópontnál egy paraméter kis változása a rendszert másik rezsimbe viszi; a gyorsuló szakasz folytonos, előre jelezhető változás rezsimváltás nélkül
-- a kettő ugyanaz
-- a fordulópont mindig lassú változás
-- az exponenciális növekedés mindig rezsimváltással jár
-= Page (2018) hangsúlyozza ezt a megkülönböztetést.
+@ sec-kicsi-vilag
+E: Miért csökkenti két távoli kapcsolat erősen az átlagos úthosszt, miközben a csoportosulás alig változik?
++ mert egy távoli kapcsolat sok csomópontpár útját rövidíti le egyszerre, a csoportosulást viszont csak a két végpont helyi szerkezetében módosítja
+- mert a távoli kapcsolatok erősebbek
+- mert a csoportosulás nem függ a kapcsolatoktól
+- mert az úthossz mindig a kapcsolatok számával arányos
+= A húszcsomópontos gyűrűben az úthossz 2,90-ről 2,35-re, a csoportosulás csak 0,50-ről 0,46-ra csökken.
 
-@ sec-diffuzios-modell
-E: Milyen két okból csatlakoznak az új elfogadók a Bass-modellben?
-+ külső hatás (hirdetés, ajánlat) miatt p rátával, és a már elfogadókkal való kapcsolat (utánzás) miatt q rátával
-- ár és minőség miatt
-- véletlenül és kényszerből
-- a termék kora és a piac mérete miatt
-= Bass (1969); a modell S alakú kumulált és harang alakú új elfogadói görbét ad.
+E: Mi Granovetter „gyenge kapcsolatok ereje” tételének lényege?
++ az új információ gyakran gyenge kapcsolatokon (ismerősökön) érkezik, mert ezek hidalják át a szoros csoportok közötti távolságot
+- a gyenge kapcsolatok mindig megbízhatatlanok
+- csak az erős kapcsolatok közvetítenek információt
+- a gyenge kapcsolatokat meg kell szüntetni
+= A szoros csoporton belül mindenki ugyanazt tudja; a hidak hoznak újat.
 
-S: Bass-modell, p = 0,02, q = 0,5. Mikor tetőzik az új elfogadók száma? (t* = ln(q/p)/(p + q), egy tizedesre)
-> 6,2 ± 0,1 időszak
-= t* = ln 25 / 0,52 ≈ 3,219 / 0,52 ≈ 6,2.
+I-: Egy kicsi világ hálózatban a rövid átlagos úthossz garantálja, hogy az információ gyorsan mindenkihez eljut.
+= Az információ elakadhat, torzulhat; ha a hídszerepű emberek túlterheltek vagy nem érdekeltek, a terjedés lassú lehet.
 
-E: Ha a Bass-modellben az utánzás (q) a meghatározó, milyen beavatkozás gyorsít leginkább?
-+ ajánlási programok, közösségi jelenlét és a korai elfogadók láthatósága
-- több hirdetés és közvetlen megkeresés
-- az ár emelése
-- a termék elrejtése a nyilvánosság elől
-= Ha a külső hatás (p) a meghatározó, a hirdetés és a közvetlen megkeresés a hatékonyabb.
+@ sec-preferencialis
+E: Mit állít Barabási és Albert preferenciális kapcsolódási modellje?
++ az új csomópontok nagyobb eséllyel kapcsolódnak a már sok kapcsolattal rendelkezőkhöz, ezért a fokszámok nagyon egyenetlenek lesznek
+- minden csomópont azonos számú kapcsolatot kap
+- a kapcsolatok véletlenszerűek és egyenletesek
+- a régi csomópontok elveszítik a kapcsolataikat
+= Ez magyarázza, miért van sok valódi hálózatban néhány nagyon központi csomópont.
 
-S: Egy fertőző betegségnél β = 0,3 naponta, a betegek átlagosan 5 napig fertőzőek. Mekkora R₀?
-> 1,5 ± 0,01
-= γ = 1/5 = 0,2; R₀ = β/γ = 0,3/0,2 = 1,5 > 1, tehát járvány tör ki.
+E: Hogyan viszonyul egymáshoz a hosszú farok és a Pareto-elv?
++ ugyanannak a koncentrált eloszlásnak két nézőpontja: a Pareto-elv a fejre, a hosszú farok a sok kicsi együttes értékére figyelmeztet
+- ellentmondanak egymásnak
+- a hosszú farok csak kis piacokon érvényes
+- a Pareto-elv a farokra, a hosszú farok a fejre figyel
+= A szemléltető példában a 20 legnépszerűbb tétel a kereslet 47%-át, a többi 180 az 53%-át adja.
 
-S: R₀ = 1,5 esetén a népesség hány százalékának védettsége kell a nyájimmunitáshoz? (egészre kerekítve)
-> 33 ± 1 százalék
-= 1 − 1/R₀ = 1 − 1/1,5 ≈ 0,33.
+@ sec-schelling
+E: Mit mutat a Schelling-modell?
++ enyhe egyéni preferenciák (1/3-os hasonlósági küszöb) a kölcsönhatások révén erős elkülönüléshez vezethetnek (a hasonló szomszédok aránya 49%-ról 80%-ra nő)
+- az erős elkülönülés mindig erős egyéni előítéletből ered
+- a szereplők véletlenszerűen költöznek
+- a rendszerszintű minta mindig megegyezik az egyéni szándékkal
+= A rendszerszintű kimenet nem következik közvetlenül az egyéni szándékokból.
 
-E: Mire figyelmeztet a SIS-modell egy előfizetéses szolgáltatásnál?
-+ a lemorzsolódás szerepére: a használat csak akkor marad fenn, ha a terjedési és a felhagyási ráta aránya meghalad egy küszöböt
-- a hirdetés fontosságára
-- az ár csökkentésére
-- arra, hogy a gyors terjedés mindig elegendő
-= Hiába a gyors terjedés, ha a felhasználók gyorsabban hagyják el, mint ahogy újak érkeznek.
+I-: A Schelling-modell bizonyítja, hogy egy konkrét város elkülönülését enyhe egyéni preferenciák okozzák.
+= A szimuláció szemléltetés, nem empirikus bizonyítás; az eredmény a frissítés sorrendjétől, a szomszédság definíciójától és a rács széleitől is függ.
 
-@ sec-kuszobmodell
-E: Miért áll meg a Granovetter-féle kaszkád, ha a 0, 1, 2, …, 99 küszöbű csoportban egyetlen ember küszöbe 1 helyett 2?
-+ mert az első, 0-s küszöbű ember csatlakozása után nincs olyan, akinek a küszöbe 1, a 2-es küszöbűek pedig két csatlakozottat várnak
-- mert a csoport túl nagy
-- mert az átlagos küszöb sokkal magasabb lett
-- mert a 0-s küszöbű ember sem csatlakozik
-= A két csoport átlagos küszöbe szinte azonos; a kaszkádot a küszöbök eloszlása, nem az átlaga dönti el.
+@ sec-eletjatek
+P: Párosítsd az Életjáték helyzetét a következményével!
+~ halott sejt, pontosan három élő szomszéd :: életre kel
+~ élő sejt, két vagy három élő szomszéd :: életben marad
+~ élő sejt, négy élő szomszéd :: meghal (túlnépesedés)
+~ élő sejt, egy élő szomszéd :: meghal (elszigeteltség)
+= Conway három szabályából csendéletek, oszcillátorok és siklók születnek.
 
-E: Mit mutat az álló ováció modellje díszvendégekkel?
-+ ha az első sor közepén nyolc díszvendég (a közönség 4%-a) azonnal feláll, a végén átlagosan 66% áll a 32% helyett: a láthatóság szerkezete is számít
-- a minőség egyedül dönti el, hányan állnak fel
-- a díszvendégek nem befolyásolják a többieket
-- mindig mindenki feláll
-= Miller és Page (2004); ugyanaz az előadás, ugyanazok a nézők, csak a láthatóság más.
+E: Miért nincs általános rövidítés az Életjáték jövőjének előrejelzésére?
++ mert az Életjáték univerzális számítógép, így a kihalás kérdése a megállási problémával rokon
+- mert a szabályok véletlenszerűek
+- mert a rács végtelen
+- mert a sejtek száma állandó
+= Berlekamp és mtsai (1982); csak a lépésenkénti szimuláció adja meg a választ.
 
-E: Egy cégnél az új eszközt egy-egy csapaton belül vagy mindenki, vagy senki sem használja. Miért nem bizonyítja ez a társas hatást?
-+ mert a mintázatot szelekció is okozhatja: a hasonló beállítottságú kollégák eleve egy csapatba kerülhettek
-- mert a csapatok túl kicsik
-- mert a társas hatás nem létezik
-- mert az eszköz rossz
-= Az elválasztáshoz kísérlet vagy időben rendezett, egyéni szintű adat kell (azonosítási probléma).
+S: Hány elemi sejtautomata-szabály létezik Wolfram rendszerében (három cella, két állapot)?
+> 256 ± 0
+= A három cella 2³ = 8 állapotához egy-egy új állapotot rendelve 2⁸ = 256 szabály adódik.
 
-@ sec-szakadek
-P: Párosítsd az elfogadói csoportot Rogers szerinti arányával!
-~ újítók :: 2,5%
-~ korai elfogadók :: 13,5%
-~ korai többség :: 34%
-~ lemaradók :: 16%
-= A késői többség is 34%; az arányok a normális eloszlás szórásaihoz kötött felosztásból erednek.
+S: A Sierpiński-háromszög három, felére kicsinyített másolatból áll. Mekkora a hasonlósági dimenziója? (három tizedesre)
+> 1,585 ± 0,002
+= D = log N / log(1/r) = log 3 / log 2 ≈ 1,585: több, mint egy vonal, kevesebb, mint egy felület.
 
-E: Hogyan viszonyul egymáshoz Rogers csoportosítása, Moore szakadéka és a Bass-modell?
-+ Rogers csoportjai leíró kategorizálás, Moore szakadéka tapasztalatokra épülő üzleti keret, a Bass-modell formális mechanizmus
-- mindhárom formális matematikai modell
-- mindhárom ugyanazt állítja
-- Moore szakadéka a Bass-modell egyik paramétere
-= A hármat külön kell kezelni.
+S: A Koch-görbe négy, harmadára kicsinyített másolatból áll. Mekkora a hasonlósági dimenziója? (három tizedesre)
+> 1,262 ± 0,002
+= D = log 4 / log 3 ≈ 1,262.
 
-@ sec-polya
-E: Mi történik a Pólya-urnában?
-+ minden húzás után a kihúzott golyót egy azonos színűvel együtt tesszük vissza, így a népszerű szín egyre valószínűbb (megerősítés)
-- a kihúzott golyót eldobjuk
-- mindig a piros golyó nyer
-- a színek aránya mindig 50–50% marad
-= Eggenberger és Pólya (1923).
+E: Mi a káoszjáték?
++ egy háromszög csúcsai közül véletlenszerűen választunk egyet, és félúton lépünk felé; néhány ezer lépés után a pontfelhő a Sierpiński-háromszöget rajzolja ki
+- egy kaotikus differenciálegyenlet-rendszer
+- a 30-as szabályú sejtautomata
+- egy véletlen bolyongás egy rácson
+= Barnsley (1988): véletlen lépésekből szabályos fraktál.
 
-E: Mit jelent, hogy a Pólya-urnában a piros arány határértéke minden futásban más?
-+ a korai, véletlen húzások döntik el, hol stabilizálódik az arány: a végeredmény útfüggő
-- a modell hibás
-- a határérték mindig 0,5
-- az arány soha nem stabilizálódik
-= A határérték 0 és 1 között egyenletes eloszlású; W. Brian Arthur ezzel magyarázta a technológiai bezáródást.
+@ sec-kapcsolati-terkep
+E: Mit mutat meg az ajánlások családfája (eredetfája)?
++ mennyire függ a tevékenység néhány közvetítőtől, akiken keresztül az ügyfelek érkeztek
+- a cég szervezeti felépítését
+- az ügyfelek elégedettségét
+- a bevételek időbeli alakulását
+= Egyszerű gondolkodási keret, amely a koncentrációt teszi láthatóvá.
 
-I-: Egy S alakú elfogadási görbe bizonyítja, hogy a szájhagyomány hajtja a terjedést.
-= Az S alak sokféle mechanizmusból kijöhet (külső hatás, küszöbkaszkád, normális eloszlású bevezetési időpontok); a mechanizmust kísérlettel vagy egyéni szintű adatokkal kell azonosítani.
+@ sec-halozati-beavatkozas
+T: Milyen hálózati beavatkozásokat mérlegel a CASE06 koordinátora?
++ híd építését két elkülönült csoport között
++ a nagy közöttiségű hidak tehermentesítését egy második csatornával
++ a helyi továbbítási szabály megváltoztatását
+- a legtöbb kapcsolattal rendelkező szereplő kizárását
+= A beavatkozást a szerkezetre és a szabályokra kell irányítani.
 
-@ sec-bevezetesi-strategia
-E: Mi a korai jelzőszám szerepe egy bevezetési stratégiában?
-+ a kritikus feltevés ellenőrzése mérhető mennyiséggel, például a meghívásból érkezett új felhasználók arányával (az utánzás erőssége)
-- a bevétel előrejelzése
-- a hirdetési költség csökkentése
-- a végeredmény garantálása
-= További jelzőszámok: a második hónapban is aktív felhasználók aránya (lemorzsolódás), a csatlakozás ideje a kollégák csatlakozásához képest.
+E: Két hálózat átlagos fokszáma azonos. Következik-e ebből, hogy hasonlóan terjed bennük az információ?
++ nem: az átlag elrejti a szerkezetet; az egyik lehet összefüggő, kicsi világ jellegű, a másik két elszigetelt részre eshet
+- igen, az átlagos fokszám meghatározza a terjedést
+- igen, ha a csomópontok száma is azonos
+- csak akkor nem, ha az egyik hálózat irányított
+= Az aggregáció korlátja: a döntéshez a szerkezetet magát kell megvizsgálni.
 
-T: Milyen kérdéseket kell tisztázni a CASE07 bevezetési stratégiájához?
-+ Melyik mechanizmus a meghatározó (utánzás vagy külső hatás)?
-+ Hol van a küszöbök eloszlásában rés?
-- Mekkora a hirdetési költségvetés felső határa?
-= A terjedési modellek nem írnak elő stratégiát, de segítenek megfogalmazni és kijelölik, mit kell mérni.
+@ sec-halozatok
+E: Mit mutat az Allen-görbe a szervezeti kommunikációról?
++ hogy a munkatársak közötti szakmai kommunikáció a távolsággal meredeken csökken, és körülbelül ötven méter fölött szinte megszűnik
+- hogy a távolság nem befolyásolja a kommunikációt
+- hogy a nagyobb irodákban többet kommunikálnak
+- hogy a kommunikáció a beosztással arányos
+= A kapcsolatok szerkezete gyakran többet számít az egyének szándékánál; a szerkezet tervezhető.

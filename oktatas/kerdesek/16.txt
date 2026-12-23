@@ -1,152 +1,147 @@
-# 16. Monte Carlo-szimuláció és bizonytalan következmények
+# 16. Mély bizonytalanság, ritka esemény és robusztus döntés
 
-@ sec-eloszlasok
-P: Párosítsd az eloszlást a jellemző alkalmazásával!
-~ háromszög-eloszlás :: szakértői becslés legkisebb, legvalószínűbb és legnagyobb értékkel
-~ lognormális eloszlás :: pozitív, jobbra ferde mennyiségek, például árak
-~ Bernoulli-eloszlás :: ritka, igen–nem esemény, például egy nagy javítás
-~ normális eloszlás :: sok kis, független hatás összege
-= Az eloszlást az adatokból, a mechanizmus ismeretéből vagy szakértői becslésből választjuk (Vose, 2008).
+@ sec-kockazat-vs-melybiz
+E: Mi a különbség a kockázat és a mély bizonytalanság között?
++ kockázatnál a kimenetelek és valószínűségeik ismertek vagy jól becsülhetők; mély bizonytalanságnál a valószínűségek, sőt a hihető jövőképek köre is vitatott
+- kockázatnál nagy a tét, mély bizonytalanságnál kicsi
+- a kettő ugyanaz, csak más szakterület nevezi másként
+- mély bizonytalanságnál nincs döntési helyzet
+= A döntéstámogatásban a különbség fokozatos.
 
-E: Miért lognormális eloszlással modellezzük a CASE02 energiaárait?
-+ mert az árak pozitívak, jobbra ferdék, és a relatív változásuk számít
-- mert az árak szimmetrikusan ingadoznak
-- mert az árak csak két értéket vehetnek fel
-- mert a lognormális eloszlás negatív értéket is felvehet
-= Az üzemanyagár 600 Ft/l átlaggal és 15%-os, a villamosenergia-ár 80 Ft/kWh átlaggal és 25%-os relatív szórással.
+E: Mi a döntéstámogatás célja mély bizonytalanságnál?
++ olyan döntést keresni, amely sok hihető jövőben elfogadhatóan teljesít (robusztus), és módosítható, ha a helyzet változik (adaptív)
+- a várható érték maximalizálása egy becsült eloszlás alapján
+- a legvalószínűbb forgatókönyv optimuma
+- a döntés elhalasztása, amíg a bizonytalanság megszűnik
+= A cél megváltozik: nem a várható értéket maximalizáljuk.
 
-@ sec-fuggoseg
-E: Mi a közös minták (common random numbers) elve?
-+ egy adott mintában minden jelölt ugyanazokkal a bemeneti értékekkel (ugyanazzal az energiaárral, futással) számol, így a különbségek a jelöltekből, nem a mintavételből erednek
-- minden jelöltet független mintákkal szimulálunk
-- a mintákat a jelöltek között átlagoljuk
-- csak egy mintát veszünk
-= Egy energiapiaci sokk minden jelöltet egyszerre érint; ezt a modellben is így kell leírni.
+@ sec-forgatokonyv
+E: Mi a forgatókönyv?
++ hihető, belsőleg következetes jövőkép, egy „mi lenne, ha” kérdés kidolgozása, nem előrejelzés
+- a legvalószínűbb jövő előrejelzése
+- a döntéshozó kívánt jövőképe
+- egy véletlenszerű szimulációs minta
+= A stresszteszt a javaslatot kedvezőtlen, de hihető forgatókönyvekkel terheli meg.
 
-I-: Ha a bemeneteket függetlennek tekintjük, pedig közös okuk van, a szimuláció ettől csak konzervatívabb lesz.
-= Hamis képet ad: a függőség figyelmen kívül hagyása rosszul becsüli a kockázatot. A CASE02-ben korrelált árakkal 16,4%, független árakkal 18,6% az esélye, hogy D olcsóbb legyen A-nál.
+E: Mit tárhat fel a stresszteszt a jelöltek sérülékenységén túl?
++ a modell rejtett, eddig nem vitatott feltevéseit (például hogy a hatótáv nem függ a töltőhálózattól)
+- a súlyok helyes értékét
+- a jelöltek pontos valószínűségét
+- semmit, csak a jelöltekről szól
+= Az eredmény nem csak a jelöltekről, hanem a modellről is szól.
 
-I+: A szimuláció nem lehet bizonyosabb a bemeneteinél: a túl szűk bemeneti eloszlás pontosnak látszó, de félrevezető eredményt ad.
-= A bemeneti eloszlások szélességét ugyanúgy indokolni kell, mint az átlagukat.
+I+: A CASE02 stressztesztjében D a bázisban és három forgatókönyvben az első, A az energiaár-ugrás és az infrastruktúra-kiesés forgatókönyvében.
+= Öt forgatókönyvből D háromban nyer.
 
-@ sec-szimulacios-hiba
-S: A standard hiba 1/√N ütemben csökken. Ha 2500 mintánál a standard hiba 0,04 millió Ft, hány minta kell a 0,01 millió Ft-os hibához?
-> 40000 ± 0 minta
-= A hiba negyedére csökkentéséhez 4² = 16-szor annyi minta kell: 16 · 2500 = 40 000.
+@ sec-maximin
+E: Mit választ a maximin szabály (Wald, 1950)?
++ azt a jelöltet, amelynek a legrosszabb forgatókönyvbeli értéke a legjobb
+- azt, amelynek a legjobb forgatókönyvbeli értéke a legjobb
+- azt, amelynek az átlagos értéke a legjobb
+- azt, amelyik a legtöbb forgatókönyvben nyer
+= A CASE02-ben a legrosszabb értékek: A 65,6, B 62,3, C 52,0, D 63,1; a maximin-választás A.
 
-E: Mi a különbség a bemeneti bizonytalanság és a Monte Carlo-hiba között?
-+ a bemeneti bizonytalanság a világ tulajdonsága, több mintával nem csökken; a Monte Carlo-hiba a becslés saját hibája, amely a mintaelemszámmal csökken
-- a kettő ugyanaz
-- a bemeneti bizonytalanság csökken a mintaszámmal, a Monte Carlo-hiba nem
-- a Monte Carlo-hiba a szakértő tévedése
-= A Monte Carlo-hibát a standard hiba méri: SE = s/√N.
+S: Egy forgatókönyvben az értékek: A 60, B 66, C 55, D 64. Mekkora C megbánása?
+> 11 ± 0
+= A megbánás r = max V − V(C) = 66 − 55 = 11; A-é 6, B-é 0, D-é 2.
 
-E: Miért használ a könyv rögzített mintatáblát a formátumok közötti ellenőrzéshez?
-+ mert ugyanaz a véletlenmag különböző programokban (Excel, Python, böngésző) más mintákat ad, így csak egy közös mintatáblán ellenőrizhető az azonos eredmény
-- mert a véletlenmag használata tilos
-- mert a mintatábla pontosabb a szimulációnál
-- mert így nem kell eloszlást választani
-= Egy programon belül a rögzített mag biztosítja az ismételhetőséget.
+E: Mit választ a minimax megbánás szabálya (Savage, 1951)?
++ azt a jelöltet, amelynek a legnagyobb (forgatókönyvenkénti) megbánása a legkisebb
+- azt, amelynek a megbánása átlagosan a legnagyobb
+- azt, amelyiknél soha nincs megbánás
+- a legrosszabb esetben legjobb értékű jelöltet
+= A CASE02-ben a legnagyobb megbánások: A 4,3, B 5,5, C 17,5, D 6,4; a választás A.
 
-@ sec-clt
-E: Mit állít a centrális határeloszlás-tétel?
-+ sok független, véges szórású valószínűségi változó standardizált összege közel normális eloszlású, ha egyik tag sem uralja az összeget
-- minden valószínűségi változó normális eloszlású
-- az átlag mindig egyenlő a mediánnal
-- sok változó összegének szórása nullához tart
-= Azonos eloszlás nélkül is érvényes, ha a tagok függetlenek, és egyik sem uralja az összeget (Feller, 1968).
+E: Miért választhatja a maximin és a minimax megbánás A-t, holott D a bázisban és három forgatókönyvben a legjobb?
++ mert D egy kedvezőtlen forgatókönyvben (infrastruktúra-kiesés) sokkal rosszabbul teljesít; a robusztus szabályok a legrosszabb esetet vagy a legnagyobb megbánást nézik
+- mert A minden forgatókönyvben a legjobb
+- mert a robusztus szabályok mindig a legolcsóbb jelöltet választják
+- mert D adatai hiányosak
+= Ez fontos eredmény, amely a döntési javaslatban is megjelenik.
 
-S: Harminc szabályos kocka összegének mekkora a szórása? (két tizedesre)
-> 9,35 ± 0,02
-= Egy kocka szórásnégyzete 35/12 ≈ 2,92; harminc kockáé 30 · 35/12 = 87,5; a szórás √87,5 ≈ 9,35.
+E: Miért kell a jelentésben megnevezni a robusztusság definícióját?
++ mert a robusztusság mindig egy választott szabályhoz kötött (maximin, minimax megbánás, küszöbteljesítés a forgatókönyvek adott hányadában), és más szabály más eredményt adhat
+- mert a robusztusság egyértelmű fogalom
+- mert jogszabály írja elő
+- mert csak egy definíció létezik
+= Marchau és mtsai (2019).
 
-S: Három kocka összegének 216 kimenetele közül 27–27 adja a tízet és a tizenegyet. Hány százalék ezek együttes esélye?
-> 25 ± 0,1 százalék
-= 54 / 216 = 0,25; a nagymamának igaza volt, a kockák rendben vannak.
+@ sec-fekete-hattyu
+E: Mit nevez Taleb fekete hattyúnak?
++ ritka, nagy hatású eseményt, amely a korábbi tapasztalatok alapján váratlan, utólag mégis magyarázhatónak tűnik
+- minden negatív kimenetelt
+- egy gyakori, de kis hatású eseményt
+- egy jól becsülhető valószínűségű kockázatot
+= Az elnevezés arra utal, hogy Európában sokáig minden ismert hattyú fehér volt.
 
-T: Mikor nem elég a normális közelítés egy összeg leírására?
-+ ha egy-egy tag uralja az összeget (például egy ritka, nagy javítás)
-+ ha a tagok egy közös tényezőn keresztül együtt mozognak
-+ ha a tagok eloszlása nehézfarkú, végtelen szórású
-- ha a tagok száma nagy és függetlenek
-= Ilyenkor a normális közelítés alábecsüli a szélsőséges kimenetelek esélyét, és a szimulált eloszlás kvantiliseire kell támaszkodni.
+E: Mi a helyes eljárás egy ismeretlen valószínűségű szélsőséges eseménnyel?
++ valószínűség nélkül, stressztesztként kezelni, és megvizsgálni a sérülékenységünket: mit tennénk, ha bekövetkezne
+- önkényesen „egy a tízezerhez” valószínűséget adni neki, hogy beférjen a várható értékes számításba
+- figyelmen kívül hagyni, mert ritka
+- a legrosszabb esetet biztosra venni
+= Az alap nélküli pontos szám önkényes feltevést rejt el, és hamis biztonságot ad.
 
-@ sec-kvantilis
-E: Mit jelent a P95-ös költségérték?
-+ azt az értéket, amely alatt a minták 95%-a van: a „húszból egyszer előforduló rossz eset” határát
-- a költség 95%-os valószínűségű várható értékét
-- a legnagyobb szimulált költséget
-- a költség 95%-át
-= A P5 és a P95 a kvantilisek; a túllépési valószínűség egy küszöb meghaladásának esélye.
+@ sec-svajci-sajt
+E: Mit ír le James Reason svájcisajt-modellje?
++ a balesetet védelmi rétegek sorozataként: baj akkor történik, ha a rétegek „lyukai” egy vonalba esnek
+- a sajtgyártás minőségbiztosítását
+- egy véletlen bolyongást
+- a döntéshozók kognitív torzításait
+= Reason (1990).
 
-E: Miért nagyobb D P95-értéke közel kétmillió forinttal A-énál, holott az átlaguk csak egymillióval tér el?
-+ mert D-nél a 8%-os esélyű, 3 millió forintos akkumulátorcsere hosszú jobb oldali farkat ad az eloszlásnak
-- mert D átlagos költsége nagyobb
-- mert D-nek nagyobb a fogyasztása
-- mert A eloszlása balra ferde
-= A ritka, nagy tétel az átlagot keveset, a felső kvantilist sokat növeli. A 13 millió forintos keretet D 7,7%, A 0,3% eséllyel lépi túl.
+S: Négy független védelmi réteg egyenként 10% eséllyel hibázik. Mekkora az esélye, hogy mind a négy egyszerre hibázik?
+> 0,0001 ± 0,00001
+= 0,1⁴ = 0,0001. Ha egy közös ok több réteget egyszerre gyengít, a független számítás nagyságrendekkel alábecsüli a kockázatot.
 
-@ sec-hat-szigma
-S: A tűrés 48–52 g, a folyamat szórása 0,6 g. Mekkora a Cp? (két tizedesre)
-> 1,11 ± 0,01
-= Cp = (USL − LSL)/(6σ) = 4/(6 · 0,6) ≈ 1,11.
+E: Mi a CASE02 tartaléktervének gyenge pontja, és mi a robusztusabb megoldás?
++ az elektromos jármű töltése és a tartalék jármű töltése egyaránt az áramellátástól függ; robusztusabb egy más gyenge pontú tartalék, például egy hibrid bérelt jármű
+- a tartalék túl drága; olcsóbbat kell választani
+- nincs gyenge pontja
+- a tartalék túl lassú; gyorsabbat kell választani
+= A tartaléknak más gyenge pontja kell legyen, mint az elsődleges megoldásnak.
 
-S: Ugyanennél a gépnél az átlag 50,3 g (USL − μ = 1,7, μ − LSL = 2,3). Mekkora a Cpk? (két tizedesre)
-> 0,94 ± 0,01
-= Cpk = min(1,7; 2,3)/(3 · 0,6) = 1,7/1,8 ≈ 0,94; a selejt kb. 2370 ppm, szinte mind a felső határ fölött.
+@ sec-adaptiv
+T: Mit tartalmaz egy adaptív döntési terv?
++ kezdő döntést
++ figyelendő jelzőszámokat
++ felülvizsgálati küszöböket
++ előre kidolgozott alternatív utat
+- végleges, módosíthatatlan választást
+= Haasnoot és mtsai (2013); a terv kihasználja a legvalószínűbb jövő előnyeit, és véd a kedvezőtlen jövőkkel szemben.
 
-E: Min alapul a hat szigma ismert 3,4 DPMO célértéke?
-+ azon a feltevésen, hogy hosszú távon a folyamat átlaga másfél szórásnyit elvándorolhat
-- azon, hogy a folyamat tökéletesen középre van állítva
-- a Cpk = 1,33 követelményen
-- egy egymilliós minta empirikus megfigyelésén
-= Középre állított folyamatnál a ±6σ tűrés egymilliárd darabonként mindössze két selejtet jelentene (0,002 ppm).
+E: Mi a felülvizsgálati küszöb szerepe?
++ előre rögzíti, milyen megfigyelhető változás esetén kell a kezdő döntést felülvizsgálni és az alternatív utat elindítani
+- meghatározza a döntés költségkeretét
+- a súlyok alsó határa
+- a jelzőszámok átlaga
+= Így a döntés alkalmazkodik, és nem kell utólagos indoklást gyártani; a víztározó-példában a második bővítés indul, ha a szint két egymást követő nyáron 20% alá esik.
 
-E: Mit jelöl a DMAIC betűszó?
-+ a probléma meghatározása, mérés, elemzés, fejlesztés, szabályozás
-- tervezés, végrehajtás, ellenőrzés, beavatkozás
-- adatgyűjtés, modellezés, elemzés, integráció, ellenőrzés
-- döntés, mérés, auditálás, irányítás, kommunikáció
-= Define, Measure, Analyze, Improve, Control; az utolsó lépés eszköze Shewhart szabályozási kártyája.
+@ sec-mely-bizonytalansag
+E: Mitől volt értékes a Shell forgatókönyv-tervezése az 1970-es évek elején?
++ olyan hihető jövőket mutatott be (például az olajár hirtelen megugrását), amelyek megváltoztatták a vezetők gondolkodását, mielőtt bekövetkeztek
+- pontosan előre jelezte az olajár alakulását
+- egyetlen, legvalószínűbb jövőre optimalizálta a stratégiát
+- kizárólag a múlt trendjeit hosszabbította meg
+= Ha a valószínűségek nem becsülhetők megbízhatóan, olyan döntés kell, amely sok hihető jövőben megállja a helyét.
 
-@ sec-mc-erzekenyseg
-E: Mit jelez, hogy D költségszórásának nagyobb része a ritka akkumulátorcseréből ered?
-+ hogy D kockázatát leginkább egy garanciális vagy biztosítási megállapodás csökkentené
-- hogy D-t ki kell zárni
-- hogy a szimulációt hosszabban kell futtatni
-- hogy az energiaár nem befolyásolja a költséget
-= Ha az akkumulátorcserét rögzítenénk, a szórás nagyjából a felére csökkenne.
+@ sec-kockazati-intelligencia
+E: Mit jelent a kockázati intelligencia Dylan Evans szerint?
++ annak a képességét, hogy reálisan meg tudd becsülni, mennyire vagy biztos valamiben
+- a kockázatok elkerülésének képességét
+- a pénzügyi kockázatkezelés szakmai tudását
+- a rossz kimenetelek előrejelzésének képességét
+= A mély bizonytalanság nem jelenti, hogy semmit sem tudunk; azt kell pontosan tudni, mennyit tudunk.
 
-E: Hogyan kezelhető a szerkezeti bizonytalanság (más eloszlás, más mechanizmus)?
-+ forgatókönyvekkel és a modell feltevéseinek vitájával, mert több mintával nem csökken
-- több mintával
-- rögzített véletlenmaggal
-- a bemenetek szórásának csökkentésével
-= Ha az akkumulátorcsere esélye 8% helyett 15%, a következtetés változhat.
+E: Miért jól kalibráltak az időjárás-előrejelzők?
++ mert minden nap számmal mondják ki a valószínűséget, és másnap visszajelzést kapnak az eredményről
+- mert tehetségesebbek más szakértőknél
+- mert az időjárás könnyen előrejelezhető
+- mert soha nem adnak 50%-nál nagyobb valószínűséget
+= Amikor 70% esőt mondtak, az esetek nagyjából 70%-ában esett is; a vezetői döntésekben a visszajelzés ritka, ezért a kalibrációt tudatosan kell gyakorolni.
 
-@ sec-bolyongas
-S: Ezer alapkezelő mindegyike évente 50% eséllyel veri a piacot, képesség nélkül. Átlagosan hány kezelő nyer öt egymást követő évben? (egészre kerekítve)
-> 31 ± 1 kezelő
-= 1000 / 2⁵ = 1000 / 32 ≈ 31; sok próbálkozó között a szerencse is hosszú sikersorozatot produkál.
-
-E: Hogyan nő a véletlen bolyongás szórása a lépések számával?
-+ a lépésszám négyzetgyökével: t lépés után σ√t
-- lineárisan: tσ
-- nem nő, állandó
-- exponenciálisan
-= A bolyongás nem tér vissza egy „normális” szinthez, hanem egyre szélesebb sávban kalandozik.
-
-E: Mit mond ki Mauboussin „képesség paradoxona”?
-+ minél egyformábban képzettek a versenyzők, annál nagyobb a szerencse szerepe a különbségekben
-- a legképzettebb mindig nyer
-- a szerencse hosszú távon mindig kiegyenlítődik a képességgel
-- a képesség nem mérhető
-= A képesség jele a tartósság sok, független próbán, nem egy látványos sorozat.
-
-@ sec-mc-mcda
-E: Hogyan kapcsolható a költségszimuláció a többkritériumos értékeléshez a CASE02-ben?
-+ a szimulált költségekből kiszámítható, milyen eséllyel marad D az első az additív modellben: 74,8%
-- a szimuláció kiváltja a súlyozást
-- a szimuláció eredményét nem lehet beépíteni az értékelésbe
-- csak az átlagköltséget lehet átvenni
-= D akkor előzi meg A-t, ha az ötéves költségkülönbség 1,464 millió forintnál kisebb.
+T: Mely szokások segítik a saját bizonytalanságod kalibrálását?
++ számmal kimondani, mennyire vagy biztos egy előrejelzésben, és felírni a döntési naplóba
++ egyetlen szám helyett intervallumot adni
++ az eredmény kiderülése után összevetni a becsléssel
+- csak a beigazolódott előrejelzéseket megjegyezni
+= Idővel látható lesz, hogy a te „szinte biztos”-od mennyire szinte biztos.

@@ -1,4 +1,4 @@
-# 14. Döntési fák, valószínűség és hasznosság
+# 14. Döntési fák, valószínűség és az információ értéke
 
 @ sec-fa-elemei
 P: Párosítsd a döntési fa csomóponttípusát a szerepével!
@@ -42,7 +42,7 @@ E: Mit kell a döntési fa végpontjára írni?
 - csak az utolsó ág költségét
 - a valószínűségek szorzatát
 - a csomópont várható értékét
-= A vonatjegy példájában a lekésés útjának végpontján 200 + 400 = 600 ezer Ft áll.
+= A szállítási példában a késés útjának végpontján 200 + 400 = 600 ezer Ft áll.
 
 T: Mely szabályok segítenek elkerülni a döntési fák könyvelési hibáit?
 + egységes előjel és cél: vagy költséget minimalizálunk, vagy hasznot maximalizálunk
@@ -59,13 +59,13 @@ E: Hogyan halad a visszagöngyölítés (rollback)?
 - az ágak átlagával minden csomópontban
 = Raiffa (1968) eljárása; a nem választott ágakat levágjuk.
 
-S: A vonatjegy példájában a korai jegy várható költsége 200 + 400p, a későbbi jegy 400 ezer Ft. Mekkora lekésési valószínűség alatt jobb a korai jegy?
+S: A szállítási példában a közúti szállítás várható költsége 200 + 400p, a légi szállításé 400 ezer Ft. Mekkora késési valószínűség alatt jobb a közúti szállítás?
 > 0,5 ± 0,005
 = 200 + 400p < 400 ⇔ p < 0,5; a döntési fa eredménye feltételes döntési szabály.
 
-S: A lekésés esélye 0,3, az új jegy ára 500 ezer Ft, a korai jegy 200 ezer Ft. Mekkora a korai jegy várható költsége?
+S: A késés esélye 0,3, a pótlás többletköltsége 500 ezer Ft, a közúti szállítás 200 ezer Ft. Mekkora a közúti szállítás várható költsége?
 > 350 ± 0 ezer Ft
-= 0,7 · 200 + 0,3 · (200 + 500) = 140 + 210 = 350 < 400, tehát a kockázatsemleges döntéshozó a korai jegyet választja.
+= 0,7 · 200 + 0,3 · (200 + 500) = 140 + 210 = 350 < 400, tehát a kockázatsemleges döntéshozó a közúti szállítást választja.
 
 @ sec-hasznossag
 E: Mikor indokolt a várható érték szerinti döntés?
@@ -82,9 +82,9 @@ E: Mi a biztos egyenérték?
 - a kockázattűrés paramétere
 = Kockázatkerülő döntéshozónál költségek esetén a biztos egyenérték nagyobb a várható költségnél.
 
-S: A korai jegy várható költsége 360, biztos egyenértéke (R = 300 ezer Ft kockázattűréssel) 425 ezer Ft. Mekkora a kockázati prémium?
+S: A közúti szállítás várható költsége 360, biztos egyenértéke (R = 300 ezer Ft kockázattűréssel) 425 ezer Ft. Mekkora a kockázati prémium?
 > 65 ± 0 ezer Ft
-= 425 − 360 = 65; ennyit hajlandó fizetni a döntéshozó a bizonytalanság elkerüléséért, ezért a biztos 400 ezres későbbi jegyet választja.
+= 425 − 360 = 65; ennyit hajlandó fizetni a döntéshozó a bizonytalanság elkerüléséért, ezért a biztos 400 ezres légi szállítást választja.
 
 E: Ki alapozta meg axiomatikusan a várható hasznosság elvét?
 + Neumann János és Oskar Morgenstern (1944)
@@ -93,13 +93,113 @@ E: Ki alapozta meg axiomatikusan a várható hasznosság elvét?
 - Kenneth Arrow
 = Kahneman és Tversky kilátáselmélete azt mutatja, hogy a valódi döntések gyakran eltérnek ettől.
 
-I-: A 360 ezer forintos várható költséget a társaság ténylegesen kifizeti.
-= A várható érték hosszú távú átlag, nem számla: a társaság vagy 200-at, vagy 600-at fizet. Egyszeri, nagy tétű döntésnél a legrosszabb eset külön figyelmet érdemel.
+I-: A 360 ezer forintos várható költséget a cég ténylegesen kifizeti.
+= A várható érték hosszú távú átlag, nem számla: a cég vagy 200-at, vagy 600-at fizet. Egyszeri, nagy tétű döntésnél a legrosszabb eset külön figyelmet érdemel.
 
 @ sec-kimenetel-ujra
-E: A társaság a korai jegyet választotta, és lekéste a vonatot. Mit mondhatunk a döntésről?
+E: A cég közúton szállított, és a gép késett. Mit mondhatunk a döntésről?
 + egyetlen kedvezőtlen kimenetel nem bizonyítja, hogy a döntés rossz volt; azt kell vizsgálni, helyes volt-e a valószínűségi becslés és a döntés logikája
 - a döntés rossz volt, mert a kimenetel rossz
 - a döntés jó volt, mert a várható érték kisebb volt
 - a döntést nem lehet értékelni
-= Ha a lekésés gyakrabban fordul elő 0,4-es esélynél, a becslést kell javítani; ehhez a döntési napló ad alapot.
+= Ha a késés gyakrabban fordul elő 0,4-es esélynél, a becslést kell javítani; ehhez a döntési napló ad alapot.
+
+@ sec-prior-poszterior
+E: Mi a különbség a prior és a poszterior valószínűség között?
++ a prior a jelzés előtti, a poszterior a jelzés ismeretében vett valószínűség; a Bayes-tétel kapcsolja össze őket
+- a prior objektív, a poszterior szubjektív
+- a prior mindig nagyobb a poszteriornál
+- a prior a téves riasztás, a poszterior a találat valószínűsége
+= P(H | E) = P(E | H) P(H) / P(E).
+
+E: Mit jelent a Bayes-tételben a P(E | ¬H) mennyiség?
++ a téves riasztás valószínűségét: a jelzés akkor is megjelenik, ha a hipotézis nem igaz
+- a hipotézis priorját
+- a poszteriort
+- a jelzés hiányának valószínűségét, ha a hipotézis igaz
+= A P(E | H) a találati valószínűség (a jelzés megbízhatósága).
+
+@ sec-alaprata
+E: Mi az alapráta elhanyagolása (base rate neglect)?
++ a jelzés megbízhatóságát összetévesztjük a pozitív jelzés utáni siker valószínűségével, és figyelmen kívül hagyjuk a priort
+- túl sok adatot gyűjtünk
+- a priort túlbecsüljük
+- a téves riasztást nullának vesszük
+= Tversky és Kahneman (1974); a CASE07-ben a „80%-os” felmérés után a siker valószínűsége 0,727.
+
+I-: Ha a felmérés sikeres piac esetén 80% eséllyel pozitív, akkor pozitív felmérés után 80% a siker esélye.
+= P(pozitív | siker) és P(siker | pozitív) két különböző mennyiség; a második az alaprátától is függ (10%-os priornál csak 0,31).
+
+@ sec-termeszetes-gyakorisag
+S: CASE07: prior 0,4, találati valószínűség 0,8, téves riasztás 0,2. Mekkora a pozitív felmérés valószínűsége?
+> 0,44 ± 0,005
+= P(pozitív) = 0,4 · 0,8 + 0,6 · 0,2 = 0,32 + 0,12 = 0,44; ezer helyzetből 440-ben pozitív a jelzés.
+
+S: Ugyanebben a helyzetben mekkora a siker valószínűsége pozitív felmérés után? (három tizedesre)
+> 0,727 ± 0,002
+= 0,32 / 0,44 ≈ 0,727; a 440 pozitív esetből 320-ban sikeres a piac.
+
+S: Prior 0,2, találati valószínűség 0,8, téves riasztás 0,2. Mekkora a siker valószínűsége pozitív jelzés után?
+> 0,5 ± 0,005
+= P(pozitív) = 0,2 · 0,8 + 0,8 · 0,2 = 0,32; P(siker | pozitív) = 0,16 / 0,32 = 0,5.
+
+S: CASE07, negatív felmérés után mekkora a siker valószínűsége? (három tizedesre)
+> 0,143 ± 0,002
+= 0,4 · 0,2 / 0,56 = 0,08 / 0,56 ≈ 0,143.
+
+E: Miért segítenek a természetes gyakoriságok a Bayes-feladatokban?
++ Gigerenzer és Hoffrage kísérletei szerint így sokkal többen oldják meg helyesen a feladatot, mert a számítás darabszámokon követhető
+- mert pontosabb eredményt adnak a Bayes-tételnél
+- mert nincs szükség priorra
+- mert a téves riasztás eltűnik
+= Például: „ezer hasonló helyzetből 440-ben pozitív a jelzés, és ebből 320-ban sikeres a piac”.
+
+@ sec-informacio
+S: CASE07: siker esetén +60, kudarc esetén −30 millió Ft, prior 0,4. Mekkora a bevezetés várható értéke információ nélkül?
+> 6 ± 0 millió Ft
+= 0,4 · 60 + 0,6 · (−30) = 24 − 18 = 6; az elállásé 0, tehát a kockázatsemleges döntés a bevezetés.
+
+S: Mekkora a CASE07-ben a tökéletes információ várható értéke (EVPI)?
+> 18 ± 0 millió Ft
+= Tökéletes információval 0,4 · 60 + 0,6 · 0 = 24; EVPI = 24 − 6 = 18, vagyis a sikertelen eset 0,6 · 30 = 18 millió forintos veszteségének elkerülése.
+
+E: Miért felső határ az EVPI?
++ mert semmilyen információ nem lehet jobb a tökéletesnél, ezért egyetlen információért sem érdemes többet fizetni
+- mert a legrosszabb esetet adja
+- mert mindig nagyobb a felmérés díjánál
+- mert a priortól független
+= Kockázatsemleges, pénzben értékelő modellben 0 ≤ EVSI ≤ EVPI.
+
+S: A CASE07-ben a felméréssel újraoptimalizált döntés várható értéke 15,6, információ nélkül 6 millió Ft; a felmérés díja 2 millió Ft. Mekkora a nettó információérték?
+> 7,6 ± 0,05 millió Ft
+= EVSI = 15,6 − 6 = 9,6; nettó 9,6 − 2 = 7,6 millió forint, tehát a felmérést érdemes megrendelni.
+
+E: Egy kolléga az információ értékét úgy számolja, hogy a jelzés után is mindig bevezetést feltételez. Mit kap, és miért hibás?
++ nulla információértéket, mert a döntés nem változik; pedig az információ éppen azért ér valamit, mert bizonyos jelzéseknél megváltoztatja a döntést
+- túl nagy értéket, mert kétszer számol
+- negatív értéket
+- helyes értéket, a módszer elfogadható
+= A jelzés után minden ágon újra kell optimalizálni a döntést.
+
+@ sec-mikor-adat
+E: Mikor ér a legtöbbet az információ?
++ amikor a döntés a legbizonytalanabb, vagyis a két alternatíva várható értéke közel azonos
+- amikor a prior 0 vagy 1
+- amikor a felmérés a legolcsóbb
+- mindig ugyanannyit ér
+= A CASE07-ben az EVPI a p = 1/3 priornál a legnagyobb (20 millió forint).
+
+I+: Ha az információ semmilyen kimenetelénél nem változtatna a döntésen, akkor az értéke nulla.
+= A CASE07-ben a felmérés EVSI-je p < 0,11 és p > 0,67 esetén nulla.
+
+S: Mekkora az EVPI a CASE07-ben, ha a sikeres piac priorja 0,5?
+> 15 ± 0 millió Ft
+= Információ nélkül 0,5 · 60 − 0,5 · 30 = 15; tökéletes információval 0,5 · 60 = 30; EVPI = 30 − 15 = 15.
+
+@ sec-dontesi-fak
+E: Mit mutat a normandiai partraszállás időpontjáról hozott, időjárás-előrejelzésen alapuló döntés (1944. június) a döntési fák szempontjából?
++ hogy a jó döntés azon múlik, mit tudsz a döntés pillanatában, mennyire valószínűek a kimenetelek, és mennyit érnek – nem a kimenetelen
+- hogy a meteorológiai előrejelzés tévedhetetlen
+- hogy a halasztás mindig a biztonságosabb választás
+- hogy a valószínűségeket nem lehet becsülni háborús helyzetben
+= A döntés egy fa, amelyben választások és véletlen események váltják egymást; az információ értéke abban áll, hogy megváltoztathatja a választást.

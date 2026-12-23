@@ -1,134 +1,131 @@
-# 19. Időbeli következmények: készletek, növekedés és stabilitás
+# 19. Állapotváltások és szekvenciális döntések
 
-@ sec-keszlet-aram
-E: Hogyan különíthető el a készlet és az áram a mértékegység alapján?
-+ a készlet egy pillanatban mérhető mennyiség (például ügy), az áram időegységre vett ütem (például ügy/hét)
-- a készlet mindig pénzben, az áram darabban mérendő
-- a kettő mértékegysége azonos
-- az áram mindig negatív, a készlet pozitív
-= Forrester (1961), Sterman (2000).
+@ sec-markov-feltetel
+E: Mit mond ki a Markov-feltevés?
++ a következő állapot valószínűsége csak a jelenlegi állapottól függ, attól nem, hogyan jutott ide a rendszer
+- a rendszer minden állapota egyformán valószínű
+- az átmeneti valószínűségek időben változnak
+- a rendszer mindig visszatér a kezdőállapotba
+= P(Xₜ₊₁ = j | Xₜ = i, Xₜ₋₁, …) = pᵢⱼ.
 
-S: A hátralék 300 ügy, hetente 500 ügy érkezik, a kapacitás heti 480 ügy. Mekkora a hátralék két hét múlva?
-> 340 ± 0 ügy
-= B(t+1) = B(t) + beérkezés − teljesítés: 300 + 20 + 20 = 340.
+E: Miért lehet a CASE02 háromállapotú járműmodelljének Markov-feltevése egyszerűsítés?
++ mert a meghibásodás esélye valószínűleg függ a jármű életkorától és a korábbi javítások számától, amit a modell elhanyagol
+- mert három állapot túl sok
+- mert a cserére váró állapot nem létezik
+- mert a valószínűségek összege nem 1
+= A Markov-feltevést mindig meg kell vizsgálni.
 
-E: Miért csak ideiglenesen csökkenti a hátralékot az egyszeri pluszhét a CASE04-ben?
-+ mert utána a beérkezés (500) továbbra is meghaladja a teljesítést (480), így a hátralék ismét heti 20 üggyel nő
-- mert a pluszhéten több ügy érkezik
-- mert a munkatársak a pluszhét után lassabban dolgoznak
-- mert a pluszhét hatása késleltetett
-= A huszadik hétre 550-re emelkedik, többre, mint a beavatkozás előtt; tartós hatás csak a be- és kiáramlás viszonyának megváltoztatásától várható.
+@ sec-atmeneti-matrix
+E: Mi igaz egy átmeneti mátrix minden sorára?
++ az elemek összege 1, mert a rendszernek valahová el kell jutnia
+- az elemek összege 0
+- a főátló eleme mindig a legnagyobb
+- a sor elemei egyenlők
+= pᵢⱼ annak esélye, hogy az i állapotból egy lépésben a j állapotba jut.
 
-@ sec-keszletezes
-S: Lili kávézója: éves igény D = 1000 kg, rendelési költség S = 20 000 Ft, tartási költség h = 4000 Ft/kg/év. Mekkora a gazdaságos tételnagyság?
-> 100 ± 0 kg
-= Q* = √(2DS/h) = √(2 · 1000 · 20 000 / 4000) = 100 kg; évente tízszer érdemes rendelni.
+S: Egy működő jármű a következő hónapban 0,85 eséllyel működik, 0,12 eséllyel javításra kerül; a javítás alatti 0,60 eséllyel tér vissza a működéshez. Mekkora a valószínűsége, hogy egy ma működő jármű két hónap múlva működik? (négy tizedesre)
+> 0,7945 ± 0,001
+= 0,85 · 0,85 + 0,12 · 0,60 = 0,7225 + 0,072 = 0,7945.
 
-E: Mi igaz az optimális (EOQ) tételnagyságra?
-+ a rendelési és a tartási költség éppen egyenlő, és a költséggörbe a minimum körül lapos
-- a tartási költség nulla
-- a rendelési költség a legkisebb lehetséges
-- egy kis eltérés is nagy költségnövekedést okoz
-= Havi rendelésnél (kb. 83 kg) Lili csak 1,7%-kal fizet többet, heti rendelésnél viszont 2,7-szer annyit.
+E: Hogyan kapjuk meg a t lépés utáni állapoteloszlást?
++ p(t) = p(0) Pᵗ: a kezdőeloszlást az átmeneti mátrix t-edik hatványával szorozzuk
+- p(t) = t · P
+- p(t) = p(0) + t · P
+- a mátrix főátlójából
+= Tizenkét hónap után a halasztásos politikában a jármű már csak 56% eséllyel működik.
 
-S: Heti igény átlaga 20 kg, szórása 5 kg, az átfutási idő 1 hét, a 95%-os szinthez z = 1,645. Mekkora a biztonsági készlet? (egy tizedesre)
-> 8,2 ± 0,1 kg
-= z · σ · √L = 1,645 · 5 · 1 ≈ 8,2 kg; az újrarendelési pont 20 + 8,2 = 28,2 kg.
+@ sec-stacionarius
+E: Mikor tart egy Markov-lánc eloszlása egy kezdőállapottól független stacionárius eloszláshoz?
++ ha a lánc irreducibilis (minden állapotból minden más elérhető) és aperiodikus
+- ha van elnyelő állapota
+- mindig
+- ha az átmeneti mátrix szimmetrikus
+= A stacionárius eloszlás a π = πP, Σπᵢ = 1 egyenletrendszer megoldása.
 
-S: Az újságárus-modellben a hiány költsége cᵤ = 6000 Ft, a többlet költsége cₒ = 3000 Ft. Mekkora a kritikus hányados? (három tizedesre)
-> 0,667 ± 0,002
-= cᵤ/(cᵤ + cₒ) = 6000/9000 ≈ 0,667; normális igénynél (120, szórás 30) Q* ≈ 120 + 0,43 · 30 ≈ 133 csokor.
+E: Miért nem irreducibilis a CASE02 eredeti lánca?
++ mert a cserére váró állapotból nincs visszaút: elnyelő állapot, és hosszú távon minden jármű ide jut
+- mert három állapota van
+- mert a működő állapotból nem lehet javításra kerülni
+- mert periodikus
+= Ha a modellt kiegészítjük azzal, hogy a csere után új, működő jármű érkezik, a lánc irreducibilissé válik.
 
-E: Mi az „átlagok hibája” (Savage) a készletezésben?
-+ ha a bizonytalan igény helyére a várható értékét írjuk, és arra optimalizálunk, a terv szisztematikusan téved
-- az átlag számításában elkövetett kerekítési hiba
-- a medián használata az átlag helyett
-- túl sok adat átlagolása
-= A várható igényre méretezett készlet a ciklusok nagyjából felében kifogy; a helyes kérdés, mennyibe kerül a túl sok vagy túl kevés.
+E: A P = (0, 1; 1, 0) lánc stacionárius eloszlása (0,5; 0,5). Miért nem tart hozzá az első állapotból induló eloszlás?
++ mert a lánc periodikus: az eloszlás (1, 0) és (0, 1) között váltakozik
+- mert a láncnak nincs stacionárius eloszlása
+- mert a lánc nem irreducibilis
+- mert elnyelő állapota van
+= A stacionárius eloszlás létezése és a hozzá való konvergencia két külön kérdés.
 
-@ sec-novekedes-tipusai
-S: 10%-os időszakonkénti kamatos növekedésnél hány időszak alatt duplázódik meg a készlet? (egy tizedesre)
-> 7,3 ± 0,1 időszak
-= ln 2 / ln 1,1 ≈ 7,3; harminc időszak alatt tizenhétszeresére nő.
+@ sec-elnyelesi-ido
+E: Mit ad meg az N = (I − Q)⁻¹ alapmátrix egy elnyelő láncban?
++ hány időszakot tölt várhatóan a rendszer az egyes átmeneti állapotokban az elnyelés előtt
+- az elnyelés valószínűségét egy lépésben
+- a stacionárius eloszlást
+- az átmeneti mátrix sajátértékeit
+= Q az átmeneti állapotokra szűkített mátrix.
 
-I+: Az exponenciális növekedés a pozitív visszacsatolás jele, de a valóságban előbb-utóbb egy erőforrás korlátozza.
-= Kezdetben lassúnak tűnik, aztán egyre gyorsul; a korlát telítődést okoz.
-
-@ sec-kesleltetes
-E: Hogyan okozhat a késleltetés ingadozást egy negatív visszacsatolású rendszerben?
-+ ha a döntés a jelenlegi állapot alapján születik, de csak később hat, a döntéshozó könnyen túlreagál, és a rendszer a célszint körül leng
-- a késleltetés mindig stabilizál
-- a késleltetés csak pozitív visszacsatolásnál számít
-- a késleltetés megszünteti a visszacsatolást
-= Forrester ipari dinamikai modelljei az ellátási láncokban mutatták meg ezt.
-
-E: Mi történik a várakozással egy egyszerű sorbanállási rendszerben, ha a kihasználtság 80%-ról 90%-ra nő?
-+ megduplázódik, mert W = 1/(μ − λ) a kihasználtsággal egyre meredekebben nő
-- 10%-kal nő
+E: Mennyivel változik a CASE02-ben a cserére szorulásig várható idő rendszeres karbantartással?
++ több mint kétszeresére nő: 30,2 hónapról 72 hónapra
+- csökken
 - nem változik
-- felére csökken
-= 95%-nál megnégyszereződik; kis többletkapacitás egy közel teljesen kihasznált rendszerben aránytalanul sokat javít.
+- pontosan kétszeresére nő
+= Az első év várható költsége is csökken: 1,39 helyett 1,11 millió forint.
 
-@ sec-allapotter
-E: Mit ír le az állapottér-modell?
-+ az állapotvektor időbeli változását a bemenetek függvényében, differencia- vagy differenciálegyenlettel
-- csak a rendszer egyensúlyát
-- a rendszer kimenetét az állapot nélkül
-- a bemenetek valószínűségeloszlását
-= x(t+1) = f(x(t), u(t)) diszkrét, ẋ = F(x, u) folytonos időben; a kimenet y = g(x).
+I+: A CASE02-ben a rendszeres karbantartás nemcsak a rendelkezésre állást javítja, hanem olcsóbb is.
+= A megelőzött javítások és cserék többet érnek a karbantartás díjánál.
 
-@ sec-egyensuly
-E: Mikor aszimptotikusan stabil egy diszkrét idejű lineáris rendszer egyensúlya?
-+ ha a mátrix minden sajátértékének abszolút értéke 1-nél kisebb
-- ha a sajátértékek valós része pozitív
-- ha a mátrix determinánsa 1
-- ha van egyensúly
-= Folytonos időben a feltétel: minden sajátérték valós része negatív. A komplex sajátértékek lengést jeleznek.
+@ sec-varakozasi-sorok
+S: M/M/1 sor: λ = 8 ügyfél/óra, μ = 10 ügyfél/óra. Hány perc az átlagos rendszerben töltött idő?
+> 30 ± 0 perc
+= W = 1/(μ − λ) = 1/2 óra = 30 perc, ebből 24 perc várakozás.
 
-S: A hátralékmodell sajátértékei λ = 0,75 ± 0,43i. Mekkora az abszolút értékük? (két tizedesre)
-> 0,87 ± 0,01
-= √(0,75² + 0,43²) ≈ 0,86–0,87 < 1: csillapodó lengéssel áll vissza a célszintre. τ = 0,8 hétnél |λ| = 1,06: erősödő lengés.
+E: Mit állít a Little-törvény?
++ L = λW: a rendszerben lévők átlagos száma az érkezési ráta és az átlagos rendszerben töltött idő szorzata
+- L = μ − λ
+- W = λ/μ
+- a sor hossza mindig a kiszolgálók száma
+= Bármely stacionárius rendszerre érvényes, az eloszlásoktól és a kiszolgálás sorrendjétől függetlenül (Little, 1961).
 
-E: Miért stabilizálná a folytonosan igazító vezető a hátralékot bármilyen τ mellett, a heti ritmusú viszont nem?
-+ mert a folytonos rendszer mátrixának nyoma negatív, determinánsa pozitív, így a sajátértékek valós része mindig negatív; az instabilitást a szabály és a heti döntési ritmus találkozása okozza
-- mert a folytonos vezető gyorsabban dolgozik
-- mert a heti vezető rossz szabályt használ
-- mert a folytonos rendszerben nincs hátralék
-= A döntési ritmus maga is a rendszer része.
+S: A közös sornál óránként 16 ügyfél érkezik, az átlagos rendszerben töltött idő 16,7 perc. Hány ügyfél van átlagosan az irodában? (két tizedesre)
+> 4,45 ± 0,03
+= Little-törvény: L = λW = 16 · 16,7/60 ≈ 4,45 (a pontos érték 4,44).
 
-@ sec-ljapunov
-E: Mi a Ljapunov-függvény gondolata?
-+ egy energiaszerű függvény, amely az egyensúlyban a legkisebb, és a rendszer mozgása során mindig csökken; létezése konvergenciát bizonyít a pálya kiszámítása nélkül
-- a rendszer sajátértékeinek összege
-- a pálya pontos képlete
-- a kezdőfeltételek valószínűsége
-= Page példája: ha minden lépés legalább egy rögzített minimummal csökkent egy korlátos mennyiséget, a folyamat véges sok lépés után megáll.
+E: Miért csökkenti a közös sor (M/M/2) csaknem felére az átlagos időt ugyanazzal a két ügyintézővel?
++ mert nem fordulhat elő, hogy az egyik ablak üresen áll, miközben a másiknál sorban állnak (összevonás, pooling)
+- mert az ügyintézők gyorsabban dolgoznak
+- mert kevesebb ügyfél érkezik
+- mert a közös sorban senkinek sem kell várnia
+= Külön sorokkal 30, közös sorral 16,7 perc; az ügyfelek 71%-ának közös sornál is várnia kell.
 
-I-: Ha egy modellben megtaláltuk az egyensúlyi állapotot, a rendszer biztosan oda is jut.
-= A konvergenciához stabilitás kell, amely a szabálytól, a késleltetéstől, a döntési ritmustól és a paraméterektől függ.
+E: Mi következik Kingman közelítő képletéből?
++ a várakozást a kihasználtság mellett a változékonyság (az érkezési és kiszolgálási idők relatív szórása) is növeli
+- a várakozás csak a kihasználtságtól függ
+- a változékonyság csökkenti a várakozást
+- a kiszolgálási idő nem befolyásolja a várakozást
+= Fele akkora relatív szórás a várakozást 24-ről 15 percre csökkenti.
 
-@ sec-logisztikus
-E: Mi a Solow-modell első döntéshozói tanulsága?
-+ a megtakarítási ráta emelése csak a kibocsátás szintjét emeli, a tartós növekedési ütemet nem
-- a megtakarítás növelése mindig növeli a fogyasztást
-- a tőke határhozadéka növekvő
-- a tartós növekedés forrása a tőkefelhalmozás
-= Kétszeres megtakarításnál a kibocsátás csak √2 ≈ 1,41-szeresére nő, a fogyasztás pedig csökken; a tartós növekedés forrása az innováció.
+I-: Egy kiszolgáló rendszerben a teljes kihasználtság (senki ne álljon üresen) hatékony cél.
+= Véletlen érkezések mellett ρ → 1 esetén a várakozás minden határon túl nő; a tartalék kapacitás a változékonyság ára.
 
-@ sec-bifurkacio
-E: Milyen R értékekre stabil a logisztikus leképezés x* = 1 − 1/R egyensúlya?
-+ 1 < R < 3
-- R > 3
-- 0 < R < 1
-- minden R-re
-= f′(x*) = 2 − R, és a stabilitás feltétele |f′(x*)| < 1. R = 3-nál kétlépéses ciklus jelenik meg (periódus-kettőződés).
+@ sec-mdp
+E: Mi a Markov-döntési folyamat (MDP)?
++ olyan modell, amelyben minden állapotban a döntéshozó cselekvést választ, és a cselekvés határozza meg az átmeneti valószínűségeket és a költségeket
+- egy Markov-lánc döntés nélkül
+- egy döntési fa valószínűségek nélkül
+- egy determinisztikus optimalizálási feladat
+= Az optimális politika dinamikus programozással (érték- vagy politikaiterációval) számítható.
 
-E: Mit jelent a pozitív Ljapunov-exponens?
-+ a közeli pályák átlagosan exponenciálisan széttartanak: a viselkedés kaotikus, érzékenyen függ a kezdőfeltételektől
-- a rendszer egyensúlyhoz tart
-- a rendszer periodikus
-- a rendszer véletlen zajt tartalmaz
-= R = 3,9-nél λ ≈ 0,50, a kezdeti hiba lépésenként átlagosan kb. 1,6-szorosára nő.
+T: Milyen gyakori hibák fordulnak elő a Markov-modellek használatakor?
++ a múltfüggés elhanyagolása, például ha a meghibásodás esélye az életkorral nő
++ a stacionárius eloszlás alkalmazása a rövid távú viselkedésre
+- az átmeneti mátrix sorösszegének 1-re állítása
+- az elnyelő állapot azonosítása
+= Egy állandó átmeneti mátrix alábecsülheti a későbbi meghibásodásokat; a stacionárius eloszlás csak hosszú távon érvényes.
 
-I+: Egy egyszerű, véletlent nem tartalmazó determinisztikus szabály is lehet a gyakorlatban előrejelezhetetlen.
-= Robert May (1976) a logisztikus leképezésen, Lorenz (1963) a légköri modellen mutatta meg ezt.
+@ sec-allapotvaltasok
+E: Milyen kérdésre kereste a választ Erlang a koppenhágai telefontársaságnál?
++ hány vonal kell ahhoz, hogy a véletlenszerűen érkező hívások csak ritkán találjanak foglalt vonalat
+- hogyan lehet csökkenteni a hívások díját
+- hány telefonközpont kell a városban
+- hogyan lehet előre jelezni a hívók személyét
+= Az átlagos terheléshez méretezett kapacitás a véletlen ingadozás miatt kevés; a szükséges tartalék az állapotváltások modelljéből kiszámítható.

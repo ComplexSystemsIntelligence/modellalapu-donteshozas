@@ -1,119 +1,142 @@
-# 23. Stratégiai kölcsönhatások
+# 23. Együttműködés, közös erőforrás és mechanizmustervezés
 
-@ sec-jatek-elemei
-T: Mely elemek határoznak meg egy játékot?
-+ a szereplők (játékosok)
-+ a szereplők stratégiái
-+ a kifizetések minden stratégiakombinációra
-- a játék időtartama
-= A kifizetés lehet pénz, de lehet bármilyen, a szereplő számára értelmes érték is.
+@ sec-externalia
+E: Mikor okoz egy döntés externáliát?
++ ha a következményei olyanokat is érintenek, akik a döntésben nem vettek részt, és a döntéshozó ezt nem veszi figyelembe
+- ha a döntést külső szakértő hozza
+- ha a döntés költsége nagy
+- ha a döntés jogszabályt sért
+= Az externália lehet negatív (zsúfoltság, szennyezés) vagy pozitív (Pigou, 1920).
 
-S: A pályázati versenyben, ha mindkét szervezet a 10 millió forintos nagy pályázatot választja, megosztják a keretet, és mindkettőnek 1 millió Ft többletköltsége van. Mennyit kap egy szervezet?
-> 4 ± 0 millió Ft
-= 10/2 − 1 = 4; ha mindketten a kicsit (6 millió) választják, 6/2 − 1 = 2.
+E: Miért jönnek be többen az irodába (61 fő), mint a közösségi optimum (42 fő)?
++ mert mindenki akkor jön be, ha neki megéri, és senki sem számol azzal, hogyan rontja a jelenléte a többiek napját
+- mert a vezetés előírja
+- mert az otthoni nap értéke túl alacsony
+- mert a modell hibás
+= Az egyéni egyensúly ott van, ahol az irodai nap értéke az otthoniéval egyenlő (u(n) = 12).
 
-E: Mi a domináns stratégia?
-+ olyan stratégia, amely a másik fél bármely választására legalább olyan jó, mint bármely más stratégia
-- a legtöbb kifizetést adó stratégia egy adott helyzetben
-- az erősebb szereplő stratégiája
-- a Nash-egyensúlyban választott stratégia
-= Ha van ilyen, a döntés egyszerű; a pályázati versenyben nincs.
+E: Mit javasolt Pigou az externália kezelésére?
++ a külső hatás beárazását: olyan díjat, amely éppen akkora, mint amekkora kárt az utolsó belépő a többieknek okoz
+- a tevékenység betiltását
+- a döntéshozók cseréjét
+- a döntés véletlenszerűvé tételét
+= A példában ez napi 4,24 pont; vele az egyensúly 42 fő, de a billenési pont kb. 25 főre emelkedik.
 
-@ sec-nash
-E: Mikor Nash-egyensúly egy stratégiakombináció?
-+ ha egyik szereplő sem tudja a saját kifizetését növelni úgy, hogy egyedül változtat a stratégiáján
-- ha a kifizetések összege a legnagyobb
-- ha mindkét szereplő ugyanazt választja
-- ha a szereplők megegyeznek
-= Nash (1950); minden szereplő stratégiája legjobb válasz a többiekére.
+E: Mi az El Farol-probléma tanulsága?
++ ha mindenki ugyanazt a jóslatot követi, a jóslat önmagát cáfolja meg (ha mindenki üresnek jósolja a bárt, mindenki elmegy, és tele lesz)
+- a bár mindig tele van
+- a jóslatok mindig beválnak
+- a zsúfoltság nem befolyásolja a döntést
+= W. Brian Arthur (1994).
 
-E: Hány tiszta Nash-egyensúlya van a pályázati versenynek, és melyek ezek?
-+ kettő: a két szervezet szétválik, és mindegyik más pályázatot céloz
-- egy: mindketten a nagyot választják
-- egy: mindketten a kicsit választják
-- nincs tiszta egyensúly
-= Antikoordinációs játék: mindkét félnek az a jó, ha mást választanak.
+@ sec-fogolydilemma
+E: Milyen feltételek teszik a kifizetéseket fogolydilemmává?
++ T > R > P > S és 2R > T + S
+- R > T > S > P
+- T = R = P = S
+- S > P > R > T
+= A második feltétel biztosítja, hogy a kölcsönös együttműködés együttesen jobb legyen a felváltott elhajlásnál.
 
-I-: A Nash-egyensúly a lehető legjobb kimenetet adja a résztvevőknek, és pontosan megjósolja, mi fog történni.
-= Csak azt jelenti, hogy egyoldalú eltérés nem kifizetődő; több egyensúlynál a modell nem mondja meg, melyik valósul meg, és a résztvevők gyakran eltérnek tőle.
+S: Adományjáték: az együttműködő c = 1 költséggel b = 3 hasznot juttat a másiknak. Mekkora T (az egyoldalú elhajló kifizetése)?
+> 3 ± 0
+= T = b = 3, R = b − c = 2, P = 0, S = −c = −1; mindkét fogolydilemma-feltétel teljesül.
 
-E: Mit mutat Axelrod kultúramodellje?
-+ a helyi hasonulás tartós globális sokféleséghez vezet: belsőleg egységes, élesen elváló régiók alakulnak ki
-- a helyi hasonulás végül teljes egységességet hoz
-- a kultúra véletlenszerűen változik
-- a szomszédok soha nem hatnak egymásra
-= A koordinációs egyensúlyok sok kérdésben egyszerre kultúraként értelmezhetők.
+I-: A fogolydilemma kölcsönös elhajlásos egyensúlya Pareto-hatékony.
+= Nem az: a kölcsönös együttműködés mindenkinek jobb. Az egyensúly, a hatékonyság, az igazságosság és a költségfedezet külön szempont.
 
-@ sec-szepsegverseny
-S: Kétharmados szépségverseny: a 0. szintű játékos átlagosan 50-et tippel. Mit tippel a 2. szintű játékos? (egy tizedesre)
-> 22,2 ± 0,1
-= Az 1. szintű 50 · 2/3 ≈ 33,3-at, a 2. szintű 33,3 · 2/3 ≈ 22,2-t tippel.
+@ sec-ismetles
+S: Adományjáték (T = 3, R = 2, P = 0). Mekkora folytatási valószínűség (δ) kell legalább az együttműködés fenntartásához? (három tizedesre)
+> 0,333 ± 0,002
+= δ ≥ (T − R)/(T − P) = (3 − 2)/(3 − 0) = 1/3, ami a δ ≥ c/b feltétellel azonos.
 
-E: Mi a kétharmados szépségverseny egyetlen Nash-egyensúlya?
-+ mindenki 0-t választ
-- mindenki 33-at választ
-- mindenki 50-et választ
-- mindenki 67-et választ
-= Az ismételt kiküszöbölés (67, 44, …) a nullához vezet; a valódi játékosok azonban ritkán gondolkodnak ilyen mélyen.
+E: Mi a „szemet szemért” (tit for tat) stratégia?
++ kezdetben együttműködik, utána azt teszi, amit a másik az előző körben tett
+- mindig elhajlik
+- mindig együttműködik
+- véletlenszerűen választ
+= Axelrod számítógépes versenyein ez a legegyszerűbb stratégia bizonyult nagyon sikeresnek.
 
-E: Miért nem nyer feltétlenül az, aki az egyensúlyi 0-t tippeli egy valódi csoportban?
-+ mert a nyerő tipp a többiek tényleges gondolkodási mélységétől függ, és a legtöbben csak egy-két lépést gondolnak előre
-- mert a 0 nem megengedett tipp
-- mert a játék véletlenszerű
-- mert a 0 mindig nyer
-= A k-szintű gondolkodás modellje; ismételt játékban a tippek körről körre a nulla felé csúsznak (Nagel, 1995).
+T: Melyek Nowak öt együttműködési mechanizmusa?
++ rokonsági szelekció és közvetlen viszonosság
++ közvetett viszonosság (hírnév)
++ hálózati viszonosság és csoportszelekció
+- a központi tervezés
+= Mindegyikhez egy-egy b/c-küszöb tartozik (Nowak, 2006).
 
-@ sec-kevert
-S: A saját várható kifizetés a nagy pályázattal 4q + 10(1 − q), a kicsivel 6q + 2(1 − q). Mekkora q mellett közömbös a döntés?
-> 0,8 ± 0,005
-= 4q + 10 − 10q = 6q + 2 − 2q ⇒ 8 = 10q ⇒ q* = 0,8.
+E: Miért kell a b/c > k hálózati szabályt mindig a frissítési szabállyal együtt megadni?
++ mert csak meghatározott feltevések (gyenge szelekció, nagy hálózat, „halál–születés” frissítés) mellett érvényes; más szabálynál a küszöb más, vagy a hálózat egyáltalán nem segít
+- mert a szabály mindig érvényes
+- mert k mindig 4
+- mert a frissítési szabály nem számít
+= Az adományjátékban (b/c = 3) négy szomszéd mellett nem teljesül, két szomszéd mellett igen.
 
-S: A szimmetrikus kevert egyensúlyban mindkét szervezet 0,8 valószínűséggel pályázik a nagyra. Mekkora valószínűséggel választják ugyanazt?
-> 0,68 ± 0,005
-= 0,8² + 0,2² = 0,64 + 0,04 = 0,68; a várható kifizetés 5,2 millió Ft, rosszabb bármelyik tiszta egyensúlynál.
+@ sec-kozos-eroforras
+S: Közjószág-játék: öt szereplő, r = 2. Mennyit hoz vissza a befizetőnek minden befizetett egység?
+> 0,4 ± 0,001
+= r/n = 2/5 = 0,4 < 1, ezért az egyéni érdek a potyázás.
 
-E: Hogyan értelmezhető a kevert stratégia egy szervezet számára, amely ritkán dob fel érmét?
-+ úgy, hogy a versenytárs nem tudja előre megjósolni a döntést, vagy hogy egy sok hasonló szervezetből álló sokaságban adott arányuk választja az egyik lehetőséget
-- úgy, hogy a szervezet valóban érmét dob
-- úgy, hogy a szervezet mindkét pályázatot beadja
-- nem értelmezhető
-= A modell azt az arányt adja meg, amelynél már senkinek sem éri meg változtatni.
+E: Melyik szabály adja a legnagyobb közös hasznot a CASE06 ipari parki víztározójánál?
++ az állapotfüggő kvóta (840 pont): ha a készlet 70 m³ alá csökken, mindenki csak az alapigényét veheti ki
+- a szabad hozzáférés (650 pont)
+- az állandó korlát (780 pont)
+- a teljes tilalom
+= A szabály a visszacsatolás elvét követi: a használat a készlet állapotától függ.
 
-@ sec-blotto
-E: Miért nincs a Blotto-játékban legjobb tiszta erőforrás-elosztás?
-+ mert a nyerés nem tranzitív: minden tiszta elosztásra van legyőző válasz
-- mert az erőforrások végtelenek
-- mert a frontok száma változik
-- mert mindig döntetlen az eredmény
-= Három front, 6–6 egység: (2; 2; 2)-t legyőzi (3; 3; 0), azt (4; 0; 2), azt (0; 1; 5), amelyet viszont (2; 2; 2) győz le.
+E: Hogyan játszható ki az állapotfüggő kvóta?
++ ha egy gazdálkodó a kvóta idején is heti 4 m³-t vesz ki, saját haszna 168-ról 185,2 pontra nő, a többieké 151,2-re csökken
+- sehogyan, a szabály kijátszhatatlan
+- a tározó túltöltésével
+- a beáramlás növelésével
+= Ezért kell a szabályt ellenőrizhetővé tenni (például vízórákkal).
 
-E: Mi a gyengébb fél optimális stratégiája a Blotto-játékban (például 7–8 egység a 10 ellen)?
-+ felad egy frontot, és a maradékra koncentrál, véletlenszerűen választva, melyiket adja fel
-- egyenletesen osztja el az erőforrásait
-- mindent egy frontra tesz
-- feladja a játékot
-= Roberson (2006); 6 vagy kevesebb egységgel a gyengébb fél 10 ellen mindig veszít.
+I+: Elinor Ostrom terepkutatásai szerint a közösségek sok esetben külső szabályozás nélkül is fenntarthatóan kezelik a közös erőforrásokat, ha bizonyos intézményi feltételek teljesülnek.
+= Ostrom (1990) tervezési elveket fogalmazott meg erre.
 
-@ sec-sorrendi
-E: Miért nem hihető az inkumbens árháborúval való fenyegetése a belépési játékban?
-+ mert ha a belépő már a piacon van, az inkumbensnek az alkalmazkodás a jobb; visszagöngyölítéssel a belépő ezt előre látja, és belép
-- mert az árháború tilos
-- mert a belépő erősebb
-- mert az inkumbens nem tud árat csökkenteni
-= A sorrendi játékot játékfával és visszagöngyölítéssel oldjuk meg.
+@ sec-rejtett
+P: Párosítsd az aszimmetrikus információ típusát a példájával!
+~ rejtett cselekvés (moral hazard) :: a megbízó nem látja a megbízott erőfeszítését, csak a véletlentől is függő eredményt
+~ rejtett információ (adverse selection) :: a használtautó-vásárló nem tudja megkülönböztetni a jó és a rossz autókat
+~ informatív jel :: a víztározó vízórái a kvóta betartásáról
+= Holmström (1979), Akerlof (1970).
 
-T: Mitől lesz hiteles egy elköteleződés (Schelling, 1960)?
-+ a másik fél látja
-+ költséges
-+ nehezen visszafordítható
-- olcsón visszavonható bejelentés
-= Például előzetes kapacitásberuházás, amely mellett az árháború valóban jobb lenne az inkumbensnek.
+@ sec-aukcio
+E: Miért domináns stratégia a saját érték szerinti ajánlat a második áras zárt (Vickrey-) aukcióban?
++ mert alacsonyabb ajánlattal olyan áron veszíthetünk, amelyen még megérte volna nyerni, magasabbal pedig olyan áron nyerhetünk, amely már nem éri meg
+- mert a nyertes a saját ajánlatát fizeti
+- mert az ajánlatok nyilvánosak
+- mert mindenki ugyanannyit fizet
+= Vickrey (1961); a mechanizmus ösztönzés-kompatibilis.
 
-@ sec-jatek-hatarok
-T: Mely feltevéseket kell megvizsgálni egy játékelméleti modell alkalmazásakor?
-+ ismertek-e a szereplők és a stratégiák
-+ ismertek-e a kifizetések
-+ racionalitás és a racionalitás közös tudása
-+ egyszeri vagy ismételt játék
-- a játék neve
-= A modell értéke ritkán a pontos előrejelzés; inkább a másik fél nézőpontjának végiggondolására kényszerít.
+S: Három település 70, 55 és 40 millió Ft-ra értékel egy vízjogi engedélyt, és őszintén ajánlanak egy második áras aukcióban. Mennyit fizet a nyertes?
+> 55 ± 0 millió Ft
+= A legmagasabb ajánlattevő (70) nyer, és a második legmagasabb ajánlatot fizeti.
+
+E: Mit mond ki Myerson és Satterthwaite tétele?
++ kétoldalú kereskedelemben nincs olyan mechanizmus, amely egyszerre hatékony, ösztönzés-kompatibilis, önkéntes részvételű és költségfedező
+- minden aukció hatékony
+- a második áras aukció mindig költségfedező
+- az ösztönzés-kompatibilitás mindig elérhető
+= A mechanizmustervezés ezért kompromisszumok között választ.
+
+@ sec-intezmenyi
+E: A közös szivattyú 60 millió Ft-ba kerül, a települések értéke 30, 25 és 10 millió Ft. Mi történik egyenlő (20–20–20) költségmegosztásnál?
++ a beruházás hatékony (65 > 60), de a 3. település kilép, mert a rá eső 20 millió több az értékénél, és a maradék kettő nem tudja egyedül finanszírozni
+- mindhárom település részt vesz
+- a beruházás nem hatékony
+- a 3. település a teljes költséget fizeti
+= A részvételi és a finanszírozási feltételt külön kell vizsgálni.
+
+E: Mi a bejelentett érték arányában történő költségmegosztás lehetséges kijátszása?
++ mindenkinek érdeke alulbecsülni a saját értékét, hogy kevesebbet fizessen
+- mindenki túlbecsüli az értékét
+- a költség nő
+- a projekt hatékonysága nő
+= Ezért nincs egyszerű, minden feltételt teljesítő megoldás.
+
+@ sec-egyuttmukodes
+E: Miért omlott össze az új-fundlandi tőkehalállomány, amelyet öt évszázadon át halásztak?
++ mert a közös készletből mindenki a saját hasznára vett, a kár viszont közös volt, és a kivételt nem igazították a készlethez
+- mert a víz hőmérséklete hirtelen megváltozott
+- mert a halászok nem rendelkeztek megfelelő eszközökkel
+- mert a tőkehal iránti kereslet megszűnt
+= 1992-ben halászati tilalmat rendeltek el, mintegy 30 000 ember veszítette el a munkáját; a tartós együttműködéshez mérés, szabály és következmény kell.

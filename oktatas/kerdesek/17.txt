@@ -1,117 +1,143 @@
-# 17. Mély bizonytalanság, ritka esemény és robusztus döntés
+# 17. Adatok, előrejelzés, okság és modellvalidálás
 
-@ sec-kockazat-vs-melybiz
-E: Mi a különbség a kockázat és a mély bizonytalanság között?
-+ kockázatnál a kimenetelek és valószínűségeik ismertek vagy jól becsülhetők; mély bizonytalanságnál a valószínűségek, sőt a hihető jövőképek köre is vitatott
-- kockázatnál nagy a tét, mély bizonytalanságnál kicsi
-- a kettő ugyanaz, csak más szakterület nevezi másként
-- mély bizonytalanságnál nincs döntési helyzet
-= A döntéstámogatásban a különbség fokozatos.
+@ sec-adatminoseg
+T: Milyen kérdéseket kell feltenni egy adatkészletről, mielőtt modellt illesztünk rá?
++ Mit mér pontosan az adat?
++ Reprezentatív-e a döntési helyzetre?
++ Mekkora a mérési hiba, és van-e szisztematikus torzítás?
+- Hány oszlopa van a táblázatnak?
+= Egy adatmodell nem lehet jobb az adatainál.
 
-E: Mi a döntéstámogatás célja mély bizonytalanságnál?
-+ olyan döntést keresni, amely sok hihető jövőben elfogadhatóan teljesít (robusztus), és módosítható, ha a helyzet változik (adaptív)
-- a várható érték maximalizálása egy becsült eloszlás alapján
-- a legvalószínűbb forgatókönyv optimuma
-- a döntés elhalasztása, amíg a bizonytalanság megszűnik
-= A cél megváltozik: nem a várható értéket maximalizáljuk.
+E: Miért lehet félrevezető a „kereslet” adata egy túlterhelt ügyfélszolgálaton?
++ mert a beérkezett és a kiszolgált megkeresések száma eltér, ha a túlterhelt napokon sokan feladják
+- mert a kereslet mindig pontosan mérhető
+- mert a kereslet nem függ a naptól
+- mert a keresletet csak becsülni lehet
+= Tisztázni kell, mit mér pontosan az adat.
 
-@ sec-forgatokonyv
-E: Mi a forgatókönyv?
-+ hihető, belsőleg következetes jövőkép, egy „mi lenne, ha” kérdés kidolgozása, nem előrejelzés
-- a legvalószínűbb jövő előrejelzése
-- a döntéshozó kívánt jövőképe
-- egy véletlenszerű szimulációs minta
-= A stresszteszt a javaslatot kedvezőtlen, de hihető forgatókönyvekkel terheli meg.
+@ sec-regresszio
+E: Mikor jó egy kategóriamodell kategóriarendszere?
++ ha a csoportokon belüli szóródás kicsi a csoportok közöttihez képest
+- ha minél több kategória van
+- ha minden kategóriában azonos számú megfigyelés van
+- ha a kategóriák ábécérendben vannak
+= Minden csoportra a csoport átlagát jósoljuk (például a hét napjai szerint).
 
-E: Mit tárhat fel a stresszteszt a jelöltek sérülékenységén túl?
-+ a modell rejtett, eddig nem vitatott feltevéseit (például hogy a hatótáv nem függ a töltőhálózattól)
-- a súlyok helyes értékét
-- a jelöltek pontos valószínűségét
-- semmit, csak a jelöltekről szól
-= Az eredmény nem csak a jelöltekről, hanem a modellről is szól.
+E: Mi a túlillesztés?
++ a modell a tanulóadat zaját is megtanulja, és új adatokon rosszabbul teljesít
+- a modell túl egyszerű, és semmit sem tanul meg
+- a modellt túl sok tesztadaton értékeljük
+- a modell együtthatói túl kicsik
+= Ezért kell a modelleket a tanulóadattól független adatokon ellenőrizni.
 
-I+: A CASE02 stressztesztjében D a bázisban és három forgatókönyvben az első, A az energiaár-ugrás és az infrastruktúra-kiesés forgatókönyvében.
-= Öt forgatókönyvből D háromban nyer.
+@ sec-idorendi-felosztas
+E: Miért nem szabad idősornál véletlenszerűen felosztani az adatokat tanuló- és tesztadatra?
++ mert a modell így a jövőbeli adatokból is tanulna, ami a valóságos előrejelzésnél nem lehetséges, és a teszthiba túl optimista lenne
+- mert az idősorok túl rövidek
+- mert a véletlen felosztás lassú
+- mert az idősorban nincs zaj
+= A CASE04-ben az első 18 hónap a tanulóadat, az utolsó hat hónap a tesztadat.
 
-@ sec-maximin
-E: Mit választ a maximin szabály (Wald, 1950)?
-+ azt a jelöltet, amelynek a legrosszabb forgatókönyvbeli értéke a legjobb
-- azt, amelynek a legjobb forgatókönyvbeli értéke a legjobb
-- azt, amelynek az átlagos értéke a legjobb
-- azt, amelyik a legtöbb forgatókönyvben nyer
-= A CASE02-ben a legrosszabb értékek: A 65,6, B 62,3, C 52,0, D 63,1; a maximin-választás A.
+E: Mit jósol a szezonális naiv modell a CASE04 napi igényére?
++ a múlt heti, azonos napi értéket ismétli
+- a tanulóadat teljes átlagát
+- a tegnapi értéket
+- a lineáris trend értékét
+= Egyszerű alapmodell, amelyhez minden összetettebb modellt mérni kell.
 
-S: Egy forgatókönyvben az értékek: A 60, B 66, C 55, D 64. Mekkora C megbánása?
-> 11 ± 0
-= A megbánás r = max V − V(C) = 66 − 55 = 11; A-é 6, B-é 0, D-é 2.
+@ sec-hibamertek
+S: Három teszthiba 10, −20 és 30. Mekkora a MAE?
+> 20 ± 0
+= MAE = (10 + 20 + 30)/3 = 20.
 
-E: Mit választ a minimax megbánás szabálya (Savage, 1951)?
-+ azt a jelöltet, amelynek a legnagyobb (forgatókönyvenkénti) megbánása a legkisebb
-- azt, amelynek a megbánása átlagosan a legnagyobb
-- azt, amelyiknél soha nincs megbánás
-- a legrosszabb esetben legjobb értékű jelöltet
-= A CASE02-ben a legnagyobb megbánások: A 4,3, B 5,5, C 17,5, D 6,4; a választás A.
+S: Ugyanerre a három hibára mekkora az RMSE? (egy tizedesre)
+> 21,6 ± 0,1
+= RMSE = √((100 + 400 + 900)/3) = √466,7 ≈ 21,6; a nagy hibákat erősebben bünteti.
 
-E: Miért választhatja a maximin és a minimax megbánás A-t, holott D a bázisban és három forgatókönyvben a legjobb?
-+ mert D egy kedvezőtlen forgatókönyvben (infrastruktúra-kiesés) sokkal rosszabbul teljesít; a robusztus szabályok a legrosszabb esetet vagy a legnagyobb megbánást nézik
-- mert A minden forgatókönyvben a legjobb
-- mert a robusztus szabályok mindig a legolcsóbb jelöltet választják
-- mert D adatai hiányosak
-= Ez fontos eredmény, amely a döntési javaslatban is megjelenik.
+E: Mi a CASE04 teszthibáinak fő tanulsága?
++ a regresszió (MAE 23,5) csak valamivel jobb a szezonális naiv modellnél (27,3), az átlagmodell (124,0) nagyon gyenge
+- a regresszió sokszor jobb minden alapmodellnél
+- az átlagmodell a legjobb
+- a modellek egyformán teljesítenek
+= Minden összetettebb modellt alapmodellekhez kell mérni.
 
-E: Miért kell a jelentésben megnevezni a robusztusság definícióját?
-+ mert a robusztusság mindig egy választott szabályhoz kötött (maximin, minimax megbánás, küszöbteljesítés a forgatókönyvek adott hányadában), és más szabály más eredményt adhat
-- mert a robusztusság egyértelmű fogalom
-- mert jogszabály írja elő
-- mert csak egy definíció létezik
-= Marchau és mtsai (2019).
+E: Miért mutat kisebb hibát (MAE 22,0) a „regresszió adatszivárgással” sor?
++ mert a regressziót a teljes adaton, a tesztadatot is felhasználva illesztették, így a hiba túl optimista
+- mert jobb modell
+- mert több változót használ
+- mert a tesztadat rövidebb
+= Az adatszivárgás a valóságban nem elérhető információt csempész a modellbe.
 
-@ sec-fekete-hattyu
-E: Mit nevez Taleb fekete hattyúnak?
-+ ritka, nagy hatású eseményt, amely a korábbi tapasztalatok alapján váratlan, utólag mégis magyarázhatónak tűnik
-- minden negatív kimenetelt
-- egy gyakori, de kis hatású eseményt
-- egy jól becsülhető valószínűségű kockázatot
-= Az elnevezés arra utal, hogy Európában sokáig minden ismert hattyú fehér volt.
+S: A regresszió teszt-RMSE-je 28,2. Normális hibákat feltételezve mekkora körülbelül a 95%-os bizonytalansági tartomány félszélessége? (egészre)
+> 56 ± 1
+= Az RMSE kétszerese: 2 · 28,2 ≈ 56; egy 450-es előrejelzés mellé ±56-os tartomány tartozik.
 
-E: Mi a helyes eljárás egy ismeretlen valószínűségű szélsőséges eseménnyel?
-+ valószínűség nélkül, stressztesztként kezelni, és megvizsgálni a sérülékenységünket: mit tennénk, ha bekövetkezne
-- önkényesen „egy a tízezerhez” valószínűséget adni neki, hogy beférjen a várható értékes számításba
-- figyelmen kívül hagyni, mert ritka
-- a legrosszabb esetet biztosra venni
-= Az alap nélküli pontos szám önkényes feltevést rejt el, és hamis biztonságot ad.
+E: Egy elemző a normalizálás átlagát és szórását a teljes adatból számolja, majd időrendben bontja tanuló- és tesztadatra. Mi a probléma?
++ adatszivárgás: a tesztadat információja a normalizálás paraméterein keresztül bekerül a modellbe
+- semmi, a normalizálás nem befolyásolja a modellt
+- a modell túl egyszerű lesz
+- a tesztadat elveszik
+= A paramétereket csak a tanulóadatból szabad számolni, és a tesztadatra ugyanazokkal kell transzformálni.
 
-@ sec-svajci-sajt
-E: Mit ír le James Reason svájcisajt-modellje?
-+ a balesetet védelmi rétegek sorozataként: baj akkor történik, ha a rétegek „lyukai” egy vonalba esnek
-- a sajtgyártás minőségbiztosítását
-- egy véletlen bolyongást
-- a döntéshozók kognitív torzításait
-= Reason (1990).
+@ sec-oksag
+E: Miért pozitív a CASE04-ben a létszám és a várakozás nyers együttjárása, ha a létszám valódi hatása negatív?
++ mert a kereslet közös ok: a forgalmas napokon több az ügyintéző és hosszabb a sor is
+- mert a több ügyintéző lassabban dolgozik
+- mert az adatok hibásak
+- mert a várakozást rosszul mérték
+= A keresletre kiigazított hatás negatív: több ügyintéző rövidebb várakozást jelent.
 
-S: Négy független védelmi réteg egyenként 10% eséllyel hibázik. Mekkora az esélye, hogy mind a négy egyszerre hibázik?
-> 0,0001 ± 0,00001
-= 0,1⁴ = 0,0001. Ha egy közös ok több réteget egyszerre gyengít, a független számítás nagyságrendekkel alábecsüli a kockázatot.
+E: Mi a különbség P(Y | X = x) és P(Y | do(X = x)) között Pearl keretrendszerében?
++ az első azt írja le, mit figyelünk meg, ha X = x volt; a második azt, mi történne, ha X-et beavatkozással x-re állítanánk
+- a kettő mindig egyenlő
+- az első a beavatkozás, a második a megfigyelés
+- a második csak kísérletben értelmezhető, az első sosem
+= Közös ok esetén a kettő eltér (Pearl, 2009).
 
-E: Mi a CASE02 tartaléktervének gyenge pontja, és mi a robusztusabb megoldás?
-+ az elektromos jármű töltése és a tartalék jármű töltése egyaránt az áramellátástól függ; robusztusabb egy más gyenge pontú tartalék, például egy hibrid bérelt jármű
-- a tartalék túl drága; olcsóbbat kell választani
-- nincs gyenge pontja
-- a tartalék túl lassú; gyorsabbat kell választani
-= A tartaléknak más gyenge pontja kell legyen, mint az elsődleges megoldásnak.
+I-: Ha egy modell kiváló tesztpontossággal jelzi előre a várakozást a létszámból, akkor beavatkozásnál is helyesen jelzi előre a létszámnövelés hatását.
+= A jó előrejelző nem feltétlenül jó beavatkozási modell: itt a létszám a keresletet jelzi. Az oksági következtetéshez az oksági szerkezetről kell állítást tenni és alátámasztani.
 
-@ sec-adaptiv
-T: Mit tartalmaz egy adaptív döntési terv?
-+ kezdő döntést
-+ figyelendő jelzőszámokat
-+ felülvizsgálati küszöböket
-+ előre kidolgozott alternatív utat
-- végleges, módosíthatatlan választást
-= Haasnoot és mtsai (2013); a terv kihasználja a legvalószínűbb jövő előnyeit, és véd a kedvezőtlen jövőkkel szemben.
+E: Mire figyelmeztet a fekete doboz modell?
++ két, a múltbeli adatokon azonos pontosságú modell egy beavatkozás után ellentétes előrejelzést adhat, mert más a belső feltevésük
+- a fekete doboz modellek mindig pontatlanok
+- a belső működés ismerete felesleges
+- a fekete doboz modellek nem használhatók előrejelzésre
+= Nagy tétnél az értelmezhető modell előnyös.
 
-E: Mi a felülvizsgálati küszöb szerepe?
-+ előre rögzíti, milyen megfigyelhető változás esetén kell a kezdő döntést felülvizsgálni és az alternatív utat elindítani
-- meghatározza a döntés költségkeretét
-- a súlyok alsó határa
-- a jelzőszámok átlaga
-= Így a döntés alkalmazkodik, és nem kell utólagos indoklást gyártani; a víztartály-példában a második bővítés indul, ha a szint két egymást követő nyáron 20% alá esik.
+@ sec-monitorozas
+P: Párosítsd a jelenséget a leírásával!
+~ visszacsatolás :: a modell alapján hozott döntés megváltoztatja a jövőbeli adatokat
+~ adateltolódás :: a kereslet szerkezete változik, és a modell egyre többet téved
+~ monitorozás :: a modell hibájának rendszeres követése a használat során
+~ adatszivárgás :: a tesztidőszak információja bekerül a tanulásba
+= A használatban lévő modellt a visszacsatolás és az adateltolódás miatt monitorozni kell.
+
+@ sec-adatok-oksag
+E: Miért tévedett nagyot a Google influenzatrend-szolgáltatása 2013-ban?
++ mert a kiválasztott keresőkifejezések egy része a téllel járt együtt, nem az influenzával, és a modell nem tudta, mi mozgatja a mutatót
+- mert túl kevés adatból dolgozott
+- mert a járványügyi hatóság adatai hibásak voltak
+- mert a keresőmotor leállt
+= A múltbeli pontosság nem garancia: tudni kell, mit mér az adat, és mi tartja össze az összefüggést.
+
+@ sec-oksag-letra
+P: Párosítsd az okság létrájának szintjeit a hozzájuk tartozó kérdéssel!
+~ együttjárás :: mit látok, mi jár együtt mivel?
+~ beavatkozás :: mi történik, ha megteszem?
+~ kontrafaktuális :: mi lett volna, ha másként döntök?
+= A vezetői döntések szinte mindig a második és a harmadik szintről szólnak, a rendelkezésre álló adatok többnyire az elsőről.
+
+E: Abraham Wald szerint hová kellett páncélt tenni a második világháborús bombázókra?
++ oda, ahol a hazatérő gépeken nincs lövésnyom, például a motorokra, mert az ott eltalált gépek nem tértek vissza
+- oda, ahol a hazatérő gépeken a legtöbb lövésnyom volt
+- egyenletesen az egész gépre
+- sehová, mert a páncél túl nehéz
+= Az adatok csak a hazaért gépekről szóltak; a túlélési torzítás miatt nem arról szóltak, amiről a kérdés.
+
+@ sec-modszerterkep
+E: Melyik kérdéstípushoz tartozik a véletlen besorolásos kísérlet és az A/B-teszt?
++ mi lesz, ha beavatkozom?
+- mi várható, ha minden így megy tovább?
+- kik hasonlítanak egymásra?
+- mi tér el a szokásostól?
+= Az elemzőtől azt érdemes kérdezni: mi a közös ok, és hogyan zártuk ki?

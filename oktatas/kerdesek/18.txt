@@ -1,113 +1,149 @@
-# 18. Adatok, előrejelzés, okság és modellvalidálás
+# 18. Rendszerdinamika: készletek, visszacsatolás, stabilitás és káosz
 
-@ sec-adatminoseg
-T: Milyen kérdéseket kell feltenni egy adatkészletről, mielőtt modellt illesztünk rá?
-+ Mit mér pontosan az adat?
-+ Reprezentatív-e a döntési helyzetre?
-+ Mekkora a mérési hiba, és van-e szisztematikus torzítás?
-- Hány oszlopa van a táblázatnak?
-= Egy adatmodell nem lehet jobb az adatainál.
+@ sec-keszlet-aram
+E: Hogyan különíthető el a készlet és az áram a mértékegység alapján?
++ a készlet egy pillanatban mérhető mennyiség (például ügy), az áram időegységre vett ütem (például ügy/hét)
+- a készlet mindig pénzben, az áram darabban mérendő
+- a kettő mértékegysége azonos
+- az áram mindig negatív, a készlet pozitív
+= Forrester (1961), Sterman (2000).
 
-E: Miért lehet félrevezető a „kereslet” adata egy túlterhelt ügyfélszolgálaton?
-+ mert a beérkezett és a kiszolgált megkeresések száma eltér, ha a túlterhelt napokon sokan feladják
-- mert a kereslet mindig pontosan mérhető
-- mert a kereslet nem függ a naptól
-- mert a keresletet csak becsülni lehet
-= Tisztázni kell, mit mér pontosan az adat.
+S: A hátralék 300 ügy, hetente 500 ügy érkezik, a kapacitás heti 480 ügy. Mekkora a hátralék két hét múlva?
+> 340 ± 0 ügy
+= B(t+1) = B(t) + beérkezés − teljesítés: 300 + 20 + 20 = 340.
 
-@ sec-regresszio
-E: Mikor jó egy kategóriamodell kategóriarendszere Page szerint?
-+ ha a csoportokon belüli szóródás kicsi a csoportok közöttihez képest
-- ha minél több kategória van
-- ha minden kategóriában azonos számú megfigyelés van
-- ha a kategóriák ábécérendben vannak
-= Minden csoportra a csoport átlagát jósoljuk (például a hét napjai szerint).
+E: Miért csak ideiglenesen csökkenti a hátralékot az egyszeri pluszhét a CASE04-ben?
++ mert utána a beérkezés (500) továbbra is meghaladja a teljesítést (480), így a hátralék ismét heti 20 üggyel nő
+- mert a pluszhéten több ügy érkezik
+- mert a munkatársak a pluszhét után lassabban dolgoznak
+- mert a pluszhét hatása késleltetett
+= A huszadik hétre 550-re emelkedik, többre, mint a beavatkozás előtt; tartós hatás csak a be- és kiáramlás viszonyának megváltoztatásától várható.
 
-E: Mi a túlillesztés?
-+ a modell a tanulóadat zaját is megtanulja, és új adatokon rosszabbul teljesít
-- a modell túl egyszerű, és semmit sem tanul meg
-- a modellt túl sok tesztadaton értékeljük
-- a modell együtthatói túl kicsik
-= Ezért kell a modelleket a tanulóadattól független adatokon ellenőrizni.
+@ sec-lenges
+E: Mi okozza a sertésciklus többéves hullámzását a pókhálótétel szerint?
++ a gazdák a mai árra reagálnak, de a döntésük hatása (a vágósertés) csak hónapok múlva érkezik meg a piacra
+- a kereslet szeszélyes ingadozása
+- a gazdák rossz döntései
+- az állami beavatkozás
+= Ezekiel (1938); senki sem döntött rosszul, a késleltetés okozza a lengést.
 
-@ sec-idorendi-felosztas
-E: Miért nem szabad idősornál véletlenszerűen felosztani az adatokat tanuló- és tesztadatra?
-+ mert a modell így a jövőbeli adatokból is tanulna, ami a valóságos előrejelzésnél nem lehetséges, és a teszthiba túl optimista lenne
-- mert az idősorok túl rövidek
-- mert a véletlen felosztás lassú
-- mert az idősorban nincs zaj
-= A CASE04-ben az első 18 hónap a tanulóadat, az utolsó hat hónap a tesztadat.
+E: A sörjátékban a vevői kereslet egyszer, kicsit megnő, utána állandó. Mi történik a lánc végén, a sörfőzdénél?
++ a rendelések és a készletek ott a legnagyobb hullámokban ingadoznak
+- a rendelések azonnal az új szinthez igazodnak
+- a sörfőzde semmit sem érzékel a változásból
+- a hullámok a lánc végére elhalnak
+= Sterman (1989); a játékosok utólag a keresletre gyanakodnak, pedig az állandó volt.
 
-E: Mit jósol a szezonális naiv modell a CASE04 napi igényére?
-+ a múlt heti, azonos napi értéket ismétli
-- a tanulóadat teljes átlagát
-- a tegnapi értéket
-- a lineáris trend értékét
-= Egyszerű alapmodell, amelyhez minden összetettebb modellt mérni kell.
+T: Mit tehetsz egy késleltetett visszacsatolású ellátási láncban a lengés csillapítására?
++ a teljes láncot nézed, nem csak a saját raktáradat
++ számba veszed a már megrendelt, de még meg nem érkezett mennyiséget
++ türelmesebben, kisebb lépésekben reagálsz
+- minden héten a teljes hiányt azonnal újra megrendeled
+= A gyors, erős beavatkozás késleltetett rendszerben felerősíti a lengést.
 
-@ sec-hibamertek
-S: Három teszthiba 10, −20 és 30. Mekkora a MAE?
-> 20 ± 0
-= MAE = (10 + 20 + 30)/3 = 20.
+@ sec-ragadozo-zsakmany
+E: Mivel magyarázta Volterra modellje, hogy a háborús években megnőtt a ragadozó halak aránya az adriai fogásban?
++ a halászat szünetelése a modell egyensúlyában a ragadozók átlagos arányát növeli, a zsákmányét csökkenti
+- a háború miatt több zsákmányhal pusztult el
+- a ragadozók a háború alatt gyorsabban szaporodtak
+- a halpiaci adatok hibásak voltak
+= Volterra (1926), D'Ancona megfigyelése; a ragadozó átlaga (a − h)/b, a zsákmányé (d + h)/c, ahol h a halászati nyomás.
 
-S: Ugyanerre a három hibára mekkora az RMSE? (egy tizedesre)
-> 21,6 ± 0,1
-= RMSE = √((100 + 400 + 900)/3) = √466,7 ≈ 21,6; a nagy hibákat erősebben bünteti.
+I+: A ragadozó–zsákmány modell külső ok nélkül is ciklust ad, amelyben a ragadozó lemaradással követi a zsákmányt.
+= Két egymást tápláló és fogyasztó készlet önmagában is ciklusokat hoz létre; ilyen a hiúzprémek közel tízéves ciklusa is.
 
-E: Mi a CASE04 teszthibáinak fő tanulsága?
-+ a regresszió (MAE 23,5) csak valamivel jobb a szezonális naiv modellnél (27,3), az átlagmodell (124,0) nagyon gyenge
-- a regresszió sokszor jobb minden alapmodellnél
-- az átlagmodell a legjobb
-- a modellek egyformán teljesítenek
-= Minden összetettebb modellt alapmodellekhez kell mérni.
+@ sec-torlodas
+S: Egy kiszolgáló rendszerben W = 1/(μ − λ). Hányszorosára nő az átlagos rendszerben töltött idő, ha a kihasználtság 80%-ról 90%-ra nő?
+> 2 ± 0
+= W arányos 1/(1 − ρ)-val: 1/0,1 : 1/0,2 = 2; 95%-nál már négyszeres.
 
-E: Miért mutat kisebb hibát (MAE 22,0) a „regresszió adatszivárgással” sor?
-+ mert a regressziót a teljes adaton, a tesztadatot is felhasználva illesztették, így a hiba túl optimista
-- mert jobb modell
-- mert több változót használ
-- mert a tesztadat rövidebb
-= Az adatszivárgás a valóságban nem elérhető információt csempész a modellbe.
+@ sec-novekedes-tipusai
+S: 10%-os időszakonkénti kamatos növekedésnél hány időszak alatt duplázódik meg a készlet? (egy tizedesre)
+> 7,3 ± 0,1 időszak
+= ln 2 / ln 1,1 ≈ 7,3; harminc időszak alatt tizenhétszeresére nő.
 
-S: A regresszió teszt-RMSE-je 28,2. Normális hibákat feltételezve mekkora körülbelül a 95%-os bizonytalansági tartomány félszélessége? (egészre)
-> 56 ± 1
-= Az RMSE kétszerese: 2 · 28,2 ≈ 56; egy 450-es előrejelzés mellé ±56-os tartomány tartozik.
+I+: Az exponenciális növekedés a pozitív visszacsatolás jele, de a valóságban előbb-utóbb egy erőforrás korlátozza.
+= Kezdetben lassúnak tűnik, aztán egyre gyorsul; a korlát telítődést okoz.
 
-E: Egy elemző a normalizálás átlagát és szórását a teljes adatból számolja, majd időrendben bontja tanuló- és tesztadatra. Mi a probléma?
-+ adatszivárgás: a tesztadat információja a normalizálás paraméterein keresztül bekerül a modellbe
-- semmi, a normalizálás nem befolyásolja a modellt
-- a modell túl egyszerű lesz
-- a tesztadat elveszik
-= A paramétereket csak a tanulóadatból szabad számolni, és a tesztadatra ugyanazokkal kell transzformálni.
+@ sec-kesleltetes
+E: Hogyan okozhat a késleltetés ingadozást egy negatív visszacsatolású rendszerben?
++ ha a döntés a jelenlegi állapot alapján születik, de csak később hat, a döntéshozó könnyen túlreagál, és a rendszer a célszint körül leng
+- a késleltetés mindig stabilizál
+- a késleltetés csak pozitív visszacsatolásnál számít
+- a késleltetés megszünteti a visszacsatolást
+= Forrester ipari dinamikai modelljei az ellátási láncokban mutatták meg ezt.
 
-@ sec-oksag
-E: Miért pozitív a CASE04-ben a létszám és a várakozás nyers együttjárása, ha a létszám valódi hatása negatív?
-+ mert a kereslet közös ok: a forgalmas napokon több az ügyintéző és hosszabb a sor is
-- mert a több ügyintéző lassabban dolgozik
-- mert az adatok hibásak
-- mert a várakozást rosszul mérték
-= A keresletre kiigazított hatás negatív: több ügyintéző rövidebb várakozást jelent.
+E: Mi történik a várakozással egy egyszerű sorbanállási rendszerben, ha a kihasználtság 80%-ról 90%-ra nő?
++ megduplázódik, mert W = 1/(μ − λ) a kihasználtsággal egyre meredekebben nő
+- 10%-kal nő
+- nem változik
+- felére csökken
+= 95%-nál megnégyszereződik; kis többletkapacitás egy közel teljesen kihasznált rendszerben aránytalanul sokat javít.
 
-E: Mi a különbség P(Y | X = x) és P(Y | do(X = x)) között Pearl keretrendszerében?
-+ az első azt írja le, mit figyelünk meg, ha X = x volt; a második azt, mi történne, ha X-et beavatkozással x-re állítanánk
-- a kettő mindig egyenlő
-- az első a beavatkozás, a második a megfigyelés
-- a második csak kísérletben értelmezhető, az első sosem
-= Közös ok esetén a kettő eltér (Pearl, 2009).
+@ sec-allapotter
+E: Mit ír le az állapottér-modell?
++ az állapotvektor időbeli változását a bemenetek függvényében, differencia- vagy differenciálegyenlettel
+- csak a rendszer egyensúlyát
+- a rendszer kimenetét az állapot nélkül
+- a bemenetek valószínűségeloszlását
+= x(t+1) = f(x(t), u(t)) diszkrét, ẋ = F(x, u) folytonos időben; a kimenet y = g(x).
 
-I-: Ha egy modell kiváló tesztpontossággal jelzi előre a várakozást a létszámból, akkor beavatkozásnál is helyesen jelzi előre a létszámnövelés hatását.
-= A jó előrejelző nem feltétlenül jó beavatkozási modell: itt a létszám a keresletet jelzi. Az oksági következtetéshez az oksági szerkezetről kell állítást tenni és alátámasztani.
+@ sec-egyensuly
+E: Mikor aszimptotikusan stabil egy diszkrét idejű lineáris rendszer egyensúlya?
++ ha a mátrix minden sajátértékének abszolút értéke 1-nél kisebb
+- ha a sajátértékek valós része pozitív
+- ha a mátrix determinánsa 1
+- ha van egyensúly
+= Folytonos időben a feltétel: minden sajátérték valós része negatív. A komplex sajátértékek lengést jeleznek.
 
-E: Mire figyelmeztet a fekete doboz modell?
-+ két, a múltbeli adatokon azonos pontosságú modell egy beavatkozás után ellentétes előrejelzést adhat, mert más a belső feltevésük
-- a fekete doboz modellek mindig pontatlanok
-- a belső működés ismerete felesleges
-- a fekete doboz modellek nem használhatók előrejelzésre
-= Nagy tétnél az értelmezhető modell előnyös.
+S: A hátralékmodell sajátértékei λ = 0,75 ± 0,43i. Mekkora az abszolút értékük? (két tizedesre)
+> 0,87 ± 0,01
+= √(0,75² + 0,43²) ≈ 0,86–0,87 < 1: csillapodó lengéssel áll vissza a célszintre. τ = 0,8 hétnél |λ| = 1,06: erősödő lengés.
 
-@ sec-monitorozas
-P: Párosítsd a jelenséget a leírásával!
-~ visszacsatolás :: a modell alapján hozott döntés megváltoztatja a jövőbeli adatokat
-~ adateltolódás :: a kereslet szerkezete változik, és a modell egyre többet téved
-~ monitorozás :: a modell hibájának rendszeres követése a használat során
-~ adatszivárgás :: a tesztidőszak információja bekerül a tanulásba
-= A használatban lévő modellt a visszacsatolás és az adateltolódás miatt monitorozni kell.
+E: Miért stabilizálná a folytonosan igazító vezető a hátralékot bármilyen τ mellett, a heti ritmusú viszont nem?
++ mert a folytonos rendszer mátrixának nyoma negatív, determinánsa pozitív, így a sajátértékek valós része mindig negatív; az instabilitást a szabály és a heti döntési ritmus találkozása okozza
+- mert a folytonos vezető gyorsabban dolgozik
+- mert a heti vezető rossz szabályt használ
+- mert a folytonos rendszerben nincs hátralék
+= A döntési ritmus maga is a rendszer része.
+
+@ sec-ljapunov
+E: Mi a Ljapunov-függvény gondolata?
++ egy energiaszerű függvény, amely az egyensúlyban a legkisebb, és a rendszer mozgása során mindig csökken; létezése konvergenciát bizonyít a pálya kiszámítása nélkül
+- a rendszer sajátértékeinek összege
+- a pálya pontos képlete
+- a kezdőfeltételek valószínűsége
+= Ha minden lépés legalább egy rögzített minimummal csökkent egy korlátos mennyiséget, a folyamat véges sok lépés után megáll.
+
+I-: Ha egy modellben megtaláltuk az egyensúlyi állapotot, a rendszer biztosan oda is jut.
+= A konvergenciához stabilitás kell, amely a szabálytól, a késleltetéstől, a döntési ritmustól és a paraméterektől függ.
+
+@ sec-logisztikus
+E: Mi a Solow-modell első döntéshozói tanulsága?
++ a megtakarítási ráta emelése csak a kibocsátás szintjét emeli, a tartós növekedési ütemet nem
+- a megtakarítás növelése mindig növeli a fogyasztást
+- a tőke határhozadéka növekvő
+- a tartós növekedés forrása a tőkefelhalmozás
+= Kétszeres megtakarításnál a kibocsátás csak √2 ≈ 1,41-szeresére nő, a fogyasztás pedig csökken; a tartós növekedés forrása az innováció.
+
+@ sec-bifurkacio
+E: Milyen R értékekre stabil a logisztikus leképezés x* = 1 − 1/R egyensúlya?
++ 1 < R < 3
+- R > 3
+- 0 < R < 1
+- minden R-re
+= f′(x*) = 2 − R, és a stabilitás feltétele |f′(x*)| < 1. R = 3-nál kétlépéses ciklus jelenik meg (periódus-kettőződés).
+
+E: Mit jelent a pozitív Ljapunov-exponens?
++ a közeli pályák átlagosan exponenciálisan széttartanak: a viselkedés kaotikus, érzékenyen függ a kezdőfeltételektől
+- a rendszer egyensúlyhoz tart
+- a rendszer periodikus
+- a rendszer véletlen zajt tartalmaz
+= R = 3,9-nél λ ≈ 0,50, a kezdeti hiba lépésenként átlagosan kb. 1,6-szorosára nő.
+
+I+: Egy egyszerű, véletlent nem tartalmazó determinisztikus szabály is lehet a gyakorlatban előrejelezhetetlen.
+= Robert May (1976) a logisztikus leképezésen, Lorenz (1963) a légköri modellen mutatta meg ezt.
+
+@ sec-idobeli-kovetkezmenyek
+I+: Forrester a GE háztartásigép-gyáraiban azt mutatta meg, hogy a termelés és a létszám hullámzását a cég saját döntési szabályai okozták, nem a kereslet ingadozása.
+= Egy rendszer viselkedését gyakran a saját szerkezete – készletek, áramok, visszacsatolások és késleltetések – okozza.

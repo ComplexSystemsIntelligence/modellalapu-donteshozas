@@ -20,6 +20,7 @@ for f in FEJ:
         kid, cim, demo, test = m.groups()
         szak = [x for x in szakaszok if x[0] < m.start()]
         horgony = szak[-1][2] if szak else fcim.group(2)
+        test = re.sub(r"\s*\(\[-@(?:fig|tbl|sec|eq)-[\w-]+\]\.\s*(?:ábra|táblázat|szakasz|fejezet)\)", "", test)  # ábra- és szakaszutalások nélkül
         test = re.sub(r"\s*\[(?:-?@[\w:-]+(?:,[^\]]*)?;?\s*)+\]", "", test)  # hivatkozások nélkül
         bek = [b.strip() for b in test.strip().split("\n\n")]
         torzs = [b for b in bek if not b.startswith("**")]
