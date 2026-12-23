@@ -1,0 +1,20 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{peabra}
+% Amikor a mérőszámból cél lesz. ~132 mm
+\begin{document}
+\begin{tikzpicture}[x=1mm,y=1mm, nincs elvalasztas,
+  lep/.style={draw=#1, fill=#1!10, rounded corners=3pt, line width=1pt, text width=34mm, align=center, minimum height=17mm, font=\small}]
+  \node[lep=peZold] (c) at (0,30) {\textbf{a valódi cél}\\mély, tartós ügyfélkapcsolat};
+  \node[lep=peKek] (m) at (46,30) {\textbf{a mérőszám}\\termékek száma ügyfelenként};
+  \node[lep=peLila] (k) at (92,30) {\textbf{a kvóta}\\„nyolc a nyerő”, napi célok, jutalom};
+  \node[lep=pePiros] (v) at (92,0) {\textbf{a viselkedés}\\számlák nyitása az ügyfél tudta nélkül};
+  \node[lep=peSzurke] (e) at (46,0) {\textbf{a jelentés}\\a mérőszám szépen nő};
+  \node[lep=pePiros] (r) at (0,0) {\textbf{a valóság}\\a bizalom és a cél romlik};
+  \draw[nyil, line width=1.2pt] (c) -- (m);
+  \draw[nyil, line width=1.2pt] (m) -- (k);
+  \draw[nyil, line width=1.2pt] (k) -- (v);
+  \draw[nyil, line width=1.2pt] (v) -- (e);
+  \draw[nyil, line width=1.2pt, draw=pePiros] (e) -- (r);
+  \node[font=\small\bfseries, text=pePiros] at (46,-14) {a jelentés és a valóság elválik egymástól};
+\end{tikzpicture}
+\end{document}

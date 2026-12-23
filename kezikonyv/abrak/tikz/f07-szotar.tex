@@ -1,0 +1,18 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{peabra}
+% Egy kritérium „személyi igazolványa”: a kritériumszótár hat eleme. ~130 mm
+\begin{document}
+\begin{tikzpicture}[x=1mm,y=1mm, nincs elvalasztas,
+  mezo/.style={draw=peKek, fill=white, line width=0.7pt, text width=56mm, minimum height=13mm, align=left, font=\small, inner sep=2.2mm}]
+  \node[draw=peSotet, fill=peHalvany, rounded corners=4pt, line width=1.2pt, minimum width=126mm, minimum height=60mm] at (63,-21) {};
+  \node[font=\cimbetu\normalsize, text=peSotet, anchor=west] at (4,5) {C1 – ötéves teljes birtoklási költség};
+  \foreach \i/\c/\t in {0/definíció/{beszerzés, energia, karbantartás, biztosítás, mínusz maradványérték},
+                       1/irány/{kisebb a jobb (költségjellegű)},
+                       2/mértékegység/{millió Ft, állandó árszinten}} {
+    \node[mezo, anchor=north west] at (4,-3-\i*15) {\textbf{\c}\\\t}; }
+  \foreach \i/\c/\t in {0/horgonyok/{8 és 18 millió Ft: ennyi között reális},
+                       1/adatforrás/{ajánlatok és saját számítás},
+                       2/felelős/{a pénzügyi elemző gyűjti, a flottavezető ellenőrzi}} {
+    \node[mezo, anchor=north west] at (64,-3-\i*15) {\textbf{\c}\\\t}; }
+\end{tikzpicture}
+\end{document}

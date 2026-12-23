@@ -1,0 +1,20 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{peabra}
+% Hotelling strandja: két árus, egy tengely. ~130 mm
+\begin{document}
+\begin{tikzpicture}[x=0.95mm,y=1mm, nincs elvalasztas,
+  arus/.style={circle, fill=#1, text=white, font=\small\bfseries, minimum size=7mm, inner sep=0pt}]
+  \foreach \y/\cim in {28/{a vevők szempontjából legjobb: a negyedeknél}, 0/{ahová a verseny tolja őket: egymás mellé, középre}} {
+    \fill[peKiemelH] (0,\y-3) rectangle (120,\y+3);
+    \foreach \x in {4,10,...,118} \fill[peSzurke] (\x,\y) circle (0.8mm);
+    \node[font=\small\bfseries, text=peSotet, anchor=west] at (0,\y+9.5) {\cim};
+    \node[font=\footnotesize, text=peSzurke, anchor=north] at (0,\y-4) {strand eleje}; \node[font=\footnotesize, text=peSzurke, anchor=north] at (120,\y-4) {strand vége};
+  }
+  \node[arus=peKek] at (30,28) {1}; \node[arus=peZold] at (90,28) {2};
+  \draw[peKek, line width=0.8pt, {Stealth}-{Stealth}] (0,18.5) -- node[below, font=\footnotesize, text=peKek] {legfeljebb negyed strandnyi séta} (30,18.5);
+  \node[arus=peKek] at (56,0) {1}; \node[arus=peZold] at (64,0) {2};
+  \node[circle, draw=peKek, dashed, minimum size=7mm] at (30,0) {}; \node[circle, draw=peZold, dashed, minimum size=7mm] at (90,0) {};
+  \draw[nyil, peKek, line width=1.1pt] (34,0) -- (51.5,0); \draw[nyil, peZold, line width=1.1pt] (86,0) -- (68.5,0);
+  \node[font=\small, text=peSzoveg] at (60,-12) {a strand két végén állóknak most fél strandnyit kell sétálniuk};
+\end{tikzpicture}
+\end{document}

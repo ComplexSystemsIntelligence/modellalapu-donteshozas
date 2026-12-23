@@ -1,43 +1,44 @@
 \documentclass[tikz,border=6pt]{standalone}
 \usepackage{peabra}
 \begin{document}
-\begin{tikzpicture}
-\begin{axis}[width=118mm, height=78mm, xmin=340, xmax=860, ymin=45, ymax=100, axis lines=left,
+\begin{tikzpicture}[nincs elvalasztas]
+\begin{axis}[width=124mm, height=84mm, xmin=340, xmax=860, ymin=45, ymax=100, axis lines=left,
   xlabel={ár (ezer Ft) $\longrightarrow$ kisebb a jobb}, ylabel={minőség (pont) $\longrightarrow$ nagyobb a jobb},
-  every axis label/.style={font=\footnotesize}, ticklabel style={font=\scriptsize},
+  every axis label/.style={font=\small}, ticklabel style={font=\small},
   xtick={400,500,600,700,800}, ytick={50,60,70,80,90,100}, grid=major, grid style={peSzurkeH},
-  legend style={font=\scriptsize, draw=none, fill=white, fill opacity=0.85, text opacity=1, at={(0.98,0.03)}, anchor=south east},
+  legend style={font=\small, draw=none, fill=white, fill opacity=0.85, text opacity=1, at={(0.98,0.03)}, anchor=south east},
   clip=false]
   % a régi front által dominált terület (lépcsős határ)
   \addplot[fill=peSzurkeH, draw=none, forget plot] coordinates {(380,45) (380,55) (450,55) (450,70) (480,70) (480,78) (600,78) (600,85) (700,85) (700,92) (820,92) (820,95) (860,95) (860,45)} -- cycle;
-  \addplot[peKek, line width=1.1pt, mark=none] coordinates {(380,55) (450,55) (450,70) (480,70) (480,78) (600,78) (600,85) (700,85) (700,92) (820,92) (820,95) (860,95)};
+  \addplot[peKek, line width=2.4pt, mark=none, line join=round] coordinates {(380,55) (450,70) (480,78) (600,85) (700,92) (820,95)};
   \addlegendentry{Pareto-front az innováció előtt}
-  \addplot[peKiemel, line width=1.1pt, dashed, mark=none] coordinates {(380,55) (420,55) (420,80) (520,80) (520,90) (700,90) (700,92) (820,92) (820,95) (860,95)};
+  \addplot[peKiemel, line width=2.2pt, dash pattern=on 6pt off 3pt, mark=none, line join=round] coordinates {(380,55) (420,80) (520,90) (700,92) (820,95)};
   \addlegendentry{Pareto-front az innováció után}
+  \node[font=\small\bfseries, text=peKek, rotate=17] at (axis cs:655,84.2) {Pareto-front};
   \addplot[only marks, mark=*, mark size=2.2pt, peSzurke!60, forget plot] coordinates {(520,68) (400,52) (650,80) (550,75) (590,74)};
-  \addplot[only marks, mark=*, mark size=2.6pt, peKek, forget plot] coordinates {(380,55) (450,70) (480,78) (600,85) (700,92) (820,95)};
-  \addplot[only marks, mark=square*, mark size=2.6pt, peKiemel, forget plot] coordinates {(420,80) (520,90)};
+  \addplot[only marks, mark=*, mark size=3.4pt, peKek, forget plot] coordinates {(380,55) (450,70) (480,78) (600,85) (700,92) (820,95)};
+  \addplot[only marks, mark=square*, mark size=3.2pt, peKiemel, forget plot] coordinates {(420,80) (520,90)};
   % feliratok
-  \node[font=\scriptsize\bfseries, left, inner sep=2.4pt] at (axis cs:380,55) {C};
-  \node[font=\scriptsize\bfseries, left, inner sep=2.4pt] at (axis cs:450,70) {A};
-  \node[font=\scriptsize\bfseries, left, inner sep=2.4pt] at (axis cs:480,78) {H};
-  \node[font=\scriptsize\bfseries, above left, inner sep=2.4pt] at (axis cs:600,85) {B};
-  \node[font=\scriptsize\bfseries, above left, inner sep=2.4pt] at (axis cs:700,92) {E};
-  \node[font=\scriptsize\bfseries, above left, inner sep=2.4pt] at (axis cs:820,95) {J};
-  \node[font=\scriptsize\bfseries, right, inner sep=2.4pt] at (axis cs:520,68) {D};
-  \node[font=\scriptsize\bfseries, below, inner sep=2.4pt] at (axis cs:400,52) {F};
-  \node[font=\scriptsize\bfseries, right, inner sep=2.4pt] at (axis cs:650,80) {G};
-  \node[font=\scriptsize\bfseries, below, inner sep=2.4pt] at (axis cs:550,75) {I};
-  \node[font=\scriptsize\bfseries, below right, inner sep=2.4pt] at (axis cs:590,74) {K};
+  \node[font=\small\bfseries, left, inner sep=2.4pt] at (axis cs:380,55) {C};
+  \node[font=\small\bfseries, left, inner sep=2.4pt] at (axis cs:450,70) {A};
+  \node[font=\small\bfseries, left, inner sep=2.4pt] at (axis cs:480,78) {H};
+  \node[font=\small\bfseries, above left, inner sep=2.4pt] at (axis cs:600,85) {B};
+  \node[font=\small\bfseries, above left, inner sep=2.4pt] at (axis cs:700,92) {E};
+  \node[font=\small\bfseries, above left, inner sep=2.4pt] at (axis cs:820,95) {J};
+  \node[font=\small\bfseries, right, inner sep=2.4pt] at (axis cs:520,68) {D};
+  \node[font=\small\bfseries, below, inner sep=2.4pt] at (axis cs:400,52) {F};
+  \node[font=\small\bfseries, right, inner sep=2.4pt] at (axis cs:650,80) {G};
+  \node[font=\small\bfseries, below, inner sep=2.4pt] at (axis cs:550,75) {I};
+  \node[font=\small\bfseries, below right, inner sep=2.4pt] at (axis cs:590,74) {K};
 
-  \node[font=\scriptsize\bfseries, text=peKiemelS, above left, inner sep=2.4pt] at (axis cs:420,80) {L};
-  \node[font=\scriptsize\bfseries, text=peKiemelS, above left, inner sep=2.4pt] at (axis cs:520,90) {M};
-  \draw[-{Stealth[length=2.2mm]}, peKiemel, line width=0.9pt] (axis cs:548,64) -- (axis cs:506,83);
-  \node[font=\scriptsize, text=peKiemelS, below] at (axis cs:548,64) {innováció};
+  \node[font=\small\bfseries, text=peKiemelS, above left, inner sep=2.4pt] at (axis cs:420,80) {L};
+  \node[font=\small\bfseries, text=peKiemelS, above left, inner sep=2.4pt] at (axis cs:520,90) {M};
+  \draw[-{Stealth[length=2.6mm]}, peKiemel, line width=1.1pt] (axis cs:425,67.5) -- (axis cs:421,77.5);
+  \node[font=\small\bfseries, text=peKiemelS, anchor=north west, align=left] at (axis cs:392,67) {innováció:\\a front kitolódik};
   % ideálpont
   \addplot[only marks, mark=star, mark size=3.4pt, peZold, forget plot] coordinates {(380,95)};
-  \node[font=\scriptsize, text=peZold, right, xshift=2pt] at (axis cs:380,95) {ideálpont (380; 95)};
-  \node[font=\scriptsize, text=peSzurke, align=center] at (axis cs:770,62) {dominált terület:\\van nála olcsóbb \emph{és} jobb};
+  \node[font=\small, text=peZold, right, xshift=2pt] at (axis cs:380,97.5) {ideálpont (380; 95)};
+  \node[font=\small, text=peSzurke, align=center] at (axis cs:770,62) {dominált terület:\\van nála olcsóbb \emph{és} jobb};
 \end{axis}
 \end{tikzpicture}
 \end{document}
