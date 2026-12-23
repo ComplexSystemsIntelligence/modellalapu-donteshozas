@@ -1,4 +1,4 @@
-"""Externália: az irodai nap értéke és a csapat többlete (24. fejezet)."""
+"""Externália: az irodai nap értéke és a csapat többlete (23. fejezet)."""
 import numpy as np
 from _stilus import plt, PE, ment, tizedesvesszo
 

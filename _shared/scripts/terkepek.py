@@ -2,16 +2,16 @@
 """A fejezetnyitó döntésifolyamat-térképek (terkep-NN.tex) előállítása.
 
 A könyv visszatérő döntési folyamatának tíz lépése két sorban; az adott fejezet által
-tárgyalt lépések narancs kiemelést kapnak. Futtatás: python3 _shared/scripts/terkepek.py
+tárgyalt lépések türkiz kiemelést kapnak. Futtatás: python3 _shared/scripts/terkepek.py
 """
 from pathlib import Path
 
 LEPESEK = ["Helyzet", "Döntési kérdés", "Célok és érintettek", "Alternatívák", "Következmény-\\\\modell",
            "Preferenciák", "Összehasonlítás", "Bizonytalanság,\\\\érzékenység", "Döntési\\\\javaslat", "Követés és\\\\tanulás"]
 KIEMEL = {1: [1, 2, 5], 2: [1, 2, 3], 3: [2, 6, 9], 4: [4], 5: [3, 6, 9], 6: [1, 4], 7: [3, 6], 8: [6, 7],
-          9: [6], 10: [7], 11: [7], 12: [7, 8], 13: [4, 7, 9], 14: [5, 8, 9], 15: [5, 8], 16: [5, 8],
-          17: [8, 10], 18: [5], 19: [5], 20: [5, 10], 21: [5, 9], 22: [5], 23: [5, 9], 24: [4, 10],
-          25: [10], 26: [3, 9], 27: [4, 5, 7], 28: list(range(1, 11))}
+          9: [6], 10: [7], 11: [7], 12: [7, 8], 13: [4, 7, 9], 14: [5, 8, 9], 15: [5, 8],
+          16: [8, 10], 17: [5], 18: [5], 19: [5, 10], 20: [5, 9], 21: [5], 22: [5, 9], 23: [4, 10],
+          24: [10], 25: [3, 9], 26: [4, 5, 7], 27: list(range(1, 11))}
 CEL = Path(__file__).resolve().parents[2] / "kezikonyv" / "abrak" / "tikz"
 
 

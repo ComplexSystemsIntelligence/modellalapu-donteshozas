@@ -1,48 +1,40 @@
-# Készletek, stabilitás és káosz {#sec-muhely-19}
+# Markov-állapotok és sorok {#sec-muhely-19}
 
 ::: {.cel}
 A műhely végére képes leszel
 
-- készlet–áram modellt felírni mértékegységekkel;
-- egyszeri és tartós beavatkozás hatását megkülönböztetni;
-- a késleltetett visszacsatolás lengéseit felismerni;
-- gazdaságos tételnagyságot, biztonsági készletet és az újságárus-modell optimumát számítani;
-- állapottér-modell stabilitását sajátértékekkel megítélni;
-- bifurkációt és kaotikus viselkedést felismerni és jellemezni.
+- Markov-lánc átmenetmátrixát felírni és állapoteloszlást számítani;
+- rendelkezésre állást, elnyelési időt és költséget számítani;
+- politikákat (halasztás és karbantartás) összevetni;
+- várakozási sort születési–halálozási folyamatként modellezni és a Little-törvényt alkalmazni.
 :::
 
-**Háttér:** [19. fejezet – Időbeli következmények: készletek, növekedés és stabilitás](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/kezikonyv/fejezetek/19-idobeli-kovetkezmenyek.html). A műhely a fejezet kártyáihoz tartozó interaktív nézeteket, a munkafüzetet, a notebookot és a feladatokat fogja össze.
+**Háttér:** [19. fejezet – Állapotváltások és szekvenciális döntések](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/kezikonyv/fejezetek/19-allapotvaltasok.html). A műhely a fejezet kártyáihoz tartozó interaktív nézeteket, a munkafüzetet, a notebookot és a feladatokat fogja össze.
 
 ## Az alkalmazás {.unnumbered}
 
 ::: {.content-visible when-format="html"}
 ```{=html}
-<iframe class="alkalmazas" src="../alkalmazasok/h19-keszlet.html" title="Készletek, stabilitás és káosz" loading="lazy" style="width:100%;height:1150px;border:1px solid #d8dee6;border-radius:4px"></iframe>
+<iframe class="alkalmazas" src="../alkalmazasok/h19-markov.html" title="Markov-állapotok és sorok" loading="lazy" style="width:100%;height:1150px;border:1px solid #d8dee6;border-radius:4px"></iframe>
 ```
 :::
 
-[Az alkalmazás megnyitása külön lapon](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h19-keszlet.html). A nézetek közvetlenül is elérhetők:
+[Az alkalmazás megnyitása külön lapon](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h19-markov.html). A nézetek közvetlenül is elérhetők:
 
-- [K16 – Hátralékpálya](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h19-keszlet.html#K16)
-- [K31 – Rendelési politika és biztonsági készlet](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h19-keszlet.html#K31)
-- [K32 – Újságárus-modell](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h19-keszlet.html#K32)
-- [K33 – Állapottér és stabilitás](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h19-keszlet.html#K33)
-- [K34 – Solow-modell](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h19-keszlet.html#K34)
-- [K35 – Bifurkáció és káosz](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h19-keszlet.html#K35)
+- [K17 – Állapotok és politikák](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h19-markov.html#K17)
+- [K36 – Várakozási sorok](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h19-markov.html#K36)
 
 Minden nézet ugyanazt az ívet követi: előbb rögzíted a tippedet, aztán kísérletezel, végül egy mondatban leírod, melyik feltevésen múlik a következtetés. A bevitt adatok csak a saját böngésződben maradnak.
 
 ## Feladatok {.unnumbered}
 
-1. Tippeld meg a hátralékot a 20. héten egyszeri pluszhét után, majd ellenőrizd a **K16** nézetben (550).
-2. Válts tartós többletkapacitásra 2 hetes késleltetéssel: mikor és mekkora a csúcs (6. hét, 420)?
-3. Válts visszacsatolásra, és növeld a késleltetést és az erősséget: mikor kezd lengeni a rendszer?
-4. A **K31** nézetben tippeld meg Lili gazdaságos tételnagyságát (100 kg), majd állítsd be a képlet szerinti értékeket. Hány kifogyás történik egy szimulált évben, és mi változik, ha az igény szórását megduplázod?
-5. A **K32** nézetben keresd meg Kinga optimális rendelését (133 csokor). Hogyan változik, ha a maradék semmit sem ér (kb. 128), illetve ha a beszerzési ár 5000 Ft (kb. 124)?
-6. A **K33** nézetben keresd meg azt a lebontási időt, amelynél a heti döntésekkel működő rendszer elveszíti stabilitását (τ = 1 hét). Kapcsold be a folytonos összevetést: miért stabil az minden τ mellett?
-7. A **K34** nézetben emeld a megtakarítási rátát 25%-ról 50%-ra, majd állítsd az aranyszabály szerinti s = α értékre. Mi történik az egyensúlyi fogyasztással? Adj egy 20%-os innovációs lökést a 80. évben.
-8. A **K35** nézetben lépkedj végig az R = 2,8; 3,2; 3,5; 3,83 és 3,9 értékeken. Hány érték ismétlődik hosszú távon, mekkora a Ljapunov-exponens, és hány lépés után válik el a két közeli pálya?
-9. Az **E19** munkafüzetben és az **N19** notebookban ellenőrizd a mértékegységek és az időlépés következetességét.
+1. Tippeld meg a két hónap utáni működési valószínűséget, majd ellenőrizd a **K17** nézetben (0,7945).
+2. Hasonlítsd össze a két politika 12 havi rendelkezésre állását és költségét (68,4% és 83,1%; 1,39 és 1,11 M Ft).
+3. Rontsd el egy sor összegét: mit jelez az alkalmazás?
+4. Kapcsold be a csere utáni újraindulást: mi a stacionárius eloszlás?
+5. A **K36** nézetben tippeld meg két külön sor átlagos idejét (30 perc), majd szimulálj egy munkahetet külön és közös sorral. Mekkora a különbség, és hogyan változik 18 hallgató/óra mellett?
+6. Állíts be egy harmadik ablakot: mennyivel csökken az átlagos idő (7,2 perc)? Ellenőrizd a Little-törvényt az alkalmazás táblázatában (L = λW).
+7. Az **E19** munkafüzetben és az **N19** notebookban számold ki az elnyelésig várható időt (30,2 és 72 hónap).
 
 ## Munkafüzet és notebook {.unnumbered}
 
@@ -51,44 +43,40 @@ Minden nézet ugyanazt az ívet követi: előbb rögzíted a tippedet, aztán k�
 
 ## Mintapromptok {.unnumbered}
 
-A mintapromptok általános nyelvi modellekkel használhatók. A válasz számait mindig vesd össze az alkalmazás, a munkafüzet vagy a notebook eredményével, és a ténybeli állításokat kösd forráshoz (lásd a kézikönyv 27. fejezetét).
+A mintapromptok általános nyelvi modellekkel használhatók. A válasz számait mindig vesd össze az alkalmazás, a munkafüzet vagy a notebook eredményével, és a ténybeli állításokat kösd forráshoz (lásd a kézikönyv 26. fejezetét).
 
 ::: {.prompt title="1. mintaprompt"}
-Egy hátralékrendszer adatai: heti beérkezés, kapacitás, kezdő hátralék [adatok]. Írd fel a készlet–áram egyenletet, ellenőrizd a mértékegységeket, és számold ki 10 hétre a pályát egy egyszeri és egy tartós beavatkozás mellett.
+Egy berendezés állapotai és havi átmenetei: [mátrix]. Ellenőrizd, hogy minden sor összege 1, majd számold ki a 12 havi állapoteloszlást és a várható költséget a megadott állapotköltségekkel. A lépéseket mutasd meg.
 :::
 
 ::: {.prompt title="2. mintaprompt"}
-Egy szervezet a hátralék növekedésére késleltetve reagál [leírás]. Magyarázd el legfeljebb 100 szóban, miért alakulhat ki túllövés, és mit javasolnál a visszacsatolás hangolására.
+Magyarázd el legfeljebb 100 szóban egy üzemeltetési vezetőnek, mit jelent a Markov-feltevés, és mikor nem teljesül.
 :::
 
 ::: {.prompt title="3. mintaprompt"}
-Egy készletezési helyzetet írok le [termék, éves igény, rendelési és tartási költség, átfutási idő, heti igényingadozás]. Számold ki a gazdaságos tételnagyságot és a 95%-os kiszolgálási szinthez tartozó újrarendelési pontot, és sorold fel, mely feltevések (egyenletes igény, független heti igények, állandó átfutási idő) nem teljesülnek valószínűleg ebben a helyzetben. Jelöld, ha egy adatot becsültél, és ne találj ki hivatkozást.
+Egy ügyfélszolgálat adatait adom meg [érkezések óránként, átlagos ügyintézési idő, ügyintézők száma]. Számold ki M/M/c modellel az átlagos várakozási időt, és mutasd meg, mennyit változtatna egy további ügyintéző vagy egy közös sor. Nevezd meg, mely feltevések a legkevésbé reálisak (például az érkezések napi ingadozása), és ne találj ki adatot.
 :::
 
 ## Ellenőrző szempontok {.unnumbered}
 
-- A készlet és az áram mértékegysége megkülönböztetett.
-- Az egyszeri és a tartós beavatkozás hatása helyesen értelmezett.
-- A késleltetés hatása kimutatott.
-- A stabilitás megítélése indokolt.
-- A készletezési modellekben a költségek mértékegysége (Ft/év, Ft/darab) következetes, és a kiszolgálási szint jelentése meg van nevezve.
-- A stabilitás megítélése a sajátértékeken alapul, és a döntési ritmus hatása meg van vizsgálva.
-- A kaotikus viselkedés megállapítása a Ljapunov-exponensen vagy a közeli pályák széttartásán alapul, nem egyetlen szabálytalannak látszó idősoron.
+- Az átmenetmátrix sorösszegei 1.
+- Az állapoteloszlás számítása helyes.
+- A politikák összevetése rendelkezésre állás és költség szerint is megtörtént.
+- A Markov-feltevés érvényessége megvitatott.
+- A sorbanállási modell feltevései (véletlen érkezés, exponenciális kiszolgálás, stacionárius állapot) meg vannak nevezve, és ρ < 1 ellenőrzött.
 
 ::: {.onell}
-1. Miért nem oldja meg a hátralékot egy egyszeri pluszhét?
-2. Mi a különbség a készlet és az áram között?
-3. Miért okozhat a késleltetett visszacsatolás lengést?
-4. Miért lapos a költséggörbe a gazdaságos tételnagyság körül, és mi ennek a gyakorlati haszna?
-5. Mi okozza a hátralékmodell instabilitását τ < 1 hét esetén?
-6. Mit jelent a pozitív Ljapunov-exponens?
+1. Mit jelent a Markov-feltevés?
+2. Mi az elnyelő állapot?
+3. Miért lehet a drágább karbantartás összességében olcsóbb?
+4. Mit jelent, ha ρ ≥ 1 egy sorbanállási rendszerben?
+5. Mire jó a Little-törvény a gyakorlatban?
 
 ::: {.megoldas}
-1. Mert a nettó áram (beérkezés − kapacitás) utána is pozitív marad, így a hátralék tovább nő.
-2. A készlet egy időpontban mért mennyiség (ügy), az áram időegységre jutó változás (ügy/hét).
-3. Mert a beavatkozás a már elavult állapotra reagál, és túllövést okoz, mielőtt a hatása látszana.
-4. Mert az optimumban a rendelési és a tartási költség változása kiegyenlíti egymást; ezért egy kerekített vagy kényelmes rendelési ritmus (például havi) csak kis többletköltséggel jár.
-5. A heti döntési ritmus: a folytonos változat minden τ mellett stabil, a heti igazítás viszont túlkorrigál, ha a vezető egy hétnél rövidebb idő alatt akarja ledolgozni a többletet.
-6. Hogy a közeli pályák átlagosan exponenciálisan távolodnak egymástól: a rendszer kaotikus, és a pontos előrejelzés horizontja véges.
+1. Hogy a következő állapot valószínűsége csak a jelenlegi állapottól függ, a korábbi előzményektől nem.
+2. Olyan állapot, amelyből nincs kilépés (itt a cserére váró állapot, csere nélkül).
+3. Mert ritkábban kerül a jármű javításra és cserére, és ezek költsége nagyobb a karbantartás havi díjánál.
+4. Hogy hosszú távon több ügyfél érkezik, mint amennyit a kiszolgálók el tudnak látni: a sor korlátlanul nő, és nincs stacionárius állapot.
+5. A rendszerben lévők átlagos számából és az érkezési rátából részletes modell nélkül kiszámítható az átlagos átfutási idő, és fordítva.
 :::
 :::

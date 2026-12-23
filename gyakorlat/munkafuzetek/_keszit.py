@@ -399,9 +399,9 @@ def e14():
     m.ellenoriz("Döntés kockázatkerülőként", f"={q(SZ, 'B10')}", "későbbi jegy")
     return m
 M["E14"] = e14
-# ------------------------------------------------------------------ E15
-def e15():
-    m = Munkafuzet("E15", "Az információ értéke", 15, "Bayes-frissítés, a tökéletes (EVPI) és a mintainformáció (EVSI) várható értéke a CASE07 bevezetési döntésén.",
+# ------------------------------------------------------------------ E14b
+def e14b():
+    m = Munkafuzet("E14b", "Az információ értéke", 14, "Bayes-frissítés, a tökéletes (EVPI) és a mintainformáció (EVSI) várható értéke a CASE07 bevezetési döntésén.",
                    ["A Bemenet lapon módosíthatod a priort, a kimeneteket, a felmérés jellemzőit és díját.", "A Számítás lap lépésenként és természetes gyakoriságokkal is kiszámítja a poszteriort és az információ értékét.", "Az Érzékenység lap a prior függvényében mutatja az EVPI-t és az EVSI-t."])
     m.cim(B, 1, 1, "CASE07 – bevezetési döntés"); m.lap(B).column_dimensions["A"].width = 38
     for i, (n, v) in enumerate([("Prior P(siker)", 0.4), ("Eredmény sikernél (M Ft)", 60), ("Eredmény kudarcnál (M Ft)", -30), ("P(+ | siker)", 0.8), ("P(+ | kudarc)", 0.2), ("A felmérés díja (M Ft)", 2)], 3): m.k(B, i, 1, n); m.be(B, i, 2, v)
@@ -426,11 +426,11 @@ def e15():
     m.forras("Raiffa, H., Schlaifer, R. (1961): Applied Statistical Decision Theory. Harvard University Press.")
     for n, c, v in [("P(+)", "B3", 0.44), ("P(siker | +)", "B4", 0.72727), ("EV", "B6", 6), ("EVPI", "B7", 18), ("EVSI", "B10", 9.6), ("Nettó érték", "B11", 7.6)]: m.ellenoriz(n, f"={q(SZ, c)}", v)
     return m
-M["E15"] = e15
-# ------------------------------------------------------------------ E16
-def e16():
-    m = Munkafuzet("E16", "Monte Carlo a rögzített mintatáblán", 16, "A CASE02 ötéves költségének eloszlása a tankönyv 1000 soros rögzített mintatábláján: átlag, szórás, kvantilisek, túllépési esély, P(D < A).",
-                   ["A Bemenet lapon a modell paraméterei (fogyasztás, javítási esély és költség, keret) módosíthatók; a mintatábla rögzített (az N16 notebook és a H16 alkalmazás ugyanezt használja).", "A Számítás lap soronként kiszámítja a négy jelölt ötéves költségét.", "Az Eredmény lap összegez."])
+M["E14b"] = e14b
+# ------------------------------------------------------------------ E15
+def e15():
+    m = Munkafuzet("E15", "Monte Carlo a rögzített mintatáblán", 15, "A CASE02 ötéves költségének eloszlása a tankönyv 1000 soros rögzített mintatábláján: átlag, szórás, kvantilisek, túllépési esély, P(D < A).",
+                   ["A Bemenet lapon a modell paraméterei (fogyasztás, javítási esély és költség, keret) módosíthatók; a mintatábla rögzített (az N15 notebook és a H15 alkalmazás ugyanezt használja).", "A Számítás lap soronként kiszámítja a négy jelölt ötéves költségét.", "Az Eredmény lap összegez."])
     rows = list(csv.reader(open(ESETEK / "case02_mintatabla.csv", encoding="utf-8")))[1:]
     m.cim(B, 1, 1, "Paraméterek"); m.fej(B, 3, 1, ["Paraméter", "A", "B", "C", "D"], [32, 10, 10, 10, 10])
     par = [("C1 várható érték (M Ft)", [10, 12, 14, 11]), ("üzemanyag (l/km)", [0.05, 0.025, 0, 0]), ("villamos energia (kWh/km)", [0, 0.09, 0.18, 0.19]), ("javítás esélye 5 év alatt", [0.15, 0.10, 0.05, 0.08]), ("javítás költsége (M Ft)", [1.5, 1.2, 0.5, 3.0])]
@@ -468,10 +468,10 @@ def e16():
     for k, a in enumerate("ABCD"): m.ellenoriz(f"átlag {a} (mintatábla)", f"={q(ER, f'{CL(2+k)}4')}", float(T[k].mean()), 1e-6)
     m.ellenoriz("P(D > keret)", f"={q(ER, 'E9')}", float((T[3] > 13).mean()), 1e-6); m.ellenoriz("P(D < A)", f"={q(ER, 'B11')}", float((T[3] < T[0]).mean()), 1e-6)
     return m
-M["E16"] = e16
-# ------------------------------------------------------------------ E17
-def e17():
-    m = Munkafuzet("E17", "Stresszteszt és megbánás", 17, "A CASE02 öt forgatókönyvének eredménytáblája, a maximin és a minimax megbánás szabálya, és egy hatodik stresszeset hozzáadása.",
+M["E15"] = e15
+# ------------------------------------------------------------------ E16
+def e16():
+    m = Munkafuzet("E16", "Stresszteszt és megbánás", 16, "A CASE02 öt forgatókönyvének eredménytáblája, a maximin és a minimax megbánás szabálya, és egy hatodik stresszeset hozzáadása.",
                    ["A Bemenet lapon módosíthatod a forgatókönyvek értékeit, és bekapcsolhatod (1) a hatodik, tartós kiesési forgatókönyvet.", "A Számítás lap kiszámítja a megbánási táblát.", "Az Eredmény lap a két robusztus szabály választását mutatja."])
     F = [("bázis", [71.75, 69.125, 61.75, 73.375]), ("energiaár-ugrás", [67.71, 62.25, 52.05, 63.13]), ("infrastruktúra-kiesés", [71.75, 68.38, 54.25, 65.31]), ("pénzügyi szigor", [66.5, 67.38, 60.0, 68.12]), ("nagy futás", [65.61, 64.39, 58.41, 69.89])]
     m.cim(B, 1, 1, "Forgatókönyvek (additív érték)"); m.fej(B, 3, 1, ["Forgatókönyv", "A", "B", "C", "D", "Aktív (1/0)"], [24, 10, 10, 10, 10, 12])
@@ -490,14 +490,14 @@ def e17():
     m.k(ER, 4, 1, "Minimax megbánás"); m.k(ER, 4, 2, f'=INDEX({{"A","B","C","D"}},MATCH(MIN({q(SZ, "C9:F9")}),{q(SZ, "C9:F9")},0))')
     m.k(ER, 5, 1, "D legnagyobb megbánása"); m.k(ER, 5, 2, f"={q(SZ, 'F9')}", "0.00")
     m.fej(ERZ, 1, 1, ["Energiaár-ugrás: D értéke", "D legnagyobb megbánása"], [26, 24]); m.szoveg(ERZ, 1, 4, "A Bemenet lap E5 cellájának módosításával vizsgáld, mikor változik a minimax megbánás választása.", True)
-    m.feltevés("A forgatókönyvenkénti értékek a tankönyv 17. fejezetének számításából valók; a megbánást forgatókönyvenként az abban legjobb jelölthöz mérjük.")
+    m.feltevés("A forgatókönyvenkénti értékek a tankönyv 16. fejezetének számításából valók; a megbánást forgatókönyvenként az abban legjobb jelölthöz mérjük.")
     m.forras("Savage, L. J. (1951): The theory of statistical decision. JASA 46(253), 55–67."); m.forras("Lempert, R. J., Popper, S. W., Bankes, S. C. (2003): Shaping the Next One Hundred Years. RAND.")
     m.ellenoriz("Maximin", f"={q(ER, 'B3')}", "A"); m.ellenoriz("Minimax megbánás", f"={q(ER, 'B4')}", "A"); m.ellenoriz("A legnagyobb megbánása", f"={q(SZ, 'C9')}", 4.28, 1e-3); m.ellenoriz("D legnagyobb megbánása", f"={q(SZ, 'F9')}", 6.44, 1e-3)
     return m
-M["E17"] = e17
-# ------------------------------------------------------------------ E19
-def e19():
-    m = Munkafuzet("E19", "Készlet és visszacsatolás", 19, "A CASE04 hátralékának heti pályája egyszeri és tartós (késleltetett) beavatkozással, valamint a hátralékra reagáló visszacsatolással.",
+M["E16"] = e16
+# ------------------------------------------------------------------ E18
+def e18():
+    m = Munkafuzet("E18", "Készlet és visszacsatolás", 18, "A CASE04 hátralékának heti pályája egyszeri és tartós (késleltetett) beavatkozással, valamint a hátralékra reagáló visszacsatolással.",
                    ["A Bemenet lapon add meg a beérkezést, a kapacitást, a kezdő hátralékot és a beavatkozások paramétereit.", "A Számítás lap három pályát számol hétről hétre (ügy = ügy + ügy/hét · 1 hét).", "Az Eredmény lapon a 20. heti állapot és a grafikon látható."])
     m.cim(B, 1, 1, "Paraméterek"); m.lap(B).column_dimensions["A"].width = 40
     par = [("Heti beérkezés (ügy/hét)", 500), ("Heti kapacitás (ügy/hét)", 480), ("Kezdő hátralék (ügy)", 300), ("Egyszeri pluszhét: hét sorszáma", 4), ("Egyszeri többlet (ügy)", 150),
@@ -524,10 +524,10 @@ def e19():
     m.forras("Sterman, J. D. (2000): Business Dynamics: Systems Thinking and Modeling for a Complex World. McGraw-Hill.")
     m.ellenoriz("Egyszeri pluszhét, 20. hét", f"={q(SZ, 'B22')}", 550); m.ellenoriz("Tartós, 20. hét", f"={q(SZ, 'C22')}", 140); m.ellenoriz("Tartós csúcs", f"={q(ER, 'B6')}", 420)
     return m
-M["E19"] = e19
-# ------------------------------------------------------------------ E20
-def e20():
-    m = Munkafuzet("E20", "Markov-állapotok", 20, "A CASE02 járművének háromállapotú Markov-lánca két politikával: állapoteloszlás, rendelkezésre állás, költség és elnyelésig várható idő.",
+M["E18"] = e18
+# ------------------------------------------------------------------ E19
+def e19():
+    m = Munkafuzet("E19", "Markov-állapotok", 19, "A CASE02 járművének háromállapotú Markov-lánca két politikával: állapoteloszlás, rendelkezésre állás, költség és elnyelésig várható idő.",
                    ["A Bemenet lapon módosíthatod a két átmenetmátrixot és az állapotköltségeket (minden sor összege 1 legyen).", "A Számítás lap 24 hónapra továbbviszi az állapoteloszlást mindkét politikánál.", "Az Eredmény lap a 12 havi mutatókat hasonlítja össze."])
     ST = ["működik", "javítás alatt", "cserére vár"]
     m.cim(B, 1, 1, "Átmenetmátrixok (havi)")
@@ -570,10 +570,10 @@ def e20():
     m.ellenoriz("Működés 2 hónap után", f"={q(ER, 'B4')}", 0.7945); m.ellenoriz("Rendelkezésre állás, halasztás", f"={q(ER, 'B5')}", 0.684, 2e-3); m.ellenoriz("Rendelkezésre állás, karbantartás", f"={q(ER, 'C5')}", 0.831, 2e-3)
     m.ellenoriz("Költség, halasztás", f"={q(ER, 'B6')}", 1.39, 5e-3); m.ellenoriz("Költség, karbantartás", f"={q(ER, 'C6')}", 1.11, 5e-3); m.ellenoriz("Elnyelés, halasztás (hó)", f"={q(ER, 'B7')}", 30.2, 2e-3); m.ellenoriz("Elnyelés, karbantartás (hó)", f"={q(ER, 'C7')}", 72.0, 2e-3)
     return m
-M["E20"] = e20
-# ------------------------------------------------------------------ E23
-def e23():
-    m = Munkafuzet("E23", "Stratégiai reakció", 23, "A pályázati verseny kifizetési táblázata, legjobb válaszai, tiszta és kevert Nash-egyensúlya, valamint a Blotto-játék elosztásainak összevetése.",
+M["E19"] = e19
+# ------------------------------------------------------------------ E22
+def e22():
+    m = Munkafuzet("E22", "Stratégiai reakció", 22, "A pályázati verseny kifizetési táblázata, legjobb válaszai, tiszta és kevert Nash-egyensúlya, valamint a Blotto-játék elosztásainak összevetése.",
                    ["A Bemenet lapon add meg a két pályázat keretét és az ütközés költségét, valamint a saját Blotto-elosztásodat.", "A Számítás lap a legjobb válaszokat és a közömbösségi pontot számolja, és a 28 lehetséges ellenfél-elosztással szemben kiértékeli az elosztásodat.", "Az Eredmény lap összegez."])
     m.cim(B, 1, 1, "Pályázati verseny"); m.lap(B).column_dimensions["A"].width = 32
     for i, (n, v) in enumerate([("Nagy pályázat kerete (M Ft)", 10), ("Kis pályázat kerete (M Ft)", 6), ("Az ütközés többletköltsége", 1)], 3): m.k(B, i, 1, n); m.be(B, i, 2, v)
@@ -605,10 +605,10 @@ def e23():
     m.ellenoriz("q*", f"={q(SZ, 'B7')}", 0.8); m.ellenoriz("Várható kifizetés", f"={q(SZ, 'B8')}", 5.2); m.ellenoriz("Ütközés esélye", f"={q(SZ, 'B9')}", 0.68)
     m.ellenoriz("(2;2;2)-t legyőző elosztások", f"={q(ER, 'B6')}", 3)
     return m
-M["E23"] = e23
-# ------------------------------------------------------------------ E24
-def e24():
-    m = Munkafuzet("E24", "Közös víztartály: készletmérleg és ösztönzők", 24, "A CASE06 tartályának heti készletmérlege három használati szabállyal és egy csalóval; a készlet és a használók haszna külön, a mérleg minden változatban ellenőrizve.",
+M["E22"] = e22
+# ------------------------------------------------------------------ E23
+def e23():
+    m = Munkafuzet("E23", "Közös víztartály: készletmérleg és ösztönzők", 23, "A CASE06 tartályának heti készletmérlege három használati szabállyal és egy csalóval; a készlet és a használók haszna külön, a mérleg minden változatban ellenőrizve.",
                    ["A Bemenet lapon módosíthatod a tartály, a beáramlás, az igények és az értékek paramétereit.", "A Számítás lap négy változatot számol hétről hétre: szabad hozzáférés, állapotfüggő kvóta, állandó korlát, kvóta egy csalóval.", "Az Eredmény lap összesít, és ellenőrzi a készletmérleget (kezdő + beáramlás − kivétel − túlfolyás − záró = 0)."])
     m.cim(B, 1, 1, "Paraméterek"); m.lap(B).column_dimensions["A"].width = 38
     par = [("Tartály kapacitása (m³)", 120), ("Kezdő készlet (m³)", 80), ("Használók száma", 5), ("Alapigény / fő / hét (m³)", 2), ("Többlethasználat / fő / hét (m³)", 2), ("Az alapigény értéke (pont/m³)", 3),
@@ -662,10 +662,10 @@ def e24():
                     ("Csaló haszna", "B9", 185.2), ("Követő haszna csalóval", "B10", 151.2)]: m.ellenoriz(n, f"={q(ER, c)}", v)
     for i in range(4): m.ellenoriz(f"Mérleghiba ({blokkok[i][0]})", f"={q(ER, f'F{4+i}')}", 0, 1e-9)
     return m
-M["E24"] = e24
-# ------------------------------------------------------------------ E25
-def e25():
-    m = Munkafuzet("E25", "Diverzitás-azonosság és replikátorlépés", 25, "A diverzitás-azonosság ellenőrzése a CASE04 becslésein, és a replikátordinamika 30 lépése a CASE07 bevezetési stratégiáira.",
+M["E23"] = e23
+# ------------------------------------------------------------------ E24
+def e24():
+    m = Munkafuzet("E24", "Diverzitás-azonosság és replikátorlépés", 24, "A diverzitás-azonosság ellenőrzése a CASE04 becslésein, és a replikátordinamika 30 lépése a CASE07 bevezetési stratégiáira.",
                    ["A Bemenet lapon add meg a becsléseket és a tényleges értéket, valamint a replikátormodell paramétereit.", "A Számítás lap kiszámítja az azonosság három tagját és a replikátorpályát.", "Az Eredmény lap ellenőrzi az azonosságot és mutatja a 30. lépés arányait."])
     m.cim(B, 1, 1, "Közös előrejelzés"); m.lap(B).column_dimensions["A"].width = 34
     m.k(B, 3, 1, "Tényleges érték"); m.be(B, 3, 2, 520)
@@ -702,10 +702,10 @@ def e25():
     m.ellenoriz("Átlagos egyéni hiba", f"={q(SZ, 'B7')}", 1275); m.ellenoriz("Diverzitás", f"={q(SZ, 'B8')}", 1205.5556); m.ellenoriz("Csoporthiba", f"={q(SZ, 'B9')}", 69.4444)
     m.ellenoriz("Azonosság eltérése", f"={q(SZ, 'B10')}", 0, 1e-9); m.ellenoriz("D aránya a 30. lépésben (ε = 2%)", f"={q(SZ, 'E44')}", 0.8888, 2e-3)
     return m
-M["E25"] = e25
-# ------------------------------------------------------------------ E26
-def e26():
-    m = Munkafuzet("E26", "Megállapodáslap és csoportos értékelés", 26, "A CASE03 projektkiválasztó csoport egyéni értékeléseinek összevetése (információs és érdekbeli eltérés), valamint megállapodáslap és a fennmaradó nézeteltérések listája.",
+M["E24"] = e24
+# ------------------------------------------------------------------ E25
+def e25():
+    m = Munkafuzet("E25", "Megállapodáslap és csoportos értékelés", 25, "A CASE03 projektkiválasztó csoport egyéni értékeléseinek összevetése (információs és érdekbeli eltérés), valamint megállapodáslap és a fennmaradó nézeteltérések listája.",
                    ["A Bemenet lapon a tagok súlyait és kockázatbecsléseit add meg; a közös kockázatbecslés a tisztázás eredménye.", "A Számítás lap a tagok egyéni és a közös becsléssel számolt értékeit adja.", "Az Eredmény lapon töltsd ki a megállapodáslapot: minden feladathoz felelős, határidő és visszajelzés kell; a lap jelzi a hiányos sorokat."])
     T = ["pénzügyi vezető", "fenntarthatósági felelős", "kutatási vezető"]
     m.cim(B, 1, 1, "CASE03 – egyéni értékelések"); m.fej(B, 3, 1, ["Tag", "w eredmény", "w fennt.", "w kockázat", "kockázat P2", "kockázat P6", "kockázat P7"], [24, 12, 12, 12, 12, 12, 12])
@@ -748,10 +748,10 @@ def e26():
     m.ellenoriz("Pénzügyi vezető: P2 (saját)", f"={q(SZ, 'B2')}", 0.700); m.ellenoriz("Fenntarthatósági felelős: P7", f"={q(SZ, 'D3')}", 0.802, 2e-3); m.ellenoriz("Pénzügyi vezető: P7 (közös)", f"={q(SZ, 'H2')}", 0.720, 2e-3)
     m.ellenoriz("Átlagos súlyok: P7 (közös)", f"={q(SZ, 'H6')}", 0.751, 2e-3); m.ellenoriz("Első hely a közös becsléssel", f"={q(SZ, 'I6')}", "P7")
     return m
-M["E26"] = e26
-# ------------------------------------------------------------------ E28
-def e28():
-    m = Munkafuzet("E28", "A CASE02 integrált elemzése", 28, "A CASE02 teljes elemzése egy munkafüzetben: előszűrés, additív modell, költségsúly-küszöb, forgatókönyvek és megbánás, valamint a feltételes ajánlás szövege.",
+M["E25"] = e25
+# ------------------------------------------------------------------ E27
+def e27():
+    m = Munkafuzet("E27", "A CASE02 integrált elemzése", 27, "A CASE02 teljes elemzése egy munkafüzetben: előszűrés, additív modell, költségsúly-küszöb, forgatókönyvek és megbánás, valamint a feltételes ajánlás szövege.",
                    ["A Bemenet lapon módosíthatod az adatokat, a súlyokat és a minimum-hatótávot.", "A Számítás lap az értékmodellt és a forgatókönyv-elemzést számolja.", "Az Eredmény lap a feltételes ajánlás vázlatát állítja össze a számításokból."])
     case02_bemenet(m)
     ertek_szamitas(m, SZ)
@@ -783,9 +783,9 @@ def e28():
         r = k + 2; t = round(0.2 + k * 0.05, 2); m.k(ERZ, r, 1, t, "0.00")
         va = f"(A{r}*{q(SZ, '$B$2')}+(1-A{r})/{sw}*SUMPRODUCT({q(SZ, '$C$2:$G$2')},{q(B, '$C$13:$G$13')}))"; vd = f"(A{r}*{q(SZ, '$B$5')}+(1-A{r})/{sw}*SUMPRODUCT({q(SZ, '$C$5:$G$5')},{q(B, '$C$13:$G$13')}))"
         m.k(ERZ, r, 2, f'=IF({va}>{vd},"A","D")')
-    m.feltevés("Az additív értékmodell, a küszöbszámítás és a forgatókönyv-értékek a tankönyv 8., 12. és 17. fejezetéből valók; a teljes reprodukció az N28 notebookban.")
+    m.feltevés("Az additív értékmodell, a küszöbszámítás és a forgatókönyv-értékek a tankönyv 8., 12. és 16. fejezetéből valók; a teljes reprodukció az N27 notebookban.")
     m.forras("Keeney, R. L. (1992): Value-Focused Thinking. Harvard University Press."); m.forras("Belton, V., Stewart, T. J. (2002): Multiple Criteria Decision Analysis. Kluwer.")
     m.ellenoriz("Első hely", f"={q(ER, 'B3')}", "D"); m.ellenoriz("V(D)", f"={q(SZ, 'H5')}", 73.375); m.ellenoriz("Költségsúly-küszöb", f"={q(SZ, 'B10')}", 0.44086, 1e-4)
     m.ellenoriz("Minimax megbánás", f"={q(SZ, 'B19')}", "A"); m.ellenoriz("D által nyert forgatókönyvek", f"={q(SZ, 'B20')}", 3); m.ellenoriz("E kizárva (0)", f"={q(SZ, 'B8')}", 0)
     return m
-M["E28"] = e28
+M["E27"] = e27

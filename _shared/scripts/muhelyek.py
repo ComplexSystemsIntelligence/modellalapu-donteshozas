@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""A Döntési műhely 28 oldalának előállítása (gyakorlat/muhelyek/NN.qmd) az eszkozlista.py és a muhely_tartalom.py alapján.
+"""A Döntés közben kötet gyakorlatoldalainak előállítása (gyakorlat/muhelyek/NN.qmd) az eszkozlista.py és a muhely_tartalom.py alapján.
 Futtatás a tároló gyökeréből: python3 _shared/scripts/muhelyek.py"""
 import json, re, sys
 from pathlib import Path
@@ -8,13 +8,24 @@ from eszkozlista import MUHELYEK, WEB, munkafuzet, notebook, colab
 from muhely_tartalom import T
 GY = Path(__file__).resolve().parents[2]
 kartyak = json.loads((GY / "gyakorlat/alkalmazasok/src/kartyak.json").read_text(encoding="utf-8"))
-MAG = {1: 1150, 26: 1250, 22: 1200, 24: 1300, 23: 1250, 25: 1250, 16: 1350}
-for n, fajl, app, e, nb, cim in MUHELYEK:
+MAG = {1: 1150, 25: 1250, 21: 1200, 23: 1300, 22: 1250, 24: 1250, 15: 1350}
+CSOP = {}
+for sor in MUHELYEK: CSOP.setdefault(sor[0], []).append(sor)
+def osszevont(n):
+    t = {k: list(v) for k, v in T[n].items()}
+    if f"{n}b" in T:
+        for k, v in T[f"{n}b"].items(): t[k] = t[k] + list(v)
+    return t
+for n, sorok in CSOP.items():
+    _, fajl, app, e, nb, cim = sorok[0]
     fej = (GY / f"kezikonyv/fejezetek/{fajl}.qmd").read_text(encoding="utf-8").splitlines()[0]
     fcim = re.match(r"# (.+?) \{", fej).group(1)
     src = (GY / f"gyakorlat/alkalmazasok/src/{app}.js").read_text(encoding="utf-8")
     nezetek = re.findall(r"^\s{4}'?([FDK]\d{2}[ab]?)'?: \{cim: '([^']+)'", src, re.M)
-    t = T[n]; L = []
+    for _, _, app2, _, _, _ in sorok[1:]:
+        src2 = (GY / f"gyakorlat/alkalmazasok/src/{app2}.js").read_text(encoding="utf-8")
+        nezetek += re.findall(r"^\s{4}'?([FDK]\d{2}[ab]?)'?: \{cim: '([^']+)'", src2, re.M)
+    t = osszevont(n); L = []
     L.append(f"# {cim} {{#sec-muhely-{n:02d}}}\n")
     L.append("::: {.cel}\nA műhely végére képes leszel\n\n" + "\n".join(f"- {c};" for c in t["cel"][:-1]) + f"\n- {t['cel'][-1]}.\n:::\n")
     L.append(f"**Háttér:** [{n}. fejezet – {fcim}]({WEB}/kezikonyv/fejezetek/{fajl}.html). A műhely a fejezet kártyáihoz tartozó interaktív nézeteket, "
@@ -34,10 +45,10 @@ for n, fajl, app, e, nb, cim in MUHELYEK:
         if nb: L.append(f"- **{notebook(n)}** – [megnyitás Google Colabban]({colab(n)}). A notebook a kézikönyv számait reprodukálja és ellenőrzi; a végén a fejezet Python-demói következnek, változtatás nélkül.")
         L.append("")
     L.append("## Mintapromptok {.unnumbered}\n")
-    L.append("A mintapromptok általános nyelvi modellekkel használhatók. A válasz számait mindig vesd össze az alkalmazás, a munkafüzet vagy a notebook eredményével, és a ténybeli állításokat kösd forráshoz (lásd a kézikönyv 27. fejezetét).\n")
+    L.append("A mintapromptok általános nyelvi modellekkel használhatók. A válasz számait mindig vesd össze az alkalmazás, a munkafüzet vagy a notebook eredményével, és a ténybeli állításokat kösd forráshoz (lásd a kézikönyv 26. fejezetét).\n")
     for k, pr in enumerate(t["prompt"], 1):
         L.append(f"::: {{.prompt title=\"{k}. mintaprompt\"}}\n{pr}\n:::\n")
-    if n == 28:
+    if n == 27:
         L.append("## A saját döntési projekt menete {.unnumbered}\n")
         L.append("![A saját döntési projekt lépései és átadandó dokumentumai. A visszafelé mutató nyilak a feltevések újragondolását jelölik.](../abrak/gen/projekt.svg){#fig-projekt width=100%}\n")
         L.append("A projekt minden lépéséhez egy-egy mintaprompt tartozik; a lépések sorrendje kötött, az időzítés a kurzus rendjéhez igazodik.\n")
@@ -54,4 +65,4 @@ for n, fajl, app, e, nb, cim in MUHELYEK:
     L.append("\n".join(f"- {s}" for s in t["szemp"]) + "\n")
     L.append("::: {.onell}\n" + "\n".join(f"{k}. {q}" for k, (q, a) in enumerate(t["onell"], 1)) + "\n\n::: {.megoldas}\n" + "\n".join(f"{k}. {a}" for k, (q, a) in enumerate(t["onell"], 1)) + "\n:::\n:::\n")
     (GY / f"gyakorlat/muhelyek/{n:02d}.qmd").write_text("\n".join(L), encoding="utf-8")
-print("műhelyoldalak: 28")
+print("gyakorlatoldalak:", len(CSOP))

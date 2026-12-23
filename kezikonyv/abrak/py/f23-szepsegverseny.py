@@ -1,4 +1,4 @@
-"""A kétharmados szépségverseny: gondolkodási szintek és ismételt játék (23. fejezet)."""
+"""A kétharmados szépségverseny: gondolkodási szintek és ismételt játék (22. fejezet)."""
 import numpy as np
 from math import exp, factorial
 from _stilus import plt, PE, ment, tizedesvesszo

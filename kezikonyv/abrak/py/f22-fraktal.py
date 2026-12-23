@@ -1,4 +1,4 @@
-"""Káoszjáték, dobozszámlálás és Mandelbrot-halmaz (22. fejezet)."""
+"""Káoszjáték, dobozszámlálás és Mandelbrot-halmaz (21. fejezet)."""
 import numpy as np
 from _stilus import plt, PE, ment, tizedesvesszo
 

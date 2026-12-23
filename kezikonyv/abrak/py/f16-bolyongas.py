@@ -1,4 +1,4 @@
-"""Véletlen bolyongás: ezer képesség nélküli alapkezelő győzelmi többlete (16. fejezet)."""
+"""Véletlen bolyongás: ezer képesség nélküli alapkezelő győzelmi többlete (15. fejezet)."""
 import numpy as np
 from _stilus import plt, PE, ment
 

@@ -15,16 +15,16 @@ A *Döntés közben* 21 munkafüzete. Makrót nem tartalmaznak, minden számít�
 | [E12.xlsx](E12.xlsx) | [12. Érintettek és stabilitás](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/muhelyek/12.html) |
 | [E13.xlsx](E13.xlsx) | [13. Portfólióválasztó](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/muhelyek/13.html) |
 | [E14.xlsx](E14.xlsx) | [14. Döntési fa visszagöngyölítése](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/muhelyek/14.html) |
-| [E15.xlsx](E15.xlsx) | [15. Az információ értéke](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/muhelyek/15.html) |
-| [E16.xlsx](E16.xlsx) | [16. Szimulációs eloszlás](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/muhelyek/16.html) |
-| [E17.xlsx](E17.xlsx) | [17. Stresszteszt és megbánás](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/muhelyek/17.html) |
-| [E19.xlsx](E19.xlsx) | [19. Készlet és visszacsatolás](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/muhelyek/19.html) |
-| [E20.xlsx](E20.xlsx) | [20. Markov-állapotok](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/muhelyek/20.html) |
-| [E23.xlsx](E23.xlsx) | [23. Stratégiai reakció](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/muhelyek/23.html) |
-| [E24.xlsx](E24.xlsx) | [24. Közös erőforrás és ösztönző](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/muhelyek/24.html) |
-| [E25.xlsx](E25.xlsx) | [25. Közös előrejelzés és tanulás](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/muhelyek/25.html) |
-| [E26.xlsx](E26.xlsx) | [26. Csapatmunka és reflexió](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/muhelyek/26.html) |
-| [E28.xlsx](E28.xlsx) | [28. Integrált döntési feljegyzés](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/muhelyek/28.html) |
+| [E14b.xlsx](E14b.xlsx) | [15. Az információ értéke](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/muhelyek/15.html) |
+| [E15.xlsx](E15.xlsx) | [16. Szimulációs eloszlás](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/muhelyek/16.html) |
+| [E16.xlsx](E16.xlsx) | [17. Stresszteszt és megbánás](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/muhelyek/17.html) |
+| [E18.xlsx](E18.xlsx) | [19. Készlet és visszacsatolás](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/muhelyek/19.html) |
+| [E19.xlsx](E19.xlsx) | [20. Markov-állapotok](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/muhelyek/20.html) |
+| [E22.xlsx](E22.xlsx) | [23. Stratégiai reakció](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/muhelyek/23.html) |
+| [E23.xlsx](E23.xlsx) | [24. Közös erőforrás és ösztönző](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/muhelyek/24.html) |
+| [E24.xlsx](E24.xlsx) | [25. Közös előrejelzés és tanulás](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/muhelyek/25.html) |
+| [E25.xlsx](E25.xlsx) | [26. Csapatmunka és reflexió](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/muhelyek/26.html) |
+| [E27.xlsx](E27.xlsx) | [28. Integrált döntési feljegyzés](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/muhelyek/28.html) |
 
 ## Újragenerálás
 

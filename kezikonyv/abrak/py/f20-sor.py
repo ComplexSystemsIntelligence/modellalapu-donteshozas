@@ -1,4 +1,4 @@
-"""Átlagos ügyintézési idő a kihasználtság függvényében: külön és közös sor (20. fejezet)."""
+"""Átlagos ügyintézési idő a kihasználtság függvényében: külön és közös sor (19. fejezet)."""
 import math
 import numpy as np
 from _stilus import plt, PE, ment, tizedesvesszo

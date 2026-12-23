@@ -1,71 +1,69 @@
-# Stresszteszt és megbánás {#sec-muhely-17}
+# Előrejelzés-ellenőrző {#sec-muhely-17}
 
 ::: {.cel}
 A műhely végére képes leszel
 
-- forgatókönyvekre maximin és minimax megbánás szerint dönteni;
-- hiányzó stresszesetet azonosítani és hatását kimutatni;
-- a védelmi rétegek függetlenségének feltevését vizsgálni.
+- időrendi tanuló–teszt felosztással modelleket értékelni;
+- hibamértékeket (MAE, RMSE) értelmezni és az adatszivárgást felismerni;
+- az előrejelzés és az oksági hatás kérdését megkülönböztetni.
 :::
 
-**Háttér:** [17. fejezet – Mély bizonytalanság, ritka esemény és robusztus döntés](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/kezikonyv/fejezetek/17-mely-bizonytalansag.html). A műhely a fejezet kártyáihoz tartozó interaktív nézeteket, a munkafüzetet, a notebookot és a feladatokat fogja össze.
+**Háttér:** [17. fejezet – Adatok, előrejelzés, okság és modellvalidálás](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/kezikonyv/fejezetek/17-adatok-oksag.html). A műhely a fejezet kártyáihoz tartozó interaktív nézeteket, a notebookot és a feladatokat fogja össze.
 
 ## Az alkalmazás {.unnumbered}
 
 ::: {.content-visible when-format="html"}
 ```{=html}
-<iframe class="alkalmazas" src="../alkalmazasok/h17-stresszteszt.html" title="Stresszteszt és megbánás" loading="lazy" style="width:100%;height:1150px;border:1px solid #d8dee6;border-radius:4px"></iframe>
+<iframe class="alkalmazas" src="../alkalmazasok/h17-elorejelzes.html" title="Előrejelzés-ellenőrző" loading="lazy" style="width:100%;height:1150px;border:1px solid #d8dee6;border-radius:4px"></iframe>
 ```
 :::
 
-[Az alkalmazás megnyitása külön lapon](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h17-stresszteszt.html). A nézetek közvetlenül is elérhetők:
+[Az alkalmazás megnyitása külön lapon](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h17-elorejelzes.html). A nézetek közvetlenül is elérhetők:
 
-- [K14 – Forgatókönyvek és megbánás](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h17-stresszteszt.html#K14)
-- [D39 – Hiányzó stresszeset](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h17-stresszteszt.html#D39)
-- [D30 – Védelmi rétegek](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h17-stresszteszt.html#D30)
+- [K15 – Tanuló–teszt felosztás](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h17-elorejelzes.html#K15)
+- [D41 – Két fekete doboz](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h17-elorejelzes.html#D41)
 
 Minden nézet ugyanazt az ívet követi: előbb rögzíted a tippedet, aztán kísérletezel, végül egy mondatban leírod, melyik feltevésen múlik a következtetés. A bevitt adatok csak a saját böngésződben maradnak.
 
 ## Feladatok {.unnumbered}
 
-1. Tippeld meg a minimax megbánás választását, majd ellenőrizd a **K14** nézetben (A).
-2. Kapcsolj ki egy forgatókönyvet: melyiken múlik a választás?
-3. A **D39** nézetben add hozzá a hiányzó stresszesetet, és mérd meg D megbánásának változását.
-4. A **D30** nézetben kapcsold össze közös okkal két réteget. Hányszorosára nő a kockázat?
-5. Az **E17** munkafüzetben és az **N17** notebookban számold újra a megbánási táblát, és fogalmazz meg egy adaptív jelzőszámot.
+1. Tippeld meg a legjobb modellt, majd ellenőrizd a **K15** nézetben (regresszió, MAE 23,5).
+2. Kapcsold be a szivárgásos illesztést: mennyivel tűnik jobbnak a modell, és miért félrevezető ez?
+3. Mozgasd a tanuló–teszt határt: mennyire stabil a modellek sorrendje?
+4. A **D41** nézetben fedd fel a két modell feltevéseit, és alkalmazd a beavatkozást. Melyik modellre építenél létszámdöntést?
+5. Az **N17** notebookban ellenőrizd, hogy a tesztadat nem vesz részt az illesztésben.
 
 ## Munkafüzet és notebook {.unnumbered}
 
-- **E17.xlsx** – [letöltés](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/munkafuzetek/E17.xlsx). Makró nélküli Excel-munkafüzet látható képletekkel; az *Ellenőrzés* lap a kézikönyv referenciaértékeivel veti össze az eredményt.
 - **N17.ipynb** – [megnyitás Google Colabban](https://colab.research.google.com/github/ComplexSystemsIntelligence/modellalapu-donteshozas/blob/main/gyakorlat/notebookok/N17.ipynb). A notebook a kézikönyv számait reprodukálja és ellenőrzi; a végén a fejezet Python-demói következnek, változtatás nélkül.
 
 ## Mintapromptok {.unnumbered}
 
-A mintapromptok általános nyelvi modellekkel használhatók. A válasz számait mindig vesd össze az alkalmazás, a munkafüzet vagy a notebook eredményével, és a ténybeli állításokat kösd forráshoz (lásd a kézikönyv 27. fejezetét).
+A mintapromptok általános nyelvi modellekkel használhatók. A válasz számait mindig vesd össze az alkalmazás, a munkafüzet vagy a notebook eredményével, és a ténybeli állításokat kösd forráshoz (lásd a kézikönyv 26. fejezetét).
 
 ::: {.prompt title="1. mintaprompt"}
-Egy döntés öt forgatókönyvének eredménytáblája: [tábla]. Számold ki a maximin és a minimax megbánás választását, és mutasd meg a megbánási táblát. Javasolj egy hiányzó stresszesetet, de a hatását ne számszerűsítsd adat nélkül.
+Egy idősoros előrejelzés értékelését terveztük [leírás]. Ellenőrizd, van-e adatszivárgás (jövőbeli információ a tanulóadatban, a tesztadaton végzett illesztés vagy paraméterválasztás), és javasolj helyes időrendi felosztást.
 :::
 
 ::: {.prompt title="2. mintaprompt"}
-Az alábbi védelmi rétegek hibavalószínűségei [lista]. Ellenőrizd, hogy a rétegek függetlenek-e, és nevezz meg lehetséges közös okokat.
+Két változó között pozitív együttjárást látunk [leírás]. Sorold fel a lehetséges zavaró tényezőket, és mondd meg, milyen adat vagy elemzés kellene az oksági hatás becsléséhez. Ne állíts oksági hatást az együttjárásból.
 :::
 
 ## Ellenőrző szempontok {.unnumbered}
 
-- A megbánás forgatókönyvenként az abban legjobbhoz mért.
-- A választás érzékenysége a forgatókönyvkészletre vizsgált.
-- A hiányzó stresszeset indokolt.
-- A közös ok hatása számszerűsített.
+- A felosztás időrendi, és a tesztadat nem vesz részt az illesztésben.
+- A hibamértékek helyesen számoltak és értelmezettek.
+- A szivárgás hatása ki van mutatva.
+- Az oksági következtetés a zavaró tényezőt figyelembe veszi.
 
 ::: {.onell}
-1. Miért választhat a minimax megbánás más jelöltet, mint a forgatókönyvenkénti többség?
-2. Mi a mély bizonytalanság?
-3. Miért veszélyes a védelmi rétegek függetlenségét feltételezni?
+1. Miért nem véletlenszerű a felosztás idősornál?
+2. Mit jelent, hogy a nyers meredekség +0,22, a kiigazított −1,43?
+3. Miért lehet két fekete doboz azonos múltbeli hibával mégis eltérő a beavatkozásnál?
 
 ::: {.megoldas}
-1. Mert nem a nyert forgatókönyvek számát, hanem a legrosszabb esetben elszenvedett lemaradást nézi; D három forgatókönyvben nyer, de kettőben nagyot veszít.
-2. Amikor a lehetséges kimenetek valószínűségei sem ismertek, vagy nem egyeztethetők; ilyenkor robusztus szabályok és adaptív tervek kellenek.
-3. Mert a közös ok egyszerre több réteget gyengít, és a valódi kockázat sokszorosa lehet a független számításnak.
+1. Mert a véletlen felosztás jövőbeli információt visz a tanulóadatba, és a teszthiba túl optimista lesz.
+2. Hogy a létszám és a várakozás együttjárását a kereslet mint közös ok okozza; a keresletre kiigazítva a létszám valódi hatása csökkenti a várakozást.
+3. Mert más összefüggést tanultak meg (együttjárást vagy oksági hatást); beavatkozáskor csak az oksági összefüggés marad érvényben.
 :::
 :::

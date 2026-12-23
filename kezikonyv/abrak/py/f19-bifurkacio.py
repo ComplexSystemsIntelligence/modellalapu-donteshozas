@@ -1,4 +1,4 @@
-"""A logisztikus leképezés bifurkációs ábrája és Ljapunov-exponense (19. fejezet)."""
+"""A logisztikus leképezés bifurkációs ábrája és Ljapunov-exponense (18. fejezet)."""
 import numpy as np
 from _stilus import plt, PE, ment, tizedesvesszo
 

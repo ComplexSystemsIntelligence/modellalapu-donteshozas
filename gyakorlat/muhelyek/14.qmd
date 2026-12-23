@@ -5,10 +5,13 @@ A műhely végére képes leszel
 
 - döntési fát felrajzolni és visszagöngyölítéssel megoldani;
 - a kockázati attitűdöt exponenciális hasznossággal és biztos egyenértékkel kezelni;
-- döntési küszöböt számítani.
+- döntési küszöböt számítani;
+- Bayes-tétellel priorból poszteriort számítani;
+- a tökéletes és a mintainformáció várható értékét kiszámítani;
+- eldönteni, megéri-e egy információgyűjtés a díját.
 :::
 
-**Háttér:** [14. fejezet – Döntési fák, valószínűség és hasznosság](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/kezikonyv/fejezetek/14-dontesi-fak.html). A műhely a fejezet kártyáihoz tartozó interaktív nézeteket, a munkafüzetet, a notebookot és a feladatokat fogja össze.
+**Háttér:** [14. fejezet – Döntési fák, valószínűség és az információ értéke](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/kezikonyv/fejezetek/14-dontesi-fak.html). A műhely a fejezet kártyáihoz tartozó interaktív nézeteket, a munkafüzetet, a notebookot és a feladatokat fogja össze.
 
 ## Az alkalmazás {.unnumbered}
 
@@ -21,6 +24,7 @@ A műhely végére képes leszel
 [Az alkalmazás megnyitása külön lapon](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h14-dontesi-fa.html). A nézetek közvetlenül is elérhetők:
 
 - [K12 – Visszagöngyölítés](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h14-dontesi-fa.html#K12)
+- [K13 – Bayes, EVPI és EVSI](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h14-dontesi-fa.html#K13)
 
 Minden nézet ugyanazt az ívet követi: előbb rögzíted a tippedet, aztán kísérletezel, végül egy mondatban leírod, melyik feltevésen múlik a következtetés. A bevitt adatok csak a saját böngésződben maradnak.
 
@@ -31,6 +35,11 @@ Minden nézet ugyanazt az ívet követi: előbb rögzíted a tippedet, aztán k�
 3. Keresd meg azt a kockázattűrést, amelynél a két jegy egyenértékű (R* ≈ 493).
 4. Számold ki a kockázatsemleges és a kockázatkerülő döntési küszöböt (0,5 és 0,339).
 5. Az **E14** munkafüzetben és az **N14** notebookban rajzold fel és oldd meg a CASE07 bevezetési döntésének fáját.
+6. Tippeld meg a poszteriort pozitív felmérés után, majd ellenőrizd a **K13** nézetben (0,727).
+7. Keresd meg azt a felmérési díjat, amelynél a felmérés már nem éri meg (EVSI = 9,6).
+8. Állítsd tökéletes jelzésre: teljesül-e az EVSI = EVPI?
+9. Vizsgáld meg, milyen priornál a legnagyobb az információ értéke.
+10. Az **E14b** munkafüzetben és az **N14b** notebookban számold újra a CASE07 értékeit (EV 6; EVPI 18; EVSI 9,6).
 
 ## Munkafüzet és notebook {.unnumbered}
 
@@ -39,7 +48,7 @@ Minden nézet ugyanazt az ívet követi: előbb rögzíted a tippedet, aztán k�
 
 ## Mintapromptok {.unnumbered}
 
-A mintapromptok általános nyelvi modellekkel használhatók. A válasz számait mindig vesd össze az alkalmazás, a munkafüzet vagy a notebook eredményével, és a ténybeli állításokat kösd forráshoz (lásd a kézikönyv 27. fejezetét).
+A mintapromptok általános nyelvi modellekkel használhatók. A válasz számait mindig vesd össze az alkalmazás, a munkafüzet vagy a notebook eredményével, és a ténybeli állításokat kösd forráshoz (lásd a kézikönyv 26. fejezetét).
 
 ::: {.prompt title="1. mintaprompt"}
 Egy döntési helyzetet írok le [leírás]. Rajzold fel a döntési fát szövegesen (döntési, véletlen és végcsomópontok, valószínűségek, kimenetek), és ellenőrizd, hogy minden véletlen csomópontban 1 a valószínűségek összege. A valószínűségeket ne találd ki: ahol hiányoznak, kérdezz.
@@ -49,21 +58,39 @@ Egy döntési helyzetet írok le [leírás]. Rajzold fel a döntési fát szöve
 Magyarázd el legfeljebb 100 szóban, miért választhat egy kockázatkerülő döntéshozó nagyobb várható költségű, de biztos lehetőséget, és mit jelent a biztos egyenérték.
 :::
 
+::: {.prompt title="3. mintaprompt"}
+Egy döntéshez a következő adatokat ismerem: prior, kimenetek, egy teszt érzékenysége és specificitása [adatok]. Számold ki lépésenként a poszteriorokat, az EVPI-t és az EVSI-t, természetes gyakoriságokkal is (1000 esetre).
+:::
+
+::: {.prompt title="4. mintaprompt"}
+Fogalmazz meg legfeljebb 100 szóban egy indoklást arról, miért éri meg (vagy nem) egy piackutatás a díját, csak a megadott számokat használva [számok].
+:::
+
 ## Ellenőrző szempontok {.unnumbered}
 
 - A fa minden csomópontja és ága helyes, a valószínűségek összege 1.
 - A visszagöngyölítés lépései láthatók.
 - A kockázati attitűd paramétere indokolt.
 - A döntési küszöb számítása helyes.
+- A poszteriorok számítása helyes, és természetes gyakoriságokkal is ellenőrzött.
+- Az EVPI és az EVSI definíciója helyesen alkalmazott.
+- A nettó érték döntési következtetést ad.
+- Az érzékenység (prior, díj) vizsgált.
 
 ::: {.onell}
 1. Mi a visszagöngyölítés?
 2. Mit jelent, hogy a korai jegy biztos egyenértéke 425 (R = 300)?
 3. Mi a kockázatsemleges döntési küszöb a vonatpéldában?
+4. Miért nem lehet az EVSI nagyobb az EVPI-nél?
+5. Mikor ér az információ a legtöbbet?
+6. Mi a P(+) a CASE07-ben?
 
 ::: {.megoldas}
 1. A fa megoldása a végpontoktól visszafelé: a véletlen csomópontban várható értéket, a döntési csomópontban a legjobb ágat vesszük.
 2. Hogy a kockázatkerülő döntéshozó a korai jegy kockázatos kimenetét egy biztos 425-ös költséggel tartja egyenértékűnek, ezért a biztos 400-as későbbi jegyet választja.
 3. p* = (400 − 200)/400 = 0,5; ennél nagyobb lekésési esélynél a későbbi jegy a jobb.
+4. Mert a tökéletes információ minden bizonytalanságot megszüntet; egy tökéletlen jelzés legfeljebb ennyit érhet.
+5. Amikor a döntés a prior mellett bizonytalan, vagyis a jelzés megváltoztathatja a választást; ha a döntés minden jelzés mellett ugyanaz, az információ értéke nulla.
+6. 0,8 · 0,4 + 0,2 · 0,6 = 0,44.
 :::
 :::

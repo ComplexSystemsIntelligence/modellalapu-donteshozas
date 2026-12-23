@@ -43,6 +43,6 @@ C2.electre = (w = C2.W, c0 = 0.65, d0 = 0.40, idx = C2.szurt()) => {
   return {C, D, S}; };
 C2.borda = rangsorok => { const p = {}; rangsorok.forEach(r => [...r].forEach((a, k) => p[a] = (p[a] || 0) + r.length - 1 - k)); return p; };
 C2.condorcet = rangsorok => { const alt = [...rangsorok[0]]; const gy = alt.filter(a => alt.every(b => a === b || rangsorok.filter(r => r.indexOf(a) < r.indexOf(b)).length * 2 > rangsorok.length)); return gy[0] || null; };
-// forgatókönyvek (F17): additív érték A–D-re
+// forgatókönyvek (F16): additív érték A–D-re
 C2.forgatokonyvek = {'bázis': [71.75, 69.125, 61.75, 73.375], 'energiaár-ugrás': [67.71, 62.25, 52.05, 63.13], 'infrastruktúra-kiesés': [71.75, 68.38, 54.25, 65.31], 'pénzügyi szigor': [66.5, 67.38, 60.0, 68.12], 'nagy futás': [65.61, 64.39, 58.41, 69.89]};
 if (typeof module !== 'undefined') module.exports = C2;

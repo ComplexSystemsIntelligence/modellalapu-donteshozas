@@ -1,46 +1,38 @@
-# Szimulációs eloszlás {#sec-muhely-16}
+# Stresszteszt és megbánás {#sec-muhely-16}
 
 ::: {.cel}
 A műhely végére képes leszel
 
-- Monte Carlo-szimulációt bemeneti eloszlásokkal és függőséggel felépíteni;
-- kvantiliseket, túllépési esélyt és szimulációs hibát értelmezni;
-- a korreláció hatását a döntésre kimutatni;
-- a centrális határeloszlás-tételt szimulációval szemléltetni és feltételét felismerni;
-- folyamatképességi mutatókat (Cp, Cpk) és selejtarányt számítani;
-- sikersorozatok szerencse által magyarázható gyakoriságát becsülni.
+- forgatókönyvekre maximin és minimax megbánás szerint dönteni;
+- hiányzó stresszesetet azonosítani és hatását kimutatni;
+- a védelmi rétegek függetlenségének feltevését vizsgálni.
 :::
 
-**Háttér:** [16. fejezet – Monte Carlo-szimuláció és bizonytalan következmények](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/kezikonyv/fejezetek/16-monte-carlo.html). A műhely a fejezet kártyáihoz tartozó interaktív nézeteket, a munkafüzetet, a notebookot és a feladatokat fogja össze.
+**Háttér:** [16. fejezet – Mély bizonytalanság, ritka esemény és robusztus döntés](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/kezikonyv/fejezetek/16-mely-bizonytalansag.html). A műhely a fejezet kártyáihoz tartozó interaktív nézeteket, a munkafüzetet, a notebookot és a feladatokat fogja össze.
 
 ## Az alkalmazás {.unnumbered}
 
 ::: {.content-visible when-format="html"}
 ```{=html}
-<iframe class="alkalmazas" src="../alkalmazasok/h16-szimulacio.html" title="Szimulációs eloszlás" loading="lazy" style="width:100%;height:1350px;border:1px solid #d8dee6;border-radius:4px"></iframe>
+<iframe class="alkalmazas" src="../alkalmazasok/h16-stresszteszt.html" title="Stresszteszt és megbánás" loading="lazy" style="width:100%;height:1150px;border:1px solid #d8dee6;border-radius:4px"></iframe>
 ```
 :::
 
-[Az alkalmazás megnyitása külön lapon](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h16-szimulacio.html). A nézetek közvetlenül is elérhetők:
+[Az alkalmazás megnyitása külön lapon](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h16-stresszteszt.html). A nézetek közvetlenül is elérhetők:
 
-- [D38 – Monte Carlo-költségmodell](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h16-szimulacio.html#D38)
-- [K28 – Centrális határeloszlás-tétel](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h16-szimulacio.html#K28)
-- [K29 – Folyamatképesség és hat szigma](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h16-szimulacio.html#K29)
-- [K30 – Szerencse és képesség](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h16-szimulacio.html#K30)
+- [K14 – Forgatókönyvek és megbánás](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h16-stresszteszt.html#K14)
+- [D39 – Hiányzó stresszeset](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h16-stresszteszt.html#D39)
+- [D30 – Védelmi rétegek](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h16-stresszteszt.html#D30)
 
 Minden nézet ugyanazt az ívet követi: előbb rögzíted a tippedet, aztán kísérletezel, végül egy mondatban leírod, melyik feltevésen múlik a következtetés. A bevitt adatok csak a saját böngésződben maradnak.
 
 ## Feladatok {.unnumbered}
 
-1. Tippeld meg, melyik jelöltnél legnagyobb a keret túllépésének esélye, majd ellenőrizd a **D38** nézetben.
-2. Kapcsold be a rögzített mintatáblát: egyeznek-e a számok a munkafüzettel és a notebookkal?
-3. Állítsd a korrelációt 0-ra: hogyan változik a P(D olcsóbb, mint A)? (16,4% helyett 18,6%)
-4. Növeld a javítási esélyt: melyik jelölt kockázata nő a legjobban?
-5. Figyeld a konvergenciagörbét: hány minta kell ahhoz, hogy az A–D különbség becslése stabil legyen?
-6. A **K28** nézetben futtasd az animációt kockával, exponenciális és Cauchy-eloszlással. Melyiknél nem simul a hisztogram normálissá, és miért?
-7. A **K29** nézetben számold ki Évi gépének Cp- és Cpk-értékét (1,11 és 0,94), majd hasonlítsd össze a középre állítás és a szóráscsökkentés hatását a selejtre.
-8. A **K30** nézetben becsüld meg, ezer kezelőből hánynak lesz öt győztes éve pusztán szerencséből (kb. 31). Mennyi idő kell, hogy a képességes kis csoport elváljon a szerencsésektől?
-9. Az **E16** munkafüzetben a rögzített mintatáblán, az **N16** notebookban 20 000 mintán számold újra az eredményeket.
+1. Tippeld meg a minimax megbánás választását, majd ellenőrizd a **K14** nézetben (A).
+2. Kapcsolj ki egy forgatókönyvet: melyiken múlik a választás?
+3. A **D39** nézetben add hozzá a hiányzó stresszesetet, és mérd meg D megbánásának változását.
+4. A **D30** nézetben kapcsold össze közös okkal két réteget. Hányszorosára nő a kockázat?
+5. Az **E16** munkafüzetben és az **N16** notebookban számold újra a megbánási táblát, és fogalmazz meg egy adaptív jelzőszámot.
 
 ## Munkafüzet és notebook {.unnumbered}
 
@@ -49,37 +41,31 @@ Minden nézet ugyanazt az ívet követi: előbb rögzíted a tippedet, aztán k�
 
 ## Mintapromptok {.unnumbered}
 
-A mintapromptok általános nyelvi modellekkel használhatók. A válasz számait mindig vesd össze az alkalmazás, a munkafüzet vagy a notebook eredményével, és a ténybeli állításokat kösd forráshoz (lásd a kézikönyv 27. fejezetét).
+A mintapromptok általános nyelvi modellekkel használhatók. A válasz számait mindig vesd össze az alkalmazás, a munkafüzet vagy a notebook eredményével, és a ténybeli állításokat kösd forráshoz (lásd a kézikönyv 26. fejezetét).
 
 ::: {.prompt title="1. mintaprompt"}
-Egy költségmodell bizonytalan bemenetei: [lista]. Javasolj mindegyikhez eloszlástípust és paramétert indoklással, és jelezd, mely bemenetek lehetnek korreláltak. Adatot ne találj ki; ahol nincs alap, javasolj tartományt és jelöld bizonytalannak.
+Egy döntés öt forgatókönyvének eredménytáblája: [tábla]. Számold ki a maximin és a minimax megbánás választását, és mutasd meg a megbánási táblát. Javasolj egy hiányzó stresszesetet, de a hatását ne számszerűsítsd adat nélkül.
 :::
 
 ::: {.prompt title="2. mintaprompt"}
-Ez egy szimuláció eredménye [táblázat]. Írj belőle legfeljebb 120 szavas összefoglalót egy vezetőnek, amely a kvantiliseket és a túllépési esélyt is közli, és nem állít a táblázatnál többet.
+Az alábbi védelmi rétegek hibavalószínűségei [lista]. Ellenőrizd, hogy a rétegek függetlenek-e, és nevezz meg lehetséges közös okokat.
 :::
 
 ## Ellenőrző szempontok {.unnumbered}
 
-- A bemeneti eloszlások indokoltak.
-- A függőség kezelése dokumentált.
-- A kvantilisek és a túllépési esély helyesen számoltak.
-- A szimulációs hiba (mintaszám) megítélt.
-- A folyamatképesség csak stabil folyamatra értelmezett, és a hat szigma eltolási feltevése meg van nevezve.
-- A sikersorozatok értékelése a próbálkozók számát is figyelembe veszi.
+- A megbánás forgatókönyvenként az abban legjobbhoz mért.
+- A választás érzékenysége a forgatókönyvkészletre vizsgált.
+- A hiányzó stresszeset indokolt.
+- A közös ok hatása számszerűsített.
 
 ::: {.onell}
-1. Miért változik a P(D < A) a korrelációval?
-2. Mi a szimulációs hiba, és hogyan csökkenthető?
-3. Miért nagyobb D túllépési esélye, mint B-é, bár D átlaga kisebb?
-4. Miért nem simul normálissá a Cauchy-eloszlású tagok átlaga?
-5. Mit jelent a hat szigma 3,4 ppm-es célértéke?
+1. Miért választhat a minimax megbánás más jelöltet, mint a forgatókönyvenkénti többség?
+2. Mi a mély bizonytalanság?
+3. Miért veszélyes a védelmi rétegek függetlenségét feltételezni?
 
 ::: {.megoldas}
-1. Mert az energiaár közös tényezője mindkét jelölt költségét együtt mozgatja; korrelált bemeneteknél a különbség szórása kisebb.
-2. A véges mintaszám miatti ingadozás; a standard hiba a minták számának négyzetgyökével arányosan csökken.
-3. Mert D-nél a ritka, nagy javítási tétel vastagabb jobb oldali farkat ad.
-4. Mert a Cauchy-eloszlásnak nincs véges várható értéke és szórása, így a centrális határeloszlás-tétel feltétele nem teljesül.
-5. A ±6σ-s tűrés melletti selejtarányt arra az esetre, ha a folyamat átlaga hosszú távon 1,5σ-t elvándorol; középre állított folyamatnál a selejt kb. 0,002 ppm lenne.
+1. Mert nem a nyert forgatókönyvek számát, hanem a legrosszabb esetben elszenvedett lemaradást nézi; D három forgatókönyvben nyer, de kettőben nagyot veszít.
+2. Amikor a lehetséges kimenetek valószínűségei sem ismertek, vagy nem egyeztethetők; ilyenkor robusztus szabályok és adaptív tervek kellenek.
+3. Mert a közös ok egyszerre több réteget gyengít, és a valódi kockázat sokszorosa lehet a független számításnak.
 :::
 :::

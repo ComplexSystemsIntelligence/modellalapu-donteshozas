@@ -1,4 +1,4 @@
-"""Négy elemi sejtautomata téridő-ábrája (22. fejezet)."""
+"""Négy elemi sejtautomata téridő-ábrája (21. fejezet)."""
 import numpy as np
 from matplotlib.colors import ListedColormap
 from _stilus import plt, PE, ment

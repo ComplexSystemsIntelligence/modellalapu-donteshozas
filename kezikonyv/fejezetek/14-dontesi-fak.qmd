@@ -1,155 +1,311 @@
-# Döntési fák, valószínűség és hasznosság {#sec-dontesi-fak}
+# Döntési fák, valószínűség és az információ értéke {#sec-dontesi-fak}
 
 ![](../abrak/gen/terkep-14.svg){width=100%}
 
-::: {.kartya kartya="F14" title="Mennyit ér neked a biztosabb indulás?" demo="h14-dontesi-fa#K12"}
-Bori a két kisgyerekével Budapesten tölt egy szombatot. A múzeumi program után olcsóbb, korai vonatjegyet is vehetne, de ha a búcsúzkodás elhúzódik, könnyen lekésik a vonatot. A drágább, későbbi jegy más kockázattal jár: nyugodtabb délutánt, de fáradtabb gyerekeket ígér.
+::: {.kartya kartya="F14" title="Június 5., hajnali négy óra" demo="h14-dontesi-fa#K12" statusz="valós"}
+1944 júniusában Dwight D. Eisenhower tábornok, a szövetséges erők főparancsnoka a történelem legnagyobb partraszállásáról döntött. A dagály, a hold és a hajnali fény csak néhány napon volt megfelelő: június 5., 6. és 7. körül, utána legközelebb csak két hét múlva. A kiszemelt nap június 5. volt. Június 4-én hajnalban azonban a fő meteorológus, James Stagg skót meteorológus vihart jelzett, és Eisenhower egy nappal elhalasztotta az indulást [@stagg1971].
 
-**A lényeg:** Bizonytalan helyzetben a kimenetelek esélye és a kedvezőtlen kimenetel következménye együtt alakítja a választást.
+Június 4-én este, miközben odakint zuhogott az eső és fújt a szél, Stagg új hírrel érkezett: a viharban rövid szünet várható június 6-ára. Június 5-én hajnalban, a portsmouth-i főhadiszálláson Eisenhower röviden végiggondolta a lehetőségeket. Ha most elindul, és Staggnek igaza van, a partraszállás nehéz, de lehetséges. Ha Stagg téved, a csapatok viharban, szétszórva érnek partot. Ha halaszt, két hétig kell várni, miközben a hatalmas sereg titka kiszivároghat – és senki sem tudja, milyen idő lesz június 19-én. Eisenhower a halasztás helyett az indulást választotta [@ross2014] ([-@fig-dday]. ábra).
 
-**Kérdés:** Mekkora lekésési esélynél választanád inkább a későbbi vonatot?
+Június 6-án az idő valóban elviselhetőre fordult. Június 19-én pedig, a következő lehetséges időpontban, a csatornán évtizedek óta nem látott vihar tört ki, amely napokra megbénította a partraszállás utánpótlását, és az egyik mesterséges kikötőt teljesen tönkretette.
+
+Eisenhower a döntés napján egy rövid üzenetet is írt, arra az esetre, ha a partraszállás kudarcba fullad: abban egyedül magára vállalta a felelősséget. Az üzenet a zsebében maradt [@eisenhower1944].
+
+**A lényeg:** Bizonytalan helyzetben a döntés egy fa: választások és véletlen események váltják egymást. A jó döntés azon múlik, mit tudsz a döntés pillanatában, mennyire valószínűek az egyes kimenetelek, és mennyit érnek neked – nem azon, mi történik végül.
+
+**Kérdés:** Melyik nagy döntésedben volt olyan információ, amely megváltoztatta, mit teszel – és mennyit fizettél volna előre érte?
 :::
 
-Az eddigi fejezetekben a jelöltek következményeit ismertnek tekintettük: tudtuk, mennyibe kerül egy jármű és mekkora a hatótávja. A valóságban a következmények gyakran bizonytalanok, és azon múlnak, mi történik a döntés után: eléri-e a vonatot a társaság, sikeres lesz-e a pilot, emelkedik-e az energiaár. A könyv negyedik része a bizonytalanság kezelésével foglalkozik. Ez a fejezet az alapeszközt, a **döntési fát** mutatja be, a valószínűséggel, a várható értékkel és a kockázati attitűdöt kifejező hasznossággal együtt.
+![1944. június 5., hajnal: a döntés fája. A négyzet a döntés, a körök a véletlen események. Az előrejelzés a döntés előtt érkezett, ezért a fa bal oldalára kerül; az időjárás és a titok sorsa a döntés után dől el.](../abrak/gen/f14-dday.svg){#fig-dday width=100%}
+
+Az eddigi fejezetekben a jelöltek következményeit ismertnek tekintettük: tudtuk, mennyibe kerül egy jármű és mekkora a hatótávja. A valóságban a következmények gyakran bizonytalanok, és azon múlnak, mi történik a döntés után: megérkezik-e időben egy szállítmány, sikeres lesz-e egy pilot, emelkedik-e az energiaár. A könyv negyedik része a bizonytalanság kezelésével foglalkozik. Ez a fejezet az alapeszközt, a **döntési fát** mutatja be: hogyan rajzolj fel egy bizonytalan döntést, hogyan számold ki, melyik ág éri meg jobban, hogyan vedd figyelembe, mennyire kerülöd a kockázatot, hogyan frissítsd a becsléseidet egy új jelzés hatására, és mennyit érdemes fizetni egy információért, mielőtt döntesz.
 
 ::: {.cel}
 A fejezet végére képes leszel
 
-- megkülönböztetni az állapotot, az eseményt, a döntési és a véletlen csomópontot;
-- feltételes valószínűségekkel és várható értékkel számolni;
-- helyesen kezelni a költségeket és az előjeleket a döntési fa útjain;
-- egy fát visszafelé kiértékelni, és feltételes döntési szabályt megfogalmazni;
-- megmagyarázni a kockázati attitűdöt, és várható hasznossággal számolni;
-- elkülöníteni a döntés minőségét a kimeneteltől egy bizonytalan helyzetben.
+- egy bizonytalan döntést döntési fába rendezni, és megkülönböztetni a döntési és a véletlen csomópontot;
+- feltételes valószínűségekkel és várható értékkel számolni, és helyesen könyvelni a költségeket a fa útjain;
+- egy fát visszafelé kiértékelni, feltételes döntési szabályt megfogalmazni és döntési küszöböt számolni;
+- megmagyarázni a kockázati attitűdöt, és várható hasznossággal, biztos egyenértékkel számolni;
+- természetes gyakoriságokkal és Bayes-táblával frissíteni egy valószínűséget, és elkerülni az alapráta elhanyagolását;
+- kiszámítani a tökéletes (EVPI) és a részleges (EVSI) információ várható értékét, és megindokolni, mikor érdemes további adatot gyűjteni;
+- elkülöníteni a döntés minőségét a kimeneteltől.
 :::
 
-A fejezet a döntési fa elemeivel kezd. Ezután a valószínűség, a feltételes valószínűség és a várható érték alapjait foglalja össze, majd a költségek és az előjelek helyes kezelését. A negyedik szakasz a visszagöngyölítést és a feltételes döntési szabályt, az ötödik a kockázati attitűdöt és a várható hasznosságot tárgyalja. A fejezet a kimenetel és a döntésminőség újraértékelésével zárul.
+A fejezet négy nagy részből áll. Az elsőben a döntési fa felépítését és kiértékelését tanulod meg egy egyszerű szállítási döntésen: a csomópontokat, a valószínűségeket, a költségek könyvelését, a visszagöngyölítést és a döntési küszöböt. A második rész azt mutatja meg, mit kezdj azzal, hogy a kockázat nem mindenkinek ugyanannyit ér: a hasznosságot és a biztos egyenértéket. A harmadik rész a Bayes-frissítésé: hogyan változtassa meg egy új jelzés a becslésedet. A negyedik rész a kettőt összeköti, és megmutatja, mennyit ér egy információ, mielőtt döntesz. A fejezet a kimenetel és a döntésminőség különbségével zárul.
 
-## Állapot, esemény, döntési és véletlen csomópont {#sec-fa-elemei}
+## A döntési fa felépítése {#sec-fa-elemei}
 
-A döntési fa a döntés és a bizonytalanság időbeli sorrendjét ábrázolja balról jobbra haladva [@raiffa1968; @clemen2014]. Három csomóponttípusa van ([-@fig-dontesi-fa]. ábra).
+![A döntési fa három építőköve egy egyszerű szállítási döntésen. A végpontokon a teljes út nettó költsége áll; a véletlen csomópont várható költsége 360, a döntési csomópontban a kisebb várható költségű ág nyer.](../abrak/gen/f14-fa.svg){#fig-dontesi-fa width=100%}
 
-- **Döntési csomópont** (négyzet): itt a döntéshozó választ; az ágak a lehetséges alternatívák.
+A döntési fa a döntések és a bizonytalan események időbeli sorrendjét ábrázolja balról jobbra haladva [@raiffa1968; @clemen2014]. Három építőköve van ([-@fig-dontesi-fa]. ábra).
+
+- **Döntési csomópont** (négyzet): itt te választasz; az ágak a lehetséges alternatívák.
 - **Véletlen csomópont** (kör): itt a környezet „választ”; az ágak a lehetséges **események** vagy **állapotok**, valószínűségükkel. Egy véletlen csomópont ágainak valószínűsége együtt 1.
 - **Végpont** (háromszög): itt a teljes út következménye áll, például a nettó költség vagy a nettó haszon.
 
-A fa sorrendje lényeges: ami egy döntési csomóponttól balra van, azt a döntéshozó a döntés pillanatában már tudja; ami jobbra, azt még nem. Ha egy információ a döntés előtt érkezik, a véletlen csomópont a döntési csomópont elé kerül, és ez megváltoztatja a fa szerkezetét és az értékét. Ezt a [-@sec-informacio]. fejezetben részletesen kihasználjuk.
+A fa sorrendje nem formai kérdés. Ami egy döntési csomóponttól balra van, azt a döntés pillanatában már tudod; ami jobbra, azt még nem. Eisenhower fáján Stagg előrejelzése a döntés előtt érkezett, ezért balra került; az időjárás tényleges alakulása a döntés után dőlt el, ezért jobbra. Ha egy információ a döntés előtt érkezik, a véletlen csomópont a döntési csomópont elé kerül, és ez megváltoztatja a fa értékét. A fejezet negyedik része éppen ezt használja ki.
 
-## Valószínűség, feltételes valószínűség és várható érték {#sec-valoszinuseg}
-
-A döntési fában a valószínűségek lehetnek gyakoriságon alapulók (a vonat az esetek 40%-ában indul el pontosan akkor, amikor a program véget ér) vagy szubjektívek (a szakértő 60%-ra becsli egy pilot sikerét). A **szubjektív valószínűség** a döntéselméletben teljes jogú fogalom, ha következetes, és ha kifejezetten rögzítjük, kinek a becslése, és min alapul [@raiffa1968]. A valószínűségek az [-@sec-matematika]. függelékben összefoglalt szabályoknak engedelmeskednek.
-
-A **feltételes valószínűség** $P(B \mid A)$ annak esélye, hogy $B$ bekövetkezik, ha tudjuk, hogy $A$ bekövetkezett. A döntési fa egy véletlen csomópontjának valószínűségei mindig feltételesek az odáig vezető út eseményeire: egy második véletlen csomópont esélyei a fa korábbi eseményeitől függhetnek.
-
-::: {.fogalom title="Várható érték"}
-Egy véletlen csomópont **várható értéke** a kimenetelek valószínűségekkel súlyozott átlaga: $E[X] = \sum_k p_k\,x_k$. A várható érték egy hosszú távú átlag: ha ugyanezt a döntést sokszor, egymástól függetlenül meghoznánk, a kimenetelek átlaga ehhez tartana.
+::: {.eset title="Szállítás a vásárra"}
+Egy gépgyártó cég egy nemzetközi szakvásárra viszi az új bemutatógépét. A közúti szállítás 200 ezer forintba kerül, de a tapasztalatok szerint 0,4 az esélye, hogy a határátkelők és a torlódások miatt nem ér oda a megnyitóra; ekkor az utolsó pillanatban egy pótpéldányt kell légi futárral küldeni, újabb 400 ezer forintért. A légi szállítás eleve 400 ezer forint, és biztosan időben érkezik. A számértékek szemléltetők.
 :::
 
-## Költségek és előjelek a döntési fa útjain {#sec-elojelek}
+### Valószínűség, feltételes valószínűség és várható érték {#sec-valoszinuseg}
+
+A döntési fában a valószínűségek kétféle forrásból jöhetnek. Lehetnek **gyakoriságon** alapulók: a szállítmányok az esetek 40%-ában késtek, amikor ezen az útvonalon a vásár idején szállítottak. És lehetnek **szubjektívek**: egy tapasztalt szakértő 60%-ra becsli egy pilot sikerét, vagy egy meteorológus azt mondja, „nagy eséllyel” lesz szünet a viharban. A szubjektív valószínűség a döntéselméletben teljes jogú fogalom, ha következetes, és ha kifejezetten rögzítjük, kinek a becslése, és min alapul [@raiffa1968]. A valószínűségek az [-@sec-matematika]. függelékben összefoglalt szabályoknak engedelmeskednek.
+
+A **feltételes valószínűség** $P(B \mid A)$ annak esélye, hogy $B$ bekövetkezik, ha tudjuk, hogy $A$ bekövetkezett. A döntési fa egy véletlen csomópontjának valószínűségei mindig feltételesek az odáig vezető út eseményeire: annak esélye, hogy egy pilot után a teljes bevezetés sikeres lesz, attól függ, hogyan sikerült a pilot.
+
+::: {.fogalom title="Várható érték"}
+Egy véletlen csomópont **várható értéke** a kimenetelek valószínűségekkel súlyozott átlaga: $E[X] = \sum_k p_k\,x_k$. A várható érték egy hosszú távú átlag: ha ugyanezt a döntést sokszor, egymástól függetlenül meghoznád, a kimenetelek átlaga ehhez tartana.
+:::
+
+### Költségek és előjelek a fa útjain {#sec-elojelek}
 
 A legtöbb hiba a döntési fákban nem a valószínűségekben, hanem a következmények könyvelésében történik. Két szabály segít.
 
-**Egységes előjel és cél.** Döntsük el, hogy költséget minimalizálunk vagy hasznot maximalizálunk, és tartsuk magunkat ehhez. Ha a végpontokon nettó költség áll, a döntési csomópontban a minimumot választjuk; ha nettó haszon, a maximumot.
+**Egységes előjel és cél.** Döntsd el, hogy költséget minimalizálsz vagy hasznot maximalizálsz, és tartsd magad ehhez. Ha a végpontokon nettó költség áll, a döntési csomópontban a minimumot választod; ha nettó haszon, a maximumot.
 
-**A teljes út nettó következménye a végponton.** A végpontra az egész út összes költségét és hasznát írjuk, egyszer. A vonatjegy példájában a korai jegy 200 ezer forintba kerül; ha a társaság lekési a vonatot, új jegyet kell vennie 400 ezer forintért. A lekésés végpontján tehát a nettó költség $200 + 400 = 600$, nem 400 és nem 200. Ha a 200-at az ágon is levonnánk, és a végponton is szerepeltetnénk, kétszer számolnánk el.
+**A teljes út nettó következménye a végponton.** A végpontra az egész út összes költségét és hasznát írd, egyszer. A szállítási példában a közúti szállítás 200 ezer forint; ha késik, a pótlás további 400 ezer. A késés végpontján tehát a nettó költség $200 + 400 = 600$, nem 400 és nem 200. Ha a 200-at az ágon is levonnád, és a végponton is szerepeltetnéd, kétszer számolnád el.
 
-::: {.eset title="Vonatjegy-dilemma"}
-Egy kiscsoport múzeumi program után utazik haza. A korai vonatra szóló jegy 200 ezer forintba kerül a csoportnak, de a program vége és a vonat indulása között szűk az idő; tapasztalat szerint 0,4 a lekésés esélye, ekkor a következő vonatra új, 400 ezer forintos jegyet kell venni. A későbbi vonatra szóló jegy biztosan elérhető, ára 400 ezer forint. A számértékek szemléltetők.
-:::
-
-## Visszagöngyölítés és feltételes döntési szabály {#sec-visszagongyolites}
+## Mit kezdj egy kész fával? {#sec-visszagongyolites}
 
 ::: {.kartya kartya="K12" title="Visszafelé kell gondolkodni?" demo="h14-dontesi-fa#K12"}
-A döntési fa balról jobbra mutatja az eseményeket: előbb a jegyvásárlás, aztán a vonat. A kiértékelés mégis jobbról balra halad, a végpontoktól a döntésig.
+A döntési fa balról jobbra mutatja az eseményeket: előbb a szállítás módja, aztán az út. A kiértékelés mégis jobbról balra halad, a végpontoktól a döntésig.
 
 **A lényeg:** Egy döntés értékét a későbbi események és döntések várható következményei adják; ezért a fát a végpontoktól visszafelé kell kiértékelni.
 
-**Kérdés:** Mekkora a korai jegy várható költsége, ha a lekésés esélye 0,4?
+**Kérdés:** Mekkora a közúti szállítás várható költsége, ha a késés esélye 0,4?
 :::
 
-A döntési fát a **visszagöngyölítés** (*rollback*) eljárásával értékeljük ki: a végpontoktól haladunk visszafelé. Egy véletlen csomópontban a várható értéket számoljuk, egy döntési csomópontban a cél szerint a legjobb ágat választjuk, a többit levágjuk [@raiffa1968].
+Egy felrajzolt fával négy dolgot tehetsz. **Kiértékelheted**: kiszámolod, melyik ág éri meg jobban. **Döntési szabályt** olvashatsz ki belőle: megtudod, milyen feltételek mellett melyik ág a jobb. **Érzékenységet** vizsgálhatsz: megnézed, mennyire bizonytalan becslés mellett fordul meg a döntés. És **megbeszélheted** másokkal: a fa közös nyelv, amelyen láthatóvá válik, ki mit gondol a valószínűségekről és a következményekről.
 
-A vonatjegy példájában ([-@fig-dontesi-fa]. ábra) a véletlen csomópont várható költsége $0{,}6\cdot200 + 0{,}4\cdot600 = 360$ ezer forint. A döntési csomópontban a korai jegy (360) és a későbbi jegy (400) közül a kisebb várható költségű a korai jegy. Kockázatsemleges döntéshozónak tehát a korai jegyet érdemes venni.
+### Visszagöngyölítés {#sec-rollback}
 
-![A vonatjegy-dilemma döntési fája. A végpontokon a teljes út nettó költsége áll; a véletlen csomópont várható költsége 360, a döntési csomópontban a kisebb várható költségű ág nyer.](../abrak/gen/f14-fa.svg){#fig-dontesi-fa width=100%}
+A döntési fát a **visszagöngyölítés** (*rollback*) eljárásával értékeled ki: a végpontoktól haladsz visszafelé. Egy véletlen csomópontban a várható értéket számolod, egy döntési csomópontban a cél szerint a legjobb ágat választod, a többit levágod [@raiffa1968].
 
-A döntési fa eredménye nem egyetlen szám, hanem egy **feltételes döntési szabály**. A korai jegy várható költsége $200 + 400p$, ahol $p$ a lekésés esélye; ez akkor kisebb 400-nál, ha $p < 0{,}5$ ([-@fig-fa-kuszob]. ábra). A szabály tehát: *ha a lekésés esélye 0,5 alatt van, vegyük a korai jegyet, különben a későbbit*. Ez a nyitókártya kérdésére adott válasz egy kockázatsemleges döntéshozó számára. A szabály azt is megmutatja, mit érdemes pontosan megbecsülni: nem kell tudni, hogy a lekésés esélye pontosan 0,4 vagy 0,42, csak azt, hogy 0,5 alatt van-e.
+A szállítási példában ([-@fig-dontesi-fa]. ábra) a véletlen csomópont várható költsége $0{,}6\cdot200 + 0{,}4\cdot600 = 360$ ezer forint. A döntési csomópontban a közúti (360) és a légi szállítás (400) közül a kisebb várható költségű a közúti. Egy kockázatsemleges döntéshozónak tehát a közúti szállítást érdemes választania.
 
-![A korai jegy várható költsége a lekésés valószínűségének függvényében. A döntési küszöb $p^{*} = 0{,}5$; ez alatt a korai jegy a kedvezőbb.](../abrak/gen/f14-kuszob.svg){#fig-fa-kuszob width=82%}
+Több lépcsős fánál ugyanígy haladsz: minden döntési csomópontban az ott elérhető legjobb ágat választod, és ennek értéke kerül a fa egy szinttel feljebb lévő csomópontjába. A végén nem egyetlen döntést kapsz, hanem egy teljes **stratégiát**: mit teszel most, és mit teszel később, attól függően, mi történik közben.
+
+### Feltételes döntési szabály és küszöb {#sec-dontesi-kuszob}
+
+![A közúti szállítás várható költsége a késés valószínűségének függvényében. A döntési küszöb $p^{*} = 0{,}5$; ez alatt a közúti szállítás a kedvezőbb.](../abrak/gen/f14-kuszob.svg){#fig-fa-kuszob width=82%}
+
+A döntési fa legértékesebb eredménye nem egyetlen szám, hanem egy **feltételes döntési szabály**. A közúti szállítás várható költsége $200 + 400p$, ahol $p$ a késés esélye; ez akkor kisebb 400-nál, ha $p < 0{,}5$ ([-@fig-fa-kuszob]. ábra). A szabály tehát: *ha a késés esélye 0,5 alatt van, szállíts közúton, különben légi úton*.
+
+A szabály azt is megmutatja, mit érdemes pontosan megbecsülni. Nem kell tudnod, hogy a késés esélye pontosan 0,4 vagy 0,42, csak azt, hogy 0,5 alatt van-e. Ha a csapatban valaki 0,3-ra, más 0,45-re becsli, a vitát nem kell eldönteni: mindkét becslés ugyanarra a döntésre vezet. Ha viszont valaki 0,6-ot mond, érdemes leülni, és megbeszélni, mire alapozza. Így a fa a beszélgetést is a lényegre tereli.
+
+### Ki mit tart fontosnak? {#sec-ki-mit-ertekel}
+
+Egy döntési fa végpontjain nem mindig pénz áll, és nem mindenki értékeli ugyanúgy ugyanazt a kimenetelt. A szállítási példában a pénzügyi vezető számára a késés 400 ezer forintos többletköltség. Az értékesítési vezető számára viszont a megnyitóról lekésett gép egy elszalasztott első benyomás a legfontosabb vevők előtt, amelynek az ára sokkal nagyobb lehet. Ha a végpontok értékét ő írja be, könnyen a légi szállítás nyer.
+
+Ilyenkor a fa szerkezete közös, csak a végpontok értéke eltérő. Érdemes a fát mindkét értékeléssel kiszámolni, és megnézni, megfordul-e a döntés. Ha nem, a vita fölösleges. Ha igen, a valódi kérdés nem a valószínűség, hanem az, mennyit ér a szervezetnek egy jó első benyomás – és ezt a kérdést nyíltan kell feltenni, nem a valószínűségek csendes igazgatásával.
+
+### Forgatókönyvek a fán {#sec-fa-forgatokonyv}
+
+A fa ágait **forgatókönyvként** is olvashatod. Minden út a gyökértől egy végpontig egy történet: „közúton küldjük, a határon feltartják, a pótgép légi úton érkezik, de a megnyitóra még odaér”. Ha a fát így mondod el a csapatnak, kiderül, melyik történetet nem gondolta végig senki – például azt, hogy a pótgép is késhet. Ilyenkor új ág kerül a fára. A forgatókönyvekről részletesebben a [-@sec-mely-bizonytalansag]. fejezetben lesz szó; ott olyan helyzeteket vizsgálunk, ahol a valószínűségeket már nem lehet megbízhatóan megbecsülni.
 
 ::: {.demo app="h14-dontesi-fa" nezet="K12" magassag="1000" title="Próbáld ki: döntési fa visszagöngyölítése"}
-Előbb tippeld meg, melyik jegyet választanád 0,4-es lekésési esély mellett. Ezután változtasd a valószínűséget, a jegyárakat és a kockázati attitűdöt. Az alkalmazás visszagöngyölíti a fát, kiírja a várható költséget, a biztos egyenértéket és a döntési küszöböt, és jelzi, ha egy véletlen csomópont valószínűségeinek összege nem 1.
+Előbb tippeld meg, melyik szállítási módot választanád 0,4-es késési esély mellett. Ezután változtasd a valószínűséget, a költségeket és a kockázati attitűdöt. Az alkalmazás visszagöngyölíti a fát, kiírja a várható költséget, a biztos egyenértéket és a döntési küszöböt, és jelzi, ha egy véletlen csomópont valószínűségeinek összege nem 1.
 :::
 
 ## Kockázati attitűd és várható hasznosság {#sec-hasznossag}
 
-A várható érték szerinti döntés akkor indokolt, ha a döntéshozó **kockázatsemleges**: egy bizonytalan kimenetel ugyanannyit ér neki, mint a várható értéke. Sokan azonban nem ilyenek. Egy 360 ezer forint várható költségű, de 40% eséllyel 600 ezer forintba kerülő lehetőség helyett szívesebben fizetnek biztosan 400-at, mert a 600 ezer forint egy szűkös keretet szétfeszítene. Ők **kockázatkerülők**.
+![Kockázatsemleges, kockázatkerülő és kockázatvállaló attitűd költségekre. A kockázatkerülő döntéshozó számára a nagy költség aránytalanul nagy kárt jelent; a közúti szállítás biztos egyenértéke 425 ezer forint, több a légi szállítás 400 ezer forintjánál.](../abrak/gen/f14-hasznossag.svg){#fig-hasznossag width=86%}
 
-A kockázati attitűdöt a **hasznosságfüggvény** fejezi ki, amelyet Neumann János és Oskar Morgenstern axiomatikusan megalapozott [@vonneumann1944]. A **várható hasznosság** elve szerint a döntéshozó azt az alternatívát választja, amelynek a kimenetelei hasznosságának várható értéke a legnagyobb. Kockázatkerülő döntéshozónál a költségek „kára” gyorsabban nő, mint a költség ([-@fig-hasznossag]. ábra). Egy gyakran használt alak az exponenciális hasznosságfüggvény, amelynek egyetlen paramétere, az $R$ **kockázattűrés**, kifejezi, mennyire kerüli a döntéshozó a kockázatot: minél kisebb $R$, annál kockázatkerülőbb [@clemen2014].
+1738-ban Daniel Bernoulli svájci matematikus egy furcsa játékot írt le, amelyet később szentpétervári paradoxonnak neveztek el [@bernoulli1954]. Egy érmét addig dobnak fel, amíg fej nem jön. Ha az első dobás fej, 2 dukátot kapsz, ha a második, 4-et, ha a harmadik, 8-at, és így tovább, mindig a duplájára nő a nyeremény. Mennyit fizetnél azért, hogy játszhass? A várható nyeremény végtelen: $\tfrac12\cdot2 + \tfrac14\cdot4 + \tfrac18\cdot8 + \dots = 1 + 1 + 1 + \dots$ Mégsem fizetne senki néhány dukátnál többet. Bernoulli magyarázata az volt, hogy a pénz *értéke* nem nő arányosan a mennyiségével: az első ezer dukát sokkal többet ér, mint a millió után következő ezer. Ebből a gondolatból született a hasznosság fogalma.
+
+A várható érték szerinti döntés akkor indokolt, ha a döntéshozó **kockázatsemleges**: egy bizonytalan kimenetel ugyanannyit ér neki, mint a várható értéke. Sokan azonban nem ilyenek. Egy 360 ezer forint várható költségű, de 40% eséllyel 600 ezer forintba kerülő lehetőség helyett szívesebben fizetnek biztosan 400-at, mert a 600 ezer forint egy szűkös vásári keretet szétfeszítene. Ők **kockázatkerülők**.
+
+A kockázati attitűdöt a **hasznosságfüggvény** fejezi ki, amelyet Neumann János és Oskar Morgenstern axiomatikusan megalapozott [@vonneumann1944]. A **várható hasznosság** elve szerint azt az alternatívát érdemes választani, amelynek a kimenetelei hasznosságának várható értéke a legnagyobb. Kockázatkerülő döntéshozónál a költségek „kára” gyorsabban nő, mint a költség ([-@fig-hasznossag]. ábra). Egy gyakran használt alak az exponenciális hasznosságfüggvény, amelynek egyetlen paramétere, az $R$ **kockázattűrés**, kifejezi, mennyire kerüli a döntéshozó a kockázatot: minél kisebb $R$, annál kockázatkerülőbb [@clemen2014].
 
 ::: {.fogalom title="Biztos egyenérték"}
 Egy bizonytalan lehetőség **biztos egyenértéke** az a biztos összeg, amelyet a döntéshozó egyformán értékel a bizonytalan lehetőséggel. Kockázatkerülő döntéshozónál költségek esetén a biztos egyenérték nagyobb a várható költségnél; a különbség a **kockázati prémium**.
 :::
 
-A vonatjegy példájában, költségekre felírt exponenciális hasznossággal és $R = 300$ ezer forintos kockázattűréssel, a korai jegy biztos egyenértéke
+A szállítási példában, költségekre felírt exponenciális hasznossággal és $R = 300$ ezer forintos kockázattűréssel, a közúti szállítás biztos egyenértéke
 
 $$
 \text{CE} = R\,\ln\!\left(0{,}6\,e^{200/R} + 0{,}4\,e^{600/R}\right) = 300\cdot\ln(4{,}124) \approx 425
 $$
 
-ezer forint. Ez több, mint a későbbi jegy biztos 400 ezer forintja, így ez a döntéshozó a **későbbi jegyet** választja. A kockázati prémium $425 - 360 = 65$ ezer forint: ennyit hajlandó fizetni azért, hogy a bizonytalanságot elkerülje. A kockázattűrés küszöbértéke, amelynél a két lehetőség egyenértékű, $R^{*} \approx 493$ ezer forint. $R = 300$ mellett a döntési küszöb is eltolódik: a korai jegy csak akkor kedvezőbb, ha a lekésés esélye 0,34 alatt van, nem 0,5 alatt.
+ezer forint. Ez több, mint a légi szállítás biztos 400 ezer forintja, így ez a döntéshozó a **légi szállítást** választja. A kockázati prémium $425 - 360 = 65$ ezer forint: ennyit hajlandó fizetni azért, hogy a bizonytalanságot elkerülje. A kockázattűrés küszöbértéke, amelynél a két lehetőség egyenértékű, $R^{*} \approx 493$ ezer forint. $R = 300$ mellett a döntési küszöb is eltolódik: a közúti szállítás csak akkor kedvezőbb, ha a késés esélye 0,34 alatt van, nem 0,5 alatt.
 
-![Kockázatsemleges, kockázatkerülő és kockázatvállaló attitűd költségekre. A kockázatkerülő döntéshozó számára a nagy költség aránytalanul nagy kárt jelent; a korai jegy biztos egyenértéke 425 ezer forint, több a későbbi jegy 400 ezer forintjánál.](../abrak/gen/f14-hasznossag.svg){#fig-hasznossag width=82%}
-
-A hasznosságfüggvény felvétele gyakorlati kérdés: a döntéshozónak egyszerű sorsolásokat mutatunk („inkább fizetne biztosan X-et, vagy 50–50% eséllyel 200-at vagy 600-at?”), és a válaszokból becsüljük $R$-et. Kahneman és Tversky kilátáselmélete ([-@sec-keretezes]. szakasz) arra figyelmeztet, hogy a valóságos döntések eltérhetnek a várható hasznosság elvétől, például a veszteségtartományban gyakran kockázatvállalók vagyunk [@kahneman1979]. A döntéstámogatásban a várható hasznosság *normatív* modell: azt írja le, hogyan érdemes következetesen dönteni, ha elfogadjuk az axiómáit.
+A hasznosságfüggvény felvétele gyakorlati kérdés: a döntéshozónak egyszerű sorsolásokat mutatunk („inkább fizetnél biztosan X-et, vagy 50–50% eséllyel 200-at vagy 600-at?”), és a válaszokból becsüljük $R$-et. A valóságos döntések azonban eltérhetnek a várható hasznosság elvétől; a [-@sec-keretezes]. szakaszban láttuk, hogy veszteségek esetén gyakran kockázatvállalók vagyunk [@kahneman1979]. A döntéstámogatásban a várható hasznosság *normatív* modell: azt írja le, hogyan érdemes következetesen dönteni, ha elfogadjuk az axiómáit.
 
 ::: {.hiba title="A várható költség nem egy tényleges számla"}
-A 360 ezer forintos várható költséget soha senki nem fizeti ki: a társaság vagy 200-at, vagy 600-at fizet. A várható érték egy hosszú távú átlag, amely ismételt döntéseknél értelmes. Egyszeri, nagy tétű döntésnél a kimenetelek eloszlása, különösen a legrosszabb eset, külön figyelmet érdemel. Ezért kell a döntési fa mellé a kockázati attitűdöt vagy a kimenetelek eloszlását is megvizsgálni ([-@sec-monte-carlo]. fejezet).
+A 360 ezer forintos várható költséget soha senki nem fizeti ki: a cég vagy 200-at, vagy 600-at fizet. A várható érték egy hosszú távú átlag, amely ismételt döntéseknél értelmes. Egyszeri, nagy tétű döntésnél a kimenetelek eloszlása, különösen a legrosszabb eset, külön figyelmet érdemel. Eisenhower sem várható értéket számolt: azt nézte, melyik rossz kimenetel lenne még elviselhető. Ezért kell a döntési fa mellé a kockázati attitűdöt vagy a kimenetelek eloszlását is megvizsgálni ([-@sec-monte-carlo]. fejezet).
 :::
 
-## Kimenetel és döntésminőség újraértékelése {#sec-kimenetel-ujra}
+## Bayes-frissítés: mit jelent egy új jelzés? {#sec-prior-poszterior}
 
-Tegyük fel, hogy a társaság a korai jegyet választja, és lekési a vonatot. Rossz döntés volt? Nem feltétlenül. Ha a lekésés esélye valóban 0,4 volt, a döntés a kockázatsemleges döntéshozó számára jó volt, a kimenetel pedig balszerencsés. Az [-@sec-dontesi-naplo]. szakaszban bevezetett különbségtétel itt kap pontos tartalmat: a döntés minőségét az határozza meg, hogy a döntés pillanatában ismert valószínűségekkel, következményekkel és preferenciákkal a legjobb alternatívát választottuk-e [@howard1988].
+![Természetes gyakoriságok egy szűrővizsgálatra, ezer nő példáján. A 98 pozitív eredményből csak 9 jelez valódi betegséget; a pozitív lelet utáni esély nagyjából 1 a 10-hez.](../abrak/gen/f14-orvosok.svg){#fig-orvosok width=96%}
 
-A döntési fa és a döntési napló együtt teszi lehetővé a **tanulást**. Ha a lekésés gyakrabban fordul elő, mint 0,4-es eséllyel, a valószínűségi becslés volt rossz, és azt kell javítani. Ha a valószínűség helyes volt, de a 600 ezer forintos kimenetel elfogadhatatlannak bizonyult, a kockázati attitűdöt kell újragondolni. Egyetlen kimenetelből azonban egyik következtetést sem lehet levonni; ehhez több hasonló döntés tapasztalata kell.
+Gerd Gigerenzer német pszichológus 2007-ben 160 nőgyógyásznak tette fel ugyanazt a kérdést [@gigerenzer2007]. Egy szűrővizsgálaton részt vevő nők 1%-a beteg. Ha valaki beteg, a vizsgálat 90% eséllyel pozitív; ha egészséges, 9% eséllyel ad téves pozitív eredményt. Egy nő eredménye pozitív. Mekkora az esélye, hogy valóban beteg? Az orvosok leggyakoribb válasza 90% volt. A helyes válasz nagyjából 10%.
+
+A hiba nem az orvosokban volt, hanem a számok formájában. Képzelj el ezer nőt ([-@fig-orvosok]. ábra). Közülük tíz beteg, és a vizsgálat kilencüknél pozitív. A 990 egészséges közül 89 kap téves pozitív eredményt. Összesen tehát 98 pozitív lelet van, és ebből csak 9 jelez valódi betegséget. Amikor Gigerenzer egy egyórás előadáson megtanította az orvosoknak, hogyan fordítsák le a valószínűségeket ilyen **természetes gyakoriságokra**, a résztvevők 87%-a helyesen válaszolt.
+
+A tanulság üzleti döntésekre is érvényes. Egy „80%-os megbízhatóságú” piackutatás, egy „90%-os pontosságú” hitelbírálati modell vagy egy tapasztalt kolléga „jó érzése” mind jelzés, amelynek az értéke attól is függ, mennyire gyakori az, amit jelez.
+
+### Előzetes és utólagos valószínűség {#sec-alaprata}
+
+Az **előzetes valószínűség** (*prior*) az, amit egy eseményről a jelzés előtt gondolsz; az **utólagos valószínűség** (*poszterior*) az, amit a jelzés ismeretében gondolsz. A Bayes-tétel összekapcsolja a kettőt:
+
+$$
+P(H \mid E) = \frac{P(E \mid H)\,P(H)}{P(E)},
+$$ {#eq-bayes}
+
+$$
+P(E) = P(E \mid H)\,P(H) + P(E \mid \neg H)\,P(\neg H) ,
+$$
+
+ahol $H$ a hipotézis (például „a piac sikeres”), $E$ a jelzés (például „a felmérés pozitív”). A $P(E \mid H)$ a jelzés **találati valószínűsége** (a jelzés megbízhatósága, ha a hipotézis igaz), a $P(E \mid \neg H)$ a **téves riasztás** valószínűsége.
+
+A gyakori hiba az **alapráta elhanyagolása** (*base rate neglect*), a valószínűségi ítéletek egyik legismertebb torzítása [@tversky1974]. A pozitív jelzés utáni valószínűség a találati valószínűségtől *és* az alaprátától (a priortól) is függ. Ha az, amit keresel, előzetesen ritka, sok pozitív jelzés téves riasztás lesz – ahogy a szűrővizsgálatnál is.
+
+::: {.eset eset="7" title="CASE07 – Felmérés egy új szolgáltatás előtt"}
+Egy képzési és tanácsadó cég egy új vállalati program bevezetését mérlegeli. A szakértők szerint 40% az esélye, hogy a piac sikeres lesz. Sikeres piac esetén a bevezetés öt év alatt 60 millió forint nettó hasznot hoz, sikertelen esetén 30 millió forint veszteséget; elállás esetén a nettó eredmény 0. Egy piackutató cég 2 millió forintért felmérést ajánl. A korábbi tapasztalatok szerint sikeres piac esetén a felmérés 80% eséllyel ad pozitív eredményt, sikertelen piac esetén 20% eséllyel. A számértékek szemléltetők.
+:::
+
+### Természetes gyakoriságok és Bayes-tábla {#sec-termeszetes-gyakorisag}
+
+::: {.kartya kartya="K13" title="Mit jelent egy pozitív felmérés?" demo="h14-informacio#K13"}
+A felmérés 80% eséllyel jelez pozitívat, ha a piac jó, és 20% eséllyel, ha rossz. A piac 40% eséllyel jó. A felmérés pozitív lett. Mekkora most a siker esélye?
+
+**A lényeg:** Az új jelzés alapján a korábbi becslést kell frissíteni, és ehhez a jelzés megbízhatósága mellett az előzetes esély is kell.
+
+**Kérdés:** Tippeld meg előre: 80%, 73% vagy 50% a siker esélye a pozitív felmérés után?
+:::
+
+![Természetes gyakoriságok a CASE07 felmérésére. Ezer hasonló helyzetből 440-ben pozitív a jelzés, és ebből 320-ban sikeres a piac.](../abrak/gen/f15-gyakorisag.svg){#fig-gyakorisag width=92%}
+
+Képzelj el 1000 hasonló helyzetet ([-@fig-gyakorisag]. ábra). Ebből 400-ban sikeres a piac, és a felmérés közülük 320-ban pozitív; 600-ban sikertelen, és a felmérés közülük 120-ban pozitív. Pozitív felmérés összesen 440 esetben van, ebből 320 sikeres. A pozitív felmérés utáni sikervalószínűség tehát $320/440 = 0{,}727$ – nem 80%.
+
+Ugyanez a számítás **Bayes-táblában**:
+
+| Állapot | Prior | $P(\text{pozitív} \mid \cdot)$ | Együttes: prior × találat | Poszterior |
+|:--|--:|--:|--:|--:|
+| sikeres piac | 0,40 | 0,80 | 0,32 | $0{,}32/0{,}44 = 0{,}727$ |
+| sikertelen piac | 0,60 | 0,20 | 0,12 | $0{,}12/0{,}44 = 0{,}273$ |
+| összesen | 1,00 | | $P(\text{pozitív}) = 0{,}44$ | 1,00 |
+
+: Bayes-tábla a pozitív felmérésre {#tbl-bayes}
+
+Negatív felmérés után ugyanígy: $P(\text{siker} \mid \text{negatív}) = 0{,}4\cdot0{,}2/0{,}56 = 0{,}08/0{,}56 = 0{,}143$.
+
+::: {.hiba title="A megbízhatóság nem a pozitív jelzés utáni siker valószínűsége"}
+A $P(\text{pozitív} \mid \text{siker}) = 0{,}8$ és a $P(\text{siker} \mid \text{pozitív})$ két különböző mennyiség. Az első a felmérés tulajdonsága, a második a döntéshez szükséges valószínűség, és az alaprátától is függ. A CASE07-ben a második 0,727, nem 0,8; ha a prior 10% lenne, csak 0,31.
+:::
+
+## Mennyit ér az információ? {#sec-informacio}
+
+![A CASE07 döntési fája információ nélkül és a felmérés után. A felmérés után a döntés a jelzéstől függ: pozitív jelzésnél bevezetés, negatívnál elállás.](../abrak/gen/f15-fak.svg){#fig-informacio-fak width=74%}
+
+Eisenhower számára Stagg előrejelzése volt a döntés kulcsa. Mennyit ért ez az információ? Annyit, amennyivel jobb döntést hozhatott a birtokában, mint nélküle. Ez az **információ értékének** alapgondolata [@howard1966; @raiffa1968]. Az információ pénzbe és időbe kerül, és nem mindig éri meg. A döntési fa megmutatja, mennyit érdemes fizetni érte: összevetjük a döntés várható értékét információ nélkül és információval ([-@fig-informacio-fak]. ábra).
+
+**Információ nélkül.** A bevezetés várható értéke $0{,}4\cdot60 + 0{,}6\cdot(-30) = 6$ millió forint, az elállásé 0. A kockázatsemleges döntés: bevezetés, várható értéke **6**.
+
+**Tökéletes információval.** Ha egy „jós” előre megmondaná, sikeres lesz-e a piac, sikeres piac esetén bevezetnél (+60), sikertelen esetén elállnál (0). Mivel a jós válaszát még nem ismered, a várható érték $0{,}4\cdot60 + 0{,}6\cdot0 = 24$.
+
+::: {.fogalom title="A tökéletes információ várható értéke (EVPI)"}
+$$
+\text{EVPI} = E[\text{érték tökéletes információval}] - E[\text{érték információ nélkül}] .
+$$
+Az EVPI felső határ: semmilyen információért nem érdemes többet fizetni, mert egyetlen információ sem lehet jobb a tökéletesnél.
+:::
+
+A CASE07-ben $\text{EVPI} = 24 - 6 = 18$ millió forint. Az információ abból nyeri az értékét, hogy a sikertelen piac 60%-os esetében elkerülheted a 30 millió forintos veszteséget: $0{,}6\cdot30 = 18$.
+
+**Részleges információval (felméréssel).** A felmérés nem tökéletes, ezért a döntést a jelzés után újra kell optimalizálni. Pozitív jelzés után a bevezetés várható értéke $0{,}727\cdot60 + 0{,}273\cdot(-30) = 35{,}5$ millió forint, tehát bevezetsz. Negatív jelzés után $0{,}143\cdot60 + 0{,}857\cdot(-30) = -17{,}1$, tehát elállsz (0). A felméréssel a várható érték $0{,}44\cdot35{,}5 + 0{,}56\cdot0 = 15{,}6$.
+
+::: {.fogalom title="A részleges információ várható értéke (EVSI)"}
+$$
+\text{EVSI} = E[\text{érték újraoptimalizált döntéssel}] - E[\text{érték információ nélkül}] .
+$$
+Kockázatsemleges, pénzben értékelő modellben $0 \le \text{EVSI} \le \text{EVPI}$. A jelzés díját külön vonjuk le: a **nettó információérték** EVSI mínusz a díj.
+:::
+
+A CASE07-ben $\text{EVSI} = 15{,}6 - 6 = 9{,}6$ millió forint, a felmérés díja 2 millió, a nettó információérték **7,6 millió forint**. A felmérést érdemes megrendelni. A döntési stratégia: *rendeld meg a felmérést; ha pozitív, vezesd be a programot, ha negatív, állj el*.
+
+::: {.hiba title="Az információ értékéhez nem használható változatlan alapdöntés"}
+A leggyakoribb számítási hiba, hogy az információ után is ugyanazt a döntést tételezzük fel, mint előtte (mindig bevezetünk), és csak a valószínűségeket módosítjuk. Ilyenkor az információ értéke nulla jönne ki, mert a várható érték nem változik. Az információ azért ér valamit, mert *megváltoztatja a döntést* bizonyos jelzések esetén. Ezért a jelzés után minden ágon újra kell optimalizálni.
+:::
+
+::: {.demo app="h14-informacio" nezet="K13" magassag="1020" title="Próbáld ki: információérték"}
+Előbb tippelj a pozitív felmérés utáni sikervalószínűségre. Ezután változtasd a priort, a találati és a téves riasztási valószínűséget és a felmérés díját. Az alkalmazás kiszámítja a poszteriort, az információ nélküli és az információval hozott döntést, az EVPI-t, az EVSI-t és a nettó értéket, és a tökéletes jelzés nézetben megmutatja, hogy ekkor EVSI = EVPI.
+:::
+
+### Mikor érdemes további adatot gyűjteni? {#sec-mikor-adat}
+
+![A tökéletes és a részleges információ értéke a sikeres piac előzetes valószínűségének függvényében. Az információ a döntés legbizonytalanabb pontján ér a legtöbbet; a szaggatott vonal a felmérés díja.](../abrak/gen/f15-evpi.svg){#fig-evpi width=88%}
+
+Az információ értéke nem állandó; a priortól, a következményektől és a jelzés minőségétől függ ([-@fig-evpi]. ábra). Három általános tanulság adódik.
+
+**Az információ akkor ér a legtöbbet, ha a döntés a legbizonytalanabb.** A CASE07-ben az EVPI a $p = 1/3$ priornál a legnagyobb (20 millió forint): ott egyezik meg a bevezetés és az elállás várható értéke. Ha a siker szinte biztos vagy szinte kizárt, az információ alig változtatna a döntésen, ezért alig ér valamit.
+
+**Ha az információ nem változtatna a döntésen, nem ér semmit.** A felmérés EVSI-je $p < 0{,}11$ és $p > 0{,}67$ esetén nulla: ilyen priornál a felmérés eredményétől függetlenül ugyanaz lenne a döntés. Ezért egy felmérés előtt nem azt kell először megkérdezni, mennyire pontos, hanem azt, *változtatna-e az eredménye azon, amit tenni fogsz*.
+
+**A gyenge jelzés kevesebbet ér.** Ha a felmérés találati valószínűsége csökken, az EVSI csökken, és egy ponton a díj alá esik. A tökéletes jelzésnél (100% találat, 0% téves riasztás) az EVSI egyenlő az EVPI-vel.
+
+::: {.kitekintes title="Átviteli példa: egy akciós ajánlat és a változó prior"}
+Egy beszerző egy autóflotta-ajánlatról dönt, amelynek kedvező ára csak egy hétig él. Egy szakértő két nap alatt fel tudná mérni a márka szervizhálózatának megbízhatóságát. A döntési fát érdemes minden lehetséges priorra újraszámolni, mert a beszerző maga sem biztos a saját előzetes becslésében. Ha az információ értéke a szóba jöhető priorok egész tartományában meghaladja a szakértő díját és a két nap késedelem várható költségét, a vizsgálatot érdemes elvégezni; ha csak egy szűk tartományban, akkor a döntés valószínűleg az információ nélkül is helyes.
+:::
+
+## Kimenetel és döntésminőség {#sec-kimenetel-ujra}
+
+Tegyük fel, hogy a cég a közúti szállítást választja, és a gép késik. Rossz döntés volt? Nem feltétlenül. Ha a késés esélye valóban 0,4 volt, a döntés a kockázatsemleges döntéshozó számára jó volt, a kimenetel pedig balszerencsés. Az [-@sec-dontesi-naplo]. szakaszban bevezetett különbségtétel itt kap pontos tartalmat: a döntés minőségét az határozza meg, hogy a döntés pillanatában ismert valószínűségekkel, következményekkel és preferenciákkal a legjobb alternatívát választottuk-e [@howard1988].
+
+Eisenhower üzenete, amelyet a kudarc esetére írt, ennek a gondolatnak a legszebb példája. Nem azt írta benne, hogy rossz volt az előrejelzés, vagy hogy a katonák nem teljesítettek. Azt írta, hogy a döntést a legjobb elérhető információ alapján hozta, és ha hiba volt, az egyedül az övé. Aki így gondolkodik, az a kimenetel után is tud tanulni: meg tudja különböztetni a rossz becslést a rossz szerencsétől.
+
+A döntési fa és a döntési napló együtt teszi lehetővé ezt a **tanulást**. Ha a késés gyakrabban fordul elő, mint 0,4-es eséllyel, a valószínűségi becslés volt rossz, és azt kell javítani. Ha a valószínűség helyes volt, de a 600 ezer forintos kimenetel elfogadhatatlannak bizonyult, a kockázati attitűdöt kell újragondolni. Egyetlen kimenetelből azonban egyik következtetést sem lehet levonni; ehhez több hasonló döntés tapasztalata kell.
 
 ::: {.kitekintes title="Átviteli példa: pilot utáni bevezetés (CASE07)"}
-Az egyetem az új vállalati képzésről két lépésben dönt: először egy kis pilotot indíthat, utána a pilot eredményének ismeretében dönt a teljes bevezetésről. A döntési fa két döntési és két véletlen csomópontot tartalmaz: pilot vagy azonnali bevezetés; a pilot sikere; teljes bevezetés vagy elállás; a piac kedvező vagy kedvezőtlen alakulása. A visszagöngyölítés feltételes stratégiát ad: „indítsunk pilotot, és ha sikeres, vezessük be teljesen, ha nem, álljunk el”. A pilot értékét a [-@sec-informacio]. fejezetben számszerűen is meghatározzuk.
+A képzőcég az új vállalati programról két lépésben is dönthet: először egy kis pilotot indít, utána a pilot eredményének ismeretében dönt a teljes bevezetésről. A döntési fa két döntési és két véletlen csomópontot tartalmaz: pilot vagy azonnali bevezetés; a pilot sikere; teljes bevezetés vagy elállás; a piac kedvező vagy kedvezőtlen alakulása. A visszagöngyölítés feltételes stratégiát ad: „indítsunk pilotot, és ha sikeres, vezessük be teljesen, ha nem, álljunk el”. A pilot értékét ugyanúgy számolhatod ki, mint a felmérését: az EVSI-vel, a pilot költségét és a késedelmet levonva.
 :::
 
 ::: {.osszefoglalo}
-- A döntési fa a döntések és a bizonytalan események időbeli sorrendjét ábrázolja; a döntési csomópontban választunk, a véletlen csomópontban valószínűségek szerint ágazik el a fa.
-- Egy véletlen csomópont ágainak valószínűsége együtt 1; az ágak valószínűsége feltételes az odáig vezető útra.
-- A végpontokon a teljes út nettó következménye áll; a költségeket egyszer, egységes előjellel kell könyvelni.
-- A visszagöngyölítés a végpontoktól visszafelé halad: véletlen csomópontban várható érték, döntési csomópontban a legjobb ág.
-- Az eredmény feltételes döntési szabály: a vonatjegy példájában kockázatsemleges döntéshozónak a korai jegy akkor jobb, ha a lekésés esélye 0,5 alatt van.
+- A döntési fa a döntések és a bizonytalan események időbeli sorrendjét ábrázolja; ami a döntéstől balra van, azt a döntéskor már tudod.
+- Egy véletlen csomópont ágainak valószínűsége együtt 1; a végpontokon a teljes út nettó következménye áll, a költségeket egyszer, egységes előjellel kell könyvelni.
+- A visszagöngyölítés a végpontoktól visszafelé halad: véletlen csomópontban várható érték, döntési csomópontban a legjobb ág. Az eredmény feltételes stratégia és döntési küszöb.
+- A fa a beszélgetés eszköze is: megmutatja, kinek mi a fontos, és melyik becslés változtatná meg a döntést.
 - A kockázati attitűdöt a hasznosságfüggvény fejezi ki; kockázatkerülő döntéshozónál a biztos egyenérték nagyobb a várható költségnél, és a döntés megfordulhat.
-- A várható érték hosszú távú átlag, nem tényleges számla; a döntés minőségét el kell választani a kimeneteltől.
+- A Bayes-tétel a priort a jelzés találati és téves riasztási valószínűségével poszteriorrá frissíti; a természetes gyakoriságok az alapráta elhanyagolását segítenek elkerülni.
+- Az EVPI minden információ árának felső határa; az EVSI a jelzés utáni újraoptimalizálással számolt érték. Az információ a legbizonytalanabb döntésnél ér a legtöbbet, és nem ér semmit, ha nem változtatna a döntésen.
+- A döntés minőségét el kell választani a kimeneteltől.
 :::
 
 ::: {.onell}
 1. Mi a különbség a döntési és a véletlen csomópont között, és miért számít a csomópontok sorrendje?
 2. Egy véletlen csomópontnak három ága van, 0,5, 0,3 és 0,25 valószínűséggel. Mi a probléma?
-3. A vonatjegy példájában a lekésés esélye 0,3, az új jegy ára 500 ezer forint. Melyik jegyet választja egy kockázatsemleges döntéshozó?
-4. Mi a kockázati prémium, és mekkora a vonatjegy példájában $R = 300$ mellett?
-5. A társaság a korai jegyet választotta, és lekéste a vonatot. Egy kolléga szerint ez bizonyítja, hogy rossz volt a döntés. Mit válaszolnál?
+3. A szállítási példában a késés esélye 0,3, a pótlás ára 500 ezer forint. Melyik szállítási módot választja egy kockázatsemleges döntéshozó?
+4. Mi a kockázati prémium, és mekkora a szállítási példában $R = 300$ mellett?
+5. Számold ki a pozitív felmérés utáni sikervalószínűséget, ha a prior 0,2, a találati valószínűség 0,8, a téves riasztásé 0,2!
+6. Mekkora az EVPI a CASE07-ben, ha a sikeres piac priorja 0,5?
+7. Egy kolléga az információ értékét úgy számolja, hogy a jelzés után is mindig bevezetést feltételez. Milyen eredményt kap, és miért hibás?
+8. A cég közúton szállított, és a gép késett. Egy kolléga szerint ez bizonyítja, hogy rossz volt a döntés. Mit válaszolnál?
 
 ::: {.megoldas}
 1. A döntési csomópontban a döntéshozó választ, a véletlen csomópontban a környezet, valószínűségek szerint. A sorrend azt fejezi ki, mit tud a döntéshozó a döntés pillanatában: ami a döntési csomóponttól balra van, azt már tudja.
 2. A valószínűségek összege $1{,}05 \ne 1$; a csomópont hibás, a valószínűségeket javítani kell.
-3. A korai jegy várható költsége $0{,}7\cdot200 + 0{,}3\cdot(200 + 500) = 140 + 210 = 350$, kevesebb 400-nál, tehát a korai jegyet.
+3. A közúti szállítás várható költsége $0{,}7\cdot200 + 0{,}3\cdot(200 + 500) = 140 + 210 = 350$, kevesebb 400-nál, tehát a közúti szállítást.
 4. A kockázati prémium a biztos egyenérték és a várható érték különbsége; itt $425 - 360 = 65$ ezer forint, ennyit hajlandó fizetni a döntéshozó a bizonytalanság elkerüléséért.
-5. Egyetlen kedvezőtlen kimenetel nem bizonyítja a döntés rossz voltát. Ha a 0,4-es lekésési esély és a következmények helyesek voltak, a kockázatsemleges döntéshozónak a korai jegy volt a jobb döntés, a kimenetel balszerencsés. Azt kell megvizsgálni, helyes volt-e a valószínűségi becslés és a kockázati attitűd.
+5. $P(\text{pozitív}) = 0{,}2\cdot0{,}8 + 0{,}8\cdot0{,}2 = 0{,}32$; $P(\text{siker} \mid \text{pozitív}) = 0{,}16/0{,}32 = 0{,}5$.
+6. Információ nélkül a bevezetés várható értéke $0{,}5\cdot60 - 0{,}5\cdot30 = 15$; tökéletes információval $0{,}5\cdot60 = 30$; $\text{EVPI} = 15$ millió forint.
+7. Nulla információértéket kap, mert a várható érték nem változik, ha a döntés sem változik. A hiba az, hogy az információ értéke éppen abból ered, hogy bizonyos jelzések esetén megváltoztatjuk a döntést; ezért a jelzés után újra kell optimalizálni.
+8. Egyetlen kedvezőtlen kimenetel nem bizonyítja a döntés rossz voltát. Ha a 0,4-es késési esély és a következmények helyesek voltak, a kockázatsemleges döntéshozónak a közúti szállítás volt a jobb döntés, a kimenetel balszerencsés. Azt kell megvizsgálni, helyes volt-e a valószínűségi becslés és a kockázati attitűd.
 :::
 :::
 
 ::: {.forras}
-- Raiffa, H. (1968): *Decision Analysis.* Addison-Wesley – a döntési fák és a visszagöngyölítés klasszikus bemutatása [@raiffa1968].
-- Clemen, R. T., Reilly, T. (2014): *Making Hard Decisions with DecisionTools*, 3–4. és 13–14. fejezet – döntési fák és hasznosság [@clemen2014].
-- von Neumann, J., Morgenstern, O. (1944) – a várható hasznosság axiomatikus megalapozása [@vonneumann1944].
-- Howard, R. A. (1988) – a döntésminőség és a kimenetel különbsége [@howard1988].
+- Stagg, J. M. (1971): *Forecast for Overlord*; Ross, J. (2014): *The Forecast for D-Day* – a partraszállás időjárási döntése [@stagg1971; @ross2014].
+- Raiffa, H. (1968): *Decision Analysis* – a döntési fák, a visszagöngyölítés és az információ értéke [@raiffa1968].
+- Clemen, R. T., Reilly, T. (2014): *Making Hard Decisions with DecisionTools* – döntési fák, hasznosság és információérték [@clemen2014].
+- Bernoulli, D. (1738/1954); von Neumann, J., Morgenstern, O. (1944) – a hasznosság gondolata és axiomatikus megalapozása [@bernoulli1954; @vonneumann1944].
+- Gigerenzer, G. és mtsai (2007) – a természetes gyakoriságok és az orvosi statisztikák [@gigerenzer2007].
+- Howard, R. A. (1966; 1988) – az információ értéke és a döntésminőség [@howard1966; @howard1988].
 :::
 
 ::: {.labor}
-A Döntési műhely 14. műhelyében a döntési fa alkalmazással (H14) a vonatjegy-dilemmát és egy saját döntési fát értékelhetsz ki, kockázatsemleges és kockázatkerülő attitűddel. Az E14 munkafüzet és az N14 notebook ugyanezt a fát számolja; mindkettő ellenőrzi, hogy a véletlen csomópontok valószínűségeinek összege 1, és hogy a költségek előjele következetes.
+A *Döntés közben* kötet 14. gyakorlatában a döntési fa alkalmazással (H14) a szállítási döntést és egy saját döntési fát értékelhetsz ki, kockázatsemleges és kockázatkerülő attitűddel; az információérték-alkalmazással pedig a CASE07 felmérésének és a tökéletes információnak az értékét vizsgálhatod különböző priorok mellett. Az E14 munkafüzet és az N14 notebook ugyanezeket a számításokat végzi, és ellenőrzi, hogy a véletlen csomópontok valószínűségeinek összege 1, valamint hogy $0 \le \text{EVSI} \le \text{EVPI}$.
 :::

@@ -1,0 +1,19 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{peabra}
+% Természetes gyakoriságok: 1000 szűrésen részt vevő nő. ~126 mm
+\begin{document}
+\begin{tikzpicture}[x=1mm,y=1mm, nincs elvalasztas,
+  cs/.style={draw=#1, fill=#1!10, rounded corners=3pt, line width=0.9pt, text width=30mm, align=center, font=\small, minimum height=12mm}]
+  \node[cs=peSotet] (o) at (55,40) {\textbf{1000} nő};
+  \node[cs=pePiros] (b) at (22,20) {\textbf{10} beteg};
+  \node[cs=peZold] (e) at (88,20) {\textbf{990} egészséges};
+  \node[cs=pePiros] (bp) at (6,0) {\textbf{9} pozitív};
+  \node[cs=peSzurke] (bn) at (38,0) {1 negatív};
+  \node[cs=peKiemel] (ep) at (72,0) {\textbf{89} pozitív};
+  \node[cs=peSzurke] (en) at (104,0) {901 negatív};
+  \draw[nyil] (o) -- node[above left, font=\footnotesize] {1\%} (b); \draw[nyil] (o) -- node[above right, font=\footnotesize] {99\%} (e);
+  \draw[nyil] (b) -- node[left, font=\footnotesize] {90\%} (bp); \draw[nyil] (b) -- (bn);
+  \draw[nyil] (e) -- node[left, font=\footnotesize] {9\%} (ep); \draw[nyil] (e) -- (en);
+  \node[sotetdoboz=124mm, font=\small, anchor=north west] at (-9,-10) {A 98 pozitív eredményből csak 9 jelez valódi betegséget: egy pozitív lelet után a betegség esélye nagyjából \textbf{1 a 10-hez}, nem 9 a 10-hez.};
+\end{tikzpicture}
+\end{document}

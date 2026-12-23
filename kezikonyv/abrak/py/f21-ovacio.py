@@ -1,4 +1,4 @@
-"""Az álló ováció modellje díszvendégekkel és nélkülük (21. fejezet)."""
+"""Az álló ováció modellje díszvendégekkel és nélkülük (20. fejezet)."""
 import numpy as np
 from matplotlib.colors import ListedColormap
 from matplotlib.patches import Patch

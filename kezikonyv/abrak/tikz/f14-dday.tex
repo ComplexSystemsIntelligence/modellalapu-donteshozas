@@ -1,0 +1,25 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{peabra}
+% 1944. június 5., hajnal: a döntés fája. ~134 mm
+\begin{document}
+\begin{tikzpicture}[x=1mm,y=1mm, nincs elvalasztas, every node/.append style={font=\small},
+  dont/.style={draw=peSotet, fill=peKek, minimum size=7mm, inner sep=0},
+  vel/.style={circle, draw=peKiemel, fill=peKiemelH, line width=0.9pt, minimum size=7mm, inner sep=0},
+  veg/.style={draw=#1, fill=#1!10, rounded corners=2pt, line width=0.8pt, text width=40mm, align=left, font=\small, anchor=west, minimum height=9mm}]
+  \node[dont] (d) at (0,0) {};
+  \node[font=\small\bfseries, text=peSotet, align=center, anchor=south] at (0,5) {június 5.\\hajnal};
+  \node[vel] (v1) at (38,16) {}; \node[vel] (v2) at (38,-16) {};
+  \draw[peSotet, line width=0.9pt] (d) -- node[above, sloped] {indulás jún. 6-án} (v1);
+  \draw[peSotet, line width=0.9pt] (d) -- node[below, sloped] {halasztás jún. 19-re} (v2);
+  \node[veg=peZold] (a1) at (70,24) {a jóslat beválik: nehéz, de lehetséges partraszállás};
+  \node[veg=pePiros] (a2) at (70,10) {a jóslat téved: viharban, szétszórt csapatokkal};
+  \node[veg=peSzurke] (b1) at (70,-9) {két hét várakozás; a titok kiszivároghat};
+  \node[veg=pePiros] (b2) at (70,-23) {és ha a 19-i időjárás rosszabb?};
+  \draw[peSotet] (v1) -- node[above, sloped, font=\footnotesize] {$p$} (a1.west); \draw[peSotet] (v1) -- node[below, sloped, font=\footnotesize] {$1-p$} (a2.west);
+  \draw[peSotet] (v2) -- (b1.west); \draw[peSotet] (v2) -- (b2.west);
+  \node[draw=peKiemel, fill=peKiemelH, rounded corners=3pt, text width=34mm, align=left, font=\footnotesize] at (19,34) {Stagg előrejelzése: rövid szünet a viharban június 6-án};
+  \draw[nyilv] (19,29) -- (36,19.5);
+  \draw[szaggatott, peSzurke] (-8,-33) -- (118,-33);
+  \node[font=\footnotesize, text=peSzurke, anchor=north west, text width=124mm] at (-8,-34) {ami a döntési négyzettől balra van (az előrejelzés), azt Eisenhower a döntéskor már tudta; ami jobbra (az időjárás, a titok), azt még nem};
+\end{tikzpicture}
+\end{document}

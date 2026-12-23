@@ -1,4 +1,4 @@
-"""A centrális határeloszlás-tétel: kockadobások és ferde eloszlású tagok összege (16. fejezet)."""
+"""A centrális határeloszlás-tétel: kockadobások és ferde eloszlású tagok összege (15. fejezet)."""
 import numpy as np
 from scipy.stats import norm, gamma
 from _stilus import plt, PE, ment, tizedesvesszo

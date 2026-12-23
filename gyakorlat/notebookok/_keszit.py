@@ -174,7 +174,7 @@ plt.axhline(kesoi, ls="--", color=PE["szurke"], label="későbbi jegy"); plt.xla
  ("md", "## Ellenőrzés a tankönyv számaival (360; 425; 493; 0,339)"),
  ("code", '''all([egyezik("EV", EV, 360), egyezik("CE", CE(300), 425, 2e-3), egyezik("R*", Rstar, 493, 2e-3), egyezik("p*", pstar, 0.339, 3e-3)])'''),
 ])
-NB["N15.ipynb"] = nb("15. gyakorlat – Bayes-frissítés, EVPI és EVSI", "A notebook a CASE07 bevezetési döntésére számolja a poszteriorokat, a tökéletes és a mintainformáció várható értékét, természetes gyakoriságokkal is.", [
+NB["N14b.ipynb"] = nb("14. gyakorlat – Bayes-frissítés, EVPI és EVSI", "A notebook a CASE07 bevezetési döntésére számolja a poszteriorokat, a tökéletes és a mintainformáció várható értékét, természetes gyakoriságokkal is.", [
  ("code", '''prior, siker, kudarc, tal, teves, dij = 0.4, 60, -30, 0.8, 0.2, 2
 ev = lambda q: max(0, q * siker + (1 - q) * kudarc)
 Pp = tal * prior + teves * (1 - prior); ps = tal * prior / Pp; ns = (1 - tal) * prior / (1 - Pp)
@@ -188,7 +188,7 @@ plt.xlabel("prior P(siker)"); plt.ylabel("M Ft"); plt.legend(); plt.tight_layout
  ("md", "## Ellenőrzés (EV 6; EVPI 18; EVSI 9,6)"),
  ("code", '''all([egyezik("P(siker|+)", ps, 0.727, 1e-3), egyezik("EVPI", EVPI, 18), egyezik("EVSI", EVSI, 9.6)])'''),
 ])
-NB["N16.ipynb"] = nb("16. gyakorlat – Monte Carlo-szimuláció", "A notebook a CASE02 ötéves költségét szimulálja korrelált energiaárakkal és ritka javítási tétellel; a rögzített mintatáblán a munkafüzettel és az alkalmazással azonos számot ad.", [
+NB["N15.ipynb"] = nb("15. gyakorlat – Monte Carlo-szimuláció", "A notebook a CASE02 ötéves költségét szimulálja korrelált energiaárakkal és ritka javítási tétellel; a rögzített mintatáblán a munkafüzettel és az alkalmazással azonos számot ad.", [
  ("code", '''sys.path.insert(0, str(betolt("case02_mc.py").parent)); import case02_mc as mc
 T = mc.tco(*mc.mintak(20000)); E = mc.osszegez(T)
 pd.DataFrame({k: E[k] for k in mc.ALT}).T[["atlag", "szoras", "p05", "p50", "p95", "p_keret_folott"]].round(3)'''),
@@ -202,7 +202,7 @@ Tm = mc.tco(km, pu, pv, {k: M["u" + k].values for k in mc.ALT}); print({k: round
  ("code", '''ref = referencia("case02_mc_eredmenyek.json")
 all([egyezik("D átlag", E["D"]["atlag"], ref["fuggo"]["D"]["atlag"]), egyezik("D P95", E["D"]["p95"], ref["fuggo"]["D"]["p95"]), egyezik("P(D<A)", E["P(D<A)"], ref["fuggo"]["P(D<A)"])])'''),
 ])
-NB["N17.ipynb"] = nb("17. gyakorlat – Forgatókönyvek, maximin és minimax megbánás", "A notebook a CASE02 öt forgatókönyvére számolja a maximin és a minimax megbánás választását.", [
+NB["N16.ipynb"] = nb("16. gyakorlat – Forgatókönyvek, maximin és minimax megbánás", "A notebook a CASE02 öt forgatókönyvére számolja a maximin és a minimax megbánás választását.", [
  ("code", '''F = pd.DataFrame({"bázis": [71.75, 69.125, 61.75, 73.375], "energiaár-ugrás": [67.71, 62.25, 52.05, 63.13], "infrastruktúra-kiesés": [71.75, 68.38, 54.25, 65.31],
                   "pénzügyi szigor": [66.5, 67.38, 60.0, 68.12], "nagy futás": [65.61, 64.39, 58.41, 69.89]}, index=list("ABCD"))
 megbanas = F.max(axis=0) - F
@@ -212,7 +212,7 @@ print("maximin:", osszegzes["legrosszabb"].idxmax(), "· minimax megbánás:", o
  ("md", "**Feladat.** Adj hozzá egy hatodik, tartós kiesési forgatókönyvet (A −6, B −6, C −14, D −16 a bázishoz képest), és számold újra a választást!\n\n## Ellenőrzés"),
  ("code", '''all([egyezik("A legnagyobb megbánása", osszegzes.loc["A", "legnagyobb megbánás"], 4.28, 1e-2), egyezik("D legnagyobb megbánása", osszegzes.loc["D", "legnagyobb megbánás"], 6.44, 1e-2)])'''),
 ])
-NB["N18.ipynb"] = nb("18. gyakorlat – Előrejelzés időrendi felosztással", "A notebook a CASE04 napi igényét előrejelzi három modellel, időrendi tanuló–teszt felosztással, és megmutatja az adatszivárgás hatását.", [
+NB["N17.ipynb"] = nb("17. gyakorlat – Előrejelzés időrendi felosztással", "A notebook a CASE04 napi igényét előrejelzi három modellel, időrendi tanuló–teszt felosztással, és megmutatja az adatszivárgás hatását.", [
  ("code", '''D = pd.read_csv(betolt("case04_napi_igeny.csv")); t, hn, y = D.nap.values, D.het_napja.values, D.igeny.values.astype(float)
 nyitva = hn != 6; tr, te = (t < 547) & nyitva, (t >= 547) & nyitva; print("tanuló:", tr.sum(), "nap · teszt:", te.sum(), "nap")
 def X(idx): return np.column_stack([np.ones(len(idx)), t[idx] / 365] + [(hn[idx] == d).astype(float) for d in range(1, 6)])
@@ -226,7 +226,7 @@ assert not set(itr) & set(ite), "a tesztadat nem vehet részt az illesztésben";
  ("code", '''ref = referencia("case04_eredmenyek.json")["elorejelzes"]
 all(egyezik(f"MAE – {n}", H.loc[n, "MAE"], ref[n]["MAE"]) for n in P)'''),
 ])
-NB["N19.ipynb"] = nb("19. gyakorlat – Készlet, áram és késleltetett visszacsatolás", "A notebook a CASE04 hátralékának heti pályáját számolja egyszeri és tartós beavatkozással, és egy késleltetett visszacsatolású változattal.", [
+NB["N18.ipynb"] = nb("18. gyakorlat – Készlet, áram és késleltetett visszacsatolás", "A notebook a CASE04 hátralékának heti pályáját számolja egyszeri és tartós beavatkozással, és egy késleltetett visszacsatolású változattal.", [
  ("code", '''def hatralek(hetek=20, be=500, kap=480, extra_het=(4,), extra=150, B0=300, tartos=None, kes=0):
     B = [B0]
     for h in range(hetek):
@@ -247,7 +247,7 @@ plt.xlabel("hét"); plt.legend(); plt.tight_layout()'''),
  ("code", '''ref = referencia("case04_eredmenyek.json")
 all([egyezik("egyszeri, 20. hét", H1[20], ref["hatralek_egyszeri"][20]), egyezik("tartós, 20. hét", H2[20], ref["hatralek_tartos"][20]), egyezik("csúcs", H2.max(), 420)])'''),
 ])
-NB["N20.ipynb"] = nb("20. gyakorlat – Markov-lánc: rendelkezésre állás, elnyelés, költség", "A notebook a CASE02 járművének háromállapotú Markov-láncával két karbantartási politikát hasonlít össze.", [
+NB["N19.ipynb"] = nb("19. gyakorlat – Markov-lánc: rendelkezésre állás, elnyelés, költség", "A notebook a CASE02 járművének háromállapotú Markov-láncával két karbantartási politikát hasonlít össze.", [
  ("code", '''P_h = np.array([[0.85, 0.12, 0.03], [0.60, 0.35, 0.05], [0, 0, 1.]]); P_k = np.array([[0.92, 0.07, 0.01], [0.60, 0.35, 0.05], [0, 0, 1.]])
 assert np.allclose(P_h.sum(1), 1) and np.allclose(P_k.sum(1), 1), "minden sor összege 1"
 p0 = np.array([1, 0, 0.]); print("két hónap után (halasztás):", (p0 @ np.linalg.matrix_power(P_h, 2)).round(4))
@@ -262,7 +262,7 @@ s = [p0]; [s.append(s[-1] @ P_h) for _ in range(36)]; plt.plot(np.array(s)); plt
  ("code", '''ref = referencia("case02_markov.json"); h, k = politika(P_h, False), politika(P_k, True)
 all([egyezik("2 hónap működik", (p0 @ np.linalg.matrix_power(P_h, 2))[0], 0.7945), egyezik("elnyelés (halasztás)", h[2], 30.2, 2e-3), egyezik("elnyelés (karbantartás)", k[2], 72.0, 2e-3), egyezik("költség (halasztás)", h[1], ref["halasztás"]["koltseg_12"]), egyezik("költség (karbantartás)", k[1], ref["karbantartás"]["koltseg_12"])])'''),
 ])
-NB["N21.ipynb"] = nb("21. gyakorlat – Diffúzió, küszöbkaszkád és útfüggőség", "A notebook a Bass-modellt, a Granovetter-féle küszöbkaszkádot és a Pólya-urnát szimulálja; azonos beállítású futásokat hasonlít össze.", [
+NB["N20.ipynb"] = nb("20. gyakorlat – Diffúzió, küszöbkaszkád és útfüggőség", "A notebook a Bass-modellt, a Granovetter-féle küszöbkaszkádot és a Pólya-urnát szimulálja; azonos beállítású futásokat hasonlít össze.", [
  ("code", '''p, q, m = 0.03, 0.38, 1000; N = 0; uj = []
 for t in range(30): n = (p + q * N / m) * (m - N); N += n; uj.append(n)
 print("a folytonos modell csúcsa: t* = ln(q/p)/(p+q) =", hu(np.log(q / p) / (p + q), 2)); plt.plot(range(1, 31), uj); plt.xlabel("időszak"); plt.ylabel("új elfogadók"); plt.tight_layout()'''),
@@ -280,7 +280,7 @@ plt.xlabel("húzás"); plt.ylabel("piros arány"); plt.title("öt futás azonos 
  ("md", "## Ellenőrzés"),
  ("code", '''all([egyezik("Bass-csúcs", np.log(q / p) / (p + q), 6.2, 1e-2), egyezik("teljes kaszkád", kaszkad(k), 100), egyezik("megakadt kaszkád", kaszkad(k2), 1)])'''),
 ])
-NB["N22.ipynb"] = nb("22. gyakorlat – Hálózati mutatók és Schelling-modell", "A notebook szomszédsági táblából építi fel a hálózatokat, kiszámítja a fokszámot, az úthosszt, a csoportosulást és a közöttiséget, majd Schelling-szimulációt futtat dokumentált frissítési sorrenddel.", [
+NB["N21.ipynb"] = nb("21. gyakorlat – Hálózati mutatók és Schelling-modell", "A notebook szomszédsági táblából építi fel a hálózatokat, kiszámítja a fokszámot, az úthosszt, a csoportosulást és a közöttiséget, majd Schelling-szimulációt futtat dokumentált frissítési sorrenddel.", [
  ("code", '''from collections import deque
 def mutatok(n, E):
     A = [[] for _ in range(n)]
@@ -322,7 +322,7 @@ a0, a1, g = schelling(); print(f"hasonló szomszédok aránya: {a0:.0%} → {a1:
  ("md", "**Feladat.** Futtasd a Schelling-modellt öt különböző maggal és 0,25–0,5 közötti küszöbökkel! Hol fordul át a rendszer?\n\n## Ellenőrzés"),
  ("code", '''all([egyezik("közöttiség (4.)", bc[3], 0.571, 2e-3), egyezik("gyűrű L", L0, 2.895, 1e-3), egyezik("+2 él L", L1, 2.347, 1e-3)])'''),
 ])
-NB["N23.ipynb"] = nb("23. gyakorlat – Nash-egyensúly és Blotto-játék", "A notebook a pályázati verseny egyensúlyait és a Blotto-játék kevert egyensúlyát számolja lineáris programozással.", [
+NB["N22.ipynb"] = nb("22. gyakorlat – Nash-egyensúly és Blotto-játék", "A notebook a pályázati verseny egyensúlyait és a Blotto-játék kevert egyensúlyát számolja lineáris programozással.", [
  ("code", '''sys.path.insert(0, str(betolt("case03_jatek.py").parent))
 A = np.array([[4, 10], [6, 2.]]); q = (A[1, 1] - A[0, 1]) / (A[0, 0] - A[0, 1] - A[1, 0] + A[1, 1]); print("közömbösségi pont q* =", q, "· várható kifizetés:", A[0, 0] * q + A[0, 1] * (1 - q))
 from scipy.optimize import linprog
@@ -338,7 +338,7 @@ for m in [6, 7, 8, 9, 10]: print(m, "vs 10 – garantált várható eredmény:",
  ("code", '''ref = referencia("case03_jatek_eredmenyek.json")
 all([egyezik("q*", q, ref["vegyes_p_nagy"]), egyezik("Blotto 8 vs 10", blotto(8, 10)[0], ref["blotto_10"]["8"]["ertek"]), egyezik("Blotto 9 vs 10", blotto(9, 10)[0], ref["blotto_10"]["9"]["ertek"])])'''),
 ])
-NB["N24.ipynb"] = nb("24. gyakorlat – Közös víztartály: készletmérleg és ösztönzők", "A notebook a CASE06 tartályát szimulálja három szabállyal és egy csalóval, és minden futásban ellenőrzi, hogy a készletmérleg bezárul.", [
+NB["N23.ipynb"] = nb("23. gyakorlat – Közös víztartály: készletmérleg és ösztönzők", "A notebook a CASE06 tartályát szimulálja három szabállyal és egy csalóval, és minden futásban ellenőrzi, hogy a készletmérleg bezárul.", [
  ("code", '''sys.path.insert(0, str(betolt("case06_tartaly.py").parent)); import importlib, case06_tartaly as c6
 for sz in ["szabad", "kvota", "merev"]:
     r = c6.futtat(sz); print(f"{sz:7s} haszon {r['haszon']:6.1f} · hiány {r['hiany']:5.1f} m³ · túlfolyás {r['tulfolyas']:4.1f} · mérleghiba {r['merleg_hiba']}")
@@ -350,7 +350,7 @@ n, e, r = 5, 10, 2; print("egy befizetett egység visszatérülése:", r / n, "�
  ("md", "**Feladat.** Tervezz saját szabályt (például fokozatos díj vagy forgó kvóta), szimuláld, és mutass egy lehetséges kijátszását!\n\n## Ellenőrzés"),
  ("code", '''all([egyezik("kvóta haszna", c6.futtat("kvota")["haszon"], 840), egyezik("szabad haszna", c6.futtat("szabad")["haszon"], 650), egyezik("csaló haszna", R["osztonzo"]["csalo"], 185.2)] + [abs(c6.futtat(s)["merleg_hiba"]) < 1e-9 for s in ["szabad", "kvota", "merev"]])'''),
 ])
-NB["N25.ipynb"] = nb("25. gyakorlat – Diverzitás-azonosság és replikátordinamika", "A notebook gépi pontossággal ellenőrzi a diverzitás-azonosságot, és replikátorpályákat szimulál környezetváltozással és utánpótlással.", [
+NB["N24.ipynb"] = nb("24. gyakorlat – Diverzitás-azonosság és replikátordinamika", "A notebook gépi pontossággal ellenőrzi a diverzitás-azonosságot, és replikátorpályákat szimulál környezetváltozással és utánpótlással.", [
  ("code", '''teny, b = 520.0, np.array([480, 545, 560.]); a = b.mean()
 E, D, K = np.mean((b - teny) ** 2), np.mean((b - a) ** 2), (a - teny) ** 2
 print(f"átlagos egyéni hiba {E:.2f} = diverzitás {D:.2f} + csoporthiba {K:.2f}; eltérés: {E - D - K:.1e}")'''),
@@ -369,7 +369,7 @@ p, f = np.array([0.5, 0.3, 0.2]), np.array([1.0, 1.3, 1.1]); fb = p @ f; p1 = p 
  ("code", '''ref = referencia("case07_tanulas_eredmenyek.json")
 all([abs(E - D - K) < 1e-9, egyezik("diverzitás", D, ref["diverzitas"]["diverzitas"]), egyezik("D aránya (2%)", palya(0.02)[-1][3], ref["replikator"]["D_vegen_eps002"]), egyezik("D aránya (0%)", palya(0)[-1][3], 0)])'''),
 ])
-NB["N27.ipynb"] = nb("27. gyakorlat – MI-válasz ellenőrzése tesztelt számítással", "A notebook a CASE02 számításait futtatja, és összeveti egy MI-válasz számszerű állításaival. A külső MI-hívás opcionális és alaphelyzetben kikapcsolt: a mintaválasz előre rögzített.", [
+NB["N26.ipynb"] = nb("26. gyakorlat – MI-válasz ellenőrzése tesztelt számítással", "A notebook a CASE02 számításait futtatja, és összeveti egy MI-válasz számszerű állításaival. A külső MI-hívás opcionális és alaphelyzetben kikapcsolt: a mintaválasz előre rögzített.", [
  ("code", '''sys.path.insert(0, str(betolt("case02_mcda.py").parent)); import case02_mcda as c2
 ok = c2.szures(c2.X); V = c2.ertek(c2.X[ok]) @ c2.W; AF = [a for a, o in zip(c2.ALT, ok) if o]; tesztelt = dict(zip(AF, V)); print("tesztelt számítás:", {k: round(v, 3) for k, v in tesztelt.items()})'''),
  ("code", '''KULSO_MI = False   # True esetén itt hívható meg egy külső modell; alapból az előre rögzített válasz fut
@@ -382,7 +382,7 @@ pd.DataFrame(naplo, columns=["státusz", "indoklás"])'''),
  ("md", "## Ellenőrzés"),
  ("code", '''all([egyezik("D (tesztelt)", tesztelt["D"], 73.375), egyezik("A (tesztelt)", tesztelt["A"], 71.75), "E" not in AF])'''),
 ])
-NB["N28.ipynb"] = nb("28. gyakorlat – A CASE02 teljes elemzése egy futtatással", "A notebook a tankönyv összes CASE02-számítását reprodukálja (előszűrés, additív modell, TOPSIS, PROMETHEE, ELECTRE, profilok, rangelfogadottság, Monte Carlo, forgatókönyvek, Markov), és ellenőrzi a referenciaértékeket. Ez a saját projekt reprodukálható csomagjának mintája.", [
+NB["N27.ipynb"] = nb("27. gyakorlat – A CASE02 teljes elemzése egy futtatással", "A notebook a tankönyv összes CASE02-számítását reprodukálja (előszűrés, additív modell, TOPSIS, PROMETHEE, ELECTRE, profilok, rangelfogadottság, Monte Carlo, forgatókönyvek, Markov), és ellenőrzi a referenciaértékeket. Ez a saját projekt reprodukálható csomagjának mintája.", [
  ("code", '''for f in ["case02_mcda.py", "case02_mc.py", "case02_forgatokonyv.py", "case02_markov.py"]: sys.path.insert(0, str(betolt(f).parent))
 import case02_mcda as c2, case02_mc as mc
 E = c2.fo(); print("additív:", {k: round(v, 3) for k, v in E["additiv"].items()}); print("TOPSIS:", {k: round(v, 4) for k, v in E["topsis"].items()})

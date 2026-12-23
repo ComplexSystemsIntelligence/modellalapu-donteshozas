@@ -1,4 +1,4 @@
-"""Életjáték: sikló és R-pentominó népessége (22. fejezet)."""
+"""Életjáték: sikló és R-pentominó népessége (21. fejezet)."""
 import numpy as np
 from matplotlib.colors import ListedColormap
 from _stilus import plt, PE, ment, tizedesvesszo

@@ -1,4 +1,4 @@
-"""Állapottér-modell: a hátralék és a kapacitás együttes pályája (19. fejezet)."""
+"""Állapottér-modell: a hátralék és a kapacitás együttes pályája (18. fejezet)."""
 import numpy as np
 from _stilus import plt, PE, ment, tizedesvesszo
 

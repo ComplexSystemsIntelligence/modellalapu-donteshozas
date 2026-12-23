@@ -1,4 +1,4 @@
-"""A logisztikus leképezés pókhálóábrái és az érzékeny függés (19. fejezet)."""
+"""A logisztikus leképezés pókhálóábrái és az érzékeny függés (18. fejezet)."""
 import numpy as np
 from _stilus import plt, PE, ment, tizedesvesszo
 
