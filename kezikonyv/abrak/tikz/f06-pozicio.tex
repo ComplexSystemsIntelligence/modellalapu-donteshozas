@@ -1,0 +1,25 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{peabra}
+% Ugyanaz a hat márka két tengelypáron, és az üres sarok kérdése. ~132 mm
+\begin{document}
+\begin{tikzpicture}[x=1mm,y=1mm, nincs elvalasztas,
+  pont/.style={circle, fill=#1, text=white, font=\footnotesize\bfseries, minimum size=6mm, inner sep=0pt}]
+  \begin{scope}
+    \draw[peSotet, line width=0.7pt] (0,0) rectangle (52,46);
+    \node[font=\small, below] at (26,-1) {ár $\rightarrow$}; \node[font=\small, rotate=90, above] at (-1,23) {minőség $\rightarrow$};
+    \node[font=\small\bfseries, text=peSotet, anchor=south] at (26,48) {1. térkép};
+    \foreach \x/\y/\n/\s in {8/10/A/peKek,13/14/B/peKek,10/7/C/peKek,42/36/D/peZold,47/30/E/peZold,34/40/F/peZold}
+      \node[pont=\s] at (\x,\y) {\n};
+    \draw[szaggatott, pePiros, line width=1pt, rounded corners=3pt] (3,30) rectangle (24,44);
+    \node[font=\small\bfseries, text=pePiros] at (13.5,37) {?};
+  \end{scope}
+  \begin{scope}[shift={(68,0)}]
+    \draw[peSotet, line width=0.7pt] (0,0) rectangle (52,46);
+    \node[font=\small, below] at (26,-1) {klasszikus $\rightarrow$ divatos}; \node[font=\small, rotate=90, above] at (-1,23) {tömeges $\rightarrow$ egyéni};
+    \node[font=\small\bfseries, text=peSotet, anchor=south] at (26,48) {2. térkép, ugyanazok a márkák};
+    \foreach \x/\y/\n/\s in {9/36/A/peKek,43/19/B/peKek,12/30/C/peKek,44/8/D/peZold,16/38/E/peZold,33/13/F/peZold}
+      \node[pont=\s] at (\x,\y) {\n};
+  \end{scope}
+  \node[pirosdoboz=120mm, anchor=north west, font=\small, align=left] at (0,-9) {\textbf{Miért üres a sarok (olcsó és jó minőségű)?}\quad 1. senki sem gondolt rá: valódi rés \quad 2. valaki próbálta, és megbukott \quad 3. a kombináció ellentmondásos, a jelenlegi költségek mellett nem állítható elő};
+\end{tikzpicture}
+\end{document}

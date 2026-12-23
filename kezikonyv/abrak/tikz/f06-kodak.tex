@@ -1,0 +1,29 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{peabra}
+% Kodak és Fujifilm: ugyanaz a vihar, két válasz. ~134 mm
+\begin{document}
+\begin{tikzpicture}[x=2.6mm,y=1mm, nincs elvalasztas]
+  % idotengely 1975..2015 -> 0..40
+  \draw[nyil, peSotet] (0,0) -- (41.5,0);
+  \foreach \e in {1975,1985,1995,2005,2015} { \pgfmathsetmacro\xx{\e-1975} \draw[peSotet] (\xx,0) -- (\xx,-1.5); \node[font=\small, below] at (\xx,-1.5) {\e}; }
+  % kereslet (szemlélteto)
+  \fill[peKiemelH] (0,0) -- plot[smooth, domain=0:25.5, samples=30] (\x,{4+22*(\x/25.5)^1.6}) -- plot[smooth, domain=25.5:40, samples=30] (\x,{max(1.2, 26*exp(-0.27*(\x-25.5)))}) -- (40,0) -- cycle;
+  \node[font=\small, text=peSzoveg, align=center] at (25.5,31) {a filmkereslet csúcsa\\2000 körül};
+  \draw[peSzurke, line width=0.6pt] (25.5,28) -- (25.5,26.3);
+  \node[font=\small, text=peSzoveg, align=left, anchor=west] at (33,12) {2010: a csúcs\\tizede alatt};
+  \node[font=\footnotesize, text=peSzurke, anchor=west] at (0.5,3) {a fotofilm iránti világkereslet (szemléltető alak)};
+  % Kodak sav
+  \node[font=\small\bfseries, text=pePiros, anchor=east] at (-0.5,48) {Kodak};
+  \draw[pePiros, line width=1.2pt] (0,48) -- (37,48);
+  \fill[pePiros] (0,48) circle (0.9mm); \node[font=\small, text=peSzoveg, align=left, anchor=south west] at (-1,50) {1975: az első digitális fényképezőgép prototípusa};
+  \fill[pePiros] (37,48) circle (0.9mm); \node[font=\small, text=peSzoveg, align=center, above] at (37,50) {2012. január:\\csődeljárás};
+  \node[font=\small, text=pePiros, align=center] at (18,44) {jelen van a digitális gépek piacán, de a nyereség a filmből jön};
+  % Fujifilm sav
+  \node[font=\small\bfseries, text=peZold, anchor=east] at (-0.5,72) {Fujifilm};
+  \draw[peZold, line width=1.2pt] (0,72) -- (40,72);
+  \foreach \x/\t in {25/{2000-től: új\\vezérigazgató}, 32/{2007:\\kozmetikum}, 33.5/{}} { \fill[peZold] (\x,72) circle (0.9mm); }
+  \node[font=\small, text=peSzoveg, align=right, anchor=south east] at (25.3,73.5) {2000 körül:\\számvetés a tudásról};
+  \node[font=\small, text=peSzoveg, align=left, anchor=south west] at (31.6,73.5) {2007–2008:\\kozmetikum,\\gyógyszer};
+  \node[font=\small, text=peZold, align=center] at (12,68) {mire jó még, amit a filmgyártáshoz tudunk?};
+\end{tikzpicture}
+\end{document}

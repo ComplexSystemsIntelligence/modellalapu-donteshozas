@@ -1,0 +1,16 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{peabra}
+% Technológia–piac rács a Fujifilm példáján. ~128 mm
+\begin{document}
+\begin{tikzpicture}[x=1mm,y=1mm, nincs elvalasztas,
+  mezo/.style={draw=#1, fill=#1!10, line width=1pt, minimum width=50mm, minimum height=27mm, text width=46mm, align=center, font=\small}]
+  \node[mezo=peSzurke] at (25,44) {\textbf{a régi mag}\\fotofilm, fotópapír\\\textcolor{peSzurke}{zsugorodó piac}};
+  \node[mezo=peZold] at (81,44) {\textbf{régi tudás, új piac}\\kijelzők védőfóliája,\\kozmetikum};
+  \node[mezo=peKek] at (25,14) {\textbf{új tudás, régi piac}\\digitális fényképezőgép};
+  \node[mezo=peLila] at (81,14) {\textbf{új tudás, új piac}\\gyógyszer, orvosi képalkotás\\\textcolor{peSzurke}{felvásárlásokkal}};
+  \node[font=\small\bfseries, text=peSotet] at (25,61.5) {meglévő piac}; \node[font=\small\bfseries, text=peSotet] at (81,61.5) {új piac};
+  \node[font=\small\bfseries, text=peSotet, rotate=90] at (-4,44) {meglévő technológia}; \node[font=\small\bfseries, text=peSotet, rotate=90] at (-4,14) {új technológia};
+  \draw[nyil, line width=1.4pt, peZold] (50.6,44) -- (55.4,44);
+  \node[font=\small, text=peZold, align=center] at (53,-3.5) {a legközelebbi lépés: ugyanaz a vegyészet, más vevő};
+\end{tikzpicture}
+\end{document}
