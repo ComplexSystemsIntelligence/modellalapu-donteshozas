@@ -1,0 +1,15 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{peabra}
+% Az additív értékelés két lépése egy kritériumon. ~132 mm
+\begin{document}
+\begin{tikzpicture}[x=1mm,y=1mm, nincs elvalasztas,
+  lep/.style={draw=#1, fill=#1!10, rounded corners=3pt, line width=1pt, text width=25mm, align=center, minimum height=30mm, font=\small}]
+  \node[lep=peSzurke] (a) at (0,0) {\textbf{nyers adat}\\[2pt]D hatótávja\\[1pt]{\large\bfseries 450 km}};
+  \node[lep=peKek] (b) at (33,0) {\textbf{értékfüggvény}\\[2pt]200 km = 0\\600 km = 100\\[1pt]{\large\bfseries 62,5 pont}};
+  \node[lep=peLila] (c) at (66,0) {\textbf{swing-súly}\\[2pt]a hatótáv teljes ugrása ennyit ér\\[1pt]{\large\bfseries $\times$\,0,15}};
+  \node[lep=peZold] (d) at (99,0) {\textbf{hozzájárulás}\\[2pt]hat kritérium összege a végső érték\\[1pt]{\large\bfseries 9,4 pont}};
+  \foreach \i/\j in {a/b,b/c,c/d} \draw[nyil, line width=1.3pt] (\i) -- (\j);
+  \node[font=\small, text=peSzurke] at (16.5,-20) {1. lépés: mennyire jó?};
+  \node[font=\small, text=peSzurke] at (66,-20) {2. lépés: mennyit ér a többihez képest?};
+\end{tikzpicture}
+\end{document}

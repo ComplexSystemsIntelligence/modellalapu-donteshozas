@@ -1,0 +1,20 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{peabra}
+% 2002: ugyanannyi győzelem harmadannyi bérből. ~128 mm
+\begin{document}
+\begin{tikzpicture}[x=1mm,y=1mm, nincs elvalasztas]
+  % bal: bérkeret
+  \node[font=\cimbetu\small, text=peSotet, anchor=west] at (0,46) {játékoskeret bére, 2002 (millió dollár)};
+  \fill[peKek] (0,30) rectangle (40*0.36,38); \node[font=\small\bfseries, anchor=west] at (40*0.36+1.5,34) {kb. 40};
+  \node[font=\small, anchor=east] at (-1.5,34) {Oakland};
+  \fill[peSzurke] (0,18) rectangle (126*0.36,26); \node[font=\small\bfseries, anchor=west] at (126*0.36+1.5,22) {kb. 126};
+  \node[font=\small, anchor=east] at (-1.5,22) {New York};
+  % jobb: győzelmek
+  \begin{scope}[shift={(64,0)}]
+    \node[font=\cimbetu\small, text=peSotet, anchor=west] at (0,46) {győzelmek az alapszakaszban};
+    \fill[peKek] (0,30) rectangle (103*0.34,38); \node[font=\small\bfseries, anchor=west] at (103*0.34+1.5,34) {103};
+    \fill[peSzurke] (0,18) rectangle (103*0.34,26); \node[font=\small\bfseries, anchor=west] at (103*0.34+1.5,22) {103};
+  \end{scope}
+  \node[draw=peKiemel, fill=peKiemelH, rounded corners=3pt, line width=0.8pt, text width=120mm, align=left, font=\small, anchor=north west] at (-16,12) {\textbf{A kérdés, amely mindent eldöntött:} mi viszi a csapatot a győzelem felé? A játékosok piacán a látványos teljesítmény volt drága; a bázisra jutás – akár egy kivárt négy rossz dobással is – sokat ért a győzelemben, de alig volt ára.};
+\end{tikzpicture}
+\end{document}
