@@ -2,13 +2,19 @@
 
 ![](../abrak/gen/terkep-12.svg){width=100%}
 
-::: {.kartya kartya="F12" title="Egy kis változás új győztest hoz?" demo="h12-stabilitas#K10"}
-Sára három osztályvezetővel ül le, és mindhárman más győztest neveznek meg. A vita közepén kiderül, hogy egy egészen kis súlyváltozás is elég ahhoz, hogy két jelölt helyet cseréljen. Egy pillanatra csend lesz: talán nincsenek is olyan messze egymástól, mint hitték.
+::: {.kartya kartya="F12" title="A harmadik versenyző" demo="h12-stabilitas#K09" statusz="valós"}
+2002\. február 21-én, a Salt Lake City-i téli olimpián a női műkorcsolya döntőjében a négy esélyes közül hárman már túl voltak a kűrjükön. Az eredményjelzőn Michelle Kwan állt az élen, mögötte Sarah Hughes. Utolsóként az orosz Irina Szluckaja lépett jégre. A pontozási szabályok miatt az ő kűrje döntötte el, ki nyer aranyat: ha Kwan elé kerül, Hughes lesz a bajnok, ha mögé, akkor Kwan [@time2002].
 
-**A lényeg:** Egy ajánlás stabilitását az mutatja meg, hogyan alakul az elfogadható feltevések és preferenciák egész tartományában.
+Szluckaja jól korcsolyázott, és a kűrben Kwan elé került. A végeredményben Hughes lett az első, Szluckaja a második, Kwan pedig a harmadik ([-@fig-korcsolya]. ábra). Kwan és Hughes között semmi sem változott, miután mindketten befejezték a programjukat. A sorrendjük mégis megfordult – egy harmadik versenyző miatt.
 
-**Kérdés:** Melyik súlyt változtatnád meg először, és mekkora eltérést tartanál reálisnak?
+A pontozás akkoriban a bírók sorrendjeinek páronkénti összevetésén alapult, és az ilyen összesítési szabályoknak van egy kellemetlen tulajdonsága: két jelölt egymáshoz viszonyított helye attól is függhet, ki más szerepel még a listán. Ugyanezen az olimpián a párosok versenyében egy bírói botrány is kirobbant, és a nemzetközi szövetség néhány év alatt teljesen új, pontszámokra épülő értékelési rendszerre tért át.
+
+**A lényeg:** Amikor több ember ítéletét egyetlen sorrenddé vonjuk össze, maga az összesítési szabály is befolyásolja az eredményt. Minden szabálynak vannak rejtett tulajdonságai, amelyeket előre ismerni kell.
+
+**Kérdés:** A te szervezetedben hogyan vonják össze egy bizottság tagjainak véleményét, és megváltozhatna-e két jelölt sorrendje egy harmadik miatt?
 :::
+
+![Salt Lake City, 2002. Mielőtt az utolsó versenyző jégre lépett, Kwan vezetett Hughes előtt; a verseny végén Hughes nyert, Kwan harmadik lett. Kettőjük között semmi sem változott, csak egy harmadik versenyző került közéjük.](../abrak/gen/f12-korcsolya.svg){#fig-korcsolya width=94%}
 
 Az eddigi fejezetekben egyetlen döntéshozó egyetlen súlyprofiljával számoltunk. A valóságban a döntéseket gyakran többen hozzák meg vagy befolyásolják, eltérő értékrenddel, és a súlyok még egyetlen ember esetében is bizonytalanok. Két kérdés merül fel. Hogyan lehet az eltérő preferenciákat egy közös döntésben figyelembe venni? És mennyire stabil a javaslat, ha a súlyok az elfogadható tartományon belül változnak? Ez a fejezet mindkettőre választ keres. A szavazási szabályok paradoxonjaitól a súlytartományokon át a mintavételes rangelfogadottságig jutunk el.
 
@@ -28,6 +34,8 @@ A fejezet az egyéni profilokkal és a közös megbeszéléssel kezd. Ezután a 
 
 ## Egyéni preferenciaprofilok és közös megbeszélés {#sec-profilok}
 
+![A CASE02 jelöltjeinek additív értéke a három érintetti profil és a bázisprofil szerint. Két profilban A, egyben D az első; D legrosszabb értéke magasabb, mint bármely más jelölt legrosszabb értéke.](../abrak/gen/f12-profilok.svg){#fig-profilok width=96%}
+
 A CASE02-ben három érintett vesz részt a döntésben: a pénzügy, a szervizmunkatársakat képviselő felhasználói oldal és a fenntarthatósági felelős. Mindegyikük elvégzi a swing-eljárást ([-@sec-swing]. szakasz), és saját súlyprofilt ad.
 
 ::: {.eset eset="2" title="CASE02 – Három érintetti súlyprofil"}
@@ -45,8 +53,6 @@ A CASE02-ben három érintett vesz részt a döntésben: a pénzügy, a szervizm
 
 Az eredmény meglepő ([-@fig-profilok]. ábra). A pénzügy és a felhasználói oldal egyaránt A-t választaná, a fenntarthatósági felelős D-t, a bázisprofil, amely a gazdasági igazgató és a szervizvezető közös ítélete volt, szintén D-t. A három érintett közül kettő tehát A-t preferálja. Ugyanakkor D mindhárom profilban az első kettő között van, és a legrosszabb értéke (71,75) is magasabb, mint A legrosszabb értéke (57,5 a fenntarthatósági profilban).
 
-![A CASE02 jelöltjeinek additív értéke a három érintetti profil és a bázisprofil szerint. Két profilban A, egyben D az első; D legrosszabb értéke magasabb, mint bármely más jelölt legrosszabb értéke.](../abrak/gen/f12-profilok.svg){#fig-profilok width=96%}
-
 Az egyéni profilok összevetése egy közös megbeszélés legjobb előkészítése. Ahelyett, hogy azonnal egyetlen közös súlyvektort keresnénk, először azt érdemes megérteni, *miben* térnek el a profilok, és ez milyen eltéréshez vezet a rangsorban. Itt a fő eltérés a kibocsátás súlyában van (0,05–0,40). Ha a megbeszélés tisztázza, hogy a szervezet fenntarthatósági vállalásai miatt a kibocsátás nem lehet elhanyagolható, a pénzügyi és a felhasználói profil is közelíthet.
 
 ## Szavazás, Borda és a Condorcet-ciklus {#sec-szavazas}
@@ -59,15 +65,15 @@ Három kolléga három tervről szavaz páronként. X legyőzi Y-t, Y legyőzi Z
 **Kérdés:** Milyen szabályt javasolnál, hogy a csoport mégis döntésre jusson?
 :::
 
+![A Condorcet-ciklus. Három következetes egyéni rangsor páronkénti többségi szavazással körbe futó csoportpreferenciát ad.](../abrak/gen/f12-condorcet.svg){#fig-condorcet width=96%}
+
 Ha csak a rangsorokat ismerjük, szavazási szabállyal is összesíthetjük őket. A **Borda-módszer** minden résztvevő rangsorában pontot ad: $n$ jelölt esetén az első $n-1$, a második $n-2$, az utolsó 0 pontot kap, a pontokat összeadjuk. A három érintetti rangsorból (A > D > B > C kétszer, D > C > B > A egyszer) a Borda-pontszámok: A $3+3+0 = 6$, B $1+1+1 = 3$, C $0+0+2 = 2$, D $2+2+3 = 7$. A Borda-győztes D.
 
 A **Condorcet-módszer** páronként hasonlít: az a jelölt nyer, amely minden másikat legyőz páronkénti többségi szavazással. A CASE02-ben A két szavazattal egy ellenében legyőzi B-t, C-t és D-t is, tehát A a **Condorcet-győztes**. A két szabály így eltérő győztest ad: a Borda D-t, a Condorcet A-t. Ez nem számolási hiba: a Borda azt is figyelembe veszi, *mennyire* rossz helyre kerül egy jelölt egy rangsorban (A a fenntarthatósági profilban az utolsó), a Condorcet csak azt, hogy két jelölt közül melyiket részesíti előnyben a többség.
 
 A Condorcet-módszernek egy híres korlátja is van. Ha három résztvevő preferenciája X > Y > Z, Y > Z > X és Z > X > Y, a páronkénti többség körbe fut ([-@fig-condorcet]. ábra): nincs Condorcet-győztes, a csoport preferenciája nem tranzitív, pedig mindenki egyénileg következetes. Ez a **Condorcet-paradoxon**.
 
-![A Condorcet-ciklus. Három következetes egyéni rangsor páronkénti többségi szavazással körbe futó csoportpreferenciát ad.](../abrak/gen/f12-condorcet.svg){#fig-condorcet width=96%}
-
-Kenneth Arrow lehetetlenségi tétele szerint nincs olyan szavazási szabály, amely három vagy több jelölt esetén minden lehetséges egyéni rangsorra néhány ésszerű követelményt (többek között a Pareto-elvet, a független alternatívák függetlenségét és a diktátor hiányát) egyszerre teljesítene [@arrow1951; @gaertner2009]. A tanulság a döntéstámogatás számára nem az, hogy a csoportos döntés reménytelen, hanem az, hogy a szabály megválasztása maga is értékválasztás, és a rangsorok helyett érdemes a mögöttük álló értékekről és átváltásokról beszélni.
+1951-ben Kenneth Arrow amerikai közgazdász bebizonyította, hogy nincs olyan szavazási szabály, amely három vagy több jelölt esetén minden lehetséges egyéni rangsorra néhány ésszerű követelményt egyszerre teljesítene [@arrow1951; @gaertner2009]. Ilyen követelmény a Pareto-elv (ha mindenki X-et tartja jobbnak Y-nál, a csoport is), a diktátor hiánya, és a **független alternatívák függetlensége**: X és Y sorrendje ne függjön attól, hol áll egy harmadik jelölt. Ez utóbbi sérült Salt Lake Cityben ([-@fig-korcsolya]. ábra). Arrow tétele szerint valamelyik követelményt mindig fel kell adni. A tanulság a döntéstámogatás számára nem az, hogy a csoportos döntés reménytelen, hanem az, hogy a szabály megválasztása maga is értékválasztás, és a rangsorok helyett érdemes a mögöttük álló értékekről és átváltásokról beszélni.
 
 ::: {.demo app="h12-stabilitas" nezet="K09" magassag="980" title="Próbáld ki: szavazási szabályok"}
 Előbb tippeld meg, ugyanazt a győztest adja-e a Borda és a Condorcet a CASE02 három profiljára. Ezután változtasd az egyéni rangsorokat, és keresd meg azt az elrendezést, amelynél a páronkénti többség körbe fut.
@@ -243,6 +249,7 @@ A CASE03 nyolc projektjét két érintett eltérő súlyokkal rangsorolja. A pé
 :::
 
 ::: {.osszefoglalo}
+- A Salt Lake City-i műkorcsolyadöntő megmutatta, hogy egy összesítési szabály két jelölt sorrendjét egy harmadik jelölt miatt is megfordíthatja.
 - Az egyéni súlyprofilok összevetése megmutatja, miben és milyen következménnyel térnek el a résztvevők; ez a közös megbeszélés legjobb előkészítése.
 - A Borda- és a Condorcet-módszer eltérő győztest adhat; a páronkénti többség körbe futhat (Condorcet-paradoxon), és Arrow tétele szerint nincs minden követelményt teljesítő szavazási szabály.
 - A profilok összevonhatók a súlyok, az ítéletek vagy a prioritások átlagolásával, vagy profilonkénti értékelés után egy döntési szabállyal (például maximin).
@@ -280,5 +287,5 @@ A CASE03 nyolc projektjét két érintett eltérő súlyokkal rangsorolja. A pé
 :::
 
 ::: {.labor}
-A Döntési műhely 12. műhelyében a stabilitási alkalmazással (H12) összevetheted a három érintetti profilt, kipróbálhatod a Borda- és a Condorcet-szabályt, és mintavételes rangelfogadottságot számolhatsz; a K25 nézetben bírálók vagy módszerek rangsorát vetheted össze SRD-vel. Az E12 munkafüzet a profilokat és a rangsorváltási küszöböket, az N12 notebook a mintavételes vizsgálatot rögzített véletlenmaggal végzi; a mintavételi és az újranormalizálási szabályokat mindkettő kiírja. A notebook a fejezet SRD-demóját is futtatja.
+A *Döntés közben* kötet 12. gyakorlatában a stabilitási alkalmazással (H12) összevetheted a három érintetti profilt, kipróbálhatod a Borda- és a Condorcet-szabályt, és mintavételes rangelfogadottságot számolhatsz; a K25 nézetben bírálók vagy módszerek rangsorát vetheted össze SRD-vel. Az E12 munkafüzet a profilokat és a rangsorváltási küszöböket, az N12 notebook a mintavételes vizsgálatot rögzített véletlenmaggal végzi; a mintavételi és az újranormalizálási szabályokat mindkettő kiírja. A notebook a fejezet SRD-demóját is futtatja.
 :::

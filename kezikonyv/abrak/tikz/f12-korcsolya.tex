@@ -1,0 +1,22 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{peabra}
+% Salt Lake City, 2002: egy harmadik versenyző megfordítja két másik sorrendjét. ~128 mm
+\begin{document}
+\begin{tikzpicture}[x=1mm,y=1mm, nincs elvalasztas,
+  sor/.style={draw=#1, fill=#1!10, rounded corners=2pt, line width=0.9pt, minimum width=40mm, minimum height=8.5mm, font=\small, anchor=west}]
+  \node[font=\cimbetu\small, text=peSotet, anchor=west] at (0,46) {mielőtt az utolsó versenyző jégre lép};
+  \node[sor=peKek] (k1) at (0,36) {1.~ Kwan};
+  \node[sor=peLila] (h1) at (0,26) {2.~ Hughes};
+  \node[sor=peSzurke] (c1) at (0,16) {3.~ Cohen};
+  \node[font=\cimbetu\small, text=peSotet, anchor=west] at (78,46) {a verseny végén};
+  \node[sor=peLila] (h2) at (78,36) {1.~ Hughes};
+  \node[sor=pePiros] (s2) at (78,26) {2.~ Szluckaja};
+  \node[sor=peKek] (k2) at (78,16) {3.~ Kwan};
+  \node[sor=peSzurke] (c2) at (78,6) {4.~ Cohen};
+  \draw[nyil, peKek, line width=1.3pt] (k1.east) to[out=0, in=180] (k2.west);
+  \draw[nyil, peLila, line width=1.3pt] (h1.east) to[out=0, in=180] (h2.west);
+  \node[font=\small, text=pePiros, align=center] at (59,52) {Szluckaja kűrje};
+  \draw[nyil, pePiros, line width=1pt] (59,49) -- (59,41);
+  \node[pirosdoboz=118mm, font=\small, anchor=north west] at (0,-2) {Kwan és Hughes között semmi sem változott, a sorrendjük mégis megfordult – egy harmadik versenyző teljesítménye miatt.};
+\end{tikzpicture}
+\end{document}
