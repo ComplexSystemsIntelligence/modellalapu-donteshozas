@@ -92,6 +92,6 @@
 | K35 | Lehet-e egyetlen, egyszerű oka a kiszámíthatatlanságnak? | [-@sec-bifurkacio] | `h18-keszlet#K35` |
 | K36 | Két sor vagy egy közös? | [-@sec-varakozasi-sorok] | `h19-markov#K36` |
 | K37 | Kik döntik el, hogy feláll-e a közönség? | [-@sec-allo-ovacio] | `h20-terjedes#K37` |
-| K38 | Elindult a füzetben! | [-@sec-eletjatek] | `h21-halozat#K38` |
+| K38 | Siklók a go-táblán | [-@sec-eletjatek] | `h21-halozat#K38` |
 | K40 | Mennyi az átlag kétharmada? | [-@sec-szepsegverseny] | `h22-strategia#K40` |
 | K41 | Bejöjjek ma az irodába? | [-@sec-externalia] | `h23-kozos-eroforras#K41` |

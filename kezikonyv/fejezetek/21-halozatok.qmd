@@ -2,13 +2,17 @@
 
 ![](../abrak/gen/terkep-21.svg){width=100%}
 
-::: {.kartya kartya="F21" title="Honnan keletkeznek az információs szigetek?" demo="h21-halozat#K19"}
-Noémi új munkatársként azt veszi észre, hogy mindenki csak a szomszéd asztalnál ülőkkel egyeztet. Senki sem akar szervezeti silókat, mégis elkülönülő információs szigetek alakultak ki, és a jó ötletek ritkán jutnak át egyikből a másikba.
+::: {.kartya kartya="F21" title="Ötven méter" demo="h21-halozat#K19" statusz="valós"}
+Az 1970-es években Thomas Allen, az MIT kutatója azt vizsgálta, kitől szerzik a mérnökök a munkájukhoz szükséges szakmai információt. Kutatócsoportjával hónapokon át jegyezték, ki kivel beszél a fejlesztőlaborokban. A legerősebb magyarázó tényező nem a szervezeti egység, nem a beosztás és nem a szakterület volt, hanem a távolság. Két mérnök annál ritkábban beszélt egymással, minél messzebb ült a munkahelyük, és körülbelül ötven méter fölött a heti szakmai beszélgetés szinte megszűnt [@allen1977].
 
-**A lényeg:** A helyi kapcsolatok egyszerű szabályaiból olyan közös minta is kialakulhat, amelyet senki sem tervezett.
+Senki sem döntött úgy, hogy nem beszél a folyosó végén ülő kollégával. Az információs szigeteket az irodák elrendezése és a véletlen találkozások hiánya hozta létre ([-@fig-allen]. ábra). Allen később építészekkel közösen kutatóközpontok tervezésében alkalmazta az eredményeit: a közös terek, a lépcsők és a projektterek elhelyezésével tudatosan alakították a kapcsolatok hálózatát [@allen2006].
 
-**Kérdés:** Melyik két csoport közé építenél új kapcsolatot, és miért éppen oda?
+**A lényeg:** A kapcsolatok szerkezete – ki kivel áll kapcsolatban, és milyen úton jut el hozzá az információ – gyakran többet számít, mint az egyének szándéka. A szerkezet tervezhető.
+
+**Kérdés:** A te szervezetedben melyik két csoportot választja el a „távolság” – fizikailag vagy a megszokott csatornák szerint –, és mi kötné össze őket?
 :::
+
+![Az Allen-görbe. A heti szakmai beszélgetés esélye a munkahelyek távolságával meredeken csökken: az információs szigeteket a szerkezet hozza létre.](../abrak/gen/f21-allen.svg){#fig-allen width=98%}
 
 Egy szervezet, egy piac vagy egy közösség viselkedése nem egyszerűen a benne lévő egyének viselkedésének összege. Az egyének kapcsolatokon keresztül hatnak egymásra, és a kapcsolatok szerkezete gyakran többet számít, mint az egyének tulajdonságai. Ez a fejezet a hálózatok alapfogalmait és a helyi szabályokból kialakuló rendszerszintű mintákat, az **emergens** jelenségeket mutatja be. Ugyanaz a helyi szabály két különböző kapcsolati hálón egészen más eredményt adhat; és olyan közös minta is kialakulhat, amelyet egyetlen résztvevő sem akart [@newman2018; @page2018].
 
@@ -27,7 +31,7 @@ A fejezet végére képes leszel
 A fejezet a gráfok alapfogalmaival kezd, majd a kicsi világ jelenséget és a gyenge kapcsolatokat tárgyalja. A harmadik szakasz a preferenciális kapcsolódást és a hosszú farok modelljét, a negyedik a helyi szabályokból kialakuló mintákat, az ötödik az Életjátékot, az elemi sejtautomatákat és a fraktálokat mutatja be. A hatodik szakasz a kapcsolati és a tudásáramlási térképekkel foglalkozik, az utolsó a hálózati beavatkozásokkal és az aggregáció korlátaival.
 
 ::: {.eset eset="6" title="CASE06 – Együttműködő szereplők információhálózata"}
-Egy kistérség településeinek vízügyi felelősei, gazdálkodói és civil szervezetei közösen használnak egy víztartályt. Az információ (a vízszint, a tervezett kivételek, a szárazsági előrejelzés) a szereplők közötti kapcsolatokon terjed. A koordinátor azt keresi, hogyan juthat el az információ gyorsan mindenkihez, és hol van a hálózatnak gyenge pontja. A számértékek szemléltetők.
+Egy ipari park cégei, a park üzemeltetője és a helyi vízügyi szolgáltató közösen gazdálkodnak a park víztározójával. Az információ (a vízszint, a tervezett kivételek, a szárazsági előrejelzés) a szereplők közötti kapcsolatokon terjed. A koordinátor azt keresi, hogyan juthat el az információ gyorsan mindenkihez, és hol van a hálózatnak gyenge pontja. A számértékek szemléltetők.
 :::
 
 ## Gráf, fokszám, út és központiság {#sec-graf}
@@ -69,7 +73,7 @@ Stanley Milgram híres kísérletében a résztvevőknek egy levelet kellett elj
 
 ![Egy szabályos gyűrű (minden csomópont a két-két legközelebbi szomszédjával kapcsolódik) és ugyanez két távoli kapcsolattal. Az átlagos úthossz 2,90-ről 2,35-re csökken, a csoportosulás alig változik.](../abrak/gen/f22-kicsivilag.svg){#fig-kicsivilag width=96%}
 
-A [-@fig-kicsivilag]. ábra húszcsomópontos gyűrűjében két távoli kapcsolat az átlagos úthosszt 2,90-ről 2,35-re, mintegy 19%-kal csökkenti, a csoportosulási együttható pedig csak 0,50-ről 0,46-ra. Mark Granovetter már korábban rámutatott a **gyenge kapcsolatok** erejére: az új információ (például egy álláslehetőség) gyakran nem a szoros baráti körből, hanem a távolabbi ismerősöktől érkezik, mert ők más körökbe látnak bele [@granovetter1973].
+A [-@fig-kicsivilag]. ábra húszcsomópontos gyűrűjében két távoli kapcsolat az átlagos úthosszt 2,90-ről 2,35-re, mintegy 19%-kal csökkenti, a csoportosulási együttható pedig csak 0,50-ről 0,46-ra. Mark Granovetter már korábban rámutatott a **gyenge kapcsolatok** erejére. Egy bostoni elővárosban szakemberek és vezetők munkahelyváltását vizsgálta, és azt találta, hogy akik ismerősön keresztül jutottak új álláshoz, azok közül csak minden hatodik látta gyakran az illetőt; a többség csak alkalmanként vagy ritkán [@granovetter1973]. Az új információ tehát gyakran nem a szoros baráti körből, hanem a távolabbi ismerősöktől érkezik, mert ők más körökbe látnak bele.
 
 ::: {.hiba title="A rövid átlagos úthossz nem jelent gyors, mindenkihez eljutó kommunikációt"}
 Az átlagos úthossz azt mondja meg, milyen közel *lehetne* az információ mindenkihez, ha mindenki továbbadná. A valóságban az információ elakadhat, torzulhat, és a kapcsolatok nem egyformán aktívak. Egy kicsi világ hálózatban is lehet lassú a terjedés, ha a hídszerepű emberek túlterheltek vagy nem érdekeltek a továbbadásban.
@@ -105,9 +109,9 @@ Változtasd az eloszlás koncentrációját és a tételenkénti kiszolgálási 
 
 ## Helyi szabályok: a Schelling-modell és a sejtautomaták {#sec-schelling}
 
-Thomas Schelling 1971-es modellje az emergencia talán leghíresebb példája [@schelling1971]. Egy rácson kétféle szereplő él, néhány üres hellyel. Minden szereplő akkor elégedett, ha a szomszédai legalább egy bizonyos hányada hozzá hasonló; ha nem elégedett, egy véletlenszerű üres helyre költözik. Schelling meglepő felismerése az volt, hogy már enyhe preferencia (például legalább a szomszédok harmada legyen hasonló) is erős elkülönüléshez vezet ([-@fig-schelling]. ábra). A szimulációnkban a hasonló szomszédok átlagos aránya a kiinduló 49%-ról 80%-ra nő, pedig senki sem kívánt 33%-nál többet.
+Thomas Schelling 1971-es modellje az emergencia talán leghíresebb példája [@schelling1971]. Egy rácson kétféle szereplő él, néhány üres hellyel. Minden szereplő akkor elégedett, ha a szomszédai legalább egy bizonyos hányada hozzá hasonló; ha nem elégedett, egy véletlenszerű üres helyre költözik. Schelling eredetileg kézzel, egy sakktáblán kétféle érmét tologatva futtatta a modellt [@schelling1978]. Meglepő felismerése az volt, hogy már enyhe preferencia (például legalább a szomszédok harmada legyen hasonló) is erős elkülönüléshez vezet ([-@fig-schelling]. ábra). A szimulációnkban a hasonló szomszédok átlagos aránya a kiinduló 49%-ról 79%-ra nő, pedig senki sem kívánt 33%-nál többet.
 
-![A Schelling-modell egy 20 × 20-as rácson, 10% üres hellyel és 1/3-os elégedettségi küszöbbel. A hasonló szomszédok aránya 49%-ról 80%-ra nő.](../abrak/gen/f22-schelling.svg){#fig-schelling width=94%}
+![A Schelling-modell egy 20 × 20-as rácson, 10% üres hellyel és 1/3-os elégedettségi küszöbbel. A hasonló szomszédok aránya 49%-ról 79%-ra nő.](../abrak/gen/f22-schelling.svg){#fig-schelling width=94%}
 
 A **sejtautomaták** még egyszerűbb helyi szabályokból mutatnak bonyolult mintákat: John Conway Életjátékában és Stephen Wolfram egydimenziós automatáiban néhány szomszéd állapota alapján működő szabályok is a szabályostól a kaotikusig sokféle viselkedést adnak [@gardner1970; @wolfram2002]. Ezeket a [-@sec-eletjatek]. szakasz mutatja be részletesen.
 
@@ -119,8 +123,8 @@ A Schelling-modell megmutatja, hogy enyhe egyéni preferenciák *elvileg* erős 
 
 ## Életjáték, elemi sejtautomaták és fraktálok {#sec-eletjatek}
 
-::: {.kartya kartya="K38" title="Elindult a füzetben!" demo="h21-halozat#K38"}
-Luca informatikus hallgató egy esős vasárnap délután kockás füzetben próbálja ki az Életjáték szabályait, amelyekről előző nap hallott. Öt sejtből álló kis alakzatot rajzol, és lépésről lépésre, ceruzával számolja ki a következő állapotot. A negyedik lépés után meglepődve látja, hogy az alakzat ugyanolyan, mint az elején, csak egy kockával arrébb került: „elindult”. Pedig a szabályok csak a szomszédokat számolják, mozgásról egy szó sincs bennük.
+::: {.kartya kartya="K38" title="Siklók a go-táblán" demo="h21-halozat#K38" statusz="valós"}
+1970-ben John Conway cambridge-i matematikus és tanítványai hónapokig kísérleteztek egy go-táblán, korongokkal: olyan egyszerű szabályt kerestek, amelynél az élő sejtek sem pusztulnak ki, sem nem szaporodnak el korlátlanul. Amikor megtalálták, a munkatársa, Richard Guy egy öt sejtből álló alakzatot vizsgált, és meglepődve látta, hogy négy lépés után ugyanolyan, mint az elején, csak egy mezővel arrébb került: „elindult”. Pedig a szabályok csak a szomszédokat számolják, mozgásról egy szó sincs bennük. Conway ötven dollárt ajánlott fel annak, aki talál egy korlátlanul növekvő alakzatot; a díjat még abban az évben az MIT-n dolgozó Bill Gosper nyerte el [@gardner1970].
 
 **A lényeg:** Egyszerű, helyi és determinisztikus szabályokból mozgó, növekvő vagy önmagát ismétlő mintázatok emelkedhetnek ki. A rendszerszintű viselkedés nem olvasható ki közvetlenül a szabályokból, gyakran csak szimulációval ismerhető meg.
 
@@ -133,7 +137,7 @@ A **sejtautomata** a helyi szabályokból kialakuló mintázatok legtisztább mo
 - egy élő sejt életben marad, ha két vagy három élő szomszédja van;
 - minden más esetben a sejt meghal, illetve halott marad.
 
-A három szabályból meglepően gazdag világ születik ([-@fig-eletjatek]. ábra). Vannak **csendéletek**, amelyek nem változnak (például a 2 × 2-es blokk), **oszcillátorok**, amelyek periodikusan ismétlődnek (a három sejtből álló villogó), és **siklók**, amelyek négy lépésenként ugyanazt az alakot veszik fel, de közben átlósan egy cellával arrébb kerülnek – ez a kártya kérdésére adott válasz. Bill Gosper még 1970-ben olyan alakzatot talált, amely harminc lépésenként egy új siklót bocsát ki (siklóágyú), így egy véges kezdőállapotból korlátlanul nő a népesség. Az öt sejtből álló **R-pentominó** 1103 lépésen át változik: népessége a 821. lépésben 319 sejttel tetőzik, és csak ezután áll be 116 élő sejtre.
+A három szabályból meglepően gazdag világ születik ([-@fig-eletjatek]. ábra). Vannak **csendéletek**, amelyek nem változnak (például a 2 × 2-es blokk), **oszcillátorok**, amelyek periodikusan ismétlődnek (a három sejtből álló villogó), és **siklók**, amelyek négy lépésenként ugyanazt az alakot veszik fel, de közben átlósan egy cellával arrébb kerülnek – ez a kártya kérdésére adott válasz. Gosper díjnyertes alakzata, a **siklóágyú**, harminc lépésenként egy új siklót bocsát ki, így egy véges kezdőállapotból korlátlanul nő a népesség. Az öt sejtből álló **R-pentominó** 1103 lépésen át változik: népessége a 821. lépésben 319 sejttel tetőzik, és csak ezután áll be 116 élő sejtre.
 
 ![Az Életjáték két jellegzetes viselkedése. a) A sikló négy lépés után ugyanazt az alakot veszi fel, átlósan egy cellával eltolva. b) Az öt sejtből induló R-pentominó népessége: több mint ezer lépésnyi szabálytalan fejlődés után áll be.](../abrak/gen/f22-eletjatek.svg){#fig-eletjatek width=100%}
 
@@ -294,7 +298,7 @@ A futás eredménye: a dobozszámlálással becsült dimenzió 1,610, az elméle
 
 ## Kapcsolati térkép és tudásáramlás {#sec-kapcsolati-terkep}
 
-A hálózati gondolkodás a döntéshozó saját kapcsolataira is alkalmazható. A *The Decision Book* két egyszerű keretet kínál erre [@krogerus2011].
+A hálózati gondolkodás a döntéshozó saját kapcsolataira is alkalmazható. Két egyszerű rajz segít ebben.
 
 ### Az ajánlások családfája {#sec-csaladfa}
 
@@ -330,12 +334,12 @@ Helyezd el a kapcsolataidat kategória és gyakoriság szerint. Az alkalmazás �
 
 ## Hálózati beavatkozás és aggregációs korlátok {#sec-halozati-beavatkozas}
 
-A hálózati elemzés beavatkozási javaslatokhoz vezet. A CASE06-ban a koordinátor három lehetőséget mérlegel. **Híd építése:** egy új kapcsolat két, egymástól elkülönült csoport között (például a gazdálkodók és a civil szervezetek között) csökkenti az úthosszt, és megszünteti a hálózat egyetlen hídtól való függését. **A hidak tehermentesítése:** a nagy közöttiségű szereplők túlterheltek lehetnek; egy második összekötő csatorna (közös üzenőfelület) csökkenti a sérülékenységet. **A helyi szabály megváltoztatása:** ha a szereplők csak a közvetlen szomszédaiknak adják tovább az információt, egy egyszerű szabály („a szárazsági riasztást mindenki két, nem szomszédos szereplőnek is továbbítja”) a teljes hálózat szerkezetét megváltoztathatja anélkül, hogy új kapcsolatokat kellene létrehozni.
+A hálózati elemzés beavatkozási javaslatokhoz vezet. A CASE06-ban a koordinátor három lehetőséget mérlegel. **Híd építése:** egy új kapcsolat két, egymástól elkülönült csoport között (például a termelő cégek és a park üzemeltetője között) csökkenti az úthosszt, és megszünteti a hálózat egyetlen hídtól való függését. **A hidak tehermentesítése:** a nagy közöttiségű szereplők túlterheltek lehetnek; egy második összekötő csatorna (közös üzenőfelület) csökkenti a sérülékenységet. **A helyi szabály megváltoztatása:** ha a szereplők csak a közvetlen szomszédaiknak adják tovább az információt, egy egyszerű szabály („a szárazsági riasztást mindenki két, nem szomszédos szereplőnek is továbbítja”) a teljes hálózat szerkezetét megváltoztathatja anélkül, hogy új kapcsolatokat kellene létrehozni.
 
 Az aggregációnak is vannak korlátai. Egy átlagos mutató (átlagos fokszám, átlagos úthossz) elrejtheti a szerkezet fontos részleteit: két hálózatnak lehet azonos az átlagos fokszáma, mégis az egyik összefüggő, a másik két részre esik. Ugyanígy az egyéni tulajdonságok átlaga sem jelzi előre a csoport viselkedését, ahogy a [-@sec-kuszobmodell]. szakasz küszöbmodellje mutatta. A döntéshez a szerkezetet magát kell megvizsgálni.
 
-::: {.kitekintes title="Átviteli példa: Schelling és az Életjáték külön műhelyben"}
-A Döntési műhely 21. műhelye két külön előbeállítást kínál. A Schelling-modellben az elégedettségi küszöböt és a frissítési sorrendet változtathatod, és megfigyelheted, milyen küszöbnél fordul át a rendszer gyenge keveredésből erős elkülönülésbe. Az Életjátékban néhány egyszerű kezdőalakzat sorsát követheted. Mindkét példa azt mutatja, hogy a lokális szabály és a kimenet kapcsolatát csak a szabály *és* a szerkezet együttes vizsgálatával lehet megérteni.
+::: {.kitekintes title="Átviteli példa: Schelling és az Életjáték a gyakorlatban"}
+A *Döntés közben* kötet 21. gyakorlata két külön előbeállítást kínál. A Schelling-modellben az elégedettségi küszöböt és a frissítési sorrendet változtathatod, és megfigyelheted, milyen küszöbnél fordul át a rendszer gyenge keveredésből erős elkülönülésbe. Az Életjátékban néhány egyszerű kezdőalakzat sorsát követheted. Mindkét példa azt mutatja, hogy a lokális szabály és a kimenet kapcsolatát csak a szabály *és* a szerkezet együttes vizsgálatával lehet megérteni.
 :::
 
 ::: {.osszefoglalo}
@@ -371,11 +375,12 @@ A Döntési műhely 21. műhelye két külön előbeállítást kínál. A Schel
 :::
 
 ::: {.forras}
+- Allen, T. J. (1977); Allen, T. J., Henn, G. (2006) – a távolság és a szakmai kommunikáció, az innováció építészete [@allen1977; @allen2006].
 - Newman, M. (2018): *Networks* – a hálózatelmélet átfogó tankönyve [@newman2018].
 - Watts, D. J., Strogatz, S. H. (1998) – a kicsi világ hálózatok [@watts1998].
 - Granovetter, M. S. (1973): The strength of weak ties [@granovetter1973].
 - Barabási, A.-L., Albert, R. (1999) – a preferenciális kapcsolódás [@barabasi1999].
-- Schelling, T. C. (1971): Dynamic models of segregation [@schelling1971].
+- Schelling, T. C. (1971; 1978): Dynamic models of segregation; *Micromotives and Macrobehavior* [@schelling1971; @schelling1978].
 - Gardner, M. (1970); Berlekamp, E. R., Conway, J. H., Guy, R. K. (1982) – az Életjáték és univerzalitása [@gardner1970; @berlekamp1982].
 - Wolfram, S. (1984; 2002); Cook, M. (2004) – az elemi sejtautomaták osztályai és a 110-es szabály univerzalitása [@wolfram1984; @wolfram2002; @cook2004].
 - Mandelbrot, B. B. (1982): *The Fractal Geometry of Nature*; Barnsley, M. (1988): *Fractals Everywhere* – fraktálok és fraktáldimenzió [@mandelbrot1982; @barnsley1988].
