@@ -1,0 +1,19 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{peabra}
+% Erlang kérdése: hány vonal kell? Erlang B, 8 erlang forgalom. ~130 mm
+\begin{document}
+\begin{tikzpicture}[nincs elvalasztas]
+\begin{axis}[width=84mm, height=60mm, xmin=3.5, xmax=16.5, ymin=0, ymax=62, axis lines=left,
+  xlabel={vonalak (kezelők) száma}, ylabel={foglaltat kapó hívások [\%]}, every axis label/.style={font=\small}, ticklabel style={font=\small},
+  xtick={4,6,8,10,12,14,16}, ytick={0,10,20,30,40,50,60}, grid=major, grid style={peSzurkeH}]
+  \addplot[ybar, bar width=4.2mm, fill=peHalvany, draw=peKek] coordinates {(4,57.5) (5,47.9) (6,39.0) (7,30.8) (9,17.3) (10,12.2) (11,8.1) (12,5.1) (14,1.7) (15,0.9) (16,0.5)};
+  \addplot[ybar, bar width=4.2mm, fill=peKek, draw=peKek] coordinates {(8,23.6)};
+  \addplot[ybar, bar width=4.2mm, fill=peKiemel, draw=peKiemelS] coordinates {(13,3.1)};
+  \node[font=\small\bfseries, text=peKek, anchor=south] at (axis cs:8,24.5) {23,6\%};
+  \node[font=\small\bfseries, text=peKiemelS, anchor=south] at (axis cs:13,4) {3,1\%};
+\end{axis}
+\node[kiemeltdoboz=36mm, anchor=north west] at (72mm,46mm) {óránként átlagosan\\{\Large 8} egyidejű beszélgetés\\{\normalfont\small (8 erlang)}};
+\node[doboz=36mm, anchor=north west, align=left] at (72mm,22mm) {8 vonallal minden\\negyedik hívás foglalt;\\13 vonallal 3\%,\\15 vonallal 1\% alatt.};
+\node[felirat, text width=124mm] at (58mm,-17mm) {Ha átlagosan nyolc vonal foglalt, nyolc vonal kevés. A tartalék nem pazarlás: ez a véletlen ingadozás ára.};
+\end{tikzpicture}
+\end{document}

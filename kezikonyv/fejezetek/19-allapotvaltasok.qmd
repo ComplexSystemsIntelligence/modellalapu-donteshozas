@@ -2,15 +2,19 @@
 
 ![](../abrak/gen/terkep-19.svg){width=100%}
 
-::: {.kartya kartya="F19" title="Ma működik. Holnap is számíthatsz rá?" demo="h19-markov#K17"}
-Laci két használt autó közül választ, és a próbaúton mindkettő kifogástalanul működik. Az előző tulajdonosok szerint az egyik gyakran megáll apró hibákkal, a másik ritkábban romlik el, de akkor hetekig szervizben van. A mai állapot kevés ahhoz, hogy eldöntse, melyikre számíthat jobban.
+::: {.kartya kartya="F19" title="Hány vonal kell Koppenhágának?" demo="h19-markov#K36" statusz="valós"}
+1908-ban a Koppenhágai Telefontársaság felvett egy fiatal matematikust, Agner Krarup Erlangot, hogy vezesse az újonnan alapított laboratóriumát. A társaság gyorsan bővülő hálózatára egy egyszerűen hangzó kérdés nehezedett: hány vonalat és hány kezelőt kell egy központba telepíteni? Ha keveset, a hívók foglaltat kapnak, és elégedetlenek lesznek; ha sokat, a drága berendezés nagy része üresen áll. Erlangot gyakran látták Koppenhága utcáin egy létrát cipelő munkással: a csatornanyílásokba ereszkedve maga végezte a méréseket [@brockmeyer1948].
 
-**A lényeg:** A következő időszak rendelkezésre állását az állapotváltások és a javítási idő is befolyásolja.
+Erlang 1909-ben megmutatta, hogy a véletlenszerűen kezdeményezett hívások száma Poisson-eloszlást követ, 1917-ben pedig képletet adott arra, a hívások mekkora része kap foglaltat, illetve mennyit kell várni adott számú vonal mellett [@erlang1909; @erlang1917]. A brit posta az ő képletét fogadta el a vonalszámítás alapjául, a telefonforgalom nemzetközi mértékegysége pedig ma is az erlang ([-@fig-erlang]. ábra).
 
-**Kérdés:** Melyik átmenet megváltoztatásával javítanád leginkább az autó használhatóságát a következő hónapban?
+**A lényeg:** A véletlen ingadozás miatt az átlagos terheléshez méretezett kapacitás kevés. A szükséges tartalékot nem tapasztalat alapján kell megbecsülni: az állapotok közötti váltások modelljéből kiszámítható.
+
+**Kérdés:** Hol méretezitek a kapacitást az átlagos terheléshez, holott a csúcsok és a véletlen ingadozás döntik el, mit él meg az ügyfél?
 :::
 
-Az előző fejezet folytonos mennyiségek (készletek) időbeli változását vizsgálta. Sok rendszert azonban néhány diszkrét **állapottal** lehet jól leírni: egy jármű működik, javítás alatt áll vagy cserére vár; egy ügyfél aktív, szünetelteti az előfizetését vagy lemondta; egy hallgató kezdő, haladó vagy befejezte a tanulmányait. A rendszer időszakról időszakra véletlenszerűen vált az állapotok között. A **Markov-lánc** ezt a viselkedést írja le, és lehetővé teszi, hogy kiszámítsuk, hol lesz a rendszer néhány időszak múlva, mennyi időt tölt az egyes állapotokban, és mennyibe kerül mindez [@kemeny1960; @norris1997]. A Markov-láncok egyik legfontosabb alkalmazása a sorbanállás elmélete, amely ügyfélszolgálatok, rendelők, telefonközpontok és szerverek méretezését támogatja.
+![Erlang kérdése: hány vonal kell? Ha egy központban óránként átlagosan nyolc beszélgetés folyik egyszerre (8 erlang), nyolc vonallal minden negyedik hívó foglaltat kap. A hívások 97%-ának kiszolgálásához 13 vonal kell.](../abrak/gen/f19-erlang.svg){#fig-erlang width=96%}
+
+Az előző fejezet folytonos mennyiségek (készletek) időbeli változását vizsgálta. Sok rendszert azonban néhány diszkrét **állapottal** lehet jól leírni: egy jármű működik, javítás alatt áll vagy cserére vár; egy ügyfél aktív, szünetelteti az előfizetését vagy lemondta; egy munkatárs betanul, önállóan dolgozik vagy kilépett. A rendszer időszakról időszakra véletlenszerűen vált az állapotok között. A **Markov-lánc** ezt a viselkedést írja le, és lehetővé teszi, hogy kiszámítsuk, hol lesz a rendszer néhány időszak múlva, mennyi időt tölt az egyes állapotokban, és mennyibe kerül mindez [@kemeny1960; @norris1997]. A Markov-láncok egyik legfontosabb alkalmazása a sorbanállás elmélete, amely ügyfélszolgálatok, rendelők, telefonközpontok és szerverek méretezését támogatja.
 
 ::: {.cel}
 A fejezet végére képes leszel
@@ -27,6 +31,10 @@ A fejezet végére képes leszel
 A fejezet az állapot és az átmenet fogalmával, valamint a Markov-feltevéssel kezd. Ezután az átmeneti mátrixot és a többlépéses eloszlást tárgyalja a CASE02 járművén, majd a stacionárius állapotot és a lánc szerkezeti tulajdonságait. A negyedik szakasz a várható időtartamot és a költséget, az ötödik a várakozási sorokat mint születési–halálozási folyamatokat, az utolsó a cselekvésfüggő átmeneteket és a Markov-döntési folyamatokat mutatja be.
 
 ## Állapot és átmenet: a Markov-feltevés {#sec-markov-feltetel}
+
+![Az első Markov-lánc. Puskin verses regényének betűi két állapot között váltakoznak; a következő betű esélye a jelenlegitől függ, a korábbiaktól már alig.](../abrak/gen/f19-onegin.svg){#fig-onegin width=92%}
+
+A módszer egy különös számolásból született. 1913 januárjában Andrej Markov szentpétervári matematikus Puskin *Jevgenyij Anyegin*jének első húszezer betűjét írta ki, és megszámolta, milyen gyakran követ magánhangzót magánhangzó, és milyen gyakran mássalhangzó [@markov1913; @hayes2013]. A betűk 43%-a magánhangzó volt. Ha a betűk egymástól függetlenek lennének, egy magánhangzó után is 43% eséllyel következne magánhangzó. Markov azonban azt találta, hogy magánhangzó után csak 12,8%, mássalhangzó után viszont 66,3% eséllyel jön magánhangzó ([-@fig-onegin]. ábra). A szöveg tehát nem független kockadobások sorozata, de nem is kiszámíthatatlan: a következő betű a jelenlegitől függ, és ezt az egy lépésnyi emlékezetet két szám írja le. Ebből a gondolatból lett a **Markov-lánc**, amely ma az ügyfélút-elemzéstől a megbízhatósági számításokig és a keresőmotorok rangsorolásáig mindenütt jelen van.
 
 ::: {.fogalom title="Markov-feltevés"}
 Egy állapotváltó rendszer **Markov-tulajdonságú**, ha a következő állapot valószínűsége csak a jelenlegi állapottól függ, attól nem, hogyan jutott a rendszer ide: $P(X_{t+1} = j \mid X_t = i, X_{t-1}, \dots) = P(X_{t+1} = j \mid X_t = i) = p_{ij}$.
@@ -56,10 +64,14 @@ A szervezet járműve havonta három állapot valamelyikében van: működik, ja
 
 ![A jármű háromállapotú Markov-lánca halasztott karbantartás mellett. A cserére váró állapot elnyelő; az átmeneti mátrix minden sorának összege 1.](../abrak/gen/f20-graf.svg){#fig-markov-graf width=100%}
 
-Egy működő járműből indulva ($p(0) = (1, 0, 0)$) egy hónap után $p(1) = (0{,}85;\ 0{,}12;\ 0{,}03)$, vagyis az átmeneti mátrix első sora. Két hónap után
+Egy működő járműből indulva ($p(0) = (1, 0, 0)$) egy hónap után $p(1) = (0{,}85;\ 0{,}12;\ 0{,}03)$, vagyis az átmeneti mátrix első sora. Két hónap után $p(2) = p(1)\,P$, elemenként:
 
 $$
-p(2) = p(1)\,P = \bigl(0{,}85\cdot0{,}85 + 0{,}12\cdot0{,}60;\ 0{,}85\cdot0{,}12 + 0{,}12\cdot0{,}35;\ 0{,}85\cdot0{,}03 + 0{,}12\cdot0{,}05 + 0{,}03\bigr) = (0{,}7945;\ 0{,}144;\ 0{,}0615) .
+\begin{aligned}
+p_1(2) &= 0{,}85\cdot0{,}85 + 0{,}12\cdot0{,}60 = 0{,}7945 \quad \text{(működik)},\\
+p_2(2) &= 0{,}85\cdot0{,}12 + 0{,}12\cdot0{,}35 = 0{,}144 \quad \text{(javítás alatt)},\\
+p_3(2) &= 0{,}85\cdot0{,}03 + 0{,}12\cdot0{,}05 + 0{,}03 = 0{,}0615 \quad \text{(cserére vár)}.
+\end{aligned}
 $$
 
 Két hónap múlva tehát 79,5% eséllyel működik a jármű. Tizenkét hónap után a halasztásos politikában már csak 56%, és 33% eséllyel cserére vár ([-@fig-markov-savok]. ábra).
@@ -89,14 +101,14 @@ A költség az állapotokhoz és az átmenetekhez rendelhető. Ha a karbantartá
 ## Várakozási sorok: a születési–halálozási folyamat {#sec-varakozasi-sorok}
 
 ::: {.kartya kartya="K36" title="Két sor vagy egy közös?" demo="h19-markov#K36"}
-Réka a hallgatói szolgáltatási iroda ügyfélszolgálati csoportját vezeti. Szeptember első heteiben két ablaknál két külön sor kígyózik, és a hallgatók gyakran bosszankodnak, hogy a másik sor gyorsabban halad. Egyik munkatársa azt javasolja, hogy legyen egyetlen közös sor sorszámhúzással, és mindig a szabaddá váló ablakhoz hívják a következő hallgatót. Réka kételkedik: az ablakok és az ügyintézők száma ugyanannyi marad, mitől lenne gyorsabb?
+Réka egy biztosító ügyfélszolgálati irodáját vezeti. Az év eleji csúcsidőszakban két ablaknál két külön sor kígyózik, és az ügyfelek gyakran bosszankodnak, hogy a másik sor gyorsabban halad. Egyik munkatársa azt javasolja, hogy legyen egyetlen közös sor sorszámhúzással, és mindig a szabaddá váló ablakhoz hívják a következő ügyfelet. Réka kételkedik: az ablakok és az ügyintézők száma ugyanannyi marad, mitől lenne gyorsabb?
 
 **A lényeg:** A sorban töltött idő a kihasználtsággal meredeken nő. Ugyanannyi ügyintéző közös sorral lényegesen rövidebb várakozást ad, mert nem fordulhat elő, hogy az egyik ablak üresen áll, miközben a másiknál sorban állnak.
 
-**Kérdés:** Óránként 16 hallgató érkezik, egy ügyintézés átlagosan 6 percig tart. Mennyi időt tölt átlagosan egy hallgató az irodában két külön sor, és mennyit egy közös sor esetén?
+**Kérdés:** Óránként 16 ügyfél érkezik, egy ügyintézés átlagosan 6 percig tart. Mennyi időt tölt átlagosan egy ügyfél az irodában két külön sor, és mennyit egy közös sor esetén?
 :::
 
-A sorbanállás a mindennapok egyik legismertebb dinamikus jelensége: ügyfélszolgálat, orvosi rendelő, telefonos központ, szerver, gyártósor. A **sorbanállás-elmélet** Agner Krarup Erlang dán mérnök 1909-es, a telefonközpontok forgalmáról szóló munkájával kezdődött [@erlang1909; @shortle2018]. A modelleket David Kendall jelölésével írjuk le: az $A/S/c$ jelölésben $A$ az érkezések, $S$ a kiszolgálási idők eloszlását, $c$ a kiszolgálók számát jelöli, és az M betű (Markov) a véletlen, emlékezet nélküli érkezésre, illetve az exponenciális kiszolgálási időre utal [@kendall1953].
+A sorbanállás a mindennapok egyik legismertebb dinamikus jelensége: ügyfélszolgálat, orvosi rendelő, telefonos központ, szerver, gyártósor. A **sorbanállás-elmélet** Erlang 1909-es, a telefonközpontok forgalmáról szóló munkájával kezdődött [@erlang1909; @shortle2018]. A modelleket David Kendall jelölésével írjuk le: az $A/S/c$ jelölésben $A$ az érkezések, $S$ a kiszolgálási idők eloszlását, $c$ a kiszolgálók számát jelöli, és az M betű (Markov) a véletlen, emlékezet nélküli érkezésre, illetve az exponenciális kiszolgálási időre utal [@kendall1953].
 
 A legegyszerűbb, M/M/1 modellben az ügyfelek egymástól függetlenül, óránként átlagosan $\lambda$ rátával érkeznek, és egyetlen kiszolgáló óránként átlagosan $\mu$ ügyfelet szolgál ki. A rendszer állapota a benne lévő ügyfelek száma, $n = 0, 1, 2, \dots$, és ez folytonos idejű Markov-lánc: érkezéskor $n$ eggyel nő, távozáskor eggyel csökken ([-@fig-szulhal]. ábra). Az ilyen láncot **születési–halálozási folyamatnak** nevezzük. Ha a kihasználtság $\rho = \lambda/\mu < 1$, a lánc stacionárius eloszlása az egyensúlyi áramlás elvéből adódik: hosszú távon minden, az $n$ és az $n+1$ állapot közötti vágáson át ugyanannyiszor lép át a lánc jobbra, mint balra, $\pi_n\lambda = \pi_{n+1}\mu$, ezért
 $$
@@ -114,7 +126,7 @@ P_{\text{vár}} = \frac{\dfrac{a^c}{c!\,(1-\rho)}}{\displaystyle\sum_{k=0}^{c-1}
 $$ {#eq-erlang-c}
 ahol $a = \lambda/\mu$ a forgalom, $\rho = a/c$ a kihasználtság, $W_q$ pedig a sorban töltött átlagos idő [@shortle2018].
 
-Réka irodájában óránként 16 hallgató érkezik, egy ügyintézés átlagosan 6 perc ($\mu = 10$ óránként), a két ablak kihasználtsága tehát 80%. Két külön sornál mindkét ablak egy-egy M/M/1 rendszer $\lambda = 8$ rátával: $W = 1/(10-8)$ óra, vagyis 30 perc, ebből 24 perc várakozás. Egy közös sornál (M/M/2) a hallgatók 71%-ának kell ugyan várnia, de az átlagos idő csak 16,7 perc ([-@fig-sor]. ábra). A közös sor ugyanazzal a két ügyintézővel csaknem felére csökkenti az átlagos időt, mert soha nem fordul elő, hogy az egyik ablak üresen áll, miközben a másiknál sorban állnak. Ez az **összevonás** (*pooling*) hatása, amely a bankok, a repülőterek és az ügyfélszolgálatok közös sorainak elméleti alapja. Egy harmadik ügyintéző beállítása (M/M/3) az átlagos időt 7,2 percre csökkentené, amiből alig több mint egy perc a várakozás. Ha a forgalom óránként 18 hallgatóra, a kihasználtság 90%-ra nő, a külön sorok átlagos ideje 60, a közös soré 32 percre emelkedik: a [-@sec-torlodas]. szakaszban leírt nemlinearitás itt számszerűen is látszik.
+Réka irodájában óránként 16 ügyfél érkezik, egy ügyintézés átlagosan 6 perc ($\mu = 10$ óránként), a két ablak kihasználtsága tehát 80%. Két külön sornál mindkét ablak egy-egy M/M/1 rendszer $\lambda = 8$ rátával: $W = 1/(10-8)$ óra, vagyis 30 perc, ebből 24 perc várakozás. Egy közös sornál (M/M/2) az ügyfelek 71%-ának kell ugyan várnia, de az átlagos idő csak 16,7 perc ([-@fig-sor]. ábra). A közös sor ugyanazzal a két ügyintézővel csaknem felére csökkenti az átlagos időt, mert soha nem fordul elő, hogy az egyik ablak üresen áll, miközben a másiknál sorban állnak. Ez az **összevonás** (*pooling*) hatása, amely a bankok, a repülőterek és az ügyfélszolgálatok közös sorainak elméleti alapja. Egy harmadik ügyintéző beállítása (M/M/3) az átlagos időt 7,2 percre csökkentené, amiből alig több mint egy perc a várakozás. Ha a forgalom óránként 18 ügyfélre, a kihasználtság 90%-ra nő, a külön sorok átlagos ideje 60, a közös soré 32 percre emelkedik: a [-@sec-torlodas]. szakaszban leírt nemlinearitás itt számszerűen is látszik.
 
 ![Az átlagos rendszerben töltött idő a kihasználtság függvényében, két ügyintézővel. A közös sor minden kihasználtságnál rövidebb időt ad, a különbség a terhelés növekedésével egyre nagyobb.](../abrak/gen/f20-sor.svg){#fig-sor width=92%}
 
@@ -129,7 +141,7 @@ Egy kiszolgáló rendszerben a magas kihasználtság hatékonynak látszik, de v
 :::
 
 ::: {.demo app="h19-markov" nezet="K36" magassag="1150" title="Próbáld ki: várakozási sorok"}
-Előbb tippeld meg, mennyi időt tölt egy hallgató az irodában két külön sor esetén. Ezután változtasd az érkezési és a kiszolgálási rátát, az ablakok számát és a sorszervezést: az alkalmazás animált szimulációval mutatja a sorok alakulását, és összeveti a mért átlagos időt az Erlang-képletekkel.
+Előbb tippeld meg, mennyi időt tölt egy ügyfél az irodában két külön sor esetén. Ezután változtasd az érkezési és a kiszolgálási rátát, az ablakok számát és a sorszervezést: az alkalmazás animált szimulációval mutatja a sorok alakulását, és összeveti a mért átlagos időt az Erlang-képletekkel.
 :::
 
 ::: {.pydemo title="M/M/1 és M/M/c sor, Little-törvény és szimuláció"}
@@ -150,7 +162,7 @@ def mmc(lam, mu, c):
     wq = p_var / (c * mu - lam)
     return p_var, wq, wq + 1 / mu
 
-mu = 10.0              # ügyintézőnként 10 hallgató óránként
+mu = 10.0              # ügyintézőnként 10 ügyfél óránként
 for lam in [12, 16, 18]:
     w1 = mmc(lam / 2, mu, 1)[2]         # két külön sor
     p2, _, w2 = mmc(lam, mu, 2)         # egy közös sor
@@ -161,7 +173,7 @@ for lam in [12, 16, 18]:
 
 # Little-törvény: L = lambda * W
 _, wq, w = mmc(16, mu, 2)
-print(f"L = {16 * w:.2f} hallgató a rendszerben, "
+print(f"L = {16 * w:.2f} ügyfél a rendszerben, "
       f"Lq = {16 * wq:.2f} a sorban")
 
 # Ellenőrzés eseményvezérelt szimulációval
@@ -190,21 +202,23 @@ for cs in [1.0, 0.5]:
           f"Wq = {wq:.0f} perc")
 ```
 
-A futás eredménye: 16 hallgató/óra mellett külön sorokkal 30,0, közös sorral 16,7, három ablakkal 7,2 perc az átlagos idő; 18 hallgató/óránál 60,0 és 31,6 perc. A közös sornál $L = 4{,}44$ és $L_q = 2{,}84$. A szimuláció 16,8, illetve 30,3 percet ad. A Kingman-közelítés szerint a fele akkora relatív szórás a várakozást 24-ről 15 percre csökkenti.
+A futás eredménye: 16 ügyfél/óra mellett külön sorokkal 30,0, közös sorral 16,7, három ablakkal 7,2 perc az átlagos idő; 18 ügyfél/óránál 60,0 és 31,6 perc. A közös sornál $L = 4{,}44$ és $L_q = 2{,}84$. A szimuláció 16,8, illetve 30,3 percet ad. A Kingman-közelítés szerint a fele akkora relatív szórás a várakozást 24-ről 15 percre csökkenti.
 :::
 
 ## Cselekvésfüggő átmenet és a Markov-döntési folyamat {#sec-mdp}
 
 A két politika összevetése egy általánosabb gondolat legegyszerűbb esete. Egy **Markov-döntési folyamatban** (*Markov decision process*, MDP) minden állapotban a döntéshozó választ egy cselekvést, és a cselekvés határozza meg az átmeneti valószínűségeket és a költséget [@puterman1994]. A cél egy **politika**: egy szabály, amely minden állapothoz megmondja, melyik cselekvést válasszuk, úgy, hogy a hosszú távú várható költség a legkisebb legyen.
 
-A CASE02-ben a politika lehetne állapotfüggő is: például csak akkor végezzünk karbantartást, ha a jármű egy javításból tér vissza. Az optimális politikát a dinamikus programozás eszközeivel (értékiteráció, politikaiteráció) lehet kiszámítani; ezek a könyv kereteit meghaladják, a Döntési műhely egy kis, kétállapotú példán mutatja be őket. A gondolat a [-@sec-dontesi-fak]. fejezet döntési fáinak ismétlődő változata: minden időszakban egy döntés és egy véletlen esemény követi egymást.
+A CASE02-ben a politika lehetne állapotfüggő is: például csak akkor végezzünk karbantartást, ha a jármű egy javításból tér vissza. Az optimális politikát a dinamikus programozás eszközeivel (értékiteráció, politikaiteráció) lehet kiszámítani; ezek a könyv kereteit meghaladják, a *Döntés közben* kötet egy kis, kétállapotú példán mutatja be őket.
+
+Az első nagy üzleti alkalmazás egy katalógus volt. Az 1950-es évek végén Ronald Howard, az MIT doktorandusza a Sears, Roebuck and Company csomagküldő áruháznak dolgozott. A kérdés az volt, kinek érdemes elküldeni a vastag, drága katalógust a következő szezonban. Howard a vevőket nagyjából ötven állapotba sorolta aszerint, mikor és mennyit vásároltak legutóbb; az állapotok szezononként váltakoztak, és minden átmenethez a várható haszon és a kiküldött katalógusok költsége tartozott. A cselekvés minden állapotban az volt, kapjon-e a vevő katalógust. Ehhez a feladathoz dolgozta ki a **politikaiteráció** módszerét [@howard1960; @howard2002]. A tanulság máig érvényes: a jó döntés nem a mai vásárlást, hanem a vevő jövőbeli állapotait is figyelembe veszi, mert egy ma ráfizetéses katalógus holnap visszatérő vásárlót hozhat. A gondolat a [-@sec-dontesi-fak]. fejezet döntési fáinak ismétlődő változata: minden időszakban egy döntés és egy véletlen esemény követi egymást.
 
 ::: {.hiba title="A Markov-feltevés és a konvergencia határai"}
 Két gyakori hiba van. Az egyik, hogy a múltfüggést elhanyagoljuk, mert az állapotok elnevezése ezt elfedi: ha a meghibásodás esélye az életkorral nő, egy állandó átmeneti mátrix alábecsüli a későbbi meghibásodásokat. A másik, hogy a stacionárius eloszlást a rövid távú viselkedésre alkalmazzuk: a stacionárius eloszlás csak hosszú távon érvényes, és egy elnyelő állapotos láncban nem is értelmezhető a megszokott módon.
 :::
 
-::: {.kitekintes title="Átviteli példa: tanulási állapotok (CASE05)"}
-Egy online kurzus résztvevői hetente három állapot egyikében vannak: aktívan tanulnak, szüneteltetnek, vagy befejezték (illetve feladták). Az átmenetek a heti aktivitásból becsülhetők. A lánc megmutatja, hány hét alatt fejezi be várhatóan egy résztvevő a kurzust, és melyik átmenet javítása (például a szüneteltetőkhöz küldött emlékeztető) segítene a legtöbbet. A Markov-feltevés itt is kérdéses: aki már kétszer szüneteltetett, valószínűleg nagyobb eséllyel adja fel, ezért az állapotot érdemes a szüneteltetések számával bővíteni.
+::: {.kitekintes title="Átviteli példa: a résztvevők útja egy online képzésben (CASE07)"}
+A képzőcég új online továbbképzésének résztvevői hetente három állapot egyikében vannak: aktívan tanulnak, szüneteltetnek, vagy befejezték (illetve feladták). Az átmenetek a heti aktivitásból becsülhetők. A lánc megmutatja, hány hét alatt fejezi be várhatóan egy résztvevő a képzést, hányan morzsolódnak le útközben, és melyik átmenet javítása (például a szüneteltetőkhöz küldött személyes megkeresés) segítene a legtöbbet. A Markov-feltevés itt is kérdéses: aki már kétszer szüneteltetett, valószínűleg nagyobb eséllyel adja fel, ezért az állapotot érdemes a szüneteltetések számával bővíteni.
 :::
 
 ::: {.osszefoglalo}
@@ -229,7 +243,7 @@ Egy online kurzus résztvevői hetente három állapot egyikében vannak: aktív
 
 ::: {.megoldas}
 1. Hogy a következő állapot csak a jelenlegitől függ, a múlttól nem. Sérül, ha például a meghibásodás esélye az életkortól vagy a korábbi javítások számától függ.
-2. $p(1) = (0{,}92;\ 0{,}07;\ 0{,}01)$; $p(2) = (0{,}92\cdot0{,}92 + 0{,}07\cdot0{,}60;\ 0{,}92\cdot0{,}07 + 0{,}07\cdot0{,}35;\ 0{,}92\cdot0{,}01 + 0{,}07\cdot0{,}05 + 0{,}01) = (0{,}8884;\ 0{,}0889;\ 0{,}0227)$.
+2. $p(1) = (0{,}92;\ 0{,}07;\ 0{,}01)$. A $p(2)$ elemei: $0{,}92\cdot0{,}92 + 0{,}07\cdot0{,}60 = 0{,}8884$ (működik); $0{,}92\cdot0{,}07 + 0{,}07\cdot0{,}35 = 0{,}0889$ (javítás alatt); $0{,}92\cdot0{,}01 + 0{,}07\cdot0{,}05 + 0{,}01 = 0{,}0227$ (cserére vár).
 3. Mert a cserére váró állapotból nincs visszaút (elnyelő). Ha a csere után új, működő jármű érkezik, vagyis a cserére váró állapotból átmenet vezet a működőbe, minden állapot elérhetővé válik minden másikból.
 4. $\pi_1 = 0{,}9\pi_1 + 0{,}5\pi_2$, amiből $0{,}1\pi_1 = 0{,}5\pi_2$, $\pi_1 = 5\pi_2$; $\pi_1 + \pi_2 = 1$ miatt $\pi = (5/6;\ 1/6) \approx (0{,}833;\ 0{,}167)$.
 5. A stacionárius eloszlás hosszú távú arány; az első hónapban az eloszlást a kezdőállapot és az átmeneti mátrix első sora határozza meg (működő járműből indulva 85%). Ráadásul az eredeti elnyelő láncra a stacionárius eloszlás nem is ez.
@@ -240,12 +254,12 @@ Egy online kurzus résztvevői hetente három állapot egyikében vannak: aktív
 :::
 
 ::: {.forras}
+- Markov, A. A. (1913); Hayes, B. (2013) – az első Markov-lánc és története [@markov1913; @hayes2013].
 - Kemeny, J. G., Snell, J. L. (1960): *Finite Markov Chains* – az alapmátrix és az elnyelő láncok [@kemeny1960].
 - Norris, J. R. (1997): *Markov Chains* – a stacionárius eloszlás, az irreducibilitás és a periodicitás [@norris1997].
-- Erlang, A. K. (1909); Kendall, D. G. (1953); Shortle, J. F. és mtsai (2018): *Fundamentals of Queueing Theory* – a sorbanállás-elmélet alapjai, az M/M/1 és az M/M/c modell [@erlang1909; @kendall1953; @shortle2018].
+- Erlang, A. K. (1909); Brockmeyer, E. és mtsai (1948); Kendall, D. G. (1953); Shortle, J. F. és mtsai (2018): *Fundamentals of Queueing Theory* – a sorbanállás-elmélet alapjai, az M/M/1 és az M/M/c modell [@erlang1909; @brockmeyer1948; @kendall1953; @shortle2018].
 - Little, J. D. C. (1961); Kingman, J. F. C. (1961); Hopp, W. J., Spearman, M. L. (2008): *Factory Physics* – a Little-törvény, a változékonyság szerepe és a termelési rendszerek törvényszerűségei [@little1961; @kingman1961; @hopp2008].
-- Puterman, M. L. (1994): *Markov Decision Processes* [@puterman1994].
-- Page, S. E. (2018): *The Model Thinker* – a Markov-modellek szerepe a döntésekben [@page2018].
+- Howard, R. A. (1960; 2002); Puterman, M. L. (1994): *Markov Decision Processes* – a politikaiteráció, a Sears-katalógus története és a Markov-döntési folyamatok elmélete [@howard1960; @howard2002; @puterman1994].
 :::
 
 ::: {.labor}

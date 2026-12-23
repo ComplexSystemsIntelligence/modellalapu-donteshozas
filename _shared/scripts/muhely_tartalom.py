@@ -396,7 +396,7 @@ _bovit(18,
 
 _bovit(19,
  cel=["várakozási sort születési–halálozási folyamatként modellezni és a Little-törvényt alkalmazni"],
- feladat=["A **K36** nézetben tippeld meg két külön sor átlagos idejét (30 perc), majd szimulálj egy munkahetet külön és közös sorral. Mekkora a különbség, és hogyan változik 18 hallgató/óra mellett?",
+ feladat=["A **K36** nézetben tippeld meg két külön sor átlagos idejét (30 perc), majd szimulálj egy munkahetet külön és közös sorral. Mekkora a különbség, és hogyan változik 18 ügyfél/óra mellett?",
           "Állíts be egy harmadik ablakot: mennyivel csökken az átlagos idő (7,2 perc)? Ellenőrizd a Little-törvényt az alkalmazás táblázatában (L = λW)."],
  szemp=["A sorbanállási modell feltevései (véletlen érkezés, exponenciális kiszolgálás, stacionárius állapot) meg vannak nevezve, és ρ < 1 ellenőrzött."],
  onell=[("Mit jelent, ha ρ ≥ 1 egy sorbanállási rendszerben?", "Hogy hosszú távon több ügyfél érkezik, mint amennyit a kiszolgálók el tudnak látni: a sor korlátlanul nő, és nincs stacionárius állapot."),

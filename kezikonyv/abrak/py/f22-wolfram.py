@@ -17,12 +17,12 @@ def elemi(szabaly, szelesseg=161, lepesek=80, veletlen=None):
 
 
 cmap = ListedColormap(["white", PE["sotet"]])
-fig, axs = plt.subplots(1, 4, figsize=(7.2, 2.3))
-for ax, (sz, vel, cim) in zip(axs, [(30, None, "30: káosz (3. osztály)"), (90, None, "90: önhasonló"),
-                                     (110, 0.5, "110: komplex (4. osztály)"), (184, 0.55, "184: forgalom, torlódás")]):
+fig, axs = plt.subplots(1, 4, figsize=(5.3, 2.5))
+for ax, (sz, vel, cim) in zip(axs, [(30, None, "30-as szabály\nkáosz"), (90, None, "90-es szabály\nönhasonló"),
+                                     (110, 0.5, "110-es szabály\nkomplex"), (184, 0.55, "184-es szabály\ntorlódás")]):
     ax.imshow(elemi(sz, veletlen=vel), cmap=cmap, interpolation="nearest", aspect="auto")
-    ax.set_title(cim, fontsize=7.8, color=PE["sotet"]); ax.set_xticks([]); ax.set_yticks([])
+    ax.set_title(cim, fontsize=9, color=PE["sotet"]); ax.set_xticks([]); ax.set_yticks([])
     for sp in ax.spines.values(): sp.set_color(PE["vilagos"])
-axs[0].set_ylabel("idő →", fontsize=8)
+axs[0].set_ylabel("idő →", fontsize=9)
 fig.tight_layout()
 ment(fig, "f22-wolfram")

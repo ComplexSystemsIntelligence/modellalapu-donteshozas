@@ -1,0 +1,15 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{peabra}
+% Markov 1913: az Anyegin első 20 000 betűje kétállapotú láncként. ~130 mm
+\begin{document}
+\begin{tikzpicture}[nincs elvalasztas, every node/.append style={font=\small}, allap/.style={circle, line width=1.2pt, minimum size=24mm, align=center, font=\small\bfseries}]
+  \node[allap, draw=peKek, fill=peHalvany] (m) at (0,0) {magánhangzó\\{\normalfont 43\%}};
+  \node[allap, draw=peKiemelS, fill=peKiemelH] (s) at (5.6,0) {mássalhangzó\\{\normalfont 57\%}};
+  \draw[nyil, line width=1.2pt, bend left=22] (m) to node[above] {0,872} (s);
+  \draw[nyil, line width=1.2pt, bend left=22] (s) to node[below] {0,663} (m);
+  \draw[nyil, line width=1.2pt] (m) to[loop left, looseness=4.5] node[left] {0,128} (m);
+  \draw[nyil, line width=1.2pt] (s) to[loop right, looseness=4.5] node[right] {0,337} (s);
+  \node[doboz=112mm] at (2.8,-3.2) {Ha a betűk függetlenek lennének, magánhangzó után is 43\% eséllyel jönne magánhangzó.\\Valójában csak 12,8\%: a következő betű a jelenlegitől függ.};
+  \node[felirat, text width=118mm] at (2.8,-4.6) {Markov 1913-ban Puskin \emph{Jevgenyij Anyegin}jének első 20\,000 betűjét számolta össze. A nyilak a következő betű valószínűségeit mutatják a jelenlegi betűtől függően.};
+\end{tikzpicture}
+\end{document}

@@ -13,7 +13,7 @@ rand = np.array([np.abs(rng.permutation(n) + 1 - rr).sum() for _ in range(20000)
 q5, q95 = np.percentile(rand, [5, 95])
 srd = {k: np.abs(rankdata(-S[:, j]) - rr).sum() for j, k in enumerate(B)}
 
-fig, ax = plt.subplots(figsize=(6.4, 3.0))
+fig, ax = plt.subplots(figsize=(5.3, 2.9))
 bins = np.arange(-0.5, smax + 1.5, 1)
 ax.hist(100 * rand / smax, bins=100 * bins / smax, color=PE["vilagos"], edgecolor="white", linewidth=0.3, density=True)
 ax.axvspan(0, 100 * q5 / smax, color=PE["zold"], alpha=0.10)
@@ -23,9 +23,12 @@ ymax = ax.get_ylim()[1]
 for i, (k, v) in enumerate(srd.items()):
     x = 100 * v / smax
     ax.axvline(x, color=szin[k], lw=1.8)
-    ax.text(x + 0.8, ymax * (0.92 - 0.12 * (i % 3)), f"{k}: {x:.0f}%".replace(".", ","), color=szin[k], fontsize=8)
-ax.text(1, ymax * 0.30, "szignifikánsan\nközel a\nkonszenzushoz", fontsize=7.5, color=PE["zold"])
-ax.text(100 * q95 / smax + 1, ymax * 0.30, "szisztematikusan\nellentétes", fontsize=7.5, color=PE["piros"])
+    jobb = x > 90
+    ax.text(x - 0.8 if jobb else x + 0.8, ymax * (0.92 - 0.12 * (i % 3)), f"{k}: {x:.0f}%".replace(".", ","), color=szin[k], fontsize=9,
+            ha="right" if jobb else "left")
+doboz = dict(fc="white", ec="none", alpha=0.85, pad=1.5)
+ax.text(21.5, ymax * 0.58, "szignifikánsan\nközel a\nkonszenzushoz", fontsize=9, color=PE["zold"], va="top", bbox=doboz)
+ax.text(95, ymax * 0.70, "szisztematikusan\nellentétes", fontsize=9, color=PE["piros"], va="top", ha="right", bbox=doboz)
 ax.set_xlim(0, 100); ax.set_xlabel("normált rangsorkülönbség-összeg, SRD (%)"); ax.set_ylabel("véletlen rangsorok\n(relatív gyakoriság)")
 ax.set_yticks([])
 ment(fig, "f12-srd")

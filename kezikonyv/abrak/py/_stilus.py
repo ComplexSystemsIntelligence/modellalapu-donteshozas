@@ -16,8 +16,8 @@ PE = {"kek": "#285780", "sotet": "#1B3A57", "kozep": "#4F7FAD", "vilagos": "#A9C
       "szurke": "#6B7280", "szurkeH": "#F1F2F4", "szoveg": "#1F2933"}
 
 plt.rcParams.update({
-    "font.family": ["IBM Plex Sans", "DejaVu Sans"], "font.size": 9, "axes.titlesize": 9.5, "axes.labelsize": 9,
-    "xtick.labelsize": 8, "ytick.labelsize": 8, "legend.fontsize": 8, "axes.edgecolor": PE["szurke"],
+    "font.family": ["IBM Plex Sans", "DejaVu Sans"], "font.size": 9.5, "axes.titlesize": 9.5, "axes.labelsize": 9.5,
+    "xtick.labelsize": 9, "ytick.labelsize": 9, "legend.fontsize": 9, "axes.edgecolor": PE["szurke"],
     "axes.labelcolor": PE["szoveg"], "xtick.color": PE["szurke"], "ytick.color": PE["szurke"],
     "axes.spines.top": False, "axes.spines.right": False, "axes.grid": True, "grid.color": "#e6e9ee",
     "grid.linewidth": 0.6, "svg.fonttype": "path", "pdf.fonttype": 42, "axes.formatter.use_locale": False,
@@ -34,7 +34,26 @@ def tizedesvesszo(ax, x=True, y=True, d=None):
     if y: ax.yaxis.set_major_formatter(FuncFormatter(f))
 
 
+SZELESSEG = 5.3  # hüvelyk (kb. 135 mm): a nyomtatott szövegtükör szélessége, így a betűméret 1:1-ben jelenik meg
+
+
+def _korlatoz(figsize):
+    if figsize is None:
+        return figsize
+    w, h = figsize
+    return (SZELESSEG, h * SZELESSEG / w) if w > SZELESSEG else (w, h)
+
+
+_eredeti_subplots, _eredeti_figure = plt.subplots, plt.figure
+plt.subplots = lambda *a, figsize=None, **k: _eredeti_subplots(*a, figsize=_korlatoz(figsize), **k)
+plt.figure = lambda *a, figsize=None, **k: _eredeti_figure(*a, figsize=_korlatoz(figsize), **k)
+
+
 def ment(fig, nev):
+    # az ábrát a nyomtatási szélességre kicsinyítjük; a betűk pontmérete változatlan marad
+    w, h = fig.get_size_inches()
+    if w > SZELESSEG:
+        k = SZELESSEG / w; fig.set_size_inches(w * k, h * k)
     gen = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(".")
     gen.mkdir(parents=True, exist_ok=True)
     fig.savefig(gen / f"{nev}.svg")

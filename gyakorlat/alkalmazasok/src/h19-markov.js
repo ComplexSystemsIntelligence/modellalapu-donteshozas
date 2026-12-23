@@ -20,7 +20,7 @@ inditas({kulcs: 'h19', cim: 'Markov-állapotok és sorok', leiras: 'A jármű h�
           ki.innerHTML = tablaHTML(['Mutató', 'Érték'], [['állapoteloszlás ' + S.ho + ' hónap után', sor[S.ho].map(x => f2(x, 4)).join(' ; ')], ['átlagos rendelkezésre állás', szazalek(rend / S.ho)], ['várható költség (M Ft, a hónap eleji állapot szerint)', f2(kolt, 2)], ['várható idő a cseréig (működő állapotból)', elny]]); }
         epit(); }},
     K36: {cim: 'Várakozási sorok', alap: {lam: 16, mu: 10, c: 2, kozos: false, seb: 4},
-      tipp: {kerdes: 'Óránként 16 hallgató érkezik, egy ügyintézés átlagosan 6 percig tart, két ablak van. Hány percet tölt átlagosan egy hallgató az irodában, ha a két ablak előtt két külön sor áll?', egyseg: 'perc',
+      tipp: {kerdes: 'Óránként 16 ügyfél érkezik, egy ügyintézés átlagosan 6 percig tart, két ablak van. Hány percet tölt átlagosan egy ügyfél az irodában, ha a két ablak előtt két külön sor áll?', egyseg: 'perc',
         valasz: () => '30 percet: mindkét ablak M/M/1 sor λ = 8 és μ = 10 mellett, W = 1/(10 − 8) óra. Egy közös sorral (M/M/2) az átlagos idő csak 16,7 perc, három ablakkal 7,2 perc.'},
       fn(t, S, ment) {
         const vez = el('div', {class: 'racs'}), gs = el('div', {class: 'gombsor'}), cv = el('div'), m = el('div'), ki = el('div', {class: 'diagram'}); t.append(vez, gs, cv, m, ki);
@@ -63,7 +63,7 @@ inditas({kulcs: 'h19', cim: 'Markov-állapotok és sorok', leiras: 'A jármű h�
               ['ebből várakozás', per(ko, 'wq'), per(ku, 'wq')],
               ['várni kell (esély)', ko ? szazalek(ko.p, 0) : '100%', ku ? szazalek(ku.p, 0) : '100%'],
               ['átlagosan a rendszerben, L = λW', ko ? f2(S.lam * ko.w, 2) + ' fő' : '∞', ku ? f2(S.lam * ku.w, 2) + ' fő' : '∞']], {szam: [1, 2]}) +
-            `<p>Szimuláció (${S.kozos ? 'közös sor' : 'külön sorok'}): ${n} kiszolgált hallgató, átlagos idő a rendszerben <b>${n ? f2(atl, 1) + ' perc' : '–'}</b>${elm && n >= 200 ? ` (elmélet: ${f2(60 * elm.w, 1)} perc)` : ''}.</p>` +
+            `<p>Szimuláció (${S.kozos ? 'közös sor' : 'külön sorok'}): ${n} kiszolgált ügyfél, átlagos idő a rendszerben <b>${n ? f2(atl, 1) + ' perc' : '–'}</b>${elm && n >= 200 ? ` (elmélet: ${f2(60 * elm.w, 1)} perc)` : ''}.</p>` +
             '<p class="megj">Az érkezések és az ügyintézési idők exponenciális eloszlásúak. Rövid futásnál a mért átlag erősen ingadozik; a „+ 40 óra” gomb egy teljes munkahét forgalmát szimulálja.</p>'; }
         function grafikon() {
           const p1 = [], p2 = [], lmax = 0.98 * S.c * S.mu; for (let i = 1; i <= 120; i++) { const l = lmax * i / 120, a = erlang(l, S.mu, S.c), b = erlang(l / S.c, S.mu, 1); if (a) p1.push([l, 60 * a.w]); if (b) p2.push([l, 60 * b.w]); }

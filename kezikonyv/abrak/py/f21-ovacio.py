@@ -27,7 +27,7 @@ def ovacio(q, vip=0, sorok=12, oszl=20, sd=0.15, kuszob=0.6, mely=4, mag=0):
 # reprezentatív közönség: amelynél a két végkimenet közel áll az átlaghoz (32% és 66%)
 jo = min(range(40), key=lambda m: abs(ovacio(0.55, 0, mag=m)[1].mean() - 0.32) + abs(ovacio(0.55, 8, mag=m)[1].mean() - 0.66))
 cmap = ListedColormap([PE["szurkeH"], PE["kek"], PE["vilagos"], PE["kiemelH"] if "kiemelH" in PE else "#D9F3F5", PE["kiemel"]])
-fig, axs = plt.subplots(2, 2, figsize=(7.0, 4.6))
+fig, axs = plt.subplots(2, 2, figsize=(5.3, 4.6))
 for i, vip in enumerate([0, 8]):
     k0, kv = ovacio(0.55, vip, mag=jo)
     A = k0.astype(int)
@@ -43,11 +43,11 @@ for i, vip in enumerate([0, 8]):
         ax.grid(which="minor", color="white", lw=0.8); ax.grid(which="major", visible=False)
         ax.tick_params(which="both", length=0, labelbottom=False, labelleft=False)
         for sp in ax.spines.values(): sp.set_visible(False)
-        ax.set_title(("díszvendégek nélkül" if vip == 0 else "nyolc díszvendég az első sorban") + " – " + cim.replace(".", ","),
-                     fontsize=8, color=PE["sotet"])
+        ax.set_title(("díszvendégek nélkül" if vip == 0 else "8 díszvendég elöl") + "\n" + cim.replace(".", ","),
+                     fontsize=9, color=PE["sotet"])
 fig.legend(handles=[Patch(color=PE["kek"], label="áll (saját benyomás alapján)"), Patch(color=PE["vilagos"], label="később állt fel"),
                     Patch(color="#D9F3F5", label="később leült"), Patch(color=PE["kiemel"], label="díszvendég"),
-                    Patch(color=PE["szurkeH"], label="ül")], loc="lower center", ncol=5, frameon=False, fontsize=7.2, bbox_to_anchor=(0.5, -0.03))
-fig.tight_layout(rect=(0, 0.05, 1, 1))
+                    Patch(color=PE["szurkeH"], label="ül")], loc="lower center", ncol=3, frameon=False, fontsize=9, bbox_to_anchor=(0.5, -0.02))
+fig.tight_layout(rect=(0, 0.12, 1, 1))
 ment(fig, "f21-ovacio")
 print("mag:", jo)

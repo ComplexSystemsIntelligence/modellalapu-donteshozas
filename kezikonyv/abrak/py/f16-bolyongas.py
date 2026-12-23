@@ -13,8 +13,8 @@ hos = np.where(gyoz[:, :5].all(axis=1))[0][:4]
 for i in hos:
     ax.plot(np.r_[0, t], np.r_[0, utak[i]], color=PE["kek"], lw=1.6)
 ax.plot(t, 2 * np.sqrt(t), "--", color=PE["kiemel"], lw=1.3); ax.plot(t, -2 * np.sqrt(t), "--", color=PE["kiemel"], lw=1.3)
-ax.text(10.1, 2 * np.sqrt(10), r"$\pm 2\sqrt{t}$", color=PE["kiemel"], va="center", fontsize=8)
-ax.text(0.3, 8.4, "kék: öt év sorozatos győzelem – pusztán szerencséből", color=PE["kek"], fontsize=8)
+ax.text(10.1, 2 * np.sqrt(10), r"$\pm 2\sqrt{t}$", color=PE["kiemel"], va="center", fontsize=9)
+ax.text(0.3, 8.4, "kék: öt év sorozatos győzelem – pusztán szerencséből", color=PE["kek"], fontsize=9)
 ax.set_xlabel("év"); ax.set_ylabel("győztes évek többlete\n(győzelem − vereség)")
 ax.set_xlim(0, 11); ax.set_ylim(-8, 9.5); ax.set_xticks(range(0, 11))
 ment(fig, "f16-bolyongas")
