@@ -1,0 +1,21 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{peabra}
+% Brent Spar: ugyanaz a döntés kompenzáló és vétós olvasatban. ~132 mm
+\begin{document}
+\begin{tikzpicture}[x=1mm,y=1mm, nincs elvalasztas]
+  \node[font=\cimbetu\small, text=peKek] at (28,58) {kompenzáló olvasat};
+  \node[font=\cimbetu\small, text=pePiros] at (94,58) {vétós olvasat};
+  \foreach \y/\n/\a/\b in {46/költség/80/35, 37/munkavédelem/75/40, 28/műszaki kockázat/70/45, 19/környezeti hatás/45/60} {
+    \node[font=\small, anchor=east] at (20,\y) {\n};
+    \fill[peKek] (21,\y+0.3) rectangle (21+\a*0.3,\y+3.3); \fill[peSzurke!70] (21,\y-3.3) rectangle (21+\b*0.3,\y-0.3);
+  }
+  \node[font=\footnotesize, text=peKek, anchor=west] at (21,9) {\rule{3mm}{2mm}~mélytengeri elsüllyesztés};
+  \node[font=\footnotesize, text=peSzurke, anchor=west] at (21,5) {\rule{3mm}{2mm}~szétszerelés a parton};
+  \node[sotetdoboz=58mm, font=\small, anchor=north west] at (-6,0) {súlyozott összeg: az elsüllyesztés nyer};
+  % jobb
+  \node[draw=pePiros, fill=pePirosH, rounded corners=3pt, line width=1pt, text width=50mm, align=center, font=\small] at (94,38) {\textbf{a tenger nem szemétlerakó}\\[3pt]ezt a hátrányt semmilyen költségelőny nem ellensúlyozza};
+  \draw[pePiros, line width=1.6pt] (76,18) -- (112,18); \node[font=\small\bfseries, text=pePiros, fill=white] at (94,18) {VÉTÓ};
+  \node[pirosdoboz=54mm, font=\small, anchor=north west] at (67,0) {az elsüllyesztés nem lehet a győztes};
+  \draw[peSzurke, line width=0.6pt] (62,-8) -- (62,60);
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,15 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{peabra}
+% A három viszony két jelölt között. ~130 mm
+\begin{document}
+\begin{tikzpicture}[x=1mm,y=1mm, nincs elvalasztas,
+  j/.style={circle, fill=#1, text=white, font=\small\bfseries, minimum size=9mm, inner sep=0pt}]
+  \foreach \x/\cim/\mag in {0/előny/{a minden lényeges szempontból legalább olyan jó, és van elég ok az előnyre}, 43/közömbösség/{a különbségek a mérési pontatlanságon belül vannak}, 86/összehasonlíthatatlanság/{erős érvek szólnak mindkét irányban, és nincs vállalható átváltás}} {
+    \node[font=\cimbetu\small, text=peSotet] at (\x+20,30) {\cim};
+    \node[font=\small, text=peSzoveg, text width=38mm, align=center, anchor=north] at (\x+20,6) {\mag};
+  }
+  \node[j=peKek] (a1) at (8,15) {a}; \node[j=peSzurke] (b1) at (32,15) {b}; \draw[nyil, line width=1.4pt] (a1) -- node[above, font=\small] {$a \succ b$} (b1);
+  \node[j=peKek] (a2) at (51,15) {a}; \node[j=peKek] (b2) at (75,15) {b}; \draw[line width=1.4pt, peSotet, double, double distance=1.2pt] (a2) -- node[above, font=\small] {$a \sim b$} (b2);
+  \node[j=peLila] (a3) at (94,15) {a}; \node[j=peZold] (b3) at (118,15) {b}; \node[font=\large\bfseries, text=pePiros] at (106,15) {?}; \node[font=\small, above] at (106,18) {$a \parallel b$};
+\end{tikzpicture}
+\end{document}
