@@ -1,0 +1,21 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{peabra}
+% Galton ökre (1906, Plymouth): a 787 tipp eloszlásgörbéje Galton saját táblázatából. ~132 mm
+\begin{document}
+\begin{tikzpicture}[nincs elvalasztas]
+\begin{axis}[width=88mm, height=62mm, xmin=1060, xmax=1260, ymin=0, ymax=85, axis lines=left,
+  xlabel={tipp az ökör súlyára [font]}, ylabel={a tippek ennyi \%-a kisebb}, every axis label/.style={font=\small}, ticklabel style={font=\small},
+  xtick={1075,1100,1125,1150,1175,1200,1225,1250}, xticklabel style={/pgf/number format/1000 sep={}}, ytick={0,20,40,60,80}, grid=major, grid style={peSzurkeH}]
+  \fill[peKiemelH] (axis cs:1162,0) rectangle (axis cs:1236,85);
+  \addplot[peKek, line width=1.8pt, mark=*, mark size=1.4pt] coordinates {(1074,5) (1109,10) (1126,15) (1148,20) (1162,25) (1174,30) (1181,35) (1188,40) (1197,45) (1207,50) (1214,55) (1219,60) (1225,65) (1230,70) (1236,75) (1243,80)};
+  \addplot[pePiros, line width=1.4pt] coordinates {(1198,0) (1198,85)};
+  \addplot[peKek, dashed, line width=0.9pt] coordinates {(1060,50) (1207,50)};
+  \node[font=\small, text=pePiros, anchor=north east, align=right] at (axis cs:1196,82) {valódi súly:\\1198 font};
+  \node[font=\small, text=peKek, anchor=south west] at (axis cs:1062,51) {a középső tipp: 1207 font};
+  \node[font=\small, text=peKiemelS, anchor=south, align=center] at (axis cs:1218,4) {a tippek\\fele};
+\end{axis}
+\node[kiemeltdoboz=33mm, anchor=north west, align=left] at (82mm,52mm) {787 tipp,\\sokan hentesek és gazdák, sokan laikusok};
+\node[doboz=33mm, anchor=north west, align=left] at (82mm,26mm) {A középső tipp 9 fonttal, kevesebb mint 1\%-kal tért el.};
+\node[felirat, text width=124mm] at (58mm,-15mm) {Galton saját táblázatának értékei (Nature, 1907): a türkiz sávban a tippek középső fele, 1162 és 1236 font között.};
+\end{tikzpicture}
+\end{document}

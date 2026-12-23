@@ -78,7 +78,7 @@
 | K19 | Ki köti össze a két csoportot? | [-@sec-graf] | `h21-halozat#K19` |
 | K20 | Hová tedd az erőforrásaidat, ha a másik is választ? | [-@sec-blotto] | `h22-strategia#K20` |
 | K21 | Ki fizeti meg a közös szivattyút? | [-@sec-kozos-eroforras] | `h23-kozos-eroforras#K21` |
-| K22 | Mikor okosabb a csoport, mint a tagjai? | [-@sec-diverzitas] | `h24-tanulas#K22` |
+| K22 | Bab a befőttesüvegben | [-@sec-diverzitas] | `h24-tanulas#K22` |
 | K23 | Melyik lépést bízod az MI-re, és melyiket nem? | [-@sec-mi-feladatbontas] | `h26-mi-ellenorzes#K23` |
 | K24 | Gyorsan, jól vagy olcsón? | [-@sec-pareto-hatekonysag] | `h07-kriteriumok#K24` |
 | K25 | Ki gondolkodik másképp a bizottságban? | [-@sec-srd] | `h12-stabilitas#K25` |
