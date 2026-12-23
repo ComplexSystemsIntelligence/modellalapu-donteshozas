@@ -1,0 +1,28 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{peabra}
+% Figyelemprofil és akarom–tudom–kell. ~132 mm
+\begin{document}
+\begin{tikzpicture}[x=1mm,y=1mm, nincs elvalasztas]
+  % bal: figyelem iránya
+  \node[font=\cimbetu\small, text=peSotet, anchor=west] at (0,52) {Hová irányul a figyelmed?};
+  \foreach \c/\n in {0/múlt,1/jelen,2/jövő} \node[font=\small\bfseries, text=peSotet] at (\c*20+18,45) {\n};
+  \foreach \r/\n/\sz in {0/építő/peZold,1/rágódó/pePiros} {
+    \node[font=\small\bfseries, text=\sz, anchor=east] at (7,36-\r*16) {\n};
+    \foreach \c in {0,1,2} \node[draw=\sz, fill=\sz!10, line width=0.8pt, minimum width=18mm, minimum height=14mm] at (\c*20+18,36-\r*16) {};}
+  \node[font=\footnotesize, text=peSzoveg, align=center, text width=17mm] at (18,36) {tanulság levonása};
+  \node[font=\footnotesize, text=peSzoveg, align=center, text width=17mm] at (38,36) {a mostani lépés};
+  \node[font=\footnotesize, text=peSzoveg, align=center, text width=17mm] at (58,36) {terv, felkészülés};
+  \node[font=\footnotesize, text=peSzoveg, align=center, text width=17mm] at (18,20) {„bárcsak…”};
+  \node[font=\footnotesize, text=peSzoveg, align=center, text width=17mm] at (38,20) {szétszórt figyelem};
+  \node[font=\footnotesize, text=peSzoveg, align=center, text width=17mm] at (58,20) {aggódás};
+  % jobb: akarom, tudom, kell
+  \begin{scope}[shift={(102,26)}]
+    \node[font=\cimbetu\small, text=peSotet] at (0,26) {Akarom, tudom, kell};
+    \fill[peKek, opacity=0.18] (-7,4) circle (13); \draw[peKek, line width=0.9pt] (-7,4) circle (13);
+    \fill[peZold, opacity=0.18] (7,4) circle (13); \draw[peZold, line width=0.9pt] (7,4) circle (13);
+    \fill[peLila, opacity=0.18] (0,-8) circle (13); \draw[peLila, line width=0.9pt] (0,-8) circle (13);
+    \node[font=\small\bfseries, text=peKek] at (-13,9) {akarom}; \node[font=\small\bfseries, text=peZold] at (13,9) {tudom}; \node[font=\small\bfseries, text=peLila] at (0,-17) {kell};
+    \node[font=\footnotesize\bfseries, text=peSotet] at (0,-1) {ide törekszel};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

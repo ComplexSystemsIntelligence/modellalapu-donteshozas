@@ -1,6 +1,6 @@
 // H05 – Prioritás és heti kapacitás, személyes keretek (F05)
-const TEV = [['zárthelyi dolgozat', 5, 3, 1], ['heti munkahelyi jelentés', 2, 1, 1], ['szakdolgozat-fejezet vázlata', 6, 12, 1], ['ösztöndíjpályázat', 4, 5, 1], ['edzés', 3, 7, 1], ['családi születésnap', 3, 6, 1],
-  ['nyelvvizsgára készülés', 3, 40, 1], ['pihenés', 3, 7, 1], ['csoportmunka-egyeztetés', 1.5, 1, 0], ['e-mailek', 2.5, 2, 0], ['rendrakás', 2, 14, 0], ['online kurzus videói', 3, 14, 0]];
+const TEV = [['ügyfélprezentáció', 5, 3, 1], ['heti státuszjelentés', 2, 1, 1], ['pályázati anyag fejezete', 6, 12, 1], ['fejlesztési javaslat', 4, 5, 1], ['edzés', 3, 7, 1], ['családi születésnap', 3, 6, 1],
+  ['nyelvvizsgára készülés', 3, 40, 1], ['pihenés', 3, 7, 1], ['projektegyeztetés', 1.5, 1, 0], ['e-mailek', 2.5, 2, 0], ['dokumentumok rendezése', 2, 14, 0], ['online kurzus videói', 3, 14, 0]];
 function mezoje(tv) { const sur = tv[2] <= 3, fon = tv[3] === 1; return fon && sur ? 'most elvégezni' : fon ? 'időt foglalni rá' : sur ? 'rövidíteni, átadni' : 'elhagyni'; }
 inditas({kulcs: 'h05', cim: 'Prioritások és személyes keretek', leiras: 'Időbeosztás, célok, dilemmák, figyelem és a hozzájárulás koncentrációja (5. fejezet).',
   nezetek: {

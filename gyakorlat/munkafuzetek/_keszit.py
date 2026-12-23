@@ -69,12 +69,12 @@ def e02():
     return m
 M["E02"] = e02
 # ------------------------------------------------------------------ E05
-TEV = [['zárthelyi dolgozat', 5, 3, 1], ['heti munkahelyi jelentés', 2, 1, 1], ['szakdolgozat-fejezet vázlata', 6, 12, 1], ['ösztöndíjpályázat', 4, 5, 1], ['edzés', 3, 7, 1], ['családi születésnap', 3, 6, 1],
-       ['nyelvvizsgára készülés', 3, 40, 1], ['pihenés', 3, 7, 1], ['csoportmunka-egyeztetés', 1.5, 1, 0], ['e-mailek', 2.5, 2, 0], ['rendrakás', 2, 14, 0], ['online kurzus videói', 3, 14, 0]]
+TEV = [['ügyfélprezentáció', 5, 3, 1], ['heti státuszjelentés', 2, 1, 1], ['pályázati anyag fejezete', 6, 12, 1], ['fejlesztési javaslat', 4, 5, 1], ['edzés', 3, 7, 1], ['családi születésnap', 3, 6, 1],
+       ['nyelvvizsgára készülés', 3, 40, 1], ['pihenés', 3, 7, 1], ['projektegyeztetés', 1.5, 1, 0], ['e-mailek', 2.5, 2, 0], ['dokumentumok rendezése', 2, 14, 0], ['online kurzus videói', 3, 14, 0]]
 def e05():
     m = Munkafuzet("E05", "Prioritás és heti kapacitás", 5, "A heti feladatok Eisenhower-szerű rendezése és összevetése a rendelkezésre álló idővel (CASE05).",
                    ["A Bemenet lapon add meg a feladatokat (óra, határidő napokban, fontos 1/0), a kapacitást és a sürgősségi határt.", "A Számítás lap mezőkbe sorol és összegez.", "Az Eredmény lap jelzi, beférnek-e a fontos feladatok.", "A nap oszlopban (H, K, Sze, Cs, P, Szo, V vagy „jövő hét”) oszd el a feladatokat; a Számítás lap a napi terhelést is mutatja."])
-    m.cim(B, 1, 1, "CASE05 – egy dolgozó hallgató hete"); m.fej(B, 3, 1, ["Tevékenység", "Óra", "Határidő (nap)", "Fontos (1/0)", "Nap"], [30, 8, 14, 12, 10])
+    m.cim(B, 1, 1, "CASE05 – egy fiatal projektvezető hete"); m.fej(B, 3, 1, ["Tevékenység", "Óra", "Határidő (nap)", "Fontos (1/0)", "Nap"], [30, 8, 14, 12, 10])
     for i, t in enumerate(TEV, 4):
         m.be(B, i, 1, t[0]); m.be(B, i, 2, t[1]); m.be(B, i, 3, t[2]); m.be(B, i, 4, t[3]); m.be(B, i, 5, None)
     m.k(B, 18, 1, "Heti szabad órák"); m.be(B, 18, 2, 23); m.k(B, 19, 1, "Sürgős, ha a határidő legfeljebb (nap)"); m.be(B, 19, 2, 3)
@@ -98,7 +98,7 @@ def e05():
     m.fej(ERZ, 1, 1, ["Kapacitás (óra)", "Hiány a fontos feladatoknál"], [16, 26])
     for k, c in enumerate(range(15, 41, 1)): m.k(ERZ, k + 2, 1, c); m.k(ERZ, k + 2, 2, f"=MAX(0,{q(ER, '$B$5')}-A{k+2})", "0.0")
     m.feltevés("Sürgős az a feladat, amelynek határideje legfeljebb 3 nap (a Bemenet lapon módosítható).")
-    m.feltevés("A fontosság a hallgató saját ítélete; a mátrix elrendez, de nem ellenőrzi az időt – ezért kell a kapacitás-összevetés.")
+    m.feltevés("A fontosság a projektvezető saját ítélete; a mátrix elrendez, de nem ellenőrzi az időt – ezért kell a kapacitás-összevetés.")
     m.forras("Covey, S. R. (1989): The 7 Habits of Highly Effective People. Free Press.")
     for nev, c, v in [("most elvégezni (óra)", "B16", 7), ("időt foglalni rá (óra)", "B17", 22), ("rövidíteni, átadni (óra)", "B18", 4), ("elhagyni (óra)", "B19", 5)]: m.ellenoriz(nev, f"={q(SZ, c)}", v)
     m.ellenoriz("Hiány a fontos feladatoknál (óra)", f"={q(ER, 'B6')}", 6)

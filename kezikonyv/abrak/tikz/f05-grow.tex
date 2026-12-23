@@ -1,0 +1,18 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{peabra}
+% A GROW-kérdéssor négy lépése. ~130 mm
+\begin{document}
+\begin{tikzpicture}[nincs elvalasztas,
+  lep/.style={draw=#1, fill=#1!10, rounded corners=3pt, line width=1pt, text width=27mm, align=center, minimum height=26mm, font=\small},
+  betu/.style={circle, fill=#1, text=white, font=\cimbetu\normalsize, minimum size=8.5mm, inner sep=0pt}]
+  \foreach \i/\sz/\b/\n/\k in {0/peKek/G/Cél/{Mit akarok elérni, mikorra, és miből látszik?},
+                               1/peKozep/R/Helyzet/{Hol tartok most? Mi működik, mi nem?},
+                               2/peLila/O/Lehetőségek/{Milyen utak vannak? Mi lenne, ha…?},
+                               3/peZold/W/Vállalás/{Mit teszek, mikor, mennyire vagyok elkötelezett?}} {
+    \node[lep=\sz] (l\i) at (\i*33mm,0) {\textbf{\n}\\[2pt]\k};
+    \node[betu=\sz] at (l\i.north) {\b};
+  }
+  \foreach \i/\j in {0/1,1/2,2/3} \draw[nyil, line width=1.2pt] (l\i) -- (l\j);
+  \draw[nyil, szaggatott, draw=peSzurke] (l3.south) -- ++(0,-6mm) -| node[pos=0.25, below, font=\footnotesize, text=peSzurke] {ha a vállalás nem reális, vissza a célhoz} (l0.south);
+\end{tikzpicture}
+\end{document}
