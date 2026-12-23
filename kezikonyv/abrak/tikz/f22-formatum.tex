@@ -1,0 +1,23 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{peabra}
+% Blu-ray és HD DVD: koordinációs játék és a billenés. ~132 mm
+\begin{document}
+\begin{tikzpicture}[nincs elvalasztas, every node/.append style={font=\small}, cella/.style={draw=peSotet, minimum width=19mm, minimum height=11mm, align=center}]
+  % kifizetési tábla
+  \node[font=\small\bfseries, text=peSotet] at (1.9,2.15) {két stúdió formátumválasztása};
+  \node[font=\small, text=peSzoveg] at (1.0,1.45) {Blu-ray}; \node[font=\small, text=peSzoveg] at (2.9,1.45) {HD DVD};
+  \node[font=\small, text=peSzoveg, anchor=east] at (-0.05,0.55) {Blu-ray}; \node[font=\small, text=peSzoveg, anchor=east] at (-0.05,-0.55) {HD DVD};
+  \node[cella, fill=peKiemelH] at (1.0,0.55) {\textbf{3}, \textbf{3}};
+  \node[cella, fill=pePirosH] at (2.9,0.55) {1, 1};
+  \node[cella, fill=pePirosH] at (1.0,-0.55) {1, 1};
+  \node[cella, fill=peKiemelH] at (2.9,-0.55) {\textbf{3}, \textbf{3}};
+  \node[felirat, text width=56mm] at (1.9,-1.65) {Két egyensúly: mindenkinek az a jó,\\ha ugyanazt választja, mint a többiek.};
+  % idővonal
+  \draw[nyil, peSotet, line width=1pt] (-1.3,-4.0) -- (11.3,-4.0);
+  \foreach \x/\ev/\szoveg/\szin in {0.4/2006/{az első lejátszók:\\két tábor, két formátum}/peSzurke, 3.6/2007/{a stúdiók megosztva,\\a vevők kivárnak}/peSzurke, 6.8/{2008. jan. 4.}/{a Warner Bros. csak\\Blu-rayt ad ki}/peKiemelS, 9.9/{2008. febr. 19.}/{a Toshiba feladja\\a HD DVD-t}/peKek} {
+    \draw[\szin, line width=1.4pt] (\x,-4.15) -- (\x,-3.85);
+    \node[font=\small\bfseries, text=\szin, anchor=north] at (\x,-4.25) {\ev};
+    \node[font=\small, text=\szin, anchor=south, align=center] at (\x,-3.7) {\szoveg};}
+  \node[kiemeltdoboz=58mm] at (8.0,0.3) {Amíg a nagy szereplők megosztottak, mindenki vár. Egyetlen hiteles elköteleződés átbillenti az egész piacot az egyik egyensúlyba.};
+\end{tikzpicture}
+\end{document}

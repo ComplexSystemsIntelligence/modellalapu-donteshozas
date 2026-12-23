@@ -1,16 +1,16 @@
 \documentclass[tikz,border=6pt]{standalone}
 \usepackage{peabra}
 \begin{document}
-\begin{tikzpicture}[every node/.append style={font=\small},
+\begin{tikzpicture}[nincs elvalasztas, every node/.append style={font=\small},
   cella/.style={draw=peSotet, minimum width=34mm, minimum height=16mm, fill=white},
   egy/.style={draw=peSotet, minimum width=34mm, minimum height=16mm, fill=peZoldH, line width=1.1pt}]
   % fejlécek
-  \node[font=\small\bfseries, text=eset3] at (5.2,2.6) {Versenytárs};
-  \node[font=\small\bfseries, text=peKek, rotate=90] at (-2.6,0) {Saját szervezet};
-  \node[font=\footnotesize] at (3.4,1.75) {nagy pályázat (N)};
-  \node[font=\footnotesize] at (6.9,1.75) {kis pályázat (K)};
-  \node[font=\footnotesize, anchor=east] at (1.6,0.85) {nagy pályázat (N)};
-  \node[font=\footnotesize, anchor=east] at (1.6,-0.85) {kis pályázat (K)};
+  \node[font=\small\bfseries, text=eset3] at (5.15,2.65) {Versenytárs};
+  \node[font=\small\bfseries, text=peKek, rotate=90] at (-2.6,0) {Saját cég};
+  \node[font=\small] at (3.4,2.0) {nagy pályázat (N)};
+  \node[font=\small] at (6.9,2.0) {kis pályázat (K)};
+  \node[font=\small, anchor=east] at (1.6,0.85) {nagy pályázat (N)};
+  \node[font=\small, anchor=east] at (1.6,-0.85) {kis pályázat (K)};
   \node[cella] at (3.4,0.85) {}; \node[egy] at (6.9,0.85) {};
   \node[egy] at (3.4,-0.85) {}; \node[cella] at (6.9,-0.85) {};
   % kifizetések: (mi ; ők)
@@ -19,6 +19,6 @@
     \node[text=peSzurke] at (\x,\y) {;};
     \node[text=eset3, font=\large] at (\x+0.6,\y) {\ifnum\ub=1 \underline{\textbf{\b}}\else\b\fi};
   }
-  \node[align=left, anchor=north west, text=peSzoveg, font=\footnotesize, text width=110mm] at (-2.4,-2.1) {Az első szám a saját szervezet, a második a versenytárs kifizetése (millió Ft). Aláhúzás: legjobb válasz a másik választására. Zöld cella: tiszta Nash-egyensúly – ott egyik fél sem jár jobban, ha egyedül választást vált.};
+  \node[align=left, anchor=north west, text=peSzoveg, font=\small, text width=112mm] at (-2.4,-2.1) {Az első szám a saját cég, a második a versenytárs kifizetése (millió Ft). Aláhúzás: legjobb válasz a másik választására. Zöld cella: tiszta Nash-egyensúly – ott egyik fél sem jár jobban, ha egyedül választást vált.};
 \end{tikzpicture}
 \end{document}

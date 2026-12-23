@@ -2,13 +2,17 @@
 
 ![](../abrak/gen/terkep-22.svg){width=100%}
 
-::: {.kartya kartya="F22" title="Mi történik, ha a másik is gondolkodik?" demo="h22-strategia#K20"}
-Botond kis civil szervezete két pályázat közül csak az egyikre tud alaposan felkészülni, és tudja, hogy a szomszéd város egyesülete ugyanezt mérlegeli. Ha mindketten a nagyobbat célozzák, osztozniuk kell rajta, a kisebb pedig gazdátlan marad.
+::: {.kartya kartya="F22" title="A háború, amelyet egyetlen bejelentés döntött el" demo="h22-strategia#K20" statusz="valós"}
+2006-ban két új, nagy felbontású lemezformátum jelent meg a boltokban: a Sony vezette Blu-ray és a Toshiba vezette HD DVD. A filmstúdiók megosztottak voltak, a vevők pedig kivártak: senki sem akart olyan lejátszót venni, amelyre néhány év múlva már nem adnak ki filmet. A két tábor milliókat költött árengedményekre és marketingre, és a piac két évig egy helyben topogott.
 
-**A lényeg:** Ha a kimenet a másik fél döntésétől is függ, a saját döntést a másik várható válaszával együtt kell elemezni.
+2008\. január 4-én a Warner Bros., amely addig mindkét formátumban kiadta a filmjeit, bejelentette, hogy ezentúl csak Blu-rayen jelenik meg. A dominók gyorsan dőltek: februárban a Netflix és a legnagyobb amerikai elektronikai áruházláncok is a Blu-ray mellé álltak, és február 19-én a Toshiba bejelentette, hogy befejezi a HD DVD gyártását [@computerworld2008].
 
-**Kérdés:** Melyik pályázatra készülnél, ha tudnád, hogy a versenytárs ugyanezt a kérdést teszi fel magának?
+**A lényeg:** Ha a kimenet attól függ, mit választanak a többiek, a saját döntést a többiek várható döntésével együtt kell elemezni. Egy koordinációs helyzetben egyetlen hiteles elköteleződés az egész piacot átbillentheti ([-@fig-formatum]. ábra).
+
+**Kérdés:** A te piacodon melyik döntés függ leginkább attól, mit választanak a versenytársak, a partnerek vagy a vevők?
 :::
+
+![A formátumháború mint koordinációs játék. Amíg a nagy szereplők megosztottak, mindenki vár; a Warner Bros. bejelentése után hetek alatt eldőlt, melyik egyensúly valósul meg.](../abrak/gen/f22-formatum.svg){#fig-formatum width=98%}
 
 Az eddigi fejezetekben a döntéshozó egy „természettel” állt szemben: a bizonytalan körülmények nem reagáltak a döntésére. Sok helyzetben azonban a kimenet más gondolkodó szereplők döntésétől is függ, akik maguk is a mi várható lépéseinket mérlegelik. Ezekkel a helyzetekkel a **játékelmélet** foglalkozik [@vonneumann1944; @osborne2004]. A fejezet a stratégiai kölcsönhatás alapfogalmait mutatja be: a kifizetési táblázatot, a legjobb választ, a Nash-egyensúlyt, a koordinációs játékokat, a többiek gondolkodási mélységének szerepét, a kevert stratégiát, az erőforrás-elosztás Blotto-játékát és a lépések sorrendjének szerepét.
 
@@ -25,19 +29,19 @@ A fejezet végére képes leszel
 - megnevezni a játékelméleti modell feltevéseit és korlátait.
 :::
 
-A fejezet egy kétszereplős pályázati versennyel indul, amelyet a CASE03 portfóliójából bontunk ki. A második szakasz a Nash-egyensúlyt és a koordinációs játékokat, a harmadik a szépségverseny-játékot és a korlátozott stratégiai gondolkodást, a negyedik a kevert stratégiákat tárgyalja. Az ötödik szakasz a Blotto-játék, a hatodik a sorrendi játékok és az elköteleződés témája. Az utolsó szakasz a modell feltevéseit és határait foglalja össze; az együttműködés és az ismételt játékok kérdése a [-@sec-egyuttmukodes]. fejezetre marad.
+A fejezet egy kétszereplős pályázati versennyel kezd, amelyet a CASE03 portfóliójából bontunk ki. A második szakasz a Nash-egyensúlyt és a koordinációs játékokat, a harmadik a szépségverseny-játékot és a korlátozott stratégiai gondolkodást, a negyedik a kevert stratégiákat tárgyalja. Az ötödik szakasz a Blotto-játék, a hatodik a sorrendi játékok és az elköteleződés témája. Az utolsó szakasz a modell feltevéseit és határait foglalja össze; az együttműködés és az ismételt játékok kérdése a [-@sec-egyuttmukodes]. fejezetre marad.
 
 ## A stratégiai helyzet leírása {#sec-jatek-elemei}
 
 Egy **játékot** három elem határoz meg: a **szereplők** (játékosok), a szereplők **stratégiái** (a lehetséges cselekvési tervek) és a **kifizetések**, amelyek minden stratégiakombinációhoz megadják, mennyit ér a kimenet az egyes szereplőknek. A kifizetés lehet pénz, de lehet a [-@sec-hasznossag]. szakaszban bevezetett hasznosság is. A kétszereplős, véges stratégiájú játékot **kifizetési táblázattal** írjuk le: a sorok az egyik, az oszlopok a másik szereplő stratégiái, a cellákban a két kifizetés áll.
 
-::: {.eset eset="3" title="CASE03 – Két szervezet ugyanazokra a pályázatokra"}
-A [-@sec-portfolio]. fejezet szervezete a portfóliója mellett egy külső forrásra is pályázni akar. Két kiírás van: egy nagy (10 millió Ft) és egy kis (6 millió Ft) keretű. Egy versenytárs szervezet is erre a két kiírásra készül, és mindkét fél csak egy pályázatot tud jó minőségben megírni. Ha a két szervezet ugyanazt választja, a bíráló a keretet megosztja köztük, és mindkettőnek 1 millió Ft többletköltsége keletkezik az erősebb konzorcium megszervezése miatt. A számok szemléltetők.
+::: {.eset eset="3" title="CASE03 – Két cég ugyanazokra a pályázatokra"}
+A [-@sec-portfolio]. fejezet technológiai cége a portfóliója mellett egy innovációs pályázati forrásra is pályázni akar. Két kiírás van: egy nagy (10 millió Ft) és egy kis (6 millió Ft) keretű. Egy versenytárs cég is erre a két kiírásra készül, és mindkét fél csak egy pályázatot tud jó minőségben megírni. Ha a két szervezet ugyanazt választja, a bíráló a keretet megosztja köztük, és mindkettőnek 1 millió Ft többletköltsége keletkezik az erősebb konzorcium megszervezése miatt. A számok szemléltetők.
 :::
 
 A helyzet kifizetési táblázata a [-@fig-kifizetes]. ábrán látható. Ha mindketten a nagy pályázatot választják, mindkettő $10/2 - 1 = 4$ millió Ft-ot kap; ha mindketten a kicsit, $6/2 - 1 = 2$-t. Ha különböző pályázatot választanak, mindkettő a teljes keretet kapja.
 
-![A pályázati verseny kifizetési táblázata. Két tiszta Nash-egyensúly van: a két szervezet „szétválik”, és mindegyik más pályázatot céloz.](../abrak/gen/f23-kifizetes.svg){#fig-kifizetes width=88%}
+![A pályázati verseny kifizetési táblázata. Két tiszta Nash-egyensúly van: a két cég „szétválik”, és mindegyik más pályázatot céloz.](../abrak/gen/f23-kifizetes.svg){#fig-kifizetes width=88%}
 
 A **domináns stratégia** olyan stratégia, amely a másik fél bármely választására legalább olyan jó, mint bármely más stratégia. Ha van ilyen, a döntés egyszerű. A pályázati versenyben azonban nincs: ha a versenytárs a nagyot választja, nekünk a kicsi jobb ($6 > 4$), ha a kicsit, nekünk a nagy ($10 > 2$). A helyes döntés tehát a másik fél várható döntésétől függ, és ez a stratégiai helyzet lényege.
 
@@ -47,7 +51,7 @@ A **domináns stratégia** olyan stratégia, amely a másik fél bármely válas
 Egy stratégiakombináció **Nash-egyensúly**, ha benne minden szereplő stratégiája **legjobb válasz** a többiek stratégiájára, vagyis egyik szereplő sem tudja a saját kifizetését növelni úgy, hogy egyedül változtat a stratégiáján [@nash1950].
 :::
 
-Az egyensúly megkeresésének egyszerű eljárása a legjobb válaszok megjelölése. A [-@fig-kifizetes]. ábrán aláhúzás jelzi, melyik választás a legjobb a másik fél adott választására. Ahol mindkét szám alá van húzva, ott tiszta Nash-egyensúly van. A pályázati versenyben két ilyen cella van: (nagy; kis) és (kis; nagy). Mindkettőben a két szervezet „szétválik”, és együttesen 16 millió Ft-ot nyernek, szemben a (nagy; nagy) kimenet 8 millió Ft-jával.
+Az egyensúly megkeresésének egyszerű eljárása a legjobb válaszok megjelölése. A [-@fig-kifizetes]. ábrán aláhúzás jelzi, melyik választás a legjobb a másik fél adott választására. Ahol mindkét szám alá van húzva, ott tiszta Nash-egyensúly van. A pályázati versenyben két ilyen cella van: (nagy; kis) és (kis; nagy). Mindkettőben a két cég „szétválik”, és együttesen 16 millió Ft-ot nyernek, szemben a (nagy; nagy) kimenet 8 millió Ft-jával.
 
 A Nash-egyensúly nem jelenti, hogy a kimenet a lehető legjobb a résztvevőknek; csak azt, hogy egyoldalú eltérés nem kifizetődő. Ha egy játéknak több egyensúlya van, a modell önmagában nem mondja meg, melyik valósul meg. Thomas Schelling erre vezette be a **fókuszpont** fogalmát: a szereplők gyakran olyan megoldásban egyeznek meg kimondatlanul, amely valamilyen okból kitűnik, például a korábbi gyakorlat, egy hagyomány vagy egy nyilvános bejelentés miatt [@schelling1960]. A pályázati versenyben egy korai, nyilvános szándéknyilatkozat („mi a nagy kiírásra készülünk”) ilyen fókuszpontot teremthet.
 
@@ -63,19 +67,19 @@ Az egyensúly egy stabil állapot leírása, amelyből senkinek sem éri meg egy
 
 ## Hány lépést gondolunk előre? A szépségverseny-játék {#sec-szepsegverseny}
 
-::: {.kartya kartya="K40" title="Mennyi az átlag kétharmada?" demo="h22-strategia#K40"}
-Eszter a doktori iskola év végi összejövetelén játékot szervez. Mindenki felír egy cetlire egy 0 és 100 közötti számot, és az nyer egy doboz bonbont, akinek a száma a legközelebb van az összes szám átlagának kétharmadához. A közgazdász Gábor gondolkodás nélkül nullát ír, mondván, „ez az egyensúly”. A matematikus Kata hosszan számolgat, a többiek nevetgélve tippelnek. Eszter kíváncsi, ki nyer majd.
+::: {.kartya kartya="K40" title="Mennyi az átlag kétharmada?" demo="h22-strategia#K40" statusz="valós"}
+1997 júniusában a *Financial Times* olvasói különös versenyfelhívást találtak az újságban. Richard Thaler viselkedési közgazdász kérésére mindenki beküldhetett egy 0 és 100 közötti egész számot, és az nyert, akinek a száma a legközelebb esett az összes beküldött szám átlagának kétharmadához. Ugyanabban a hónapban, egymásról mit sem tudva, spanyol kutatók egy barcelonai gazdasági napilapban szerveztek ugyanilyen versenyt [@thaler2000; @bosch2002]. A közgazdaságtan szerint a „helyes” válasz a nulla. Az olvasók átlaga azonban 18,9 lett, a nyerő szám pedig 13.
 
 **A lényeg:** Stratégiai helyzetben nem az a kérdés, mi a logikailag helyes válasz, hanem az, milyen mélyen gondolkodnak a többiek. Aki túl kevés lépést gondol előre, ugyanúgy veszít, mint aki túl sokat.
 
-**Kérdés:** Milyen számot írnál fel, és szerinted mennyi lesz a nyerő szám?
+**Kérdés:** Milyen számot küldtél volna be, és szerinted mennyi lett volna a nyerő szám a te kollégáid között?
 :::
 
 John Maynard Keynes 1936-ban a tőzsdei befektetőket egy újságbeli szépségverseny résztvevőihez hasonlította, ahol az nyer, aki azokat az arcokat választja, amelyeket a legtöbben választanak. Ilyenkor nem az számít, kit tartunk mi szépnek, hanem az, hogy szerintünk mit gondolnak a többiek arról, mit gondolnak a többiek [@keynes1936]. A gondolat legegyszerűbb formalizálása a **p-szépségverseny** (*p-beauty contest*): mindenki választ egy számot 0 és 100 között, és az nyer, akinek a száma a legközelebb van az összes szám átlagának $p$-szereséhez, például kétharmadához [@nagel1995].
 
 A játék egyetlen Nash-egyensúlya, hogy mindenki 0-t választ. Az érvelés lépésről lépésre halad: az átlag legfeljebb 100, így 67-nél nagyobb számot értelmetlen választani; ha ezt mindenki tudja, az átlag legfeljebb 67, így 44 fölé sem érdemes menni, és így tovább, a dominált stratégiák ismételt elhagyásával egészen 0-ig. Kísérletekben azonban szinte senki sem választ 0-t az első körben. Rosemarie Nagel kísérleteiben a tippek az $50\cdot 2/3 \approx 33$ és az $50\cdot(2/3)^2 \approx 22$ érték körül sűrűsödtek: a résztvevők egy-két lépést gondoltak előre [@nagel1995].
 
-Ezt a viselkedést a **k-szintű gondolkodás** (*level-k*) modellje írja le. A 0. szintű játékos véletlenszerűen választ (átlagosan 50-et), az 1. szintű a 0. szintűekre ad legjobb választ (33,3), a 2. szintű az 1. szintűekre (22,2), és így tovább. Colin Camerer, Teck-Hua Ho és Juin-Kuan Chong **kognitív hierarchia** modelljében minden szint az alacsonyabb szintek keverékére válaszol, a szintek pedig Poisson-eloszlásúak; sokféle játék adataira átlagosan másfél lépésnyi gondolkodás illeszkedik [@camerer2004]. Másfél lépés átlagos mélység mellett a modell szerint az átlag 33,5, a nyerő szám kb. 22 ([-@fig-szepsegverseny]. ábra). A tanulság nem az, hogy az emberek irracionálisak, hanem hogy a legjobb döntés a *többiek tényleges* gondolkodási mélységétől függ: Gábor a nullával biztosan veszít egy olyan társaságban, ahol az átlag 30 körül van.
+Ezt a viselkedést a **k-szintű gondolkodás** (*level-k*) modellje írja le. A 0. szintű játékos véletlenszerűen választ (átlagosan 50-et), az 1. szintű a 0. szintűekre ad legjobb választ (33,3), a 2. szintű az 1. szintűekre (22,2), és így tovább. Colin Camerer, Teck-Hua Ho és Juin-Kuan Chong **kognitív hierarchia** modelljében minden szint az alacsonyabb szintek keverékére válaszol, a szintek pedig Poisson-eloszlásúak; sokféle játék adataira átlagosan másfél lépésnyi gondolkodás illeszkedik [@camerer2004]. Másfél lépés átlagos mélység mellett a modell szerint az átlag 33,5, a nyerő szám kb. 22 ([-@fig-szepsegverseny]. ábra). A *Financial Times* olvasói ennél mélyebben gondolkodtak: átlaguk 18,9 volt, vagyis két-három lépésnyi érvelésnek felelt meg, és a nullát is sokan beküldték. A tanulság nem az, hogy az emberek irracionálisak, hanem hogy a legjobb döntés a *többiek tényleges* gondolkodási mélységétől függ: aki nullát ír, biztosan veszít egy olyan társaságban, ahol az átlag 30 körül van, és egy gazdasági napilap olvasói között is.
 
 ![A kétharmados szépségverseny. a) A gondolkodási szintek tippjei és a kognitív hierarchia modell szerinti átlag (másfél lépés átlagos mélység mellett). b) Ismételt játékban, ha mindenki az előző kör átlagához igazodik, a tippek körről körre a nulla felé csúsznak.](../abrak/gen/f23-szepsegverseny.svg){#fig-szepsegverseny width=100%}
 
@@ -125,7 +129,7 @@ A futás eredménye: a szintek tippjei 50; 33,3; 26,7; 23,9; 22,8, az átlag 33,
 
 ## Kevert stratégia és közömbösség {#sec-kevert}
 
-Ha a két szervezet nem tud egyeztetni, és egyik egyensúly sem tűnik ki, mindkettő bizonytalan a másik választásában. Ilyenkor a **kevert stratégia** fogalma segít: a szereplő valószínűségekkel választ a stratégiái között. A kevert egyensúlyban minden szereplő úgy választja a saját valószínűségeit, hogy a **másik fél közömbös** legyen a stratégiái között; különben a másik egyértelműen a jobbikat választaná.
+Ha a két cég nem tud egyeztetni, és egyik egyensúly sem tűnik ki, mindkettő bizonytalan a másik választásában. Ilyenkor a **kevert stratégia** fogalma segít: a szereplő valószínűségekkel választ a stratégiái között. A kevert egyensúlyban minden szereplő úgy választja a saját valószínűségeit, hogy a **másik fél közömbös** legyen a stratégiái között; különben a másik egyértelműen a jobbikat választaná.
 
 Jelölje $q$ annak valószínűségét, hogy a versenytárs a nagy pályázatot választja. A saját várható kifizetésünk a nagy pályázattal $4q + 10(1-q)$, a kicsivel $6q + 2(1-q)$. A kettő akkor egyenlő, ha
 
@@ -137,7 +141,7 @@ A [-@fig-vegyes]. ábra ezt mutatja: ha a versenytárs 80%-nál kisebb valószí
 
 ![A saját várható kifizetés a versenytárs választásának valószínűsége függvényében. A két egyenes a $q^{*}=0{,}8$ pontban metszi egymást.](../abrak/gen/f23-vegyes.svg){#fig-vegyes width=88%}
 
-A kevert egyensúly tanulságos következménye, hogy a két szervezet az esetek 68%-ában ugyanazt a pályázatot választja ($0{,}8^2 + 0{,}2^2 = 0{,}68$), és mindketten rosszabbul járnak, mint bármelyik tiszta egyensúlyban. A koordináció hiánya tehát költséges; ez indokolja, hogy a gyakorlatban a szereplők jelzésekkel, előzetes egyeztetéssel vagy munkamegosztással próbálják elkerülni az ütközést.
+A kevert egyensúly tanulságos következménye, hogy a két cég az esetek 68%-ában ugyanazt a pályázatot választja ($0{,}8^2 + 0{,}2^2 = 0{,}68$), és mindketten rosszabbul járnak, mint bármelyik tiszta egyensúlyban. A koordináció hiánya tehát költséges; ez indokolja, hogy a gyakorlatban a szereplők jelzésekkel, előzetes egyeztetéssel vagy munkamegosztással próbálják elkerülni az ütközést.
 
 ::: {.pelda title="Mit jelent a véletlenszerű választás egy szervezet számára?"}
 Egy szervezet ritkán dob fel érmét. A kevert stratégia értelmezése inkább az, hogy a versenytárs **nem tudja előre megjósolni** a döntésünket; vagy hogy egy sok hasonló szervezetből álló sokaságban a szervezetek 80%-a választja a nagy pályázatot. A modell azt mondja meg, mekkora ez az arány, amelynél már senkinek sem éri meg változtatni.
@@ -146,7 +150,7 @@ Egy szervezet ritkán dob fel érmét. A kevert stratégia értelmezése inkább
 ## Erőforrások elosztása: a Blotto-játék {#sec-blotto}
 
 ::: {.kartya kartya="K20" title="Hová tedd az erőforrásaidat, ha a másik is választ?" demo="h22-strategia#K20"}
-Két szervezet három piaci szegmensben verseng, és mindkettő ugyanannyi értékesítőt tud elosztani köztük. Egy szegmenst az nyer meg, aki több embert küld oda, és az nyer, aki több szegmenst megszerez.
+Két cég három piaci szegmensben verseng, és mindkettő ugyanannyi értékesítőt tud elosztani köztük. Egy szegmenst az nyer meg, aki több embert küld oda, és az nyer, aki több szegmenst megszerez.
 
 **A lényeg:** Erőforrás-elosztási versenyben nincs legjobb tiszta elosztás; a kiszámíthatóság hátrány, a gyengébb félnek koncentrálnia kell.
 
@@ -155,11 +159,11 @@ Két szervezet három piaci szegmensben verseng, és mindkettő ugyanannyi ért�
 
 A **Blotto-játékot** Émile Borel fogalmazta meg 1921-ben [@borel1921]. Két szereplő véges erőforrást oszt el több front (piac, szegmens, választókerület) között; egy frontot az nyer, aki oda többet tett, és a játékot az nyeri, aki több frontot megszerez. A játék az erőforrás-allokáció stratégiai változata: a [-@sec-portfolio]. fejezet portfóliójában a projektek értéke rögzített volt, itt viszont attól függ, mennyit tesz ugyanoda a versenytárs.
 
-![Bal: a Blotto-játékban minden tiszta elosztásra van legyőző válasz (A → B → C → (0; 1; 5) → A), ezért nincs legjobb tiszta elosztás. Jobb: három fronton a gyengébb fél garantált várható eredménye az erőforrás-arány függvényében (nyerés 1, döntetlen 0,5).](../abrak/gen/f23-blotto.svg){#fig-blotto width=100%}
+![a) A Blotto-játékban minden tiszta elosztásra van legyőző válasz (A → B → C → (0; 1; 5) → A), ezért nincs legjobb tiszta elosztás. b) Három fronton a gyengébb fél garantált várható eredménye az erőforrás-arány függvényében (nyerés 1, döntetlen 0,5).](../abrak/gen/f23-blotto.svg){#fig-blotto width=96%}
 
-A [-@fig-blotto]. ábra bal oldala a játék legfontosabb tulajdonságát mutatja: **a nyerés nem tranzitív**. Három front és 6–6 egység esetén az egyenletes (2; 2; 2) elosztást legyőzi a (3; 3; 0), azt a (4; 0; 2), azt a (0; 1; 5), amelyet viszont az egyenletes elosztás győz le. Minden kiszámítható elosztásnak van ellenszere, ezért az egyensúly csak kevert stratégiával érhető el. A lineáris programozással ([-@sec-matematika]. függelék) kiszámított egyik egyensúlyban mindkét fél egyenlő valószínűséggel választja a (4; 2; 0), a (0; 4; 2) és a (2; 0; 4) elosztást; az egyenletes elosztás nem szerepel benne. (Az egyensúlyi kevert stratégia nem egyértelmű, de a játék értéke igen: szimmetrikus esetben 0.)
+A [-@fig-blotto]. ábra felső része a játék legfontosabb tulajdonságát mutatja: **a nyerés nem tranzitív**. Három front és 6–6 egység esetén az egyenletes (2; 2; 2) elosztást legyőzi a (3; 3; 0), azt a (4; 0; 2), azt a (0; 1; 5), amelyet viszont az egyenletes elosztás győz le. Minden kiszámítható elosztásnak van ellenszere, ezért az egyensúly csak kevert stratégiával érhető el. A lineáris programozással ([-@sec-matematika]. függelék) kiszámított egyik egyensúlyban mindkét fél egyenlő valószínűséggel választja a (4; 2; 0), a (0; 4; 2) és a (2; 0; 4) elosztást; az egyenletes elosztás nem szerepel benne. (Az egyensúlyi kevert stratégia nem egyértelmű, de a játék értéke igen: szimmetrikus esetben 0.)
 
-Az ábra jobb oldala egy aszimmetrikus változatot mutat: az erősebb félnek 10 egysége van, a gyengébbnek 6–10. Ha a gyengébbnek legfeljebb 6 egysége van, mindig veszít. 7 egységgel a garantált várható eredménye 0,117, 8-cal 0,267, 9-cel 0,361. Az optimális stratégiája 7 és 8 egységnél minden esetben **felad egy frontot**, és a maradék kettőre koncentrál. Brian Roberson a folytonos változatra általánosan levezette az egyensúlyi stratégiákat, és megmutatta, hogy a gyengébb fél a frontok egy részének véletlenszerű feladásával és a többire való koncentrálással tud esélyes maradni [@roberson2006]. A játéknak azóta szövetségi és sokfrontos kiterjesztései is vannak [@kovenock2012].
+Az ábra alsó része egy aszimmetrikus változatot mutat: az erősebb félnek 10 egysége van, a gyengébbnek 6–10. Ha a gyengébbnek legfeljebb 6 egysége van, mindig veszít. 7 egységgel a garantált várható eredménye 0,117, 8-cal 0,267, 9-cel 0,361. Az optimális stratégiája 7 és 8 egységnél minden esetben **felad egy frontot**, és a maradék kettőre koncentrál. Brian Roberson a folytonos változatra általánosan levezette az egyensúlyi stratégiákat, és megmutatta, hogy a gyengébb fél a frontok egy részének véletlenszerű feladásával és a többire való koncentrálással tud esélyes maradni [@roberson2006]. A játéknak azóta szövetségi és sokfrontos kiterjesztései is vannak [@kovenock2012].
 
 ::: {.demo app="h22-strategia" nezet="K20" magassag="980" title="Próbáld ki: stratégiai műhely"}
 A pályázati nézetben változtasd a két keretet és az ütközés költségét, és figyeld, hogyan mozog a közömbösségi pont. A Blotto-nézetben előbb tippeld meg, melyik elosztás a legerősebb, majd játssz a gép ellen: az alkalmazás megmutatja, melyik elosztásod győzhető le, és kiszámítja a kevert egyensúlyt.
@@ -171,7 +175,7 @@ Sok helyzetben a szereplők nem egyszerre, hanem egymás után lépnek, és a k�
 
 ![Belépési játék. Az inkumbens alkalmazkodni fog, ha a belépő már a piacon van, ezért az árháborúval való fenyegetés nem hihető, és a belépő belép.](../abrak/gen/f23-jatekfa.svg){#fig-jatekfa width=92%}
 
-A [-@fig-jatekfa]. ábrán egy új szolgáltató (a belépő) azt mérlegeli, belépjen-e egy piacra, ahol egy szervezet (az inkumbens) már működik. Az inkumbens árháborúval fenyeget. Ha azonban a belépő már belépett, az inkumbensnek az alkalmazkodás jobb (5 > 2), ezért a fenyegetés **nem hihető**: a belépő ezt előre látja, és belép. A visszagöngyölítéssel kapott megoldás a **részjáték-tökéletes egyensúly**; Reinhard Selten ezzel a fogalommal szűrte ki azokat a Nash-egyensúlyokat, amelyek hiteltelen fenyegetésekre épülnek [@selten1975].
+A [-@fig-jatekfa]. ábrán egy új szolgáltató (a belépő) azt mérlegeli, belépjen-e egy piacra, ahol egy cég (az inkumbens) már működik. Az inkumbens árháborúval fenyeget. Ha azonban a belépő már belépett, az inkumbensnek az alkalmazkodás jobb (5 > 2), ezért a fenyegetés **nem hihető**: a belépő ezt előre látja, és belép. A visszagöngyölítéssel kapott megoldás a **részjáték-tökéletes egyensúly**; Reinhard Selten ezzel a fogalommal szűrte ki azokat a Nash-egyensúlyokat, amelyek hiteltelen fenyegetésekre épülnek [@selten1975].
 
 A tanulság a döntéshozó számára az **elköteleződés** szerepe [@schelling1960]. Az inkumbens akkor tudná elriasztani a belépőt, ha a fenyegetését hihetővé tenné: például ha előre beruházna olyan kapacitásba, amely mellett az árháború már valóban jobb lenne neki, mint az alkalmazkodás. Paradox módon a saját választási lehetőségeink szűkítése javíthatja a helyzetünket, mert megváltoztatja a másik fél várakozásait. A pályázati versenyben a korai, nyilvános szándéknyilatkozat ugyanezt a szerepet tölti be.
 
@@ -223,10 +227,11 @@ A modell értéke ezért ritkán a pontos előrejelzés. Sokkal inkább abban á
 
 ::: {.forras}
 - Osborne, M. J. (2004): *An Introduction to Game Theory* – a játékelmélet bevezető tankönyve [@osborne2004].
+- A Blu-ray és a HD DVD formátumháborújának lezárása [@computerworld2008].
 - Nash, J. F. (1950): Equilibrium points in n-person games [@nash1950].
 - Schelling, T. C. (1960): *The Strategy of Conflict* – fókuszpontok és elköteleződés [@schelling1960].
 - Axelrod, R. (1997): The dissemination of culture – helyi hasonulás és globális sokféleség [@axelrod1997].
-- Keynes, J. M. (1936); Nagel, R. (1995); Camerer, C. F., Ho, T.-H., Chong, J.-K. (2004) – a szépségverseny-játék és a kognitív hierarchia [@keynes1936; @nagel1995; @camerer2004].
+- Keynes, J. M. (1936); Nagel, R. (1995); Thaler, R. H. (2000); Bosch-Domènech, A. és mtsai (2002); Camerer, C. F., Ho, T.-H., Chong, J.-K. (2004) – a szépségverseny-játék, az újságbeli kísérletek és a kognitív hierarchia [@keynes1936; @nagel1995; @thaler2000; @bosch2002; @camerer2004].
 - Roberson, B. (2006): The Colonel Blotto game [@roberson2006].
 - Selten, R. (1975) – a részjáték-tökéletes egyensúly [@selten1975].
 :::
