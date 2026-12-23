@@ -8,7 +8,7 @@ from pathlib import Path
 GY = Path(__file__).resolve().parents[2]
 FEJ = sorted((GY / "kezikonyv/fejezetek").glob("[0-9][0-9]-*.qmd"))
 WEB = "https://complexsystemsintelligence.github.io/modellalapu-donteshozas/kezikonyv/fejezetek/"
-TIPUS = {"F": "fejezetnyitó", "D": "The Decision Book-modell", "K": "kiegészítő módszercsalád"}
+TIPUS = {"F": "fejezetnyitó", "D": "modellkártya", "K": "kiegészítő módszercsalád"}
 
 minta = re.compile(r'^::: \{\.kartya kartya="([^"]+)" title="([^"]+)"(?: demo="([^"]+)")?(?: statusz="[^"]+")?\}\n(.*?)\n:::\s*$', re.S | re.M)
 kartyak = []

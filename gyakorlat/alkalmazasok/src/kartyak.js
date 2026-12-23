@@ -7,8 +7,8 @@
   const K = Object.values(KARTYAK).sort((a, b) => { const p = x => [('FDK').indexOf(x.id[0]), parseInt(x.id.slice(1)), x.id.slice(3)]; const [a1, a2, a3] = p(a), [b1, b2, b3] = p(b); return a1 - b1 || a2 - b2 || (a3 > b3 ? 1 : a3 < b3 ? -1 : 0); });
   const S = Object.assign({tipus: 'mind', fej: 'mind', kereses: '', felidez: false, i: 0}, betolt('kartyak') || {});
   const vez = el('div', {class: 'kartya racs'}); main.append(vez);
-  valaszto(vez, 'Kártyatípus', [['mind', 'mind (' + Object.keys(KARTYAK).length + ')'], ['F', 'fejezetnyitók (F)'], ['D', 'The Decision Book-modellek (D)'], ['K', 'kiegészítő módszerkártyák (K)']], S.tipus, v => { S.tipus = v; S.i = 0; frissit(); });
-  valaszto(vez, 'Fejezet', [['mind', 'mind']].concat(Array.from({length: 28}, (_, i) => [String(i + 1), (i + 1) + '. fejezet'])), S.fej, v => { S.fej = v; S.i = 0; frissit(); });
+  valaszto(vez, 'Kártyatípus', [['mind', 'mind (' + Object.keys(KARTYAK).length + ')'], ['F', 'fejezetnyitók (F)'], ['D', 'modellkártyák (D)'], ['K', 'kiegészítő módszerkártyák (K)']], S.tipus, v => { S.tipus = v; S.i = 0; frissit(); });
+  valaszto(vez, 'Fejezet', [['mind', 'mind']].concat(Array.from({length: 27}, (_, i) => [String(i + 1), (i + 1) + '. fejezet'])), S.fej, v => { S.fej = v; S.i = 0; frissit(); });
   mezo(vez, 'Keresés a címben és a szövegben', S.kereses, v => { S.kereses = v; S.i = 0; frissit(); }, 'text');
   const fd = el('div'); vez.append(fd); jelolo(fd, 'Felidéző mód: a lényeg rejtve, kattintásra nyílik', S.felidez, v => { S.felidez = v; frissit(); });
   const nav = el('div'), ter = el('div'), lista = el('div'); main.append(nav, ter, lista);
