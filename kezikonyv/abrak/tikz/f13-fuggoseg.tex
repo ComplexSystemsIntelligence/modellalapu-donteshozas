@@ -1,7 +1,7 @@
 \documentclass[tikz,border=6pt]{standalone}
 \usepackage{peabra}
 \begin{document}
-\begin{tikzpicture}[every node/.append style={font=\scriptsize}]
+\begin{tikzpicture}[nincs elvalasztas, every node/.append style={font=\small}]
   \foreach \p/\x/\y/\k/\o/\e in {P1/0/0/3/5/8, P2/2.6/0/4/4/10, P3/5.2/0/2/3/6, P4/2.6/-2.2/5/6/14, P5/7.8/0/1/2/3, P6/5.2/-2.2/3/3/7, P7/0/-2.2/4/5/11, P8/7.8/-2.2/2/2/5}{
     \node[doboz=22mm, minimum height=13mm] (\p) at (\x,\y) {\textbf{\p}\\költség \k, óra \o\\eredmény \e};}
   \draw[nyil, draw=peKiemel, line width=1.2pt] (P4) -- node[right, text=peKiemelS] {csak P2-vel} (P2);

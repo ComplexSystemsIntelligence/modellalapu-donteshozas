@@ -2,12 +2,16 @@
 
 ![](../abrak/gen/terkep-13.svg){width=100%}
 
-::: {.kartya kartya="F13" title="A legjobb projektből lesz a legjobb csomag?" demo="h13-portfolio#K11"}
-Kristóf egy családsegítő alapítvány kuratóriumában ül. A legjobb pontszámú pályázat majdnem az egész éves keretet felemésztené, pedig három kisebb együtt több családnak segíthetne, igaz, más kockázattal. Kristóf azon gondolkodik, hogyan lehetne a két csomagot tisztességesen összehasonlítani.
+::: {.kartya kartya="F13" title="A rétegeltlemez-tröszt kérdése" demo="h13-portfolio#K11" statusz="valós"}
+1938-ban egy leningrádi rétegeltlemez-gyár laboratóriuma egy fiatal matematikushoz, a huszonhat éves Leonyid Kantorovicshoz fordult. A kérdésük gyakorlati volt: többféle faanyag és többféle hámozógép van, mindegyik gép mindegyik anyagból más ütemben termel, és a gyárnak adott arányban kell különböző termékeket előállítania. Hogyan osszák el az anyagokat a gépek között, hogy a lehető legtöbbet termeljék? [@kantorovich1960]
 
-**A lényeg:** A portfólió eredménye a projektek kombinációjától és a közös erőforráskorlátoktól is függ.
+A lehetséges beosztások száma óriási volt, végigpróbálni lehetetlen. Kantorovics észrevette, hogy a feladat egy általános mintát követ: egy mennyiséget kell maximalizálni, miközben sok egyenlőtlenségnek kell teljesülnie. Kidolgozott egy módszert, amelyben minden szűkös erőforráshoz egy szorzó tartozik. Ezek a „feloldó szorzók” megmutatták, mennyit érne egy-egy szűkös erőforrás egy további egysége – vagyis lényegében árak voltak. Egy tervgazdaságban ez gyanús gondolatnak számított, és a munkája évtizedekig a peremen maradt [@gardner1990].
 
-**Kérdés:** Milyen kisebb projektcsomagot állítanál a nagy beruházás mellé összehasonlításra?
+1975-ben Kantorovics a holland–amerikai Tjalling Koopmansszal megosztva közgazdasági Nobel-emlékdíjat kapott az erőforrások optimális elosztásának elméletéért. Amit a rétegeltlemez-gyárnak kidolgozott, ma **lineáris programozásnak** hívjuk, és a szorzóit **árnyékáraknak**.
+
+**A lényeg:** Ha több lehetőség verseng ugyanazokért a szűkös erőforrásokért, a legjobb megoldás nem a legjobb elemek listája, hanem a legjobb *összeállítás*. A modell azt is megmutatja, mennyit érne egy-egy szűk keresztmetszet bővítése.
+
+**Kérdés:** A te munkádban melyik erőforrás a szűk keresztmetszet, és mennyit érne egy további egysége?
 :::
 
 Az eddigi fejezetekben egyetlen alternatívát választottunk ki több közül. Sok döntésben azonban nem egy, hanem *több* lehetőséget kell egyszerre kiválasztani: melyik projekteket finanszírozzuk, mely termékeket fejlesszük, mely képzéseket indítsuk el. A választást közös erőforrások korlátozzák, és a lehetőségek egymásra is hatnak: az egyik csak a másikkal együtt valósítható meg, kettő pedig kizárhatja egymást. Ez a **portfólióválasztás** problémája. A [-@sec-projektportfolio]. szakaszban láttuk, hogy a portfólióábra nem mondja meg, melyik csomag fér bele a keretbe. Ez a fejezet ezt a kérdést optimalizálási feladatként fogalmazza meg, és a CASE03 nyolc projektjére teljes felsorolással meg is oldja.
@@ -71,7 +75,7 @@ A portfóliómodell három elemből áll [@kellerer2004; @ehrgott2005].
 Korlátok: $\sum k_i x_i \le 12$, $\sum o_i x_i \le 15$, $x_4 \le x_2$, $x_1 + x_7 \le 1$, $x_i \in \{0,1\}$. Az adatok szintetikusak.
 :::
 
-![A CASE03 projektjei és a közöttük lévő kapcsolatok. A narancs nyíl a függőséget (P4 csak P2-vel), a szaggatott vonal a kölcsönös kizárást (P1 vagy P7) jelöli.](../abrak/gen/f13-fuggoseg.svg){#fig-fuggoseg width=92%}
+![A CASE03 projektjei és a közöttük lévő kapcsolatok. A türkiz nyíl a függőséget (P4 csak P2-vel), a szaggatott vonal a kölcsönös kizárást (P1 vagy P7) jelöli.](../abrak/gen/f13-fuggoseg.svg){#fig-fuggoseg width=92%}
 
 ## A hátizsákfeladat és a teljes felsorolás {#sec-hatizsak}
 
@@ -87,6 +91,8 @@ A legmagasabb egyéni pontszámú projektek sorban történő finanszírozása n
 
 ## Pareto-front, súlyozott cél és epszilon-korlát {#sec-pareto-front}
 
+![A CASE03 92 megengedett csomagja a költség és az eredményérték terében, a 13 pontos Pareto-fronttal. A szaggatott vonal a támogatott pontok konvex burka; a türkiz körök a nem támogatott pontok, amelyek egy súlyozott összeggel nem találhatók meg.](../abrak/gen/f13-front.svg){#fig-portfolio-front width=96%}
+
 A legtöbb portfóliódöntésben több cél van. A CASE03-ban az eredményérték mellett a fenntarthatósági hozzájárulás is számít, és a költséget is érdemes célként kezelni: nem biztos, hogy ki kell meríteni a keretet, ha egy olcsóbb csomag majdnem ugyanannyit ér.
 
 ::: {.fogalom title="Pareto-optimális csomag"}
@@ -94,8 +100,6 @@ Egy megengedett csomag **Pareto-optimális** (nem dominált), ha nincs olyan má
 :::
 
 A [-@fig-portfolio-front]. ábra a 92 megengedett csomagot a költség és az eredményérték terében mutatja. A Pareto-front 13 pontból áll: minden költségszinthez azt a csomagot, amely annál olcsóbban nem ad nagyobb eredményt. Egy **dominált csomag** például a P5 + P6 + P7 + P8 (költség 10, eredmény 26): a P1 + P2 + P3 + P5 csomag ugyanannyiba kerül, és 27-et ad, a P3 + P5 + P7 + P8 pedig 9 egységből 25-öt. Két nem dominált csomag összevetése a valódi kompromisszumot mutatja: a P2 + P3 + P4 + P5 (12 egység, 33) és a P3 + P5 + P7 (7 egység, 20) között 5 egység költség 13 egység eredményt hoz.
-
-![A CASE03 92 megengedett csomagja a költség és az eredményérték terében, a 13 pontos Pareto-fronttal. A szaggatott vonal a támogatott pontok konvex burka; a narancs körök a nem támogatott pontok, amelyek egy súlyozott összeggel nem találhatók meg.](../abrak/gen/f13-front.svg){#fig-portfolio-front width=96%}
 
 A többcélú feladatok megoldására két klasszikus eljárás van.
 
@@ -113,6 +117,8 @@ Előbb tippeld meg, hány csomag megengedett a 256-ból. Ezután jelöld ki a pr
 
 ## Folytonos erőforrás-elosztás: lineáris programozás {#sec-lp}
 
+![Nóra termelési programja grafikusan. A megengedett programok ötszöget alkotnak; az azonos fedezetű pontok egyenesei (türkiz) párhuzamosak, és a legnagyobb még megengedett fedezet a (20; 60) csúcsban érhető el. A kovászkorlát itt nem szűk: az optimumban 20 tételnyi tartalék marad.](../abrak/gen/f13-lp.svg){#fig-lp width=82%}
+
 ::: {.kartya kartya="K27" title="Hány kenyér és hány csiga?" demo="h13-portfolio#K27"}
 Nóra pékségében hajnalban két termék készül: kovászos kenyér és fahéjas csiga. A kenyér többet hoz, de kétszer annyi helyet foglal a sütőben, a két pék munkaideje véges, és kovászból is csak negyven kenyérre való jut. Nóra eddig érzésre döntött; most egy ceruzával és egy kockás füzettel ül le a pult mögé.
 
@@ -125,7 +131,7 @@ A hátizsákfeladatban a projektek oszthatatlanok: egy projektet vagy megvalós�
 $$
 \max_{x} \; c^{\top}x \quad \text{feltéve, hogy} \quad Ax \le b, \; x \ge 0 .
 $$ {#eq-lp}
-A módszer a második világháború körüli tervezési problémákból nőtt ki. Leonyid Kantorovics már 1939-ben megfogalmazta a termelés tervezésének lineáris modelljeit [@kantorovich1960], George Dantzig pedig 1947-ben kidolgozta a megoldásukra máig használt szimplex módszert [@dantzig1963]. Kantorovics és Tjalling Koopmans 1975-ben az erőforrások optimális elosztásának elméletéért közgazdasági Nobel-emlékdíjat kapott.
+Kantorovics munkája után az amerikai George Dantzig 1947-ben, az amerikai légierő tervezési feladatain dolgozva, kidolgozta a megoldásukra máig használt szimplex módszert [@dantzig1963].
 
 ::: {.pelda title="Nóra termelési programja"}
 Legyen $x_1$ a kenyér-, $x_2$ a csigatételek napi száma. Egy kenyértétel 3, egy csigatétel 2 ezer forint fedezetet hoz. A sütő naponta 100 sütési egységet bír (a kenyér 2, a csiga 1 egységet foglal), a két pék 80 munkaórát dolgozik (tételenként egy óra), kovász pedig legfeljebb 40 kenyértételre jut:
@@ -134,8 +140,6 @@ $$
 $$
 A megengedett tartomány ötszög ([-@fig-lp]. ábra), csúcsai és a hozzájuk tartozó fedezet: (0; 0) → 0, (40; 0) → 120, (40; 20) → 160, (20; 60) → 180, (0; 80) → 160 ezer forint. Az optimum a (20; 60) csúcs: húsz kenyér- és hatvan csigatétel, napi 180 ezer forint fedezettel.
 :::
-
-![Nóra termelési programja grafikusan. A megengedett programok ötszöget alkotnak; az azonos fedezetű pontok egyenesei (narancs) párhuzamosak, és a legnagyobb még megengedett fedezet a (20; 60) csúcsban érhető el. A kovászkorlát itt nem szűk: az optimumban 20 tételnyi tartalék marad.](../abrak/gen/f13-lp.svg){#fig-lp width=82%}
 
 A grafikus megoldás a lineáris programozás **alaptételét** szemlélteti: ha a feladatnak van véges optimuma, akkor van optimális csúcspont is. A szimplex módszer ezért csúcsról csúcsra halad, mindig egy jobb szomszédos csúcsra lépve, és sok ezer változós feladatot is gyorsan megold [@hillier2021].
 
@@ -204,6 +208,8 @@ A futás eredménye: az optimum $x_1 = 20$, $x_2 = 60$, 180 ezer forint; a süt�
 
 ## Hozzárendelés és a magyar módszer {#sec-magyar-modszer}
 
+![A magyar módszer lépései a négy kolléga példáján. A sor- és oszlopredukció után három vonal fedi le a nullákat (balra), a kiigazítás után négy független nulla adja az optimális, 13 órás kiosztást (jobbra).](../abrak/gen/f13-magyar.svg){#fig-magyar width=100%}
+
 ::: {.kartya kartya="K26" title="Ki melyik feladatot vigye?" demo="h13-portfolio#K26"}
 Hétfő reggel Gergő, a kis csapat vezetője négy feladatot oszt ki négy kollégának: a honlap frissítését, a hírlevelet, egy adatelemzést és egy sor ügyfélhívást. Mindenki máshoz ért jobban. Gergő először úgy osztja ki, hogy sorban mindenki a neki legrövidebb, még szabad feladatot kapja – aztán elgondolkodik, nem lehetne-e jobban.
 
@@ -240,8 +246,6 @@ A **magyar módszert** Harold Kuhn közölte 1955-ben, és két magyar matematik
 3. **Kiigazítás:** ha kevesebb vonal elég, a fedetlen elemek legkisebbikét kivonjuk a fedetlen elemekből, és hozzáadjuk a kétszer fedett elemekhez; majd visszatérünk a 2. lépéshez.
 
 A példában a redukció után három vonal (Bence és Dani sora, a honlap oszlopa) lefedi a nullákat, ezért egy kiigazítás kell; a fedetlen minimum 1. Ezután négy független nulla van, ezek a 13 órás kiosztást adják. Az eljárás polinomiális, $n^3$-nal arányos idejű [@munkres1957], így több száz szereplős feladatokra is használható.
-
-![A magyar módszer lépései a négy kolléga példáján. A sor- és oszlopredukció után három vonal fedi le a nullákat (balra), a kiigazítás után négy független nulla adja az optimális, 13 órás kiosztást (jobbra).](../abrak/gen/f13-magyar.svg){#fig-magyar width=100%}
 
 A hozzárendelési modell rugalmasan bővíthető. Ha maximalizálni akarunk (például a kollégák elégedettségét), minden elemet kivonunk a mátrix legnagyobb eleméből. Ha több a feladat, mint a személy, fiktív személyeket veszünk fel nulla költséggel; egy tiltott párosításhoz nagyon nagy költséget írunk. A modell a műszakbeosztástól a járművek és fuvarok párosításán át a vizsgabizottságok összeállításáig sok helyen visszaköszön.
 
@@ -312,6 +316,7 @@ Egy ügyfélszolgálat négy csatorna (telefon, chat, e-mail, személyes) közö
 :::
 
 ::: {.osszefoglalo}
+- Kantorovics rétegeltlemez-gyári feladata mutatja meg a fejezet lényegét: a szűkös erőforrásokért versengő lehetőségekből a legjobb összeállítás a kérdés, és a szűk keresztmetszetek értéke árnyékárként mérhető.
 - A portfólióválasztás egyszerre több lehetőséget választ ki közös erőforrás-korlátok mellett; a projektek rangsora nem helyettesíti a csomagok összevetését.
 - A modell elemei a bináris döntési változók, a célfüggvény és a korlátok (költségvetés, kapacitás, kölcsönös kizárás, függőség).
 - A hátizsákfeladat általános esetben nehéz, de kis feladatnál a teljes felsorolás garantáltan megoldja, és ellenőrzési út; a CASE03 256 csomagjából 92 megengedett, az eredményoptimum P2 + P3 + P4 + P5 (33).
@@ -343,6 +348,7 @@ Egy ügyfélszolgálat négy csatorna (telefon, chat, e-mail, személyes) közö
 :::
 
 ::: {.forras}
+- Kantorovich, L. V. (1960); Gardner, R. (1990) – a lineáris programozás születése a rétegeltlemez-gyárban és a feloldó szorzók [@kantorovich1960; @gardner1990].
 - Kellerer, H., Pferschy, U., Pisinger, D. (2004): *Knapsack Problems.* Springer – a hátizsákfeladat és változatai [@kellerer2004].
 - Ehrgott, M. (2005): *Multicriteria Optimization* – a Pareto-optimalitás, a támogatott és nem támogatott pontok [@ehrgott2005].
 - Haimes, Y. Y., Lasdon, L. S., Wismer, D. A. (1971) – az epszilon-korlát módszer [@haimes1971].
@@ -351,5 +357,5 @@ Egy ügyfélszolgálat négy csatorna (telefon, chat, e-mail, személyes) közö
 :::
 
 ::: {.labor}
-A Döntési műhely 13. műhelyében a portfólióválasztóval (H13) mind a 256 csomagot megvizsgálhatod, és összevetheted a súlyozott összeg és az epszilon-korlát eredményét. A K27 nézetben a termelési program lineáris programozási feladatát grafikusan, a K26 nézetben a magyar módszert lépésenként követheted. Az E13 munkafüzet a teljes felsorolást képletekkel, Solver nélkül végzi; az N13 notebook ugyanezt Pythonban számolja, és ellenőrzi a dominanciavizsgálatot a célirányok figyelembevételével; a fejezet LP- és hozzárendelési demóit is futtatja.
+A *Döntés közben* kötet 13. gyakorlatában a portfólióválasztóval (H13) mind a 256 csomagot megvizsgálhatod, és összevetheted a súlyozott összeg és az epszilon-korlát eredményét. A K27 nézetben a termelési program lineáris programozási feladatát grafikusan, a K26 nézetben a magyar módszert lépésenként követheted. Az E13 munkafüzet a teljes felsorolást képletekkel, Solver nélkül végzi; az N13 notebook ugyanezt Pythonban számolja, és ellenőrzi a dominanciavizsgálatot a célirányok figyelembevételével; a fejezet LP- és hozzárendelési demóit is futtatja.
 :::
