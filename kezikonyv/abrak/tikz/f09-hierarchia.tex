@@ -1,20 +1,21 @@
 \documentclass[tikz,border=6pt]{standalone}
 \usepackage{peabra}
+% A CASE02 AHP-hierarchiája vízszintes fában. ~130 mm
 \begin{document}
-\begin{tikzpicture}[every node/.append style={font=\scriptsize}]
-  \node[sotetdoboz=60mm] (c) at (0,0) {Megbízható és felelős mobilitás};
-  \node[doboz=30mm] (g) at (-4.8,-1.6) {Gazdaságosság\\\textbf{0,429}};
-  \node[doboz=30mm] (k) at (0,-1.6) {Környezet\\\textbf{0,143}};
-  \node[doboz=30mm] (h) at (5.0,-1.6) {Használhatóság\\\textbf{0,429}};
-  \foreach \n in {g,k,h} \draw[fael] (c.south) -- (\n.north);
-  \node[zolddoboz=21mm] (c1) at (-6.0,-3.3) {C1 költség\\$2/3$ $\to$ 0,286};
-  \node[zolddoboz=21mm] (c4) at (-3.6,-3.3) {C4 kiesés\\$1/3$ $\to$ 0,143};
-  \node[zolddoboz=21mm] (c2) at (0,-3.3) {C2 kibocsátás\\1 $\to$ 0,143};
-  \node[zolddoboz=21mm] (c3) at (2.6,-3.3) {C3 hatótáv\\$1/2$ $\to$ 0,214};
-  \node[zolddoboz=21mm] (c5) at (5.0,-3.3) {C5 szerviz\\$1/4$ $\to$ 0,107};
-  \node[zolddoboz=21mm] (c6) at (7.4,-3.3) {C6 komfort\\$1/4$ $\to$ 0,107};
-  \draw[fael] (g.south) -- (c1.north); \draw[fael] (g.south) -- (c4.north); \draw[fael] (k.south) -- (c2.north);
-  \draw[fael] (h.south) -- (c3.north); \draw[fael] (h.south) -- (c5.north); \draw[fael] (h.south) -- (c6.north);
-  \node[felirat, text width=140mm] at (0.7,-4.6) {Helyi prioritás $\to$ globális súly. A globális súly a célcsoport prioritásának és a helyi prioritásnak a szorzata; a súlyok összege 1.};
+\begin{tikzpicture}[x=1mm,y=1mm, nincs elvalasztas, every node/.append style={font=\small}]
+  \node[sotetdoboz=30mm, minimum height=16mm] (c) at (0,0) {Megbízható és felelős mobilitás};
+  \node[doboz=30mm] (g) at (40,22) {Gazdaságosság\\\textbf{0,429}};
+  \node[doboz=30mm] (k) at (40,0) {Környezet\\\textbf{0,143}};
+  \node[doboz=30mm] (h) at (40,-24) {Használhatóság\\\textbf{0,429}};
+  \foreach \n in {g,k,h} \draw[fael] (c.east) -- (\n.west);
+  \node[zolddoboz=44mm, anchor=west] (c1) at (70,29) {C1 költség: $2/3 \to$ \textbf{0,286}};
+  \node[zolddoboz=44mm, anchor=west] (c4) at (70,16) {C4 kiesés: $1/3 \to$ \textbf{0,143}};
+  \node[zolddoboz=44mm, anchor=west] (c2) at (70,0) {C2 kibocsátás: $1 \to$ \textbf{0,143}};
+  \node[zolddoboz=44mm, anchor=west] (c3) at (70,-13) {C3 hatótáv: $1/2 \to$ \textbf{0,214}};
+  \node[zolddoboz=44mm, anchor=west] (c5) at (70,-24) {C5 szerviz: $1/4 \to$ \textbf{0,107}};
+  \node[zolddoboz=44mm, anchor=west] (c6) at (70,-35) {C6 komfort: $1/4 \to$ \textbf{0,107}};
+  \draw[fael] (g.east) -- (c1.west); \draw[fael] (g.east) -- (c4.west); \draw[fael] (k.east) -- (c2.west);
+  \draw[fael] (h.east) -- (c3.west); \draw[fael] (h.east) -- (c5.west); \draw[fael] (h.east) -- (c6.west);
+  \node[font=\small\bfseries, text=peSotet] at (40,36) {célcsoportok}; \node[font=\small\bfseries, text=peSotet, anchor=west] at (70,40) {helyi prioritás $\to$ globális súly};
 \end{tikzpicture}
 \end{document}

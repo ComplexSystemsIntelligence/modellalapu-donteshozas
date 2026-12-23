@@ -1,0 +1,18 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{peabra}
+% Franklin erkölcsi algebrája: párokban kihúzott érvek. ~124 mm
+\begin{document}
+\begin{tikzpicture}[x=1mm,y=1mm, nincs elvalasztas,
+  erv/.style={draw=#1, fill=#1!8, rounded corners=2pt, minimum width=46mm, minimum height=8.5mm, font=\small, text width=43mm, align=left}]
+  \node[font=\cimbetu\small, text=peZold] at (25,58) {mellette (pro)}; \node[font=\cimbetu\small, text=pePiros] at (85,58) {ellene (kontra)};
+  \draw[peSotet, line width=0.8pt] (55,62) -- (55,2); \draw[peSotet, line width=0.8pt] (0,53) -- (110,53);
+  \node[erv=peZold] (p1) at (25,46) {P1 \hfill súly: 2}; \node[erv=peZold] (p2) at (25,35) {P2 \hfill súly: 1}; \node[erv=peZold] (p3) at (25,24) {P3 \hfill súly: 3}; \node[erv=peZold] (p4) at (25,13) {P4 \hfill súly: 1};
+  \node[erv=pePiros] (k1) at (85,46) {K1 \hfill súly: 1}; \node[erv=pePiros] (k2) at (85,35) {K2 \hfill súly: 1}; \node[erv=pePiros] (k3) at (85,24) {K3 \hfill súly: 2}; \node[erv=pePiros] (k4) at (85,13) {K4 \hfill súly: 1};
+  % kihuzasok: P1 = K1+K2 ; P2 = K4 ; P3 > K3
+  \draw[peSzurke, line width=1.1pt] (p1.west) -- (p1.east); \draw[peSzurke, line width=1.1pt] (k1.west) -- (k1.east); \draw[peSzurke, line width=1.1pt] (k2.west) -- (k2.east);
+  \draw[peSzurke, line width=1.1pt] (p2.west) -- (p2.east); \draw[peSzurke, line width=1.1pt] (k4.west) -- (k4.east);
+  \draw[szaggatott, peKek, line width=0.9pt] (p1.east) -- (k1.west); \draw[szaggatott, peKek, line width=0.9pt] (p1.east) -- (k2.west); \draw[szaggatott, peKek, line width=0.9pt] (p2.east) -- (k4.west);
+  \node[font=\small, text=peKek, align=center, fill=white, inner sep=1pt] at (55,41) {egy érv = két érv};
+  \node[sotetdoboz=110mm, font=\small, anchor=north west] at (0,4) {Ami a kihúzások után marad: P3 és P4 a K3-mal szemben. A mérleg a „mellette” oldalra billen.};
+\end{tikzpicture}
+\end{document}

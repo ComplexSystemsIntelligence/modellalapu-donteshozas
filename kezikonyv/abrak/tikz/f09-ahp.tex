@@ -1,0 +1,26 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{peabra}
+% Az AHP logikája egy ábrán: páros ítéletek -> mátrix -> súlyok -> következetesség. ~134 mm
+\begin{document}
+\begin{tikzpicture}[x=1mm,y=1mm, nincs elvalasztas]
+  % 1. paros iteletek
+  \node[font=\cimbetu\small, text=peSotet] at (18,40) {1. páros ítéletek};
+  \node[sotetdoboz=22mm, font=\small\bfseries] (g) at (18,30) {Gazdaságosság};
+  \node[doboz=20mm, font=\small] (k) at (2,4) {Környezet};
+  \node[doboz=20mm, font=\small] (h) at (35,4) {Használhatóság};
+  \draw[nyil] (g) -- node[left, font=\small] {3$\times$} (k); \draw[nyil] (h) -- node[below, font=\small] {3$\times$} (k); \draw[ketnyil] (g) -- node[right, font=\small] {1$\times$} (h);
+  % 2. matrix
+  \node[font=\cimbetu\small, text=peSotet] at (70,40) {2. reciprok mátrix};
+  \node[font=\small] at (70,18) {$\begin{pmatrix} 1 & 3 & 1 \\[1pt] \tfrac13 & 1 & \tfrac13 \\[1pt] 1 & 3 & 1 \end{pmatrix}$};
+  \node[font=\footnotesize, text=peSzurke, align=center] at (70,2) {fél a táblázat, a másik\\fele a reciprok};
+  % 3. sulyok
+  \node[font=\cimbetu\small, text=peSotet] at (108,40) {3. súlyok};
+  \foreach \y/\n/\w in {28/G/0.429,18/K/0.143,8/H/0.429} {
+    \node[font=\small\bfseries, anchor=east] at (96,\y) {\n};
+    \fill[peKek] (97,\y-3) rectangle (97+\w*38,\y+3);
+    \node[font=\small, anchor=west] at (98+\w*38,\y) {\pgfmathprintnumber[fixed, precision=3, use comma]{\w}}; }
+  % 4. kovetkezetesseg
+  \node[zolddoboz=124mm, anchor=north west, font=\small] at (-8.5,-6) {4. következetesség: ha G ugyanannyit ér, mint H, és mindkettő háromszor fontosabb K-nál, az ítéletek összeillenek ($\text{CR} = 0$). Körbe futó ítéleteknél a CR megnő, és jelzi, hogy valamit újra kell gondolni.};
+  \draw[nyil, line width=1.2pt] (50,20) -- (55,20); \draw[nyil, line width=1.2pt] (85,20) -- (90,20);
+\end{tikzpicture}
+\end{document}
