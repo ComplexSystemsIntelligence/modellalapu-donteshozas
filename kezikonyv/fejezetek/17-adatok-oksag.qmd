@@ -2,15 +2,21 @@
 
 ![](../abrak/gen/terkep-17.svg){width=100%}
 
-::: {.kartya kartya="F17" title="A több munkatárs okozza a hosszabb sort?" demo="h17-elorejelzes#K15"}
-Áron, az ügyfélszolgálat új vezetője, végignézi a tavalyi adatokat, és meglepődik: a zsúfolt napokon több ügyintéző dolgozott, a várakozás mégis hosszabb volt. Elsőre azt gondolja, hogy a több ember csak útban van egymásnak. Aztán eszébe jut, hogy a beosztást éppen a várható forgalom alapján készítették.
+::: {.kartya kartya="F17" title="Egy influenzadetektor, amely a telet is mérte" demo="h17-elorejelzes#K15" statusz="valós"}
+2008-ban a Google bemutatta az influenzatrendek (*Google Flu Trends*) szolgáltatást. Az ötlet egyszerű és lenyűgöző volt: ha sokan keresnek rá a láz, a köhögés vagy az influenza szavakra, valószínűleg sokan betegek. A mérnökök ötvenmillió keresőkifejezés közül kiválasztották azt a negyvenötöt, amelyek gyakorisága a legjobban együtt mozgott az amerikai járványügyi hatóság influenzaadataival. A modell egy-két héttel a hivatalos jelentések előtt megmutatta, hol terjed a betegség [@ginsberg2009].
 
-**A lényeg:** Az együttjárás mögött közös ok is állhat, amely a beavatkozás hatását egészen másként alakítja.
+Néhány év múlva a csoda szertefoszlott. A rendszer teljesen elvétette a 2009-es, nem szezonális H1N1-járványt, 2013 februárjában pedig több mint kétszer annyi influenzás orvoslátogatást jelzett, mint amennyit a hatóság mért. Utólag kiderült, hogy a kiválasztott kifejezések egy része egyszerűen a téllel járt együtt, nem az influenzával: a modell „részben influenzadetektor, részben télidetektor” volt. A keresőmotor közben változott, és a felhasználók szokásai is [@lazer2014].
 
-**Kérdés:** Mi történne, ha ugyanannyi ügyfél mellé érkezne egy új munkatárs?
+A tanulság nem az, hogy a nagy adat haszontalan. Az a tanulság, hogy az együttjárásból nem következik, *miért* járnak együtt a dolgok – és ha nem tudod, miért, azt sem tudod, mikor szűnik meg az együttjárás.
+
+**A lényeg:** Egy adatmodell pontossága a múltban nem garancia a jövőre. Tudni kell, mit mér az adat, milyen kérdésre ad választ a modell, és mi tartja össze a megfigyelt összefüggést.
+
+**Kérdés:** Melyik mutatódra építesz úgy, hogy valójában nem tudod, mi mozgatja?
 :::
 
 A könyv ötödik része azt vizsgálja, hogyan viselkedik a rendszer, amelybe a döntéssel beavatkozunk. Ehhez gyakran adatokra támaszkodunk: a múltbeli kereslet, a várakozási idők, a költségek alapján becsüljük a jövőt, és következtetünk a beavatkozások hatására. Ez a fejezet két, gyakran összekevert kérdést választ szét. Az **előrejelzés** azt kérdezi, mi fog történni, ha minden úgy megy tovább, mint eddig. Az **oksági** kérdés azt, mi történne, ha *beavatkoznánk*. Egy modell lehet kiváló az elsőben és teljesen félrevezető a másodikban [@shmueli2010].
+
+Ez a fejezet nem adatelemzési kézikönyv. Arról szól, hogyan *gondolkodj* az adatokról és a modellekről, mielőtt döntést alapozol rájuk: mit tud és mit nem tud egy adat, mikor jelent egy összefüggés okot, és hogyan ellenőrizd egy előrejelző modellt. Az adatelemzés módszereit – a regressziótól a döntési fákon és a neurális hálókon át a klaszterezésig – részletesen, Python-példákkal az *Adatbányászat* című nyílt tankönyv tárgyalja [@abonyi2026adat].
 
 ::: {.cel}
 A fejezet végére képes leszel
@@ -23,7 +29,17 @@ A fejezet végére képes leszel
 - megnevezni a visszacsatolás, az adateltolódás és a monitorozás szerepét.
 :::
 
-A fejezet az adatminőséggel kezd, majd a kategóriamodellek és a regresszió alapjait foglalja össze. A harmadik szakasz az időrendi tanuló–teszt felosztást, a negyedik a hibamértékeket mutatja be a CASE04-en. Az ötödik szakasz az oksági kérdéssel és a fekete doboz modellek korlátaival foglalkozik, a hatodik a modellek követésével.
+A fejezet az okság és az együttjárás különbségével kezd: három kérdéstípussal és két tanulságos történettel. Ezután az adatok minőségét, majd az előrejelző modellek ellenőrzését mutatja be a CASE04-en. A negyedik szakasz az oksági ábrával és a fekete doboz modellekkel foglalkozik, az ötödik a modellek követésével. A fejezetet a módszerek rövid térképe zárja, arról, melyik kérdéshez melyik technikát érdemes keresni.
+
+## Mit látunk, és mi okozza? {#sec-oksag-letra}
+
+![Az okság létrája. Három különböző kérdés, amelyekhez egyre többet kell tudni a rendszerről: mi jár együtt, mi lesz, ha beavatkozom, és mi lett volna, ha másként döntök.](../abrak/gen/f17-letra.svg){#fig-letra width=96%}
+
+Az adatokkal kapcsolatos kérdések három szintre oszthatók ([-@fig-letra]. ábra) [@pearl2018]. Az első szint az **együttjárás**: mit látok? Milyen gyakran jár együtt két dolog? Erre a kérdésre az adatok önmagukban is választ adhatnak, és erre épül a legtöbb előrejelző modell. A második szint a **beavatkozás**: mi történik, ha megteszem? Erre a kérdésre az adatok csak akkor felelnek, ha tudjuk, hogyan keletkeztek. A harmadik szint a **kontrafaktuális** kérdés: mi lett volna, ha másként döntök? Ehhez már a rendszer működésének modellje kell. A vezetői döntések szinte mindig a második és a harmadik szintről szólnak, a rendelkezésre álló adatok viszont többnyire az elsőről.
+
+A szintek összekeverése híres tévedésekhez vezetett. A második világháborúban az amerikai légierő azt vizsgálta, hová érdemes páncélt tenni a bombázókra. A hazatérő gépeken a törzsön és a szárnyakon volt a legtöbb lövésnyom, ezért kézenfekvőnek tűnt ott megerősíteni őket. Abraham Wald, egy Magyarországon, Kolozsváron született matematikus, rámutatott, hogy az adatok csak azokról a gépekről szólnak, amelyek *hazaértek*. Azokat a helyeket kell páncélozni, ahol a hazatérő gépeken *nincs* nyom – például a motorokat –, mert az ott eltalált gépek nem tértek vissza [@mangel1984]. Az adat nem hazudott, csak nem arról szólt, amiről a kérdés.
+
+Egy másik példa az orvostudományból való. Évtizedekig sok megfigyeléses vizsgálat azt mutatta, hogy a változókorban hormonpótlást kapó nőknél ritkább a szívbetegség. Kézenfekvő volt a következtetés, hogy a hormonpótlás véd. Amikor azonban 2002-ben egy nagy, véletlen besorolásos kísérlet eredménye megjelent, kiderült, hogy a kezelés nem csökkentette, hanem növelte a szív- és érrendszeri események kockázatát [@rossouw2002]. A megfigyeléses adatokban a hormonpótlást választó nők eleve egészségesebb életmódot folytattak: a közös ok, nem a kezelés, magyarázta az együttjárást. Ugyanez a csapda minden szervezetben ott van, ahol egy intézkedést azok választanak, akik eleve másként viselkednek.
 
 ## Adatminőség, reprezentativitás és mérési hiba {#sec-adatminoseg}
 
@@ -33,7 +49,7 @@ A [-@sec-ertekelesi-tablazat]. szakaszban a hiányzó adatot külön státuszké
 
 ## Kategóriamodellek, lineáris regresszió és nemlinearitás {#sec-regresszio}
 
-A legegyszerűbb előrejelző modellek **kategóriamodellek**: az adatokat csoportokra osztjuk (például a hét napjai szerint), és minden csoportra a csoport átlagát jósoljuk. Page ezt a „kategóriákkal való gondolkodás” modelljének nevezi: a kategória jó, ha a csoportokon belüli szóródás kicsi a csoportok közöttihez képest [@page2018]. A **lineáris regresszió** a célváltozót (a keresletet) magyarázó változók (a hét napja, a trend) lineáris kombinációjaként írja le, és az együtthatókat a legkisebb négyzetek módszerével becsüli [@hastie2009]. A regresszió a kategóriamodellt is tartalmazza: a hét napjait ún. dummy változókkal építjük be.
+A legegyszerűbb előrejelző modellek **kategóriamodellek**: az adatokat csoportokra osztjuk (például a hét napjai szerint), és minden csoportra a csoport átlagát jósoljuk. A kategória akkor jó, ha a csoportokon belüli szóródás kicsi a csoportok közöttihez képest [@page2018]. A **lineáris regresszió** a célváltozót (a keresletet) magyarázó változók (a hét napja, a trend) lineáris kombinációjaként írja le, és az együtthatókat a legkisebb négyzetek módszerével becsüli [@hastie2009]. A regresszió a kategóriamodellt is tartalmazza: a hét napjait ún. dummy változókkal építjük be.
 
 A valódi összefüggések gyakran nemlineárisak: a várakozási idő a kihasználtság növekedésével egyre meredekebben nő ([-@sec-idobeli-kovetkezmenyek]. fejezet). A nemlinearitást transzformált változókkal vagy rugalmasabb modellekkel lehet kezelni, de minden további rugalmasság a **túlillesztés** veszélyével jár: a modell a tanulóadat zaját is megtanulja, és új adatokon rosszabbul teljesít. Ezért kell a modelleket a tanulóadattól független adatokon ellenőrizni.
 
@@ -50,7 +66,7 @@ Egy előrejelző modell szinte tökéletesen illeszkedik a múltbeli adatokra. A
 Egy előrejelző modell minőségét a korábban nem látott adatokon elért hibája méri. Ehhez az adatokat **tanuló-** és **tesztadatra** bontjuk: a modellt csak a tanulóadaton illesztjük, a tesztadaton csak értékeljük. Idősoroknál a felosztásnak **időrendinek** kell lennie: a tanulóadat a múlt, a tesztadat a jövő. Véletlenszerű felosztásnál a modell a jövőbeli adatokból is tanulna, ami a valóságban nem lehetséges [@hyndman2021].
 
 ::: {.eset eset="4" title="CASE04 – A napi igény előrejelzése"}
-Egy hallgatói szolgáltatási iroda két év napi megkeresési adatát vizsgálja. Az igényben erős heti mintázat van (hétfőn a legtöbb, szombaton kevés, vasárnap zárva), és enyhe, évi mintegy 10%-os növekedés. Az első 18 hónap (469 nyitvatartási nap) a tanulóadat, az utolsó hat hónap (157 nap) a tesztadat ([-@fig-felosztas]. ábra). Az adatok szintetikusak.
+Egy ügyfélszolgálati központ két év napi megkeresési adatát vizsgálja. Az igényben erős heti mintázat van (hétfőn a legtöbb, szombaton kevés, vasárnap zárva), és enyhe, évi mintegy 10%-os növekedés. Az első 18 hónap (469 nyitvatartási nap) a tanulóadat, az utolsó hat hónap (157 nap) a tesztadat ([-@fig-felosztas]. ábra). Az adatok szintetikusak.
 :::
 
 ![A CASE04 napi igényének heti átlaga két évre, az időrendi tanuló–teszt felosztással. A modelleket csak a zöld szakaszon illesztjük, és a türkiz szakaszon értékeljük.](../abrak/gen/f18-felosztas.svg){#fig-felosztas width=100%}
@@ -82,13 +98,13 @@ Előbb tippeld meg, melyik modell lesz a legjobb a teszten. Ezután mozgasd a ta
 
 ## Korreláció, oksági ábra és beavatkozás {#sec-oksag}
 
-A nyitókártya helyzete a CASE04-ben is előfordul. A vezetők a várhatóan forgalmas napokon több ügyintézőt osztanak be. Ha a múltbeli adatokban a létszám és a várakozási idő kapcsolatát nézzük, *pozitív* összefüggést kapunk: a több ügyintéző hosszabb várakozással jár együtt (meredekség $+0{,}22$ perc/fő, korreláció 0,22). Ebből arra lehetne következtetni, hogy a létszám növelése rontja a helyzetet. Ez téves.
+Az ügyfélszolgálati központ új vezetője végignézi a tavalyi adatokat, és meglepődik: a zsúfolt napokon több ügyintéző dolgozott, a várakozás mégis hosszabb volt. Elsőre azt gondolja, hogy a több ember csak útban van egymásnak. Aztán eszébe jut, hogy a beosztást éppen a várható forgalom alapján készítették. A CASE04-ben is ez történik: a vezetők a várhatóan forgalmas napokon több ügyintézőt osztanak be. Ha a múltbeli adatokban a létszám és a várakozási idő kapcsolatát nézzük, *pozitív* összefüggést kapunk: a több ügyintéző hosszabb várakozással jár együtt (meredekség $+0{,}22$ perc/fő, korreláció 0,22). Ebből arra lehetne következtetni, hogy a létszám növelése rontja a helyzetet. Ez téves.
 
 Az **oksági ábra** ([-@fig-oksagi]. ábra) megmutatja, mi történik. A kereslet **közös ok** (*confounder*): növeli a létszámot (a vezető több embert oszt be) és a várakozást is (több ügyfél, hosszabb sor). A létszám valódi hatása a várakozásra *negatív*: minden további ügyintéző azonos kereslet mellett 1,5 perccel csökkenti a várakozást. Ha a keresletet is bevonjuk a regresszióba, a létszám együtthatója $-1{,}43$ lesz, közel a valódi hatáshoz.
 
 ![Oksági ábra a CASE04 létszám–várakozás kapcsolatára. A kereslet közös ok; a nyers együttjárás pozitív, a keresletre kiigazított hatás negatív. Szintetikus adatok.](../abrak/gen/f18-oksagi.svg){#fig-oksagi width=82%}
 
-Judea Pearl oksági keretrendszere megkülönbözteti a **megfigyelést** ($P(Y \mid X = x)$: mit látunk, ha a létszám $x$) és a **beavatkozást** ($P(Y \mid \text{do}(X = x))$: mi történik, ha a létszámot $x$-re *állítjuk*) [@pearl2009]. A kettő csak akkor egyezik, ha nincs közös ok, vagy ha azt figyelembe vesszük. Az oksági ábra eszköz arra, hogy eldöntsük, mely változókat kell kiigazításba bevonni, és melyeket nem [@hernan2020].
+Az oksági modellezés pontosan megkülönbözteti a **megfigyelést** ($P(Y \mid X = x)$: mit látunk, ha a létszám $x$) és a **beavatkozást** ($P(Y \mid \text{do}(X = x))$: mi történik, ha a létszámot $x$-re *állítjuk*) [@pearl2009]. A kettő csak akkor egyezik, ha nincs közös ok, vagy ha azt figyelembe vesszük. Az oksági ábra eszköz arra, hogy eldöntsük, mely változókat kell kiigazításba bevonni, és melyeket nem [@hernan2020].
 
 ::: {.hiba title="A jó előrejelző nem feltétlenül jó beavatkozási modell"}
 Az együttható és a jó tesztpontosság önmagában nem igazolja az oksági értelmezést. Egy modell, amely a létszámból kiválóan előre jelzi a várakozást (mert a létszám a keresletet jelzi), egy beavatkozásnál teljesen tévedhet. Az oksági következtetéshez az oksági szerkezetről kell állítást tenni, és ezt adatokkal, kísérlettel vagy szakértői tudással alátámasztani.
@@ -104,7 +120,7 @@ Két előrejelző modell a múltbeli adatokon ugyanolyan pontos. Az egyik a kere
 **Kérdés:** Milyen kérdést tennél fel egy modell készítőjének, mielőtt egy beavatkozást a jóslataira alapoznál?
 :::
 
-A *The Decision Book* fekete doboz modellje arra figyelmeztet, hogy egy rendszer bemeneteit és kimeneteit ismerhetjük úgy is, hogy a belső működését nem értjük [@krogerus2011]. Az adatvezérelt modelleknél ez a kérdés különösen éles. Leo Breiman a statisztikai modellezés „két kultúrájáról” írt: az egyik a mechanizmus leírására, a másik a pontos előrejelzésre törekszik [@breiman2001]. A fekete doboz modellek (például összetett neurális hálók) gyakran pontosabbak, de nem mondják meg, milyen összefüggésekre épülnek. Cynthia Rudin szerint nagy tétű döntéseknél a fekete doboz magyarázata helyett, ahol lehet, eleve értelmezhető modellt érdemes használni [@rudin2019]. A [-@fig-feketedoboz]. ábra azt mutatja, miért: két modell ugyanolyan pontos a múltbeli adatokon, de egy beavatkozásnál ellentétes következtetést ad.
+Egy rendszer bemeneteit és kimeneteit ismerhetjük úgy is, hogy a belső működését nem értjük. Az adatvezérelt modelleknél ez különösen gyakori. A statisztikai modellezésben régóta két kultúra él egymás mellett: az egyik a mechanizmus leírására, a másik a minél pontosabb előrejelzésre törekszik [@breiman2001]. A fekete doboz modellek (például összetett neurális hálók) gyakran pontosabbak, de nem mondják meg, milyen összefüggésekre épülnek – ahogy a Google influenzamodellje sem mondta meg, hogy részben a telet méri. Nagy tétű döntéseknél ezért, ahol lehet, eleve értelmezhető modellt érdemes használni, nem egy fekete doboz utólagos magyarázatát [@rudin2019]. A [-@fig-feketedoboz]. ábra azt mutatja, miért: két modell ugyanolyan pontos a múltbeli adatokon, de egy beavatkozásnál ellentétes következtetést ad.
 
 ![Két, a múltbeli adatokon azonos pontosságú modell eltérő belső feltevései. Egy beavatkozás után ellentétes előrejelzést adnak.](../abrak/gen/f18-feketedoboz.svg){#fig-feketedoboz width=96%}
 
@@ -120,7 +136,25 @@ Egy előrejelző modell a használatba vétel után is változó környezetben m
 A CASE02 szervezet korábbi járműveinek adataiban a nagyobb futású járművek karbantartási költsége kisebb volt kilométerenként. Ebből arra lehetne következtetni, hogy a több futás csökkenti a fajlagos karbantartási költséget. Az oksági ábra azonban egy közös okra figyelmeztet: a megbízhatóbb járműveket osztották be a hosszú utakra, és ezek eleve kevesebb javítást igényeltek. Egy üzemeltetési beavatkozás (például a futás növelése) hatását a nyers együttjárásból nem lehet megbecsülni.
 :::
 
+## Módszertérkép: melyik kérdéshez melyik eszköz? {#sec-modszerterkep}
+
+Az adatelemzés eszköztára hatalmas, és egy vezetőnek nem kell mindet ismernie. Azt viszont érdemes tudnia, melyik kérdéshez milyen módszert keressen, és mit kérdezzen az elemzőtől. Az alábbi táblázat a leggyakoribb kérdéstípusokat és a hozzájuk tartozó technikák nevét gyűjti össze; a részletes tárgyalás az *Adatbányászat* tankönyvben található [@abonyi2026adat].
+
+| Kérdés | Jellemző módszerek | Amit az elemzőtől kérdezz |
+|:--|:--|:--|
+| Mi várható, ha minden így megy tovább? | alapmodellek (átlag, szezonális naiv), exponenciális simítás, ARIMA, regresszió, döntési fák és fa-együttesek, neurális hálók | Milyen alapmodellt vert meg, és milyen időrendi teszten? |
+| Kik hasonlítanak egymásra? | klaszterezés (k-közép, hierarchikus, fuzzy), dimenziócsökkentés (főkomponens-elemzés) | Milyen távolságmérték és hány csoport, és mitől stabil a csoportosítás? |
+| Mi tér el a szokásostól? | anomáliadetektálás, szabályozási kártyák | Mekkora a téves riasztások aránya? |
+| Mi lesz, ha beavatkozom? | véletlen besorolásos kísérlet, A/B-teszt, oksági ábra és kiigazítás, illesztés (*matching*) | Mi a közös ok, és hogyan zártuk ki? |
+| Mi lett volna, ha nem avatkozunk be? | természetes kísérlet, különbségek különbsége, szakadásos regresszió, instrumentális változó | Mi a kontrollcsoport, és miért hasonlít a kezeltekre? |
+
+: Kérdéstípusok, módszercsaládok és a hozzájuk illő ellenőrző kérdések {#tbl-modszerterkep}
+
+A táblázat harmadik oszlopa a legfontosabb. Egy jó elemzés nemcsak eredményt ad, hanem azt is elmondja, mihez mérte magát, mit zárt ki, és mikor lenne érvénytelen.
+
 ::: {.osszefoglalo}
+- Az adatokkal kapcsolatos kérdések három szintje: együttjárás, beavatkozás és kontrafaktuális kérdés; a vezetői döntések többnyire a második és harmadik szintről szólnak.
+- Wald bombázói és a hormonpótlás története megmutatja, hogy az adat kiválasztása és a közös ok egészen más képet adhat, mint a valódi hatás.
 - Az adatmodell előtt tisztázni kell, mit mér az adat, reprezentatív-e, és mekkora a mérési hiba.
 - Az előrejelzési és az oksági kérdés különböző; egy jó előrejelző nem feltétlenül jó beavatkozási modell.
 - Minden összetettebb modellt alapmodellekhez (átlag, szezonális naiv) kell mérni; a CASE04-ben a regresszió 23,5-ös MAE-vel valamivel jobb a szezonális naiv modell 27,3-ánál.
@@ -147,6 +181,9 @@ A CASE02 szervezet korábbi járműveinek adataiban a nagyobb futású járműve
 :::
 
 ::: {.forras}
+- Lazer, D. és mtsai (2014): The parable of Google Flu – a nagy adat csapdái [@lazer2014].
+- Pearl, J., Mackenzie, D. (2018): *The Book of Why* – az okság létrája [@pearl2018].
+- Abonyi J. (2026): *Adatbányászat – a hatékonyság eszköze* – az adatelemzési módszerek részletes, gyakorlati tárgyalása [@abonyi2026adat].
 - Shmueli, G. (2010): To explain or to predict? – a magyarázó és az előrejelző modellezés különbsége [@shmueli2010].
 - Hyndman, R. J., Athanasopoulos, G. (2021): *Forecasting: Principles and Practice* – alapmodellek, időrendi validálás [@hyndman2021].
 - Pearl, J. (2009): *Causality*; Hernán, M. A., Robins, J. M. (2020): *Causal Inference: What If* [@pearl2009; @hernan2020].

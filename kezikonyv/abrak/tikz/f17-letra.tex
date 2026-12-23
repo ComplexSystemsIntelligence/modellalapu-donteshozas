@@ -1,0 +1,15 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{peabra}
+% Az okság létrája: három kérdéstípus. ~132 mm
+\begin{document}
+\begin{tikzpicture}[x=1mm,y=1mm, nincs elvalasztas,
+  fok/.style={draw=#1, fill=#1!10, rounded corners=3pt, line width=1pt, text width=88mm, align=left, font=\small, minimum height=17mm, anchor=west}]
+  \draw[peSotet, line width=1.6pt] (0,-4) -- (0,62); \draw[peSotet, line width=1.6pt] (12,-4) -- (12,62);
+  \foreach \y in {4,25,46} \draw[peSotet, line width=1.4pt] (0,\y) -- (12,\y);
+  \node[fok=peKek] at (18,4) {\textbf{1. együttjárás – „mit látok?”}\\Milyen gyakran jár együtt a kereslet a várakozással? \textcolor{peSzurke}{Eszközök: leíró statisztika, korreláció, előrejelző modellek.}};
+  \node[fok=peZold] at (18,25) {\textbf{2. beavatkozás – „mi lesz, ha megteszem?”}\\Mi történik a várakozással, ha két új munkatársat veszek fel? \textcolor{peSzurke}{Eszközök: kísérlet, A/B-teszt, oksági ábra, kiigazítás.}};
+  \node[fok=peLila] at (18,46) {\textbf{3. kontrafaktuális – „mi lett volna, ha?”}\\Rövidebb lett volna a sor tegnap, ha nem küldöm haza a kollégát? \textcolor{peSzurke}{Eszközök: oksági modell, a mechanizmus ismerete.}};
+  \node[font=\small\bfseries, text=peSotet, rotate=90] at (-5,29) {egyre többet kell tudni a rendszerről};
+  \draw[nyil, peSotet] (-9,0) -- (-9,58);
+\end{tikzpicture}
+\end{document}
