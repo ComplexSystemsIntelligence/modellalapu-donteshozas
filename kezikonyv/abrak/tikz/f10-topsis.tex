@@ -1,0 +1,18 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{peabra}
+% A TOPSIS gondolata egy ábrán. ~130 mm
+\begin{document}
+\begin{tikzpicture}[x=1mm,y=1mm, nincs elvalasztas]
+  \draw[nyil, peSotet] (0,0) -- (76,0) node[below left, font=\small, text=peSzoveg] {1. kritérium (jobbra jobb)};
+  \draw[nyil, peSotet] (0,0) -- (0,62) node[above right, font=\small, text=peSzoveg] {2. kritérium (felfelé jobb)};
+  \node[star, star points=5, fill=peZold, minimum size=5mm, inner sep=0pt] (p) at (70,55) {};
+  \node[font=\small, text=peZold, anchor=south east, align=right] at (67,56) {\textbf{pozitív ideál}\\mindenben a legjobb};
+  \node[star, star points=5, fill=pePiros, minimum size=5mm, inner sep=0pt] (n) at (8,8) {};
+  \node[font=\small\bfseries, text=pePiros, anchor=north west] at (10,6) {negatív ideál};
+  \foreach \x/\y/\nn in {20/32/X,30/48/Y,60/22/Z} \fill[peSzurke] (\x,\y) circle (1.6mm) node[font=\small\bfseries, text=peSzoveg, above left=1pt] {\nn};
+  \fill[peKek] (42,30) circle (2mm); \node[font=\small\bfseries, text=peKek, below right] at (43,29) {jelölt};
+  \draw[peZold, line width=1.4pt] (42,30) -- node[above left, font=\small, text=peZold] {$d^{+}$} (p);
+  \draw[pePiros, line width=1.4pt, dash pattern=on 4pt off 2pt] (42,30) -- node[below right, font=\small, text=pePiros] {$d^{-}$} (n);
+  \node[draw=peKek, fill=peHalvany, rounded corners=3pt, line width=0.9pt, text width=42mm, align=left, font=\small, anchor=west] at (82,32) {\textbf{relatív közelség}\\[3pt]$\displaystyle C = \frac{d^{-}}{d^{+} + d^{-}}$\\[4pt]$C = 1$: egybeesik a legjobbal\\$C = 0$: egybeesik a legrosszabbal\\[3pt]a rangsor a $C$ szerint csökkenő};
+\end{tikzpicture}
+\end{document}

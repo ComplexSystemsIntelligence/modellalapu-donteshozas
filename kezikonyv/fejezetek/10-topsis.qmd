@@ -2,15 +2,21 @@
 
 ![](../abrak/gen/terkep-10.svg){width=100%}
 
-::: {.kartya kartya="F10" title="Milyen messze van az ideális?" demo="h10-topsis#K06"}
-Emese csapata új szolgálati autót keres, és az ötletbörzén mindenki ugyanazt kívánja: legyen a legolcsóbb, a legtisztább és a legnagyobb hatótávú. Emese felrajzolja a táblára ezt az álomautót, mellé pedig a valódi jelölteket. Egyik sem ilyen, ezért az a kérdés, mit jelent közel lenni hozzá.
+::: {.kartya kartya="F10" title="Mennyire vagyunk messze a legjobbtól?" demo="h10-topsis#K06" statusz="valós"}
+Az 1970-es évek végén egy vasárnap reggel a Xerox gyártási alelnöke azt olvasta az újságban, hogy egy versenytárs a Xerox egyik gépével egyenértékű fénymásolót kínál – pontosan annyiért, amennyibe a Xerox-nak a gép *előállítása* került. A cég, amely egy évtizeddel korábban szinte egyeduralkodó volt a piacon, ekkor már gyorsan veszítette el a vevőit a japán gyártókkal szemben [@camp1989].
 
-**A lényeg:** Az ideálhoz való közelség a választott skáláktól, a súlyoktól és a távolság fogalmától is függ.
+A Xerox szétszedte a versenytársak gépeit, és megnézte japán leányvállalatának gyártását. Kiderült, hogy a különbség nem az olcsó munkaerőben, hanem a gyártás és a tervezés részleteiben rejlik. Ebből született az, amit később **benchmarkingnak** neveztek: annak rendszeres mérése, *milyen messze vagyunk a legjobbtól*. A cég nem állt meg a versenytársaknál. A raktári árukiszedést egy csomagküldő ruházati cégtől, az L.L. Beantől tanulta, mert abban az ő folyamatuk volt a legjobb, függetlenül attól, mit árultak [@camp1989].
 
-**Kérdés:** Melyik tulajdonságban fogadnál el nagyobb eltérést az ideálistól a saját helyzetedben?
+A benchmarking mögött egyszerű geometria áll. Minden szempontban megkeressük a legjobb ismert teljesítményt, ezekből összeáll egy elképzelt „legjobb” – és megmérjük, milyen messze vagyunk tőle, és milyen messze a legrosszabbtól.
+
+**A lényeg:** Egy jelölt értékelhető aszerint is, milyen közel van egy elképzelt ideálhoz, és milyen messze a legrosszabbtól. Az eredmény azonban attól függ, hogyan mérjük a távolságot, és kikhez hasonlítunk.
+
+**Kérdés:** Melyik szempontban vagy a legmesszebb a legjobbtól, és ki a legjobb benne – akár egy egészen más iparágban?
 :::
 
-Az additív értékmodell azt kérdezi, *mennyi értéket* gyűjt össze egy jelölt a kritériumokon. Egy másik, szemléletes kérdés is feltehető: *milyen közel* van egy jelölt egy elképzelt ideális megoldáshoz, és milyen messze a legrosszabbtól? Erre épül a **TOPSIS** (*Technique for Order of Preference by Similarity to Ideal Solution*), amelyet Hwang és Yoon 1981-ben mutatott be [@hwang1981]. A módszer egyszerű, geometriailag jól elképzelhető, ezért széles körben használják [@behzadian2012]. Ugyanakkor a CASE02-n más rangsort ad, mint az additív modell, és ez a fejezet egyik fő tanulsága: a két eredmény eltérése nem hiba, hanem a módszerek eltérő feltevéseinek következménye.
+Az additív értékmodell azt kérdezi, *mennyi értéket* gyűjt össze egy jelölt a kritériumokon. Egy másik, szemléletes kérdés is feltehető: *milyen közel* van egy jelölt egy elképzelt ideális megoldáshoz, és milyen messze a legrosszabbtól? Erre épül a **TOPSIS** (*Technique for Order of Preference by Similarity to Ideal Solution*), amelyet 1981-ben dolgoztak ki [@hwang1981] ([-@fig-topsis]. ábra).
+
+![A TOPSIS gondolata egy ábrán. Minden szempont legjobb értékéből egy pozitív, a legrosszabbakból egy negatív ideál áll össze. A jelölt helyét a két ideáltól mért távolságának aránya adja.](../abrak/gen/f10-topsis.svg){#fig-topsis width=100%} A módszer egyszerű, geometriailag jól elképzelhető, ezért széles körben használják [@behzadian2012]. Ugyanakkor a CASE02-n más rangsort ad, mint az additív modell, és ez a fejezet egyik fő tanulsága: a két eredmény eltérése nem hiba, hanem a módszerek eltérő feltevéseinek következménye.
 
 ::: {.cel}
 A fejezet végére képes leszel
@@ -52,13 +58,18 @@ $$ {#eq-topsis-norm}
 
 **3. Ideálok.** A pozitív ideál haszonkritériumnál az oszlop maximuma, költségkritériumnál a minimuma; a negatív ideál fordítva:
 $$
-z_j^{+} = \begin{cases}\max_i z_{ij} & \text{haszonkritérium} \\ \min_i z_{ij} & \text{költségkritérium}\end{cases},\qquad
-z_j^{-} = \begin{cases}\min_i z_{ij} & \text{haszonkritérium} \\ \max_i z_{ij} & \text{költségkritérium}\end{cases}.
+z_j^{+} = \begin{cases}\max_i z_{ij} & \text{haszonkritérium}, \\ \min_i z_{ij} & \text{költségkritérium},\end{cases}
+$$
+$$
+z_j^{-} = \begin{cases}\min_i z_{ij} & \text{haszonkritérium}, \\ \max_i z_{ij} & \text{költségkritérium}.\end{cases}
 $$
 
 **4. Távolságok és relatív közelség.** Euklideszi távolság mindkét ideáltól, majd ezek aránya:
 $$
-d_i^{+} = \sqrt{\sum_j (z_{ij} - z_j^{+})^2}, \qquad d_i^{-} = \sqrt{\sum_j (z_{ij} - z_j^{-})^2}, \qquad C_i = \frac{d_i^{-}}{d_i^{+} + d_i^{-}} .
+d_i^{+} = \sqrt{\sum_j (z_{ij} - z_j^{+})^2}, \qquad d_i^{-} = \sqrt{\sum_j (z_{ij} - z_j^{-})^2},
+$$
+$$
+C_i = \frac{d_i^{-}}{d_i^{+} + d_i^{-}} .
 $$ {#eq-topsis-c}
 
 A $C_i$ 0 és 1 közé esik: 1, ha a jelölt egybeesik a pozitív ideállal, 0, ha a negatívval. A rangsor $C_i$ csökkenő sorrendje.
@@ -119,10 +130,11 @@ A különbség három forrásból ered. Az első a **geometria**: az additív mo
 Melyik eredmény a „helyes”? Egyik sem modellfüggetlen igazság. Ha a döntéshozó elfogadja, hogy a hátrányok kompenzálhatók, és a horgonyokhoz kötött átváltásokat tudatosan rögzítette, az additív modell a következetesebb. Ha fontos neki, hogy egyetlen kritériumban se legyen nagyon messze a legjobbtól, a TOPSIS geometriája jobban kifejezheti a preferenciáit. A választást a döntéshozóval együtt, a feltevések megbeszélése után kell meghozni, és a döntési feljegyzésben indokolni.
 
 ::: {.kitekintes title="Átviteli példa: egy dominált alternatíva hatása (CASE01)"}
-A laptopválasztásban a hallgató egy hatodik, minden szempontból rosszabb gépet is felvesz a listára, mert egy ismerőse ajánlotta. A TOPSIS-pontszámok mind megváltoznak, bár a sorrend most nem. Ha a hallgató az eredményt két hét múlva újraszámolja egy bővebb listával, nem kell meglepődnie, hogy a számok mások lettek. Ezért a TOPSIS-eredmény mellé mindig oda kell írni, milyen jelöltkészleten számolták. Ha az összehasonlításnak a jelöltkészlettől függetlennek kell lennie, rögzített horgonyú értékfüggvényekre van szükség.
+A laptopválasztásban az irodavezető egy hatodik, minden szempontból rosszabb gépet is felvesz a listára, mert egy kolléga ajánlotta. A TOPSIS-pontszámok mind megváltoznak, bár a sorrend most nem. Ha az irodavezető az eredményt két hét múlva újraszámolja egy bővebb listával, nem kell meglepődnie, hogy a számok mások lettek. Ezért a TOPSIS-eredmény mellé mindig oda kell írni, milyen jelöltkészleten számolták. Ha az összehasonlításnak a jelöltkészlettől függetlennek kell lennie, rögzített horgonyú értékfüggvényekre van szükség.
 :::
 
 ::: {.osszefoglalo}
+- A benchmarking és a TOPSIS ugyanazt kérdezi: milyen messze vagyunk a legjobbtól és a legrosszabbtól; a válasz a távolság fogalmától és az összehasonlítási körtől függ.
 - A TOPSIS a jelölteket a pozitív ideáltól és a negatív ideáltól mért távolságuk aránya, a relatív közelség szerint rangsorolja.
 - A számítás négy lépése: vektornormalizálás, egyszeri súlyozás, az ideálok meghatározása az irány szerint, a távolságok és a relatív közelség kiszámítása.
 - Az euklideszi távolság a nagy egyedi eltéréseket négyzetesen bünteti; ez a TOPSIS fő geometriai különbsége az additív modelltől.
@@ -148,11 +160,12 @@ A laptopválasztásban a hallgató egy hatodik, minden szempontból rosszabb gé
 :::
 
 ::: {.forras}
+- Camp, R. C. (1989): *Benchmarking* – a Xerox benchmarkingtörténete [@camp1989].
 - Hwang, C.-L., Yoon, K. (1981): *Multiple Attribute Decision Making: Methods and Applications.* Springer – a TOPSIS eredeti leírása [@hwang1981].
 - Behzadian, M. és mtsai (2012): A state-of-the-art survey of TOPSIS applications [@behzadian2012].
 - Greco, S., Ehrgott, M., Figueira, J. R. (szerk., 2016): *Multiple Criteria Decision Analysis: State of the Art Surveys* – a módszercsaládok összehasonlítása [@greco2016].
 :::
 
 ::: {.labor}
-A Döntési műhely 10. műhelyében a TOPSIS-alkalmazással (H10) követheted a számítás minden lépését, és egy dominált jelölt felvételével kipróbálhatod a normalizálás hatását. Az E10 munkafüzet és az N10 notebook a CASE02 referenciaértékeit állítja elő, és kezeli a nulla normájú oszlop és az azonos jelöltek speciális esetét.
+A *Döntés közben* kötet 10. gyakorlatában a TOPSIS-alkalmazással (H10) követheted a számítás minden lépését, és egy dominált jelölt felvételével kipróbálhatod a normalizálás hatását. Az E10 munkafüzet és az N10 notebook a CASE02 referenciaértékeit állítja elő, és kezeli a nulla normájú oszlop és az azonos jelöltek speciális esetét.
 :::
