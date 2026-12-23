@@ -1,15 +1,15 @@
 \documentclass[tikz,border=6pt]{standalone}
 \usepackage{peabra}
 \begin{document}
-\begin{tikzpicture}[every node/.append style={font=\small}, node distance=6mm]
-  \node[doboz=34mm, minimum height=15mm] (a) {1. független egyéni\\értékelés (súlyok\\és becslések külön)};
-  \node[doboz=34mm, minimum height=15mm, right=9mm of a] (b) {2. az eltérések\\feltérképezése};
-  \node[kiemeltdoboz=36mm, minimum height=13mm, above right=2mm and 9mm of b] (c) {3a. információs eltérés:\\adat, ellenőrzés,\\közös becslés};
-  \node[liladoboz=36mm, minimum height=13mm, below right=2mm and 9mm of b] (d) {3b. érdek- és értékeltérés:\\súlyok, tárgyalás,\\robusztusság};
-  \node[zolddoboz=36mm, minimum height=15mm, right=58mm of b] (e) {4. megállapodáslap:\\feladat – felelős –\\határidő – visszajelzés};
-  \node[szurkedoboz=36mm, minimum height=10mm, below=14mm of e] (f) {5. fennmaradó\\nézeteltérések listája};
-  \draw[nyil] (a) -- (b); \draw[nyil] (b) |- (c); \draw[nyil] (b) |- (d);
-  \draw[nyil] (c) -| (e); \draw[nyil] (d) -| (e); \draw[nyil] (e) -- (f);
-  \draw[nyil, szaggatott] (f.west) -| node[pos=0.25, below, font=\scriptsize, text=peSzurke] {következő megbeszélés} (a.south);
+\begin{tikzpicture}[nincs elvalasztas, every node/.append style={font=\small}]
+  \node[doboz=32mm, minimum height=15mm] (a) at (0,0) {1. független egyéni\\értékelés (súlyok\\és becslések külön)};
+  \node[doboz=28mm, minimum height=15mm] (b) at (4.1,0) {2. az eltérések\\feltérképezése};
+  \node[kiemeltdoboz=38mm, minimum height=13mm] (c) at (8.9,1.05) {3a. információs eltérés:\\adat, ellenőrzés,\\közös becslés};
+  \node[liladoboz=38mm, minimum height=13mm] (d) at (8.9,-1.05) {3b. érdek- és értékeltérés:\\súlyok, tárgyalás,\\robusztusság};
+  \node[zolddoboz=38mm, minimum height=15mm] (e) at (8.9,-3.5) {4. megállapodáslap:\\feladat – felelős –\\határidő – visszajelzés};
+  \node[szurkedoboz=36mm, minimum height=12mm] (f) at (2.4,-3.5) {5. fennmaradó\\nézeteltérések listája};
+  \draw[nyil] (a) -- (b); \draw[nyil] (b.east) -- ++(3mm,0) |- (c.west); \draw[nyil] (b.east) -- ++(3mm,0) |- (d.west);
+  \draw[nyil] (c.east) -- ++(4mm,0) |- (e.east); \draw[nyil] (d) -- (e); \draw[nyil] (e) -- (f);
+  \draw[nyil, szaggatott] (f.west) -| node[pos=0.75, left, font=\small, text=peSzurke, align=right] {következő\\megbeszélés} (a.south);
 \end{tikzpicture}
 \end{document}
