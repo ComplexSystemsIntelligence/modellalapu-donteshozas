@@ -21,7 +21,7 @@ MUHELYEK = [
  (18, "18-idobeli-kovetkezmenyek", "h18-keszlet", True, True, "Készletek, stabilitás és káosz"),
  (19, "19-allapotvaltasok", "h19-markov", True, True, "Markov-állapotok és sorok"),
  (20, "20-diffuzio", "h20-terjedes", False, True, "Terjedés és megerősítés"),
- (21, "21-halozatok", "h21-halozat", False, True, "Hálózati és ágensműhely"),
+ (21, "21-halozatok", "h21-halozat", False, True, "Hálózatok és ágensek"),
  (22, "22-strategiai-kolcsonhatas", "h22-strategia", True, True, "Stratégiai reakció"),
  (23, "23-egyuttmukodes", "h23-kozos-eroforras", True, True, "Közös erőforrás és ösztönző"),
  (24, "24-tanulas", "h24-tanulas", True, True, "Közös előrejelzés és tanulás"),

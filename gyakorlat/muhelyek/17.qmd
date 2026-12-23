@@ -1,14 +1,18 @@
 # Előrejelzés-ellenőrző {#sec-muhely-17}
 
+::: {.helyzet title="Döntés közben: A modell, amely túl jól ismeri a múltat"}
+Az ügyfélszolgálati központ vezetője létszámtervet készít a következő negyedévre. Három előrejelző modell közül kell választania, és az egyik elemző büszkén mutatja, hogy az ő modellje szinte hibátlanul illeszkedik az adatokra. Ebben a gyakorlatban időrendi tanuló–teszt felosztással értékeled a modelleket, felismered az adatszivárgást, és megkülönbözteted az előrejelzést az oksági kérdéstől: mi történik, ha beavatkozunk?
+:::
+
 ::: {.cel}
-A műhely végére képes leszel
+A gyakorlat végére képes leszel
 
 - időrendi tanuló–teszt felosztással modelleket értékelni;
 - hibamértékeket (MAE, RMSE) értelmezni és az adatszivárgást felismerni;
 - az előrejelzés és az oksági hatás kérdését megkülönböztetni.
 :::
 
-**Háttér:** [17. fejezet – Adatok, előrejelzés, okság és modellvalidálás](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/kezikonyv/fejezetek/17-adatok-oksag.html). A műhely a fejezet kártyáihoz tartozó interaktív nézeteket, a notebookot és a feladatokat fogja össze.
+**Háttér:** [17. fejezet – Adatok, előrejelzés, okság és modellvalidálás](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/kezikonyv/fejezetek/17-adatok-oksag.html). A gyakorlatok a fejezet módszereit új helyzetekben próbálják ki; a fejezet szövegét nem ismétlik.
 
 ## Az alkalmazás {.unnumbered}
 
@@ -20,26 +24,70 @@ A műhely végére képes leszel
 
 [Az alkalmazás megnyitása külön lapon](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h17-elorejelzes.html). A nézetek közvetlenül is elérhetők:
 
+::: {.content-visible when-format="html"}
+```{=html}
+<ul class="nezetsor"><li><a href="../alkalmazasok/h17-elorejelzes.html#K15" target="_blank"><b>K15</b>Tanuló–teszt felosztás</a></li><li><a href="../alkalmazasok/h17-elorejelzes.html#D41" target="_blank"><b>D41</b>Két fekete doboz</a></li></ul>
+```
+:::
+
+::: {.content-hidden when-format="html"}
 - [K15 – Tanuló–teszt felosztás](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h17-elorejelzes.html#K15)
 - [D41 – Két fekete doboz](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h17-elorejelzes.html#D41)
+:::
 
 Minden nézet ugyanazt az ívet követi: előbb rögzíted a tippedet, aztán kísérletezel, végül egy mondatban leírod, melyik feltevésen múlik a következtetés. A bevitt adatok csak a saját böngésződben maradnak.
 
-## Feladatok {.unnumbered}
+## Gyakorlatok {.unnumbered}
 
-1. Tippeld meg a legjobb modellt, majd ellenőrizd a **K15** nézetben (regresszió, MAE 23,5).
-2. Kapcsold be a szivárgásos illesztést: mennyivel tűnik jobbnak a modell, és miért félrevezető ez?
-3. Mozgasd a tanuló–teszt határt: mennyire stabil a modellek sorrendje?
-4. A **D41** nézetben fedd fel a két modell feltevéseit, és alkalmazd a beavatkozást. Melyik modellre építenél létszámdöntést?
-5. Az **N17** notebookban ellenőrizd, hogy a tesztadat nem vesz részt az illesztésben.
+Minden gyakorlat egy döntési helyzettel indul. Előbb oldd meg a feladatot, és csak utána nyisd le az eredmény értelmezését.
+
+::: {.eset eset="5" title="1. gyakorlat – Melyik modell jósol a legjobban?"}
+**A helyzet.** A központ napi hívásszámára három modell készült: az átlagmodell, a szezonális naiv modell (a múlt heti azonos nap) és egy regresszió a hét napjával és trenddel.
+
+**A feladat.** Tippeld meg, melyik modell lesz a legjobb a teszten (átlagos abszolút hiba), majd ellenőrizd a **K15** nézetben. Mozgasd a tanuló–teszt határt: mennyire stabil a sorrend?
+
+::: {.ertelmezes}
+A regresszió a legjobb (MAE 23,5), a szezonális naiv 27,3, az átlagmodell 124,0. A szezonális naiv modell egyszerűsége ellenére közel van a regresszióhoz: a heti minta adja a magyarázat nagy részét. Ha a sorrend a határ mozgatásakor sem változik, a választás stabil; ha változik, a kis különbség nem elég ok a bonyolultabb modellre.
+:::
+:::
+
+::: {.eset eset="3" title="2. gyakorlat – A hamisan jó modell"}
+**A helyzet.** Az elemző a regressziót a teljes adatsoron illesztette, a tesztidőszakot is beleértve, és így 22,0-s hibát mutat.
+
+**A feladat.** A **K15** nézetben kapcsold be a szivárgásos illesztést: mennyivel tűnik jobbnak a modell, és miért félrevezető ez?
+
+::: {.ertelmezes}
+A szivárgásos illesztés 22,0-t mutatna a valódi 23,5 helyett. A különbség kicsi, de elvi: a modell olyan adatot látott, amelyet a valódi előrejelzéskor nem fog. Idősornál ezért a felosztás csak időrendi lehet; a véletlen felosztás jövőbeli információt visz a tanulóadatba. Egy túl szép teszteredmény láttán mindig az első kérdés: látta-e a modell a tesztadatot?
+:::
+:::
+
+::: {.eset eset="4" title="3. gyakorlat – Két fekete doboz, egy létszámdöntés"}
+**A helyzet.** Két külső szolgáltató ad előrejelzést. Múltbeli hibájuk azonos, de a vezető azt szeretné tudni, mi történik a várakozási idővel, ha két új munkatársat vesz fel.
+
+**A feladat.** A **D41** nézetben fedd fel a két modell feltevéseit, és alkalmazd a beavatkozást. Melyik modellre építenél létszámdöntést?
+
+::: {.ertelmezes}
+Az egyik modell együttjárást tanult meg: ahol több a munkatárs, ott hosszabb a várakozás, mert a nagy keresletű napokra több embert osztottak be. A másik a keresletre kiigazított oksági hatást tanulta meg: több munkatárs rövidebb várakozást jelent. Beavatkozáskor csak az oksági összefüggés marad érvényben, ezért a létszámdöntést a második modellre kell építeni. A jó előrejelzés még nem válasz a „mi lesz, ha…” kérdésre.
+:::
+:::
+
+::: {.eset eset="6" title="4. gyakorlat – Biztosan nem látta a tesztadatot?"}
+**A helyzet.** A belső ellenőr a notebook kódjában szeretné látni, hogy a tesztadat semmilyen formában nem vesz részt az illesztésben.
+
+**A feladat.** Az **N17** notebookban ellenőrizd, hogy a tesztadat nem vesz részt az illesztésben, és keress olyan lépést (például normalizálást), amelyen keresztül mégis bekerülhetne.
+
+::: {.ertelmezes}
+A szivárgás gyakran nem az illesztésnél, hanem az előkészítésnél történik: ha az átlagot vagy a szórást a teljes adatsoron számolod, a teszt információja átszivárog. A notebook ezért minden előkészítő lépést csak a tanulóadaton számol. Ha egy modell teszthibája a valóságban rosszabb lesz, mint a jelentésben, a hiba szinte mindig egy ilyen lépésben van.
+:::
+:::
 
 ## Munkafüzet és notebook {.unnumbered}
 
-- **N17.ipynb** – [megnyitás Google Colabban](https://colab.research.google.com/github/ComplexSystemsIntelligence/modellalapu-donteshozas/blob/main/gyakorlat/notebookok/N17.ipynb). A notebook a kézikönyv számait reprodukálja és ellenőrzi; a végén a fejezet Python-demói következnek, változtatás nélkül.
+- **N17.ipynb** (Előrejelzés-ellenőrző) – [megnyitás Google Colabban](https://colab.research.google.com/github/ComplexSystemsIntelligence/modellalapu-donteshozas/blob/main/gyakorlat/notebookok/N17.ipynb). A notebook a tankönyv számait reprodukálja és ellenőrzi; a végén a fejezet Python-demói következnek.
 
 ## Mintapromptok {.unnumbered}
 
-A mintapromptok általános nyelvi modellekkel használhatók. A válasz számait mindig vesd össze az alkalmazás, a munkafüzet vagy a notebook eredményével, és a ténybeli állításokat kösd forráshoz (lásd a kézikönyv 26. fejezetét).
+A mintapromptok általános nyelvi modellekkel használhatók. A válasz számait mindig vesd össze az alkalmazás, a munkafüzet vagy a notebook eredményével, és a ténybeli állításokat kösd forráshoz (lásd a tankönyv 26. fejezetét).
 
 ::: {.prompt title="1. mintaprompt"}
 Egy idősoros előrejelzés értékelését terveztük [leírás]. Ellenőrizd, van-e adatszivárgás (jövőbeli információ a tanulóadatban, a tesztadaton végzett illesztés vagy paraméterválasztás), és javasolj helyes időrendi felosztást.

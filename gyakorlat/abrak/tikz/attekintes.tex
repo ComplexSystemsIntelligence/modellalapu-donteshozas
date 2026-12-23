@@ -1,16 +1,18 @@
 \documentclass[tikz,border=6pt]{standalone}
 \usepackage{peabra}
 \begin{document}
-\begin{tikzpicture}[every node/.append style={font=\small}, node distance=7mm]
-  \node[kiemeltdoboz=30mm, minimum height=14mm] (k) {107 nyitókártya\\(F, D, K)};
-  \node[doboz=30mm, minimum height=14mm, right=10mm of k] (n) {83 interaktív\\nézet};
-  \node[sotetdoboz=30mm, minimum height=14mm, right=10mm of n] (a) {28 alkalmazás\\(fejezetenként egy)};
-  \node[zolddoboz=30mm, minimum height=12mm, above right=2mm and 12mm of a] (e) {21 Excel-\\munkafüzet};
-  \node[zolddoboz=30mm, minimum height=12mm, below right=2mm and 12mm of a] (c) {20 Colab-\\notebook};
-  \node[doboz=34mm, minimum height=14mm, right=48mm of a] (p) {28. műhely:\\saját döntési projekt};
-  \draw[nyil] (k) -- node[above, font=\scriptsize] {kísérlet} (n); \draw[nyil] (n) -- (a);
-  \draw[nyil] (a) |- (e); \draw[nyil] (a) |- (c); \draw[nyil] (e) -| (p); \draw[nyil] (c) -| (p);
-  \node[szurkedoboz=58mm, below=16mm of n] (r) {közös referenciaértékek: \texttt{\_shared/esetek} szkriptjei};
-  \draw[nyil, szaggatott] (r) -| (a); \draw[nyil, szaggatott] (r.east) -| (c.south);
+\begin{tikzpicture}[every node/.append style={font=\small, nincs elvalasztas}]
+  \node[kiemeltdoboz=28mm, minimum height=14mm] (k) at (0,0) {122 nyitókártya\\a tankönyvben};
+  \node[doboz=28mm, minimum height=14mm] (n) at (36mm,0) {102 interaktív\\nézet};
+  \node[sotetdoboz=28mm, minimum height=14mm] (a) at (72mm,0) {28 böngészős\\alkalmazás};
+  \node[liladoboz=28mm, minimum height=14mm] (g) at (36mm,-26mm) {141 gyakorlat\\döntési helyzettel};
+  \node[zolddoboz=28mm, minimum height=12mm] (e) at (72mm,-20mm) {21 Excel-\\munkafüzet};
+  \node[zolddoboz=28mm, minimum height=12mm] (c) at (72mm,-36mm) {21 Colab-\\notebook};
+  \node[pirosdoboz=28mm, minimum height=14mm] (p) at (108mm,-13mm) {27. gyakorlat:\\saját döntési\\projekt};
+  \draw[nyil] (k) -- (n); \draw[nyil] (n) -- (a);
+  \draw[nyil] (n) -- (g); \draw[nyil] (g) -- (e.west); \draw[nyil] (g) -- (c.west);
+  \draw[nyil] (a.east) -| (p.north); \draw[nyil] (e.east) -- (p); \draw[nyil] (c.east) -- (p);
+  \node[szurkedoboz=60mm, minimum height=9mm] (r) at (36mm,-50mm) {közös referenciaértékek:\\\texttt{\_shared/esetek}};
+  \draw[nyil, szaggatott] (r.east) -| ([xshift=-8mm]c.south);
 \end{tikzpicture}
 \end{document}

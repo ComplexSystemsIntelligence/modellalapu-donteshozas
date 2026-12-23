@@ -41,10 +41,11 @@ local alapcim = {
   baleset = "Esettanulmány egy balesetből",
   eszkoz = "Eszközök a témához",
   pydemo = "Python-demó",
+  helyzet = "Döntés közben",
 }
 
 local sorrend = { "cel", "fogalom", "eset", "pelda", "kitekintes", "hiba", "onell",
-  "projekt", "prompt", "osszefoglalo", "forras", "labor", "baleset", "eszkoz", "pydemo" }
+  "projekt", "prompt", "osszefoglalo", "forras", "labor", "baleset", "eszkoz", "pydemo", "helyzet" }
 
 -- a könyvenkénti beállítások (_quarto.yml): pe-gyakorlat-web, pe-demo-relativ
 local GYWEB = "https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/"
@@ -64,27 +65,33 @@ end
 local function is_latex() return quarto.doc.is_format("latex") end
 local function is_html() return quarto.doc.is_format("html") end
 
-local function megoldas(el)
+local function megoldas(el, cimke, kornyezet, osztaly)
+  cimke = cimke or "Megoldás"
+  kornyezet = kornyezet or "pemegoldas"
+  osztaly = osztaly or "megoldas"
   if is_latex() then
-    local b = { pandoc.RawBlock("latex", "\\begin{pemegoldas}") }
+    local b = { pandoc.RawBlock("latex", "\\begin{" .. kornyezet .. "}") }
     for _, x in ipairs(el.content) do table.insert(b, x) end
-    table.insert(b, pandoc.RawBlock("latex", "\\end{pemegoldas}"))
+    table.insert(b, pandoc.RawBlock("latex", "\\end{" .. kornyezet .. "}"))
     return b
   elseif is_html() then
-    local b = { pandoc.RawBlock("html", '<details class="megoldas"><summary>Megoldás</summary>') }
+    local b = { pandoc.RawBlock("html", '<details class="' .. osztaly .. '"><summary>' .. cimke .. '</summary>') }
     for _, x in ipairs(el.content) do table.insert(b, x) end
     table.insert(b, pandoc.RawBlock("html", "</details>"))
     return b
   else
-    local b = { pandoc.Para({ pandoc.Strong({ pandoc.Str("Megoldás") }) }) }
+    local b = { pandoc.Para({ pandoc.Strong({ pandoc.Str(cimke) }) }) }
     for _, x in ipairs(el.content) do table.insert(b, x) end
-    return { pandoc.Div(b, pandoc.Attr("", { "megoldas" })) }
+    return { pandoc.Div(b, pandoc.Attr("", { osztaly })) }
   end
 end
 
 local function belso(el)
   return pandoc.walk_block(el, { Div = function(d)
     if d.classes:includes("megoldas") then return megoldas(d) end
+    if d.classes:includes("ertelmezes") then
+      return megoldas(d, "Az eredmény értelmezése", "peertelmezes", "megoldas ertelmezes")
+    end
   end })
 end
 
@@ -156,6 +163,9 @@ function Div(el)
   if el.classes:includes("demo") then return demo(el) end
   if el.classes:includes("megoldas") then
     return megoldas(el)
+  end
+  if el.classes:includes("ertelmezes") then
+    return megoldas(el, "Az eredmény értelmezése", "peertelmezes", "megoldas ertelmezes")
   end
   for _, tipus in ipairs(sorrend) do
     if el.classes:includes(tipus) then

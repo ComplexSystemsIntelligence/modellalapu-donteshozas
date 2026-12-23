@@ -1,14 +1,18 @@
 # Súlyozott értékelő {#sec-muhely-08}
 
+::: {.helyzet title="Döntés közben: Mennyit ér 50 km-rel több hatótáv?"}
+A beszerzési bizottság négy jelöltet hagyott versenyben. Az egyik tag szerint a költség „a legfontosabb”, a másik szerint a hatótáv, a harmadik szerint mindkettő. Senki sem mondja meg, mennyivel fontosabb. Ebben a gyakorlatban értékfüggvényt veszel fel horgonyokkal, swing-kérdésekkel súlyokat határozol meg, és megkeresed azokat a küszöböket, amelyeknél a győztes megváltozik.
+:::
+
 ::: {.cel}
-A műhely végére képes leszel
+A gyakorlat végére képes leszel
 
 - lineáris és nemlineáris értékfüggvényt horgonyok és felezési pont alapján felírni;
 - swing-súlyozással súlyokat meghatározni;
 - a súlyozott összeg érzékenységét és küszöbeit vizsgálni.
 :::
 
-**Háttér:** [8. fejezet – Értékfüggvények, súlyok és additív értékelés](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/kezikonyv/fejezetek/08-ertekfuggvenyek.html). A műhely a fejezet kártyáihoz tartozó interaktív nézeteket, a munkafüzetet, a notebookot és a feladatokat fogja össze.
+**Háttér:** [8. fejezet – Értékfüggvények, súlyok és additív értékelés](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/kezikonyv/fejezetek/08-ertekfuggvenyek.html). A gyakorlatok a fejezet módszereit új helyzetekben próbálják ki; a fejezet szövegét nem ismétlik.
 
 ## Az alkalmazás {.unnumbered}
 
@@ -20,27 +24,81 @@ A műhely végére képes leszel
 
 [Az alkalmazás megnyitása külön lapon](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h08-ertekelo.html). A nézetek közvetlenül is elérhetők:
 
+::: {.content-visible when-format="html"}
+```{=html}
+<ul class="nezetsor"><li><a href="../alkalmazasok/h08-ertekelo.html#K03" target="_blank"><b>K03</b>Értékfüggvény és horgonyok</a></li><li><a href="../alkalmazasok/h08-ertekelo.html#K04" target="_blank"><b>K04</b>Súlyozott összeg és küszöbök</a></li></ul>
+```
+:::
+
+::: {.content-hidden when-format="html"}
 - [K03 – Értékfüggvény és horgonyok](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h08-ertekelo.html#K03)
 - [K04 – Súlyozott összeg és küszöbök](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h08-ertekelo.html#K04)
+:::
 
 Minden nézet ugyanazt az ívet követi: előbb rögzíted a tippedet, aztán kísérletezel, végül egy mondatban leírod, melyik feltevésen múlik a következtetés. A bevitt adatok csak a saját böngésződben maradnak.
 
-## Feladatok {.unnumbered}
+## Gyakorlatok {.unnumbered}
 
-1. Tippeld meg a 450 km-es hatótáv lineáris értékét, majd ellenőrizd a **K03** nézetben. Mozgasd a felezési pontot: melyik jelölt pontszáma változik a legtöbbet?
-2. A swing-blokkban add meg a saját swing-pontjaidat. Mennyire térnek el a súlyaid a bázistól?
-3. A **K04** nézetben emeld a költség súlyát 0,50-re. Ki nyer? Keresd meg a küszöböt, ahol A és D helyet cserél (0,4409).
-4. Keresd meg a többi kritérium küszöbét is, és vesd össze a kézikönyv 8. fejezetével.
-5. Az **E08** munkafüzetben és az **N08** notebookban számold újra a CASE02 additív értékeit (A 71,75; B 69,125; C 61,75; D 73,375).
+Minden gyakorlat egy döntési helyzettel indul. Előbb oldd meg a feladatot, és csak utána nyisd le az eredmény értelmezését.
+
+::: {.eset eset="5" title="1. gyakorlat – A 450 km értéke"}
+**A helyzet.** A hatótáv legrosszabb elfogadható szintje 200 km, a legjobb 600 km. A D jelölt 450 km-t tud.
+
+**A feladat.** Tippeld meg a 450 km lineáris értékét 0–100-as skálán, majd ellenőrizd a **K03** nézetben. Ezután mozgasd a felezési pontot: melyik jelölt pontszáma változik a legtöbbet?
+
+::: {.ertelmezes}
+Lineáris értékfüggvénnyel (450 − 200)/(600 − 200) = 0,625, vagyis 62,5 pont. Ha a felezési pontot lejjebb viszed (például 350 km-re), azt mondod, hogy az első 150 km többet ér, mint a következő 250: a közepes hatótávú jelöltek pontszáma nő a legjobban. Az értékfüggvény alakja tehát preferencia, nem technikai részlet, és ki kell mondani, mielőtt a súlyokról vitatkozni kezdtek.
+:::
+:::
+
+::: {.eset eset="3" title="2. gyakorlat – Mennyit ér a legrosszabbtól a legjobbig?"}
+**A helyzet.** A bizottság tagjai „fontosság” szerint súlyoznának. Te azt javaslod, kérdezzétek meg inkább: melyik javulás ér többet a legrosszabb szintről a legjobbra?
+
+**A feladat.** A **K03** nézet swing-blokkjában add meg a saját swing-pontjaidat, és nézd meg, mennyire térnek el a súlyaid a bázistól.
+
+::: {.ertelmezes}
+A swing-súly nem a kritérium általános fontosságát méri, hanem a horgonyok közötti javulás értékét. Ha a hatótáv horgonyait szélesebbre veszed, ugyanaz a kérdés nagyobb javulásról szól, ezért a súlynak is nőnie kell. A swing-kérdés a „mi a fontosabb?” vitát egy megválaszolható kérdésre cseréli.
+:::
+:::
+
+::: {.eset eset="4" title="3. gyakorlat – Mikor nyer a legolcsóbb?"}
+**A helyzet.** A bázissúlyokkal a D jelölt áll az első helyen (73,375 pont), az A a második (71,75). A pénzügyi igazgató szerint a költségnek nagyobb súlyt kell kapnia.
+
+**A feladat.** A **K04** nézetben emeld a költség súlyát 0,50-re, és nézd meg, ki nyer. Ezután keresd meg azt a küszöböt, ahol az A és a D helyet cserél.
+
+::: {.ertelmezes}
+0,50-es költségsúlynál az A nyer. A küszöb 0,4409: ennél nagyobb költségsúlynál (a többi súly arányos újranormálásával) az A megelőzi a D-t. A vezetői kérdés ezért nem az, hogy „melyik a jobb?”, hanem az, hogy „a költség súlya 0,44 alatt vagy felett van-e?”. Ha a bizottság erről meg tud állapodni, a győztes kérdése eldőlt; ha nem, a vitát erről a számról kell folytatni.
+:::
+:::
+
+::: {.eset eset="6" title="4. gyakorlat – Melyik szempont fordíthatja meg a döntést?"}
+**A helyzet.** Az igazgatóság azt kérdezi, mennyire biztos az ajánlás. Te megmutatnád, melyik súly változása fordíthatná meg az eredményt.
+
+**A feladat.** A **K04** nézetben keresd meg a többi kritérium küszöbét is, és jelöld, melyik esik a vitatható tartományba.
+
+::: {.ertelmezes}
+Azok a kritériumok számítanak, amelyeknél a küszöb közel esik a bázissúlyhoz: ott egy kis véleménykülönbség is megfordíthatja a sorrendet. Ahol a küszöb messze van, vagy nem létezik, a döntés arra a súlyra nem érzékeny. Az ajánlásban így megnevezhető az a feltétel, amelyen a javaslat múlik.
+:::
+:::
+
+::: {.eset eset="2" title="5. gyakorlat – Kézzel is kijön?"}
+**A helyzet.** Az előterjesztéshez a pénzügy független ellenőrzést kér: a számokat egy második eszközzel is meg kell kapni.
+
+**A feladat.** Az **E08** munkafüzetben és az **N08** notebookban számold újra a CASE02 additív értékeit.
+
+::: {.ertelmezes}
+A helyes eredmény: A 71,75; B 69,125; C 61,75; D 73,375. Ha valamelyik érték eltér, a hiba szinte mindig a horgonyokban, egy kritérium irányában vagy a súlyok összegében van. A két eszköz egyezése nem bizonyítja a preferenciák helyességét, de kizárja a számolási hibát.
+:::
+:::
 
 ## Munkafüzet és notebook {.unnumbered}
 
-- **E08.xlsx** – [letöltés](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/munkafuzetek/E08.xlsx). Makró nélküli Excel-munkafüzet látható képletekkel; az *Ellenőrzés* lap a kézikönyv referenciaértékeivel veti össze az eredményt.
-- **N08.ipynb** – [megnyitás Google Colabban](https://colab.research.google.com/github/ComplexSystemsIntelligence/modellalapu-donteshozas/blob/main/gyakorlat/notebookok/N08.ipynb). A notebook a kézikönyv számait reprodukálja és ellenőrzi; a végén a fejezet Python-demói következnek, változtatás nélkül.
+- **E08.xlsx** (Súlyozott értékelő) – [letöltés](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/munkafuzetek/E08.xlsx). Makró nélküli Excel-munkafüzet látható képletekkel; az *Ellenőrzés* lap a tankönyv referenciaértékeivel veti össze az eredményt.
+- **N08.ipynb** (Súlyozott értékelő) – [megnyitás Google Colabban](https://colab.research.google.com/github/ComplexSystemsIntelligence/modellalapu-donteshozas/blob/main/gyakorlat/notebookok/N08.ipynb). A notebook a tankönyv számait reprodukálja és ellenőrzi; a végén a fejezet Python-demói következnek.
 
 ## Mintapromptok {.unnumbered}
 
-A mintapromptok általános nyelvi modellekkel használhatók. A válasz számait mindig vesd össze az alkalmazás, a munkafüzet vagy a notebook eredményével, és a ténybeli állításokat kösd forráshoz (lásd a kézikönyv 26. fejezetét).
+A mintapromptok általános nyelvi modellekkel használhatók. A válasz számait mindig vesd össze az alkalmazás, a munkafüzet vagy a notebook eredményével, és a ténybeli állításokat kösd forráshoz (lásd a tankönyv 26. fejezetét).
 
 ::: {.prompt title="1. mintaprompt"}
 Kritériumaink és horgonyaink: [lista]. Fogalmazz meg minden kritériumhoz egy swing-kérdést („mennyit ér a legrosszabb szintről a legjobbra javítani…”), amelyet az érintetteknek feltehetek. Ne adj meg súlyokat helyettük.

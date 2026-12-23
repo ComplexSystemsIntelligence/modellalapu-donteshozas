@@ -1,15 +1,19 @@
 \documentclass[tikz,border=6pt]{standalone}
 \usepackage{peabra}
 \begin{document}
-\begin{tikzpicture}[every node/.append style={font=\small},
-  lep/.style={doboz=27mm, minimum height=16mm, font=\small}, dok/.style={font=\scriptsize\itshape, text=peKiemelS, align=center, text width=27mm}]
-  \foreach \i/\t/\d [count=\k from 0] in {1/{1. helyzetlap}/{helyzetlap, célfa}, 2/{2. alternatívák,\\korlátok}/{szűrési tábla}, 3/{3. kritériumok,\\adatok}/{kritériumszótár,\\adatlap}, 4/{4. preferenciák}/{súlyozási\\jegyzőkönyv}, 5/{5. modellek,\\számítás}/{számítási\\melléklet}, 6/{6. érzékenység}/{bizonytalansági\\jelentés}, 7/{7. feljegyzés,\\követés}/{vezetői feljegyzés,\\követési terv}}{
-    \ifnum\k=6 \def\fc{peZoldH}\else\def\fc{peHalvany}\fi
-    \node[lep, fill=\fc] (n\i) at (\k*3.25,0) {\t};
-    \node[dok, below=2mm of n\i] {\d};
-  }
-  \foreach \i/\j in {1/2,2/3,3/4,4/5,5/6,6/7}{\draw[nyil] (n\i) -- (n\j);}
-  \draw[nyil, pePiros, szaggatott] (n6.north) to[bend right=18] node[above, font=\scriptsize, text=pePiros] {feltevések újragondolása} (n3.north);
-  \draw[nyil, pePiros, szaggatott] (n7.north) to[bend right=32] node[above, font=\scriptsize, text=pePiros] {újranyitási feltétel teljesül} (n2.north);
+\begin{tikzpicture}[every node/.append style={font=\small, nincs elvalasztas},
+  lep/.style={minimum height=22mm, align=center, text width=27mm},
+  dok/.style={font=\small\itshape}]
+  \node[lep, kiemeltdoboz=29mm] (n1) at (0,0) {\textbf{1. Helyzetlap}\\[1mm]{\itshape helyzetlap, célfa}};
+  \node[lep, doboz=29mm] (n2) at (35mm,0) {\textbf{2. Alternatívák}\\[1mm]{\itshape szűrési tábla}};
+  \node[lep, liladoboz=29mm] (n3) at (70mm,0) {\textbf{3. Kritériumok,}\\\textbf{adatok}\\[1mm]{\itshape kritérium-}\\{\itshape szótár}};
+  \node[lep, zolddoboz=29mm] (n4) at (105mm,0) {\textbf{4. Preferenciák}\\[1mm]{\itshape súlyozási}\\{\itshape jegyzőkönyv}};
+  \node[lep, sotetdoboz=29mm] (n5) at (105mm,-36mm) {\textbf{5. Modellek,}\\\textbf{számítás}\\[1mm]{\itshape számítási}\\{\itshape melléklet}};
+  \node[lep, doboz=29mm] (n6) at (70mm,-36mm) {\textbf{6. Érzékenység}\\[1mm]{\itshape bizonytalansági}\\{\itshape jelentés}};
+  \node[lep, pirosdoboz=29mm] (n7) at (35mm,-36mm) {\textbf{7. Feljegyzés,}\\\textbf{követés}\\[1mm]{\itshape vezetői}\\{\itshape feljegyzés}};
+  \draw[nyil] (n1) -- (n2); \draw[nyil] (n2) -- (n3); \draw[nyil] (n3) -- (n4);
+  \draw[nyil] (n4) -- (n5); \draw[nyil] (n5) -- (n6); \draw[nyil] (n6) -- (n7);
+  \draw[nyil, pePiros, szaggatott] (n6.north) -- node[right, text=pePiros, align=left, font=\small] {feltevések\\újragondolása} (n3.south);
+  \draw[nyil, pePiros, szaggatott] (n7.north) -- node[left, text=pePiros, align=right, font=\small] {újranyitási\\feltétel} (n2.south);
 \end{tikzpicture}
 \end{document}

@@ -1,7 +1,11 @@
 # Kritériumszerkesztő {#sec-muhely-07}
 
+::: {.helyzet title="Döntés közben: Öt ajánlat, egy kötelező feltétel"}
+A flottabeszerzésre öt ajánlat érkezett. Az egyik kiemelkedően olcsó és tiszta, de a hatótávja 180 km, a sofőrök heti útja pedig 240 km. A beszerzési bizottság egyik tagja szerint „pontozzuk le mindet, majd kiderül”. Ebben a gyakorlatban megtanulod, hogy a kötelező feltételt előszűrésként kell kezelni, a dominált jelölteket súlyok nélkül ki lehet zárni, és a Pareto-front megmutatja, mely ajánlatok között van valódi választás.
+:::
+
 ::: {.cel}
-A műhely végére képes leszel
+A gyakorlat végére képes leszel
 
 - kritériumokat irány, skála és mértékegység szerint definiálni;
 - kötelező korláttal előszűrni és a dominált jelölteket azonosítani;
@@ -9,7 +13,7 @@ A műhely végére képes leszel
 - a Pareto-frontot három kritérium mellett meghatározni, és az innováció frontot eltoló hatását értelmezni.
 :::
 
-**Háttér:** [7. fejezet – Kritériumok, mérési skálák és kizáró feltételek](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/kezikonyv/fejezetek/07-kriteriumok.html). A műhely a fejezet kártyáihoz tartozó interaktív nézeteket, a munkafüzetet, a notebookot és a feladatokat fogja össze.
+**Háttér:** [7. fejezet – Kritériumok, mérési skálák és kizáró feltételek](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/kezikonyv/fejezetek/07-kriteriumok.html). A gyakorlatok a fejezet módszereit új helyzetekben próbálják ki; a fejezet szövegét nem ismétlik.
 
 ## Az alkalmazás {.unnumbered}
 
@@ -21,31 +25,83 @@ A műhely végére képes leszel
 
 [Az alkalmazás megnyitása külön lapon](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h07-kriteriumok.html). A nézetek közvetlenül is elérhetők:
 
+::: {.content-visible when-format="html"}
+```{=html}
+<ul class="nezetsor"><li><a href="../alkalmazasok/h07-kriteriumok.html#K02" target="_blank"><b>K02</b>Előszűrés és dominancia</a></li><li><a href="../alkalmazasok/h07-kriteriumok.html#D16" target="_blank"><b>D16</b>Szubjektív tengelyek</a></li><li><a href="../alkalmazasok/h07-kriteriumok.html#D22" target="_blank"><b>D22</b>Preferenciatér</a></li><li><a href="../alkalmazasok/h07-kriteriumok.html#K24" target="_blank"><b>K24</b>Pareto-front és eltolása</a></li></ul>
+```
+:::
+
+::: {.content-hidden when-format="html"}
 - [K02 – Előszűrés és dominancia](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h07-kriteriumok.html#K02)
 - [D16 – Szubjektív tengelyek](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h07-kriteriumok.html#D16)
 - [D22 – Preferenciatér](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h07-kriteriumok.html#D22)
 - [K24 – Pareto-front és eltolása](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h07-kriteriumok.html#K24)
+:::
 
 Minden nézet ugyanazt az ívet követi: előbb rögzíted a tippedet, aztán kísérletezel, végül egy mondatban leírod, melyik feltevésen múlik a következtetés. A bevitt adatok csak a saját böngésződben maradnak.
 
-## Feladatok {.unnumbered}
+## Gyakorlatok {.unnumbered}
 
-1. Tippeld meg, hány jelölt marad 300 km-es minimum mellett, majd ellenőrizd a **K02** nézetben.
-2. Állítsd a hiányzó adat jelzőt; miért nem lehet a hiányzó érték nulla?
-3. Fordítsd meg egy kritérium irányát; hogyan változik a dominancia?
-4. A **D16** nézetben helyezd el a dalokat, és cseréld le az „ismert” tengely definícióját. Hány dal vált térfelet?
-5. A **K24** nézetben tippeld meg, Nóra tizenegy ajánlata közül hány nem dominált (hét: A, B, C, E, H, J, K), majd kapcsold be az L és az M innovatív ajánlatot. Melyik korábbi front-ajánlatok esnek ki (A, B, H, K)?
-6. Add meg saját ajánlatként a 500 ezer Ft, 72 pont, 26 nap kombinációt. A fronton van-e, és melyik ajánlatot dominálja?
-7. Az **E07** munkafüzetben építsd fel a CASE02 kritériumszótárát; az Ellenőrzés lap jelzi az előszűrés eredményét.
+Minden gyakorlat egy döntési helyzettel indul. Előbb oldd meg a feladatot, és csak utána nyisd le az eredmény értelmezését.
+
+::: {.eset eset="5" title="1. gyakorlat – Aki nem bírja a heti utat"}
+**A helyzet.** A CASE02 öt jelöltje közül az E a legolcsóbb és a legtisztább, de a hatótávja 180 km. A bizottság egyik tagja pontozással „büntetné” a rövid hatótávot.
+
+**A feladat.** Tippeld meg, hány jelölt marad 300 km-es minimum mellett, majd ellenőrizd a **K02** nézetben. Ezután állítsd a hiányzó adat jelzőt, és fordítsd meg egy kritérium irányát.
+
+::: {.ertelmezes}
+Négy jelölt marad (A, B, C, D); az E kiesik. Ha pontoznánk, kiváló költség- és kibocsátási értékei miatt a rangsor élére kerülhetne, pedig nem tudja elvégezni a feladatot. A hiányzó adat nem nulla: a nulla a legrosszabb értéket jelentené, a hiány viszont ismeretlen értéket, amelyet be kell szerezni vagy jelölni kell. Egy kritérium irányának megfordítása pedig megváltoztatja, ki kit dominál – ezért az irányt minden kritériumnál kifejezetten rögzíteni kell.
+:::
+:::
+
+::: {.eset eset="3" title="2. gyakorlat – Mit jelent az, hogy „ismert”?"}
+**A helyzet.** Egy rádióadó zenei szerkesztői a dalokat két tengelyen helyezik el: mennyire ismertek és mennyire újszerűek. A megbeszélés hamar vitába fordul.
+
+**A feladat.** A **D16** nézetben helyezd el a dalokat, majd cseréld le az „ismert” tengely definícióját. Hány dal vált térfelet?
+
+::: {.ertelmezes}
+Ha a definíció cseréjekor több dal térfelet vált, akkor a vita nem a dalokról, hanem a tengely jelentéséről szólt. A szubjektív tengelyt ezért mérési szabállyal kell rögzíteni (például: hányszor szólt az elmúlt évben országos rádiókban), mielőtt bárki elhelyez rajta valamit. Ugyanez igaz a vállalati szempontokra is: a „rugalmasság” vagy a „megbízhatóság” definíció nélkül mindenkinek mást jelent.
+:::
+:::
+
+::: {.eset eset="4" title="3. gyakorlat – Tizenegy ajánlat, hét valódi jelölt"}
+**A helyzet.** Nóra egy rendezvényhez kért ajánlatokat. Tizenegy ajánlat érkezett ár, minőségi pontszám és szállítási idő szerint.
+
+**A feladat.** A **K24** nézetben tippeld meg, hány ajánlat nem dominált, majd kapcsold be az L és az M innovatív ajánlatot. Melyik korábbi frontajánlatok esnek ki?
+
+::: {.ertelmezes}
+Az innováció előtt hét ajánlat nem dominált: A, B, C, E, H, J és K. A többi négy kieshet a súlyok ismerete nélkül is, mert van nála minden szempontból legalább olyan jó és legalább egyben jobb ajánlat. Az L és az M bekapcsolása eltolja a frontot: az A, a B, a H és a K dominálttá válik. Az innováció tehát nem egyszerűen új jelölt, hanem a korábbi átváltások egy részét érvényteleníti.
+:::
+:::
+
+::: {.eset eset="6" title="4. gyakorlat – Egy késve érkező ajánlat"}
+**A helyzet.** Egy nappal a határidő után még egy ajánlat érkezik: 500 ezer forint, 72 pont, 26 munkanap. Nóra azt kérdezi, érdemes-e egyáltalán foglalkozni vele.
+
+**A feladat.** Add meg a **K24** nézetben saját ajánlatként ezt a kombinációt. Rákerül-e a frontra az innováció előtti tizenegy ajánlat mellett, és melyik ajánlatot dominálja?
+
+::: {.ertelmezes}
+Rákerül, mert egyik ajánlat sem dominálja: a H olcsóbb és jobb, de lassabb (28 nap); a gyorsabb ajánlatok (B, E, J, K) mind drágábbak. Az új ajánlat a D-t (520 ezer Ft, 68 pont, 35 nap) dominálja, amely azonban korábban is dominált volt, így frontpontot nem szorít ki. A tanulság: egy új ajánlat akkor is bővítheti a választékot, ha egyetlen korábbi jelöltet sem tesz feleslegessé.
+:::
+:::
+
+::: {.eset eset="2" title="5. gyakorlat – A saját kritériumszótárad"}
+**A helyzet.** A flottabeszerzés előterjesztése előtt a bizottság egységes kritériumszótárt kér: minden szempontnál irány, mértékegység, mérési szabály és forrás.
+
+**A feladat.** Az **E07** munkafüzetben építsd fel a CASE02 kritériumszótárát; az *Ellenőrzés* lap jelzi az előszűrés eredményét.
+
+::: {.ertelmezes}
+A szótár akkor jó, ha bárki ugyanazt az értéket kapná ugyanabból az ajánlatból. Ha a munkafüzet szerint az előszűrés után négy jelölt marad, és a szótárban minden kritériumnak van iránya és mértékegysége, a következő lépés, az értékfüggvények és a súlyok felvétele már vitatható számokra épül, nem benyomásokra.
+:::
+:::
 
 ## Munkafüzet és notebook {.unnumbered}
 
-- **E07.xlsx** – [letöltés](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/munkafuzetek/E07.xlsx). Makró nélküli Excel-munkafüzet látható képletekkel; az *Ellenőrzés* lap a kézikönyv referenciaértékeivel veti össze az eredményt.
-- **N07.ipynb** – [megnyitás Google Colabban](https://colab.research.google.com/github/ComplexSystemsIntelligence/modellalapu-donteshozas/blob/main/gyakorlat/notebookok/N07.ipynb). A notebook a kézikönyv számait reprodukálja és ellenőrzi; a végén a fejezet Python-demói következnek, változtatás nélkül.
+- **E07.xlsx** (Kritériumszerkesztő) – [letöltés](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/munkafuzetek/E07.xlsx). Makró nélküli Excel-munkafüzet látható képletekkel; az *Ellenőrzés* lap a tankönyv referenciaértékeivel veti össze az eredményt.
+- **N07.ipynb** (Kritériumszerkesztő) – [megnyitás Google Colabban](https://colab.research.google.com/github/ComplexSystemsIntelligence/modellalapu-donteshozas/blob/main/gyakorlat/notebookok/N07.ipynb). A notebook a tankönyv számait reprodukálja és ellenőrzi; a végén a fejezet Python-demói következnek.
 
 ## Mintapromptok {.unnumbered}
 
-A mintapromptok általános nyelvi modellekkel használhatók. A válasz számait mindig vesd össze az alkalmazás, a munkafüzet vagy a notebook eredményével, és a ténybeli állításokat kösd forráshoz (lásd a kézikönyv 26. fejezetét).
+A mintapromptok általános nyelvi modellekkel használhatók. A válasz számait mindig vesd össze az alkalmazás, a munkafüzet vagy a notebook eredményével, és a ténybeli állításokat kösd forráshoz (lásd a tankönyv 26. fejezetét).
 
 ::: {.prompt title="1. mintaprompt"}
 Az alábbi kritériumokat használnánk [lista]. Mindegyikhez adj irányt, mértékegységet és mérési szabályt, és jelezd, ha kettő ugyanazt méri, vagy ha valamelyik inkább kötelező korlát.

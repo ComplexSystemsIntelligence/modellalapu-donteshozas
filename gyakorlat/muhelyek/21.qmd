@@ -1,7 +1,11 @@
-# Hálózati és ágensműhely {#sec-muhely-21}
+# Hálózatok és ágensek {#sec-muhely-21}
+
+::: {.helyzet title="Döntés közben: Ki köti össze a két telephelyet?"}
+Egy cég két telephelye között alig van információáramlás. A szervezeti ábra szerint mindenki a saját vezetőjének jelent, de a valódi kapcsolatokat egy belső felmérés tárja fel: két munkatárs szinte minden telephelyek közötti ügyben közvetít. Ebben a gyakorlatban hálózati mutatókat számolsz, megmutatod, mit ér néhány távoli kapcsolat, és ágensalapú modellekkel vizsgálod, hogyan születnek egyszerű helyi szabályokból rendszerszintű minták.
+:::
 
 ::: {.cel}
-A műhely végére képes leszel
+A gyakorlat végére képes leszel
 
 - hálózati mutatókat (fokszám, úthossz, csoportosulás, közöttiség) számítani;
 - a kicsi világ és a hosszú farok jelenségét kimutatni;
@@ -9,18 +13,25 @@ A műhely végére képes leszel
 - az Életjáték, az elemi sejtautomaták és a fraktálok példáján bemutatni, hogyan jönnek létre egyszerű helyi szabályokból komplex mintázatok.
 :::
 
-**Háttér:** [21. fejezet – Hálózatok, aggregáció és emergens következmények](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/kezikonyv/fejezetek/21-halozatok.html). A műhely a fejezet kártyáihoz tartozó interaktív nézeteket, a notebookot és a feladatokat fogja össze.
+**Háttér:** [21. fejezet – Hálózatok, aggregáció és emergens következmények](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/kezikonyv/fejezetek/21-halozatok.html). A gyakorlatok a fejezet módszereit új helyzetekben próbálják ki; a fejezet szövegét nem ismétlik.
 
 ## Az alkalmazás {.unnumbered}
 
 ::: {.content-visible when-format="html"}
 ```{=html}
-<iframe class="alkalmazas" src="../alkalmazasok/h21-halozat.html" title="Hálózati és ágensműhely" loading="lazy" style="width:100%;height:1200px;border:1px solid #d8dee6;border-radius:4px"></iframe>
+<iframe class="alkalmazas" src="../alkalmazasok/h21-halozat.html" title="Hálózatok és ágensek" loading="lazy" style="width:100%;height:1200px;border:1px solid #d8dee6;border-radius:4px"></iframe>
 ```
 :::
 
 [Az alkalmazás megnyitása külön lapon](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h21-halozat.html). A nézetek közvetlenül is elérhetők:
 
+::: {.content-visible when-format="html"}
+```{=html}
+<ul class="nezetsor"><li><a href="../alkalmazasok/h21-halozat.html#K19" target="_blank"><b>K19</b>Központiság, Schelling, sejtautomata</a></li><li><a href="../alkalmazasok/h21-halozat.html#D35" target="_blank"><b>D35</b>Kicsi világ</a></li><li><a href="../alkalmazasok/h21-halozat.html#D37" target="_blank"><b>D37</b>Hosszú farok</a></li><li><a href="../alkalmazasok/h21-halozat.html#D07" target="_blank"><b>D07</b>Ajánlási eredetfa</a></li><li><a href="../alkalmazasok/h21-halozat.html#D28" target="_blank"><b>D28</b>Kapcsolati célábra</a></li><li><a href="../alkalmazasok/h21-halozat.html#K38" target="_blank"><b>K38</b>Életjáték</a></li><li><a href="../alkalmazasok/h21-halozat.html#K39" target="_blank"><b>K39</b>Sejtautomaták és fraktálok</a></li></ul>
+```
+:::
+
+::: {.content-hidden when-format="html"}
 - [K19 – Központiság, Schelling, sejtautomata](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h21-halozat.html#K19)
 - [D35 – Kicsi világ](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h21-halozat.html#D35)
 - [D37 – Hosszú farok](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h21-halozat.html#D37)
@@ -28,28 +39,91 @@ A műhely végére képes leszel
 - [D28 – Kapcsolati célábra](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h21-halozat.html#D28)
 - [K38 – Életjáték](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h21-halozat.html#K38)
 - [K39 – Sejtautomaták és fraktálok](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h21-halozat.html#K39)
+:::
 
 Minden nézet ugyanazt az ívet követi: előbb rögzíted a tippedet, aztán kísérletezel, végül egy mondatban leírod, melyik feltevésen múlik a következtetés. A bevitt adatok csak a saját böngésződben maradnak.
 
-## Feladatok {.unnumbered}
+## Gyakorlatok {.unnumbered}
 
-1. Tippeld meg a legnagyobb közöttiségű csomópontot, majd ellenőrizd a **K19** nézetben (4. és 5.).
-2. Építs egy második hidat a két csoport közé: hogyan változik a közöttiség és az úthossz?
-3. A Schelling-nézetben keresd meg azt a küszöböt, ahol a rendszer erős elkülönülésbe fordul; vesd össze a két frissítési sorrendet.
-4. A **D35** nézetben hány távoli kapcsolat kell az úthossz felezéséhez?
-5. A **D37**, **D07** és **D28** nézetben vizsgáld meg a koncentrációt a keresletben, az ajánlásokban és a saját kapcsolati hálódban.
-6. A **K38** nézetben tippeld meg, hány lépés után ismétlődik a sikló (4). Indítsd el a siklóágyút és az R-pentominót: mitől nő korlátlanul az egyik, és mitől áll be a másik?
-7. A **K39** nézetben hasonlítsd össze a 30-as, 90-es, 110-es és 184-es szabályt egyetlen sejtből és véletlen kezdőállapotból. Melyik Wolfram-osztályba sorolnád őket?
-8. A káoszjátékban becsüld meg a Sierpiński-háromszög dimenzióját dobozszámlálással (elméleti érték: 1,585). Mi történik négyzettel és 0,5-ös aránnyal, és miért?
-9. Az **N21** notebookban építsd fel a hálózatot szomszédsági táblából, és dokumentáld a frissítési sorrendet és a peremfeltételt.
+Minden gyakorlat egy döntési helyzettel indul. Előbb oldd meg a feladatot, és csak utána nyisd le az eredmény értelmezését.
+
+::: {.eset eset="5" title="1. gyakorlat – A két híd"}
+**A helyzet.** A nyolc fős projektcsapat két csoportból áll. Mindenkinek három kollégával van közvetlen kapcsolata, a vezető mégis úgy érzi, két ember nélkül megállna a munka.
+
+**A feladat.** Tippeld meg, melyik csomópontnak a legnagyobb a közöttisége, majd ellenőrizd a **K19** nézetben. Ezután építs egy második hidat a két csoport közé.
+
+::: {.ertelmezes}
+A 4. és az 5. csomópontnak (0,571): rajtuk halad át a két csoport közötti összes legrövidebb út, pedig a fokszámuk ugyanannyi, mint a többieké. A második híd csökkenti a közöttiségüket és az átlagos úthosszt is: a csapat kevésbé sérülékeny, ha valamelyikük szabadságra megy. A fokszám a népszerűséget, a közöttiség a közvetítő szerepet méri – a kockázat az utóbbiban rejlik.
+:::
+:::
+
+::: {.eset eset="3" title="2. gyakorlat – Enyhe preferencia, erős elkülönülés"}
+**A helyzet.** Egy irodaházban a csapatok szabadon választhatnak asztalt. Senki sem akar elkülönülni, mindenki csak azt szeretné, ha a szomszédai legalább egy része a saját csapatából lenne. Egy hónap múlva mégis teljesen külön ülnek.
+
+**A feladat.** A **K19** nézet Schelling-lapján keresd meg azt a küszöböt, ahol a rendszer erős elkülönülésbe fordul, és vesd össze a két frissítési sorrendet.
+
+::: {.ertelmezes}
+Már viszonylag enyhe egyéni elvárás (a szomszédok harmada-fele legyen hasonló) erős elkülönüléshez vezet. A kimenet nem következik közvetlenül a szándékokból: senki sem akarta, mégis kialakult. A frissítési sorrend (ki lép előbb) a részleteket megváltoztatja, a jelenséget nem. Vezetőként ezért nem elég a szándékokat kérdezni; a szabályok rendszerszintű következményeit is meg kell nézni.
+:::
+:::
+
+::: {.eset eset="4" title="3. gyakorlat – Néhány távoli kapcsolat"}
+**A helyzet.** A cég öt telephelye között a hírek lassan terjednek, mert mindenki csak a saját egységével beszél. A HR vezető néhány telephelyek közötti mentorpárt hozna létre.
+
+**A feladat.** A **D35** nézetben nézd meg, hány távoli kapcsolat kell az átlagos úthossz felezéséhez.
+
+::: {.ertelmezes}
+Meglepően kevés: néhány véletlen távoli kapcsolat drasztikusan lerövidíti az utakat, mert egy távoli kapcsolat egyszerre sok csomópontpár útját rövidíti le. A kicsi világ hatása miatt a mentorprogramot nem kell mindenkire kiterjeszteni; néhány jól elhelyezett kapcsolat is elég ahhoz, hogy a hírek gyorsan körbeérjenek.
+:::
+:::
+
+::: {.eset eset="6" title="4. gyakorlat – Hol koncentrálódik a kereslet és a bizalom?"}
+**A helyzet.** A webáruház forgalmának nagy része néhány termékből jön, a vásárlók nagy része néhány ajánlón keresztül érkezik, és a te szakmai kapcsolataid is néhány emberen keresztül futnak.
+
+**A feladat.** A **D37**, a **D07** és a **D28** nézetben vizsgáld meg a koncentrációt a keresletben, az ajánlásokban és a saját kapcsolati hálódban.
+
+::: {.ertelmezes}
+A hosszú farokban sok kis tétel együtt jelentős lehet, de a fej kis része viszi a forgalom nagyobbik részét. Az ajánlási eredetfa megmutatja, kinek az ajánlása indít hosszú láncokat. A saját célábrádon pedig az a kérdés, hogy a fontos kapcsolataid közül melyiket tartod életben, és melyik hiányzik. A koncentráció nem jó vagy rossz: azt mutatja meg, hol sérülékeny a rendszer.
+:::
+:::
+
+::: {.eset eset="2" title="5. gyakorlat – Négy szabály, végtelen viselkedés"}
+**A helyzet.** Az Életjáték négy egyszerű szabálya alapján egy négyzetrács sejtjei élnek vagy elhalnak. Egy fejlesztői csapatépítőn azt kérdezik: lehet-e előre tudni, mi lesz egy alakzatból?
+
+**A feladat.** A **K38** nézetben tippeld meg, hány lépés után ismétlődik a sikló, majd indítsd el a siklóágyút és az R-pentominót.
+
+::: {.ertelmezes}
+A sikló 4 lépés után veszi fel újra az alakját, átlósan egy cellával arrébb. A siklóágyú újra és újra siklókat bocsát ki, ezért korlátlanul nő; az R-pentominó öt sejtből indulva több mint ezer lépésig fejlődik, mielőtt beáll. Az Életjáték univerzális számítógép: viselkedése általában nem jelezhető előre rövidítéssel, csak szimulációval. Ez a tanulság a szervezeti szabályokra is igaz.
+:::
+:::
+
+::: {.eset eset="5" title="6. gyakorlat – Rend, minta, káosz egy sorban"}
+**A helyzet.** Az egydimenziós sejtautomatákban minden sejt csak a két szomszédja alapján változik. Mégis egyes szabályok szabályos mintát, mások kaotikusat adnak.
+
+**A feladat.** A **K39** nézetben hasonlítsd össze a 30-as, a 90-es, a 110-es és a 184-es szabályt egyetlen sejtből és véletlen kezdőállapotból. A káoszjátékban becsüld meg a Sierpiński-háromszög dimenzióját dobozszámlálással.
+
+::: {.ertelmezes}
+A 90-es szabály egyetlen sejtből a Sierpiński-háromszöget rajzolja, a 30-as kaotikus mintát ad, a 110-es összetett, egymással kölcsönható struktúrákat, a 184-es pedig a forgalom egyszerű modellje. A Sierpiński-háromszög dimenziója log 3/log 2 ≈ 1,585: több, mint egy vonalé, kevesebb, mint egy síklapé. Négyzettel és 0,5-ös aránnyal a káoszjáték egyenletesen kitölti a négyzetet, mert a négy kicsinyített másolat hézag nélkül fedi le.
+:::
+:::
+
+::: {.eset eset="3" title="7. gyakorlat – A hálózat dokumentálása"}
+**A helyzet.** A szervezetfejlesztési tanácsadó hálózati elemzését a megrendelő meg akarja ismételni a következő évi adatokon.
+
+**A feladat.** Az **N21** notebookban építsd fel a hálózatot szomszédsági táblából, és dokumentáld a frissítési sorrendet és a peremfeltételt.
+
+::: {.ertelmezes}
+A hálózati és ágensalapú eredmény csak akkor ismételhető meg, ha a hálózat forrása (ki kivel áll kapcsolatban, milyen kérdés alapján), a frissítési sorrend és a peremfeltétel is dokumentált. Ezek nélkül egy év múlva nem lehet eldönteni, hogy a változás a szervezetben vagy a módszerben történt.
+:::
+:::
 
 ## Munkafüzet és notebook {.unnumbered}
 
-- **N21.ipynb** – [megnyitás Google Colabban](https://colab.research.google.com/github/ComplexSystemsIntelligence/modellalapu-donteshozas/blob/main/gyakorlat/notebookok/N21.ipynb). A notebook a kézikönyv számait reprodukálja és ellenőrzi; a végén a fejezet Python-demói következnek, változtatás nélkül.
+- **N21.ipynb** (Hálózatok és ágensek) – [megnyitás Google Colabban](https://colab.research.google.com/github/ComplexSystemsIntelligence/modellalapu-donteshozas/blob/main/gyakorlat/notebookok/N21.ipynb). A notebook a tankönyv számait reprodukálja és ellenőrzi; a végén a fejezet Python-demói következnek.
 
 ## Mintapromptok {.unnumbered}
 
-A mintapromptok általános nyelvi modellekkel használhatók. A válasz számait mindig vesd össze az alkalmazás, a munkafüzet vagy a notebook eredményével, és a ténybeli állításokat kösd forráshoz (lásd a kézikönyv 26. fejezetét).
+A mintapromptok általános nyelvi modellekkel használhatók. A válasz számait mindig vesd össze az alkalmazás, a munkafüzet vagy a notebook eredményével, és a ténybeli állításokat kösd forráshoz (lásd a tankönyv 26. fejezetét).
 
 ::: {.prompt title="1. mintaprompt"}
 Egy szervezet információáramlását írom le (ki kivel egyeztet rendszeresen) [lista]. Sorold fel a lehetséges hídszerepű szereplőket és a hálózat gyenge pontjait, és javasolj egy új kapcsolatot indoklással. Ne nevezz meg olyan kapcsolatot, amely nincs a listában.

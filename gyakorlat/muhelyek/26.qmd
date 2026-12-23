@@ -1,14 +1,18 @@
 # MI-válaszok ellenőrzése {#sec-muhely-26}
 
+::: {.helyzet title="Döntés közben: Az MI-válasz, amely meggyőzően hangzik"}
+A flottadöntés előkészítéséhez egy munkatárs nagy nyelvi modellt kérdezett meg. A válasz összefoglalja a jelölteket, számokat ad, hivatkozik egy tanulmányra, és határozottan a D-t javasolja. Az igazgató másnap reggel be akarja tenni az előterjesztésbe. Ebben a gyakorlatban végigviszed az ellenőrzést: minden állítást forráshoz vagy tesztelt számításhoz kötsz, elkülöníted a generált és az igazolt állítást, és hibajavítási naplót vezetsz.
+:::
+
 ::: {.cel}
-A műhely végére képes leszel
+A gyakorlat végére képes leszel
 
 - döntési feladatot MI-vel támogatható és emberi felelősségű lépésekre bontani;
 - az MI tény- és számállításait forráshoz és tesztelt számításhoz kötni;
 - a generált és az igazolt állítást elkülöníteni, és hibajavítási naplót vezetni.
 :::
 
-**Háttér:** [26. fejezet – MI-támogatás a döntési folyamatban](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/kezikonyv/fejezetek/26-mi-tamogatas.html). A műhely a fejezet kártyáihoz tartozó interaktív nézeteket, a notebookot és a feladatokat fogja össze.
+**Háttér:** [26. fejezet – MI-támogatás a döntési folyamatban](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/kezikonyv/fejezetek/26-mi-tamogatas.html). A gyakorlatok a fejezet módszereit új helyzetekben próbálják ki; a fejezet szövegét nem ismétlik.
 
 ## Az alkalmazás {.unnumbered}
 
@@ -20,25 +24,69 @@ A műhely végére képes leszel
 
 [Az alkalmazás megnyitása külön lapon](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h26-mi-ellenorzes.html). A nézetek közvetlenül is elérhetők:
 
+::: {.content-visible when-format="html"}
+```{=html}
+<ul class="nezetsor"><li><a href="../alkalmazasok/h26-mi-ellenorzes.html#K23" target="_blank"><b>K23</b>Állítások ellenőrzése</a></li></ul>
+```
+:::
+
+::: {.content-hidden when-format="html"}
 - [K23 – Állítások ellenőrzése](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h26-mi-ellenorzes.html#K23)
+:::
 
 Minden nézet ugyanazt az ívet követi: előbb rögzíted a tippedet, aztán kísérletezel, végül egy mondatban leírod, melyik feltevésen múlik a következtetés. A bevitt adatok csak a saját böngésződben maradnak.
 
-## Feladatok {.unnumbered}
+## Gyakorlatok {.unnumbered}
 
-1. Tippeld meg, hány MI-állítás lesz igazolt, majd a **K23** nézetben jelöld, mit fogadnál el ellenőrzés nélkül.
-2. Futtasd az ellenőrzéseket egyenként, és figyeld a státuszok változását; készítsd el a hibajavítási naplót.
-3. Az alternatívagenerálásnál értékeld a három javaslatot a kötelező korlátok és a célfa alapján.
-4. Írj feltevéskritikát a „D első” javaslathoz.
-5. Az **N26** notebookban futtasd a CASE02 számításait, és vesd össze egy (opcionális, alaphelyzetben kikapcsolt) MI-válasz számaival.
+Minden gyakorlat egy döntési helyzettel indul. Előbb oldd meg a feladatot, és csak utána nyisd le az eredmény értelmezését.
+
+::: {.eset eset="5" title="1. gyakorlat – Mi kerülhet az előterjesztésbe?"}
+**A helyzet.** Az MI-válasz öt állítást tartalmaz a jelöltekről. Mindegyik hihetőnek tűnik.
+
+**A feladat.** Tippeld meg, hány állítás lesz ellenőrzés után igazolt, majd a **K23** nézetben jelöld, mit fogadnál el ellenőrzés nélkül. Futtasd az ellenőrzéseket egyenként, és figyeld a státuszok változását.
+
+::: {.ertelmezes}
+Csak egy: a D és az A pontszámáról szóló. Kettő elutasított, egy forrásra vár, egy jelölt marad. Az elutasított állításról kiderült, hogy hibás vagy korlátot sért; a „forrásra vár” állítás lehet igaz, de nincs alátámasztva. Ha az ellenőrzés előtt többet elfogadtál volna, az automatizálási torzítás működött: a magabiztos megfogalmazás nem bizonyíték.
+:::
+:::
+
+::: {.eset eset="3" title="2. gyakorlat – Három MI-javaslat egy új alternatívára"}
+**A helyzet.** Az MI három új alternatívát is javasolt: osztott használatú flottát, részleges bérletet és egy kerékpáros programot. Az igazgató lelkes.
+
+**A feladat.** A **K23** nézetben értékeld a három javaslatot a kötelező korlátok és a célfa alapján.
+
+::: {.ertelmezes}
+Az alternatívagenerálás az MI egyik legjobb felhasználása, mert a lehetőségek terét bővíti, és a végső értékelés nálad marad. A javaslatokat azonban ugyanúgy kell szűrni, mint a sajátjaidat: a kötelező korlátot (például a heti 240 km) sértő javaslat kiesik, akármilyen ötletes. A célfa megmutatja, melyik cél felé visz egy-egy javaslat, és melyikről hallgat.
+:::
+:::
+
+::: {.eset eset="4" title="3. gyakorlat – A „D első” javaslat kritikája"}
+**A helyzet.** Az MI határozottan a D-t ajánlja. Te az igazgatónak nem egy ellenvéleményt, hanem a javaslat feltevéseit akarod megmutatni.
+
+**A feladat.** A **K23** nézetben írj feltevéskritikát a „D első” javaslathoz.
+
+::: {.ertelmezes}
+A D első helye a bázissúlyokon múlik: ha a költség súlya 0,44 fölé nő, az A megelőzi; a minimax megbánás szerint pedig az A a robusztusabb választás. Az MI-válasz ezt nem említi, mert nem kérdezték. A jó feltevéskritika nem vitatja az eredményt, hanem kimondja, milyen feltételek mellett érvényes, és mi fordítaná meg.
+:::
+:::
+
+::: {.eset eset="6" title="4. gyakorlat – Az MI számai a tesztelt számítás mellett"}
+**A helyzet.** Az MI-válasz számokat is ad. A belső ellenőr azt kéri, hogy minden számot egy tesztelt számítás igazoljon.
+
+**A feladat.** Az **N26** notebookban futtasd a CASE02 számításait, és vesd össze egy (opcionális, alaphelyzetben kikapcsolt) MI-válasz számaival. Vezess hibajavítási naplót.
+
+::: {.ertelmezes}
+A számszerű eredményt mindig a tesztelt számítás adja, a nyelvi modell legfeljebb a számítás eredményéből ír szöveget. A nyelvi modell a számolásban is tévedhet, és a hibát nem mindig jelzi. A hibajavítási napló (állítás – ellenőrzés – eredmény – javítás) teszi átláthatóvá, mi került a dokumentumba és miért; egy későbbi felülvizsgálatnál ez a legfontosabb dokumentum.
+:::
+:::
 
 ## Munkafüzet és notebook {.unnumbered}
 
-- **N26.ipynb** – [megnyitás Google Colabban](https://colab.research.google.com/github/ComplexSystemsIntelligence/modellalapu-donteshozas/blob/main/gyakorlat/notebookok/N26.ipynb). A notebook a kézikönyv számait reprodukálja és ellenőrzi; a végén a fejezet Python-demói következnek, változtatás nélkül.
+- **N26.ipynb** (MI-válaszok ellenőrzése) – [megnyitás Google Colabban](https://colab.research.google.com/github/ComplexSystemsIntelligence/modellalapu-donteshozas/blob/main/gyakorlat/notebookok/N26.ipynb). A notebook a tankönyv számait reprodukálja és ellenőrzi; a végén a fejezet Python-demói következnek.
 
 ## Mintapromptok {.unnumbered}
 
-A mintapromptok általános nyelvi modellekkel használhatók. A válasz számait mindig vesd össze az alkalmazás, a munkafüzet vagy a notebook eredményével, és a ténybeli állításokat kösd forráshoz (lásd a kézikönyv 26. fejezetét).
+A mintapromptok általános nyelvi modellekkel használhatók. A válasz számait mindig vesd össze az alkalmazás, a munkafüzet vagy a notebook eredményével, és a ténybeli állításokat kösd forráshoz (lásd a tankönyv 26. fejezetét).
 
 ::: {.prompt title="1. mintaprompt"}
 Az alábbi döntési javaslatot egy nyelvi modell adta [javaslat]. Sorold fel a javaslat összes ténybeli és számszerű állítását külön sorokban, és mindegyik mellé írd, milyen forrással vagy számítással ellenőrizhető. Ne értékeld az állításokat.

@@ -1,14 +1,18 @@
 # Páros fölény {#sec-muhely-11}
 
+::: {.helyzet title="Döntés közben: Ha egymillió forint még nem különbség"}
+A beszerzési bizottság egyik tagja szerint a súlyozott összeg túl könnyen „kiegyenlít”: egy jelölt egyetlen nagyon rossz értékét is ellensúlyozhatja a többi. Egy másik tag szerint pedig egymillió forintnyi árkülönbség ötéves távon még nem számít. Ebben a gyakorlatban a páros fölény módszereivel dolgozol: küszöbökkel mondod meg, mekkora különbség számít, és megnézed, mikor nem lehet két jelöltet egyáltalán sorba állítani.
+:::
+
 ::: {.cel}
-A műhely végére képes leszel
+A gyakorlat végére képes leszel
 
 - PROMETHEE-preferenciafüggvényeket küszöbökkel paraméterezni, és áramokat számítani;
 - az ELECTRE I-reláció konkordancia- és diszkordanciafeltételét alkalmazni;
 - a részleges rangsor és az összehasonlíthatatlanság jelentését értelmezni.
 :::
 
-**Háttér:** [11. fejezet – Outranking: PROMETHEE és ELECTRE](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/kezikonyv/fejezetek/11-outranking.html). A műhely a fejezet kártyáihoz tartozó interaktív nézeteket, a munkafüzetet, a notebookot és a feladatokat fogja össze.
+**Háttér:** [11. fejezet – Outranking: PROMETHEE és ELECTRE](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/kezikonyv/fejezetek/11-outranking.html). A gyakorlatok a fejezet módszereit új helyzetekben próbálják ki; a fejezet szövegét nem ismétlik.
 
 ## Az alkalmazás {.unnumbered}
 
@@ -20,26 +24,71 @@ A műhely végére képes leszel
 
 [Az alkalmazás megnyitása külön lapon](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h11-outranking.html). A nézetek közvetlenül is elérhetők:
 
+::: {.content-visible when-format="html"}
+```{=html}
+<ul class="nezetsor"><li><a href="../alkalmazasok/h11-outranking.html#K07" target="_blank"><b>K07</b>PROMETHEE-áramok</a></li><li><a href="../alkalmazasok/h11-outranking.html#K08" target="_blank"><b>K08</b>ELECTRE I-reláció</a></li></ul>
+```
+:::
+
+::: {.content-hidden when-format="html"}
 - [K07 – PROMETHEE-áramok](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h11-outranking.html#K07)
 - [K08 – ELECTRE I-reláció](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h11-outranking.html#K08)
+:::
 
 Minden nézet ugyanazt az ívet követi: előbb rögzíted a tippedet, aztán kísérletezel, végül egy mondatban leírod, melyik feltevésen múlik a következtetés. A bevitt adatok csak a saját böngésződben maradnak.
 
-## Feladatok {.unnumbered}
+## Gyakorlatok {.unnumbered}
 
-1. Tippeld meg, változik-e D és A sorrendje a költség preferenciaküszöbének csökkentésével, majd ellenőrizd a **K07** nézetben.
-2. Kövesd a PROMETHEE I részleges rangsorát: mely párok összehasonlíthatatlanok, és miért?
-3. A **K08** nézetben keresd meg azt a küszöbpárt, amelynél D túlszárnyalja A-t. Mit kell ehhez elfogadni?
-4. Az **E11** munkafüzetben és az **N11** notebookban számold újra a nettó áramokat (A 0,1243; B 0,0132; C −0,2868; D 0,1493), és ellenőrizd, hogy összegük nulla.
+Minden gyakorlat egy döntési helyzettel indul. Előbb oldd meg a feladatot, és csak utána nyisd le az eredmény értelmezését.
+
+::: {.eset eset="5" title="1. gyakorlat – Mekkora különbség számít?"}
+**A helyzet.** A PROMETHEE-modellben a költség preferenciaküszöbe 2 millió Ft: az ennél nagyobb különbség jelent teljes preferenciát. A pénzügyi igazgató szerint már 1 millió is komoly különbség.
+
+**A feladat.** Tippeld meg, változik-e a D és az A sorrendje, ha a küszöböt 2-ről 1 millió Ft-ra csökkented, majd ellenőrizd a **K07** nézetben.
+
+::: {.ertelmezes}
+Igen: az A nettó árama 0,1243-ról 0,2021-re nő, és megelőzi a D-t (0,1493). Az A egymillió forintos költségelőnye a kisebb küszöb mellett teljes preferenciává válik. A küszöb tehát nem technikai beállítás, hanem a döntéshozó kijelentése arról, mekkora különbség számít – és itt éppen ezen múlik a győztes.
+:::
+:::
+
+::: {.eset eset="3" title="2. gyakorlat – Akiket nem lehet sorba állítani"}
+**A helyzet.** Az igazgatóság egyértelmű rangsort kér, de a PROMETHEE I részleges rangsora néhány párnál nem mond ítéletet.
+
+**A feladat.** A **K07** nézetben kövesd a PROMETHEE I részleges rangsorát: mely párok összehasonlíthatatlanok, és miért?
+
+::: {.ertelmezes}
+Az A és a D, valamint az A és a B összehasonlíthatatlan: az A erősebben fölényben van a többieken (nagyobb pozitív áram), de jobban is alulmarad velük szemben (nagyobb negatív áram). Az összehasonlíthatatlanság nem hiba, hanem információ: azt jelzi, hogy a két jelölt különböző erősségekkel bír, és a választáshoz a döntéshozónak kell eldöntenie, melyik erősség a fontosabb. A nettó áram ezt elfedi.
+:::
+:::
+
+::: {.eset eset="4" title="3. gyakorlat – Mit kell elfogadni ahhoz, hogy a D nyerjen?"}
+**A helyzet.** A flottafelelős a D jelöltet szeretné, és azt kérdezi, milyen feltételek mellett mondható, hogy a D „túlszárnyalja” az A-t.
+
+**A feladat.** A **K08** nézetben keresd meg azt a konkordancia- és diszkordanciaküszöb-párt, amelynél a D túlszárnyalja az A-t. Mit kell ehhez elfogadni?
+
+::: {.ertelmezes}
+A túlszárnyaláshoz a súlyok elég nagy részének a D mellett kell szólnia (konkordancia), és az A egyetlen kritériumon sem lehet olyan nagy fölényben, hogy az vétót jelentsen (diszkordancia). Ha ehhez a diszkordancia küszöbét meg kell emelni, azt kell elfogadni, hogy az A költségelőnye nem elég nagy a vétóhoz. Ezt ki kell mondani a bizottság előtt, mert ez a döntés valódi feltétele.
+:::
+:::
+
+::: {.eset eset="6" title="4. gyakorlat – Független ellenőrzés"}
+**A helyzet.** A belső ellenőr a PROMETHEE-számítást egy második eszközzel is ellenőrizni akarja.
+
+**A feladat.** Az **E11** munkafüzetben és az **N11** notebookban számold újra a nettó áramokat, és ellenőrizd, hogy összegük nulla.
+
+::: {.ertelmezes}
+A helyes nettó áramok: A 0,1243; B 0,0132; C −0,2868; D 0,1493; összegük 0. A nulla összeg nem véletlen: minden páros összehasonlításban az egyik jelölt nyeresége a másik vesztesége. Ha az összeg nem nulla, valamelyik preferenciafüggvény vagy súly hibás.
+:::
+:::
 
 ## Munkafüzet és notebook {.unnumbered}
 
-- **E11.xlsx** – [letöltés](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/munkafuzetek/E11.xlsx). Makró nélküli Excel-munkafüzet látható képletekkel; az *Ellenőrzés* lap a kézikönyv referenciaértékeivel veti össze az eredményt.
-- **N11.ipynb** – [megnyitás Google Colabban](https://colab.research.google.com/github/ComplexSystemsIntelligence/modellalapu-donteshozas/blob/main/gyakorlat/notebookok/N11.ipynb). A notebook a kézikönyv számait reprodukálja és ellenőrzi; a végén a fejezet Python-demói következnek, változtatás nélkül.
+- **E11.xlsx** (Páros fölény) – [letöltés](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/munkafuzetek/E11.xlsx). Makró nélküli Excel-munkafüzet látható képletekkel; az *Ellenőrzés* lap a tankönyv referenciaértékeivel veti össze az eredményt.
+- **N11.ipynb** (Páros fölény) – [megnyitás Google Colabban](https://colab.research.google.com/github/ComplexSystemsIntelligence/modellalapu-donteshozas/blob/main/gyakorlat/notebookok/N11.ipynb). A notebook a tankönyv számait reprodukálja és ellenőrzi; a végén a fejezet Python-demói következnek.
 
 ## Mintapromptok {.unnumbered}
 
-A mintapromptok általános nyelvi modellekkel használhatók. A válasz számait mindig vesd össze az alkalmazás, a munkafüzet vagy a notebook eredményével, és a ténybeli állításokat kösd forráshoz (lásd a kézikönyv 26. fejezetét).
+A mintapromptok általános nyelvi modellekkel használhatók. A válasz számait mindig vesd össze az alkalmazás, a munkafüzet vagy a notebook eredményével, és a ténybeli állításokat kösd forráshoz (lásd a tankönyv 26. fejezetét).
 
 ::: {.prompt title="1. mintaprompt"}
 Kritériumaink mértékegységei és mérési pontosságuk: [lista]. Javasolj PROMETHEE közömbösségi és preferenciaküszöböket indoklással (mérési pontosság, döntési jelentőség), és jelezd, ahol a küszöb választása vitatható.

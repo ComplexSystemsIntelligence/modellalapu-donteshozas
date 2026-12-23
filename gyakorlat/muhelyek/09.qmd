@@ -1,14 +1,18 @@
 # AHP-ítéletek {#sec-muhely-09}
 
+::: {.helyzet title="Döntés közben: Egy kicsit fontosabb, nagyon fontosabb"}
+A beszerzési bizottság nem szeret súlyokat megadni, de páronként szívesen összehasonlítja a szempontokat: „a gazdaságosság kicsit fontosabb a használhatóságnál”, „a környezet egyformán fontos a gazdaságossággal”. A gond az, hogy a páros ítéletek ellentmondhatnak egymásnak. Ebben a gyakorlatban páros összehasonlításból prioritást számolsz, megméred a következetességet, és megkeresed azt az ítéletet, amelyről érdemes újra beszélni.
+:::
+
 ::: {.cel}
-A műhely végére képes leszel
+A gyakorlat végére képes leszel
 
 - páros összehasonlító mátrixot felírni és prioritásvektort számítani;
 - a konzisztenciát CI és CR alapján megítélni;
 - a leginkább ellentmondó ítéletet megtalálni.
 :::
 
-**Háttér:** [9. fejezet – AHP: páronkénti összehasonlítás](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/kezikonyv/fejezetek/09-ahp.html). A műhely a fejezet kártyáihoz tartozó interaktív nézeteket, a munkafüzetet, a notebookot és a feladatokat fogja össze.
+**Háttér:** [9. fejezet – AHP: páronkénti összehasonlítás](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/kezikonyv/fejezetek/09-ahp.html). A gyakorlatok a fejezet módszereit új helyzetekben próbálják ki; a fejezet szövegét nem ismétlik.
 
 ## Az alkalmazás {.unnumbered}
 
@@ -20,25 +24,70 @@ A műhely végére képes leszel
 
 [Az alkalmazás megnyitása külön lapon](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h09-ahp.html). A nézetek közvetlenül is elérhetők:
 
+::: {.content-visible when-format="html"}
+```{=html}
+<ul class="nezetsor"><li><a href="../alkalmazasok/h09-ahp.html#K05" target="_blank"><b>K05</b>Páros ítéletek és konzisztencia</a></li></ul>
+```
+:::
+
+::: {.content-hidden when-format="html"}
 - [K05 – Páros ítéletek és konzisztencia](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h09-ahp.html#K05)
+:::
 
 Minden nézet ugyanazt az ívet követi: előbb rögzíted a tippedet, aztán kísérletezel, végül egy mondatban leírod, melyik feltevésen múlik a következtetés. A bevitt adatok csak a saját böngésződben maradnak.
 
-## Feladatok {.unnumbered}
+## Gyakorlatok {.unnumbered}
 
-1. Tippeld meg a CR-t, ha a harmadik ítéletet megfordítod, majd ellenőrizd a **K05** nézetben.
-2. Hasonlítsd össze a sajátvektoros és a geometriai átlagos prioritásokat konzisztens és ellentmondó ítéletek mellett.
-3. Keresd meg azt a legkisebb változtatást, amellyel egy ellentmondó ítéletsor CR-je 0,10 alá kerül.
-4. Az **E09** munkafüzetben és az **N09** notebookban számold ki a CASE02 célcsoport-mátrixának súlyait (0,429; 0,143; 0,429).
+Minden gyakorlat egy döntési helyzettel indul. Előbb oldd meg a feladatot, és csak utána nyisd le az eredmény értelmezését.
+
+::: {.eset eset="5" title="1. gyakorlat – Egy ítélet megfordul"}
+**A helyzet.** A bizottság első ítéletsora következetes: a gazdaságosság kétszer olyan fontos, mint a környezet, és négyszer olyan fontos, mint a használhatóság; a környezet kétszer olyan fontos, mint a használhatóság. A következő ülésen valaki az utolsó ítéletet megfordítja.
+
+**A feladat.** Tippeld meg a CR értékét, ha a harmadik ítéletet (2) megfordítod (1/2), majd ellenőrizd a **K05** nézetben.
+
+::: {.ertelmezes}
+A következetes ítéletsor prioritásai 0,571; 0,286; 0,143, a CR pedig 0. A megfordított ítélettel λmax ≈ 3,217 és CR ≈ 0,187, ami a 0,10-es gyakorlati határ fölött van. Az alkalmazás meg is mutatja, melyik ítélet tér el leginkább a másik kettőből következő értéktől. Ez nem hibaüzenet, hanem meghívás egy beszélgetésre: mit gondol valójában a bizottság a környezet és a használhatóság viszonyáról?
+:::
+:::
+
+::: {.eset eset="3" title="2. gyakorlat – Két számítási mód, egy eredmény?"}
+**A helyzet.** Az elemző sajátvektorral számol, a táblázatkezelőben dolgozó kolléga geometriai átlaggal. A két eredmény majdnem azonos, és a bizottság nem érti, miért nem pontosan.
+
+**A feladat.** A **K05** nézetben hasonlítsd össze a sajátvektoros és a geometriai átlagos prioritásokat következetes és ellentmondó ítéletek mellett.
+
+::: {.ertelmezes}
+Következetes mátrixnál a két módszer pontosan ugyanazt adja. Ellentmondó ítéleteknél kissé eltérhetnek, mert másképp „simítják ki” az ellentmondást. Ha az eltérés számít a döntésben, az nem a módszer hibája, hanem jel, hogy az ítéleteket kell tisztázni.
+:::
+:::
+
+::: {.eset eset="4" title="3. gyakorlat – A legkisebb javítás"}
+**A helyzet.** A CR 0,187, és a bizottság elnöke azt kéri, „hozzátok rendbe”. Te nem szeretnéd a számokat addig igazítani, amíg a mutató szépen nem néz ki.
+
+**A feladat.** Keresd meg azt a legkisebb változtatást, amellyel az ellentmondó ítéletsor CR-je 0,10 alá kerül, és fogalmazd meg, kinek kell erről döntenie.
+
+::: {.ertelmezes}
+A környezet–használhatóság ítéletet 1/2-ről 1-re állítva (egy lépés a skálán) a CR 0,046-ra csökken. Ez azonban csak akkor elfogadható, ha a bizottság valóban így gondolja. Az ítéletek a döntéshozók preferenciáit fejezik ki; a javításnak a tisztázott preferencián kell alapulnia, nem a mutató kozmetikázásán. A jegyzőkönyvbe ezért az kerül, hogy ki és miért változtatta meg az ítéletet.
+:::
+:::
+
+::: {.eset eset="6" title="4. gyakorlat – A célcsoport súlyai"}
+**A helyzet.** A CASE02 egyik érintetti csoportja is elvégezte a páros összehasonlítást. A pénzügy azt kérdezi, egyeznek-e a súlyok a tankönyv referenciaértékeivel.
+
+**A feladat.** Az **E09** munkafüzetben és az **N09** notebookban számold ki a célcsoport-mátrix súlyait.
+
+::: {.ertelmezes}
+A helyes súlyok 0,429; 0,143; 0,429. Az első és a harmadik kritérium azonos súlya azt jelzi, hogy a csoport ezeket egyformán fontosnak tartja, a másodikat pedig harmadannyira. Ha a súlyok egyeznek, de a csoport meglepődik rajtuk, érdemes visszakérdezni: valóban ezt akarták mondani a páros ítéletekkel?
+:::
+:::
 
 ## Munkafüzet és notebook {.unnumbered}
 
-- **E09.xlsx** – [letöltés](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/munkafuzetek/E09.xlsx). Makró nélküli Excel-munkafüzet látható képletekkel; az *Ellenőrzés* lap a kézikönyv referenciaértékeivel veti össze az eredményt.
-- **N09.ipynb** – [megnyitás Google Colabban](https://colab.research.google.com/github/ComplexSystemsIntelligence/modellalapu-donteshozas/blob/main/gyakorlat/notebookok/N09.ipynb). A notebook a kézikönyv számait reprodukálja és ellenőrzi; a végén a fejezet Python-demói következnek, változtatás nélkül.
+- **E09.xlsx** (AHP-ítéletek) – [letöltés](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/munkafuzetek/E09.xlsx). Makró nélküli Excel-munkafüzet látható képletekkel; az *Ellenőrzés* lap a tankönyv referenciaértékeivel veti össze az eredményt.
+- **N09.ipynb** (AHP-ítéletek) – [megnyitás Google Colabban](https://colab.research.google.com/github/ComplexSystemsIntelligence/modellalapu-donteshozas/blob/main/gyakorlat/notebookok/N09.ipynb). A notebook a tankönyv számait reprodukálja és ellenőrzi; a végén a fejezet Python-demói következnek.
 
 ## Mintapromptok {.unnumbered}
 
-A mintapromptok általános nyelvi modellekkel használhatók. A válasz számait mindig vesd össze az alkalmazás, a munkafüzet vagy a notebook eredményével, és a ténybeli állításokat kösd forráshoz (lásd a kézikönyv 26. fejezetét).
+A mintapromptok általános nyelvi modellekkel használhatók. A válasz számait mindig vesd össze az alkalmazás, a munkafüzet vagy a notebook eredményével, és a ténybeli állításokat kösd forráshoz (lásd a tankönyv 26. fejezetét).
 
 ::: {.prompt title="1. mintaprompt"}
 Három kritériumot páronként hasonlítottunk össze a Saaty-skálán [ítéletek]. Számold ki a prioritásvektort és a konzisztenciahányadost, és mutasd meg a számítás lépéseit. Ha a CR meghaladja a 0,10-et, nevezd meg, melyik ítéletet érdemes újragondolni, de ne írd át helyettünk.

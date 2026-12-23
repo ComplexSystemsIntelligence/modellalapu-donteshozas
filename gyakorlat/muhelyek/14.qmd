@@ -1,7 +1,11 @@
 # Döntési fa visszagöngyölítése {#sec-muhely-14}
 
+::: {.helyzet title="Döntés közben: Odaér-e a gép a megnyitóra?"}
+Egy gépgyártó cég az új bemutatógépét egy nemzetközi szakvásárra viszi. A közúti szállítás olcsó, de a határátkelők miatt késhet; a légi szállítás drága, de biztos. Közben egy új továbbképzési szolgáltatás bevezetéséről is dönteni kell, és felmerült, hogy előtte piackutatást rendeljenek. Ebben a gyakorlatban döntési fát göngyölítesz vissza, a kockázati attitűdöt is beépíted, döntési küszöböt számolsz, és kiszámolod, mennyit ér egy információ, mielőtt megveszed.
+:::
+
 ::: {.cel}
-A műhely végére képes leszel
+A gyakorlat végére képes leszel
 
 - döntési fát felrajzolni és visszagöngyölítéssel megoldani;
 - a kockázati attitűdöt exponenciális hasznossággal és biztos egyenértékkel kezelni;
@@ -11,7 +15,7 @@ A műhely végére képes leszel
 - eldönteni, megéri-e egy információgyűjtés a díját.
 :::
 
-**Háttér:** [14. fejezet – Döntési fák, valószínűség és az információ értéke](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/kezikonyv/fejezetek/14-dontesi-fak.html). A műhely a fejezet kártyáihoz tartozó interaktív nézeteket, a munkafüzetet, a notebookot és a feladatokat fogja össze.
+**Háttér:** [14. fejezet – Döntési fák, valószínűség és az információ értéke](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/kezikonyv/fejezetek/14-dontesi-fak.html). A gyakorlatok a fejezet módszereit új helyzetekben próbálják ki; a fejezet szövegét nem ismétlik.
 
 ## Az alkalmazás {.unnumbered}
 
@@ -21,34 +25,95 @@ A műhely végére képes leszel
 ```
 :::
 
-[Az alkalmazás megnyitása külön lapon](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h14-dontesi-fa.html). A nézetek közvetlenül is elérhetők:
+A fejezethez két alkalmazás tartozik: [`h14-dontesi-fa`](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h14-dontesi-fa.html) és [`h14-informacio`](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h14-informacio.html). A nézetek közvetlenül is elérhetők:
 
+::: {.content-visible when-format="html"}
+```{=html}
+<ul class="nezetsor"><li><a href="../alkalmazasok/h14-dontesi-fa.html#K12" target="_blank"><b>K12</b>Visszagöngyölítés</a></li><li><a href="../alkalmazasok/h14-informacio.html#K13" target="_blank"><b>K13</b>Bayes, EVPI és EVSI</a></li></ul>
+```
+:::
+
+::: {.content-hidden when-format="html"}
 - [K12 – Visszagöngyölítés](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h14-dontesi-fa.html#K12)
-- [K13 – Bayes, EVPI és EVSI](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h14-dontesi-fa.html#K13)
+- [K13 – Bayes, EVPI és EVSI](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h14-informacio.html#K13)
+:::
 
 Minden nézet ugyanazt az ívet követi: előbb rögzíted a tippedet, aztán kísérletezel, végül egy mondatban leírod, melyik feltevésen múlik a következtetés. A bevitt adatok csak a saját böngésződben maradnak.
 
-## Feladatok {.unnumbered}
+## Gyakorlatok {.unnumbered}
 
-1. Tippeld meg a választást 0,4-es lekésési esélynél, majd ellenőrizd a **K12** nézetben.
-2. Állítsd a valószínűségek összegét 1-től eltérőre: mit jelez az alkalmazás?
-3. Keresd meg azt a kockázattűrést, amelynél a két jegy egyenértékű (R* ≈ 493).
-4. Számold ki a kockázatsemleges és a kockázatkerülő döntési küszöböt (0,5 és 0,339).
-5. Az **E14** munkafüzetben és az **N14** notebookban rajzold fel és oldd meg a CASE07 bevezetési döntésének fáját.
-6. Tippeld meg a poszteriort pozitív felmérés után, majd ellenőrizd a **K13** nézetben (0,727).
-7. Keresd meg azt a felmérési díjat, amelynél a felmérés már nem éri meg (EVSI = 9,6).
-8. Állítsd tökéletes jelzésre: teljesül-e az EVSI = EVPI?
-9. Vizsgáld meg, milyen priornál a legnagyobb az információ értéke.
-10. Az **E14b** munkafüzetben és az **N14b** notebookban számold újra a CASE07 értékeit (EV 6; EVPI 18; EVSI 9,6).
+Minden gyakorlat egy döntési helyzettel indul. Előbb oldd meg a feladatot, és csak utána nyisd le az eredmény értelmezését.
+
+::: {.eset eset="5" title="1. gyakorlat – Közúton vagy légi úton?"}
+**A helyzet.** A közúti szállítás 200 ezer forint, de 0,4 az esélye, hogy a gép nem ér oda a megnyitóra; ekkor a pótlás további 400 ezer forintba kerül. A légi szállítás biztosan odaér, 400 ezer forintért.
+
+**A feladat.** Tippeld meg, melyik szállítási módot választanád a várható költség alapján, majd ellenőrizd a **K12** nézetben. Ezután állítsd a valószínűségek összegét 1-től eltérőre: mit jelez az alkalmazás?
+
+::: {.ertelmezes}
+A közúti szállítás várható költsége 0,6 · 200 + 0,4 · 600 = 360 ezer Ft, kevesebb a légi 400-nál, ezért a kockázatsemleges döntéshozó a közúti szállítást választja. Ha a valószínűségek összege nem 1, a fa hibás: kimaradt egy kimenet, vagy kétszer szerepel ugyanaz. Az alkalmazás ezt jelzi, mert egy ilyen fa várható értéke értelmetlen.
+:::
+:::
+
+::: {.eset eset="3" title="2. gyakorlat – A pénzügyi és az értékesítési vezető"}
+**A helyzet.** Az értékesítési vezető számára a késés nemcsak 400 ezer forint, hanem elveszett üzleti lehetőség is. Ő akkor is a biztos megoldást választaná, ha a várható költsége nagyobb.
+
+**A feladat.** A **K12** nézetben kapcsold be a kockázati attitűdöt (R = 300 ezer Ft), olvasd le a közúti szállítás biztos egyenértékét, majd keresd meg azt a kockázattűrést, amelynél a két mód egyenértékű.
+
+::: {.ertelmezes}
+R = 300 mellett a közúti szállítás biztos egyenértéke 425 ezer Ft, több a légi 400-nál, ezért a kockázatkerülő döntéshozó a légi szállítást választja. A kockázati prémium 425 − 360 = 65 ezer Ft: ennyit hajlandó fizetni a bizonytalanság elkerüléséért. A két mód R ≈ 493 ezer Ft-nál egyenértékű; ennél nagyobb kockázattűrésnél már a közúti szállítás nyer. A vita tehát nem a számokról, hanem a kockázattűrésről szól, és ezt ki lehet mondani.
+:::
+:::
+
+::: {.eset eset="4" title="3. gyakorlat – A döntési szabály"}
+**A helyzet.** A cég minden évben több vásárra szállít, és az útvonalak késési esélye változó. Az ügyvezető egyszerű szabályt kér.
+
+**A feladat.** A **K12** nézetben számold ki a kockázatsemleges és a kockázatkerülő döntési küszöböt.
+
+::: {.ertelmezes}
+A kockázatsemleges küszöb p* = (400 − 200)/400 = 0,5: ha a késés esélye ennél kisebb, a közúti szállítás a jobb. R = 300-as kockázattűréssel a küszöb 0,339-re csökken. A szabály így hangzik: „közúton szállítunk, ha a késés esélye 34% alatt van, különben légi úton”. A feltételes szabály többet ér egyetlen ajánlásnál, mert a következő vásárra is érvényes.
+:::
+:::
+
+::: {.eset eset="6" title="4. gyakorlat – Sikerül-e a piac? – a felmérés után"}
+**A helyzet.** A képzési cég új szolgáltatása 0,4 eséllyel talál piacra. Egy piackutató cég felmérést ajánl: sikeres piac esetén 0,8 eséllyel jelez pozitívan, sikertelen piac esetén 0,2 eséllyel ad téves riasztást.
+
+**A feladat.** Tippeld meg a sikeres piac valószínűségét pozitív felmérés után, majd ellenőrizd a **K13** nézetben.
+
+::: {.ertelmezes}
+A pozitív jelzés valószínűsége 0,8 · 0,4 + 0,2 · 0,6 = 0,44, a poszterior 0,32/0,44 ≈ 0,727. A felmérés tehát jelentősen javítja a becslést, de a pozitív eredmény után is minden negyedik esetben sikertelen a piac. Ezt érdemes természetes gyakoriságokkal elmondani: 100 hasonló szolgáltatásból 44-nél jön pozitív jelzés, és közülük 32 sikeres.
+:::
+:::
+
+::: {.eset eset="2" title="5. gyakorlat – Mennyit ér a felmérés?"}
+**A helyzet.** A piackutató cég ajánlata 12 millió forint. Az igazgató azt kérdezi, megéri-e.
+
+**A feladat.** A **K13** nézetben olvasd le a tökéletes és a mintainformáció várható értékét, és keresd meg azt a felmérési díjat, amelynél a felmérés már nem éri meg. Állítsd a jelzést tökéletesre: teljesül-e, hogy EVSI = EVPI?
+
+::: {.ertelmezes}
+A bevezetés várható értéke 6, a tökéletes információé (EVPI) 18, a felmérésé (EVSI) 9,6 millió Ft. Az EVSI a legnagyobb ár, amelyet a felmérésért érdemes fizetni: 12 millió forintért tehát nem éri meg. Tökéletes jelzésnél az EVSI eléri az EVPI-t, de nem lépheti túl, mert egy tökéletlen jelzés legfeljebb annyit érhet, mint a teljes bizonyosság. Az információ akkor ér a legtöbbet, amikor a döntés a prior mellett bizonytalan.
+:::
+:::
+
+::: {.eset eset="5" title="6. gyakorlat – A saját döntési fád"}
+**A helyzet.** A bevezetési döntés fáját a vezetői értekezletre kell elkészíteni, a számításokkal együtt.
+
+**A feladat.** Az **E14** munkafüzetben és az **N14** notebookban oldd meg a szállítási döntést, az **E14b** munkafüzetben és az **N14b** notebookban pedig számold újra a bevezetési döntés információértékét.
+
+::: {.ertelmezes}
+A munkafüzetek a tankönyv referenciaértékeit ellenőrzik (360; 425; 0,5; 0,339, illetve 6; 18; 9,6). Ha a saját fádban a valószínűségek gyakoriságból származnak, jelöld a forrásukat; ha szubjektívek, jelöld, ki becsülte őket. A fa ereje az, hogy a vita a valószínűségekről és a következményekről szólhat, nem arról, ki a bátrabb.
+:::
+:::
 
 ## Munkafüzet és notebook {.unnumbered}
 
-- **E14.xlsx** – [letöltés](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/munkafuzetek/E14.xlsx). Makró nélküli Excel-munkafüzet látható képletekkel; az *Ellenőrzés* lap a kézikönyv referenciaértékeivel veti össze az eredményt.
-- **N14.ipynb** – [megnyitás Google Colabban](https://colab.research.google.com/github/ComplexSystemsIntelligence/modellalapu-donteshozas/blob/main/gyakorlat/notebookok/N14.ipynb). A notebook a kézikönyv számait reprodukálja és ellenőrzi; a végén a fejezet Python-demói következnek, változtatás nélkül.
+- **E14.xlsx** (Döntési fa visszagöngyölítése) – [letöltés](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/munkafuzetek/E14.xlsx). Makró nélküli Excel-munkafüzet látható képletekkel; az *Ellenőrzés* lap a tankönyv referenciaértékeivel veti össze az eredményt.
+- **N14.ipynb** (Döntési fa visszagöngyölítése) – [megnyitás Google Colabban](https://colab.research.google.com/github/ComplexSystemsIntelligence/modellalapu-donteshozas/blob/main/gyakorlat/notebookok/N14.ipynb). A notebook a tankönyv számait reprodukálja és ellenőrzi; a végén a fejezet Python-demói következnek.
+- **E14b.xlsx** (Az információ értéke) – [letöltés](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/munkafuzetek/E14b.xlsx). Makró nélküli Excel-munkafüzet látható képletekkel; az *Ellenőrzés* lap a tankönyv referenciaértékeivel veti össze az eredményt.
+- **N14b.ipynb** (Az információ értéke) – [megnyitás Google Colabban](https://colab.research.google.com/github/ComplexSystemsIntelligence/modellalapu-donteshozas/blob/main/gyakorlat/notebookok/N14b.ipynb). A notebook a tankönyv számait reprodukálja és ellenőrzi; a végén a fejezet Python-demói következnek.
 
 ## Mintapromptok {.unnumbered}
 
-A mintapromptok általános nyelvi modellekkel használhatók. A válasz számait mindig vesd össze az alkalmazás, a munkafüzet vagy a notebook eredményével, és a ténybeli állításokat kösd forráshoz (lásd a kézikönyv 26. fejezetét).
+A mintapromptok általános nyelvi modellekkel használhatók. A válasz számait mindig vesd össze az alkalmazás, a munkafüzet vagy a notebook eredményével, és a ténybeli állításokat kösd forráshoz (lásd a tankönyv 26. fejezetét).
 
 ::: {.prompt title="1. mintaprompt"}
 Egy döntési helyzetet írok le [leírás]. Rajzold fel a döntési fát szövegesen (döntési, véletlen és végcsomópontok, valószínűségek, kimenetek), és ellenőrizd, hogy minden véletlen csomópontban 1 a valószínűségek összege. A valószínűségeket ne találd ki: ahol hiányoznak, kérdezz.
@@ -79,16 +144,16 @@ Fogalmazz meg legfeljebb 100 szóban egy indoklást arról, miért éri meg (vag
 
 ::: {.onell}
 1. Mi a visszagöngyölítés?
-2. Mit jelent, hogy a korai jegy biztos egyenértéke 425 (R = 300)?
-3. Mi a kockázatsemleges döntési küszöb a vonatpéldában?
+2. Mit jelent, hogy a közúti szállítás biztos egyenértéke 425 ezer Ft (R = 300)?
+3. Mi a kockázatsemleges döntési küszöb a szállítási példában?
 4. Miért nem lehet az EVSI nagyobb az EVPI-nél?
 5. Mikor ér az információ a legtöbbet?
 6. Mi a P(+) a CASE07-ben?
 
 ::: {.megoldas}
 1. A fa megoldása a végpontoktól visszafelé: a véletlen csomópontban várható értéket, a döntési csomópontban a legjobb ágat vesszük.
-2. Hogy a kockázatkerülő döntéshozó a korai jegy kockázatos kimenetét egy biztos 425-ös költséggel tartja egyenértékűnek, ezért a biztos 400-as későbbi jegyet választja.
-3. p* = (400 − 200)/400 = 0,5; ennél nagyobb lekésési esélynél a későbbi jegy a jobb.
+2. Hogy a kockázatkerülő döntéshozó a közúti szállítás kockázatos kimenetét egy biztos 425 ezer forintos költséggel tartja egyenértékűnek, ezért a biztos 400 ezer forintos légi szállítást választja.
+3. p* = (400 − 200)/400 = 0,5; ennél nagyobb késési esélynél a légi szállítás a jobb.
 4. Mert a tökéletes információ minden bizonytalanságot megszüntet; egy tökéletlen jelzés legfeljebb ennyit érhet.
 5. Amikor a döntés a prior mellett bizonytalan, vagyis a jelzés megváltoztathatja a választást; ha a döntés minden jelzés mellett ugyanaz, az információ értéke nulla.
 6. 0,8 · 0,4 + 0,2 · 0,6 = 0,44.

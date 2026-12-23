@@ -1,7 +1,11 @@
 # Szimulációs eloszlás {#sec-muhely-15}
 
+::: {.helyzet title="Döntés közben: Belefér-e a 13 millió?"}
+A pénzügyi igazgató egyetlen kérdést tesz fel a flottajavaslatról: mekkora az esélye, hogy az ötéves költség túllépi a 13 millió forintos keretet? Az átlagos költség erre nem felel, mert az energiaár és a javítások bizonytalanok, és együtt mozognak. Ebben a gyakorlatban Monte Carlo-szimulációval felelsz a kérdésre, megnézed, miért simul a sok kis hatás összege harang alakúvá (és mikor nem), folyamatképességet számolsz, és szétválasztod a szerencsét a képességtől.
+:::
+
 ::: {.cel}
-A műhely végére képes leszel
+A gyakorlat végére képes leszel
 
 - Monte Carlo-szimulációt bemeneti eloszlásokkal és függőséggel felépíteni;
 - kvantiliseket, túllépési esélyt és szimulációs hibát értelmezni;
@@ -11,7 +15,7 @@ A műhely végére képes leszel
 - sikersorozatok szerencse által magyarázható gyakoriságát becsülni.
 :::
 
-**Háttér:** [15. fejezet – Monte Carlo-szimuláció és bizonytalan következmények](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/kezikonyv/fejezetek/15-monte-carlo.html). A műhely a fejezet kártyáihoz tartozó interaktív nézeteket, a munkafüzetet, a notebookot és a feladatokat fogja össze.
+**Háttér:** [15. fejezet – Monte Carlo-szimuláció és bizonytalan következmények](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/kezikonyv/fejezetek/15-monte-carlo.html). A gyakorlatok a fejezet módszereit új helyzetekben próbálják ki; a fejezet szövegét nem ismétlik.
 
 ## Az alkalmazás {.unnumbered}
 
@@ -23,33 +27,93 @@ A műhely végére képes leszel
 
 [Az alkalmazás megnyitása külön lapon](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h15-szimulacio.html). A nézetek közvetlenül is elérhetők:
 
+::: {.content-visible when-format="html"}
+```{=html}
+<ul class="nezetsor"><li><a href="../alkalmazasok/h15-szimulacio.html#D38" target="_blank"><b>D38</b>Monte Carlo-költségmodell</a></li><li><a href="../alkalmazasok/h15-szimulacio.html#K28" target="_blank"><b>K28</b>Centrális határeloszlás-tétel</a></li><li><a href="../alkalmazasok/h15-szimulacio.html#K29" target="_blank"><b>K29</b>Folyamatképesség és hat szigma</a></li><li><a href="../alkalmazasok/h15-szimulacio.html#K30" target="_blank"><b>K30</b>Szerencse és képesség</a></li></ul>
+```
+:::
+
+::: {.content-hidden when-format="html"}
 - [D38 – Monte Carlo-költségmodell](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h15-szimulacio.html#D38)
 - [K28 – Centrális határeloszlás-tétel](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h15-szimulacio.html#K28)
 - [K29 – Folyamatképesség és hat szigma](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h15-szimulacio.html#K29)
 - [K30 – Szerencse és képesség](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h15-szimulacio.html#K30)
+:::
 
 Minden nézet ugyanazt az ívet követi: előbb rögzíted a tippedet, aztán kísérletezel, végül egy mondatban leírod, melyik feltevésen múlik a következtetés. A bevitt adatok csak a saját böngésződben maradnak.
 
-## Feladatok {.unnumbered}
+## Gyakorlatok {.unnumbered}
 
-1. Tippeld meg, melyik jelöltnél legnagyobb a keret túllépésének esélye, majd ellenőrizd a **D38** nézetben.
-2. Kapcsold be a rögzített mintatáblát: egyeznek-e a számok a munkafüzettel és a notebookkal?
-3. Állítsd a korrelációt 0-ra: hogyan változik a P(D olcsóbb, mint A)? (16,4% helyett 18,6%)
-4. Növeld a javítási esélyt: melyik jelölt kockázata nő a legjobban?
-5. Figyeld a konvergenciagörbét: hány minta kell ahhoz, hogy az A–D különbség becslése stabil legyen?
-6. A **K28** nézetben futtasd az animációt kockával, exponenciális és Cauchy-eloszlással. Melyiknél nem simul a hisztogram normálissá, és miért?
-7. A **K29** nézetben számold ki Évi gépének Cp- és Cpk-értékét (1,11 és 0,94), majd hasonlítsd össze a középre állítás és a szóráscsökkentés hatását a selejtre.
-8. A **K30** nézetben becsüld meg, ezer kezelőből hánynak lesz öt győztes éve pusztán szerencséből (kb. 31). Mennyi idő kell, hogy a képességes kis csoport elváljon a szerencsésektől?
-9. Az **E15** munkafüzetben a rögzített mintatáblán, az **N15** notebookban 20 000 mintán számold újra az eredményeket.
+Minden gyakorlat egy döntési helyzettel indul. Előbb oldd meg a feladatot, és csak utána nyisd le az eredmény értelmezését.
+
+::: {.eset eset="5" title="1. gyakorlat – Kinél a legnagyobb a túllépés esélye?"}
+**A helyzet.** A D jelölt átlagos ötéves költsége kisebb, mint a B-é. A flottafelelős ezért azt mondja, a D a biztonságosabb választás.
+
+**A feladat.** Tippeld meg, melyik jelöltnél a legnagyobb a 13 millió Ft-os keret túllépésének esélye, majd ellenőrizd a **D38** nézetben. Növeld a javítási esélyt: melyik jelölt kockázata nő a legjobban?
+
+::: {.ertelmezes}
+A D-nél a legnagyobb (kb. 7,7%), de a B is közel van (kb. 7,6%); az A-nál csak 0,3%. A D átlaga kisebb, de a ritka, nagy javítási tétel miatt vastagabb a jobb oldali farka. A javítási esély növelése ezért a D kockázatát emeli a legjobban. A tanulság: az átlag és a kockázat két külön kérdés, és a keret túllépéséről a farok mond valamit, nem a közép.
+:::
+:::
+
+::: {.eset eset="3" title="2. gyakorlat – Közös ok, együtt mozgó költségek"}
+**A helyzet.** Az elemző az energiaárat és a javítási költséget egymástól függetlenül szimulálta. A pénzügy szerint az energiaár mindkét jelölt költségét egyszerre mozgatja.
+
+**A feladat.** A **D38** nézetben állítsd a korrelációt 0-ra, és nézd meg, hogyan változik annak esélye, hogy a D olcsóbb az A-nál. Kapcsold be a rögzített mintatáblát is, és figyeld a konvergenciagörbét.
+
+::: {.ertelmezes}
+A korreláció kikapcsolásával a P(D olcsóbb, mint A) 16,4%-ról 18,6%-ra nő. Korrelált bemeneteknél a közös tényező mindkét költséget együtt mozgatja, ezért a különbség szórása kisebb. A függőség elhagyása tehát nem egyszerűsítés, hanem más kérdésre adott válasz. A konvergenciagörbe azt mutatja, hány minta kell ahhoz, hogy a becslés ne ingadozzon: a szimulációs hiba a mintaszám négyzetgyökével csökken.
+:::
+:::
+
+::: {.eset eset="4" title="3. gyakorlat – Mikor lesz harang a hisztogram?"}
+**A helyzet.** A minőségügyi vezető szerint „a sok kis hatás összege mindig normális eloszlású”, ezért elég az átlag és a szórás.
+
+**A feladat.** A **K28** nézetben futtasd az animációt kockával, exponenciális és Cauchy-eloszlással. Melyiknél nem simul a hisztogram normálissá, és miért?
+
+::: {.ertelmezes}
+A kocka és az exponenciális eloszlás összegei néhány tucat tag után harang alakúak lesznek. A Cauchy-eloszlásé nem: ennek nincs véges várható értéke és szórása, ezért a centrális határeloszlás-tétel feltétele nem teljesül. A gyakorlatban ez a nagyon vastag farkú jelenségekre figyelmeztet (például a ritka, de óriási károkra): ott az átlag nem stabilizálódik, és a normális közelítés veszélyes.
+:::
+:::
+
+::: {.eset eset="6" title="4. gyakorlat – Hány selejt jut egymillió szeletre?"}
+**A helyzet.** Évi csomagológépe átlagosan 50,3 g-os szeleteket vág 0,6 g-os szórással; a tűrés 48–52 g. A vevő ppm-ben kéri a selejtarányt.
+
+**A feladat.** A **K29** nézetben számold ki a gép Cp- és Cpk-értékét, majd hasonlítsd össze a középre állítás és a szóráscsökkentés hatását.
+
+::: {.ertelmezes}
+Cp = 1,11 és Cpk = 0,94; kb. 2370 ppm selejt, szinte mind a felső határ fölött. Középre állítva kb. 860 ppm, 0,4 g-os szórással kb. 0,6 ppm. A középre állítás olcsó és gyors, a szóráscsökkentés drágább, de nagyságrendekkel többet ér. A döntéshez a kettő árát kell összevetni a selejt árával.
+:::
+:::
+
+::: {.eset eset="2" title="5. gyakorlat – Szerencse vagy képesség?"}
+**A helyzet.** Egy befektetési alapkezelő öt egymást követő évben verte a piacot. A vállalat pénzügyi bizottsága rá bízná a nyugdíjalap kezelését.
+
+**A feladat.** A **K30** nézetben becsüld meg, ezer kezelőből hánynak lesz öt győztes éve pusztán szerencséből, és vizsgáld meg, mennyi idő kell, hogy a képességes kis csoport elváljon a szerencsésektől.
+
+::: {.ertelmezes}
+Átlagosan 1000/2⁵ ≈ 31 kezelőnek, akkor is, ha senkinek sincs különleges képessége. A tankönyv szimulációjában 28 kezelő nyerte meg az első öt évet, és 106-nak volt valahol legalább ötéves sorozata. Öt jó év tehát sok kezelő között nem bizonyíték. A képesség csak hosszú idősoron, sok kísérlet után válik el a szerencsétől; a bizottságnak ezért a módszert és a kockázatkezelést is meg kell vizsgálnia, nem csak az eredményt.
+:::
+:::
+
+::: {.eset eset="5" title="6. gyakorlat – Ugyanaz a szám három eszközben"}
+**A helyzet.** A pénzügy a munkafüzetben, az elemző a notebookban, a bizottság az alkalmazásban nézi a szimulációt, és mindenki kicsit más számot lát.
+
+**A feladat.** Az **E15** munkafüzetben a rögzített mintatáblán, az **N15** notebookban 20 000 mintán számold újra az eredményeket.
+
+::: {.ertelmezes}
+A rögzített mintatáblán a munkafüzet, a notebook és az alkalmazás ugyanazt a számot adja; a 20 000 mintás futás kissé eltérhet, de a szimulációs hibán belül. Ha a jelentésben szimulációs eredmény szerepel, mindig írd mellé a mintaszámot és a kezdőértéket, különben az eltérésekről fog szólni a vita.
+:::
+:::
 
 ## Munkafüzet és notebook {.unnumbered}
 
-- **E15.xlsx** – [letöltés](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/munkafuzetek/E15.xlsx). Makró nélküli Excel-munkafüzet látható képletekkel; az *Ellenőrzés* lap a kézikönyv referenciaértékeivel veti össze az eredményt.
-- **N15.ipynb** – [megnyitás Google Colabban](https://colab.research.google.com/github/ComplexSystemsIntelligence/modellalapu-donteshozas/blob/main/gyakorlat/notebookok/N15.ipynb). A notebook a kézikönyv számait reprodukálja és ellenőrzi; a végén a fejezet Python-demói következnek, változtatás nélkül.
+- **E15.xlsx** (Szimulációs eloszlás) – [letöltés](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/munkafuzetek/E15.xlsx). Makró nélküli Excel-munkafüzet látható képletekkel; az *Ellenőrzés* lap a tankönyv referenciaértékeivel veti össze az eredményt.
+- **N15.ipynb** (Szimulációs eloszlás) – [megnyitás Google Colabban](https://colab.research.google.com/github/ComplexSystemsIntelligence/modellalapu-donteshozas/blob/main/gyakorlat/notebookok/N15.ipynb). A notebook a tankönyv számait reprodukálja és ellenőrzi; a végén a fejezet Python-demói következnek.
 
 ## Mintapromptok {.unnumbered}
 
-A mintapromptok általános nyelvi modellekkel használhatók. A válasz számait mindig vesd össze az alkalmazás, a munkafüzet vagy a notebook eredményével, és a ténybeli állításokat kösd forráshoz (lásd a kézikönyv 26. fejezetét).
+A mintapromptok általános nyelvi modellekkel használhatók. A válasz számait mindig vesd össze az alkalmazás, a munkafüzet vagy a notebook eredményével, és a ténybeli állításokat kösd forráshoz (lásd a tankönyv 26. fejezetét).
 
 ::: {.prompt title="1. mintaprompt"}
 Egy költségmodell bizonytalan bemenetei: [lista]. Javasolj mindegyikhez eloszlástípust és paramétert indoklással, és jelezd, mely bemenetek lehetnek korreláltak. Adatot ne találj ki; ahol nincs alap, javasolj tartományt és jelöld bizonytalannak.

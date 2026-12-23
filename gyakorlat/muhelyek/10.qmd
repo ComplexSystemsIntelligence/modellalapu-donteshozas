@@ -1,14 +1,18 @@
 # TOPSIS-geometria {#sec-muhely-10}
 
+::: {.helyzet title="Döntés közben: Közel a legjobbhoz, távol a legrosszabbtól"}
+A tanácsadó cég a flottaválasztást TOPSIS-szal is kiszámolta, és más rangsort kapott, mint a bizottság súlyozott összege. Az igazgató azt kérdezi, melyiknek higgyen. Ebben a gyakorlatban végigviszed a TOPSIS lépéseit, megkeresed, mitől tér el az additív rangsortól, és kipróbálod, mi történik, ha egy esélytelen jelölt is bekerül a versenybe.
+:::
+
 ::: {.cel}
-A műhely végére képes leszel
+A gyakorlat végére képes leszel
 
 - a TOPSIS lépéseit (normalizálás, súlyozás, ideálok, távolságok, közelség) elvégezni;
 - a TOPSIS és az additív modell eltérő rangsorát értelmezni;
 - a rangsorfordulás jelenségét felismerni.
 :::
 
-**Háttér:** [10. fejezet – TOPSIS és az ideális megoldás közelsége](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/kezikonyv/fejezetek/10-topsis.html). A műhely a fejezet kártyáihoz tartozó interaktív nézeteket, a munkafüzetet, a notebookot és a feladatokat fogja össze.
+**Háttér:** [10. fejezet – TOPSIS és az ideális megoldás közelsége](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/kezikonyv/fejezetek/10-topsis.html). A gyakorlatok a fejezet módszereit új helyzetekben próbálják ki; a fejezet szövegét nem ismétlik.
 
 ## Az alkalmazás {.unnumbered}
 
@@ -20,25 +24,70 @@ A műhely végére képes leszel
 
 [Az alkalmazás megnyitása külön lapon](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h10-topsis.html). A nézetek közvetlenül is elérhetők:
 
+::: {.content-visible when-format="html"}
+```{=html}
+<ul class="nezetsor"><li><a href="../alkalmazasok/h10-topsis.html#K06" target="_blank"><b>K06</b>Ideálpont és közelség</a></li></ul>
+```
+:::
+
+::: {.content-hidden when-format="html"}
 - [K06 – Ideálpont és közelség](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h10-topsis.html#K06)
+:::
 
 Minden nézet ugyanazt az ívet követi: előbb rögzíted a tippedet, aztán kísérletezel, végül egy mondatban leírod, melyik feltevésen múlik a következtetés. A bevitt adatok csak a saját böngésződben maradnak.
 
-## Feladatok {.unnumbered}
+## Gyakorlatok {.unnumbered}
 
-1. Tippeld meg az utolsó helyet, majd ellenőrizd a **K06** nézetben (D > C > B > A).
-2. Állítsd a súlyokat úgy, hogy a TOPSIS és az additív rangsor megegyezzen. Mit tanulsz ebből a két módszer feltevéseiről?
-3. Válassz kritériumpárt a kétdimenziós képhez, és magyarázd meg, miért kerül C a TOPSIS-ban A elé.
-4. Az **E10** munkafüzetben és az **N10** notebookban számold újra a közelségeket, és add hozzá a kézikönyv dominált F jelöltjét: mi történik a sorrenddel?
+Minden gyakorlat egy döntési helyzettel indul. Előbb oldd meg a feladatot, és csak utána nyisd le az eredmény értelmezését.
+
+::: {.eset eset="5" title="1. gyakorlat – Ki lesz az utolsó?"}
+**A helyzet.** A négy előszűrt jelölt közül a bizottság szerint a C az esélytelen, mert drága. A tanácsadó szerint nem ő az utolsó.
+
+**A feladat.** Tippeld meg az utolsó helyet a TOPSIS szerint, majd ellenőrizd a **K06** nézetben.
+
+::: {.ertelmezes}
+A TOPSIS sorrendje D > C > B > A: az additív modellben második A itt utolsó, a C pedig második. A TOPSIS ugyanis vektorral normalizál, és a pozitív, illetve a negatív ideáltól mért távolság arányát nézi; a C a kibocsátásban és a komfortban közel van az ideálhoz, és ez a geometriában többet nyom, mint a súlyozott összegben. A módszerválasztás tehát nem semleges: a két módszer másképp méri a jóságot.
+:::
+:::
+
+::: {.eset eset="3" title="2. gyakorlat – Mikor egyezik a két rangsor?"}
+**A helyzet.** Az igazgató azt szeretné, ha a két módszer ugyanazt mondaná, mert akkor „biztos lehetne a dolgában”.
+
+**A feladat.** A **K06** nézetben állítsd a súlyokat úgy, hogy a TOPSIS és az additív rangsor megegyezzen. Mit tanulsz ebből a két módszer feltevéseiről?
+
+::: {.ertelmezes}
+Az egyezés elérhető, de csak bizonyos súlyokkal; ez azt mutatja, hogy az eltérés a normalizálás és az aggregálás különbségéből fakad, nem számolási hibából. Az egyező rangsor nem bizonyíték, hanem egy olyan pont a súlytérben, ahol a két modell feltevései ugyanarra vezetnek. Ha a döntés csak itt stabil, azt ki kell mondani.
+:::
+:::
+
+::: {.eset eset="4" title="3. gyakorlat – Miért előzi meg a C az A-t?"}
+**A helyzet.** A bizottság egyik tagja nem érti, hogyan kerülhet egy drágább jelölt egy olcsóbb elé, ha a költség a legfontosabb szempont.
+
+**A feladat.** A **K06** nézetben válassz kritériumpárt a kétdimenziós képhez, és magyarázd meg, miért kerül a C a TOPSIS-ban az A elé.
+
+::: {.ertelmezes}
+A kétdimenziós képen látszik, hogy az A a költségben az ideális ponton van, de a kibocsátásban messze esik tőle, míg a C több szempontból is közepesen közel van. A TOPSIS euklideszi távolsága a nagy eltérést erősen bünteti, így az egyetlen nagyon rossz értéket többre számolja, mint a súlyozott összeg. Ez a módszer tulajdonsága, és akkor jó, ha a döntéshozó valóban így gondolkodik a kiugróan rossz értékekről.
+:::
+:::
+
+::: {.eset eset="6" title="4. gyakorlat – Egy esélytelen jelölt felborítja a sorrendet"}
+**A helyzet.** Az utolsó pillanatban beérkezik egy hatodik ajánlat, az F. Mindenki látja, hogy esélytelen: a B minden szempontból jobb nála.
+
+**A feladat.** Az **E10** munkafüzetben és az **N10** notebookban számold újra a közelségeket, és add hozzá az F jelöltet (12 millió Ft, 200 g/km, 250 km, 8 nap, 7 szervizpont, 60 komfortpont). Mi történik a sorrenddel?
+
+::: {.ertelmezes}
+Az eredeti négy jelölt sorrendje D > C > B > A-ról D > B > C > A-ra változik: a B és a C helyet cserél, pedig az F egyikükkel sem versenyképes. Ez a rangsorfordulás. A TOPSIS normalizálása és ideálpontjai a jelölthalmazból számolódnak, ezért egy dominált jelölt is elmozdíthatja őket. Rögzített horgonyú additív modellben ilyen nem fordulhat elő – a két módszer közti választásnál ez is szempont.
+:::
+:::
 
 ## Munkafüzet és notebook {.unnumbered}
 
-- **E10.xlsx** – [letöltés](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/munkafuzetek/E10.xlsx). Makró nélküli Excel-munkafüzet látható képletekkel; az *Ellenőrzés* lap a kézikönyv referenciaértékeivel veti össze az eredményt.
-- **N10.ipynb** – [megnyitás Google Colabban](https://colab.research.google.com/github/ComplexSystemsIntelligence/modellalapu-donteshozas/blob/main/gyakorlat/notebookok/N10.ipynb). A notebook a kézikönyv számait reprodukálja és ellenőrzi; a végén a fejezet Python-demói következnek, változtatás nélkül.
+- **E10.xlsx** (TOPSIS-geometria) – [letöltés](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/munkafuzetek/E10.xlsx). Makró nélküli Excel-munkafüzet látható képletekkel; az *Ellenőrzés* lap a tankönyv referenciaértékeivel veti össze az eredményt.
+- **N10.ipynb** (TOPSIS-geometria) – [megnyitás Google Colabban](https://colab.research.google.com/github/ComplexSystemsIntelligence/modellalapu-donteshozas/blob/main/gyakorlat/notebookok/N10.ipynb). A notebook a tankönyv számait reprodukálja és ellenőrzi; a végén a fejezet Python-demói következnek.
 
 ## Mintapromptok {.unnumbered}
 
-A mintapromptok általános nyelvi modellekkel használhatók. A válasz számait mindig vesd össze az alkalmazás, a munkafüzet vagy a notebook eredményével, és a ténybeli állításokat kösd forráshoz (lásd a kézikönyv 26. fejezetét).
+A mintapromptok általános nyelvi modellekkel használhatók. A válasz számait mindig vesd össze az alkalmazás, a munkafüzet vagy a notebook eredményével, és a ténybeli állításokat kösd forráshoz (lásd a tankönyv 26. fejezetét).
 
 ::: {.prompt title="1. mintaprompt"}
 Ellenőrizd az alábbi TOPSIS-számítás lépéseit [táblázat]: a vektornormalizálást, a súlyozást, az ideális és az anti-ideális pontot a kritériumok iránya szerint, és a közelséget. Jelöld, ha valamelyik lépésben hiba van.

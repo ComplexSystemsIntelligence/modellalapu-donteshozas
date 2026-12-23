@@ -1,7 +1,11 @@
 # Portfólióválasztó {#sec-muhely-13}
 
+::: {.helyzet title="Döntés közben: Hét jó projekt, pénz négyre"}
+A fejlesztési bizottság elé hét projektjavaslat kerül. Mind jó, de a költségkeret és a munkaóra-keret együtt legfeljebb négyre elég, és két projekt egymástól is függ. A bizottság szokása az, hogy a legjobb pontszámú javaslatokat sorban finanszírozza, amíg a pénz tart. Ebben a gyakorlatban megmutatod, miért nem ez a legjobb csomag, és két további erőforrás-elosztási feladatot is megoldasz: egy termelési programot és egy feladatkiosztást.
+:::
+
 ::: {.cel}
-A műhely végére képes leszel
+A gyakorlat végére képes leszel
 
 - bináris portfólióválasztási feladatot felírni és teljes felsorolással megoldani;
 - a Pareto-frontot és a támogatott pontokat azonosítani;
@@ -10,7 +14,7 @@ A műhely végére képes leszel
 - hozzárendelési feladatot a magyar módszerrel megoldani.
 :::
 
-**Háttér:** [13. fejezet – Erőforrás-elosztás és többcélú optimalizálás](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/kezikonyv/fejezetek/13-portfolio.html). A műhely a fejezet kártyáihoz tartozó interaktív nézeteket, a munkafüzetet, a notebookot és a feladatokat fogja össze.
+**Háttér:** [13. fejezet – Erőforrás-elosztás és többcélú optimalizálás](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/kezikonyv/fejezetek/13-portfolio.html). A gyakorlatok a fejezet módszereit új helyzetekben próbálják ki; a fejezet szövegét nem ismétlik.
 
 ## Az alkalmazás {.unnumbered}
 
@@ -22,30 +26,92 @@ A műhely végére képes leszel
 
 [Az alkalmazás megnyitása külön lapon](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h13-portfolio.html). A nézetek közvetlenül is elérhetők:
 
+::: {.content-visible when-format="html"}
+```{=html}
+<ul class="nezetsor"><li><a href="../alkalmazasok/h13-portfolio.html#K11" target="_blank"><b>K11</b>Csomagok és Pareto-front</a></li><li><a href="../alkalmazasok/h13-portfolio.html#K27" target="_blank"><b>K27</b>Lineáris programozás grafikusan</a></li><li><a href="../alkalmazasok/h13-portfolio.html#K26" target="_blank"><b>K26</b>A magyar módszer lépésenként</a></li></ul>
+```
+:::
+
+::: {.content-hidden when-format="html"}
 - [K11 – Csomagok és Pareto-front](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h13-portfolio.html#K11)
 - [K27 – Lineáris programozás grafikusan](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h13-portfolio.html#K27)
 - [K26 – A magyar módszer lépésenként](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h13-portfolio.html#K26)
+:::
 
 Minden nézet ugyanazt az ívet követi: előbb rögzíted a tippedet, aztán kísérletezel, végül egy mondatban leírod, melyik feltevésen múlik a következtetés. A bevitt adatok csak a saját böngésződben maradnak.
 
-## Feladatok {.unnumbered}
+## Gyakorlatok {.unnumbered}
 
-1. Tippeld meg a megengedett csomagok számát, majd ellenőrizd a **K11** nézetben (92).
-2. Kapcsold ki a függőségi és a kizárási szabályt: hány csomaggal több lesz megengedett, és változik-e az optimum?
-3. Keress olyan Pareto-pontot, amelyet a súlyozott összeg semmilyen súlynál nem talál meg, az epszilon-korlát viszont igen.
-4. Hasonlítsd össze a mohó (eredmény/költség arány szerinti) választást az optimummal.
-5. A **K27** nézetben keresd meg Nóra optimális termelési programját (20 kenyér, 60 csiga, 180 ezer Ft), és olvasd le az árnyékárakat. Mennyivel nő a nyereség, ha a munkaidő-korlát 80-ról 81-re nő?
-6. A **K26** nézetben futtasd lépésenként a magyar módszert Gergő csapatára. Mennyivel jobb az optimum (13 óra) a mohó hozzárendelésnél (19 óra)?
-7. Az **E13** munkafüzetben és az **N13** notebookban sorold fel a 256 csomagot, és ellenőrizd a P2+P3+P4+P5 optimumot (33; 16).
+Minden gyakorlat egy döntési helyzettel indul. Előbb oldd meg a feladatot, és csak utána nyisd le az eredmény értelmezését.
+
+::: {.eset eset="5" title="1. gyakorlat – Hány csomag fér bele?"}
+**A helyzet.** A hét projektből 256 csomag állítható össze. A két keret és a két szabály (P4 csak P2-vel, P1 és P7 kizárja egymást) sokat kizár.
+
+**A feladat.** Tippeld meg a megengedett csomagok számát, majd ellenőrizd a **K11** nézetben. Ezután kapcsold ki a függőségi és a kizárási szabályt: hány csomaggal több lesz megengedett, és változik-e az optimum?
+
+::: {.ertelmezes}
+A 256 csomagból 92 megengedett. Az eredményértéket maximalizáló optimum a P2 + P3 + P4 + P5 csomag (eredmény 33, fenntarthatóság 16), amely mindkét keretet pontosan kimeríti. A szabályok kikapcsolásával több csomag lesz megengedett; ha az optimum is változik, a szabály ára kiszámítható: ennyi eredményt áldozunk fel a függőség vagy a kizárás miatt. Ez jó kérdés a bizottság számára: valóban kötelező-e a szabály?
+:::
+:::
+
+::: {.eset eset="3" title="2. gyakorlat – A mohó sorrend csapdája"}
+**A helyzet.** A bizottság a projekteket eredmény/költség arány szerint sorba rendezi, és felülről finanszíroz, amíg a keret tart.
+
+**A feladat.** A **K11** nézetben hasonlítsd össze a mohó választást az optimummal.
+
+::: {.ertelmezes}
+A mohó sorrend elmarad az optimumtól, mert nem veszi figyelembe a keretek kitöltését és a függőségeket. A legnagyobb eredményű P4 csak P2-vel együtt valósítható meg, a mohó sorrend pedig a P7-et választja, amely kizárja a P1-et. Az egyesével legjobb projektek nem adják a legjobb csomagot: a csomag értéke az együttes kitöltésen múlik.
+:::
+:::
+
+::: {.eset eset="4" title="3. gyakorlat – A hatékony, de rejtett csomag"}
+**A helyzet.** A bizottság súlyozott pontszámmal (eredmény és fenntarthatóság) választana. Te gyanítod, hogy van olyan jó kompromisszum, amelyet semmilyen súlyozás nem hoz ki.
+
+**A feladat.** A **K11** nézetben keress olyan Pareto-pontot, amelyet a súlyozott összeg semmilyen súlynál nem talál meg, az epszilon-korlát viszont igen.
+
+::: {.ertelmezes}
+A súlyozott összeg optimuma mindig a front konvex burkán van; a burkon belül fekvő hatékony csomagokat egyetlen súly sem hozza ki. Az epszilon-korlát (egy előre megadott fenntarthatósági szint mellett a legnagyobb eredmény) megtalálja őket. Ha a bizottság egy minimális fenntarthatósági szintet akar, az epszilon-korlát a természetes megfogalmazás, és jobb kompromisszumot adhat, mint bármelyik súlypár.
+:::
+:::
+
+::: {.eset eset="6" title="4. gyakorlat – Kenyér vagy csiga?"}
+**A helyzet.** Nóra pékségében egy kenyértétel 3, egy csigatétel 2 ezer Ft fedezetet hoz. A sütő naponta 100 egységet bír (kenyér 2, csiga 1), a munkaidő 80 óra (tételenként 1), a kovász 40 kenyértételre elég.
+
+**A feladat.** A **K27** nézetben keresd meg az optimális termelési programot, és olvasd le az árnyékárakat. Mennyivel nő a fedezet, ha a munkaidő 80-ról 81 órára nő?
+
+::: {.ertelmezes}
+Az optimum 20 kenyér- és 60 csigatétel, napi 180 ezer Ft fedezettel. A sütő és a munkaidő szűk (árnyékáruk egyaránt 1 ezer Ft), a kovász nem (20 tétel tartalék, árnyékára 0). Egy további munkaóra tehát legfeljebb 1 ezer Ft-tal növeli a fedezetet; ha egy túlóra ennél többe kerül, nem éri meg. Több kovászra pedig semmit sem érdemes költeni, amíg a sütő és a munkaidő a szűk keresztmetszet.
+:::
+:::
+
+::: {.eset eset="2" title="5. gyakorlat – Négy kolléga, négy feladat"}
+**A helyzet.** Gergő csapatában négy kollégát (Anna, Bence, Csilla, Dani) kell négy feladathoz rendelni. Mindenki más-más idő alatt végez az egyes feladatokkal, és a csapat a teljes időt minimalizálná.
+
+**A feladat.** A **K26** nézetben futtasd lépésenként a magyar módszert. Mennyivel jobb az optimum a mohó hozzárendelésnél?
+
+::: {.ertelmezes}
+Az optimum 13 óra: Anna – hívások (4), Bence – adatok (5), Csilla – honlap (2), Dani – hírlevél (2). A mohó kiosztás, amely minden lépésben a pillanatnyilag leggyorsabb párt választja, 19 órát adna. A különbség 6 óra, csaknem a fele: a mohó lépés jobb párosításokat zár ki. A magyar módszer a teljes költséget nézi, és ezért nyer.
+:::
+:::
+
+::: {.eset eset="5" title="6. gyakorlat – Mind a 256 csomag"}
+**A helyzet.** A bizottság a döntés előtt a teljes listát kéri, hogy lássa, nincs-e a választott csomagnál jobb.
+
+**A feladat.** Az **E13** munkafüzetben és az **N13** notebookban sorold fel a 256 csomagot, és ellenőrizd az optimumot.
+
+::: {.ertelmezes}
+A felsorolás 92 megengedett csomagot és a P2 + P3 + P4 + P5 optimumot (33; 16) adja. Kis feladatnál a teljes felsorolás a legbiztosabb módszer, mert semmit sem kell elhinni: minden csomag látható. Nagyobb feladatnál ugyanezt optimalizáló szoftver végzi, de a modell felírása – a keretek és a szabályok – ugyanaz marad.
+:::
+:::
 
 ## Munkafüzet és notebook {.unnumbered}
 
-- **E13.xlsx** – [letöltés](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/munkafuzetek/E13.xlsx). Makró nélküli Excel-munkafüzet látható képletekkel; az *Ellenőrzés* lap a kézikönyv referenciaértékeivel veti össze az eredményt.
-- **N13.ipynb** – [megnyitás Google Colabban](https://colab.research.google.com/github/ComplexSystemsIntelligence/modellalapu-donteshozas/blob/main/gyakorlat/notebookok/N13.ipynb). A notebook a kézikönyv számait reprodukálja és ellenőrzi; a végén a fejezet Python-demói következnek, változtatás nélkül.
+- **E13.xlsx** (Portfólióválasztó) – [letöltés](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/munkafuzetek/E13.xlsx). Makró nélküli Excel-munkafüzet látható képletekkel; az *Ellenőrzés* lap a tankönyv referenciaértékeivel veti össze az eredményt.
+- **N13.ipynb** (Portfólióválasztó) – [megnyitás Google Colabban](https://colab.research.google.com/github/ComplexSystemsIntelligence/modellalapu-donteshozas/blob/main/gyakorlat/notebookok/N13.ipynb). A notebook a tankönyv számait reprodukálja és ellenőrzi; a végén a fejezet Python-demói következnek.
 
 ## Mintapromptok {.unnumbered}
 
-A mintapromptok általános nyelvi modellekkel használhatók. A válasz számait mindig vesd össze az alkalmazás, a munkafüzet vagy a notebook eredményével, és a ténybeli állításokat kösd forráshoz (lásd a kézikönyv 26. fejezetét).
+A mintapromptok általános nyelvi modellekkel használhatók. A válasz számait mindig vesd össze az alkalmazás, a munkafüzet vagy a notebook eredményével, és a ténybeli állításokat kösd forráshoz (lásd a tankönyv 26. fejezetét).
 
 ::: {.prompt title="1. mintaprompt"}
 Nyolc projekt adatai és a keretek: [táblázat]. Írd fel a bináris programozási modellt (változók, célfüggvény, korlátok, függőségek) matematikai alakban. Ne oldd meg; csak a modellt fogalmazd meg, és jelöld, ha egy feltétel nem egyértelmű.

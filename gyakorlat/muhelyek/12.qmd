@@ -1,7 +1,11 @@
 # Érintettek és stabilitás {#sec-muhely-12}
 
+::: {.helyzet title="Döntés közben: Három csoport, három rangsor"}
+A flottadöntésben három érintetti csoport véleménye számít: a pénzügy, a sofőrök és a fenntarthatósági munkacsoport. Mindhárom más rangsort ad. Az ügyvezető azt kérdezi, kit választott „a csoport”, és mennyire biztos ez a választás. Ebben a gyakorlatban szavazási szabályokkal összesítesz, megmutatod, hogy a szabály választása maga is döntés, és megméred, mennyire stabil az első hely a súlyok bizonytalansága mellett.
+:::
+
 ::: {.cel}
-A műhely végére képes leszel
+A gyakorlat végére képes leszel
 
 - érintetti profilok rangsorait szavazási szabályokkal összesíteni;
 - a Condorcet-paradoxont felismerni;
@@ -9,7 +13,7 @@ A műhely végére képes leszel
 - rangsorokat a rangsorkülönbségek összegével (SRD) összevetni, és az eredményt permutációs teszttel validálni.
 :::
 
-**Háttér:** [12. fejezet – Csoportos döntés, érzékenység és robusztusság](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/kezikonyv/fejezetek/12-csoport-robusztussag.html). A műhely a fejezet kártyáihoz tartozó interaktív nézeteket, a munkafüzetet, a notebookot és a feladatokat fogja össze.
+**Háttér:** [12. fejezet – Csoportos döntés, érzékenység és robusztusság](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/kezikonyv/fejezetek/12-csoport-robusztussag.html). A gyakorlatok a fejezet módszereit új helyzetekben próbálják ki; a fejezet szövegét nem ismétlik.
 
 ## Az alkalmazás {.unnumbered}
 
@@ -21,29 +25,82 @@ A műhely végére képes leszel
 
 [Az alkalmazás megnyitása külön lapon](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h12-stabilitas.html). A nézetek közvetlenül is elérhetők:
 
+::: {.content-visible when-format="html"}
+```{=html}
+<ul class="nezetsor"><li><a href="../alkalmazasok/h12-stabilitas.html#K09" target="_blank"><b>K09</b>Szavazási szabályok</a></li><li><a href="../alkalmazasok/h12-stabilitas.html#K10" target="_blank"><b>K10</b>Rangelfogadottság</a></li><li><a href="../alkalmazasok/h12-stabilitas.html#K25" target="_blank"><b>K25</b>Rangsorok összevetése (SRD)</a></li></ul>
+```
+:::
+
+::: {.content-hidden when-format="html"}
 - [K09 – Szavazási szabályok](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h12-stabilitas.html#K09)
 - [K10 – Rangelfogadottság](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h12-stabilitas.html#K10)
 - [K25 – Rangsorok összevetése (SRD)](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h12-stabilitas.html#K25)
+:::
 
 Minden nézet ugyanazt az ívet követi: előbb rögzíted a tippedet, aztán kísérletezel, végül egy mondatban leírod, melyik feltevésen múlik a következtetés. A bevitt adatok csak a saját böngésződben maradnak.
 
-## Feladatok {.unnumbered}
+## Gyakorlatok {.unnumbered}
 
-1. Tippeld meg, ugyanazt adja-e a Borda és a Condorcet a három profilra, majd ellenőrizd a **K09** nézetben.
-2. Keress olyan rangsor-elrendezést, amelyben a páronkénti többség körbe fut.
-3. A **K10** nézetben futtasd a mintavételt ±30%-os és egyenletes súlyokkal. Mennyire robusztus D első helye?
-4. A **K25** nézetben tippeld meg, melyik bíráló áll legközelebb a konszenzushoz (B3). Melyik bíráló rangsora nem különböztethető meg a véletlentől (B5, p ≈ 0,23), és melyik rangsorol szinte fordítva (B4)?
-5. Válts referenciát (átlag, medián, kihagyásos átlag, maximum). Változik-e a bírálók sorrendje, és mit tanulsz ebből a referencia választásáról?
-6. Az **E12** munkafüzetben és az **N12** notebookban számold újra a profilok rangsorát és a rangelfogadottságot (±30%: D első 83,2%).
+Minden gyakorlat egy döntési helyzettel indul. Előbb oldd meg a feladatot, és csak utána nyisd le az eredmény értelmezését.
+
+::: {.eset eset="5" title="1. gyakorlat – Ki nyert: a pontozás vagy a párharc szerint?"}
+**A helyzet.** A három profil rangsora az asztalon van. A pénzügyi igazgató pontozással összesítene, a flottafelelős páronként nézné, melyik jelöltet tartja jobbnak a többség.
+
+**A feladat.** Tippeld meg, ugyanazt a győztest adja-e a Borda-szabály és a Condorcet-összevetés, majd ellenőrizd a **K09** nézetben.
+
+::: {.ertelmezes}
+Nem: a Borda-pontszám szerint a D nyer (7 pont, az A 6), a páros összevetésben viszont az A a Condorcet-győztes, mert két profilban is megelőzi a D-t. A Borda a teljes rangsort pontozza, a Condorcet csak a páronkénti többséget nézi. A szabályt ezért a szavazás *előtt* kell rögzíteni; ha utólag választják, a választás maga dönti el a győztest.
+:::
+:::
+
+::: {.eset eset="3" title="2. gyakorlat – Amikor a többség körbe fut"}
+**A helyzet.** Egy háromtagú vezetői csapat három telephelyjelöltről vitatkozik. Mindegyik páros szavazásnak van győztese, a csapat mégsem tud dönteni.
+
+**A feladat.** A **K09** nézetben keress olyan rangsor-elrendezést, amelyben a páronkénti többség körbe fut.
+
+::: {.ertelmezes}
+Ha az A legyőzi a B-t, a B a C-t, a C pedig az A-t, nincs Condorcet-győztes: a csoport preferenciája nem tranzitív, pedig minden egyes tag preferenciája az. Ilyenkor a napirend sorrendje dönt (melyik párt szavaztatják először), ami manipulálható. A vezetői tanulság: ha a vita körbe forog, nem a tagok következetlenek, hanem az összesítés logikája ad ki ellentmondást.
+:::
+:::
+
+::: {.eset eset="4" title="3. gyakorlat – Mennyire biztos a D első helye?"}
+**A helyzet.** A súlyokról a bizottságban nincs teljes egyetértés; mindenki elfogadja, hogy a bázissúlyok ±30%-kal tévedhetnek.
+
+**A feladat.** A **K10** nézetben futtasd a mintavételt ±30%-os és egyenletes súlyokkal. Mennyire robusztus a D első helye?
+
+::: {.ertelmezes}
+±30%-os súlybizonytalanság mellett a D a minták 83,2%-ában első. Ez erős, de nem teljes biztonság: minden hatodik elfogadható súlyrendszerben más nyer. A rangelfogadottság így egy egyszerű mondatot ad az igazgatóságnak: „a D az esetek mintegy öt hatodában első, és ha nem, általában az A előzi meg”. Egyenletes, teljesen ismeretlen súlyokkal az első hely bizonytalanabb, mert a súlyokról szóló tudás is érték.
+:::
+:::
+
+::: {.eset eset="6" title="4. gyakorlat – Melyik bírálóra figyeljünk?"}
+**A helyzet.** Öt bíráló pontozott tíz pályázatot. A kuratórium elnöke gyanítja, hogy valamelyik bíráló véletlenszerűen pontoz, egy másik pedig mintha fordítva értené a skálát.
+
+**A feladat.** A **K25** nézetben tippeld meg, melyik bíráló áll legközelebb a konszenzushoz, majd nézd meg az SRD-értékeket és a véletlen rangsorokkal való összevetést. Ezután válts referenciát.
+
+::: {.ertelmezes}
+A B1–B3 szignifikánsan közel áll a konszenzushoz, a B3 a legközelebb. A B5 rangsora (SRD = 27, 54%) nem különböztethető meg a véletlentől, a B4 (SRD = 48, 96%) szinte fordítva rangsorol. Ez nem ítélet a bírálókról, hanem kérdés: a B4 talán más szempontot tartott fontosnak, a B5 talán nem ismerte a területet. Ha a referencia cseréjével (átlag, medián, kihagyásos átlag) a bírálók sorrendje nem változik, a következtetés stabil.
+:::
+:::
+
+::: {.eset eset="2" title="5. gyakorlat – A profilok újraszámolása"}
+**A helyzet.** A kuratórium dokumentációt kér: a profilok rangsorát és a rangelfogadottságot két eszközzel is ki kell számolni.
+
+**A feladat.** Az **E12** munkafüzetben és az **N12** notebookban számold újra a profilok rangsorát és a rangelfogadottságot.
+
+::: {.ertelmezes}
+A notebook véletlen mintavétele rögzített kezdőértékkel fut, ezért ugyanazt adja: ±30%-nál a D 83,2%-ban első. A munkafüzet a profilokat és a szavazási szabályokat mutatja képletekkel. Ha a két eszköz ugyanazt mondja, a jelentésben a számításra hivatkozhatsz, és a vita a súlyokról és a szabályról folyhat, nem a számolásról.
+:::
+:::
 
 ## Munkafüzet és notebook {.unnumbered}
 
-- **E12.xlsx** – [letöltés](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/munkafuzetek/E12.xlsx). Makró nélküli Excel-munkafüzet látható képletekkel; az *Ellenőrzés* lap a kézikönyv referenciaértékeivel veti össze az eredményt.
-- **N12.ipynb** – [megnyitás Google Colabban](https://colab.research.google.com/github/ComplexSystemsIntelligence/modellalapu-donteshozas/blob/main/gyakorlat/notebookok/N12.ipynb). A notebook a kézikönyv számait reprodukálja és ellenőrzi; a végén a fejezet Python-demói következnek, változtatás nélkül.
+- **E12.xlsx** (Érintettek és stabilitás) – [letöltés](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/munkafuzetek/E12.xlsx). Makró nélküli Excel-munkafüzet látható képletekkel; az *Ellenőrzés* lap a tankönyv referenciaértékeivel veti össze az eredményt.
+- **N12.ipynb** (Érintettek és stabilitás) – [megnyitás Google Colabban](https://colab.research.google.com/github/ComplexSystemsIntelligence/modellalapu-donteshozas/blob/main/gyakorlat/notebookok/N12.ipynb). A notebook a tankönyv számait reprodukálja és ellenőrzi; a végén a fejezet Python-demói következnek.
 
 ## Mintapromptok {.unnumbered}
 
-A mintapromptok általános nyelvi modellekkel használhatók. A válasz számait mindig vesd össze az alkalmazás, a munkafüzet vagy a notebook eredményével, és a ténybeli állításokat kösd forráshoz (lásd a kézikönyv 26. fejezetét).
+A mintapromptok általános nyelvi modellekkel használhatók. A válasz számait mindig vesd össze az alkalmazás, a munkafüzet vagy a notebook eredményével, és a ténybeli állításokat kösd forráshoz (lásd a tankönyv 26. fejezetét).
 
 ::: {.prompt title="1. mintaprompt"}
 Három érintetti csoport rangsorai: [rangsorok]. Számold ki a Borda-pontszámot és a páronkénti többségeket, és mondd meg, van-e Condorcet-győztes. Ne javasolj végső döntést; mutasd meg, hol térnek el a szabályok.

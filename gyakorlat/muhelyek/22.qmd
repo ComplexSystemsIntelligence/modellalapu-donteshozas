@@ -1,7 +1,11 @@
 # Stratégiai reakció {#sec-muhely-22}
 
+::: {.helyzet title="Döntés közben: Mit tesz a versenytárs, ha tudja, mit teszünk?"}
+Két tanácsadó cég ugyanarra a két pályázatra készül: egy nagyra és egy kisebbre. Ha mindketten a nagyot célozzák, az esélyük megfeleződik; ha szétválnak, mindkettő nyerhet. A cégvezető kiszámítható stratégiát akar, a stratégiai vezető szerint éppen ez a gond. Ebben a gyakorlatban legjobb válaszokat és egyensúlyokat keresel, megmutatod, miért van ára a kiszámíthatóságnak, és kipróbálod, hány lépést gondolnak előre az emberek.
+:::
+
 ::: {.cel}
-A műhely végére képes leszel
+A gyakorlat végére képes leszel
 
 - kifizetési táblázatban legjobb válaszokat és Nash-egyensúlyt keresni;
 - kevert egyensúlyt közömbösségi feltétellel számítani;
@@ -10,7 +14,7 @@ A műhely végére képes leszel
 - a koordinációs játékokat és a kultúrát mint koordinációs egyensúlyt értelmezni.
 :::
 
-**Háttér:** [22. fejezet – Stratégiai kölcsönhatások](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/kezikonyv/fejezetek/22-strategiai-kolcsonhatas.html). A műhely a fejezet kártyáihoz tartozó interaktív nézeteket, a munkafüzetet, a notebookot és a feladatokat fogja össze.
+**Háttér:** [22. fejezet – Stratégiai kölcsönhatások](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/kezikonyv/fejezetek/22-strategiai-kolcsonhatas.html). A gyakorlatok a fejezet módszereit új helyzetekben próbálják ki; a fejezet szövegét nem ismétlik.
 
 ## Az alkalmazás {.unnumbered}
 
@@ -22,28 +26,81 @@ A műhely végére képes leszel
 
 [Az alkalmazás megnyitása külön lapon](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h22-strategia.html). A nézetek közvetlenül is elérhetők:
 
+::: {.content-visible when-format="html"}
+```{=html}
+<ul class="nezetsor"><li><a href="../alkalmazasok/h22-strategia.html#K20" target="_blank"><b>K20</b>Pályázati verseny és Blotto</a></li><li><a href="../alkalmazasok/h22-strategia.html#K40" target="_blank"><b>K40</b>Szépségverseny-játék</a></li></ul>
+```
+:::
+
+::: {.content-hidden when-format="html"}
 - [K20 – Pályázati verseny és Blotto](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h22-strategia.html#K20)
 - [K40 – Szépségverseny-játék](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h22-strategia.html#K40)
+:::
 
 Minden nézet ugyanazt az ívet követi: előbb rögzíted a tippedet, aztán kísérletezel, végül egy mondatban leírod, melyik feltevésen múlik a következtetés. A bevitt adatok csak a saját böngésződben maradnak.
 
-## Feladatok {.unnumbered}
+## Gyakorlatok {.unnumbered}
 
-1. Tippeld meg a legerősebb Blotto-elosztást, majd játssz a **K20** nézetben a gép ellen legalább öt kört.
-2. A pályázati nézetben keresd meg azt a keretarányt, amelynél megszűnik a kevert egyensúly.
-3. Mutasd meg, hogy az egyenletes (2; 2; 2) elosztást mi győzi le, és azt mi győzi le.
-4. A **K40** nézetben tippeld meg az első kör nyerő számát (kb. 22), majd add meg a saját tippedet: hányadik helyen végeznél? Hogyan változik a nyerő szám, ha a gondolkodási mélység 0,5, illetve 3?
-5. Játssz le tíz kört p = 2/3 és p = 1,2 mellett. Merre csúsznak a tippek, és mi a Nash-egyensúly a két esetben?
-6. Az **E22** munkafüzetben számold ki a közömbösségi pontot, az **N22** notebookban lineáris programozással a Blotto kevert egyensúlyát.
+Minden gyakorlat egy döntési helyzettel indul. Előbb oldd meg a feladatot, és csak utána nyisd le az eredmény értelmezését.
+
+::: {.eset eset="5" title="1. gyakorlat – Három front, hat egység"}
+**A helyzet.** Két cég három piaci szegmensben verseng, és mindkettő hat egységnyi értékesítői kapacitást oszt szét. Egy szegmenst az nyer, aki többet tesz bele.
+
+**A feladat.** Tippeld meg a legerősebb tiszta elosztást, majd játssz a **K20** nézetben a gép ellen legalább öt kört. Mutasd meg, hogy az egyenletes (2; 2; 2) elosztást mi győzi le, és azt mi győzi le.
+
+::: {.ertelmezes}
+Nincs legerősebb tiszta elosztás: minden kiszámítható elosztásnak van ellenszere, mert a nyerés nem tranzitív. A (2; 2; 2) ellen például a (3; 3; 0) két szegmenst nyer, de a (3; 3; 0) ellen a (4; 0; 2) vagy a (0; 4; 2) nyer. Az egyensúly ezért kevert stratégia. A vezetői tanulság: ha a versenytárs ismeri az elosztásodat, le fogja győzni – a kiszámíthatóságnak ára van.
+:::
+:::
+
+::: {.eset eset="3" title="2. gyakorlat – Nagy vagy kis pályázat?"}
+**A helyzet.** A versenytárs eddig mindig a nagy pályázatot célozta. A cégvezető azt kérdezi, mit tegyetek, ha ez most is így lesz.
+
+**A feladat.** A **K20** nézet pályázati lapján keresd meg a közömbösségi pontot és azt a keretarányt, amelynél megszűnik a kevert egyensúly.
+
+::: {.ertelmezes}
+Ha a versenytárs 0,8 valószínűséggel célozza a nagy pályázatot, nektek a két pályázat egyenértékű; a kevert egyensúlyban mindketten így választanak. Ha a versenytárs ennél gyakrabban megy a nagyra, nektek a kicsi a jobb, és fordítva. Ha a két pályázat értéke nagyon különbözik, a kevert egyensúly megszűnik, és mindenki a nagyot célozza. A döntés tehát a másik fél várható viselkedésén múlik, és ezt ki kell mondani.
+:::
+:::
+
+::: {.eset eset="4" title="3. gyakorlat – Kétharmados szépségverseny"}
+**A helyzet.** Egy vezetői képzésen mindenki 0 és 100 közötti számot ír fel; az nyer, akinek a száma a legközelebb van az összes szám átlagának kétharmadához.
+
+**A feladat.** A **K40** nézetben tippeld meg az első kör nyerő számát, majd add meg a saját tippedet. Hogyan változik a nyerő szám, ha a gondolkodási mélység 0,5, illetve 3?
+
+::: {.ertelmezes}
+A Nash-egyensúly 0, de az emberek átlagosan másfél lépést gondolnak előre: a kognitív hierarchia modell szerint az átlag kb. 33,5, a nyerő szám kb. 22. Aki 0-t ír, a játékelméletileg „helyes” választ adja, és szinte biztosan veszít. Stratégiai helyzetben nem az a kérdés, mit tenne egy tökéletesen racionális versenytárs, hanem az, hány lépést gondol előre a valódi.
+:::
+:::
+
+::: {.eset eset="6" title="4. gyakorlat – Tíz kör után"}
+**A helyzet.** A képzés résztvevői tíz kört játszanak egymás után, és minden kör után látják a nyerő számot.
+
+**A feladat.** Játssz le a **K40** nézetben tíz kört p = 2/3 és p = 1,2 mellett. Merre csúsznak a tippek, és mi a Nash-egyensúly a két esetben?
+
+::: {.ertelmezes}
+p = 2/3 mellett a tippek a nulla felé csúsznak, mert mindenki a korábbi nyerő szám kétharmadát célozza; p = 1,2 mellett felfelé, a 100 felé, mert ott a felső határ az egyensúly. A tanulás tehát az egyensúly felé viszi a csoportot, de ehhez ismétlés és visszajelzés kell. Egyszeri helyzetben a valódi gondolkodási mélység számít.
+:::
+:::
+
+::: {.eset eset="2" title="5. gyakorlat – A számítás ellenőrzése"}
+**A helyzet.** A stratégiai vezető a kevert egyensúlyt egy második eszközzel is ki akarja számolni, mielőtt az igazgatóság elé viszi.
+
+**A feladat.** Az **E22** munkafüzetben számold ki a közömbösségi pontot, az **N22** notebookban lineáris programozással a Blotto kevert egyensúlyát.
+
+::: {.ertelmezes}
+A közömbösségi pont q* = 0,8 a munkafüzetben is kijön. A Blotto kevert egyensúlya azt mutatja meg, milyen arányban érdemes az egyes elosztásokat választani, hogy a versenytárs ne tudjon kihasználni. A gyakorlatban ez nem kockadobás, hanem annak elfogadása, hogy a terv egy része szándékosan kiszámíthatatlan marad.
+:::
+:::
 
 ## Munkafüzet és notebook {.unnumbered}
 
-- **E22.xlsx** – [letöltés](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/munkafuzetek/E22.xlsx). Makró nélküli Excel-munkafüzet látható képletekkel; az *Ellenőrzés* lap a kézikönyv referenciaértékeivel veti össze az eredményt.
-- **N22.ipynb** – [megnyitás Google Colabban](https://colab.research.google.com/github/ComplexSystemsIntelligence/modellalapu-donteshozas/blob/main/gyakorlat/notebookok/N22.ipynb). A notebook a kézikönyv számait reprodukálja és ellenőrzi; a végén a fejezet Python-demói következnek, változtatás nélkül.
+- **E22.xlsx** (Stratégiai reakció) – [letöltés](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/munkafuzetek/E22.xlsx). Makró nélküli Excel-munkafüzet látható képletekkel; az *Ellenőrzés* lap a tankönyv referenciaértékeivel veti össze az eredményt.
+- **N22.ipynb** (Stratégiai reakció) – [megnyitás Google Colabban](https://colab.research.google.com/github/ComplexSystemsIntelligence/modellalapu-donteshozas/blob/main/gyakorlat/notebookok/N22.ipynb). A notebook a tankönyv számait reprodukálja és ellenőrzi; a végén a fejezet Python-demói következnek.
 
 ## Mintapromptok {.unnumbered}
 
-A mintapromptok általános nyelvi modellekkel használhatók. A válasz számait mindig vesd össze az alkalmazás, a munkafüzet vagy a notebook eredményével, és a ténybeli állításokat kösd forráshoz (lásd a kézikönyv 26. fejezetét).
+A mintapromptok általános nyelvi modellekkel használhatók. A válasz számait mindig vesd össze az alkalmazás, a munkafüzet vagy a notebook eredményével, és a ténybeli állításokat kösd forráshoz (lásd a tankönyv 26. fejezetét).
 
 ::: {.prompt title="1. mintaprompt"}
 Két szereplő stratégiai helyzetét írom le [leírás]. Írd fel a kifizetési táblázatot, jelöld a legjobb válaszokat, és keress tiszta és kevert Nash-egyensúlyt. A kifizetéseket ne találd ki: ahol hiányoznak, kérdezz.

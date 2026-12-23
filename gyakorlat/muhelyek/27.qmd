@@ -1,14 +1,18 @@
 # Integrált döntési feljegyzés {#sec-muhely-27}
 
+::: {.helyzet title="Döntés közben: Kétoldalas feljegyzés hétfőre"}
+A flottadöntés elemzése elkészült: értékfüggvények, súlyok, TOPSIS, PROMETHEE, szimuláció, forgatókönyvek. Az ügyvezető hétfőre kétoldalas feljegyzést kér, amelyből kiderül, mit javasolsz, miért, milyen feltételek mellett, és mikor kell újra elővenni a kérdést. Ebben a gyakorlatban feltételes ajánlást írsz, újranyitási feltételeket rögzítesz, és a saját döntési projekted is végigviszed a helyzetlaptól a feljegyzésig.
+:::
+
 ::: {.cel}
-A műhely végére képes leszel
+A gyakorlat végére képes leszel
 
 - a teljes döntési folyamatot egy saját vagy a CASE02 eseten végigvinni;
 - eltérő módszerek eredményeit a feltevésekre visszavezetni;
 - feltételes ajánlást, követési tervet és reprodukálható csomagot készíteni.
 :::
 
-**Háttér:** [27. fejezet – Integrált döntés: a kérdéstől a feltételes ajánlásig](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/kezikonyv/fejezetek/27-integralt-muhely.html). A műhely a fejezet kártyáihoz tartozó interaktív nézeteket, a munkafüzetet, a notebookot és a feladatokat fogja össze.
+**Háttér:** [27. fejezet – Integrált döntés: a kérdéstől a feltételes ajánlásig](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/kezikonyv/fejezetek/27-integralt-muhely.html). A gyakorlatok a fejezet módszereit új helyzetekben próbálják ki; a fejezet szövegét nem ismétlik.
 
 ## Az alkalmazás {.unnumbered}
 
@@ -20,27 +24,71 @@ A műhely végére képes leszel
 
 [Az alkalmazás megnyitása külön lapon](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h27-feljegyzes.html). A nézetek közvetlenül is elérhetők:
 
+::: {.content-visible when-format="html"}
+```{=html}
+<ul class="nezetsor"><li><a href="../alkalmazasok/h27-feljegyzes.html#F27" target="_blank"><b>F27</b>Feltételes ajánlás</a></li><li><a href="../alkalmazasok/h27-feljegyzes.html#D49" target="_blank"><b>D49</b>Három munkaciklus</a></li></ul>
+```
+:::
+
+::: {.content-hidden when-format="html"}
 - [F27 – Feltételes ajánlás](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h27-feljegyzes.html#F27)
 - [D49 – Három munkaciklus](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h27-feljegyzes.html#D49)
+:::
 
 Minden nézet ugyanazt az ívet követi: előbb rögzíted a tippedet, aztán kísérletezel, végül egy mondatban leírod, melyik feltevésen múlik a következtetés. A bevitt adatok csak a saját böngésződben maradnak.
 
-## Feladatok {.unnumbered}
+## Gyakorlatok {.unnumbered}
 
-1. Az **F27** nézetben változtasd a költségsúlyt és a forgatókönyvet, és figyeld a feljegyzés változását. Adj meg legalább három újranyitási feltételt.
-2. A **D49** nézetben hasonlítsd össze az egy hosszú és a három lezárt munkaciklust.
-3. Készítsd el a saját döntési projekted (lásd a lenti folyamatábrát és mintapromptokat).
-4. Az **E27** munkafüzetben és az **N27** notebookban reprodukáld a CASE02 teljes elemzését egy fájlban, és ellenőrizd a referenciaértékeket.
-5. Értékeld saját projektedet a kézikönyv 27. fejezetének értékelési szempontjai szerint.
+Minden gyakorlat egy döntési helyzettel indul. Előbb oldd meg a feladatot, és csak utána nyisd le az eredmény értelmezését.
+
+::: {.eset eset="5" title="1. gyakorlat – Mit írjunk az első mondatba?"}
+**A helyzet.** A bázissúlyokkal a D nyer, a minimax megbánás szerint az A. A költségsúly-küszöb 0,44. Az ügyvezető egy mondatot kér az első bekezdésbe.
+
+**A feladat.** Az **F27** nézetben változtasd a költségsúlyt és a forgatókönyvet, és figyeld, hogyan változik a feljegyzés. Adj meg legalább három újranyitási feltételt.
+
+::: {.ertelmezes}
+A jó első mondat feltételes: „a D-t javasoljuk, ha a költség súlya 0,44 alatt marad; ha a legrosszabb forgatókönyvekre érzékenyebbek vagyunk, az A a robusztusabb választás”. Az újranyitási feltételek mérhetők és előre rögzítettek: például ha a költségsúly 0,44 fölé emelkedik, ha a töltőpont-kiesés negyedévente meghaladja a 3 napot, vagy ha tartós energiaár-ugrás következik be. Mindegyikhez az is tartozik, melyik számítást kell újrafuttatni.
+:::
+:::
+
+::: {.eset eset="3" title="2. gyakorlat – Egy hosszú kör vagy három rövid?"}
+**A helyzet.** A saját projekted elemzésére hat hét áll rendelkezésre. Elvégezhetnéd egyben az egészet, vagy három kétheti körben, mindegyik végén egy átadható eredménnyel.
+
+**A feladat.** A **D49** nézetben hasonlítsd össze az egy hosszú és a három lezárt munkaciklust.
+
+::: {.ertelmezes}
+Három lezárt ciklusnál minden kör végén van átadható eredmény, és egy alapvető hiba (rossz kérdés, hiányzó kritérium, rossz adat) korán kiderül, amikor még olcsó javítani. Egy hosszú körnél a hiba csak a végén derül ki, amikor már nincs idő újrakezdeni. A rövid ciklus nem gyorsabb munka, hanem korábbi visszajelzés.
+:::
+:::
+
+::: {.eset eset="4" title="3. gyakorlat – A teljes elemzés egy futtatással"}
+**A helyzet.** A belső ellenőr azt kéri, hogy a feljegyzés minden száma egyetlen futtatással reprodukálható legyen.
+
+**A feladat.** Az **E27** munkafüzetben és az **N27** notebookban reprodukáld a CASE02 teljes elemzését, és ellenőrizd a referenciaértékeket.
+
+::: {.ertelmezes}
+A notebook az előszűréstől a Markov-modellig minden számítást elvégez, és minden referenciaértéket ellenőriz: első hely D (73,375), költségsúly-küszöb 0,4409, minimax megbánás A, a D a forgatókönyvek közül háromban nyer, az E kiesik. Ha egy szám eltér, a hiba helye is látszik. A reprodukálható csomag a feljegyzés hitelességének alapja: aki kételkedik, maga is lefuttathatja.
+:::
+:::
+
+::: {.eset eset="6" title="4. gyakorlat – A saját döntési projekted"}
+**A helyzet.** Választottál egy valódi döntést a saját munkádból. Most a helyzetlaptól a feljegyzésig végigviszed.
+
+**A feladat.** Kövesd a lenti folyamatábrát és a lépésenkénti mintapromptokat, majd értékeld a projektet a tankönyv 27. fejezetének szempontjai szerint.
+
+::: {.ertelmezes}
+A jó projekt nem a legtöbb módszert használja, hanem azokat, amelyek a döntési kérdésre felelnek, és minden eredményét a feltevéseire vezeti vissza. Ha két módszer eltérő eredményt ad, nem a „jobbat” kell kiválasztani, hanem meg kell keresni, melyik feltevés okozza az eltérést, és melyik illik jobban a helyzethez. A feljegyzés végén a fennmaradó nézeteltérések és a nyitott kérdések is szerepelnek.
+:::
+:::
 
 ## Munkafüzet és notebook {.unnumbered}
 
-- **E27.xlsx** – [letöltés](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/munkafuzetek/E27.xlsx). Makró nélküli Excel-munkafüzet látható képletekkel; az *Ellenőrzés* lap a kézikönyv referenciaértékeivel veti össze az eredményt.
-- **N27.ipynb** – [megnyitás Google Colabban](https://colab.research.google.com/github/ComplexSystemsIntelligence/modellalapu-donteshozas/blob/main/gyakorlat/notebookok/N27.ipynb). A notebook a kézikönyv számait reprodukálja és ellenőrzi; a végén a fejezet Python-demói következnek, változtatás nélkül.
+- **E27.xlsx** (Integrált döntési feljegyzés) – [letöltés](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/munkafuzetek/E27.xlsx). Makró nélküli Excel-munkafüzet látható képletekkel; az *Ellenőrzés* lap a tankönyv referenciaértékeivel veti össze az eredményt.
+- **N27.ipynb** (Integrált döntési feljegyzés) – [megnyitás Google Colabban](https://colab.research.google.com/github/ComplexSystemsIntelligence/modellalapu-donteshozas/blob/main/gyakorlat/notebookok/N27.ipynb). A notebook a tankönyv számait reprodukálja és ellenőrzi; a végén a fejezet Python-demói következnek.
 
 ## Mintapromptok {.unnumbered}
 
-A mintapromptok általános nyelvi modellekkel használhatók. A válasz számait mindig vesd össze az alkalmazás, a munkafüzet vagy a notebook eredményével, és a ténybeli állításokat kösd forráshoz (lásd a kézikönyv 26. fejezetét).
+A mintapromptok általános nyelvi modellekkel használhatók. A válasz számait mindig vesd össze az alkalmazás, a munkafüzet vagy a notebook eredményével, és a ténybeli állításokat kösd forráshoz (lásd a tankönyv 26. fejezetét).
 
 ::: {.prompt title="1. mintaprompt"}
 Saját döntési projektem kérdése: [kérdés]. Segíts ellenőrizni, hogy a helyzetlap teljes-e (döntéshozó, határidő, célok, korlátok, alternatívák, érintettek, bizonytalanságok, rendszerhatár). Ahol hiány van, tegyél fel kérdést; ne töltsd ki helyettem.

@@ -1,7 +1,11 @@
 # Markov-állapotok és sorok {#sec-muhely-19}
 
+::: {.helyzet title="Döntés közben: Karbantartani most, vagy javítani később?"}
+A flottafelelős azt javasolja, hogy a karbantartást halasszák el, mert a havi díja magas. A szervizvezető szerint ez később sokkal többe kerül. Közben az ügyfélszolgálati irodában két külön sor áll a két ablak előtt, és a várakozók panaszkodnak. Ebben a gyakorlatban Markov-lánccal politikákat hasonlítasz össze, és várakozási sorokon megmutatod, mit ér egy közös sor és egy harmadik ablak.
+:::
+
 ::: {.cel}
-A műhely végére képes leszel
+A gyakorlat végére képes leszel
 
 - Markov-lánc átmenetmátrixát felírni és állapoteloszlást számítani;
 - rendelkezésre állást, elnyelési időt és költséget számítani;
@@ -9,7 +13,7 @@ A műhely végére képes leszel
 - várakozási sort születési–halálozási folyamatként modellezni és a Little-törvényt alkalmazni.
 :::
 
-**Háttér:** [19. fejezet – Állapotváltások és szekvenciális döntések](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/kezikonyv/fejezetek/19-allapotvaltasok.html). A műhely a fejezet kártyáihoz tartozó interaktív nézeteket, a munkafüzetet, a notebookot és a feladatokat fogja össze.
+**Háttér:** [19. fejezet – Állapotváltások és szekvenciális döntések](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/kezikonyv/fejezetek/19-allapotvaltasok.html). A gyakorlatok a fejezet módszereit új helyzetekben próbálják ki; a fejezet szövegét nem ismétlik.
 
 ## Az alkalmazás {.unnumbered}
 
@@ -21,29 +25,81 @@ A műhely végére képes leszel
 
 [Az alkalmazás megnyitása külön lapon](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h19-markov.html). A nézetek közvetlenül is elérhetők:
 
+::: {.content-visible when-format="html"}
+```{=html}
+<ul class="nezetsor"><li><a href="../alkalmazasok/h19-markov.html#K17" target="_blank"><b>K17</b>Állapotok és politikák</a></li><li><a href="../alkalmazasok/h19-markov.html#K36" target="_blank"><b>K36</b>Várakozási sorok</a></li></ul>
+```
+:::
+
+::: {.content-hidden when-format="html"}
 - [K17 – Állapotok és politikák](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h19-markov.html#K17)
 - [K36 – Várakozási sorok](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h19-markov.html#K36)
+:::
 
 Minden nézet ugyanazt az ívet követi: előbb rögzíted a tippedet, aztán kísérletezel, végül egy mondatban leírod, melyik feltevésen múlik a következtetés. A bevitt adatok csak a saját böngésződben maradnak.
 
-## Feladatok {.unnumbered}
+## Gyakorlatok {.unnumbered}
 
-1. Tippeld meg a két hónap utáni működési valószínűséget, majd ellenőrizd a **K17** nézetben (0,7945).
-2. Hasonlítsd össze a két politika 12 havi rendelkezésre állását és költségét (68,4% és 83,1%; 1,39 és 1,11 M Ft).
-3. Rontsd el egy sor összegét: mit jelez az alkalmazás?
-4. Kapcsold be a csere utáni újraindulást: mi a stacionárius eloszlás?
-5. A **K36** nézetben tippeld meg két külön sor átlagos idejét (30 perc), majd szimulálj egy munkahetet külön és közös sorral. Mekkora a különbség, és hogyan változik 18 ügyfél/óra mellett?
-6. Állíts be egy harmadik ablakot: mennyivel csökken az átlagos idő (7,2 perc)? Ellenőrizd a Little-törvényt az alkalmazás táblázatában (L = λW).
-7. Az **E19** munkafüzetben és az **N19** notebookban számold ki az elnyelésig várható időt (30,2 és 72 hónap).
+Minden gyakorlat egy döntési helyzettel indul. Előbb oldd meg a feladatot, és csak utána nyisd le az eredmény értelmezését.
+
+::: {.eset eset="5" title="1. gyakorlat – Működik-e két hónap múlva?"}
+**A helyzet.** A jármű most működik. Halasztott karbantartás mellett egy hónap múlva 0,85 eséllyel működik, 0,12 eséllyel javításra szorul; javításból 0,60 eséllyel tér vissza működő állapotba.
+
+**A feladat.** Tippeld meg, mekkora a működés valószínűsége két hónap múlva, majd ellenőrizd a **K17** nézetben. Ezután rontsd el egy sor összegét: mit jelez az alkalmazás?
+
+::: {.ertelmezes}
+0,85 · 0,85 + 0,12 · 0,60 = 0,7945. A számítás csak a jelenlegi állapotot használja, az előzményeket nem: ez a Markov-feltevés. Ha egy sor összege nem 1, a modell hibás, mert valamelyik állapotból „eltűnik” vagy „keletkezik” valószínűség; az alkalmazás ezt jelzi.
+:::
+:::
+
+::: {.eset eset="3" title="2. gyakorlat – Halasztás vagy karbantartás – egy évre"}
+**A helyzet.** Az igazgatóság a két politika éves költségét és rendelkezésre állását kéri egy táblában.
+
+**A feladat.** A **K17** nézetben hasonlítsd össze a két politika 12 havi rendelkezésre állását és költségét, majd kapcsold be a csere utáni újraindulást.
+
+::: {.ertelmezes}
+A halasztással a rendelkezésre állás 68,4%, a költség 1,39 millió Ft; karbantartással 83,1% és 1,11 millió Ft. A drágább havi díjú karbantartás összességében olcsóbb, mert ritkábban kerül sor javításra és cserére. Csere utáni újraindulással a lánc stacionárius eloszlást kap: hosszú távon ennyi időt tölt a jármű az egyes állapotokban.
+:::
+:::
+
+::: {.eset eset="4" title="3. gyakorlat – Meddig bírja csere nélkül?"}
+**A helyzet.** A pénzügy azt kérdezi, a két politika mellett átlagosan mennyi idő telik el, amíg a járművet cserélni kell.
+
+**A feladat.** Az **E19** munkafüzetben és az **N19** notebookban számold ki az elnyelésig várható időt.
+
+::: {.ertelmezes}
+Halasztással átlagosan 30,2, karbantartással 72 hónap telik el a cseréig. A cserére váró állapot elnyelő: csere nélkül nincs belőle kilépés. A karbantartás tehát több mint kétszeresére nyújtja a jármű élettartamát, és ez erősebb érv a díja mellett, mint az egyéves összevetés.
+:::
+:::
+
+::: {.eset eset="6" title="4. gyakorlat – Két ablak, két sor"}
+**A helyzet.** Óránként átlagosan 16 ügyfél érkezik, egy ügyintézés átlagosan 6 percig tart, és két ablak van. Mindkét ablak előtt külön sor áll, és az ügyfelek véletlenszerűen választanak.
+
+**A feladat.** A **K36** nézetben tippeld meg, hány percet tölt átlagosan egy ügyfél az irodában, majd szimulálj egy munkahetet külön és közös sorral. Hogyan változik a különbség 18 ügyfél/óra mellett?
+
+::: {.ertelmezes}
+Külön sorokkal 30 percet: mindkét ablak egy-egy sor óránként 8 érkezéssel és 10 kiszolgálással, így az átlagos idő 1/(10 − 8) óra. Közös sorral csak 16,7 percet, mert egyik ablak sem áll üresen, amíg a másik előtt várnak. 18 ügyfél/óra mellett a különbség még nagyobb: a terheltség növekedésével a várakozás meredeken nő, és a közös sor előnye egyre fontosabb. A közös sor ingyen van, csak a terem berendezését kell megváltoztatni.
+:::
+:::
+
+::: {.eset eset="2" title="5. gyakorlat – Harmadik ablak?"}
+**A helyzet.** A hivatalvezető egy harmadik ablak megnyitásán gondolkodik, de ez egy új munkatárs felvételével jár.
+
+**A feladat.** A **K36** nézetben állíts be egy harmadik ablakot, és ellenőrizd a Little-törvényt az alkalmazás táblázatában (L = λW).
+
+::: {.ertelmezes}
+Három ablakkal (közös sorral) az átlagos idő 7,2 percre csökken. A Little-törvény szerint a rendszerben lévők átlagos száma az érkezési ráta és az átlagos idő szorzata: ha óránként 16 ügyfél érkezik, és mindegyik átlagosan 7,2 percet tölt bent, átlagosan kb. két ember van az irodában. A törvény részletes modell nélkül is működik, ezért jó gyors ellenőrzés bármely sorbanállási becslésre.
+:::
+:::
 
 ## Munkafüzet és notebook {.unnumbered}
 
-- **E19.xlsx** – [letöltés](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/munkafuzetek/E19.xlsx). Makró nélküli Excel-munkafüzet látható képletekkel; az *Ellenőrzés* lap a kézikönyv referenciaértékeivel veti össze az eredményt.
-- **N19.ipynb** – [megnyitás Google Colabban](https://colab.research.google.com/github/ComplexSystemsIntelligence/modellalapu-donteshozas/blob/main/gyakorlat/notebookok/N19.ipynb). A notebook a kézikönyv számait reprodukálja és ellenőrzi; a végén a fejezet Python-demói következnek, változtatás nélkül.
+- **E19.xlsx** (Markov-állapotok és sorok) – [letöltés](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/munkafuzetek/E19.xlsx). Makró nélküli Excel-munkafüzet látható képletekkel; az *Ellenőrzés* lap a tankönyv referenciaértékeivel veti össze az eredményt.
+- **N19.ipynb** (Markov-állapotok és sorok) – [megnyitás Google Colabban](https://colab.research.google.com/github/ComplexSystemsIntelligence/modellalapu-donteshozas/blob/main/gyakorlat/notebookok/N19.ipynb). A notebook a tankönyv számait reprodukálja és ellenőrzi; a végén a fejezet Python-demói következnek.
 
 ## Mintapromptok {.unnumbered}
 
-A mintapromptok általános nyelvi modellekkel használhatók. A válasz számait mindig vesd össze az alkalmazás, a munkafüzet vagy a notebook eredményével, és a ténybeli állításokat kösd forráshoz (lásd a kézikönyv 26. fejezetét).
+A mintapromptok általános nyelvi modellekkel használhatók. A válasz számait mindig vesd össze az alkalmazás, a munkafüzet vagy a notebook eredményével, és a ténybeli állításokat kösd forráshoz (lásd a tankönyv 26. fejezetét).
 
 ::: {.prompt title="1. mintaprompt"}
 Egy berendezés állapotai és havi átmenetei: [mátrix]. Ellenőrizd, hogy minden sor összege 1, majd számold ki a 12 havi állapoteloszlást és a várható költséget a megadott állapotköltségekkel. A lépéseket mutasd meg.

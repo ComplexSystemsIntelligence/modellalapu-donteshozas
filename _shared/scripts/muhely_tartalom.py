@@ -1,4 +1,4 @@
-"""A Döntési műhely 28 oldalának tartalma: tanulási célok, feladatok, mintapromptok, ellenőrző szempontok, önellenőrzés.
+"""A Döntés közben 27 gyakorlatoldalának tartalma: tanulási célok, feladatok, mintapromptok, ellenőrző szempontok, önellenőrzés.
 A muhelyek.py ebből állítja elő a gyakorlat/muhelyek/NN.qmd oldalakat."""
 T = {}
 T[1] = dict(cel=["ugyanazt a döntést legalább két modellnézőpontból megvizsgálni", "egy modell feltevéseit és az elhagyott szempontokat megnevezni", "saját tanulási tervet készíteni a tudástérkép alapján"],
@@ -156,17 +156,17 @@ T[13] = dict(cel=["bináris portfólióválasztási feladatot felírni és telje
         ("Mi a mohó heurisztika gyengesége?", "Az arány szerinti sorrend nem veszi figyelembe a keret kitöltését és a függőségeket, ezért elmaradhat az optimumtól."),
         ("Mit fejez ki egy függőségi korlát (x₄ ≤ x₂)?", "Hogy a P4 csak akkor választható, ha a P2-t is választjuk.")])
 T[14] = dict(cel=["döntési fát felrajzolni és visszagöngyölítéssel megoldani", "a kockázati attitűdöt exponenciális hasznossággal és biztos egyenértékkel kezelni", "döntési küszöböt számítani"],
- feladat=["Tippeld meg a választást 0,4-es lekésési esélynél, majd ellenőrizd a **K12** nézetben.",
+ feladat=["Tippeld meg a választást 0,4-es késési esélynél, majd ellenőrizd a **K12** nézetben.",
           "Állítsd a valószínűségek összegét 1-től eltérőre: mit jelez az alkalmazás?",
-          "Keresd meg azt a kockázattűrést, amelynél a két jegy egyenértékű (R* ≈ 493).",
+          "Keresd meg azt a kockázattűrést, amelynél a két szállítási mód egyenértékű (R* ≈ 493).",
           "Számold ki a kockázatsemleges és a kockázatkerülő döntési küszöböt (0,5 és 0,339).",
           "Az **E14** munkafüzetben és az **N14** notebookban rajzold fel és oldd meg a CASE07 bevezetési döntésének fáját."],
  prompt=["Egy döntési helyzetet írok le [leírás]. Rajzold fel a döntési fát szövegesen (döntési, véletlen és végcsomópontok, valószínűségek, kimenetek), és ellenőrizd, hogy minden véletlen csomópontban 1 a valószínűségek összege. A valószínűségeket ne találd ki: ahol hiányoznak, kérdezz.",
          "Magyarázd el legfeljebb 100 szóban, miért választhat egy kockázatkerülő döntéshozó nagyobb várható költségű, de biztos lehetőséget, és mit jelent a biztos egyenérték."],
  szemp=["A fa minden csomópontja és ága helyes, a valószínűségek összege 1.", "A visszagöngyölítés lépései láthatók.", "A kockázati attitűd paramétere indokolt.", "A döntési küszöb számítása helyes."],
  onell=[("Mi a visszagöngyölítés?", "A fa megoldása a végpontoktól visszafelé: a véletlen csomópontban várható értéket, a döntési csomópontban a legjobb ágat vesszük."),
-        ("Mit jelent, hogy a korai jegy biztos egyenértéke 425 (R = 300)?", "Hogy a kockázatkerülő döntéshozó a korai jegy kockázatos kimenetét egy biztos 425-ös költséggel tartja egyenértékűnek, ezért a biztos 400-as későbbi jegyet választja."),
-        ("Mi a kockázatsemleges döntési küszöb a vonatpéldában?", "p* = (400 − 200)/400 = 0,5; ennél nagyobb lekésési esélynél a későbbi jegy a jobb.")])
+        ("Mit jelent, hogy a közúti szállítás biztos egyenértéke 425 ezer Ft (R = 300)?", "Hogy a kockázatkerülő döntéshozó a közúti szállítás kockázatos kimenetét egy biztos 425 ezer forintos költséggel tartja egyenértékűnek, ezért a biztos 400 ezer forintos légi szállítást választja."),
+        ("Mi a kockázatsemleges döntési küszöb a szállítási példában?", "p* = (400 − 200)/400 = 0,5; ennél nagyobb késési esélynél a légi szállítás a jobb.")])
 T["14b"] = dict(cel=["Bayes-tétellel priorból poszteriort számítani", "a tökéletes és a mintainformáció várható értékét kiszámítani", "eldönteni, megéri-e egy információgyűjtés a díját"],
  feladat=["Tippeld meg a poszteriort pozitív felmérés után, majd ellenőrizd a **K13** nézetben (0,727).",
           "Keresd meg azt a felmérési díjat, amelynél a felmérés már nem éri meg (EVSI = 9,6).",
@@ -389,7 +389,7 @@ _bovit(18,
         "A lengés magyarázata a rendszer szerkezetére (késleltetés, visszacsatolás, úton lévő mennyiség) épül, nem külső zavarra.",
         "A stabilitás megítélése a sajátértékeken alapul, és a döntési ritmus hatása meg van vizsgálva.",
         "A kaotikus viselkedés megállapítása a Ljapunov-exponensen vagy a közeli pályák széttartásán alapul, nem egyetlen szabálytalannak látszó idősoron."],
- onell=[("Miért csillapítja a lengést, ha a rendelésnél az úton lévő mennyiséget is figyelembe veszed?", "Mert a raktárhiányt így nem rendeled meg újra minden héten, amíg az első rendelés még a gyártásban van; a túlrendelés elmarad, és a termelés túllövés nélkül igazodik az új kereslethez."),
+ onell=[("Miért csillapítja a lengést, ha a rendelésnél az úton lévő mennyiséget is figyelembe veszed?", "Mert a raktárhiányt így nem rendeled meg újra minden héten, amíg az első rendelés még a gyártásban van; a túlrendelés nagy része elmarad, és a termelés egyetlen mérsékelt túllövés után, a kiinduló szint alá esés nélkül igazodik az új kereslethez."),
         ("Mi okozza a hátralékmodell instabilitását τ < 1 hét esetén?", "A heti döntési ritmus: a folytonos változat minden τ mellett stabil, a heti igazítás viszont túlkorrigál, ha a vezető egy hétnél rövidebb idő alatt akarja ledolgozni a többletet."),
         ("Mit jelent a pozitív Ljapunov-exponens?", "Hogy a közeli pályák átlagosan exponenciálisan távolodnak egymástól: a rendszer kaotikus, és a pontos előrejelzés horizontja véges.")],
  prompt=["Egy ismétlődő hullámzást írok le a szervezetünkben [mi ingadozik, milyen ütemben, milyen döntések kapcsolódnak hozzá, mennyi idő alatt hatnak]. Rajzold fel szövegesen a készleteket, az áramokat, a visszacsatolási hurkokat és a késleltetéseket, és mondd meg, melyik hurok okozhatja belülről a hullámot. Jelöld, ha egy kapcsolatot csak feltételezel, és ne találj ki hivatkozást."])

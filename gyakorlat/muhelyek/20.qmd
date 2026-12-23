@@ -1,7 +1,11 @@
 # Terjedés és megerősítés {#sec-muhely-20}
 
+::: {.helyzet title="Döntés közben: Miért terjed el az egyik újítás, és miért reked meg a másik?"}
+Egy vállalatcsoportban két belső újítást vezettek be ugyanabban a negyedévben: egy közös dokumentumtárat és egy új ötletbeküldő felületet. Az első fél év alatt mindenhol elterjedt, a második néhány lelkes csapaton túl sehová sem jutott. A kommunikációs vezető szerint több hírlevél kellene. Ebben a gyakorlatban küszöbjelenségeket, kaszkádokat és útfüggőséget vizsgálsz, és megnézed, kiknek a döntése indítja el vagy állítja meg a terjedést.
+:::
+
 ::: {.cel}
-A műhely végére képes leszel
+A gyakorlat végére képes leszel
 
 - perkolációs és fertőzési modellekben küszöbjelenséget felismerni;
 - küszöbmodellel és Pólya-urnával az útfüggőséget bemutatni;
@@ -10,7 +14,7 @@ A műhely végére képes leszel
 - az álló ováció modelljén megmutatni a láthatóság szerepét egy társas kaszkádban, és elkülöníteni a társas hatást a szelekciótól.
 :::
 
-**Háttér:** [20. fejezet – Fordulópontok, diffúzió és útfüggőség](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/kezikonyv/fejezetek/20-diffuzio.html). A műhely a fejezet kártyáihoz tartozó interaktív nézeteket, a notebookot és a feladatokat fogja össze.
+**Háttér:** [20. fejezet – Fordulópontok, diffúzió és útfüggőség](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/kezikonyv/fejezetek/20-diffuzio.html). A gyakorlatok a fejezet módszereit új helyzetekben próbálják ki; a fejezet szövegét nem ismétlik.
 
 ## Az alkalmazás {.unnumbered}
 
@@ -22,32 +26,103 @@ A műhely végére képes leszel
 
 [Az alkalmazás megnyitása külön lapon](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h20-terjedes.html). A nézetek közvetlenül is elérhetők:
 
+::: {.content-visible when-format="html"}
+```{=html}
+<ul class="nezetsor"><li><a href="../alkalmazasok/h20-terjedes.html#K18" target="_blank"><b>K18</b>Perkoláció, SIS, küszöb, urna</a></li><li><a href="../alkalmazasok/h20-terjedes.html#D40b" target="_blank"><b>D40b</b>Diffúziós görbék</a></li><li><a href="../alkalmazasok/h20-terjedes.html#D40a" target="_blank"><b>D40a</b>Elfogadói csoportok</a></li><li><a href="../alkalmazasok/h20-terjedes.html#D26" target="_blank"><b>D26</b>Várakozás és használat</a></li><li><a href="../alkalmazasok/h20-terjedes.html#K37" target="_blank"><b>K37</b>Álló ováció</a></li></ul>
+```
+:::
+
+::: {.content-hidden when-format="html"}
 - [K18 – Perkoláció, SIS, küszöb, urna](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h20-terjedes.html#K18)
 - [D40b – Diffúziós görbék](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h20-terjedes.html#D40b)
 - [D40a – Elfogadói csoportok](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h20-terjedes.html#D40a)
 - [D26 – Várakozás és használat](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h20-terjedes.html#D26)
 - [K37 – Álló ováció](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h20-terjedes.html#K37)
+:::
 
 Minden nézet ugyanazt az ívet követi: előbb rögzíted a tippedet, aztán kísérletezel, végül egy mondatban leírod, melyik feltevésen múlik a következtetés. A bevitt adatok csak a saját böngésződben maradnak.
 
-## Feladatok {.unnumbered}
+## Gyakorlatok {.unnumbered}
 
-1. Tippeld meg a perkolációs küszöböt, majd keresd meg a **K18** nézetben (≈ 0,59).
-2. A SIS-nézetben keresd meg, mikor hal ki a fertőzés (R₀ ≤ 1).
-3. A küszöbnézetben vesd össze a két küszöbeloszlást: miért áll meg a kaszkád?
-4. Az urnanézetben indíts több futást: mit jelent az útfüggőség?
-5. A **D40b** nézetben keresd meg a leghamarabbi csúcsot adó beállítást; a **D40a** nézetben azt a feltételt, amellyel a terjedés átlép a korai többséghez.
-6. A **K37** nézetben tippeld meg, mennyit számít nyolc díszvendég az első sorban. Futtass negyven véletlen közönséget díszvendégekkel és nélkülük, majd csökkentsd a látótávolságot egy sorra: mi változik?
-7. Keress olyan minőséget, amelynél díszvendégek nélkül is kialakul az álló ováció. Mennyivel kell jobbnak lennie az előadásnak, mint az alapbeállításban?
-8. Az **N20** notebookban futtass többször azonos beállítással, és hasonlítsd össze a kimeneteket.
+Minden gyakorlat egy döntési helyzettel indul. Előbb oldd meg a feladatot, és csak utána nyisd le az eredmény értelmezését.
+
+::: {.eset eset="5" title="1. gyakorlat – Átér-e a hálózaton?"}
+**A helyzet.** Egy újítás csak akkor jut el a cég egyik végéből a másikba, ha elég sok egymás melletti csapat átveszi. A bevezetési vezető azt kérdezi, hány százalékos átvétel kell ehhez.
+
+**A feladat.** Tippeld meg, mekkora sűrűség felett ér át nagy valószínűséggel a terjedés egy négyzetrács egyik oldalától a másikig, majd keresd meg a **K18** nézet perkolációs lapján.
+
+::: {.ertelmezes}
+Kb. 0,59 (a négyzetrácsos csúcsperkoláció kritikus küszöbe ≈ 0,593). A küszöb közelében az átérés valószínűsége hirtelen ugrik: 55%-nál szinte sosem, 65%-nál szinte mindig ér át. A terjedés tehát nem arányos a ráfordítással: a küszöb alatt a többletmunka alig látszik, a küszöb fölött pedig szinte magától megy. A bevezetésnél ezért érdemes megbecsülni, hol a küszöb.
+:::
+:::
+
+::: {.eset eset="3" title="2. gyakorlat – Kihal vagy elterjed?"}
+**A helyzet.** Egy hibás munkamódszer „fertőz”: aki látja, átveszi, de egy idő után elhagyja. A minőségügyi vezető tudni szeretné, magától megszűnik-e.
+
+**A feladat.** A **K18** nézet SIS-lapján keresd meg, mikor hal ki a terjedés.
+
+::: {.ertelmezes}
+Ha egy „fertőzött” átlagosan egynél kevesebb új átvevőt szerez, mielőtt elhagyja a módszert (R₀ ≤ 1), az esetek száma generációról generációra csökken, és a jelenség kihal. Egynél több esetén tartósan megmarad. A beavatkozás célja ezért nem a nulla eset, hanem R₀ egy alá vitele: ritkább átadás vagy gyorsabb elhagyás.
+:::
+:::
+
+::: {.eset eset="4" title="3. gyakorlat – Egyetlen hiányzó láncszem"}
+**A helyzet.** Egy száz fős részlegen mindenkinek más a küszöbe: van, aki azonnal átáll, van, aki csak akkor, ha már tízen használják. Az egyik szimulációban mindenki átáll, a másikban alig néhányan, pedig a küszöbök szinte azonosak.
+
+**A feladat.** A **K18** nézet küszöblapján vesd össze a két küszöbeloszlást: miért áll meg a kaszkád?
+
+::: {.ertelmezes}
+A kaszkád minden lépése az előzőn múlik: ha a 2-es küszöbű ember helyett két 3-as van, az első lépés után nincs, aki továbbvinné. Egyetlen küszöb 1-ről 2-re változása is megállíthatja az egészet. A tanulság: az átlagos hajlandóság keveset mond, a küszöbök eloszlása számít, és a bevezetés elején a legkisebb küszöbűeket kell megnyerni.
+:::
+:::
+
+::: {.eset eset="6" title="4. gyakorlat – Korai szerencse, tartós különbség"}
+**A helyzet.** Két, egyformán jó szoftver versenyez a cégcsoport leányvállalatainál. Az egyiket néhány cég véletlenül korábban kezdte használni, és végül szinte mindenhol az terjedt el.
+
+**A feladat.** A **K18** nézet urnalapján indíts több futást azonos beállítással, és figyeld a végállapotokat.
+
+::: {.ertelmezes}
+Az azonos beállítású futások nagyon különböző végállapotba jutnak: önerősítő folyamatban a korai véletlen események tartósan meghatározzák a kimenetet. Ez az útfüggőség. Az ilyen versenyben a korai időszak aránytalanul fontos, és a végeredményből nem lehet visszakövetkeztetni arra, hogy a győztes volt a jobb.
+:::
+:::
+
+::: {.eset eset="2" title="5. gyakorlat – Kik indítják el a hullámot?"}
+**A helyzet.** A bevezetési terv szerint az újítást előbb az innovátorok, aztán a korai átvevők, végül a többség veszi át. A bevezetés azonban a korai átvevőknél megrekedt.
+
+**A feladat.** A **D40b** nézetben keresd meg a leghamarabbi csúcsot adó beállítást, a **D40a** nézetben pedig azt a feltételt, amellyel a terjedés átlép a korai többséghez. A **D26** nézetben vizsgáld meg a figyelem és a tényleges használat különbségét.
+
+::: {.ertelmezes}
+A korai csúcsot a külső hatás (hirdetés, képzés) és a belső utánzás együttese adja; ha csak az egyik működik, a görbe lassú. A korai többség gyakorlatias: bizonyítékot és referenciát kér, nem lelkesedést. A figyelem és a használat különbsége pedig arra figyelmeztet, hogy a sok említés még nem jelent tényleges átvételt.
+:::
+:::
+
+::: {.eset eset="5" title="6. gyakorlat – Nyolc díszvendég az első sorban"}
+**A helyzet.** Egy 240 fős céges rendezvényen azt tervezik, hogy az előadás végén álló ováció legyen. A szervező nyolc díszvendéget ültetne az első sor közepére.
+
+**A feladat.** A **K37** nézetben tippeld meg, mennyit számítanak a díszvendégek. Futtass negyven véletlen közönséget díszvendégekkel és nélkülük, majd csökkentsd a látótávolságot egy sorra.
+
+::: {.ertelmezes}
+A végén állók aránya nagyjából a duplájára nő: díszvendégek nélkül átlagosan 32%, nyolc díszvendéggel 66%, pedig ők a közönség mindössze 4%-át teszik ki. Az első sorban ülők senkit sem látnak, ezért a saját benyomásuk alapján döntenek, őket viszont szinte mindenki látja. Egy szervezetben is azok döntése számít aránytalanul sokat, akik láthatók, és akiket mások figyelnek – nem feltétlenül a legmagasabb rangúaké.
+:::
+:::
+
+::: {.eset eset="3" title="7. gyakorlat – Ugyanaz a beállítás, más kimenet"}
+**A helyzet.** A jelentésben egyetlen szimulációs futás szerepel, és valaki megkérdezi, mi lett volna egy másik futással.
+
+**A feladat.** Az **N20** notebookban futtass többször azonos beállítással, és hasonlítsd össze a kimeneteket.
+
+::: {.ertelmezes}
+Az útfüggő és küszöbjelenségeket mutató modelleknél egyetlen futás nem eredmény, hanem egy lehetséges történet. A jelentésbe a kimenetek eloszlása kerül (például: a futások hány százalékában terjedt el az újítás), a kezdőértékekkel együtt, hogy bárki megismételhesse.
+:::
+:::
 
 ## Munkafüzet és notebook {.unnumbered}
 
-- **N20.ipynb** – [megnyitás Google Colabban](https://colab.research.google.com/github/ComplexSystemsIntelligence/modellalapu-donteshozas/blob/main/gyakorlat/notebookok/N20.ipynb). A notebook a kézikönyv számait reprodukálja és ellenőrzi; a végén a fejezet Python-demói következnek, változtatás nélkül.
+- **N20.ipynb** (Terjedés és megerősítés) – [megnyitás Google Colabban](https://colab.research.google.com/github/ComplexSystemsIntelligence/modellalapu-donteshozas/blob/main/gyakorlat/notebookok/N20.ipynb). A notebook a tankönyv számait reprodukálja és ellenőrzi; a végén a fejezet Python-demói következnek.
 
 ## Mintapromptok {.unnumbered}
 
-A mintapromptok általános nyelvi modellekkel használhatók. A válasz számait mindig vesd össze az alkalmazás, a munkafüzet vagy a notebook eredményével, és a ténybeli állításokat kösd forráshoz (lásd a kézikönyv 26. fejezetét).
+A mintapromptok általános nyelvi modellekkel használhatók. A válasz számait mindig vesd össze az alkalmazás, a munkafüzet vagy a notebook eredményével, és a ténybeli állításokat kösd forráshoz (lásd a tankönyv 26. fejezetét).
 
 ::: {.prompt title="1. mintaprompt"}
 Egy új szolgáltatás elterjedését tervezzük [leírás]. Írd le, milyen adatokból becsülhetnénk a Bass-modell innovációs és imitációs együtthatóját, és mit jelentenek ezek a gyakorlatban. Számértéket adat nélkül ne adj.

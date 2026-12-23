@@ -1,7 +1,11 @@
 # Készletek, stabilitás és káosz {#sec-muhely-18}
 
+::: {.helyzet title="Döntés közben: A hátralék, amely nem akar elfogyni"}
+Az ügyfélszolgálati központ hátraléka hónapok óta nő. A vezetés egy hétvégi rohammunkát rendel el, és hétfőn valóban kevesebb az ügy, de két hét múlva ugyanott tart minden. Egy gyárban pedig egyetlen, 10%-os keresletnövekedés után hónapokig hullámzik a termelés. Ebben a gyakorlatban készleteket és áramokat különítesz el, megmutatod, miért nem old meg semmit egy egyszeri beavatkozás, és megkeresed, mitől leng, mikor veszíti el stabilitását, és mikor válik kaotikussá egy rendszer.
+:::
+
 ::: {.cel}
-A műhely végére képes leszel
+A gyakorlat végére képes leszel
 
 - készlet–áram modellt felírni mértékegységekkel;
 - egyszeri és tartós beavatkozás hatását megkülönböztetni;
@@ -12,7 +16,7 @@ A műhely végére képes leszel
 - bifurkációt és kaotikus viselkedést felismerni és jellemezni.
 :::
 
-**Háttér:** [18. fejezet – Rendszerdinamika: készletek, visszacsatolás, stabilitás és káosz](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/kezikonyv/fejezetek/18-idobeli-kovetkezmenyek.html). A műhely a fejezet kártyáihoz tartozó interaktív nézeteket, a munkafüzetet, a notebookot és a feladatokat fogja össze.
+**Háttér:** [18. fejezet – Rendszerdinamika: készletek, visszacsatolás, stabilitás és káosz](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/kezikonyv/fejezetek/18-idobeli-kovetkezmenyek.html). A gyakorlatok a fejezet módszereit új helyzetekben próbálják ki; a fejezet szövegét nem ismétlik.
 
 ## Az alkalmazás {.unnumbered}
 
@@ -24,34 +28,104 @@ A műhely végére képes leszel
 
 [Az alkalmazás megnyitása külön lapon](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h18-keszlet.html). A nézetek közvetlenül is elérhetők:
 
+::: {.content-visible when-format="html"}
+```{=html}
+<ul class="nezetsor"><li><a href="../alkalmazasok/h18-keszlet.html#K16" target="_blank"><b>K16</b>Hátralékpálya</a></li><li><a href="../alkalmazasok/h18-keszlet.html#F18" target="_blank"><b>F18</b>Belülről jövő hullám</a></li><li><a href="../alkalmazasok/h18-keszlet.html#K33" target="_blank"><b>K33</b>Állapottér és stabilitás</a></li><li><a href="../alkalmazasok/h18-keszlet.html#K34" target="_blank"><b>K34</b>Solow-modell</a></li><li><a href="../alkalmazasok/h18-keszlet.html#K35" target="_blank"><b>K35</b>Bifurkáció és káosz</a></li></ul>
+```
+:::
+
+::: {.content-hidden when-format="html"}
 - [K16 – Hátralékpálya](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h18-keszlet.html#K16)
 - [F18 – Belülről jövő hullám](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h18-keszlet.html#F18)
 - [K33 – Állapottér és stabilitás](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h18-keszlet.html#K33)
 - [K34 – Solow-modell](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h18-keszlet.html#K34)
 - [K35 – Bifurkáció és káosz](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h18-keszlet.html#K35)
+:::
 
 Minden nézet ugyanazt az ívet követi: előbb rögzíted a tippedet, aztán kísérletezel, végül egy mondatban leírod, melyik feltevésen múlik a következtetés. A bevitt adatok csak a saját böngésződben maradnak.
 
-## Feladatok {.unnumbered}
+## Gyakorlatok {.unnumbered}
 
-1. Tippeld meg a hátralékot a 20. héten egyszeri pluszhét után, majd ellenőrizd a **K16** nézetben (550).
-2. Válts tartós többletkapacitásra 2 hetes késleltetéssel: mikor és mekkora a csúcs (6. hét, 420)?
-3. Válts visszacsatolásra, és növeld a késleltetést és az erősséget: mikor kezd lengeni a rendszer?
-4. Az **F18** nézetben a vevői kereslet a 10. héten egyszer, 10%-kal megnő. Figyeld meg, mennyit lő túl a termelés (129), és hány hét alatt áll be. Ezután növeld az úton lévő mennyiség figyelembevételét (β) 0-ról 1-re, és rövidítsd a raktár-igazítási időt 4-ről 2 hétre. Mi történik?
-5. Az **LV** nézetben állítsd a halászati nyomást 0,2-re, majd 0-ra. Hogyan változik a ragadozók átlagos aránya, és hogyan magyarázza ez D'Ancona megfigyelését?
-6. A **K33** nézetben keresd meg azt a lebontási időt, amelynél a heti döntésekkel működő rendszer elveszíti stabilitását (τ = 1 hét). Kapcsold be a folytonos összevetést: miért stabil az minden τ mellett?
-7. A **K34** nézetben emeld a megtakarítási rátát 25%-ról 50%-ra, majd állítsd az aranyszabály szerinti s = α értékre. Mi történik az egyensúlyi fogyasztással? Adj egy 20%-os innovációs lökést a 80. évben.
-8. A **K35** nézetben lépkedj végig az R = 2,8; 3,2; 3,5; 3,83 és 3,9 értékeken. Hány érték ismétlődik hosszú távon, mekkora a Ljapunov-exponens, és hány lépés után válik el a két közeli pálya?
-9. Az **E18** munkafüzetben és az **N18** notebookban ellenőrizd a mértékegységek és az időlépés következetességét.
+Minden gyakorlat egy döntési helyzettel indul. Előbb oldd meg a feladatot, és csak utána nyisd le az eredmény értelmezését.
+
+::: {.eset eset="5" title="1. gyakorlat – Egy hétvégi roham ára"}
+**A helyzet.** Hetente 500 ügy érkezik, a kapacitás 480, a kezdő hátralék 300. A 4. héten egy rohammunkával egyszer 150-nel több ügyet zárnak le.
+
+**A feladat.** Tippeld meg, hol lesz a hátralék a 20. héten, majd ellenőrizd a **K16** nézetben. Ezután válts tartós többletkapacitásra 2 hetes késleltetéssel: mikor és mekkora a csúcs?
+
+::: {.ertelmezes}
+A hátralék a 20. héten 550 lesz. A roham a hátralékot 250-re viszi le, de utána hetente 20-szal nő tovább, mert a kapacitás tartósan kisebb a beérkezésnél. Az egyszeri beavatkozás a készletet változtatja meg, az áramot nem. A tartós többletkapacitás 2 hetes késleltetéssel a 6. héten, 420-as csúcs után fordítja meg a trendet: a megoldás az áram megváltoztatása, és a késleltetés miatt a hatása csak később látszik.
+:::
+:::
+
+::: {.eset eset="3" title="2. gyakorlat – Belülről jövő hullám"}
+**A helyzet.** Egy gyár vevői kereslete a 10. héten egyszer, 10%-kal megnő, utána állandó. A gyár a rendelést a raktárhiány alapján igazítja, de nem veszi számba, ami a hathetes gyártásban már úton van.
+
+**A feladat.** Az **F18** nézetben figyeld meg, mennyit lő túl a termelés, és hány hét alatt áll be. Ezután növeld az úton lévő mennyiség figyelembevételét (β) 0-ról 1-re, és rövidítsd a raktár-igazítási időt 4-ről 2 hétre.
+
+::: {.ertelmezes}
+A termelés 129-ig fut fel, aztán 95-ig a kiinduló szint alá esik, és több mint száz hét kell, amíg 1%-on belül beáll. Ha az úton lévő mennyiséget is számba veszed (β = 1), egyetlen túllövés (125) után kb. 23 hét alatt beáll, és nem esik a kiinduló szint alá. A gyorsabb igazítás β = 0 mellett sokkal erősebb lengést okoz (a csúcs 350 fölé megy, a termelés időnként leáll), mert a vezetés még gyorsabban rendeli meg újra ugyanazt a hiányt. A hullám tehát nem a piacból, hanem a döntési szabályból jön.
+:::
+:::
+
+::: {.eset eset="4" title="3. gyakorlat – A halászat szünetel"}
+**A helyzet.** Az első világháború alatt az Adrián szünetelt a halászat, és a fiumei halpiacon megnőtt a ragadozó halak aránya. D'Ancona ezt nem tudta megmagyarázni, és Volterrához fordult.
+
+**A feladat.** Az **LV** nézetben állítsd a halászati nyomást 0,2-re, majd 0-ra. Hogyan változik a ragadozók átlagos aránya?
+
+::: {.ertelmezes}
+A ragadozók átlaga nő, a zsákmányé csökken: a modell egyensúlyában a ragadozó átlaga (a − h)/b, a zsákmányé (d + h)/c, ahol h a halászati nyomás. A halászat mindkét fajt gyérítette, de a ragadozókat jobban sújtotta. A vezetői tanulság: egy kölcsönhatásban álló rendszerben az általános beavatkozás (mindkettőt csökkentjük) váratlan irányba tolhatja el az arányokat.
+:::
+:::
+
+::: {.eset eset="6" title="4. gyakorlat – Túl gyors korrekció"}
+**A helyzet.** Orsi egy energiaszolgáltató ügyfélszolgálatán hetente igazítja a kapacitást a hátralékhoz. Egy 40 ügyes többlethátralékot gyorsan, egy hétnél rövidebb idő alatt akar ledolgozni.
+
+**A feladat.** A **K33** nézetben keresd meg azt a lebontási időt, amelynél a heti döntésekkel működő rendszer elveszíti stabilitását. Kapcsold be a folytonos összevetést: miért stabil az minden τ mellett?
+
+::: {.ertelmezes}
+τ = 0,8 hétnél a sajátértékek abszolút értéke 1,06 > 1: a hátralék egyre nagyobb lengésekkel távolodik. A rendszer pontosan akkor stabil, ha τ > 1 hét; τ = 2 hétnél |λ| = 0,87, és a lengés csillapodik. A folytonos változat minden τ mellett stabil, az instabilitást a heti döntési ritmus okozza: a vezető túlkorrigál, mielőtt a korábbi döntés hatása látszana. A gyorsabb reakció nem mindig jobb.
+:::
+:::
+
+::: {.eset eset="2" title="5. gyakorlat – Takarékoskodjunk többet?"}
+**A helyzet.** Egy gazdaságpolitikai vitában valaki azt javasolja, hogy a megtakarítási ráta 25%-ról 50%-ra nőjön, mert így hosszú távon sokkal nagyobb lesz a kibocsátás.
+
+**A feladat.** A **K34** nézetben emeld a megtakarítási rátát 25%-ról 50%-ra, majd állítsd az aranyszabály szerinti s = α értékre. Mi történik az egyensúlyi fogyasztással? Adj egy 20%-os innovációs lökést a 80. évben.
+
+::: {.ertelmezes}
+Az egy főre jutó kibocsátás kb. 1,41-szeresére (√2) nő, az egyensúlyi fogyasztás viszont 1,68-ról 1,58-ra csökken: 50%-os megtakarítással túl sokat fektetünk be, és kevesebb jut fogyasztásra. Az aranyszabály (s = α) a fogyasztást maximalizálja. Az innovációs lökés tartósan emeli a pályát, mert a modellben a tartós növekedést a technológia, nem a felhalmozás hajtja.
+:::
+:::
+
+::: {.eset eset="5" title="6. gyakorlat – Rend, ciklus, káosz"}
+**A helyzet.** A logisztikus leképezés egy szezonálisan szaporodó populáció egyszerű modellje. A növekedési paraméter kis változása látványosan átalakítja a viselkedést.
+
+**A feladat.** A **K35** nézetben lépkedj végig az R = 2,8; 3,2; 3,5; 3,83 és 3,9 értékeken. Hány érték ismétlődik hosszú távon, mekkora a Ljapunov-exponens, és hány lépés után válik el a két közeli pálya?
+
+::: {.ertelmezes}
+R = 2,8-nál egyetlen egyensúlyi érték marad; 3,2-nél két érték váltakozik (a periódus-kettőződés R = 3-nál kezdődik); 3,5-nél négy; 3,83-nál egy háromelemű ciklus jelenik meg a káosz belsejében; 3,9-nél a viselkedés kaotikus, a Ljapunov-exponens pozitív, és a két közeli pálya néhány tucat lépés után elválik. Determinisztikus szabályból is születhet előrejelezhetetlen viselkedés; ilyenkor a döntésnek a tartományra, nem a pontos értékre kell épülnie.
+:::
+:::
+
+::: {.eset eset="3" title="7. gyakorlat – Mértékegységek és időlépés"}
+**A helyzet.** Egy kolléga modelljében a hátralék „ügy/hét”, a kapacitás „ügy”, és a szimuláció napi lépésekkel fut heti adatokon.
+
+**A feladat.** Az **E18** munkafüzetben és az **N18** notebookban ellenőrizd a mértékegységek és az időlépés következetességét.
+
+::: {.ertelmezes}
+A készlet egy időpontban mért mennyiség (ügy), az áram időegységre jutó változás (ügy/hét). Ha a kettő keveredik, a modell számol, de értelmetlen eredményt ad. Az időlépésnek pedig a döntési ritmushoz és a késleltetésekhez kell illeszkednie; túl durva lépésnél a modell olyan lengést mutathat, amely a valóságban nincs.
+:::
+:::
 
 ## Munkafüzet és notebook {.unnumbered}
 
-- **E18.xlsx** – [letöltés](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/munkafuzetek/E18.xlsx). Makró nélküli Excel-munkafüzet látható képletekkel; az *Ellenőrzés* lap a kézikönyv referenciaértékeivel veti össze az eredményt.
-- **N18.ipynb** – [megnyitás Google Colabban](https://colab.research.google.com/github/ComplexSystemsIntelligence/modellalapu-donteshozas/blob/main/gyakorlat/notebookok/N18.ipynb). A notebook a kézikönyv számait reprodukálja és ellenőrzi; a végén a fejezet Python-demói következnek, változtatás nélkül.
+- **E18.xlsx** (Készletek, stabilitás és káosz) – [letöltés](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/munkafuzetek/E18.xlsx). Makró nélküli Excel-munkafüzet látható képletekkel; az *Ellenőrzés* lap a tankönyv referenciaértékeivel veti össze az eredményt.
+- **N18.ipynb** (Készletek, stabilitás és káosz) – [megnyitás Google Colabban](https://colab.research.google.com/github/ComplexSystemsIntelligence/modellalapu-donteshozas/blob/main/gyakorlat/notebookok/N18.ipynb). A notebook a tankönyv számait reprodukálja és ellenőrzi; a végén a fejezet Python-demói következnek.
 
 ## Mintapromptok {.unnumbered}
 
-A mintapromptok általános nyelvi modellekkel használhatók. A válasz számait mindig vesd össze az alkalmazás, a munkafüzet vagy a notebook eredményével, és a ténybeli állításokat kösd forráshoz (lásd a kézikönyv 26. fejezetét).
+A mintapromptok általános nyelvi modellekkel használhatók. A válasz számait mindig vesd össze az alkalmazás, a munkafüzet vagy a notebook eredményével, és a ténybeli állításokat kösd forráshoz (lásd a tankönyv 26. fejezetét).
 
 ::: {.prompt title="1. mintaprompt"}
 Egy hátralékrendszer adatai: heti beérkezés, kapacitás, kezdő hátralék [adatok]. Írd fel a készlet–áram egyenletet, ellenőrizd a mértékegységeket, és számold ki 10 hétre a pályát egy egyszeri és egy tartós beavatkozás mellett.
@@ -88,7 +162,7 @@ Egy ismétlődő hullámzást írok le a szervezetünkben [mi ingadozik, milyen 
 1. Mert a nettó áram (beérkezés − kapacitás) utána is pozitív marad, így a hátralék tovább nő.
 2. A készlet egy időpontban mért mennyiség (ügy), az áram időegységre jutó változás (ügy/hét).
 3. Mert a beavatkozás a már elavult állapotra reagál, és túllövést okoz, mielőtt a hatása látszana.
-4. Mert a raktárhiányt így nem rendeled meg újra minden héten, amíg az első rendelés még a gyártásban van; a túlrendelés elmarad, és a termelés túllövés nélkül igazodik az új kereslethez.
+4. Mert a raktárhiányt így nem rendeled meg újra minden héten, amíg az első rendelés még a gyártásban van; a túlrendelés nagy része elmarad, és a termelés egyetlen mérsékelt túllövés után, a kiinduló szint alá esés nélkül igazodik az új kereslethez.
 5. A heti döntési ritmus: a folytonos változat minden τ mellett stabil, a heti igazítás viszont túlkorrigál, ha a vezető egy hétnél rövidebb idő alatt akarja ledolgozni a többletet.
 6. Hogy a közeli pályák átlagosan exponenciálisan távolodnak egymástól: a rendszer kaotikus, és a pontos előrejelzés horizontja véges.
 :::

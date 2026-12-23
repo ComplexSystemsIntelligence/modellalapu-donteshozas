@@ -6,6 +6,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 from eszkozlista import MUHELYEK, WEB, munkafuzet, notebook, colab
 from muhely_tartalom import T
+from gyakorlo_tartalom import G
 GY = Path(__file__).resolve().parents[2]
 kartyak = json.loads((GY / "gyakorlat/alkalmazasok/src/kartyak.json").read_text(encoding="utf-8"))
 MAG = {1: 1150, 25: 1250, 21: 1200, 23: 1300, 22: 1250, 24: 1250, 15: 1350}
@@ -25,27 +26,50 @@ for n, sorok in CSOP.items():
     for _, _, app2, _, _, _ in sorok[1:]:
         src2 = (GY / f"gyakorlat/alkalmazasok/src/{app2}.js").read_text(encoding="utf-8")
         nezetek += re.findall(r"^\s{4}'?([FDK]\d{2}[ab]?)'?: \{cim: '([^']+)'", src2, re.M)
-    t = osszevont(n); L = []
+    t = osszevont(n); L = []; g = G.get(n)
     L.append(f"# {cim} {{#sec-muhely-{n:02d}}}\n")
-    L.append("::: {.cel}\nA műhely végére képes leszel\n\n" + "\n".join(f"- {c};" for c in t["cel"][:-1]) + f"\n- {t['cel'][-1]}.\n:::\n")
-    L.append(f"**Háttér:** [{n}. fejezet – {fcim}]({WEB}/kezikonyv/fejezetek/{fajl}.html). A műhely a fejezet kártyáihoz tartozó interaktív nézeteket, "
-             + ("a munkafüzetet, " if e else "") + ("a notebookot " if nb else "") + "és a feladatokat fogja össze.\n")
+    if g:
+        L.append(f"::: {{.helyzet title=\"Döntés közben: {g['nyito'][0]}\"}}\n{g['nyito'][1]}\n:::\n")
+    L.append("::: {.cel}\nA gyakorlat végére képes leszel\n\n" + "\n".join(f"- {c};" for c in t["cel"][:-1]) + f"\n- {t['cel'][-1]}.\n:::\n")
+    L.append(f"**Háttér:** [{n}. fejezet – {fcim}]({WEB}/kezikonyv/fejezetek/{fajl}.html). A gyakorlatok a fejezet módszereit "
+             "új helyzetekben próbálják ki; a fejezet szövegét nem ismétlik.\n")
     L.append("## Az alkalmazás {.unnumbered}\n")
     L.append("::: {.content-visible when-format=\"html\"}\n```{=html}\n"
              f'<iframe class="alkalmazas" src="../alkalmazasok/{app}.html" title="{cim}" loading="lazy" style="width:100%;height:{MAG.get(n, 1150)}px;border:1px solid #d8dee6;border-radius:4px"></iframe>\n'
              "```\n:::\n")
-    L.append(f"[Az alkalmazás megnyitása külön lapon]({WEB}/gyakorlat/alkalmazasok/{app}.html). A nézetek közvetlenül is elérhetők:\n")
-    L.append("\n".join(f"- [{i} – {c}]({WEB}/gyakorlat/alkalmazasok/{app}.html#{i})" for i, c in nezetek) + "\n")
+    appok = [s[2] for s in sorok]
+    hivatk = []
+    for a_ in appok:
+        s_ = (GY / f"gyakorlat/alkalmazasok/src/{a_}.js").read_text(encoding="utf-8")
+        hivatk += [(a_, i, c) for i, c in re.findall(r"^\s{4}'?([FDK]\d{2}[ab]?)'?: \{cim: '([^']+)'", s_, re.M)]
+    if len(appok) > 1:
+        L.append("A fejezethez két alkalmazás tartozik: " + " és ".join(f"[`{a_}`]({WEB}/gyakorlat/alkalmazasok/{a_}.html)" for a_ in appok) + ". A nézetek közvetlenül is elérhetők:\n")
+    else:
+        L.append(f"[Az alkalmazás megnyitása külön lapon]({WEB}/gyakorlat/alkalmazasok/{app}.html). A nézetek közvetlenül is elérhetők:\n")
+    L.append("::: {.content-visible when-format=\"html\"}\n```{=html}\n<ul class=\"nezetsor\">"
+             + "".join(f'<li><a href="../alkalmazasok/{a_}.html#{i}" target="_blank"><b>{i}</b>{c}</a></li>' for a_, i, c in hivatk)
+             + "</ul>\n```\n:::\n")
+    L.append("::: {.content-hidden when-format=\"html\"}\n" + "\n".join(f"- [{i} – {c}]({WEB}/gyakorlat/alkalmazasok/{a_}.html#{i})" for a_, i, c in hivatk) + "\n:::\n")
     L.append("Minden nézet ugyanazt az ívet követi: előbb rögzíted a tippedet, aztán kísérletezel, végül egy mondatban leírod, melyik feltevésen múlik a következtetés. A bevitt adatok csak a saját böngésződben maradnak.\n")
-    L.append("## Feladatok {.unnumbered}\n")
-    L.append("\n".join(f"{k}. {f}" for k, f in enumerate(t["feladat"], 1)) + "\n")
-    if e or nb:
+    if g:
+        L.append("## Gyakorlatok {.unnumbered}\n")
+        L.append("Minden gyakorlat egy döntési helyzettel indul. Előbb oldd meg a feladatot, és csak utána nyisd le az eredmény értelmezését.\n")
+        for k, x in enumerate(g["gyak"], 1):
+            L.append(f"::: {{.eset eset=\"{[5, 3, 4, 6, 2][(k - 1) % 5]}\" title=\"{k}. gyakorlat – {x['cim']}\"}}\n"
+                     f"**A helyzet.** {x['helyzet']}\n\n**A feladat.** {x['teendo']}\n\n::: {{.ertelmezes}}\n{x['ertelmezes']}\n:::\n:::\n")
+    else:
+        L.append("## Feladatok {.unnumbered}\n")
+        L.append("\n".join(f"{k}. {f}" for k, f in enumerate(t["feladat"], 1)) + "\n")
+    if any(s[3] or s[4] for s in sorok):
         L.append("## Munkafüzet és notebook {.unnumbered}\n")
-        if e: L.append(f"- **{munkafuzet(n)}** – [letöltés]({WEB}/gyakorlat/munkafuzetek/{munkafuzet(n)}). Makró nélküli Excel-munkafüzet látható képletekkel; az *Ellenőrzés* lap a kézikönyv referenciaértékeivel veti össze az eredményt.")
-        if nb: L.append(f"- **{notebook(n)}** – [megnyitás Google Colabban]({colab(n)}). A notebook a kézikönyv számait reprodukálja és ellenőrzi; a végén a fejezet Python-demói következnek, változtatás nélkül.")
+        for j, s in enumerate(sorok):
+            suf = "b" if j else ""
+            mf, nbk = f"E{n:02d}{suf}.xlsx", f"N{n:02d}{suf}.ipynb"
+            if s[3]: L.append(f"- **{mf}** ({s[5]}) – [letöltés]({WEB}/gyakorlat/munkafuzetek/{mf}). Makró nélküli Excel-munkafüzet látható képletekkel; az *Ellenőrzés* lap a tankönyv referenciaértékeivel veti össze az eredményt.")
+            if s[4]: L.append(f"- **{nbk}** ({s[5]}) – [megnyitás Google Colabban](https://colab.research.google.com/github/ComplexSystemsIntelligence/modellalapu-donteshozas/blob/main/gyakorlat/notebookok/{nbk}). A notebook a tankönyv számait reprodukálja és ellenőrzi; a végén a fejezet Python-demói következnek.")
         L.append("")
     L.append("## Mintapromptok {.unnumbered}\n")
-    L.append("A mintapromptok általános nyelvi modellekkel használhatók. A válasz számait mindig vesd össze az alkalmazás, a munkafüzet vagy a notebook eredményével, és a ténybeli állításokat kösd forráshoz (lásd a kézikönyv 26. fejezetét).\n")
+    L.append("A mintapromptok általános nyelvi modellekkel használhatók. A válasz számait mindig vesd össze az alkalmazás, a munkafüzet vagy a notebook eredményével, és a ténybeli állításokat kösd forráshoz (lásd a tankönyv 26. fejezetét).\n")
     for k, pr in enumerate(t["prompt"], 1):
         L.append(f"::: {{.prompt title=\"{k}. mintaprompt\"}}\n{pr}\n:::\n")
     if n == 27:

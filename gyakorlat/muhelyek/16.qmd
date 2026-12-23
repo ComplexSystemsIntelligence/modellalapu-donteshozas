@@ -1,14 +1,18 @@
 # Stresszteszt és megbánás {#sec-muhely-16}
 
+::: {.helyzet title="Döntés közben: Amikor senki sem tudja megmondani az esélyeket"}
+A flottadöntés öt évre szól, és a következő öt év energiaárairól, töltőhálózatáról és szabályozásáról senki sem tud megbízható valószínűséget mondani. A stratégiai csapat öt forgatókönyvet írt. A D jelölt háromban nyer, ezért a flottafelelős szerint egyértelmű a helyzet. Ebben a gyakorlatban robusztus szabályokkal döntesz, megkeresed a hiányzó stresszesetet, és megmutatod, miért veszélyes a védelmi rétegek függetlenségét feltételezni.
+:::
+
 ::: {.cel}
-A műhely végére képes leszel
+A gyakorlat végére képes leszel
 
 - forgatókönyvekre maximin és minimax megbánás szerint dönteni;
 - hiányzó stresszesetet azonosítani és hatását kimutatni;
 - a védelmi rétegek függetlenségének feltevését vizsgálni.
 :::
 
-**Háttér:** [16. fejezet – Mély bizonytalanság, ritka esemény és robusztus döntés](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/kezikonyv/fejezetek/16-mely-bizonytalansag.html). A műhely a fejezet kártyáihoz tartozó interaktív nézeteket, a munkafüzetet, a notebookot és a feladatokat fogja össze.
+**Háttér:** [16. fejezet – Mély bizonytalanság, ritka esemény és robusztus döntés](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/kezikonyv/fejezetek/16-mely-bizonytalansag.html). A gyakorlatok a fejezet módszereit új helyzetekben próbálják ki; a fejezet szövegét nem ismétlik.
 
 ## Az alkalmazás {.unnumbered}
 
@@ -20,28 +24,72 @@ A műhely végére képes leszel
 
 [Az alkalmazás megnyitása külön lapon](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h16-stresszteszt.html). A nézetek közvetlenül is elérhetők:
 
+::: {.content-visible when-format="html"}
+```{=html}
+<ul class="nezetsor"><li><a href="../alkalmazasok/h16-stresszteszt.html#K14" target="_blank"><b>K14</b>Forgatókönyvek és megbánás</a></li><li><a href="../alkalmazasok/h16-stresszteszt.html#D39" target="_blank"><b>D39</b>Hiányzó stresszeset</a></li><li><a href="../alkalmazasok/h16-stresszteszt.html#D30" target="_blank"><b>D30</b>Védelmi rétegek</a></li></ul>
+```
+:::
+
+::: {.content-hidden when-format="html"}
 - [K14 – Forgatókönyvek és megbánás](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h16-stresszteszt.html#K14)
 - [D39 – Hiányzó stresszeset](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h16-stresszteszt.html#D39)
 - [D30 – Védelmi rétegek](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h16-stresszteszt.html#D30)
+:::
 
 Minden nézet ugyanazt az ívet követi: előbb rögzíted a tippedet, aztán kísérletezel, végül egy mondatban leírod, melyik feltevésen múlik a következtetés. A bevitt adatok csak a saját böngésződben maradnak.
 
-## Feladatok {.unnumbered}
+## Gyakorlatok {.unnumbered}
 
-1. Tippeld meg a minimax megbánás választását, majd ellenőrizd a **K14** nézetben (A).
-2. Kapcsolj ki egy forgatókönyvet: melyiken múlik a választás?
-3. A **D39** nézetben add hozzá a hiányzó stresszesetet, és mérd meg D megbánásának változását.
-4. A **D30** nézetben kapcsold össze közös okkal két réteget. Hányszorosára nő a kockázat?
-5. Az **E16** munkafüzetben és az **N16** notebookban számold újra a megbánási táblát, és fogalmazz meg egy adaptív jelzőszámot.
+Minden gyakorlat egy döntési helyzettel indul. Előbb oldd meg a feladatot, és csak utána nyisd le az eredmény értelmezését.
+
+::: {.eset eset="5" title="1. gyakorlat – Három győzelem, két nagy vereség"}
+**A helyzet.** A D jelölt öt forgatókönyvből háromban az első. A pénzügyi igazgató azt kérdezi, mennyit veszítünk a másik kettőben.
+
+**A feladat.** Tippeld meg, melyik jelöltet választja a minimax megbánás szabálya, majd ellenőrizd a **K14** nézetben. Ezután kapcsolj ki egyenként egy-egy forgatókönyvet: melyiken múlik a választás?
+
+::: {.ertelmezes}
+A minimax megbánás az A-t választja: a legnagyobb megbánása 4,28 pont, a D-é 6,44. A szabály nem a nyert forgatókönyvek számát nézi, hanem azt, mekkora a lemaradás a legrosszabb esetben. A D megbánása az infrastruktúra-kiesésből, az A-é a nagy futásból ered; egyetlen forgatókönyv kikapcsolása sem fordítja meg a választást. Az ajánlás tehát ebben az értelemben robusztus.
+:::
+:::
+
+::: {.eset eset="3" title="2. gyakorlat – A forgatókönyv, amelyre senki sem gondolt"}
+**A helyzet.** Egy beszállítói értekezleten felmerül, hogy az akkumulátorhiány és a töltőpontok kiesése akár hónapokig is tarthat egyszerre. Ez egyik forgatókönyvben sem szerepel.
+
+**A feladat.** A **D39** nézetben add hozzá ezt a stresszesetet, és mérd meg, hogyan változik a D megbánása.
+
+::: {.ertelmezes}
+A D legnagyobb megbánása 6,44-ről kb. 8,38-ra nő, a minimax választás továbbra is az A. A hiányzó stresszeset tehát nem fordítja meg a döntést, de megnöveli a D választásának árát a legrosszabb esetben. A forgatókönyvek listája sosem teljes; az ajánlásnak ezért azt is meg kell mondania, milyen új eset fordítaná meg.
+:::
+:::
+
+::: {.eset eset="4" title="3. gyakorlat – Négy réteg, egy túlterhelt műszak"}
+**A helyzet.** Egy üzem biztonsági jelentése szerint négy független védelmi réteg mellett egy súlyos esemény esélye 1:10 000. A műszakvezető megjegyzi, hogy a karbantartást és a kezelői ellenőrzést ugyanaz a túlterhelt műszak végzi.
+
+**A feladat.** A **D30** nézetben kapcsold össze közös okkal a második és a harmadik réteget. Hányszorosára nő a kockázat?
+
+::: {.ertelmezes}
+Független rétegekkel az esély 0,1 · 0,05 · 0,2 · 0,1 = 1 : 10 000. Ha a karbantartás hibája esetén a kezelői ellenőrzés 0,5 eséllyel szintén hibázik, az esély 1 : 4000, vagyis 2,5-szeres. A közös ok a rétegek függetlenségét rontja, és a valódi kockázat sokszorosa lehet a papíron számoltnak. A jelentésnek ezért a közös okokat is fel kell sorolnia.
+:::
+:::
+
+::: {.eset eset="6" title="4. gyakorlat – A jelzőszám, amely szól, ha váltani kell"}
+**A helyzet.** Az igazgatóság az A jelöltet fogadja el, de kéri, hogy a döntést két év múlva felül lehessen vizsgálni, ha a körülmények megváltoznak.
+
+**A feladat.** Az **E16** munkafüzetben és az **N16** notebookban számold újra a megbánási táblát, és fogalmazz meg egy adaptív jelzőszámot.
+
+::: {.ertelmezes}
+Az adaptív terv nem jóslatra, hanem jelzőszámra épül: ha például a töltőpontok negyedéves kiesése tartósan meghaladja a megadott szintet, vagy az energiaár egy évig a forgatókönyv sávja fölött marad, a döntést újra kell nyitni. A jó jelzőszám előre rögzített, mérhető, és időben szól – mielőtt a legrosszabb forgatókönyv bekövetkezne.
+:::
+:::
 
 ## Munkafüzet és notebook {.unnumbered}
 
-- **E16.xlsx** – [letöltés](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/munkafuzetek/E16.xlsx). Makró nélküli Excel-munkafüzet látható képletekkel; az *Ellenőrzés* lap a kézikönyv referenciaértékeivel veti össze az eredményt.
-- **N16.ipynb** – [megnyitás Google Colabban](https://colab.research.google.com/github/ComplexSystemsIntelligence/modellalapu-donteshozas/blob/main/gyakorlat/notebookok/N16.ipynb). A notebook a kézikönyv számait reprodukálja és ellenőrzi; a végén a fejezet Python-demói következnek, változtatás nélkül.
+- **E16.xlsx** (Stresszteszt és megbánás) – [letöltés](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/munkafuzetek/E16.xlsx). Makró nélküli Excel-munkafüzet látható képletekkel; az *Ellenőrzés* lap a tankönyv referenciaértékeivel veti össze az eredményt.
+- **N16.ipynb** (Stresszteszt és megbánás) – [megnyitás Google Colabban](https://colab.research.google.com/github/ComplexSystemsIntelligence/modellalapu-donteshozas/blob/main/gyakorlat/notebookok/N16.ipynb). A notebook a tankönyv számait reprodukálja és ellenőrzi; a végén a fejezet Python-demói következnek.
 
 ## Mintapromptok {.unnumbered}
 
-A mintapromptok általános nyelvi modellekkel használhatók. A válasz számait mindig vesd össze az alkalmazás, a munkafüzet vagy a notebook eredményével, és a ténybeli állításokat kösd forráshoz (lásd a kézikönyv 26. fejezetét).
+A mintapromptok általános nyelvi modellekkel használhatók. A válasz számait mindig vesd össze az alkalmazás, a munkafüzet vagy a notebook eredményével, és a ténybeli állításokat kösd forráshoz (lásd a tankönyv 26. fejezetét).
 
 ::: {.prompt title="1. mintaprompt"}
 Egy döntés öt forgatókönyvének eredménytáblája: [tábla]. Számold ki a maximin és a minimax megbánás választását, és mutasd meg a megbánási táblát. Javasolj egy hiányzó stresszesetet, de a hatását ne számszerűsítsd adat nélkül.
