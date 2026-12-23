@@ -1,10 +1,10 @@
 \documentclass[tikz,border=6pt]{standalone}
 \usepackage{peabra}
 \begin{document}
-\begin{tikzpicture}[every node/.append style={font=\scriptsize},
-  lep/.style={doboz=34mm, minimum height=14mm, font=\scriptsize},
-  dok/.style={font=\scriptsize\itshape, text=peKiemelS, align=center, text width=30mm}]
-  \def\R{5.0}
+\begin{tikzpicture}[nincs elvalasztas, every node/.append style={font=\small},
+  lep/.style={doboz=34mm, minimum height=14mm, font=\small},
+  dok/.style={font=\small\itshape, text=peKiemelS, align=center, text width=30mm}]
+  \def\R{4.7}
   \foreach \i/\t/\d [count=\k from 0] in {
     1/{1. döntési feladat,\\rendszerhatár, érintettek}/{helyzetlap, célfa},
     2/{2. alternatívák,\\kötelező korlátok}/{alternatívalista, szűrési tábla},
@@ -18,8 +18,8 @@
     \node[lep, fill=\fc] (n\i) at (\ang:\R) {\t\\[1pt]{\color{peKiemel!80!black}\itshape \d}};
   }
   \foreach \i/\j in {1/2,2/3,3/4,4/5,5/6,6/7,7/1}{\draw[nyil, peKek] (n\i) -- (n\j);}
-  \draw[nyil, pePiros, szaggatott] (n5) to[bend left=18] node[pos=0.5, fill=white, inner sep=1pt, text=pePiros] {feltevések újra} (n3);
-  \draw[nyil, pePiros, szaggatott] (n7) to[bend left=18] node[pos=0.5, fill=white, inner sep=1pt, text=pePiros] {újranyitási feltétel teljesül} (n4);
-  \node[sotetdoboz=30mm] at (0,0) {CASE02\\feltételes ajánlás:\\D, ha \ldots};
+  \draw[nyil, pePiros, szaggatott] (n5) to[bend left=18] node[pos=0.62, fill=white, inner sep=1pt, text=pePiros] {feltevések újra} (n3);
+  \draw[nyil, pePiros, szaggatott] (n7) to[bend left=18] node[pos=0.3, fill=white, inner sep=1pt, text=pePiros, align=center] {újranyitási\\feltétel teljesül} (n4);
+  \node[sotetdoboz=28mm] at (1.95,0.8) {CASE02\\feltételes ajánlás:\\D, ha \ldots};
 \end{tikzpicture}
 \end{document}

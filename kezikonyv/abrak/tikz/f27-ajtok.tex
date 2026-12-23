@@ -1,0 +1,18 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{peabra}
+% Egyirányú és kétirányú ajtók: a döntési folyamat súlya a visszafordíthatósághoz igazodik. ~130 mm
+\begin{document}
+\begin{tikzpicture}[nincs elvalasztas, every node/.append style={font=\small}]
+  % bal oszlop: egyirányú ajtó
+  \node[sotetdoboz=58mm, minimum height=10mm] (a) at (0,0) {\textbf{egyirányú ajtó} (1. típus)};
+  \draw[peKek, line width=2.4pt, -{Triangle[length=3mm]}] (-1.6,-1.15) -- (1.6,-1.15);
+  \node[font=\small, text=peSzurke] at (0,-1.6) {nincs visszaút};
+  \node[doboz=58mm, align=left, anchor=north, minimum height=23mm] at (0,-2.0) {következményes, nehezen vagy egyáltalán nem visszafordítható\\[2pt] \textbf{lassan, módszeresen:} a könyv teljes eszköztára, érzékenységvizsgálat, sok vélemény};
+  % jobb oszlop: kétirányú ajtó
+  \node[kiemeltdoboz=58mm, minimum height=10mm] (b) at (6.6,0) {\textbf{kétirányú ajtó} (2. típus)};
+  \draw[peKiemel, line width=2.4pt, {Triangle[length=3mm]}-{Triangle[length=3mm]}] (5.0,-1.15) -- (8.2,-1.15);
+  \node[font=\small, text=peSzurke] at (6.6,-1.6) {vissza lehet fordulni};
+  \node[doboz=58mm, align=left, anchor=north, minimum height=23mm] at (6.6,-2.0) {változtatható, visszafordítható\\[2pt] \textbf{gyorsan, kis csapatban:} egyszerű modell, kísérlet, előre kijelölt felülvizsgálat};
+  \node[felirat, text width=124mm] at (3.3,-5.0) {A hiba a nagy szervezetekben gyakran az, hogy a kétirányú ajtókat is egyirányúként kezelik: minden döntés lassú lesz. A döntés súlyához kell igazítani a folyamat súlyát.};
+\end{tikzpicture}
+\end{document}
