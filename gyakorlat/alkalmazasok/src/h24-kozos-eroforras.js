@@ -65,7 +65,7 @@ inditas({kulcs: 'h24', cim: 'Közös erőforrás és ösztönző', leiras: 'Exte
           const n = napok[napok.length - 1], [no, tobbOpt] = opt(), gy = gyokok(S.u0 + S.dij), g0 = gyokok(S.u0);
           const pts = []; for (let k = 0; k <= N; k += 0.5) if (u(k) >= 5) pts.push([k, u(k)]);
           const sorok = [{nev: 'irodai nap értéke, u(n)', pontok: pts, vastag: 2.2}, {nev: 'otthoni nap', pontok: [[0, S.u0], [N, S.u0]], szin: '#6B7280'}];
-          if (S.dij > 0) sorok.push({nev: 'otthoni nap + díj', pontok: [[0, S.u0 + S.dij], [N, S.u0 + S.dij]], szin: '#E07B39', szaggatott: true});
+          if (S.dij > 0) sorok.push({nev: 'otthoni nap + díj', pontok: [[0, S.u0 + S.dij], [N, S.u0 + S.dij]], szin: '#00B0B9', szaggatott: true});
           if (S.kvota < N) sorok.push({nev: 'kvóta', pontok: [[S.kvota, 5], [S.kvota, 22]], szin: '#7A5C99', szaggatott: true});
           sorok.push({nev: 'mai létszám', pontok: [[n, 5], [n, u(n)]], szin: '#3E8E63', szaggatott: true});
           vonaldiagram(d1, {sorok, xcimke: 'bent lévő kollégák, n', ycimke: 'egy nap értéke (pont)', ymin: 5, ymax: 22, xmin: 0, xmax: N, mag: 280, szel: 440});

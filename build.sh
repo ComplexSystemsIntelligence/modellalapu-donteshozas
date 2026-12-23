@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# A teljes webhely összeállítása: tankönyv (HTML, PDF, EPUB) + Döntési műhely (HTML, PDF)
+# A teljes webhely összeállítása: tankönyv (HTML, PDF, EPUB) + Döntés közben (HTML, PDF)
 # + nyitóoldal. Az eredmény a _site/ mappába kerül, amelyet a GitHub Pages szolgál ki.
 #
 # Használat:  ./build.sh            minden formátum

@@ -7,10 +7,10 @@
 
 # Modellalapú döntéshozatal
 
-**Gondolkodási eszközök, többkritériumos módszerek és interaktív döntési műhelyek**  
+**Gondolkodási eszközök, többkritériumos módszerek és interaktív gyakorlatok**  
 Abonyi János · Pannon Egyetem, Veszprém, 2026
 
-Nyílt hozzáférésű tankönyv arról, hogyan válasszunk és használjunk modelleket egy döntési helyzetben: a probléma megfogalmazásától és a lehetőségek feltárásától a többkritériumos értékelésen és rangsoroláson, az elemi operációkutatási modelleken (erőforrás-elosztás, hozzárendelés, készletezés, várakozási sorok), a bizonytalanság kezelésén és a dinamikus, kaotikus és társas rendszerek modelljein át az ellenőrizhető, felülvizsgálható döntési javaslatig. A *Döntési műhely* kötet minden fejezethez böngészőben futó alkalmazást, és ahol a téma indokolja, Excel-munkafüzetet és Google Colab-notebookot kínál. A könyv a [www.abonyilab.com](https://www.abonyilab.com) kutatócsoport nyílt tankönyvsorozatának része.
+Nyílt hozzáférésű tankönyv arról, hogyan válasszunk és használjunk modelleket egy döntési helyzetben: a probléma megfogalmazásától és a lehetőségek feltárásától a többkritériumos értékelésen és rangsoroláson, az elemi operációkutatási modelleken (erőforrás-elosztás, hozzárendelés, készletezés, várakozási sorok), a bizonytalanság kezelésén és a dinamikus, kaotikus és társas rendszerek modelljein át az ellenőrizhető, felülvizsgálható döntési javaslatig. A *Döntés közben* kötet minden fejezethez böngészőben futó alkalmazást, és ahol a téma indokolja, Excel-munkafüzetet és Google Colab-notebookot kínál. A könyv a [www.abonyilab.com](https://www.abonyilab.com) kutatócsoport nyílt tankönyvsorozatának része.
 
 | Olvasás és gyakorlás | |
 |:--|:--|
@@ -18,15 +18,15 @@ Nyílt hozzáférésű tankönyv arról, hogyan válasszunk és használjunk mod
 | Tankönyv – webkönyv (kereshető) | <https://complexsystemsintelligence.github.io/modellalapu-donteshozas/kezikonyv/> |
 | Tankönyv – PDF (B5) | [modellalapu-donteshozas.pdf](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/kezikonyv/modellalapu-donteshozas.pdf) |
 | Tankönyv – EPUB | [modellalapu-donteshozas.epub](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/kezikonyv/modellalapu-donteshozas.epub) |
-| Döntési műhely – webkönyv | <https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/> |
-| Döntési műhely – PDF | [modellalapu-donteshozas-gyakorlat.pdf](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/modellalapu-donteshozas-gyakorlat.pdf) |
+| Döntés közben – webkönyv | <https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/> |
+| Döntés közben – PDF | [modellalapu-donteshozas-gyakorlat.pdf](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/modellalapu-donteshozas-gyakorlat.pdf) |
 | Kártyalapozó (124 nyitókártya) | <https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/kartyak.html> |
 | Böngészős alkalmazások (28, 101 nézet) | [gyakorlat/alkalmazasok/](gyakorlat/alkalmazasok/README.md) – telepítés és internetkapcsolat nélkül |
 | Excel-munkafüzetek (21) | [gyakorlat/munkafuzetek/](gyakorlat/munkafuzetek/README.md) – makró nélkül, látható képletekkel |
 | Colab-notebookok (21) | [gyakorlat/notebookok/](gyakorlat/notebookok/README.md) – egy kattintással futtathatók |
 | Órai anyagok: diasorok (28) és önellenőrző tesztek | <https://complexsystemsintelligence.github.io/modellalapu-donteshozas/oktatas/> – leírás: [oktatas/](oktatas/README.md) |
 
-<p><a href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/kezikonyv/"><img src="kezikonyv/abrak/gen/borito.png" width="230" alt="A tankönyv borítója"></a>&nbsp;&nbsp;&nbsp;<a href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/"><img src="gyakorlat/abrak/gen/borito.png" width="230" alt="A Döntési műhely borítója"></a></p>
+<p><a href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/kezikonyv/"><img src="kezikonyv/abrak/gen/borito.png" width="230" alt="A tankönyv borítója"></a>&nbsp;&nbsp;&nbsp;<a href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/"><img src="gyakorlat/abrak/gen/borito.png" width="230" alt="A Döntés közben borítója"></a></p>
 
 ## Kinek szól a könyv?
 
@@ -52,7 +52,7 @@ Minden adat szintetikus; a könyv minden számát a [`_shared/esetek`](_shared/e
 
 ## Fejezetek és műhelyek
 
-| | Tankönyv | Döntési műhely | Munkafüzet | Notebook |
+| | Tankönyv | Döntés közben | Munkafüzet | Notebook |
 |:-:|:--|:--|:-:|:-:|
 | **I. A döntési helyzet megértése** | | | | |
 | 1. | [Miért és hogyan gondolkodunk modellekkel?](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/kezikonyv/fejezetek/01-modellek.html) | [Nézőpont- és feltevéskapcsoló](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/muhelyek/01.html) | – | – |
@@ -96,7 +96,7 @@ Függelékek: A. Matematikai alapok · B. Rövid Python-útmutató · C. Digitá
 
 ```
 kezikonyv/                 a tankönyv (Quarto-könyv): fejezetek, függelékek, TikZ-ábrák (abrak/tikz → abrak/gen)
-gyakorlat/                 a Döntési műhely: muhelyek/ (28 oldal), alkalmazasok/ (src → önálló HTML),
+gyakorlat/                 a Döntés közben: muhelyek/ (28 oldal), alkalmazasok/ (src → önálló HTML),
                            munkafuzetek/ (21 xlsx + generátor), notebookok/ (21 ipynb + generátor)
 _shared/esetek/            az esetek Python-szkriptjei és referenciaértékei (JSON, CSV)
 _shared/scripts/           ábrafordítás, kártyagyűjtés, műhelyoldal-generálás, kereszthivatkozás-javítás
@@ -143,7 +143,7 @@ A könyvek szövege és ábrái: [CC BY-NC-SA 4.0](LICENSE). A programkód (alka
 ```bibtex
 @book{abonyi2026modellalapu,
   author    = {Abonyi, János},
-  title     = {Modellalapú döntéshozatal: gondolkodási eszközök, többkritériumos módszerek és interaktív döntési műhelyek},
+  title     = {Modellalapú döntéshozatal: gondolkodási eszközök, többkritériumos módszerek és interaktív gyakorlatok},
   publisher = {Pannon Egyetem},
   address   = {Veszprém},
   year      = {2026},

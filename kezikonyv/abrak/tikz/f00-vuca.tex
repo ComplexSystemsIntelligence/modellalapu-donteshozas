@@ -1,20 +1,36 @@
 \documentclass[tikz,border=6pt]{standalone}
 \usepackage{peabra}
+% A VUCA négy helyzete két kérdés mentén (Bennett és Lemoine 2014 besorolása), a helyzethez illő válasszal
+% és a könyv segítő modellcsaládjaival. Természetes szélesség ~132 mm.
 \begin{document}
-\begin{tikzpicture}[every node/.append style={font=\footnotesize}]
-  \node[cim, anchor=south] at (0,1.15) {VUCA};
-  \node[alcim, anchor=south] at (6.2,1.15) {modellek};
-  \node[cim, anchor=south, text=peZold] at (12.4,1.15) {VUCA Prime};
-  \foreach \y/\a/\ad/\m/\f/\b/\bd in {
-    0/Változékonyság/{gyors, nagy, váratlan\\változások}/{célfa, értékek, kritériumok,\\stratégiai helyzetkép}/{2., 5–7. fejezet}/Vízió/{kifejezett, közösen\\vállalt célok},
-    -2.15/Bizonytalanság/{nem tudjuk, mi fog\\történni}/{valószínűség, Bayes-frissítés,\\előrejelzés, dinamikus modellek}/{14–16., 18–22. fejezet}/Megértés/{mechanizmusok és\\esélyek ismerete},
-    -4.3/Komplexitás/{sok, egymásra ható\\elem}/{többkritériumos értékelés,\\döntési fa, optimalizálás}/{7–14. fejezet}/Tisztánlátás/{a lényeg és az\\átváltások vállalása},
-    -6.45/Kétértelműség/{a kérdés és a jelek\\sem egyértelműek}/{forgatókönyv, robusztus döntés,\\kísérlet, tanulás, csapat}/{17., 23–28. fejezet}/Mozgékonyság/{gyors, de megalapozott\\alkalmazkodás}} {
-    \node[pirosdoboz=34mm, minimum height=15mm] (v) at (0,\y) {\textbf{\a}\\[1pt]{\scriptsize\ad}};
-    \node[doboz=48mm, minimum height=15mm] (m) at (6.2,\y) {\m\\[2pt]{\scriptsize\textcolor{peKozep}{\f}}};
-    \node[zolddoboz=34mm, minimum height=15mm] (p) at (12.4,\y) {\textbf{\b}\\[1pt]{\scriptsize\bd}};
-    \draw[nyil] (v) -- (m); \draw[nyil] (m) -- (p);
+\begin{tikzpicture}[nincs elvalasztas,
+  mezo/.style={draw=#1, fill=#1!9, rounded corners=3pt, line width=0.9pt, minimum width=55mm, minimum height=43mm},
+  betu/.style={font=\cimbetu\fontsize{30}{30}\selectfont, text=#1!55},
+  nev/.style={font=\cimbetu\normalsize, text=peSotet, anchor=north west},
+  szoveg/.style={font=\small, text=peSzoveg, anchor=north west, text width=51mm, align=left},
+  valasz/.style={font=\small\bfseries, text=#1!80!black, anchor=south west, text width=51mm, align=left},
+  tengely/.style={-{Stealth[length=3mm,width=2.2mm]}, line width=1pt, draw=peSotet}]
+  % négy mező
+  \node[mezo=peKek] (C) at (0,4.6) {};
+  \node[mezo=peZold] (V) at (5.8,4.6) {};
+  \node[mezo=pePiros] (A) at (0,0) {};
+  \node[mezo=peLila] (U) at (5.8,0) {};
+  \foreach \m/\b/\sz/\cim/\mi/\pl/\te in {
+    C/C/peKek/Komplexitás/{Sok, egymásra ható elem. Az információ megvan, csak túl sok és túl szövevényes.}/{Öt országban működsz, mindenhol más szabályokkal.}/{Bontsd részekre, rendszerezd, vonj be szakértőt.},
+    V/V/peZold/Változékonyság/{Gyors, nagy, váratlan változás, de érted, mi zajlik.}/{Az energiaár hetek alatt a duplájára ugrik.}/{Építs be tartalékot és rugalmasságot.},
+    A/A/pePiros/Kétértelműség/{Az okok és okozatok is homályosak, nincs előzmény, amihez igazodhatnál.}/{A nyomtatott sajtó digitálisra vált: nincs bevált minta.}/{Kísérletezz kis, olcsó lépésekben.},
+    U/U/peLila/Bizonytalanság/{Tudod, mi mitől függ, csak azt nem, bekövetkezik-e.}/{Egy versenytárs új terméket készít elő, de nem tudod, mikor és mivel jön.}/{Gyűjts új információt, és nézd meg több szemmel.}} {
+    \node[betu=\sz, anchor=north east] at ([xshift=-2mm,yshift=-1mm]\m.north east) {\b};
+    \node[nev] (n\m) at ([xshift=2.5mm,yshift=-2.5mm]\m.north west) {\cim};
+    \node[szoveg] (s\m) at ([yshift=-1.2mm]n\m.south west) {\mi\\[2pt]{\itshape\textcolor{peSzurke}{Például: \pl}}};
+    \node[valasz=\sz] at ([xshift=2.5mm,yshift=2mm]\m.south west) {\te};
   }
-  \node[felirat, anchor=north] at (6.2,-7.55) {A párosítás Johansen VUCA Prime keretét követi; a modellcsaládok és a fejezetek hozzárendelése a könyv saját értelmezése.};
+  % tengelyek
+  \draw[tengely] (-3.2,-2.35) -- (-3.2,7.1) node[midway, rotate=90, above=1.5mm, font=\small\bfseries, text=peSotet] {Mennyit tudsz a helyzetről?};
+  \draw[tengely] (-3.2,-2.35) -- (9.1,-2.35) node[midway, below=1.5mm, font=\small\bfseries, text=peSotet] {Mennyire látod előre a lépéseid következményét?};
+  \node[font=\footnotesize, text=peSzurke, anchor=east] at (-3.5,6.6) {sokat};
+  \node[font=\footnotesize, text=peSzurke, anchor=east] at (-3.5,-1.9) {keveset};
+  \node[font=\footnotesize, text=peSzurke, anchor=north] at (-2.4,-2.45) {kevéssé};
+  \node[font=\footnotesize, text=peSzurke, anchor=north] at (8.4,-2.45) {jól};
 \end{tikzpicture}
 \end{document}

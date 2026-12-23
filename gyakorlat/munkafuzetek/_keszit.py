@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""A Döntési műhely 21 Excel-munkafüzetének előállítása. Futtatás: python3 _keszit.py, utána a képletek
+"""A Döntés közben 21 Excel-munkafüzetének előállítása. Futtatás: python3 _keszit.py, utána a képletek
 újraszámolása LibreOffice-szal (a skill recalc.py szkriptjével) és az Ellenőrzés lap vizsgálata."""
 import csv, sys
 from pathlib import Path

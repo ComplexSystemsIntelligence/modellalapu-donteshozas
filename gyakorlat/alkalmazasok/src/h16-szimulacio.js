@@ -87,7 +87,7 @@ inditas({kulcs: 'h16', cim: 'Szimulációs eloszlás', leiras: 'Monte Carlo-mode
           let p = ''; for (let i = 0; i <= 200; i++) { const x = lo + (hi - lo) * i / 200; p += (i ? 'L' : 'M') + X(x).toFixed(1) + ',' + Y(f(x)).toFixed(1); }
           s += `<path d="${p}" fill="none" stroke="#285780" stroke-width="2.2"/>`;
           [[lsl, 'LSL'], [usl, 'USL']].forEach(([x, n]) => { s += `<line x1="${X(x)}" x2="${X(x)}" y1="${mg.f}" y2="${H - mg.a}" stroke="#B83A3A" stroke-width="2"/><text x="${X(x)}" y="${mg.f - 4}" font-size="12" text-anchor="middle" fill="#B83A3A">${n} = ${f2(x, 1)}</text>`; });
-          s += `<line x1="${X(mu)}" x2="${X(mu)}" y1="${Y(f(mu))}" y2="${H - mg.a}" stroke="#E07B39" stroke-dasharray="5 3"/><text x="${X(mu) + 4}" y="${Y(f(mu)) + 14}" font-size="11" fill="#E07B39">μ = ${f2(mu, 2)}</text>`;
+          s += `<line x1="${X(mu)}" x2="${X(mu)}" y1="${Y(f(mu))}" y2="${H - mg.a}" stroke="#00B0B9" stroke-dasharray="5 3"/><text x="${X(mu) + 4}" y="${Y(f(mu)) + 14}" font-size="11" fill="#00B0B9">μ = ${f2(mu, 2)}</text>`;
           for (const tv of tengelyLepes(lo, hi, 8)) s += `<text x="${X(tv)}" y="${H - mg.a + 15}" font-size="11" text-anchor="middle" fill="#4b5563">${fmt(tv)}</text>`;
           s += `<line x1="${mg.b}" x2="${W - mg.j}" y1="${H - mg.a}" y2="${H - mg.a}" stroke="#1B3A57"/><text x="${W / 2}" y="${H - 6}" font-size="12" text-anchor="middle" fill="#1B3A57">a mért jellemző (g)</text>`;
           ki.innerHTML = s + '</svg>';
@@ -117,7 +117,7 @@ inditas({kulcs: 'h16', cim: 'Szimulációs eloszlás', leiras: 'Monte Carlo-mode
           if (kk) for (let i = 0; i < Math.min(kk, 8); i++) if (!minta.includes(i)) minta.push(i);
           minta.forEach(i => { let c = 0; sorok.push({pontok: [[0, 0]].concat(G[i].map((g, y) => [y + 1, (c += g ? 1 : -1)])), szin: i < kk ? '#3E8E63' : (G[i].slice(0, 5).every(x => x) ? '#285780' : '#C3C9D2'), vastag: i < kk ? 1.8 : 1}); });
           const sav = [...Array(T + 1).keys()].map(y => [y, 2 * Math.sqrt(y)]);
-          sorok.push({nev: '±2√t sáv', pontok: sav, szin: '#E07B39', szaggatott: true}, {pontok: sav.map(p => [p[0], -p[1]]), szin: '#E07B39', szaggatott: true});
+          sorok.push({nev: '±2√t sáv', pontok: sav, szin: '#00B0B9', szaggatott: true}, {pontok: sav.map(p => [p[0], -p[1]]), szin: '#00B0B9', szaggatott: true});
           vonaldiagram(ki, {sorok, xcimke: 'év', ycimke: 'győzelmi többlet', mag: 300});
           m.innerHTML = `<p>Az első öt év mindegyikében győztes: <b>${ot}</b> kezelő (képesség nélkül várható: ${f2(N / 32, 1)}). Legalább ötéves sorozat valahol: <b>${otlegalabb}</b>.</p>` +
             (kk ? `<p>A ${T} év összesített győzelmei szerinti első tíz kezelőből <b>${topk}</b> a valóban képességes (${kk} fő, ${szazalek(S.elony, 0)} éves eséllyel). ${topk < 5 ? 'A szerencsés átlagosak még elfedik a képességeseket: hosszabb idő vagy kevesebb versenyző kell a megkülönböztetéshez.' : 'Elég hosszú idő alatt a képesség kezd elkülönülni a szerencsétől.'}</p>`

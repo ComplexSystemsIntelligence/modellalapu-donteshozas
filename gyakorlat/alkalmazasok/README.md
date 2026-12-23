@@ -1,6 +1,6 @@
 # Böngészős alkalmazások
 
-A *Döntési műhely* 28 alkalmazása és a kártyalapozó. Minden alkalmazás egyetlen, önálló HTML-fájl: telepítés és internetkapcsolat nélkül fut, a bevitt adatokat csak a böngésző helyi tárolójában őrzi meg (ha a böngésző engedi). Az alkalmazások nézetei a tankönyv nyitókártyáinak azonosítóit viselik; a nézet a címben szereplő horgonnyal közvetlenül megnyitható (például `h08-ertekelo.html#K04`).
+A *Döntés közben* 28 alkalmazása és a kártyalapozó. Minden alkalmazás egyetlen, önálló HTML-fájl: telepítés és internetkapcsolat nélkül fut, a bevitt adatokat csak a böngésző helyi tárolójában őrzi meg (ha a böngésző engedi). Az alkalmazások nézetei a tankönyv nyitókártyáinak azonosítóit viselik; a nézet a címben szereplő horgonnyal közvetlenül megnyitható (például `h08-ertekelo.html#K04`).
 
 | Alkalmazás | Műhely | Nézetek |
 |:--|:--|:--|

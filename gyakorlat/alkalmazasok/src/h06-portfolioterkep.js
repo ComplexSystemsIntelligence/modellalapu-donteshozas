@@ -20,7 +20,7 @@ inditas({kulcs: 'h06', cim: 'Portfóliótérkép', leiras: 'SWOT bizonyítékokk
         csuszka(vez, 'Piaci növekedés (%/év)', -5, 30, 1, S.g, v => { S.g = v; ment(); rajz(); });
         jelolo(vez, 'Tengelycsere: a tengelyek helyett „ügyfél-elégedettség” és „belső fejlesztési igény”', S.csere, v => { S.csere = v; ment(); rajz(); });
         function rajz() { const lx = Math.log10(S.r); pontdiagram(ki, {xmin: -1, xmax: 1, ymin: -5, ymax: 30, xcimke: S.csere ? 'ügyfél-elégedettség (önkényes skála)' : 'relatív piaci részesedés, log₁₀', ycimke: S.csere ? 'belső fejlesztési igény' : 'piaci növekedés (%/év)', mag: 340,
-            vonalak: [{x1: 0, y1: -5, x2: 0, y2: 30, szaggatott: true}, {x1: -1, y1: 10, x2: 1, y2: 10, szaggatott: true}], pontok: [{x: lx, y: S.g, nev: 'üzletág', szin: '#E07B39', r: 9}]});
+            vonalak: [{x1: 0, y1: -5, x2: 0, y2: 30, szaggatott: true}, {x1: -1, y1: 10, x2: 1, y2: 10, szaggatott: true}], pontok: [{x: lx, y: S.g, nev: 'üzletág', szin: '#00B0B9', r: 9}]});
           const hi = S.r >= 1, gy = S.g >= 10; const nev = hi && gy ? 'sztár' : !hi && gy ? 'kérdőjel' : hi ? 'fejőstehén' : 'döglött kutya';
           const k = {sztár: 'Mennyi befektetés tartja meg a vezető pozíciót, amíg a piac lassul?', kérdőjel: 'Van-e reális út a vezető pozícióig, vagy kilépés a jobb?', fejőstehén: 'Mire fordítsuk a termelt pénzt, és meddig tart ki a piac?', 'döglött kutya': 'Van-e stratégiai oka a megtartásnak (kapcsolódó termék, ügyfélkör)?'}[nev];
           m.innerHTML = S.csere ? '<p class="hiba">Más tengelyekkel a négy mező neve és az ajánlások értelmüket vesztik: a BCG elnevezései a részesedés és a növekedés közgazdasági feltevéseiből következnek.</p>' : `<p>Besorolás: <b>${nev}</b>. Feltételes kérdés: ${k}</p>`; }

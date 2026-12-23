@@ -29,7 +29,7 @@
 | D26 | Most kell beszállni, vagy várni? | [-@sec-hype] | `h21-terjedes#D26` |
 | D27 | Mit mond a beszélgetés mintázata? | [-@sec-visszajelzes-csapat] | `h26-csapat#D27` |
 | D28 | Kivel tartod a kapcsolatot, és milyen gyakran? | [-@sec-kapcsolati-celabra] | `h22-halozat#D28` |
-| D29 | Melyik módszert tanulnád meg először? | [-@sec-tudasterkep] | `h01-nezopontok#D29` |
+| D29 | Melyik módszert tanulnád meg először? | [-@sec-elemzes-melysege] | `h01-nezopontok#D29` |
 | D30 | Négy védelmi réteg elég biztonságos? | [-@sec-svajci-sajt] | `h17-stresszteszt#D30` |
 | D31 | Mi motivál valakit, és mi motivál téged? | [-@sec-maslow] | `h26-csapat#D31` |
 | D32 | Ki mondta, hogy a vonal nem léphet ki? | [-@sec-rejtett-korlatok] | `h04-kombinator#D32` |
@@ -55,7 +55,8 @@
 | D49 | Egy hosszú nekifutás vagy három rövid kör? | [-@sec-eredmenyoptimalizalas] | `h28-feljegyzes#D49` |
 | D50 | Mit kezdesz egy váratlan visszajelzéssel? | [-@sec-visszajelzes] | `h03-keretezes#D50` |
 | D51 | A hibát javítod, vagy a célt is újragondolod? | [-@sec-felfedezes] | `h25-tanulas#D51` |
-| D52 | Táblázat, hálózat vagy adatsor? | [-@sec-kovetkezo-modell] | `h01-nezopontok#D52` |
+| D52 | Táblázat, hálózat vagy idősor? | [-@sec-kovetkezo-modell] | `h01-nezopontok#D52` |
+| K00 | Ugyanaz a lista, másik választás | [-@sec-harom-nezopont-laptop] | `h01-nezopontok#K00` |
 | K01 | Kinek a szempontjából jó? | [-@sec-helyzetlap-celfa] | `h02-helyzetlap#K01` |
 | K02 | A legolcsóbb ajánlatot választanád? | [-@sec-kriteriumszotar] | `h07-kriteriumok#K02` |
 | K03 | Mennyit ér a 450 kilométer? | [-@sec-ertekfuggveny] | `h08-ertekelo#K03` |

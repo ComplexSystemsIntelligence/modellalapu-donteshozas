@@ -17,7 +17,7 @@ inditas({kulcs: 'h21', cim: 'Terjedés és megerősítés', leiras: 'Perkoláci�
             for (let f = 0; f < F; f++) { grid = Array.from({length: N}, () => Array.from({length: N}, () => r() < S.s)); const L = grid.map(row => row.map(() => false)); const q = [];
               for (let j = 0; j < N; j++) if (grid[0][j]) { L[0][j] = true; q.push([0, j]); }
               while (q.length) { const [i, j] = q.pop(); [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(([a, b]) => { const x = i + a, y = j + b; if (x >= 0 && y >= 0 && x < N && y < N && grid[x][y] && !L[x][y]) { L[x][y] = true; q.push([x, y]); } }); }
-              if (L[N - 1].some(Boolean)) at++; if (f === 0) { let s = `<svg viewBox="0 0 ${N * 8} ${N * 8}" width="100%" style="max-width:320px">`; grid.forEach((row, i) => row.forEach((c, j) => { s += `<rect x="${j * 8}" y="${i * 8}" width="7.5" height="7.5" fill="${L[i][j] ? '#E07B39' : c ? '#A9C4DE' : '#F1F2F4'}"/>`; })); ki.innerHTML = s + '</svg>'; } }
+              if (L[N - 1].some(Boolean)) at++; if (f === 0) { let s = `<svg viewBox="0 0 ${N * 8} ${N * 8}" width="100%" style="max-width:320px">`; grid.forEach((row, i) => row.forEach((c, j) => { s += `<rect x="${j * 8}" y="${i * 8}" width="7.5" height="7.5" fill="${L[i][j] ? '#00B0B9' : c ? '#A9C4DE' : '#F1F2F4'}"/>`; })); ki.innerHTML = s + '</svg>'; } }
             m.innerHTML = `<p>Az első rács: narancs = a felső sorból elérhető foglalt cellák. ${F} rácsból <b>${at}</b> esetben ért át a terjedés (${szazalek(at / F, 0)}).</p>`; }
           if (S.mod === 'sis') { let I = 0.01; const pts = [[0, I]]; for (let d = 1; d <= 200; d++) { I = I + S.beta * I * (1 - I) - S.gamma * I; pts.push([d, I]); }
             vonaldiagram(ki, {sorok: [{nev: 'fertőzött arány', pontok: pts}], xcimke: 'nap', ycimke: 'arány', ymin: 0, ymax: 1, mag: 260});
@@ -75,7 +75,7 @@ inditas({kulcs: 'h21', cim: 'Terjedés és megerősítés', leiras: 'Perkoláci�
           ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, W, H); ctx.fillStyle = '#1B3A57'; ctx.fillRect(120, 6, 400, 16); ctx.fillStyle = '#fff'; ctx.font = '12px sans-serif'; ctx.fillText('SZÍNPAD', 295, 18);
           const k = Math.floor((C - S.vip) / 2);
           for (let r = 0; r < R; r++) for (let c = 0; c < C; c++) { const x = 28 + c * 29.5, y = 44 + r * 23.5, vip = r === 0 && c >= k && c < k + S.vip;
-            ctx.fillStyle = vip ? '#E07B39' : all[r][c] ? (kezdo[r][c] ? '#285780' : '#7FA7CF') : (kezdo[r][c] ? '#F4C7A6' : '#E3E7EC');
+            ctx.fillStyle = vip ? '#00B0B9' : all[r][c] ? (kezdo[r][c] ? '#285780' : '#7FA7CF') : (kezdo[r][c] ? '#F4C7A6' : '#E3E7EC');
             if (all[r][c]) { ctx.fillRect(x - 7, y - 10, 14, 20); } else { ctx.beginPath(); ctx.arc(x, y + 3, 7, 0, 2 * Math.PI); ctx.fill(); } }
           ctx.fillStyle = '#4b5563'; ctx.font = '11px sans-serif'; ctx.fillText('téglalap: áll · kör: ül · sötétkék: saját benyomása alapján állt fel · világoskék: később állt fel', 8, H - 22); ctx.fillText('halvány narancs: később leült · narancs: díszvendég', 8, H - 7); }
         function szoveg() { m.innerHTML = `<p>Kezdetben a nézők <b>${szazalek(arany(kezdo), 0)}</b>-a áll, most <b>${szazalek(arany(all), 0)}</b>-a (${lepesek} körülnézés után).</p>`; }

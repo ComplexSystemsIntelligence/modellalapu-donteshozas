@@ -102,11 +102,12 @@ local function kartya(el)
   local title = el.attributes["title"] or ""
   local demo = el.attributes["demo"]
   local statusz = el.attributes["statusz"] or "kitalált"
-  local cimke = (statusz == "valós") and "Valós helyzet, forrással" or "Szemléltető, kitalált helyzet"
+  local nyito = id:sub(1, 1) == "F"
+  local cimke = (statusz == "valós") and (nyito and "Valós történet, forrással" or "Valós helyzet, forrással") or "Szemléltető, kitalált helyzet"
   local app, nezet = nil, nil
   if demo then app, nezet = demo:match("^([^#]+)#?(.*)$") end
   if is_latex() then
-    local b = { pandoc.RawBlock("latex", "\\begin{pekartya}{" .. latex_escape(title) .. "}") }
+    local b = { pandoc.RawBlock("latex", "\\begin{pekartya}{" .. (nyito and "{\\footnotesize\\color{peKiemelS}NYITÓTÖRTÉNET}\\\\[1pt]" or "") .. latex_escape(title) .. "}") }
     for _, x in ipairs(el.content) do table.insert(b, x) end
     local lab = "{\\footnotesize\\color{peSzurke}" .. cimke .. " \\textperiodcentered{} " .. id
     if app then lab = lab .. " \\textperiodcentered{} Próbáld ki: \\href{" .. demo_url(app, nezet, false) .. "}{" .. app .. "}" end
@@ -114,7 +115,7 @@ local function kartya(el)
     table.insert(b, pandoc.RawBlock("latex", lab .. "\\end{pekartya}"))
     return b
   elseif is_html() then
-    local b = { pandoc.RawBlock("html", '<div class="nyitokartya" id="kartya-' .. id .. '"><div class="nk-cim">' .. html_escape(title) .. '</div><div class="nk-tartalom">') }
+    local b = { pandoc.RawBlock("html", '<div class="nyitokartya' .. (nyito and ' nyitotortenet' or '') .. '" id="kartya-' .. id .. '">' .. (nyito and '<div class="nk-felirat">Nyitótörténet</div>' or '') .. '<div class="nk-cim">' .. html_escape(title) .. '</div><div class="nk-tartalom">') }
     for _, x in ipairs(el.content) do table.insert(b, x) end
     local lab = '</div><div class="nk-lab"><span class="nk-statusz">' .. cimke .. '</span>'
     if app then lab = lab .. '<a class="nk-gomb" href="' .. demo_url(app, nezet, true) .. '" target="_blank" rel="noopener">Próbáld ki</a>' end

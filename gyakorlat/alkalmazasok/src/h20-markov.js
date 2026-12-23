@@ -50,7 +50,7 @@ inditas({kulcs: 'h20', cim: 'Markov-állapotok és sorok', leiras: 'A jármű h�
           for (let j = 0; j < c; j++) { const y = 14 + j * sav + (sav - bh) / 2;
             ctx.fillStyle = ablak[j] ? '#E6EEF6' : '#F1F2F4'; ctx.strokeStyle = '#285780'; ctx.fillRect(bx, y, 100, bh); ctx.strokeRect(bx, y, 100, bh);
             ctx.fillStyle = '#1B3A57'; ctx.fillText((j + 1) + '. ablak', bx + 8, y + bh / 2 + 4);
-            if (ablak[j]) { ctx.fillStyle = '#E07B39'; kor(bx + 86, y + bh / 2); } }
+            if (ablak[j]) { ctx.fillStyle = '#00B0B9'; kor(bx + 86, y + bh / 2); } }
           const sorRajz = (q, y) => { ctx.fillStyle = '#4F7FAD'; for (let i = 0; i < Math.min(q.length, max); i++) kor(bx - 20 - i * 18, y); if (q.length > max) { ctx.fillStyle = '#B83A3A'; ctx.fillText('+' + (q.length - max), 6, y + 4); } };
           if (S.kozos) sorRajz(sorok[0], 14 + (H - 40) / 2); else sorok.forEach((q, j) => sorRajz(q, 14 + j * sav + sav / 2));
           ctx.fillStyle = '#4b5563'; ctx.fillText(`szimulált idő: ${f2(ido, 2)} óra · kiszolgálva: ${kesz.length} fő · sorban áll: ${sorok.reduce((a, q) => a + q.length, 0)} fő · narancs: ügyintézés alatt`, 8, H - 8); }
@@ -68,7 +68,7 @@ inditas({kulcs: 'h20', cim: 'Markov-állapotok és sorok', leiras: 'A jármű h�
         function grafikon() {
           const p1 = [], p2 = [], lmax = 0.98 * S.c * S.mu; for (let i = 1; i <= 120; i++) { const l = lmax * i / 120, a = erlang(l, S.mu, S.c), b = erlang(l / S.c, S.mu, 1); if (a) p1.push([l, 60 * a.w]); if (b) p2.push([l, 60 * b.w]); }
           const ymax = Math.min(Math.max(...p2.map(p => p[1])), 12 * 60 / S.mu), cl = arr => arr.filter(p => p[1] <= ymax), lx = Math.min(S.lam, S.c * S.mu);
-          vonaldiagram(ki, {sorok: [{nev: 'egy közös sor', pontok: cl(p1)}, {nev: 'külön sorok', pontok: cl(p2), szin: '#B83A3A'}, {nev: 'jelenlegi λ', pontok: [[lx, 0], [lx, ymax]], szin: '#E07B39', szaggatott: true}],
+          vonaldiagram(ki, {sorok: [{nev: 'egy közös sor', pontok: cl(p1)}, {nev: 'külön sorok', pontok: cl(p2), szin: '#B83A3A'}, {nev: 'jelenlegi λ', pontok: [[lx, 0], [lx, ymax]], szin: '#00B0B9', szaggatott: true}],
             xcimke: 'érkezési ráta, λ (fő/óra)', ycimke: 'átlagos idő a rendszerben (perc)', ymin: 0, ymax, xmin: 0, xmax: S.c * S.mu, mag: 260}); }
         const ind = gomb(gs, '▶ Indítás', () => { if (fut()) { animacioLeallit(); ind.textContent = '▶ Indítás'; } else { ind.textContent = '❚❚ Megállítás'; animacio(() => { elore(ido + S.seb / 60); rajzVas(); szamol(); }, 100); } });
         gomb(gs, '+ 40 óra (egy munkahét) egyszerre', () => { elore(ido + 40); rajzVas(); szamol(); }, 'masodlagos');

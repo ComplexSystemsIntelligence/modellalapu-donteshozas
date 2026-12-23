@@ -30,7 +30,7 @@ inditas({kulcs: 'h07', cim: 'Kritériumszerkesztő', leiras: 'Kritériumok irán
         csuszka(vez, '2. válaszadó: gazdasági dimenzió', 0, 10, 0.5, S.b[0], v => { S.b[0] = v; ment(); rajz(); }); csuszka(vez, '2. válaszadó: társadalmi dimenzió', 0, 10, 0.5, S.b[1], v => { S.b[1] = v; ment(); rajz(); });
         valaszto(vez, 'A „közösségi szabályozás” kérdés értelmezése', [['szigorú', 'szigorúbb szabályozás (társadalmi dimenzió)'], ['gazdasagi', 'adóterhelés (gazdasági dimenzió)']], S.ert, v => { S.ert = v; ment(); rajz(); });
         function rajz() { const eltol = S.ert === 'gazdasagi' ? [1.5, -1.5] : [0, 0]; const A = [S.a[0] + eltol[0], S.a[1] + eltol[1]], B = [S.b[0], S.b[1]];
-          pontdiagram(ki, {xmin: 0, xmax: 12, ymin: 0, ymax: 12, xcimke: 'gazdasági dimenzió', ycimke: 'társadalmi dimenzió', mag: 320, vonalak: [{x1: A[0], y1: A[1], x2: B[0], y2: B[1], szaggatott: true}], pontok: [{x: A[0], y: A[1], nev: '1. válaszadó'}, {x: B[0], y: B[1], nev: '2. válaszadó', szin: '#E07B39'}]});
+          pontdiagram(ki, {xmin: 0, xmax: 12, ymin: 0, ymax: 12, xcimke: 'gazdasági dimenzió', ycimke: 'társadalmi dimenzió', mag: 320, vonalak: [{x1: A[0], y1: A[1], x2: B[0], y2: B[1], szaggatott: true}], pontok: [{x: A[0], y: A[1], nev: '1. válaszadó'}, {x: B[0], y: B[1], nev: '2. válaszadó', szin: '#00B0B9'}]});
           const dx = A[0] - B[0], dy = A[1] - B[1]; m.innerHTML = `<p>Euklideszi távolság: <b>${f2(Math.hypot(dx, dy), 2)}</b> (gazdasági eltérés ${f2(Math.abs(dx), 1)}, társadalmi ${f2(Math.abs(dy), 1)}). A nagyobb eltérést a ${Math.abs(dx) > Math.abs(dy) ? 'gazdasági' : 'társadalmi'} dimenzió adja.</p>` + (S.ert === 'gazdasagi' ? '<p class="hiba">A kérdés átértelmezése az 1. válaszadó helyét is eltolta: a távolság egy része a kérdés értelmezéséből ered.</p>' : ''); }
         rajz(); }},
     K24: {cim: 'Pareto-front és eltolása', alap: {tengely: 'ar-min', innov: false, sajat: false, N: [500, 72, 26]},
@@ -56,7 +56,7 @@ inditas({kulcs: 'h07', cim: 'Kritériumszerkesztő', leiras: 'Kritériumok irán
           const regi = ALAP.filter(b => !ALAP.some(a => a !== b && dom(a, b, [0, 1, 2]))).map(b => b[0]);
           const front3 = L.filter((b, i) => !dom3[i].length).map(b => b[0]);
           const pts = L.map((b, i) => ({x: b[tg[0] + 1], y: b[tg[1] + 1], nev: b[0], r: dom2[i] ? 5 : 7,
-            szin: (b[0] === 'L' || b[0] === 'M' || b[0] === 'N') ? '#E07B39' : (dom2[i] ? '#B8BFC9' : '#285780')}));
+            szin: (b[0] === 'L' || b[0] === 'M' || b[0] === 'N') ? '#00B0B9' : (dom2[i] ? '#B8BFC9' : '#285780')}));
           const fr = L.filter((b, i) => !dom2[i]).sort((a, b) => (a[tg[0] + 1] - b[tg[0] + 1]) * (IR[tg[0]] < 0 ? 1 : -1));
           const vonalak = []; for (let i = 0; i + 1 < fr.length; i++) { const a = fr[i], b = fr[i + 1];
             vonalak.push({x1: a[tg[0] + 1], y1: a[tg[1] + 1], x2: b[tg[0] + 1], y2: a[tg[1] + 1], szin: '#285780', v: 2});

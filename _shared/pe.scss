@@ -4,7 +4,8 @@ $pe-kek: #285780;
 $pe-sotet: #1B3A57;
 $pe-kozep: #4F7FAD;
 $pe-halvany: #E6EEF6;
-$pe-kiemel: #E07B39;
+$pe-kiemel: #00B0B9;   // a PE arculati türkize
+$pe-kiemel-s: #00808A; // sötét türkiz: feliratokhoz
 $pe-zold: #3E8E63;
 $pe-piros: #B83A3A;
 $pe-lila: #7A5C99;
@@ -64,7 +65,7 @@ figcaption .abraszam, .table-caption .abraszam { font-weight: 700; color: $pe-ke
   padding: .15rem 1.1rem .55rem; margin: 1.5rem 0; border-radius: 0 3px 3px 0;
   font-size: .97rem;
 }
-.doboz-cim { font-family: "Raleway", sans-serif; font-weight: 800; color: var(--szin);
+.doboz-cim { font-family: "Raleway", sans-serif; font-weight: 800; color: var(--cimszin, var(--szin));
   margin: .6rem 0 .35rem; font-size: 1.02rem; letter-spacing: .01em; }
 .doboz-tartalom > :last-child { margin-bottom: .2rem; }
 .doboz-fogalom { --szin: #{$pe-sotet}; --hatter: #{rgba($pe-sotet, .06)}; }
@@ -73,9 +74,9 @@ figcaption .abraszam, .table-caption .abraszam { font-weight: 700; color: $pe-ke
 .doboz-esetB, .doboz-onell { --szin: #{$pe-zold}; --hatter: #{rgba($pe-zold, .09)}; }
 .doboz-esetC, .doboz-kitekintes { --szin: #{$pe-lila}; --hatter: #{rgba($pe-lila, .08)}; }
 .doboz-hiba, .doboz-baleset { --szin: #{$pe-piros}; --hatter: #{rgba($pe-piros, .06)}; }
-.doboz-projekt, .doboz-labor { --szin: #{$pe-kiemel}; --hatter: #{rgba($pe-kiemel, .09)}; }
+.doboz-projekt, .doboz-labor { --szin: #{$pe-kiemel}; --cimszin: #{$pe-kiemel-s}; --hatter: #{rgba($pe-kiemel, .09)}; }
 .doboz-prompt, .doboz-forras { --szin: #{$pe-szurke}; --hatter: #{rgba($pe-szurke, .07)}; }
-.doboz-eszkoz, .doboz-demo { --szin: #{$pe-kiemel}; --hatter: #{rgba($pe-kiemel, .06)}; }
+.doboz-eszkoz, .doboz-demo { --szin: #{$pe-kiemel}; --cimszin: #{$pe-kiemel-s}; --hatter: #{rgba($pe-kiemel, .06)}; }
 .doboz-pydemo { --szin: #{$pe-sotet}; --hatter: #{rgba($pe-sotet, .03)}; }
 .doboz-pydemo div.sourceCode { margin: .4rem 0 .2rem; }
 .doboz-pydemo pre.sourceCode { font-size: .8rem; max-height: 32rem; overflow: auto; }
@@ -83,7 +84,7 @@ figcaption .abraszam, .table-caption .abraszam { font-weight: 700; color: $pe-ke
 .doboz-eset2 { --szin: #{$pe-kek}; --hatter: #{rgba($pe-kek, .07)}; }
 .doboz-eset3 { --szin: #{$pe-zold}; --hatter: #{rgba($pe-zold, .08)}; }
 .doboz-eset4 { --szin: #{$pe-lila}; --hatter: #{rgba($pe-lila, .08)}; }
-.doboz-eset5 { --szin: #{$pe-kiemel}; --hatter: #{rgba($pe-kiemel, .08)}; }
+.doboz-eset5 { --szin: #{$pe-kiemel}; --cimszin: #{$pe-kiemel-s}; --hatter: #{rgba($pe-kiemel, .08)}; }
 .doboz-eset6 { --szin: #A8800F; --hatter: rgba(217, 165, 32, .10); }
 .doboz-eset7 { --szin: #{$pe-piros}; --hatter: #{rgba($pe-piros, .06)}; }
 .doboz-demo .demo-lab { font-size: .85rem; margin: .35rem 0 0; }
@@ -103,6 +104,9 @@ figcaption .abraszam, .table-caption .abraszam { font-weight: 700; color: $pe-ke
 .nyitokartya .nk-gomb { font-size: .86rem; font-weight: 600; background: $pe-kek; color: #fff !important;
   padding: .3rem .9rem; border-radius: 3px; text-decoration: none; white-space: nowrap; }
 .nyitokartya .nk-gomb:hover { background: $pe-sotet; }
+.nyitokartya.nyitotortenet { max-width: 44rem; border-top-width: 6px; }
+.nyitokartya .nk-felirat { font-family: "Raleway", sans-serif; font-weight: 800; font-size: .78rem; letter-spacing: .12em;
+  text-transform: uppercase; color: $pe-kiemel-s; margin-bottom: .25rem; }
 .doboz-prompt .doboz-tartalom { font-family: "IBM Plex Mono", monospace; font-size: .86rem; }
 details.megoldas { margin-top: .6rem; border-top: 1px dashed rgba($pe-zold, .5); padding-top: .4rem; }
 details.megoldas > summary { cursor: pointer; color: $pe-zold; font-weight: 600; font-family: "IBM Plex Sans", sans-serif; }

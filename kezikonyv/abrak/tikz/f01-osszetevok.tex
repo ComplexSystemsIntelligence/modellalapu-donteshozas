@@ -1,0 +1,24 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{peabra}
+% A döntéstámogató modell négy összetevője. ~134 mm
+\begin{document}
+\begin{tikzpicture}[nincs elvalasztas,
+  ko/.style={draw=#1, fill=#1!12, rounded corners=3pt, line width=1pt, text width=25mm, align=center, minimum height=15mm, font=\small\bfseries, text=peSotet},
+  pl/.style={text width=30mm, align=center, font=\footnotesize, text=peSzoveg},
+  vita/.style={text width=30mm, align=center, font=\footnotesize\itshape, text=pePiros}]
+  \node[ko=peKozep] (a) at (0,0) {Adatok\\{\normalfont\footnotesize ár, üzemidő, tömeg}};
+  \node[ko=peKek] (m) at (36mm,0) {Mechanizmus\\{\normalfont\footnotesize hogyan függ össze?}};
+  \node[ko=peLila] (p) at (72mm,0) {Preferenciák\\{\normalfont\footnotesize mi a jobb, mennyivel?}};
+  \node[sotetdoboz=20mm, minimum height=15mm] (d) at (106mm,0) {Javaslat};
+  \draw[nyil] (a) -- (m); \draw[nyil] (m) -- (p); \draw[nyil] (p) -- (d);
+  \node[draw=peKiemel, line width=1.3pt, dash pattern=on 5pt off 3pt, rounded corners=6pt, fit=(a)(m)(p), inner xsep=4mm, inner ysep=7mm, yshift=2mm] (f) {};
+  \node[fill=white, font=\small\bfseries, text=peKiemelS, inner sep=1.5pt, anchor=west] at ([xshift=4mm]f.north west) {Feltevések: mit tekintünk adottnak, mit hagyunk el?};
+  \node[pl, below=6mm of a] (pa) {mért, becsült vagy szakértői érték?};
+  \node[pl, below=6mm of m] (pm) {összeadás, áramlás, terjedés, alku};
+  \node[pl, below=6mm of p] (pp) {súlyok, értékfüggvények, átváltások};
+  \node[vita, below=1.5mm of pa] {„Túlbecsültétek a megtakarítást.”};
+  \node[vita, below=1.5mm of pm] {„Ez nem így működik.”};
+  \node[vita, below=1.5mm of pp] {„Nem ér ennyit a kisebb kiesés.”};
+  \node[vita, text=peKiemelS, anchor=south east, text width=46mm, align=right] at ([yshift=1mm]f.north east) {„Ez a feltevés már nem áll.”};
+\end{tikzpicture}
+\end{document}

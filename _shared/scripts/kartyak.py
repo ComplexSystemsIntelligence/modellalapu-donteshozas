@@ -10,7 +10,7 @@ FEJ = sorted((GY / "kezikonyv/fejezetek").glob("[0-9][0-9]-*.qmd"))
 WEB = "https://complexsystemsintelligence.github.io/modellalapu-donteshozas/kezikonyv/fejezetek/"
 TIPUS = {"F": "fejezetnyitó", "D": "The Decision Book-modell", "K": "kiegészítő módszercsalád"}
 
-minta = re.compile(r'^::: \{\.kartya kartya="([^"]+)" title="([^"]+)"(?: demo="([^"]+)")?\}\n(.*?)\n:::\s*$', re.S | re.M)
+minta = re.compile(r'^::: \{\.kartya kartya="([^"]+)" title="([^"]+)"(?: demo="([^"]+)")?(?: statusz="[^"]+")?\}\n(.*?)\n:::\s*$', re.S | re.M)
 kartyak = []
 for f in FEJ:
     s = f.read_text(encoding="utf-8")
@@ -20,11 +20,14 @@ for f in FEJ:
         kid, cim, demo, test = m.groups()
         szak = [x for x in szakaszok if x[0] < m.start()]
         horgony = szak[-1][2] if szak else fcim.group(2)
+        test = re.sub(r"\s*\[(?:-?@[\w:-]+(?:,[^\]]*)?;?\s*)+\]", "", test)  # hivatkozások nélkül
         bek = [b.strip() for b in test.strip().split("\n\n")]
-        helyzet = " ".join(b for b in bek if not b.startswith("**"))
+        torzs = [b for b in bek if not b.startswith("**")]
+        helyzet = " ".join(torzs) if kid[0] != "F" else torzs[0]
+        tortenet = " ".join(torzs) if kid[0] == "F" and len(torzs) > 1 else ""
         lenyeg = next((b.replace("**A lényeg:**", "").strip() for b in bek if b.startswith("**A lényeg:**")), "")
         kerdes = next((b.replace("**Kérdés:**", "").strip() for b in bek if b.startswith("**Kérdés:**")), "")
-        kartyak.append(dict(id=kid, tipus=TIPUS[kid[0]], cim=cim, helyzet=helyzet, lenyeg=lenyeg, kerdes=kerdes,
+        kartyak.append(dict(id=kid, tipus=TIPUS[kid[0]], cim=cim, helyzet=helyzet, tortenet=tortenet, lenyeg=lenyeg, kerdes=kerdes,
                             demo=demo or "", fejezet=int(f.name[:2]), fejezetcim=fcim.group(1),
                             url=f"{WEB}{f.stem}.html#{horgony}"))
 

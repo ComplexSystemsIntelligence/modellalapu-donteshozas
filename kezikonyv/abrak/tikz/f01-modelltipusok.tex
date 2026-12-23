@@ -1,19 +1,19 @@
 \documentclass[tikz,border=6pt]{standalone}
 \usepackage{peabra}
+% A modellek hat szerepe a döntéstámogatásban, két sorban. ~134 mm
 \begin{document}
-\begin{tikzpicture}[every node/.append style={font=\footnotesize}]
-  \def\sz{25mm}
-  \foreach \i/\nev/\ad/\kell/\szin in {
-    0/{Gondolkodási\\keret}/{kérdések, elrendezés}/{a kitöltés korlátai}/peSzurke,
-    1/{Leíró viselkedési\\modell}/{hipotézis arról, hogyan döntünk}/{megfigyelés, érvényességi tartomány}/peLila,
-    2/{Magyarázó, dinamikai\\modell}/{mechanizmus, feltételes következmény}/{szabályok, kezdeti állapot}/peZold,
-    3/{Előrejelző\\modell}/{becsült ismeretlen érték}/{teszthiba, kalibráció}/peKozep,
-    4/{Preferencia- és\\döntési modell}/{összehasonlítás egy értékrend szerint}/{skálák, súlyok, átváltások}/peKek,
-    5/{Optimalizálási,\\intézmény-\\tervezési}/{választás korlátok mellett, szabályrendszer}/{célfüggvény, korlátok, ösztönzők}/peKiemel}{
-    \node[draw=\szin, fill=\szin!12, rounded corners=2pt, line width=0.8pt, text width=\sz, align=center, minimum height=13mm, font=\scriptsize\bfseries, text=peSotet, inner sep=2pt] (m\i) at (\i*28mm,0) {\nev};
-    \node[text width=\sz, align=center, font=\scriptsize, below=2mm of m\i] (a\i) {\textit{ad:}\\\ad};
-    \node[text width=\sz, align=center, font=\scriptsize, text=pePiros, below=1mm of a\i] {\textit{tisztázandó:}\\\kell};
+\begin{tikzpicture}[nincs elvalasztas]
+  \foreach \i/\x/\y/\nev/\ad/\kell/\szin in {
+    0/0/0/{Gondolkodási keret}/{kérdések, elrendezés}/{a kitöltés korlátai}/peSzurke,
+    1/45/0/{Leíró viselkedési modell}/{hipotézis arról, hogyan döntünk}/{megfigyelés, érvényességi kör}/peLila,
+    2/90/0/{Magyarázó, dinamikai modell}/{mechanizmus, feltételes következmény}/{szabályok, kiinduló állapot}/peZold,
+    3/0/-30/{Előrejelző modell}/{becsült ismeretlen érték}/{teszthiba, alkalmazási tartomány}/peKozep,
+    4/45/-30/{Preferencia- és döntési modell}/{összehasonlítás egy értékrend szerint}/{skálák, súlyok, átváltások}/peKek,
+    5/90/-30/{Optimalizálási, intézménytervezési modell}/{választás korlátok mellett, szabályrendszer}/{célfüggvény, korlátok, ösztönzők}/peKiemel}{
+    \node[draw=\szin, fill=\szin!12, rounded corners=2pt, line width=0.9pt, text width=40mm, align=center, minimum height=11mm, font=\small\bfseries, text=peSotet, inner sep=2pt, anchor=north] (m\i) at (\x mm,\y mm) {\nev};
+    \node[text width=40mm, align=center, font=\footnotesize, below=1.2mm of m\i] (a\i) {\textit{ad:} \ad};
+    \node[text width=40mm, align=center, font=\footnotesize, text=pePiros, below=0.6mm of a\i] {\textit{tisztázandó:} \kell};
   }
-  \draw[nyil] ([yshift=4mm]m0.north west) -- node[above, font=\scriptsize, text=peSzurke] {egyre több formális feltevés és ellenőrizhető számítás} ([yshift=4mm]m5.north east);
+  \draw[nyil] (-20mm,7mm) -- node[above, font=\footnotesize, text=peSzurke] {egyre több formális feltevés és ellenőrizhető számítás} (110mm,7mm);
 \end{tikzpicture}
 \end{document}

@@ -1,0 +1,33 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{peabra}
+% A modellek három szerepe a döntésben és a csapdák, amelyektől megvédenek. Természetes szélesség ~134 mm.
+\begin{document}
+\begin{tikzpicture}[nincs elvalasztas,
+  fej/.style={font=\cimbetu\normalsize, text=#1!85!black, align=center, text width=36mm},
+  kerdes/.style={font=\small\itshape, text=peSotet, align=center, text width=36mm},
+  lista/.style={font=\small, text=peSzoveg, align=center, text width=36mm},
+  csapda/.style={draw=pePiros!70, fill=pePirosH, rounded corners=2pt, line width=0.6pt, font=\footnotesize,
+    align=left, text width=33mm, inner sep=2mm}]
+  \foreach \i/\sz/\cim/\k/\l/\cs in {
+    0/peKozep/{A világ\\modelljei}/{Mi történik körülöttem, és miért?}/{mechanizmusok, esélyek, késleltetések, visszahatások, hálózatok, más szereplők}/{egyetlen jövőre tervezel; nem látod a késve vagy kerülő úton érkező hatást},
+    1/peKek/{A döntési helyzet\\modelljei}/{Pontosan miről döntök?}/{a kérdés és a döntéshozó, lehetőségek, célok, bizonytalanságok, átváltások}/{jó választ adsz a rossz kérdésre; két lehetőség közül választasz, pedig van harmadik},
+    2/peLila/{A gondolkodásom\\modelljei}/{Hogyan gondolkodom róla?}/{keretek, gondolati rövidítések, torzítások, önismeret, ellenőrző szokások}/{túl magabiztos vagy; a végeredményből ítéled meg, jól döntöttél-e}} {
+    \node[fej=\sz, anchor=north] (f\i) at (\i*45mm,0) {\cim};
+    \node[kerdes, anchor=north] (k\i) at ([yshift=-1.5mm]f\i.south) {\k};
+    \node[lista, anchor=north] (l\i) at ([yshift=-3.5mm]k\i.south) {\l};
+    \draw[\sz!50, line width=0.6pt] ([xshift=6mm,yshift=1.75mm]l\i.north west) -- ([xshift=-6mm,yshift=1.75mm]l\i.north east);
+  }
+  % azonos magasságú csapdadobozok egy sorban
+  \foreach \i/\cs in {0/{egyetlen jövőre tervezel; nem látod a késve vagy kerülő úton érkező hatást},
+                      1/{jó választ adsz a rossz kérdésre; két lehetőség közül választasz, pedig van harmadik},
+                      2/{túl magabiztos vagy; a végeredményből ítéled meg, jól döntöttél-e}}
+    \node[csapda, anchor=north, minimum height=19mm] (c\i) at (\i*45mm,-47mm) {{\bfseries\textcolor{pePiros}{Csapda:}} \cs};
+  \begin{scope}[on background layer]
+    \foreach \i/\sz in {0/peKozep,1/peKek,2/peLila}
+      \node[draw=\sz, fill=\sz!8, rounded corners=4pt, line width=1pt, inner sep=2.5mm, fit=(f\i)(k\i)(l\i)(c\i)] (p\i) {};
+  \end{scope}
+  \node[sotetdoboz=126mm, minimum height=10mm, font=\normalsize\bfseries] (d) at (45mm,-80mm)
+    {Megalapozott, megindokolható és felülvizsgálható döntés};
+  \foreach \i in {0,1,2} \draw[nyil, line width=1.2pt] (p\i.south) -- (p\i.south |- d.north);
+\end{tikzpicture}
+\end{document}

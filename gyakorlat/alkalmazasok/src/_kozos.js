@@ -1,5 +1,5 @@
 // Közös segédfüggvények a PE tankönyvsorozat böngészős alkalmazásaihoz (MIT licenc)
-// Modellalapú döntéshozatal – Döntési műhely
+// Modellalapú döntéshozatal – Döntés közben
 const $ = id => document.getElementById(id);
 function el(tag, attrs = {}, ...ch) { const e = document.createElement(tag);
   for (const [k, v] of Object.entries(attrs)) { if (k === 'class') e.className = v; else if (k.startsWith('on')) e.addEventListener(k.slice(2), v); else e.setAttribute(k, v); }
@@ -21,7 +21,7 @@ function ment(kulcs, obj) { try { localStorage.setItem('pe-mad-' + kulcs, JSON.s
 function betolt(kulcs) { try { const s = localStorage.getItem('pe-mad-' + kulcs); return s ? JSON.parse(s) : null; } catch (e) { return null; } }
 function letolt(nev, szoveg, mime = 'text/plain;charset=utf-8') { const b = new Blob([szoveg], {type: mime});
   const a = el('a', {href: URL.createObjectURL(b), download: nev}); document.body.append(a); a.click(); a.remove(); }
-const SZINEK = ['#285780', '#E07B39', '#3E8E63', '#B83A3A', '#7A5C99', '#D9A520', '#4F7FAD', '#6B7280'];
+const SZINEK = ['#285780', '#00B0B9', '#3E8E63', '#B83A3A', '#7A5C99', '#D9A520', '#4F7FAD', '#6B7280'];
 function tengelyLepes(min, max, n = 5) { const r = max - min; if (r <= 0) return [min];
   const nyers = r / n, p = Math.pow(10, Math.floor(Math.log10(nyers))), f = nyers / p;
   const l = (f < 1.5 ? 1 : f < 3 ? 2 : f < 7 ? 5 : 10) * p; const t = []; for (let v = Math.ceil(min / l) * l; v <= max + 1e-12 * r; v += l) t.push(+v.toPrecision(12)); return t; }
@@ -69,7 +69,7 @@ function oszlopdiagram(tarolo, adatok, o = {}) {
 }
 function osszegzes(ertekek) { return ertekek.reduce((a, b) => a + b, 0); }
 
-// ---- Döntési műhely keretrendszer: nézetek, előrejelzés, reflexió ----
+// ---- Döntés közben keretrendszer: nézetek, előrejelzés, reflexió ----
 const KARTYAK = /*KARTYAK_JSON*/;
 const PE_LOGO = `<!--PE_LOGO_HTML-->`;
 const KONYV = 'https://complexsystemsintelligence.github.io/modellalapu-donteshozas/kezikonyv/';
@@ -140,18 +140,18 @@ function hisztogram(tarolo, ertekek, o = {}) {
   let s = `<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:${W}px" role="img">`;
   for (const t of tengelyLepes(lo, hi, 6)) s += `<text x="${X(t)}" y="${H - m.a + 15}" font-size="11" text-anchor="middle" fill="#4b5563">${fmt(t, 3)}</text>`;
   sur.forEach((v, k) => { s += `<rect x="${X(lo + k * d) + 0.5}" y="${Y(v)}" width="${Math.max(0, X(lo + (k + 1) * d) - X(lo + k * d) - 1)}" height="${H - m.a - Y(v)}" fill="${o.szin || '#A9C4DE'}"/>`; });
-  if (o.gorbe) { let p = ''; for (let i = 0; i <= 160; i++) { const x = lo + (hi - lo) * i / 160; p += (i ? 'L' : 'M') + X(x).toFixed(1) + ',' + Y(o.gorbe(x)).toFixed(1); } s += `<path d="${p}" fill="none" stroke="#E07B39" stroke-width="2"/>`; }
+  if (o.gorbe) { let p = ''; for (let i = 0; i <= 160; i++) { const x = lo + (hi - lo) * i / 160; p += (i ? 'L' : 'M') + X(x).toFixed(1) + ',' + Y(o.gorbe(x)).toFixed(1); } s += `<path d="${p}" fill="none" stroke="#00B0B9" stroke-width="2"/>`; }
   (o.jelolok || []).forEach(j => { s += `<line x1="${X(j.x)}" x2="${X(j.x)}" y1="${m.f}" y2="${H - m.a}" stroke="${j.szin || '#B83A3A'}" stroke-width="2" stroke-dasharray="5 3"/><text x="${X(j.x) + 4}" y="${m.f + 12}" font-size="11" fill="${j.szin || '#B83A3A'}">${j.felirat || ''}</text>`; });
   s += `<line x1="${m.b}" x2="${W - m.j}" y1="${H - m.a}" y2="${H - m.a}" stroke="#1B3A57"/><text x="${(W + m.b) / 2}" y="${H - 8}" font-size="12" text-anchor="middle" fill="#1B3A57">${o.xcimke || ''}</text>`;
   tarolo.innerHTML = s + '</svg>'; }
 function inditas(cfg) {
-  document.title = cfg.cim + ' – Döntési műhely';
+  document.title = cfg.cim + ' – Döntés közben';
   const fej = el('header', {class: 'app'}); const sz = el('div', {class: 'szoveg'}, el('h1', {}, cfg.cim), el('p', {}, cfg.leiras));
   if (PE_LOGO.startsWith('<a')) fej.innerHTML = PE_LOGO; fej.append(sz); document.body.prepend(fej);
   const main = el('main'); fej.after(main);
   const nav = el('nav', {class: 'nezetek'}); main.append(nav);
   const ter = el('div'); main.append(ter);
-  main.after(el('footer', {class: 'app'}, 'Modellalapú döntéshozatal – Döntési műhely · Pannon Egyetem · kód: MIT licenc · A bevitt adatok csak ebben a böngészőben tárolódnak (ha a böngésző engedi).'));
+  main.after(el('footer', {class: 'app'}, 'Modellalapú döntéshozatal – Döntés közben · Pannon Egyetem · kód: MIT licenc · A bevitt adatok csak ebben a böngészőben tárolódnak (ha a böngésző engedi).'));
   const ids = Object.keys(cfg.nezetek);
   ids.forEach(id => { const b = el('button', {class: 'nezetgomb', 'data-id': id}, id + ' · ' + cfg.nezetek[id].cim); b.addEventListener('click', () => { location.hash = id; }); nav.append(b); });
   function mutat() {

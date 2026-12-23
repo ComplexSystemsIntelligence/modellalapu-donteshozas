@@ -58,9 +58,9 @@ inditas({kulcs: 'h12', cim: 'Érintettek és stabilitás', leiras: 'Borda és Co
           m.innerHTML = `<p>Tíz objektumnál SRD<sub>max</sub> = ${smax}. A véletlen rangsorok (4000 permutáció) 5%-os kvantilise <b>${q5}</b>, a 95%-os <b>${q95}</b> rangpont.</p>` +
             tablaHTML(['Bíráló', 'SRD', 'normált SRD', 'véletlen legalább ilyen közel', 'értékelés'], sorok, {szam: [1, 2, 3]});
           oszlopdiagram(ki, res.map((x, j) => ({nev: 'B' + (j + 1), ertek: Math.max(0.01, 100 * x.srd / smax), felirat: szazalek(x.srd / smax, 0),
-            szin: x.srd < q5 ? '#285780' : x.srd > q95 ? '#B83A3A' : '#E07B39'})), {balmargo: 60});
+            szin: x.srd < q5 ? '#285780' : x.srd > q95 ? '#B83A3A' : '#00B0B9'})), {balmargo: 60});
           hisztogram(h, vel.map(v => 100 * v / smax), {min: 0, max: 100, n: 25, xcimke: 'a véletlen rangsorok normált SRD-je (%)',
-            jelolok: res.map((x, j) => ({x: 100 * x.srd / smax, felirat: 'B' + (j + 1), szin: x.srd < q5 ? '#285780' : x.srd > q95 ? '#B83A3A' : '#E07B39'}))});
+            jelolok: res.map((x, j) => ({x: 100 * x.srd / smax, felirat: 'B' + (j + 1), szin: x.srd < q5 ? '#285780' : x.srd > q95 ? '#B83A3A' : '#00B0B9'}))});
         }
         tabla(); rajz(); }},
   }});

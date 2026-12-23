@@ -1,6 +1,6 @@
 # Excel-munkafüzetek
 
-A *Döntési műhely* 21 munkafüzete. Makrót nem tartalmaznak, minden számítás látható képlet. A munkalapok egységes rendje: **Útmutató · Bemenet · Feltevések · Számítás · Eredmény · Érzékenység · Forrás · Ellenőrzés**. A módosítható bemenetek kék betűvel, sárga háttérrel jelöltek. Az *Ellenőrzés* lap a tankönyv referenciaértékeivel veti össze az eredményt az alapbeállítás mellett.
+A *Döntés közben* 21 munkafüzete. Makrót nem tartalmaznak, minden számítás látható képlet. A munkalapok egységes rendje: **Útmutató · Bemenet · Feltevések · Számítás · Eredmény · Érzékenység · Forrás · Ellenőrzés**. A módosítható bemenetek kék betűvel, sárga háttérrel jelöltek. Az *Ellenőrzés* lap a tankönyv referenciaértékeivel veti össze az eredményt az alapbeállítás mellett.
 
 | Munkafüzet | Műhely |
 |:--|:--|

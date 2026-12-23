@@ -1,0 +1,24 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{peabra}
+% Mennyi elemzés kell? Tét/visszafordíthatóság × újdonság/bizonytalanság. ~132 mm
+\begin{document}
+\begin{tikzpicture}[nincs elvalasztas,
+  mezo/.style={draw=#1, fill=#1!10, rounded corners=3pt, line width=0.9pt, minimum width=52mm, minimum height=34mm},
+  nev/.style={font=\cimbetu\small, text=#1!80!black, anchor=north west, text width=48mm, align=left},
+  szov/.style={font=\small, text=peSzoveg, anchor=north west, text width=48mm, align=left},
+  pelda/.style={font=\footnotesize\itshape, text=peSzurke, anchor=south west, text width=48mm, align=left},
+  tengely/.style={-{Stealth[length=3mm,width=2.2mm]}, line width=1pt, draw=peSotet}]
+  \foreach \x/\y/\sz/\n/\t/\p in {
+    0/36/peKozep/{Próbáld ki kicsiben}/{kísérlet, gyors tanulás; a tapasztalat többet ér az elemzésnél}/{Például: egy új megbeszélésforma egy hónapig},
+    56/36/peKiemel/{Alapos, többmodelles elemzés}/{pontos kérdés, több lehetőség, több modell, az információ értékének mérlegelése}/{Például: telephely, cégfelvásárlás, kulcsember felvétele},
+    0/0/peZold/{Dönts gyorsan, szabály szerint}/{bevált szokás vagy szabály; ne fordíts rá több figyelmet}/{Például: melyik jegyzetelő eszközt próbáljátok ki},
+    56/0/peKek/{Bevált modell, második vélemény}/{ellenőrzőlista, ismert módszer, egy tapasztalt kolléga szeme}/{Például: az éves beszállítói szerződések megújítása}} {
+    \node[mezo=\sz] (q) at (\x mm,\y mm) {};
+    \node[nev=\sz] (n) at ([xshift=2mm,yshift=-2mm]q.north west) {\n};
+    \node[szov] at ([yshift=-1mm]n.south west) {\t};
+    \node[pelda] at ([xshift=2mm,yshift=1.5mm]q.south west) {\p};
+  }
+  \draw[tengely] (-30mm,-19.5mm) -- (-30mm,56mm) node[midway, rotate=90, above=1.5mm, font=\small\bfseries, text=peSotet] {Mennyire új és bizonytalan?};
+  \draw[tengely] (-30mm,-19.5mm) -- (86mm,-19.5mm) node[midway, below=1.5mm, font=\small\bfseries, text=peSotet] {Mekkora a tét, mennyire visszafordíthatatlan?};
+\end{tikzpicture}
+\end{document}

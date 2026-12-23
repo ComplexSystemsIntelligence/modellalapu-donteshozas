@@ -20,8 +20,9 @@
 \definecolor{peKozep}{HTML}{4F7FAD}
 \definecolor{peVilagos}{HTML}{A9C4DE}
 \definecolor{peHalvany}{HTML}{E6EEF6}
-\definecolor{peKiemel}{HTML}{E07B39}
-\definecolor{peKiemelH}{HTML}{FBE7D9}
+\definecolor{peKiemel}{HTML}{00B0B9}
+\definecolor{peKiemelH}{HTML}{D9F3F5}
+\definecolor{peKiemelS}{HTML}{00808A}
 \definecolor{peZold}{HTML}{3E8E63}
 \definecolor{peZoldH}{HTML}{DDEFE4}
 \definecolor{pePiros}{HTML}{B83A3A}
@@ -77,9 +78,35 @@
 \colorlet{dobozF-eset5}{peKiemel}    \colorlet{dobozH-eset5}{peKiemel!8}
 \colorlet{dobozF-eset6}{peSarga!80!black}\colorlet{dobozH-eset6}{peSarga!10}
 \colorlet{dobozF-eset7}{pePiros}     \colorlet{dobozH-eset7}{pePiros!6}
+\colorlet{dobozC-cel}{dobozF-cel}
+\colorlet{dobozC-fogalom}{dobozF-fogalom}
+\colorlet{dobozC-eset}{dobozF-eset}
+\colorlet{dobozC-esetA}{dobozF-esetA}
+\colorlet{dobozC-esetB}{dobozF-esetB}
+\colorlet{dobozC-esetC}{dobozF-esetC}
+\colorlet{dobozC-pelda}{dobozF-pelda}
+\colorlet{dobozC-kitekintes}{dobozF-kitekintes}
+\colorlet{dobozC-hiba}{dobozF-hiba}
+\colorlet{dobozC-onell}{dobozF-onell}
+\colorlet{dobozC-projekt}{dobozF-projekt}
+\colorlet{dobozC-prompt}{dobozF-prompt}
+\colorlet{dobozC-osszefoglalo}{dobozF-osszefoglalo}
+\colorlet{dobozC-forras}{dobozF-forras}
+\colorlet{dobozC-labor}{dobozF-labor}
+\colorlet{dobozC-baleset}{dobozF-baleset}
+\colorlet{dobozC-eszkoz}{dobozF-eszkoz}
+\colorlet{dobozC-pydemo}{dobozF-pydemo}
+\colorlet{dobozC-eset1}{dobozF-eset1}
+\colorlet{dobozC-eset2}{dobozF-eset2}
+\colorlet{dobozC-eset3}{dobozF-eset3}
+\colorlet{dobozC-eset4}{dobozF-eset4}
+\colorlet{dobozC-eset5}{dobozF-eset5}
+\colorlet{dobozC-eset6}{dobozF-eset6}
+\colorlet{dobozC-eset7}{dobozF-eset7}
+\colorlet{dobozC-projekt}{peKiemelS}\colorlet{dobozC-labor}{peKiemelS}\colorlet{dobozC-eszkoz}{peKiemelS}\colorlet{dobozC-eset5}{peKiemelS}
 \newtcolorbox{pedoboz}[2]{enhanced, breakable, sharp corners,
   boxrule=0pt, leftrule=2.6pt, toprule=0pt, rightrule=0pt, bottomrule=0pt,
-  colframe=dobozF-#1, colback=dobozH-#1, colbacktitle=dobozH-#1, coltitle=dobozF-#1,
+  colframe=dobozF-#1, colback=dobozH-#1, colbacktitle=dobozH-#1, coltitle=dobozC-#1,
   title={#2}, fonttitle=\ralewayextra\small, titlerule=0pt,
   toptitle=1.6mm, bottomtitle=-0.4mm, left=3.2mm, right=3.2mm, top=1mm, bottom=1.8mm,
   before skip=3.5mm, after skip=3.5mm, fontupper=\small}
@@ -90,11 +117,12 @@
       colback=peSzurkeH, left=1.6mm, right=1.6mm, top=0.8mm, bottom=0.8mm, before skip=1.5mm, after skip=1.5mm,
       fontupper=\footnotesize]}{\end{tcolorbox}}}}
 \makeatother
-% nyitókártya: rövid felvetés fehér kártyán, narancs felső éllel
+% nyitókártya: rövid felvetés fehér kártyán, türkiz felső éllel
 \newtcolorbox{pekartya}[1]{enhanced, breakable=false, sharp corners, colback=white, colframe=peVilagos,
   boxrule=0.5pt, toprule=2.4pt, colbacktitle=white, coltitle=peSotet, title={#1},
   fonttitle=\ralewayfekete\large, titlerule=0pt, toptitle=2.2mm, bottomtitle=0mm,
   left=4mm, right=4mm, top=1mm, bottom=2mm, before skip=4mm, after skip=4mm, fontupper=\small,
+  before upper={\setlength{\parskip}{3.5pt plus 1pt}},
   borderline north={2.4pt}{0pt}{peKiemel}, width=0.92\linewidth, center}
 \newenvironment{pemegoldas}{\par\smallskip\noindent\begingroup\footnotesize
   {\sffamily\bfseries\color{peZold}Megoldás.}\ }{\par\endgroup}
@@ -117,7 +145,7 @@
 \providecommand{\peweb}{https://complexsystemsintelligence.github.io/modellalapu-donteshozas/}
 \providecommand{\petarolo}{https://github.com/ComplexSystemsIntelligence/modellalapu-donteshozas}
 % a kiadás azonosítója: kiadáskor a CITATION.cff fájllal együtt frissítendő
-\providecommand{\peverzio}{1.1.0, 2026. november 29.}
+\providecommand{\peverzio}{2.0.0, 2026. december}
 \providecommand*{\pedoi}{}
 \makeatletter
 \renewcommand{\maketitle}{%

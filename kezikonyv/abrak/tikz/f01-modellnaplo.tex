@@ -1,15 +1,23 @@
 \documentclass[tikz,border=6pt]{standalone}
 \usepackage{peabra}
+% A döntési napló hat rovata, kérdésekkel. ~132 mm
 \begin{document}
-\begin{tikzpicture}[node distance=4mm and 5mm, every node/.append style={font=\footnotesize}]
-  \node[sotetdoboz=24mm] (k) {1. kérdés};
-  \node[doboz=24mm, right=of k] (m) {2. modell\\és nézőpont};
-  \node[doboz=24mm, right=of m] (f) {3. feltevések};
-  \node[doboz=24mm, right=of f] (e) {4. eredmény};
-  \node[zolddoboz=24mm, right=of e] (c) {5. ellenőrzés};
-  \node[kiemeltdoboz=40mm, below=10mm of f] (v) {6. változtatási feltétel:\\mi forgatná meg a javaslatot?};
-  \draw[nyil] (k) -- (m); \draw[nyil] (m) -- (f); \draw[nyil] (f) -- (e); \draw[nyil] (e) -- (c);
-  \draw[nyil] (c.south) |- (v.east);
-  \draw[nyil, szaggatott] (v.west) -| (m.south); \node[font=\scriptsize, text=peSzurke, text width=30mm, align=center, anchor=north] at ([yshift=-3mm]v.south -| m.south) {új adat, új kérdés vagy elvetett feltevés};
+\begin{tikzpicture}[nincs elvalasztas,
+  rov/.style={draw=#1, fill=#1!10, rounded corners=3pt, line width=0.9pt, text width=38mm, align=left, minimum height=21mm, inner sep=2.2mm, anchor=north west},
+  szam/.style={circle, fill=#1, text=white, font=\cimbetu\small, minimum size=6.5mm, inner sep=0pt}]
+  \foreach \i/\x/\y/\sz/\c/\k in {
+    1/0/0/peKek/{A kérdés}/{Pontosan mi a kérdés, ki dönt, és mikorra?},
+    2/45/0/peKek/{Modell és nézőpont}/{Milyen modellel, melyik nézőpontból vizsgálom?},
+    3/90/0/peKek/{Feltevések}/{Mit tekintek adottnak, és mit hagyok el?},
+    4/0/-31/peKozep/{Eredmény}/{Mit mutat a modell, és mit javaslok?},
+    5/45/-31/peZold/{Ellenőrzés}/{Kézzel, másik eszközzel, egy szélső esettel?},
+    6/90/-31/peKiemel/{Változtatási feltétel}/{Milyen új információ fordítaná meg a javaslatot?}} {
+    \node[rov=\sz] (r\i) at (\x mm,\y mm) {{\cimbetu\small\textcolor{peSotet}{\c}}\\[2pt]{\small \k}};
+    \node[szam=\sz] at (r\i.north west) {\i};
+  }
+  \draw[nyil] (r1) -- (r2); \draw[nyil] (r2) -- (r3);
+  \draw[nyil] (r3.south) -- ++(0,-4.5mm) -| (r4.north);
+  \draw[nyil] (r4) -- (r5); \draw[nyil] (r5) -- (r6);
+  \draw[nyil, szaggatott, draw=peKiemelS] (r6.south) -- ++(0,-5mm) -| node[pos=0.25, below, font=\footnotesize, text=peKiemelS] {új adat, új kérdés vagy elvetett feltevés: vissza az elejére} ([xshift=-4mm]r1.south west) |- (r1.west);
 \end{tikzpicture}
 \end{document}

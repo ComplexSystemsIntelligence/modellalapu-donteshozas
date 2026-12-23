@@ -1,9 +1,9 @@
 // Kártyalapozó: a tankönyv összes nyitókártyája egy helyen, szűréssel és felidéző móddal
 (function () {
-  document.title = 'Kártyalapozó – Döntési műhely';
+  document.title = 'Kártyalapozó – Döntés közben';
   const fej = el('header', {class: 'app'}); if (PE_LOGO.startsWith('<a')) fej.innerHTML = PE_LOGO;
   fej.append(el('div', {class: 'szoveg'}, el('h1', {}, 'Kártyalapozó'), el('p', {}, 'A Modellalapú döntéshozatal tankönyv ' + Object.keys(KARTYAK).length + ' nyitókártyája: helyzet, kérdés, a lényeg és a hozzá tartozó kísérlet.'))); document.body.prepend(fej);
-  const main = el('main'); fej.after(main); main.after(el('footer', {class: 'app'}, 'Modellalapú döntéshozatal – Döntési műhely · Pannon Egyetem · kód: MIT licenc'));
+  const main = el('main'); fej.after(main); main.after(el('footer', {class: 'app'}, 'Modellalapú döntéshozatal – Döntés közben · Pannon Egyetem · kód: MIT licenc'));
   const K = Object.values(KARTYAK).sort((a, b) => { const p = x => [('FDK').indexOf(x.id[0]), parseInt(x.id.slice(1)), x.id.slice(3)]; const [a1, a2, a3] = p(a), [b1, b2, b3] = p(b); return a1 - b1 || a2 - b2 || (a3 > b3 ? 1 : a3 < b3 ? -1 : 0); });
   const S = Object.assign({tipus: 'mind', fej: 'mind', kereses: '', felidez: false, i: 0}, betolt('kartyak') || {});
   const vez = el('div', {class: 'kartya racs'}); main.append(vez);

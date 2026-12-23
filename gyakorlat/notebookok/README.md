@@ -1,6 +1,6 @@
 # Colab-notebookok
 
-A *Döntési műhely* 21 Python-notebookja. A „Colab” hivatkozás a Google Colabban nyitja meg a notebookot, ahol telepítés nélkül futtatható; a kód csak klasszikus csomagokat (NumPy, SciPy, pandas, Matplotlib) használ. Minden notebook a tároló `_shared/esetek` mappájából tölti be az adatokat (Colabban a GitHubról), és a tankönyv referenciaértékeivel ellenőrzi az eredményt. A notebookok végén a kézikönyv adott fejezetének Python-demói következnek, változtatás nélkül; a kód olvasásához és átírásához a kézikönyv B. függeléke (rövid Python-útmutató) ad segítséget. A notebookok lefuttatott kimenettel szerepelnek a tárolóban.
+A *Döntés közben* 21 Python-notebookja. A „Colab” hivatkozás a Google Colabban nyitja meg a notebookot, ahol telepítés nélkül futtatható; a kód csak klasszikus csomagokat (NumPy, SciPy, pandas, Matplotlib) használ. Minden notebook a tároló `_shared/esetek` mappájából tölti be az adatokat (Colabban a GitHubról), és a tankönyv referenciaértékeivel ellenőrzi az eredményt. A notebookok végén a kézikönyv adott fejezetének Python-demói következnek, változtatás nélkül; a kód olvasásához és átírásához a kézikönyv B. függeléke (rövid Python-útmutató) ad segítséget. A notebookok lefuttatott kimenettel szerepelnek a tárolóban.
 
 | Notebook | Téma | Megnyitás | Műhely |
 |:--|:--|:--|:--|

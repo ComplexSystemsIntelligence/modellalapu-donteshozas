@@ -1,4 +1,4 @@
-"""Közös segédfüggvények a Döntési műhely Excel-munkafüzeteihez (openpyxl). Egységes munkalaprend:
+"""Közös segédfüggvények a Döntés közben Excel-munkafüzeteihez (openpyxl). Egységes munkalaprend:
 Útmutató, Bemenet, Feltevések, Számítás, Eredmény, Érzékenység, Forrás, Ellenőrzés."""
 from openpyxl import Workbook
 from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
@@ -17,10 +17,10 @@ class Munkafuzet:
         self.ws = {}
         for i, n in enumerate(LAPOK):
             ws = self.wb.active if i == 0 else self.wb.create_sheet(n); ws.title = n; self.ws[n] = ws
-            ws.sheet_properties.tabColor = {"Bemenet": "E07B39", "Ellenőrzés": "3E8E63"}.get(n, KEK)
+            ws.sheet_properties.tabColor = {"Bemenet": "00B0B9", "Ellenőrzés": "3E8E63"}.get(n, KEK)
         u = self.ws["Útmutató"]; u.column_dimensions["A"].width = 110
         sorok = [(f"{kod} – {cim}", Font(name=F, bold=True, size=15, color=KEK)),
-                 (f"Modellalapú döntéshozatal – Döntési műhely · {fejezet}. fejezet · © 2026 Abonyi János, Pannon Egyetem · képletek: MIT-licenc", Font(name=F, size=9, color="6B7280")),
+                 (f"Modellalapú döntéshozatal – Döntés közben · {fejezet}. fejezet · © 2026 Abonyi János, Pannon Egyetem · képletek: MIT-licenc", Font(name=F, size=9, color="6B7280")),
                  ("", None), ("Cél", Font(name=F, bold=True, size=11, color=KEK)), (cel, Font(name=F, size=10)), ("", None),
                  ("Használat", Font(name=F, bold=True, size=11, color=KEK))]
         sorok += [(f"{k}. {l}", Font(name=F, size=10)) for k, l in enumerate(lepesek, 1)]
@@ -46,7 +46,7 @@ class Munkafuzet:
     def be(self, n, r, c, v, fmt=None, megj=None):
         cell = self.ws[n].cell(r, c, v); cell.font = Font(name=F, color="0000FF"); cell.fill = PatternFill("solid", fgColor="FFF8C5")
         if fmt: cell.number_format = fmt
-        if megj: cell.comment = Comment(megj, "Döntési műhely")
+        if megj: cell.comment = Comment(megj, "Döntés közben")
         return cell
     def k(self, n, r, c, v, fmt=None, felkover=False):
         cell = self.ws[n].cell(r, c, v); cell.font = Font(name=F, bold=felkover, color="008000" if isinstance(v, str) and v.startswith("=") and "!" in v else "000000")

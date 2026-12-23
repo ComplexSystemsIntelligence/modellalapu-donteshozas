@@ -43,7 +43,7 @@ inditas({kulcs: 'h23', cim: 'Stratégiai reakció', leiras: 'Kifizetési táblá
           tippek.push(S.sajat);
           const korok = []; for (let kr = 0; kr < S.korok; kr++) { const a = tippek.reduce((x, y) => x + y, 0) / tippek.length; korok.push({a, cel: S.p * a, t: tippek}); tippek = tippek.map(() => Math.min(100, S.p * a * Math.exp(0.25 * normalis(r)))); }
           const k1 = korok[0], tav = k1.t.map(x => Math.abs(x - k1.cel)), nyero = k1.t[tav.indexOf(Math.min(...tav))], hely = 1 + tav.filter(d => d < Math.abs(S.sajat - k1.cel)).length;
-          hisztogram(ki, k1.t, {min: 0, max: 100, n: 25, xcimke: '1. kör tippjei', mag: 240, jelolok: [{x: k1.a, szin: '#E07B39', felirat: 'átlag ' + f2(k1.a, 1)}, {x: k1.cel, szin: '#3E8E63', felirat: 'cél ' + f2(k1.cel, 1)}, {x: S.sajat, szin: '#B83A3A', felirat: 'te'}]});
+          hisztogram(ki, k1.t, {min: 0, max: 100, n: 25, xcimke: '1. kör tippjei', mag: 240, jelolok: [{x: k1.a, szin: '#00B0B9', felirat: 'átlag ' + f2(k1.a, 1)}, {x: k1.cel, szin: '#3E8E63', felirat: 'cél ' + f2(k1.cel, 1)}, {x: S.sajat, szin: '#B83A3A', felirat: 'te'}]});
           vonaldiagram(ki2, {sorok: [{nev: 'átlag', pontok: korok.map((k, i) => [i + 1, k.a])}, {nev: 'cél (az átlag p-szerese)', pontok: korok.map((k, i) => [i + 1, k.cel]), szin: '#3E8E63', szaggatott: true}], xcimke: 'kör', ycimke: 'tipp', ymin: 0, ymax: 100, xmin: 1, xmax: S.korok, mag: 240});
           const ne = S.p < 1 ? '0' : S.p > 1 ? '100' : 'bármely közös szám';
           m.innerHTML = tablaHTML(['gondolkodási szint', '0.', '1.', '2.', '3.', '4.', '5.'], [['tipp', ...g.slice(0, 6).map(x => f2(x, 1))], ['arány a csoportban', ...f.slice(0, 6).map(x => szazalek(x, 0))]], {szam: [1, 2, 3, 4, 5, 6]}) +

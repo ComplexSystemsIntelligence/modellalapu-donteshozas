@@ -1,0 +1,35 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{peabra}
+% A modellformák létrája. ~134 mm
+\begin{document}
+\begin{tikzpicture}[nincs elvalasztas,
+  lepcso/.style={draw=peKek, fill=peHalvany, rounded corners=3pt, line width=0.9pt, minimum width=24mm, minimum height=#1, anchor=south},
+  nev/.style={font=\cimbetu\small, text=peSotet, align=center, text width=24mm},
+  pelda/.style={font=\footnotesize, text=peSzoveg, align=center, text width=22mm}]
+  \foreach \i/\h/\n in {0/14mm/Szöveges, 1/24mm/Grafikus, 2/34mm/Táblázatos, 3/44mm/Matematikai, 4/54mm/Szimulációs} {
+    \node[lepcso=\h] (s\i) at (\i*26mm,0) {};
+    \node[nev, anchor=north] at ([yshift=-1.5mm]s\i.north) {\n};
+  }
+  % mini-illusztrációk a lépcsőfokokon
+  \node[pelda] at ([yshift=4.5mm]s0.south) {\itshape „olyan, mint\\München 1938”};
+  \begin{scope}[shift={([yshift=8mm]s1.south)}]
+    \draw[peKek, line width=0.7pt] (-7mm,-5mm) rectangle (7mm,5mm); \draw[peKek, line width=0.7pt] (0,-5mm) -- (0,5mm) (-7mm,0) -- (7mm,0);
+    \fill[peKiemel] (-3.5mm,2.5mm) circle (1.1mm);
+  \end{scope}
+  \begin{scope}[shift={([yshift=9mm]s2.south)}]
+    \foreach \r in {0,1,2,3} \draw[peKek, line width=0.5pt] (-9mm,{-6mm+\r*4mm}) -- (9mm,{-6mm+\r*4mm});
+    \foreach \c in {-9,-3,3,9} \draw[peKek, line width=0.5pt] (\c mm,-6mm) -- (\c mm,6mm);
+    \fill[peKiemel!60] (3mm,-2mm) rectangle (9mm,2mm);
+  \end{scope}
+  \node[pelda, font=\small] at ([yshift=12mm]s3.south) {$V=\sum_i w_i\, v_i$\\[3pt]$x_{t+1}=f(x_t)$};
+  \begin{scope}[shift={([yshift=6mm]s4.south)}]
+    \foreach \x/\y in {-8/2,-5/5,-2/9,1/12,4/8,7/4} \fill[peKozep!70] (\x mm,0) rectangle ++(2.6mm,\y mm);
+    \draw[peKiemel, line width=1pt] (-8mm,1mm) .. controls (-2mm,15mm) and (1mm,15mm) .. (10mm,1mm);
+    \node[font=\scriptsize, text=peSzurke] at (1mm,17mm) {10\,000 jövő};
+  \end{scope}
+  % tengely-nyilak
+  \draw[nyil, draw=peZold, line width=1.3pt] (-12mm,64mm) -- node[above, sloped, font=\small\bfseries, text=peZold] {pontosság, ellenőrizhetőség} (116mm,64mm);
+  \draw[nyil, draw=pePiros, line width=1.3pt] (116mm,-7mm) -- node[below, font=\small\bfseries, text=pePiros] {első ránézésre érthetőség} (-12mm,-7mm);
+  \node[font=\footnotesize, text=peSzurke, align=center, text width=40mm] at (13mm,40mm) {felfelé haladva egyre több feltevést kell kimondanod};
+\end{tikzpicture}
+\end{document}

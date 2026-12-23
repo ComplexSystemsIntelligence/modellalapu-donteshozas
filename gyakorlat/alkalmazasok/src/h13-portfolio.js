@@ -17,8 +17,8 @@ inditas({kulcs: 'h13', cim: 'Portfólióválasztó', leiras: 'Portfólióválasz
           const ep = M.filter(c => c.f >= S.eps).reduce((b, c) => (!b || c.e > b.e || (c.e === b.e && c.f > b.f)) ? c : b, null);
           ki.innerHTML = `<p><b>${M.length}</b> megengedett csomag a 256-ból · Pareto-front: <b>${F.length}</b> pont: ${F.map(c => `(${c.e}; ${c.f})`).join(' ')}</p>`;
           pontdiagram(dg, {xmin: 0, xmax: 40, ymin: 0, ymax: 26, xcimke: 'eredményérték', ycimke: 'fenntarthatósági hozzájárulás', mag: 340,
-            pontok: M.map(c => ({x: c.e, y: c.f, r: 3.5, szin: '#A9C4DE'})).concat(F.map(c => ({x: c.e, y: c.f, r: 6, szin: '#3E8E63'}))).concat(ws ? [{x: ws.e, y: ws.f, r: 8, szin: '#285780', nev: 'súlyozott'}] : []).concat(ep ? [{x: ep.e, y: ep.f, r: 8, szin: '#E07B39', nev: 'ε-korlát'}] : []),
-            vonalak: [{x1: 0, y1: S.eps, x2: 40, y2: S.eps, szaggatott: true, szin: '#E07B39'}]});
+            pontok: M.map(c => ({x: c.e, y: c.f, r: 3.5, szin: '#A9C4DE'})).concat(F.map(c => ({x: c.e, y: c.f, r: 6, szin: '#3E8E63'}))).concat(ws ? [{x: ws.e, y: ws.f, r: 8, szin: '#285780', nev: 'súlyozott'}] : []).concat(ep ? [{x: ep.e, y: ep.f, r: 8, szin: '#00B0B9', nev: 'ε-korlát'}] : []),
+            vonalak: [{x1: 0, y1: S.eps, x2: 40, y2: S.eps, szaggatott: true, szin: '#00B0B9'}]});
           m.innerHTML = tablaHTML(['Módszer', 'Csomag', 'Költség', 'Óra', 'Eredmény', 'Fenntarthatóság'], [['súlyozott összeg', ws.nev, ws.k, ws.o, ws.e, ws.f], ['ε-korlát', ep ? ep.nev : 'nincs megoldás', ep ? ep.k : '–', ep ? ep.o : '–', ep ? ep.e : '–', ep ? ep.f : '–']]) +
             '<p class="megj">A súlyozott összeg csak a front konvex burkán fekvő (támogatott) pontokat találja meg; az epszilon-korlát a nem támogatott pontokat is.</p>'; }
         rajz(); }},
@@ -55,9 +55,9 @@ inditas({kulcs: 'h13', cim: 'Portfólióválasztó', leiras: 'Portfólióválasz
             const lx = a2 ? Math.min(xmax * 0.8, bb / a1 * 0.85) : bb / a1, ly = a2 ? (bb - a1 * lx) / a2 : ymax * 0.92; s += `<text x="${X(lx) + 4}" y="${Y(Math.max(ly, 0)) - 4}" font-size="11" fill="${szin}">${nev}</text>`; };
           vonal(2, 1, b[0], '#4F7FAD', 'sütő'); vonal(1, 1, b[1], '#7A5C99', 'munkaidő'); vonal(1, 0, b[2], '#3E8E63', 'kovász');
           if (o) { const z = o.z, x0 = 0, y0 = z / c[1], x1 = Math.min(xmax, z / c[0]), y1 = (z - c[0] * x1) / c[1];
-            s += `<line x1="${X(x0)}" y1="${Y(y0)}" x2="${X(x1)}" y2="${Y(y1)}" stroke="#E07B39" stroke-width="2.2"/>`;
+            s += `<line x1="${X(x0)}" y1="${Y(y0)}" x2="${X(x1)}" y2="${Y(y1)}" stroke="#00B0B9" stroke-width="2.2"/>`;
             P.forEach(p => { s += `<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="4" fill="#285780"/>`; });
-            s += `<circle cx="${X(o.x[0])}" cy="${Y(o.x[1])}" r="7" fill="#E07B39" stroke="#fff" stroke-width="2"/><text x="${X(o.x[0]) + 10}" y="${Y(o.x[1]) - 8}" font-size="12" font-weight="600" fill="#E07B39">optimum (${f2(o.x[0], 1)}; ${f2(o.x[1], 1)})</text>`; }
+            s += `<circle cx="${X(o.x[0])}" cy="${Y(o.x[1])}" r="7" fill="#00B0B9" stroke="#fff" stroke-width="2"/><text x="${X(o.x[0]) + 10}" y="${Y(o.x[1]) - 8}" font-size="12" font-weight="600" fill="#00B0B9">optimum (${f2(o.x[0], 1)}; ${f2(o.x[1], 1)})</text>`; }
           s += `<line x1="${mg.b}" x2="${W - mg.j}" y1="${H - mg.a}" y2="${H - mg.a}" stroke="#1B3A57"/><line x1="${mg.b}" x2="${mg.b}" y1="${mg.f}" y2="${H - mg.a}" stroke="#1B3A57"/>`;
           s += `<text x="${(W + mg.b) / 2}" y="${H - 8}" font-size="12" text-anchor="middle" fill="#1B3A57">x₁: kenyér (tétel/nap)</text><text transform="translate(14,${(H - mg.a) / 2}) rotate(-90)" font-size="12" text-anchor="middle" fill="#1B3A57">x₂: csiga (tétel/nap)</text>`;
           ki.innerHTML = s + '</svg>';

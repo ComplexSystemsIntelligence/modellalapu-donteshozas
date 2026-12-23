@@ -12,7 +12,7 @@ for _f in (Path(__file__).resolve().parents[3] / "_shared" / "fonts" / "ttf").gl
     _fm.fontManager.addfont(str(_f))
 
 PE = {"kek": "#285780", "sotet": "#1B3A57", "kozep": "#4F7FAD", "vilagos": "#A9C4DE", "halvany": "#E6EEF6",
-      "kiemel": "#E07B39", "zold": "#3E8E63", "piros": "#B83A3A", "lila": "#7A5C99", "sarga": "#D9A520",
+      "kiemel": "#00B0B9", "zold": "#3E8E63", "piros": "#B83A3A", "lila": "#7A5C99", "sarga": "#D9A520",
       "szurke": "#6B7280", "szurkeH": "#F1F2F4", "szoveg": "#1F2933"}
 
 plt.rcParams.update({

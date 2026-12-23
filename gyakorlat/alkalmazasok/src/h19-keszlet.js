@@ -56,7 +56,7 @@ inditas({kulcs: 'h19', cim: 'Készletek, stabilitás és káosz', leiras: 'Hátr
         function rajz() {
           const q = Math.sqrt(2 * S.D * S.S / S.h), K = Q => S.D / Q * S.S + Q / 2 * S.h, d = S.D / 50, sim = szimulal();
           const bk = S.R - d * S.L, sig = S.sd * Math.sqrt(S.L), csl = sig > 0 ? Phi(bk / sig) : (bk >= 0 ? 1 : 0), simK = sim.db * S.S + sim.atlag * S.h;
-          vonaldiagram(ki, {sorok: [{nev: 'készlet', pontok: sim.pont, vastag: 1.6}, {nev: 'újrarendelési pont', pontok: [[0, S.R], [50, S.R]], szin: '#E07B39', szaggatott: true}], xcimke: 'hét', ycimke: 'készlet (kg)', ymin: 0, xmin: 0, xmax: 50, mag: 280});
+          vonaldiagram(ki, {sorok: [{nev: 'készlet', pontok: sim.pont, vastag: 1.6}, {nev: 'újrarendelési pont', pontok: [[0, S.R], [50, S.R]], szin: '#00B0B9', szaggatott: true}], xcimke: 'hét', ycimke: 'készlet (kg)', ymin: 0, xmin: 0, xmax: 50, mag: 280});
           m.innerHTML = tablaHTML(['', 'képlet (átlagos igény)', 'szimuláció (egy év)'], [
             ['tételnagyság', ft(q) + ' kg (Q*)', ft(S.Q) + ' kg'],
             ['rendelések száma évente', f2(S.D / q, 1), String(sim.db)],
@@ -69,7 +69,7 @@ inditas({kulcs: 'h19', cim: 'Készletek, stabilitás és káosz', leiras: 'Hátr
             '<p class="megj">A szimuláció napi bontásban, véletlen igénnyel számol, egy év 50 hét; a szimulált költség a biztonsági készlet tartását is tartalmazza. A rendelést akkor adjuk le, amikor a raktárkészlet és a már megrendelt mennyiség együtt az újrarendelési pont alá esik. A képlet oszlop a determinisztikus EOQ-modellt és a normális közelítést mutatja.</p>';
           const ym = 3 * K(q) / 1000, sor = f => { const p = []; for (let Q = 10; Q <= 400; Q += 5) { const y = f(Q) / 1000; if (y <= ym) p.push([Q, y]); } return p; };
           vonaldiagram(ki2, {sorok: [{nev: 'összes', pontok: sor(K), vastag: 2.4}, {nev: 'rendelési', pontok: sor(Q => S.D / Q * S.S), szin: '#7A5C99'}, {nev: 'tartási', pontok: sor(Q => Q / 2 * S.h), szin: '#3E8E63'},
-            {nev: 'választott Q', pontok: [[S.Q, 0], [S.Q, Math.min(ym, K(S.Q) / 1000)]], szin: '#E07B39', szaggatott: true}], xcimke: 'tételnagyság, Q (kg)', ycimke: 'éves költség (ezer Ft)', ymin: 0, ymax: ym, xmin: 0, xmax: 400, mag: 260}); }
+            {nev: 'választott Q', pontok: [[S.Q, 0], [S.Q, Math.min(ym, K(S.Q) / 1000)]], szin: '#00B0B9', szaggatott: true}], xcimke: 'tételnagyság, Q (kg)', ycimke: 'éves költség (ezer Ft)', ymin: 0, ymax: ym, xmin: 0, xmax: 400, mag: 260}); }
         rajz(); }},
     K32: {cim: 'Újságárus-modell', alap: {p: 10000, c: 4000, v: 1000, mu: 120, sd: 30, Q: 120},
       tipp: {kerdes: 'Kinga 4000 Ft-ért veszi és 10 000 Ft-ért adja a csokrokat, a maradék hétfőn 1000 Ft-ot ér, a várható igény 120 csokor. Kevesebbet, pontosan 120-at vagy többet rendeljen?', opciok: ['kevesebbet', 'pontosan 120-at', 'többet'],
@@ -93,7 +93,7 @@ inditas({kulcs: 'h19', cim: 'Készletek, stabilitás és káosz', leiras: 'Hátr
           const xmax = Math.max(S.mu + 4 * S.sd, S.Q, qs) * 1.1, pts = []; for (let i = 0; i <= 200; i++) { const Q = xmax * i / 200; pts.push([Q, nyer(Q) / 1000]); }
           const ymin = Math.min(0, ...pts.map(p => p[1])), ymax = 1.05 * Math.max(...pts.map(p => p[1]));
           vonaldiagram(ki, {sorok: [{nev: 'várható nyereség', pontok: pts, vastag: 2.4}, {nev: 'optimum, Q*', pontok: [[qs, ymin], [qs, nyer(qs) / 1000]], szin: '#3E8E63', szaggatott: true},
-            {nev: 'választott Q', pontok: [[S.Q, ymin], [S.Q, nyer(S.Q) / 1000]], szin: '#E07B39', szaggatott: true}, {nev: 'várható igény', pontok: [[S.mu, ymin], [S.mu, ymax]], szin: '#6B7280', szaggatott: true}],
+            {nev: 'választott Q', pontok: [[S.Q, ymin], [S.Q, nyer(S.Q) / 1000]], szin: '#00B0B9', szaggatott: true}, {nev: 'várható igény', pontok: [[S.mu, ymin], [S.mu, ymax]], szin: '#6B7280', szaggatott: true}],
             xcimke: 'rendelt mennyiség (csokor)', ycimke: 'várható nyereség (ezer Ft)', ymin, ymax, xmin: 0, xmax, mag: 280});
           const sorok = [S.Q, qs, S.mu].map(Q => [Q, eladas(Q)]);
           m.innerHTML = tablaHTML(['', 'választott Q', 'optimum, Q*', 'Q = μ'], [
@@ -106,7 +106,7 @@ inditas({kulcs: 'h19', cim: 'Készletek, stabilitás és káosz', leiras: 'Hátr
             `<p>Kritikus hányados: (p − c)/(p − v) = ${ft(S.p - S.c)} / ${ft(S.p - S.v)} = <b>${f2(cr, 3)}</b>, z = ${f2(z, 2)}. ` +
             (cr > 0.5 ? 'Mivel 0,5-nél nagyobb, a várható igénynél <b>többet</b> érdemes rendelni: a hiány drágább, mint a maradék.' : cr < 0.5 ? 'Mivel 0,5-nél kisebb, a várható igénynél <b>kevesebbet</b> érdemes rendelni: a maradék drágább, mint a hiány.' : 'Pontosan 0,5: a várható igényt érdemes rendelni.') + '</p>';
           if (S.sd > 0) { const dens = [], dm = 100 * phi(0) / S.sd; for (let i = 0; i <= 200; i++) { const x = xmax * i / 200; dens.push([x, 100 * phi((x - S.mu) / S.sd) / S.sd]); }
-            vonaldiagram(ki2, {sorok: [{nev: 'az igény sűrűségfüggvénye', pontok: dens, szin: '#4F7FAD'}, {nev: 'optimum, Q*', pontok: [[qs, 0], [qs, dm]], szin: '#3E8E63', szaggatott: true}, {nev: 'választott Q', pontok: [[S.Q, 0], [S.Q, dm]], szin: '#E07B39', szaggatott: true}],
+            vonaldiagram(ki2, {sorok: [{nev: 'az igény sűrűségfüggvénye', pontok: dens, szin: '#4F7FAD'}, {nev: 'optimum, Q*', pontok: [[qs, 0], [qs, dm]], szin: '#3E8E63', szaggatott: true}, {nev: 'választott Q', pontok: [[S.Q, 0], [S.Q, dm]], szin: '#00B0B9', szaggatott: true}],
               xcimke: 'igény (csokor)', ycimke: 'esély csokronként (%)', ymin: 0, xmin: 0, xmax, mag: 200}); }
           else ki2.innerHTML = '<p class="megj">Szórás nélkül az igény biztos, és az optimum maga a várható igény.</p>'; }
         rajz(); }},
@@ -140,7 +140,7 @@ inditas({kulcs: 'h19', cim: 'Készletek, stabilitás és káosz', leiras: 'Hátr
           const ut = arr => arr.map((p, i) => (i ? 'L' : 'M') + X(cl(p[1], L1)).toFixed(1) + ',' + Y(cl(p[2], L2)).toFixed(1)).join('');
           if (C) s += `<path d="${ut(C)}" fill="none" stroke="#3E8E63" stroke-width="1.6" stroke-dasharray="5 3"/>`;
           s += `<path d="${ut(P)}" fill="none" stroke="#285780" stroke-width="1.5"/>`;
-          P.forEach((p, i) => { s += `<circle cx="${X(cl(p[1], L1)).toFixed(1)}" cy="${Y(cl(p[2], L2)).toFixed(1)}" r="${i ? 2.4 : 5}" fill="${i ? '#285780' : '#E07B39'}"/>`; });
+          P.forEach((p, i) => { s += `<circle cx="${X(cl(p[1], L1)).toFixed(1)}" cy="${Y(cl(p[2], L2)).toFixed(1)}" r="${i ? 2.4 : 5}" fill="${i ? '#285780' : '#00B0B9'}"/>`; });
           s += `<text x="${mg}" y="${H - 10}" font-size="10.5" fill="#4b5563">állapotsík · ±${fmt(L1)} ügy × ±${fmt(L2)} ügy/hét · narancs: kezdőállapot</text>`;
           d2.innerHTML = s + '</svg>';
           const sajat = disc >= 0 ? `λ₁ = ${f2(l1, 3)}, λ₂ = ${f2(l2, 3)} (valós: lengés nélkül)` : `λ = ${f2(tr / 2, 3)} ± ${f2(Math.sqrt(-disc) / 2, 3)} i (komplex: lengés)`;
@@ -165,7 +165,7 @@ inditas({kulcs: 'h19', cim: 'Készletek, stabilitás és káosz', leiras: 'Hátr
           let k = S.k0, A = S.A, yel = A * k ** S.alfa; const yp = [[0, yel]], gp = [];
           for (let ev = 1; ev <= S.evek; ev++) { if (S.innov > 0 && ev === S.innovEv) A = S.A * (1 + S.innov); k = k + S.s * A * k ** S.alfa - S.delta * k; const y = A * k ** S.alfa; yp.push([ev, y]); gp.push([ev, 100 * (y / yel - 1)]); yel = y; }
           const e0 = egy(S.s, S.A), e1 = egy(S.s, S.A * (1 + S.innov)), ea = egy(S.alfa, S.A), sorok = [{nev: 'egy főre jutó kibocsátás, y', pontok: yp, vastag: 2.2}, {nev: 'egyensúlyi y*', pontok: [[0, e0.y], [S.evek, e0.y]], szin: '#6B7280', szaggatott: true}];
-          if (S.innov > 0) sorok.push({nev: 'egyensúlyi y* az innováció után', pontok: [[S.innovEv, e1.y], [S.evek, e1.y]], szin: '#E07B39', szaggatott: true});
+          if (S.innov > 0) sorok.push({nev: 'egyensúlyi y* az innováció után', pontok: [[S.innovEv, e1.y], [S.evek, e1.y]], szin: '#00B0B9', szaggatott: true});
           vonaldiagram(ki, {sorok, xcimke: 'év', ycimke: 'kibocsátás egy főre', ymin: 0, xmin: 0, xmax: S.evek, mag: 260});
           vonaldiagram(ki2, {sorok: [{nev: 'éves növekedési ütem (%)', pontok: gp, szin: '#3E8E63'}], xcimke: 'év', ycimke: 'növekedés (%)', ymin: Math.min(0, ...gp.map(p => p[1])), xmin: 0, xmax: S.evek, mag: 220});
           m.innerHTML = tablaHTML(['', 'tőke, k*', 'kibocsátás, y*', 'fogyasztás, (1 − s)y*'], [
@@ -204,7 +204,7 @@ inditas({kulcs: 'h19', cim: 'Készletek, stabilitás és káosz', leiras: 'Hátr
           let pb = ''; for (let i = 0; i <= 100; i++) { const v = i / 100; pb += (i ? 'L' : 'M') + X(v).toFixed(1) + ',' + Y(S.R * v * (1 - v)).toFixed(1); }
           s += `<path d="${pb}" fill="none" stroke="#285780" stroke-width="2"/><line x1="${X(0)}" y1="${Y(0)}" x2="${X(1)}" y2="${Y(1)}" stroke="#9aa3ad" stroke-dasharray="4 3"/>`;
           let pw = `M${X(x[0]).toFixed(1)},${Y(0).toFixed(1)}`; for (let k = 0; k < N; k++) pw += `L${X(x[k]).toFixed(1)},${Y(x[k + 1]).toFixed(1)}L${X(x[k + 1]).toFixed(1)},${Y(x[k + 1]).toFixed(1)}`;
-          s += `<path d="${pw}" fill="none" stroke="#E07B39" stroke-width="1.1" opacity="0.9"/>`;
+          s += `<path d="${pw}" fill="none" stroke="#00B0B9" stroke-width="1.1" opacity="0.9"/>`;
           if (N < S.n) s += `<circle cx="${X(x[N]).toFixed(1)}" cy="${Y(N ? x[N] : 0).toFixed(1)}" r="4" fill="#B83A3A"/>`;
           [0, 0.5, 1].forEach(v => { s += `<text x="${X(v)}" y="${H - mg + 14}" font-size="10" text-anchor="middle" fill="#4b5563">${f2(v, 1)}</text><text x="${mg - 5}" y="${Y(v) + 4}" font-size="10" text-anchor="end" fill="#4b5563">${f2(v, 1)}</text>`; });
           s += `<text x="${W / 2}" y="${H - 6}" font-size="11" text-anchor="middle" fill="#1B3A57">x(t)</text><text x="${mg}" y="${mg - 10}" font-size="11" fill="#1B3A57">x(t+1) · pókhálóábra${N < S.n ? ' · ' + N + '. lépés' : ''}</text>`;
@@ -212,10 +212,10 @@ inditas({kulcs: 'h19', cim: 'Készletek, stabilitás és káosz', leiras: 'Hátr
         function rajz() {
           rajzPok();
           const a = palya(S.x0), b = palya(Math.min(0.999999, S.x0 + S.eps));
-          vonaldiagram(ido, {sorok: [{nev: 'x₀ = ' + f2(S.x0, 2), pontok: a.map((v, i) => [i, v])}, {nev: 'x₀ + ' + String(S.eps).replace('.', ','), pontok: b.map((v, i) => [i, v]), szin: '#E07B39', szaggatott: true}],
+          vonaldiagram(ido, {sorok: [{nev: 'x₀ = ' + f2(S.x0, 2), pontok: a.map((v, i) => [i, v])}, {nev: 'x₀ + ' + String(S.eps).replace('.', ','), pontok: b.map((v, i) => [i, v]), szin: '#00B0B9', szaggatott: true}],
             xcimke: 'lépés (év)', ycimke: 'x', ymin: 0, ymax: 1, xmin: 0, xmax: S.n, mag: 300, szel: 440});
           bctx.drawImage(hatter, 0, 0);
-          if (S.R >= 2.5) { const xx = X0 + (S.R - 2.5) / 1.5 * XW; bctx.strokeStyle = '#E07B39'; bctx.lineWidth = 2; bctx.beginPath(); bctx.moveTo(xx, 10); bctx.lineTo(xx, BH - 30); bctx.stroke(); bctx.lineWidth = 1; }
+          if (S.R >= 2.5) { const xx = X0 + (S.R - 2.5) / 1.5 * XW; bctx.strokeStyle = '#00B0B9'; bctx.lineWidth = 2; bctx.beginPath(); bctx.moveTo(xx, 10); bctx.lineTo(xx, BH - 30); bctx.stroke(); bctx.lineWidth = 1; }
           let x = 0.2, ly = 0; for (let k = 0; k < 600; k++) x = S.R * x * (1 - x); for (let k = 0; k < 4000; k++) { x = S.R * x * (1 - x); ly += Math.log(Math.abs(S.R * (1 - 2 * x)) + 1e-12); } ly /= 4000;
           const v = []; for (let k = 0; k < 80; k++) { x = S.R * x * (1 - x); v.push(x); }
           let per = 0; for (const p of [1, 2, 3, 4, 5, 6, 7, 8, 16]) { if (v.slice(0, 60).every((y, i) => Math.abs(y - v[i + p]) < 1e-5)) { per = p; break; } }

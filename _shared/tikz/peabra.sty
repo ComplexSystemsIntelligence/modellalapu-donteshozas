@@ -30,8 +30,9 @@
 \definecolor{peKozep}{HTML}{4F7FAD}    % középkék
 \definecolor{peVilagos}{HTML}{A9C4DE}  % világoskék
 \definecolor{peHalvany}{HTML}{E6EEF6}  % háttérárnyalat
-\definecolor{peKiemel}{HTML}{E07B39}   % kiemelés (narancs)
-\definecolor{peKiemelH}{HTML}{FBE7D9}  % halvány narancs
+\definecolor{peKiemel}{HTML}{00B0B9}   % kiemelés: a PE arculati türkize
+\definecolor{peKiemelS}{HTML}{00808A}  % sötét türkiz feliratokhoz (jól olvasható)
+\definecolor{peKiemelH}{HTML}{D9F3F5}  % halvány türkiz
 \definecolor{peZold}{HTML}{3E8E63}     % ellenőrzés, siker, biztonságos állapot
 \definecolor{peZoldH}{HTML}{DDEFE4}
 \definecolor{pePiros}{HTML}{B83A3A}    % kockázat, hiba, veszélyes állapot
@@ -49,7 +50,7 @@
 \colorlet{eset3}{peZold}    % CASE03 projektportfólió
 \colorlet{eset4}{peLila}    % CASE04 szolgáltatási kapacitás
 \colorlet{eset5}{peKiemel}  % CASE05 személyes fejlődés
-\colorlet{eset6}{peSarga}   % CASE06 közös víztartály
+\colorlet{eset6}{peSarga}   % CASE06 közös erőforrás
 \colorlet{eset7}{pePiros}   % CASE07 új szolgáltatás bevezetése
 \colorlet{esetA}{peKek}\colorlet{esetB}{peZold}\colorlet{esetC}{peLila}
 
@@ -87,6 +88,9 @@
   alcim/.style={font=\cimbetu\normalsize, text=peKek},
   panelcim/.style={font=\cimbetu\small, text=peSotet, anchor=west},
 }
+
+% elválasztás nélküli feliratok (a 2.0-s kiadás ábráihoz): \begin{tikzpicture}[nincs elvalasztas]
+\tikzset{nincs elvalasztas/.style={every node/.append style={execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000\relax}}}}
 
 % --- Hibafa- és sikerfa-szimbólumok (IEC 61025 szerinti jelölés) -------
 \tikzset{

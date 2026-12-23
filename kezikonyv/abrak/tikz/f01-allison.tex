@@ -1,0 +1,23 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{peabra}
+% Allison három modellje a kubai rakétaválságra. ~134 mm
+\begin{document}
+\begin{tikzpicture}[nincs elvalasztas,
+  fej/.style={draw=#1, fill=#1, text=white, rounded corners=3pt, line width=0.9pt, text width=38mm, align=center,
+    minimum height=13mm, font=\small\bfseries, inner sep=2pt},
+  sor/.style={text width=38mm, align=left, font=\footnotesize, text=peSzoveg, inner sep=1.5pt},
+  szam/.style={circle, draw=white, line width=1pt, fill=#1, text=white, font=\cimbetu\small, minimum size=7mm, inner sep=0pt}]
+  \node[sotetdoboz=110mm, minimum height=10mm, font=\normalsize\bfseries] (e) at (45mm,22mm) {1962. október: szovjet rakéták Kubában. Miért a zárlat?};
+  \foreach \i/\sz/\nev/\k/\jo/\vak in {
+    0/peKek/{Egységes, racionális\\szereplő}/{Mi a legjobb lépés a célok és a lehetőségek ismeretében?}/{a nagy választást: erős jelzés, de kiutat hagy}/{ami nem észszerű: hibák, véletlenek, belső viták},
+    1/peZold/{Szervezeti\\rutinok}/{Mit tudnak és mit szoktak csinálni a szervezetek?}/{a „furcsa” részleteket: álcázatlan bázisok, a csapás garanciájának hiánya}/{hogy a vezetők át is írhatják a rutinokat},
+    2/peLila/{Belső alku\\és erőviszonyok}/{Ki mit akar, és hogyan alakul a végeredmény a vitában?}/{a kompromisszumot és a titkos rakétacserét}/{hogy a végeredmény mégis lehet jó válasz a helyzetre}} {
+    \node[fej=\sz] (f\i) at (\i*45mm,0) {\nev};
+    \node[szam=\sz] at (f\i.north west) {\ifcase\i I\or II\or III\fi};
+    \node[sor, anchor=north] (k\i) at ([yshift=-2mm]f\i.south) {\textbf{Kérdése:} \k};
+    \node[sor, anchor=north] (j\i) at ([yshift=-1mm]k\i.south) {\textbf{\textcolor{peZold}{Jól magyarázza:}} \jo};
+    \node[sor, anchor=north] (v\i) at ([yshift=-1mm]j\i.south) {\textbf{\textcolor{pePiros}{Vakfoltja:}} \vak};
+    \draw[nyil] (e.south -| f\i.north) -- (f\i.north);
+  }
+\end{tikzpicture}
+\end{document}

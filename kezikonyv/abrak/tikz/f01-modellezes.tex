@@ -1,0 +1,47 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{peabra}
+% A modellezés köre: valóság -> modell -> következtetés -> ellenőrzés. ~130 mm
+\begin{document}
+\begin{tikzpicture}[nincs elvalasztas,
+  cimke/.style={font=\cimbetu\normalsize, text=peSotet, align=center},
+  lepes/.style={font=\small, text=peSzoveg, align=center, text width=#1},
+  lepes/.default=40mm,
+  korny/.style={-{Stealth[length=3.2mm,width=2.4mm]}, line width=1.4pt, draw=peKek}]
+  % valóság: sűrű, rendezetlen részletek
+  \begin{scope}[shift={(0,0)}]
+    \fill[peHalvany] plot[smooth cycle, tension=0.8] coordinates {(-2.3,0.2) (-1.6,1.9) (0.2,2.2) (1.9,1.4) (2.2,-0.4) (1.2,-1.9) (-0.6,-2.1) (-2.0,-1.2)};
+    \draw[peKek, line width=1pt] plot[smooth cycle, tension=0.8] coordinates {(-2.3,0.2) (-1.6,1.9) (0.2,2.2) (1.9,1.4) (2.2,-0.4) (1.2,-1.9) (-0.6,-2.1) (-2.0,-1.2)};
+    \pgfmathsetseed{7}
+    \foreach \k in {1,...,46} {
+      \pgfmathsetmacro{\r}{1.75*sqrt(rnd)} \pgfmathsetmacro{\a}{360*rnd}
+      \pgfmathsetmacro{\s}{0.03+0.07*rnd}
+      \fill[peKozep!70] ({\r*cos(\a)},{\r*sin(\a)}) circle (\s);
+    }
+    \foreach \k in {1,...,14} {
+      \pgfmathsetmacro{\r}{1.5*sqrt(rnd)} \pgfmathsetmacro{\a}{360*rnd} \pgfmathsetmacro{\b}{\a+40+90*rnd}
+      \draw[peVilagos, line width=0.5pt] ({\r*cos(\a)},{\r*sin(\a)}) -- ({1.3*cos(\b)},{1.3*sin(\b)});
+    }
+    \fill[peKiemel] (0.5,0.6) circle (0.13); \fill[peKiemel] (-0.7,-0.4) circle (0.13); \fill[peKiemel] (0.9,-0.8) circle (0.13);
+    \node[cimke] at (0,-2.75) {Valóság};
+    \node[lepes=46mm, text=peSzurke] at (0,-3.35) {sok részlet, összefonódó hatások};
+  \end{scope}
+  % modell: kevés, tiszta elem
+  \begin{scope}[shift={(7.7,1.2)}]
+    \draw[peKek, line width=1pt, rounded corners=4pt, fill=white] (-1.7,-1.3) rectangle (1.7,1.3);
+    \coordinate (a) at (-0.8,0.55); \coordinate (b) at (0.85,0.65); \coordinate (c) at (0.0,-0.65);
+    \draw[nyil] (a) -- (b); \draw[nyil] (a) -- (c); \draw[nyil] (c) -- (b);
+    \foreach \p in {a,b,c} \fill[peKiemel] (\p) circle (0.17);
+    \node[cimke] at (0,1.8) {Modell};
+  \end{scope}
+  % következtetés
+  \node[sotetdoboz=40mm, minimum height=11mm] (k) at (7.7,-2.4) {Következtetés};
+  % nyilak
+  \draw[korny] (2.35,1.25) to[bend left=18] node[above, lepes=44mm, yshift=1mm] {\textbf{1. Egyszerűsítés:} kiemeled a lényeget, a többit elhagyod} (5.85,1.75);
+  \draw[korny] (7.7,-0.15) -- node[right, lepes=34mm, xshift=1mm, align=left] {\textbf{2. Számolás,}\\\textbf{érvelés}} (k.north);
+  \draw[korny] (k.west) to[bend left=14] node[below, lepes=52mm, yshift=-1mm] {\textbf{3. Ellenőrzés:} kiállja-e a valóság próbáját?} (2.05,-1.75);
+  % a cél középen
+  \node[kiemeltdoboz=30mm, minimum height=12mm, font=\small\bfseries] at (4.15,-0.25) {A kérdés\\és a cél};
+  \draw[nyilv, szaggatott] (4.15,0.4) -- (4.15,1.45);
+  \draw[nyilv, szaggatott] (4.15,-0.9) -- (4.15,-1.85);
+\end{tikzpicture}
+\end{document}
