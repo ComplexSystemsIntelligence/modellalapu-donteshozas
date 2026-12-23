@@ -7,7 +7,7 @@ A *Döntés közben* 28 alkalmazása és a kártyalapozó. Minden alkalmazás eg
 | [h01-nezopontok](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h01-nezopontok.html) | 1. Nézőpont- és feltevéskapcsoló | F01, D17, D29, D52 |
 | [h02-helyzetlap](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h02-helyzetlap.html) | 2. Döntési helyzetlap | K01, D10, D24 |
 | [h03-keretezes](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h03-keretezes.html) | 3. Keretezés és ítélet | F03, D15, D50, D25 |
-| [h04-kombinator](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h04-kombinator.html) | 4. Morfológiai kombinátor | D08a, D08b, D32, D48b |
+| [h04-morfologia](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h04-morfologia.html) | 4. Morfológiai mátrix | D08a, D08b, D32, D48b |
 | [h05-prioritas](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h05-prioritas.html) | 5. Prioritás és heti kapacitás | D01, D05, D06, D12, D13, D20, D23, D36 |
 | [h06-portfolioterkep](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h06-portfolioterkep.html) | 6. Portfóliótérkép | D02, D03, D04, D19, D46 |
 | [h07-kriteriumok](https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/h07-kriteriumok.html) | 7. Kritériumszerkesztő | K02, D16, D22, K24 |

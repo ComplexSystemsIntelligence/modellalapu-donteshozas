@@ -7,8 +7,8 @@
 | D05 | Mit akarsz valójában elérni? | [-@sec-whitmore] | `h05-prioritas#D05` |
 | D06 | Mi tart itt, és mi húz el? | [-@sec-gumikotel] | `h05-prioritas#D06` |
 | D07 | Honnan jönnek az ügyfeleid? | [-@sec-csaladfa] | `h22-halozat#D07` |
-| D08a | Hány megoldás rejlik négy kérdésben? | [-@sec-morfologia] | `h04-kombinator#D08a` |
-| D08b | Mi lenne, ha elhagynád a vizsgát? | [-@sec-scamper] | `h04-kombinator#D08b` |
+| D08a | Hány megoldás rejlik négy kérdésben? | [-@sec-morfologia] | `h04-morfologia#D08a` |
+| D08b | Mi lenne, ha elhagynád a vizsgát? | [-@sec-scamper] | `h04-morfologia#D08b` |
 | D09 | Mennyit érjen az ajándék? | [-@sec-ajandek-statusz] | `h26-csapat#D09` |
 | D10 | Most döntsünk, vagy várjunk még? | [-@sec-idozites] | `h02-helyzetlap#D10` |
 | D11 | Melyik utat választod egy vitában? | [-@sec-konfliktus] | `h26-csapat#D11` |
@@ -32,7 +32,7 @@
 | D29 | Melyik módszert tanulnád meg először? | [-@sec-elemzes-melysege] | `h01-nezopontok#D29` |
 | D30 | Négy védelmi réteg elég biztonságos? | [-@sec-svajci-sajt] | `h17-stresszteszt#D30` |
 | D31 | Mi motivál valakit, és mi motivál téged? | [-@sec-maslow] | `h26-csapat#D31` |
-| D32 | Ki mondta, hogy a vonal nem léphet ki? | [-@sec-rejtett-korlatok] | `h04-kombinator#D32` |
+| D32 | Ki mondta, hogy a vonal nem léphet ki? | [-@sec-rejtett-korlatok] | `h04-morfologia#D32` |
 | D33a | Ugyanabba a csoportba tartozik, aki ugyanannyit keres? | [-@sec-milio] | `h26-csapat#D33a` |
 | D33b | Pénz, tudás vagy kapcsolatok? | [-@sec-milio] | `h26-csapat#D33b` |
 | D34 | Mi működik jól, és hogyan építhetünk rá? | [-@sec-visszajelzes-csapat] | `h26-csapat#D34` |
@@ -51,7 +51,7 @@
 | D46 | Üres a hely, vagy nincs rá igény? | [-@sec-piaci-res] | `h06-portfolioterkep#D46` |
 | D47 | Mennyi irányítás kell egy új munkatársnak? | [-@sec-hersey] | `h26-csapat#D47` |
 | D48a | Ki milyen szerepet tölt be a csapatban? | [-@sec-csapatszerepek] | `h26-csapat#D48a` |
-| D48b | Mit látna ugyanebben az ötletben egy kételkedő? | [-@sec-gondolkodasi-nezopont] | `h04-kombinator#D48b` |
+| D48b | Mit látna ugyanebben az ötletben egy kételkedő? | [-@sec-gondolkodasi-nezopont] | `h04-morfologia#D48b` |
 | D49 | Egy hosszú nekifutás vagy három rövid kör? | [-@sec-eredmenyoptimalizalas] | `h28-feljegyzes#D49` |
 | D50 | Mit kezdesz egy váratlan visszajelzéssel? | [-@sec-visszajelzes] | `h03-keretezes#D50` |
 | D51 | A hibát javítod, vagy a célt is újragondolod? | [-@sec-felfedezes] | `h25-tanulas#D51` |

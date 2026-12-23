@@ -1,11 +1,11 @@
-// H04 – Morfológiai kombinátor (F04)
+// H04 – Morfológiai mátrix (F04)
 const TUL = {celcsoport: ['pályakezdők', 'középvezetők', 'vállalati csapatok', 'nyugdíj előtt állók'], csatorna: ['önálló online', 'élő online', 'jelenléti', 'vegyes'], idozites: ['hétvégi intenzív', 'esti heti', 'munkaidős blokk'], tamogatas: ['mentor', 'közösségi fórum', 'vállalati projekt', 'nincs külön támogatás']};
 const SZAB = [['önálló online + vállalati projekt kizárva', k => k.csatorna === 'önálló online' && k.tamogatas === 'vállalati projekt'],
   ['vállalati csapatoknak csak munkaidős blokk', k => k.celcsoport === 'vállalati csapatok' && k.idozites !== 'munkaidős blokk'],
   ['jelenléti képzés nem lehet esti heti', k => k.csatorna === 'jelenléti' && k.idozites === 'esti heti'],
   ['nyugdíj előtt állóknak nincs vállalati projekt', k => k.celcsoport === 'nyugdíj előtt állók' && k.tamogatas === 'vállalati projekt']];
 function kombinaciok(tul, akt) { const n = Object.keys(tul); let L = [{}]; n.forEach(k => { L = L.flatMap(c => tul[k].map(v => Object.assign({}, c, {[k]: v}))); }); return {osszes: L.length, ok: L.filter(c => !SZAB.some((s, i) => akt[i] && s[1](c)))}; }
-inditas({kulcs: 'h04', cim: 'Morfológiai kombinátor', leiras: 'Lehetőségek szisztematikus keresése: morfológiai tábla, SCAMPER, rejtett korlátok, nézőpontváltás (4. fejezet).',
+inditas({kulcs: 'h04', cim: 'Morfológiai mátrix', leiras: 'Lehetőségek szisztematikus keresése: morfológiai mátrix, SCAMPER, rejtett korlátok, nézőpontváltás (4. fejezet).',
   nezetek: {
     D08a: {cim: 'Morfológiai tábla', alap: {akt: [true, true, true, true], uj: {}, rovid: []},
       tipp: {kerdes: 'Hány kombináció marad a 192-ből a négy kompatibilitási szabály után?', egyseg: 'darab', valasz: () => kombinaciok(TUL, [1, 1, 1, 1]).ok.length + ' kombináció.'},

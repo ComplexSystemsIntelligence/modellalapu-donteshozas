@@ -3,7 +3,7 @@ MUHELYEK = [
  (1, "01-modellek", "h01-nezopontok", False, False, "Nézőpont- és feltevéskapcsoló"),
  (2, "02-problema", "h02-helyzetlap", True, False, "Döntési helyzetlap"),
  (3, "03-itelet", "h03-keretezes", False, False, "Keretezés és ítélet"),
- (4, "04-alternativak", "h04-kombinator", False, False, "Morfológiai kombinátor"),
+ (4, "04-alternativak", "h04-morfologia", False, False, "Morfológiai mátrix"),
  (5, "05-prioritasok", "h05-prioritas", True, False, "Prioritás és heti kapacitás"),
  (6, "06-strategia", "h06-portfolioterkep", True, False, "Portfóliótérkép"),
  (7, "07-kriteriumok", "h07-kriteriumok", True, True, "Kritériumszerkesztő"),
