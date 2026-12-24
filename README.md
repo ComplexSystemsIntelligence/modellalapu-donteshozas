@@ -147,7 +147,7 @@ A könyvek szövege és ábrái: [CC BY-NC-SA 4.0](LICENSE). A programkód (alka
   publisher = {Pannon Egyetem},
   address   = {Veszprém},
   year      = {2026},
-  edition   = {2.0.0},
+  edition   = {2.1.0},
   doi       = {10.5281/zenodo.24646794},
   url       = {https://complexsystemsintelligence.github.io/modellalapu-donteshozas/}
 }
