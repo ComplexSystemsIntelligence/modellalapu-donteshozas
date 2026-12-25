@@ -12,6 +12,10 @@ Erlang 1909-ben megmutatta, hogy a véletlenszerűen kezdeményezett hívások s
 **Kérdés:** Hol méretezitek a kapacitást az átlagos terheléshez, holott a csúcsok és a véletlen ingadozás döntik el, mit él meg az ügyfél?
 :::
 
+::: {.video yt="PLSPtVnS0rY" title="Videó: Milyen állapot következik? Markov-láncok és sorok" data-felirat="hu"}
+A fejezet gondolatmenete néhány percben: angol nyelvű videó magyar felirattal. [Megnyitás a YouTube-on](https://youtu.be/PLSPtVnS0rY)
+:::
+
 ![Erlang kérdése: hány vonal kell? Ha egy központban átlagosan nyolc beszélgetés folyik egyszerre (8 erlang), nyolc vonallal minden negyedik hívó foglaltat kap. A hívások 97%-ának kiszolgálásához 13 vonal kell.](../abrak/gen/f19-erlang.svg){#fig-erlang width=96%}
 
 Az előző fejezet folytonos mennyiségek (készletek) időbeli változását vizsgálta. Sok rendszert azonban néhány diszkrét **állapottal** lehet jól leírni: egy jármű működik, javítás alatt áll vagy cserére vár; egy ügyfél aktív, szünetelteti az előfizetését vagy lemondta; egy munkatárs betanul, önállóan dolgozik vagy kilépett. A rendszer időszakról időszakra véletlenszerűen vált az állapotok között. A **Markov-lánc** ezt a viselkedést írja le, és lehetővé teszi, hogy kiszámítsuk, hol lesz a rendszer néhány időszak múlva, mennyi időt tölt az egyes állapotokban, és mennyibe kerül mindez [@kemeny1960; @norris1997]. A Markov-láncok egyik legfontosabb alkalmazása a sorbanállás elmélete, amely ügyfélszolgálatok, rendelők, telefonközpontok és szerverek méretezését támogatja.
