@@ -1,0 +1,1409 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-GB" xml:lang="en-GB"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="Open-access textbook on choosing and using models in a decision situation: from framing the problem, through multi-criteria evaluation and the modelling of uncertainty, dynamics and strategic interaction, to a decision proposal that can be checked and reviewed.">
+
+<title>23&nbsp; Cooperation, common resources and mechanism design – Model-Based Decision Making</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../chapters/24-learning.html" rel="next">
+<link href="../chapters/22-strategic-interaction.html" rel="prev">
+<link href="../assets/logo/pe-favicon.png" rel="icon" type="image/png">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-18038207a4bfd50187eff2b2f0526436.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-8187b262a145b32fbb858808a975f018.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+<script data-goatcounter="https://complexsystemsintelligence.goatcounter.com/count" async="" src="//gc.zgo.at/count.js"></script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<meta property="og:title" content="23&nbsp; Cooperation, common resources and mechanism design – Model-Based Decision Making">
+<meta property="og:description" content="Open-access textbook on choosing and using models in a decision situation: from framing the problem, through multi-criteria evaluation and the modelling of uncertainty, dynamics and strategic interaction, to a decision proposal that can be checked and reviewed.">
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/handbook/abrak/gen/terkep-23.svg">
+<meta property="og:site_name" content="Model-Based Decision Making">
+<link rel="alternate" hreflang="hu" href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/kezikonyv/fejezetek/23-egyuttmukodes.html"><link rel="alternate" hreflang="en" href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/handbook/chapters/23-cooperation.html"><link rel="alternate" hreflang="x-default" href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/handbook/chapters/23-cooperation.html"></head>
+
+<body class="nav-sidebar docked nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/">
+    <span class="navbar-title">Model-Based Decision Making</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link active" href="../index.html" aria-current="page"> 
+<span class="menu-text">Textbook</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/practice/"> 
+<span class="menu-text">Deciding in Practice</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/kezikonyv/fejezetek/23-egyuttmukodes.html"> 
+<span class="menu-text">Magyar</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://complexsystemsintelligence.github.io/#textbooks"> 
+<span class="menu-text">All textbooks</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+    <a href="https://github.com/ComplexSystemsIntelligence/modellalapu-donteshozas/tree/main/en/text/kezikonyv/" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+    <div class="dropdown">
+      <a href="" title="Download" id="quarto-navigation-tool-dropdown-0" class="quarto-navigation-tool dropdown-toggle px-1" data-bs-toggle="dropdown" aria-expanded="false" role="link" aria-label="Download"><i class="bi bi-download"></i></a>
+      <ul class="dropdown-menu" aria-labelledby="quarto-navigation-tool-dropdown-0">
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="../model-based-decision-making.pdf">
+              <i class="bi bi-file-pdf pe-1"></i>
+            Download PDF
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="../model-based-decision-making.epub">
+              <i class="bi bi-journal pe-1"></i>
+            Download ePub
+            </a>
+          </li>
+      </ul>
+    </div>
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/22-strategic-interaction.html">Part VI – Other actors, cooperation and learning</a></li><li class="breadcrumb-item"><a href="../chapters/23-cooperation.html"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Cooperation, common resources and mechanism design</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Section">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/" class="sidebar-logo-link">
+      <img src="../assets/logo/pe-cimer-nevjel-fekvo-kek.svg" alt="University of Pannonia" class="sidebar-logo light-content py-0 d-lg-inline d-none">
+      <img src="../assets/logo/pe-cimer-nevjel-fekvo-kek.svg" alt="University of Pannonia" class="sidebar-logo dark-content py-0 d-lg-inline d-none">
+      </a>
+      </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Part I – Understanding the decision situation</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/01-models.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Why and how do we think with models?</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/02-problem.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Framing the decision problem</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/03-judgement.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Human judgement, self-knowledge and decision biases</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/04-alternatives.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Generating options and creative problem solving</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Part II – Personal and strategic overview</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/05-priorities.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Personal goals, attention and priorities</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/06-strategy.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">The strategic picture and portfolio thinking</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Part III – Multi-criteria decision support</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/07-criteria.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Criteria, measurement scales and exclusion conditions</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/08-value-functions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Value functions, weights and additive evaluation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/09-ahp.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">AHP: pairwise comparison</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/10-topsis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">TOPSIS and closeness to the ideal solution</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/11-outranking.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Outranking: PROMETHEE and ELECTRE</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/12-group-robustness.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Group decisions, sensitivity and robustness</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/13-portfolio.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Resource allocation and multi-objective optimisation</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Part IV – Uncertainty and information</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/14-decision-trees.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Decision trees, probability and the value of information</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/15-monte-carlo.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Monte Carlo simulation and uncertain consequences</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/16-deep-uncertainty.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Deep uncertainty, rare events and robust decisions</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Part V – Data, time and complex systems</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/17-data-causality.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Data, forecasting, causality and model validation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/18-system-dynamics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">System dynamics: stocks, feedback, stability and chaos</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/19-state-transitions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">State transitions and sequential decisions</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/20-diffusion.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Tipping points, diffusion and path dependence</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/21-networks.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Networks, aggregation and emergent consequences</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">Part VI – Other actors, cooperation and learning</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/22-strategic-interaction.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Strategic interactions</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/23-cooperation.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Cooperation, common resources and mechanism design</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/24-learning.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Learning, collective forecasting and many-model thinking</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/25-team.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Team, motivation, conflict and the leader’s decision</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-7-label">Part VII – AI support and integrated decision practice</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/26-ai-support.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">AI support in the decision process</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/27-integrated-decision.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">The integrated decision: from the question to a conditional recommendation</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" aria-controls="quarto-sidebar-section-8" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-8-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-8" aria-labelledby="quarto-sidebar-section-8-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/a-mathematics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Mathematical background</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/b-python.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">A short guide to Python</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/c-tools.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Digital tools: apps, workbooks and notebooks</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/d-cases.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">The cases and data of the book</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/e-model-library.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">E</span>&nbsp; <span class="chapter-title">Model library</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/f-glossary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">F</span>&nbsp; <span class="chapter-title">Glossary</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#sec-externalia" id="toc-sec-externalia" class="nav-link active" data-scroll-target="#sec-externalia"><span class="header-section-number">23.1</span> Externalities: when other people’s decisions shape our situation too</a></li>
+  <li><a href="#sec-fogolydilemma" id="toc-sec-fogolydilemma" class="nav-link" data-scroll-target="#sec-fogolydilemma"><span class="header-section-number">23.2</span> The prisoner’s dilemma and collective action</a></li>
+  <li><a href="#sec-ismetles" id="toc-sec-ismetles" class="nav-link" data-scroll-target="#sec-ismetles"><span class="header-section-number">23.3</span> Repetition, reputation and network effects</a></li>
+  <li><a href="#sec-kozos-eroforras" id="toc-sec-kozos-eroforras" class="nav-link" data-scroll-target="#sec-kozos-eroforras"><span class="header-section-number">23.4</span> Public goods and common-pool resources</a></li>
+  <li><a href="#sec-rejtett" id="toc-sec-rejtett" class="nav-link" data-scroll-target="#sec-rejtett"><span class="header-section-number">23.5</span> Hidden action and hidden information</a></li>
+  <li><a href="#sec-aukcio" id="toc-sec-aukcio" class="nav-link" data-scroll-target="#sec-aukcio"><span class="header-section-number">23.6</span> Auctions and incentive compatibility</a></li>
+  <li><a href="#sec-intezmenyi" id="toc-sec-intezmenyi" class="nav-link" data-scroll-target="#sec-intezmenyi"><span class="header-section-number">23.7</span> Institutional intervention, participation and funding</a></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/ComplexSystemsIntelligence/modellalapu-donteshozas/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/22-strategic-interaction.html">Part VI – Other actors, cooperation and learning</a></li><li class="breadcrumb-item"><a href="../chapters/23-cooperation.html"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Cooperation, common resources and mechanism design</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-egyuttmukodes" class="quarto-section-identifier"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Cooperation, common resources and mechanism design</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><img src="../abrak/gen/terkep-23.svg" class="img-fluid" style="width:96.0%"></p>
+<div class="nyitokartya nyitotortenet" id="kartya-F23"><div class="nk-felirat">Opening story</div><div class="nk-cim">Five hundred years of cod</div><div class="nk-tartalom">
+<p>Cod was fished in the waters off Newfoundland for almost five hundred years; the whole life of the coastal villages was built on it. From the 1950s large factory trawlers equipped with freezers appeared, and in 1968 the catch reached its peak of about 800,000 tonnes, roughly three times as much as ever before. Then it began to fall. The scientists’ estimates grew more and more worrying, yet the quotas were reduced only slowly and reluctantly <span class="citation" data-cites="emery1992">(<a href="../references.html#ref-emery1992" role="doc-biblioref">Emery 1992</a>)</span>.</p>
+<p>On 2 July 1992 the Canadian fisheries minister banned the fishing of northern cod for two years. By then the spawning stock had shrunk to a fraction of its former size. It was the largest single loss of jobs in Canadian history: in Newfoundland alone nearly thirty thousand people were left without work. The ban has been only partly lifted since <span class="citation" data-cites="cce2022cod">(<a href="../references.html#ref-cce2022cod" role="doc-biblioref">The Canadian Encyclopedia 2022</a>)</span>.</p>
+<p><strong>The point:</strong> Where everybody takes from the same common stock, and each person keeps the benefit of what they take while the damage is shared by all, individual rationality can lead to the exhaustion of the common stock. Lasting cooperation needs measurement, rules and consequences (Figure <a href="#fig-tokehal" class="quarto-xref"><span>23.1</span></a>).</p>
+<p><strong>Question:</strong> Which of your common resources (budget, shared expert, customer trust, team time) does everybody use for their own purposes, and who keeps an eye on the stock?</p>
+</div><div class="nk-lab"><span class="nk-statusz">True story, with source</span><a class="nk-gomb" href="../../practice/apps/h23-common-resource.html#K21" target="_blank" rel="noopener">Try it</a></div></div>
+<div class="doboz doboz-video"><div class="doboz-cim">Video: Cooperation and common resources</div><div class="doboz-tartalom">
+<iframe class="video-keret" src="https://www.youtube-nocookie.com/embed/XqnhUlpBKiY?rel=0" title="Video: Cooperation and common resources" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen=""></iframe>
+<p>The chapter in a few minutes. <a href="https://youtu.be/XqnhUlpBKiY" target="_blank" rel="noopener">Watch on YouTube</a></p>
+</div></div>
+<div id="fig-tokehal" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-tokehal-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/f23-tokehal.svg" class="img-fluid figure-img" style="width:94.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-tokehal-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;23.1: The catch of northern cod off Newfoundland. After the arrival of the factory trawlers the catch tripled, then fell back for good; in 1992 the fishery was closed.
+</figcaption>
+</figure>
+</div>
+<p>The previous chapter examined competing players. In many important situations, however, the players would do better together and still do not cooperate, because their individual interests dictate otherwise. This chapter looks at when and why individual and common interests part ways, and which mechanisms (repetition, reputation, rules, institutions) make cooperation worth undertaking. <strong>Mechanism design</strong> asks the “reverse” question of game theory: what rules should we create so that the players, in their own interest, choose the outcome that is desirable for all <span class="citation" data-cites="osborne2004 page2018">(<a href="../references.html#ref-osborne2004" role="doc-biblioref">Osborne 2004</a>; <a href="../references.html#ref-page2018" role="doc-biblioref">Page 2018</a>)</span>.</p>
+<div class="doboz doboz-cel"><div class="doboz-cim">Learning outcomes</div><div class="doboz-tartalom">
+<p>By the end of this chapter you will be able to</p>
+<ul>
+<li>recognise an externality in a decision situation, and distinguish the equilibrium of individual decisions from the social optimum;</li>
+<li>evaluate the effect of a charge, a quota or an agreement in a situation with an externality;</li>
+<li>recognise the structure of the prisoner’s dilemma and check its conditions;</li>
+<li>explain how repetition, reputation and network structure can sustain cooperation;</li>
+<li>write down the stock balance of a common resource, and keep the stock separate from the benefit of its users;</li>
+<li>recognise the problems of hidden action and hidden information;</li>
+<li>explain the incentive property of the second-price auction;</li>
+<li>evaluate an institutional rule against the participation, funding and incentive conditions, and show one way in which it could be gamed.</li>
+</ul>
+</div></div>
+<p>The chapter starts with the concept of the externality, the common root of all the situations that follow. It then covers the prisoner’s dilemma and the role of repetition and networks. The fourth section presents the problems of public goods and common-pool resources through the shared reservoir of CASE06. The fifth section is about hidden action and hidden information, the sixth about auctions. The last section summarises the conditions of institutional intervention.</p>
+<section id="sec-externalia" class="level2" data-number="23.1">
+<h2 data-number="23.1" class="anchored" data-anchor-id="sec-externalia"><span class="header-section-number">23.1</span> Externalities: when other people’s decisions shape our situation too</h2>
+<div class="nyitokartya" id="kartya-K41"><div class="nk-cim">Shall I go into the office today?</div><div class="nk-tartalom">
+<p>Bence is the office manager of a software company with a hundred employees. Since working from home became a free choice, colleagues have decided for themselves each morning whether to come in. A day in the office is good if the people you need to talk to are there; but if too many come, there is no free meeting room, the open-plan area is noisy and there is a queue for coffee. On some days almost everybody comes in and everybody is annoyed; on others only a handful do, and they sit there alone. Bence is wondering whether to intervene, and how.</p>
+<p><strong>The point:</strong> If my decision also changes the situation of others, but nobody takes this into account, the sum of the individual decisions differs from what is best for the community. This is the externality, and the same situation can produce both overuse and a failure of coordination.</p>
+<p><strong>Question:</strong> If everybody decides from their own point of view, will there be more or fewer people in the office than is best for the team as a whole?</p>
+</div><div class="nk-lab"><span class="nk-statusz">Illustrative, fictional situation</span><a class="nk-gomb" href="../../practice/apps/h23-common-resource.html#K41" target="_blank" rel="noopener">Try it</a></div></div>
+<p>A decision causes an <strong>externality</strong> (external effect) if its consequences also affect people who took no part in the decision, and the decision maker does not take this into account <span class="citation" data-cites="pigou1920">(<a href="../references.html#ref-pigou1920" role="doc-biblioref">Pigou 1920</a>)</span>. An externality may be <strong>negative</strong> (congestion, noise, pollution, the overuse of a common resource) or <strong>positive</strong> (passing on knowledge, vaccination, a team with a good atmosphere, network effects). A fundamental proposition of economics says that in a competitive market individual decisions lead to an efficient outcome, but only if the decision maker pays for, or enjoys, every consequence. It is precisely this condition that an externality violates: there will be too much of an activity with a negative effect, and too little of one with a positive effect.</p>
+<div class="doboz doboz-fogalom"><div class="doboz-cim">Externality and social optimum</div><div class="doboz-tartalom">
+<p>If a player’s decision also changes the payoffs of others, then in the individual decision the <strong>private marginal benefit</strong> equals the private marginal cost, whereas in the social optimum it is the <strong>social</strong> marginal benefit and marginal cost, which include the effect on others, that are equal. The difference between the two is the <strong>marginal external effect</strong>. If a charge or a subsidy makes up for exactly this difference (<strong>Pigouvian tax</strong>), individual decisions produce the social optimum.</p>
+</div></div>
+<p>Let us describe Bence’s team with a simple model. If <span class="math inline">\(n\)</span> colleagues are in on a given day, the value of a day in the office is, for everybody, <span id="eq-iroda"><span class="math display">\[
+u(n) = 10 + 0.4\,n - 0.006\,n^2
+\tag{23.1}\]</span></span> points (working together increases it at first, congestion reduces it later), and the value of a day at home is 12 points. Everyone comes in if a day in the office is worth more to them than a day at home, and nobody considers how their presence changes the day of the others (Figure <a href="#fig-iroda" class="quarto-xref"><span>23.2</span></a>).</p>
+<p>The equilibrium of the individual decisions is where the value of an office day exactly equals that of a day at home: <span class="math inline">\(u(n) = 12\)</span>, which on the falling branch of the curve means about 61 colleagues. No more than this will come, because for the next person to arrive a day at home would be better; no fewer either, because then it would pay to come in. The surprising thing is that in this equilibrium the day of those who come in is worth <em>exactly as much</em> as that of those who stay at home: every advantage of the office is lost in the congestion. The total surplus of the team compared with a day at home is <span class="math inline">\(n\,\bigl(u(n) - 12\bigr)\)</span>, which is largest at <span class="math inline">\(n^* \approx 42\)</span> people, at 177 points. Individual decisions therefore produce too many commuters and zero surplus, because the last person to come in does not reckon with making everybody else’s day slightly worse: this is the negative externality.</p>
+<div id="fig-iroda" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-iroda-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/f24-iroda.svg" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-iroda-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;23.2: The decision to come in, with an externality. a) The value of an office day as a function of the number of people present: the equilibrium of the individual decisions is where the curve, on its falling branch, crosses the value of a day at home (61 people); below the tipping point of 5.4 people the office empties. The Pigouvian tax raises the horizontal line. b) The total surplus of the team compared with a day at home: largest at 42 people, zero in the individual equilibrium.
+</figcaption>
+</figure>
+</div>
+<p>In the lower range the externality is positive: as long as few people are in, every new arrival <em>improves</em> the day of the others. This leads to a second phenomenon. Below about 5.4 people an office day is worth less than a day at home, so if very few come in one morning, even fewer come the next day, and the office empties. The “dead office” with 0 people is an equilibrium too, and the two equilibria are separated by the <strong>tipping point</strong> of about 5.4 people (Chapter <a href="20-diffusion.html" class="quarto-xref"><span>20</span></a>). The same model thus describes both a failure of coordination (nobody comes in, although it would be good to be there together) and overuse (too many come in).</p>
+<p>What can Bence do? Arthur Pigou’s classic proposal is to put a price on the external effect: if the daily charge for coming in is exactly as large as the harm that the last arrival causes to the others, individual decisions produce the social optimum <span class="citation" data-cites="pigou1920">(<a href="../references.html#ref-pigou1920" role="doc-biblioref">Pigou 1920</a>)</span>. In the example this is 4.24 points a day (for instance in the form of a desk booking fee), and with the charge the equilibrium is indeed 42 people. The charge has its price, however: it reduces the value of the office day for everybody, and raises the tipping point from 5.4 to about 25 people, so if few people are coming in when it is introduced, the office may empty. A <strong>booking system</strong> (at most 42 desks, with a rota) achieves the same headcount without a charge, and does not raise the tipping point either; in return it involves administration and is less flexible. Ronald Coase pointed out that if the parties concerned can reach an agreement at low cost, they can settle the externality themselves (for example with fixed office days for each team), and that the task of the regulator is often precisely to make such an agreement easier <span class="citation" data-cites="coase1960">(<a href="../references.html#ref-coase1960" role="doc-biblioref">Coase 1960</a>)</span>.</p>
+<p>W. Brian Arthur’s El Farol problem describes the same situation with a bar in Santa Fe: everyone goes out on Thursday evening if they expect it not to be too crowded <span class="citation" data-cites="arthur1994">(<a href="../references.html#ref-arthur1994" role="doc-biblioref">Arthur 1994</a>)</span>. If everybody follows the same forecast, the forecast refutes itself (if everybody expects few guests, many will go), so attendance fluctuates around the equilibrium; Bence can see this too, and it can be tried out in the app. The further situations of the chapter – the prisoner’s dilemma, the public good and the common-pool resource – are further faces of the same structure: in each of them, part of the effect of an individual decision falls on others.</p>
+<div class="doboz doboz-demo"><div class="doboz-cim">Try it: externality in the office</div><div class="doboz-tartalom">
+<p>First guess how many people will be in if everybody decides from their own point of view. Then start the days running, change the value of a day at home and the strength of joint work and of congestion, and try a daily charge or a booking quota; watch when the office empties.</p>
+</div><iframe class="beagyazott-demo" src="../../practice/apps/h23-common-resource.html#K41" title="Try it: externality in the office" loading="lazy" style="width:100%;height:1150px;border:1px solid #d8dee6;border-radius:4px;background:#fff"></iframe><p class="demo-lab"><a href="../../practice/apps/h23-common-resource.html#K41" target="_blank" rel="noopener">Open in a new tab</a></p></div>
+<div class="doboz doboz-pydemo"><div class="doboz-cim">Externality: individual equilibrium, social optimum and Pigouvian tax</div><div class="doboz-tartalom">
+<p>We look for the equilibria and the optimum on a fine grid; the Pigouvian tax is the harm that the last arrival causes to the others at the optimum: <span class="math inline">\(-n^*\,u'(n^*)\)</span>.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>N, home <span class="op">=</span> <span class="dv">100</span>, <span class="fl">12.0</span>            <span class="co"># headcount, value of a day at home</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> office(n):</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Value of a day in the office with n colleagues present:</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="co">    rises at first (joint work), then falls (congestion)."""</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="dv">10</span> <span class="op">+</span> <span class="fl">0.4</span> <span class="op">*</span> n <span class="op">-</span> <span class="fl">0.006</span> <span class="op">*</span> n<span class="op">**</span><span class="dv">2</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> crossing(charge, upper):</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Root of the equation office(n) - charge = home on the branch</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="co">    after the peak (upper=True) or before it."""</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>    n <span class="op">=</span> np.linspace(<span class="dv">0</span>, N, <span class="dv">100_001</span>)</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>    branch <span class="op">=</span> n <span class="op">&gt;</span> <span class="fl">0.4</span> <span class="op">/</span> <span class="fl">0.012</span> <span class="cf">if</span> upper <span class="cf">else</span> n <span class="op">&lt;</span> <span class="fl">0.4</span> <span class="op">/</span> <span class="fl">0.012</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> n[branch][np.argmin(<span class="bu">abs</span>(office(n[branch]) <span class="op">-</span> charge <span class="op">-</span> home))]</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>n <span class="op">=</span> np.linspace(<span class="dv">0</span>, N, <span class="dv">100_001</span>)</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>surplus <span class="op">=</span> n <span class="op">*</span> (office(n) <span class="op">-</span> home)           <span class="co"># surplus of the team</span></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>n_opt <span class="op">=</span> n[np.argmax(surplus)]</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"individual equilibrium: </span><span class="sc">{</span>crossing(<span class="dv">0</span>, <span class="va">True</span>)<span class="sc">:.0f}</span><span class="ss"> people, "</span></span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>      <span class="ss">f"tipping point: </span><span class="sc">{</span>crossing(<span class="dv">0</span>, <span class="va">False</span>)<span class="sc">:.1f}</span><span class="ss"> people"</span>)</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"social optimum: </span><span class="sc">{</span>n_opt<span class="sc">:.0f}</span><span class="ss"> people, "</span></span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>      <span class="ss">f"surplus </span><span class="sc">{</span>surplus<span class="sc">.</span><span class="bu">max</span>()<span class="sc">:.0f}</span><span class="ss"> points"</span>)</span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>charge <span class="op">=</span> <span class="op">-</span>n_opt <span class="op">*</span> (<span class="fl">0.4</span> <span class="op">-</span> <span class="fl">0.012</span> <span class="op">*</span> n_opt)    <span class="co"># Pigouvian tax</span></span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Pigouvian tax: </span><span class="sc">{</span>charge<span class="sc">:.2f}</span><span class="ss"> points/day; equilibrium with it "</span></span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>      <span class="ss">f"</span><span class="sc">{</span>crossing(charge, <span class="va">True</span>)<span class="sc">:.0f}</span><span class="ss"> people, tipping point "</span></span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>      <span class="ss">f"</span><span class="sc">{</span>crossing(charge, <span class="va">False</span>)<span class="sc">:.1f}</span><span class="ss"> people"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The result of the run: the individual equilibrium is 61 people and the tipping point 5.4 people; the social optimum is 42 people, with a surplus of 177 points. The Pigouvian tax is 4.24 points a day; with it the equilibrium is 42 people, but the tipping point rises to 24.9 people.</p>
+</div></div>
+</section>
+<section id="sec-fogolydilemma" class="level2" data-number="23.2">
+<h2 data-number="23.2" class="anchored" data-anchor-id="sec-fogolydilemma"><span class="header-section-number">23.2</span> The prisoner’s dilemma and collective action</h2>
+<div class="nyitokartya" id="kartya-D43"><div class="nk-cim">Why don't they cooperate if both would be better off?</div><div class="nk-tartalom">
+<p>Two departments could jointly develop a database from which both would benefit. Each waits for the other to put in the work; in the end neither of them starts.</p>
+<p><strong>The point:</strong> If individual interest pulls towards defection, the outcome that is better for all does not come about by itself.</p>
+<p><strong>Question:</strong> What would change the incentives of the two departments?</p>
+</div><div class="nk-lab"><span class="nk-statusz">Illustrative, fictional situation</span><a class="nk-gomb" href="../../practice/apps/h23-common-resource.html#D43" target="_blank" rel="noopener">Try it</a></div></div>
+<p>In the <strong>prisoner’s dilemma</strong> two players decide independently of each other whether to cooperate or defect <span class="citation" data-cites="axelrod1984">(<a href="../references.html#ref-axelrod1984" role="doc-biblioref">Axelrod 1984</a>)</span>. The payoffs are traditionally denoted by four letters: <span class="math inline">\(R\)</span> is the reward for mutual cooperation, <span class="math inline">\(T\)</span> the “temptation” of unilateral defection, <span class="math inline">\(S\)</span> the payoff of the deceived cooperator (the “sucker’s payoff”), and <span class="math inline">\(P\)</span> the “punishment” for mutual defection. The situation is a prisoner’s dilemma if</p>
+<p><span class="math display">\[
+T &gt; R &gt; P &gt; S \qquad\text{and}\qquad 2R &gt; T + S.
+\]</span></p>
+<p>The second condition ensures that mutual cooperation is also better jointly than taking turns to defect.</p>
+<div id="fig-fogoly" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-fogoly-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/f24-fogoly.svg" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-fogoly-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;23.3: The prisoner’s dilemma in the form of the donation game. Defection is a dominant strategy for both players, so the equilibrium is mutual defection, although mutual cooperation is better for both.
+</figcaption>
+</figure>
+</div>
+<p>Figure <a href="#fig-fogoly" class="quarto-xref"><span>23.3</span></a> shows the form known as the <strong>donation game</strong>: at a cost of <span class="math inline">\(c = 1\)</span> a cooperator gives the other a benefit of <span class="math inline">\(b = 3\)</span>. Then <span class="math inline">\(T = 3\)</span>, <span class="math inline">\(R = 2\)</span>, <span class="math inline">\(P = 0\)</span>, <span class="math inline">\(S = -1\)</span>, and both conditions are met. Whatever the other side chooses, defection is better (<span class="math inline">\(3 &gt; 2\)</span> and <span class="math inline">\(0 &gt; -1\)</span>), so defection is a dominant strategy, and the only Nash equilibrium is mutual defection. This is the essence of the prisoner’s dilemma: <strong>decisions that are individually rational together produce a bad outcome</strong>.</p>
+<div class="doboz doboz-hiba"><div class="doboz-cim">Equilibrium, efficiency and fairness are separate considerations</div><div class="doboz-tartalom">
+<p>Mutual defection is a Nash equilibrium, but it is not <strong>Pareto efficient</strong>: there is an outcome (mutual cooperation) that is better for everybody. An outcome can be efficient and still unfair (if one side bears all the costs), and a rule can be fair and still impossible to fund. The four considerations – equilibrium, efficiency, fairness and cost coverage – always have to be examined separately.</p>
+</div></div>
+</section>
+<section id="sec-ismetles" class="level2" data-number="23.3">
+<h2 data-number="23.3" class="anchored" data-anchor-id="sec-ismetles"><span class="header-section-number">23.3</span> Repetition, reputation and network effects</h2>
+<p>If the same players meet repeatedly, the future relationship changes the incentives. In Robert Axelrod’s computer tournaments the simplest strategy, <strong>tit for tat</strong> (it cooperates at first, then does what the other did in the previous round), proved the most successful: it is friendly, retaliatory, forgiving and easy to understand <span class="citation" data-cites="axelrod1984">(<a href="../references.html#ref-axelrod1984" role="doc-biblioref">Axelrod 1984</a>)</span>.</p>
+<p>The effect of repetition can be described by a simple condition. Let <span class="math inline">\(\delta\)</span> denote the probability that the relationship continues in the next round (or the discount factor of the future). If the other side follows the tit for tat or the grim trigger strategy (which defects for ever after a single defection), cooperation can be sustained if the future loss exceeds the one-off gain:</p>
+<p><span class="math display">\[
+\delta \;\ge\; \frac{T - R}{T - P}.
+\]</span></p>
+<p>In the donation game this is <span class="math inline">\(\delta \ge (3-2)/(3-0) = 1/3\)</span>, which is the same as the condition <span class="math inline">\(\delta \ge c/b\)</span>. According to Martin Nowak’s summary there are five simple mechanisms for the evolution of cooperation: kin selection, direct reciprocity (repetition), indirect reciprocity (reputation), network reciprocity and group selection; each has its own <span class="math inline">\(b/c\)</span> threshold <span class="citation" data-cites="nowak2006">(<a href="../references.html#ref-nowak2006" role="doc-biblioref">Nowak 2006</a>)</span>.</p>
+<p><strong>Network reciprocity</strong> means that if the players play only with their neighbours in a network, clusters of cooperators can protect one another. According to Ohtsuki and co-authors, under weak selection and the “death–birth” updating rule cooperation spreads if <span class="math inline">\(b/c &gt; k\)</span>, where <span class="math inline">\(k\)</span> is the average number of neighbours <span class="citation" data-cites="ohtsuki2006">(<a href="../references.html#ref-ohtsuki2006" role="doc-biblioref">Ohtsuki et al. 2006</a>)</span>. With the donation game’s <span class="math inline">\(b/c = 3\)</span> this is not met with four neighbours, but it is with two.</p>
+<div class="doboz doboz-hiba"><div class="doboz-cim">The network threshold is valid only together with the updating rule</div><div class="doboz-tartalom">
+<p>The rule <span class="math inline">\(b/c &gt; k\)</span> can be derived under specific assumptions: weak selection, a large network and “death–birth” updating. With a different updating rule (for example if the players simply imitate their most successful neighbour) the threshold is different, and under some rules the network does not help cooperation at all. The threshold must therefore always be stated together with the updating rule, and in a simulation the rule has to be documented.</p>
+</div></div>
+<div class="doboz doboz-demo"><div class="doboz-cim">Try it: prisoner's dilemma and repetition</div><div class="doboz-tartalom">
+<p>Set the four payoffs, and the app shows whether the conditions of the prisoner’s dilemma are met. Then change the probability of continuation, and play against the “tit for tat” and the “always defect” strategies. In the network view you can change the number of neighbours and the ratio <span class="math inline">\(b/c\)</span>.</p>
+</div><iframe class="beagyazott-demo" src="../../practice/apps/h23-common-resource.html#D43" title="Try it: prisoner's dilemma and repetition" loading="lazy" style="width:100%;height:900px;border:1px solid #d8dee6;border-radius:4px;background:#fff"></iframe><p class="demo-lab"><a href="../../practice/apps/h23-common-resource.html#D43" target="_blank" rel="noopener">Open in a new tab</a></p></div>
+</section>
+<section id="sec-kozos-eroforras" class="level2" data-number="23.4">
+<h2 data-number="23.4" class="anchored" data-anchor-id="sec-kozos-eroforras"><span class="header-section-number">23.4</span> Public goods and common-pool resources</h2>
+<div class="nyitokartya" id="kartya-K21"><div class="nk-cim">Who pays for the shared pump?</div><div class="nk-tartalom">
+<p>The five plants of an industrial park draw their process water from a shared reservoir. As long as there is water, everybody takes as much as they like; in a dry summer the reservoir runs empty, and everybody has to buy expensive water from the utility.</p>
+<p><strong>The point:</strong> With a common resource, the balance of the stock and the benefit of the users have to be tracked separately, because individual benefit can grow at the expense of the common stock.</p>
+<p><strong>Question:</strong> What rule would keep the reservoir at a usable level even in dry periods, and who could get round it?</p>
+</div><div class="nk-lab"><span class="nk-statusz">Illustrative, fictional situation</span><a class="nk-gomb" href="../../practice/apps/h23-common-resource.html#K21" target="_blank" rel="noopener">Try it</a></div></div>
+<p>Economics distinguishes common problems on the basis of two properties of goods. Nobody can be excluded from consuming a <strong>public good</strong>, and one consumer does not reduce the consumption of another (a flood defence embankment, for example). It is difficult to exclude anyone from using a <strong>common-pool resource</strong>, but its use reduces the amount available to the others (a reservoir or a fishing ground, for example). Garrett Hardin gave the name “tragedy of the commons” to the situation in which free access leads to the exhaustion of the resource <span class="citation" data-cites="hardin1968">(<a href="../references.html#ref-hardin1968" role="doc-biblioref">Hardin 1968</a>)</span>.</p>
+<p>In the <strong>public goods game</strong> each of <span class="math inline">\(n\)</span> players can put <span class="math inline">\(e\)</span> units into a common fund; the fund is multiplied by <span class="math inline">\(r\)</span> and shared out equally. With five players, <span class="math inline">\(e = 10\)</span> and <span class="math inline">\(r = 2\)</span>, every unit paid in brings back only <span class="math inline">\(r/n = 0.4\)</span> units to the contributor, so it is in the individual’s interest to free-ride. If everybody contributes, everybody receives 20; if nobody does, everybody keeps their 10; if one player free-rides while the others contribute, the free-rider ends up with 26. In experiments the participants initially contribute 40–60% of their endowment, but this falls with repetition unless there is a possibility of punishing free-riders <span class="citation" data-cites="ledyard1995 fehr2000">(<a href="../references.html#ref-ledyard1995" role="doc-biblioref">Ledyard 1995</a>; <a href="../references.html#ref-fehr2000" role="doc-biblioref">Fehr and Gächter 2000</a>)</span>.</p>
+<div class="doboz doboz-eset6"><div class="doboz-cim">CASE06 – The shared reservoir of the industrial park</div><div class="doboz-tartalom">
+<p>The five plants of the industrial park use a reservoir with a capacity of 120,000 m³; at the start it holds 80,000 m³ of water. The weekly inflow is 16,000 m³, but only 5,000 m³ in weeks 9–18 (the dry period). Each plant has a basic need of 2,000 m³ a week (worth 3 points per thousand m³), and would gladly use a further 2,000 m³ (1 point per thousand m³). Any shortfall in the basic need has to be bought from the utility at a high price, which means an extra cost of 4 points per thousand m³. The figures are illustrative.</p>
+</div></div>
+<p>The <strong>stock balance</strong> of the reservoir: the stock in a given week is the previous stock, plus the inflow, minus the withdrawals, minus the overflow (if the reservoir is full). For every rule the simulation checks that the balance closes: over the 26 weeks the sum of the initial stock and the inflow is exactly equal to the sum of the withdrawals, the overflow and the closing stock. We compare three rules (Figure <a href="#fig-tartaly" class="quarto-xref"><span>23.4</span></a>):</p>
+<ul>
+<li><strong>free access:</strong> everybody takes 4,000 m³ a week as long as there is water;</li>
+<li><strong>state-dependent quota:</strong> if the stock falls below 70,000 m³, everybody may take only their basic need;</li>
+<li><strong>constant limit:</strong> only the basic need may ever be taken.</li>
+</ul>
+<div id="fig-tartaly" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-tartaly-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/f24-tartaly.svg" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-tartaly-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;23.4: The stock of the reservoir under the three rules (left) and the total benefit of the users (right). With free access the reservoir runs empty in the dry period; the state-dependent quota gives the largest common benefit.
+</figcaption>
+</figure>
+</div>
+<p>With free access the reservoir is empty by the middle of the dry period: over 8 weeks a total of 40,000 m³ of basic need remains uncovered, and the common benefit is 650 points. The constant limit avoids the shortage, but it is too cautious: in the wet period 8,000 m³ of water overflows, the usable surplus is wasted, and the benefit is 780 points. The <strong>state-dependent quota</strong> is the best: there is no shortage, the lowest level of the stock is 18,000 m³, and the common benefit is 840 points. The rule follows the principle of feedback (Section <a href="18-system-dynamics.html#sec-kesleltetes" class="quarto-xref"><span>18.3</span></a>): use depends on the state of the stock.</p>
+<p>The rule can be got round, however. If a single plant takes 4,000 m³ a week even while the quota is in force, its own benefit rises from 168 to 185.2 points, while that of the others falls to 151.2 points, because at the end of the dry period there is a shortage for 3 weeks, the cost of which is borne by everybody. The common benefit falls from 840 to 790. The individual incentive therefore pulls towards breaking the rule: the rule can be upheld only if withdrawals are <strong>measurable</strong> and breaking the rule has <strong>consequences</strong>.</p>
+<p>According to Hardin the way out is private ownership or “mutual coercion, mutually agreed upon”, that is, external regulation. Elinor Ostrom’s field research showed that in many cases communities manage common resources sustainably even without external regulation, provided that certain institutional conditions are met <span class="citation" data-cites="ostrom1990">(<a href="../references.html#ref-ostrom1990" role="doc-biblioref">Ostrom 1990</a>)</span>. One of Ostrom’s favourite examples was the Swiss village of Törbel, where the common alpine pasture has been managed by the village community for centuries. A rule surviving from 1517 says that nobody may drive more cows up to the summer pasture than they can keep through the winter on their own hay; the cows are counted when they are driven up, and the summer’s cheese is shared out in the same proportion <span class="citation" data-cites="netting1981">(<a href="../references.html#ref-netting1981" role="doc-biblioref">Netting 1981</a>)</span>. The rule measures use, fits local conditions, and any breach of it is visible to all. Ostrom’s design principles include clear boundaries of the resource and of those entitled to use it, rules that fit local conditions, the participation of those concerned in making the rules, the monitoring of use, graduated sanctions, cheap conflict resolution, and recognition by the external authority of the community’s right to organise itself.</p>
+<div class="doboz doboz-demo"><div class="doboz-cim">Try it: the shared reservoir</div><div class="doboz-tartalom">
+<p>Choose the rule of use, and set the quota threshold, the inflow and the number of cheaters. The app shows separately the stock, the check of the stock balance, the common benefit and the benefit of the individual users. In the public goods view you can change the multiplier and the possibility of punishment.</p>
+</div><iframe class="beagyazott-demo" src="../../practice/apps/h23-common-resource.html#K21" title="Try it: the shared reservoir" loading="lazy" style="width:100%;height:1000px;border:1px solid #d8dee6;border-radius:4px;background:#fff"></iframe><p class="demo-lab"><a href="../../practice/apps/h23-common-resource.html#K21" target="_blank" rel="noopener">Open in a new tab</a></p></div>
+</section>
+<section id="sec-rejtett" class="level2" data-number="23.5">
+<h2 data-number="23.5" class="anchored" data-anchor-id="sec-rejtett"><span class="header-section-number">23.5</span> Hidden action and hidden information</h2>
+<p>The other obstacle to cooperation is <strong>asymmetric information</strong>: one side knows more than the other <span class="citation" data-cites="page2018">(<a href="../references.html#ref-page2018" role="doc-biblioref">Page 2018</a>)</span>. It has two types.</p>
+<p><strong>Hidden action</strong> (<em>moral hazard</em>) arises if the principal cannot see how much effort the agent makes, only the result, which also depends on chance. If the agent receives a fixed fee, there is no incentive to make an effort; if the agent’s pay depends entirely on the result, the agent bears the risk of chance. Bengt Holmström showed that the optimal contract strikes a balance between the two, and uses every signal that is informative about effort <span class="citation" data-cites="holmstrom1979">(<a href="../references.html#ref-holmstrom1979" role="doc-biblioref">Holmström 1979</a>)</span>. At the reservoir the water meters are such signals: without them, compliance with the quota cannot be checked.</p>
+<p><strong>Hidden information</strong> (<em>adverse selection</em>) arises if one side knows something before the contract that the other does not. In George Akerlof’s “market for lemons” model the buyer of a used car cannot tell the good cars from the bad ones, and is therefore willing to pay only a price that matches average quality. This price is too low for the owners of good cars, so they withdraw from the market, and in the end only the bad cars are left <span class="citation" data-cites="akerlof1970">(<a href="../references.html#ref-akerlof1970" role="doc-biblioref">Akerlof 1970</a>)</span>. Guarantees, certification and expert inspection can reduce the problem.</p>
+</section>
+<section id="sec-aukcio" class="level2" data-number="23.6">
+<h2 data-number="23.6" class="anchored" data-anchor-id="sec-aukcio"><span class="header-section-number">23.6</span> Auctions and incentive compatibility</h2>
+<p>A well-designed mechanism is <strong>incentive compatible</strong>: telling the truth is in the participants’ own interest. In William Vickrey’s <strong>second-price sealed-bid auction</strong> everybody makes a single sealed bid, and the highest bidder wins but pays the second highest bid <span class="citation" data-cites="vickrey1961">(<a href="../references.html#ref-vickrey1961" role="doc-biblioref">Vickrey 1961</a>)</span>. In this auction bidding our own value is a <strong>dominant strategy</strong>: if we bid lower, we may lose the auction at a price at which it would still have been worth winning; if we bid higher, we may win at a price that is no longer worth paying. If, for example, three firms value a water abstraction right at HUF 70, 55 and 40 million and bid honestly, the first one wins and pays HUF 55 million; its gain is HUF 15 million.</p>
+<p>Auction design is not a theoretical game. In the spring of 2000 the British government sold the frequencies for third-generation mobile phone networks by auction. The auction was designed by economists, among them Ken Binmore and Paul Klemperer. They had to ensure that a new entrant could compete alongside the existing operators, and that the participants could not squeeze one another out by collusion or deterrence. Five licences were offered, one more than the number of large operators, so that at least one new player was certain to get in. The auction, which closed on 27 April, raised £22.5 billion, about 2.5% of British national income <span class="citation" data-cites="binmore2002">(<a href="../references.html#ref-binmore2002" role="doc-biblioref">Binmore and Klemperer 2002</a>)</span>. The lesson: the design of the rules – how many lots, in what order, with what information – determines the outcome at least as much as the participants’ valuations do.</p>
+<p>The generalisation of the Vickrey principle is the Vickrey–Clarke–Groves mechanism, which gives an incentive-compatible decision for joint projects as well <span class="citation" data-cites="clarke1971 groves1973">(<a href="../references.html#ref-clarke1971" role="doc-biblioref">Clarke 1971</a>; <a href="../references.html#ref-groves1973" role="doc-biblioref">Groves 1973</a>)</span>. This comes at a price: in general the mechanism does not cover the costs exactly. According to the theorem of Myerson and Satterthwaite, in bilateral trade there is no mechanism that is at once efficient, incentive compatible, voluntary and budget balanced <span class="citation" data-cites="myerson1983">(<a href="../references.html#ref-myerson1983" role="doc-biblioref">Myerson and Satterthwaite 1983</a>)</span>. Mechanism design is therefore a choice between compromises.</p>
+</section>
+<section id="sec-intezmenyi" class="level2" data-number="23.7">
+<h2 data-number="23.7" class="anchored" data-anchor-id="sec-intezmenyi"><span class="header-section-number">23.7</span> Institutional intervention, participation and funding</h2>
+<p>A joint investment – for example a new pump for the reservoir – is <strong>efficient</strong> if the sum of its values to those concerned exceeds its cost. To carry it out, however, two further conditions are needed: the <strong>participation condition</strong> (it is worth everybody’s while to take part, that is, nobody’s share of the cost is greater than the value to them) and the <strong>funding condition</strong> (the contributions cover the cost).</p>
+<div id="fig-kozprojekt" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-kozprojekt-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/f24-kozprojekt.svg" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-kozprojekt-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;23.5: A shared pump for HUF 60 million for three firms. The investment is efficient in both cases, but with equal cost sharing firm 3 does not take part in case b).
+</figcaption>
+</figure>
+</div>
+<p>In case a) of Figure <a href="#fig-kozprojekt" class="quarto-xref"><span>23.5</span></a> the values to the three firms are HUF 30, 25 and 20 million, HUF 75 million in total; an equal share of HUF 20 million is worth it for everybody. In case b) the value to firm 3 is only HUF 10 million. The project is still efficient (65 &gt; 60), but with equal shares firm 3 drops out, and the remaining two cannot fund it alone. If the cost is shared in proportion to the declared values (HUF 27.7, 23.1 and 9.2 million), the participation condition is met – but then it is in everybody’s interest to <strong>understate</strong> their own value in order to pay less. This is how the rule can be gamed, and why there is no simple solution that satisfies every condition.</p>
+<div class="doboz doboz-kitekintes"><div class="doboz-cim">Transfer example: the shared coffee machine</div><div class="doboz-tartalom">
+<p>The staff of an office would like to buy a coffee machine together. Equal contributions penalise those who rarely drink coffee; a charge based on consumption requires measurement; voluntary contributions lead to free-riding. The advanced task of Exercise 23 in <em>Deciding in Practice</em> compares the three rules against the participation, funding and incentive conditions, and also tries out a second-price auction for the right to decide where the machine goes.</p>
+</div></div>
+<div class="doboz doboz-osszefoglalo"><div class="doboz-cim">Summary</div><div class="doboz-tartalom">
+<ul>
+<li>An externality is a consequence that affects people who take no part in the decision; with a negative externality individual decisions produce too much of an activity, with a positive one too little. In the office example the individual equilibrium is 61 people, the social optimum 42, and in the equilibrium the surplus is zero.</li>
+<li>The Pigouvian tax puts a price on the marginal external effect; a quota or an agreement between the parties (Coase) can achieve the same, with different side effects (for example a shift of the tipping point).</li>
+<li>In the prisoner’s dilemma (<span class="math inline">\(T &gt; R &gt; P &gt; S\)</span>, <span class="math inline">\(2R &gt; T + S\)</span>) defection is a dominant strategy, although mutual cooperation is better for everybody.</li>
+<li>Repetition (<span class="math inline">\(\delta \ge (T-R)/(T-P)\)</span>), reputation and network structure can sustain cooperation; the network threshold is valid only together with the updating rule.</li>
+<li>With a common resource, the stock balance and the benefit of the users have to be tracked separately; in CASE06 the state-dependent quota gives the largest common benefit (840 points), but a single cheater gains individually while the community loses.</li>
+<li>A rule can be upheld if use is measurable, breaking the rule has consequences, and those concerned take part in making the rules.</li>
+<li>Hidden action and hidden information distort the incentives; the second-price auction makes telling the truth a dominant strategy.</li>
+<li>An institutional rule has to be evaluated separately for equilibrium, efficiency, fairness, participation and funding, and the ways in which it could be gamed have to be examined.</li>
+</ul>
+</div></div>
+<div class="doboz doboz-onell"><div class="doboz-cim">Check yourself</div><div class="doboz-tartalom">
+<ol type="1">
+<li>Check whether the payoffs <span class="math inline">\(T = 5\)</span>, <span class="math inline">\(R = 3\)</span>, <span class="math inline">\(P = 1\)</span>, <span class="math inline">\(S = 0\)</span> form a prisoner’s dilemma.</li>
+<li>What probability of continuation is needed for cooperation with the payoffs of question 1?</li>
+<li>Why is it not enough in CASE06 to announce a good rule?</li>
+<li>Why is bidding our own value a dominant strategy in the second-price auction?</li>
+<li>What is the difference between the efficiency condition and the participation condition for a joint investment?</li>
+<li>In the office example the value of a day at home is 14 points instead of 12. How many people will there be in the individual equilibrium?</li>
+<li>Why can a well-intentioned charge be dangerous if few people are coming in when it is introduced?</li>
+</ol>
+<details class="megoldas"><summary>Solution</summary>
+<ol type="1">
+<li>Yes: <span class="math inline">\(5 &gt; 3 &gt; 1 &gt; 0\)</span>, and <span class="math inline">\(2 \cdot 3 = 6 &gt; 5 + 0 = 5\)</span>.</li>
+<li><span class="math inline">\(\delta \ge (5-3)/(5-1) = 0.5\)</span>.</li>
+<li>Because the individual incentive pulls towards breaking the rule: a cheater increases their own benefit from 168 to 185.2 points while the common benefit falls. The rule needs measurement (a water meter) and consequences (graduated sanctions).</li>
+<li>Because the bid decides only whether we win; the price is set by the second bid. With a lower bid we may lose an auction that would have been worth winning; with a higher one we may win an auction that already makes a loss.</li>
+<li>The efficiency condition applies to the community (the sum of the values exceeds the cost), the participation condition to every single player (their share of the cost is not greater than the value to them). Even an efficient project can fail if the participation condition is not met for somebody.</li>
+<li><span class="math inline">\(u(n) = 14\)</span>, that is, <span class="math inline">\(0.006n^2 - 0.4n + 4 = 0\)</span>; the larger root is <span class="math inline">\(n = (0.4 + \sqrt{0.16 - 0.096})/0.012 \approx 54.4\)</span>, so about 54 people.</li>
+<li>Because the charge also raises the tipping point (in the example from 5.4 to about 25 people): if the number of people coming in is below this, an office day with the charge is worth less than a day at home, and the office empties. In such a case it is better to introduce the charge gradually, at a higher headcount, or to replace it with a quota.</li>
+</ol>
+</details>
+</div></div>
+<div class="doboz doboz-forras"><div class="doboz-cim">Further reading</div><div class="doboz-tartalom">
+<ul>
+<li>Pigou, A. C. (1920): <em>The Economics of Welfare</em>; Coase, R. H. (1960): The problem of social cost – the two classic approaches to the externality and its treatment <span class="citation" data-cites="pigou1920 coase1960">(<a href="../references.html#ref-pigou1920" role="doc-biblioref">Pigou 1920</a>; <a href="../references.html#ref-coase1960" role="doc-biblioref">Coase 1960</a>)</span>.</li>
+<li>Arthur, W. B. (1994): Inductive reasoning and bounded rationality – the El Farol problem <span class="citation" data-cites="arthur1994">(<a href="../references.html#ref-arthur1994" role="doc-biblioref">Arthur 1994</a>)</span>.</li>
+<li>Axelrod, R. (1984): <em>The Evolution of Cooperation</em> – the repeated prisoner’s dilemma <span class="citation" data-cites="axelrod1984">(<a href="../references.html#ref-axelrod1984" role="doc-biblioref">Axelrod 1984</a>)</span>.</li>
+<li>Nowak, M. A. (2006): Five rules for the evolution of cooperation <span class="citation" data-cites="nowak2006">(<a href="../references.html#ref-nowak2006" role="doc-biblioref">Nowak 2006</a>)</span>.</li>
+<li>Emery, C. (1992); The Canadian Encyclopedia (2022) – the northern cod crisis and the moratorium <span class="citation" data-cites="emery1992 cce2022cod">(<a href="../references.html#ref-emery1992" role="doc-biblioref">Emery 1992</a>; <a href="../references.html#ref-cce2022cod" role="doc-biblioref">The Canadian Encyclopedia 2022</a>)</span>.</li>
+<li>Ostrom, E. (1990); Netting, R. McC. (1981) – the institutions of common resources, the alpine pasture of Törbel <span class="citation" data-cites="ostrom1990 netting1981">(<a href="../references.html#ref-ostrom1990" role="doc-biblioref">Ostrom 1990</a>; <a href="../references.html#ref-netting1981" role="doc-biblioref">Netting 1981</a>)</span>.</li>
+<li>Holmström, B. (1979) and Akerlof, G. (1970) – hidden action and hidden information <span class="citation" data-cites="holmstrom1979 akerlof1970">(<a href="../references.html#ref-holmstrom1979" role="doc-biblioref">Holmström 1979</a>; <a href="../references.html#ref-akerlof1970" role="doc-biblioref">Akerlof 1970</a>)</span>.</li>
+<li>Vickrey, W. (1961) – the second-price auction <span class="citation" data-cites="vickrey1961">(<a href="../references.html#ref-vickrey1961" role="doc-biblioref">Vickrey 1961</a>)</span>.</li>
+<li>Binmore, K., Klemperer, P. (2002) – the design of the British 3G spectrum auction <span class="citation" data-cites="binmore2002">(<a href="../references.html#ref-binmore2002" role="doc-biblioref">Binmore and Klemperer 2002</a>)</span>.</li>
+</ul>
+</div></div>
+<div class="doboz doboz-labor"><div class="doboz-cim">Exercise</div><div class="doboz-tartalom">
+<p>In Exercise 23 of <em>Deciding in Practice</em> you can use the common resource app (H23) to try out the office externality, the prisoner’s dilemma, repetition, the rules of the reservoir and the funding of a joint investment. The E23 workbook calculates the weekly stock balance of the reservoir with visible formulas; the N23 notebook simulates the rules and the effect of a cheater, and checks that the balance closes in every run.</p>
+</div></div>
+
+
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-akerlof1970" class="csl-entry" role="listitem">
+Akerlof, George A. 1970. <span>‘The Market for <span>“Lemons”</span>: Quality Uncertainty and the Market Mechanism’</span>. <em>The Quarterly Journal of Economics</em> 84 (3): 488–500. <a href="https://doi.org/10.2307/1879431">https://doi.org/10.2307/1879431</a>.
+</div>
+<div id="ref-arthur1994" class="csl-entry" role="listitem">
+Arthur, W. Brian. 1994. <span>‘Inductive Reasoning and Bounded Rationality’</span>. <em>American Economic Review</em> 84 (2): 406–11.
+</div>
+<div id="ref-axelrod1984" class="csl-entry" role="listitem">
+Axelrod, Robert. 1984. <em>The Evolution of Cooperation</em>. Basic Books.
+</div>
+<div id="ref-binmore2002" class="csl-entry" role="listitem">
+Binmore, Ken, and Paul Klemperer. 2002. <span>‘The Biggest Auction Ever: The Sale of the <span>British</span> <span>3G</span> Telecom Licences’</span>. <em>The Economic Journal</em> 112 (478): C74–96. <a href="https://doi.org/10.1111/1468-0297.00020">https://doi.org/10.1111/1468-0297.00020</a>.
+</div>
+<div id="ref-clarke1971" class="csl-entry" role="listitem">
+Clarke, Edward H. 1971. <span>‘Multipart Pricing of Public Goods’</span>. <em>Public Choice</em> 11 (1): 17–33. <a href="https://doi.org/10.1007/BF01726210">https://doi.org/10.1007/BF01726210</a>.
+</div>
+<div id="ref-coase1960" class="csl-entry" role="listitem">
+Coase, Ronald H. 1960. <span>‘The Problem of Social Cost’</span>. <em>Journal of Law and Economics</em> 3: 1–44. <a href="https://doi.org/10.1086/466560">https://doi.org/10.1086/466560</a>.
+</div>
+<div id="ref-emery1992" class="csl-entry" role="listitem">
+Emery, Claude. 1992. <em>The Northern Cod Crisis</em>. BP-313E. Library of Parliament, Political; Social Affairs Division. <a href="https://publications.gc.ca/Collection-R/LoPBdP/BP/bp313-e.htm">https://publications.gc.ca/Collection-R/LoPBdP/BP/bp313-e.htm</a>.
+</div>
+<div id="ref-fehr2000" class="csl-entry" role="listitem">
+Fehr, Ernst, and Simon Gächter. 2000. <span>‘Cooperation and Punishment in Public Goods Experiments’</span>. <em>American Economic Review</em> 90 (4): 980–94. <a href="https://doi.org/10.1257/aer.90.4.980">https://doi.org/10.1257/aer.90.4.980</a>.
+</div>
+<div id="ref-groves1973" class="csl-entry" role="listitem">
+Groves, Theodore. 1973. <span>‘Incentives in Teams’</span>. <em>Econometrica</em> 41 (4): 617–31. <a href="https://doi.org/10.2307/1914085">https://doi.org/10.2307/1914085</a>.
+</div>
+<div id="ref-hardin1968" class="csl-entry" role="listitem">
+Hardin, Garrett. 1968. <span>‘The Tragedy of the Commons’</span>. <em>Science</em> 162 (3859): 1243–48. <a href="https://doi.org/10.1126/science.162.3859.1243">https://doi.org/10.1126/science.162.3859.1243</a>.
+</div>
+<div id="ref-holmstrom1979" class="csl-entry" role="listitem">
+Holmström, Bengt. 1979. <span>‘Moral Hazard and Observability’</span>. <em>The Bell Journal of Economics</em> 10 (1): 74–91. <a href="https://doi.org/10.2307/3003320">https://doi.org/10.2307/3003320</a>.
+</div>
+<div id="ref-ledyard1995" class="csl-entry" role="listitem">
+Ledyard, John O. 1995. <span>‘Public Goods: A Survey of Experimental Research’</span>. In <em>The Handbook of Experimental Economics</em>, edited by John H. Kagel and Alvin E. Roth. Princeton University Press.
+</div>
+<div id="ref-myerson1983" class="csl-entry" role="listitem">
+Myerson, Roger B., and Mark A. Satterthwaite. 1983. <span>‘Efficient Mechanisms for Bilateral Trading’</span>. <em>Journal of Economic Theory</em> 29 (2): 265–81. <a href="https://doi.org/10.1016/0022-0531(83)90048-0">https://doi.org/10.1016/0022-0531(83)90048-0</a>.
+</div>
+<div id="ref-netting1981" class="csl-entry" role="listitem">
+Netting, Robert McC. 1981. <em>Balancing on an Alp: Ecological Change and Continuity in a <span>Swiss</span> Mountain Community</em>. Cambridge University Press.
+</div>
+<div id="ref-nowak2006" class="csl-entry" role="listitem">
+Nowak, Martin A. 2006. <span>‘Five Rules for the Evolution of Cooperation’</span>. <em>Science</em> 314 (5805): 1560–63. <a href="https://doi.org/10.1126/science.1133755">https://doi.org/10.1126/science.1133755</a>.
+</div>
+<div id="ref-ohtsuki2006" class="csl-entry" role="listitem">
+Ohtsuki, Hisashi, Christoph Hauert, Erez Lieberman, and Martin A. Nowak. 2006. <span>‘A Simple Rule for the Evolution of Cooperation on Graphs and Social Networks’</span>. <em>Nature</em> 441 (7092): 502–5. <a href="https://doi.org/10.1038/nature04605">https://doi.org/10.1038/nature04605</a>.
+</div>
+<div id="ref-osborne2004" class="csl-entry" role="listitem">
+Osborne, Martin J. 2004. <em>An Introduction to Game Theory</em>. Oxford University Press.
+</div>
+<div id="ref-ostrom1990" class="csl-entry" role="listitem">
+Ostrom, Elinor. 1990. <em>Governing the Commons: The Evolution of Institutions for Collective Action</em>. Cambridge University Press.
+</div>
+<div id="ref-page2018" class="csl-entry" role="listitem">
+Page, Scott E. 2018. <em>The Model Thinker: What You Need to Know to Make Data Work for You</em>. Basic Books.
+</div>
+<div id="ref-pigou1920" class="csl-entry" role="listitem">
+Pigou, Arthur C. 1920. <em>The Economics of Welfare</em>. Macmillan.
+</div>
+<div id="ref-cce2022cod" class="csl-entry" role="listitem">
+The Canadian Encyclopedia. 2022. <em>Cod Moratorium of 1992</em>. The Canadian Encyclopedia. <a href="https://www.thecanadianencyclopedia.ca/en/article/cod-moratorium-of-1992">https://www.thecanadianencyclopedia.ca/en/article/cod-moratorium-of-1992</a>.
+</div>
+<div id="ref-vickrey1961" class="csl-entry" role="listitem">
+Vickrey, William. 1961. <span>‘Counterspeculation, Auctions, and Competitive Sealed Tenders’</span>. <em>The Journal of Finance</em> 16 (1): 8–37. <a href="https://doi.org/10.1111/j.1540-6261.1961.tb02789.x">https://doi.org/10.1111/j.1540-6261.1961.tb02789.x</a>.
+</div>
+</div>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/complexsystemsintelligence\.github\.io\/modellalapu-donteshozas\/en\/handbook\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../chapters/22-strategic-interaction.html" class="pagination-link" aria-label="Strategic interactions">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Strategic interactions</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../chapters/24-learning.html" class="pagination-link" aria-label="Learning, collective forecasting and many-model thinking">
+        <span class="nav-page-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Learning, collective forecasting and many-model thinking</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>© 2026 János Abonyi · University of Pannonia · CC BY-NC-SA 4.0</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/ComplexSystemsIntelligence/modellalapu-donteshozas/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></div>
+    <div class="nav-footer-right">
+<p><a href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/practice/">Deciding in Practice</a> · <a href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/practice/apps/cards.html" target="_blank" rel="noopener">Card browser</a></p>
+</div>
+  </div>
+</footer>
+
+
+
+
+<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

@@ -1,0 +1,1335 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-GB" xml:lang="en-GB"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="Open-access textbook on choosing and using models in a decision situation: from framing the problem, through multi-criteria evaluation and the modelling of uncertainty, dynamics and strategic interaction, to a decision proposal that can be checked and reviewed.">
+
+<title>24&nbsp; Learning, collective forecasting and many-model thinking – Model-Based Decision Making</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../chapters/25-team.html" rel="next">
+<link href="../chapters/23-cooperation.html" rel="prev">
+<link href="../assets/logo/pe-favicon.png" rel="icon" type="image/png">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-18038207a4bfd50187eff2b2f0526436.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-8187b262a145b32fbb858808a975f018.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+<script data-goatcounter="https://complexsystemsintelligence.goatcounter.com/count" async="" src="//gc.zgo.at/count.js"></script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<meta property="og:title" content="24&nbsp; Learning, collective forecasting and many-model thinking – Model-Based Decision Making">
+<meta property="og:description" content="Open-access textbook on choosing and using models in a decision situation: from framing the problem, through multi-criteria evaluation and the modelling of uncertainty, dynamics and strategic interaction, to a decision proposal that can be checked and reviewed.">
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/handbook/abrak/gen/terkep-24.svg">
+<meta property="og:site_name" content="Model-Based Decision Making">
+<link rel="alternate" hreflang="hu" href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/kezikonyv/fejezetek/24-tanulas.html"><link rel="alternate" hreflang="en" href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/handbook/chapters/24-learning.html"><link rel="alternate" hreflang="x-default" href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/handbook/chapters/24-learning.html"></head>
+
+<body class="nav-sidebar docked nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/">
+    <span class="navbar-title">Model-Based Decision Making</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link active" href="../index.html" aria-current="page"> 
+<span class="menu-text">Textbook</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/practice/"> 
+<span class="menu-text">Deciding in Practice</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/kezikonyv/fejezetek/24-tanulas.html"> 
+<span class="menu-text">Magyar</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://complexsystemsintelligence.github.io/#textbooks"> 
+<span class="menu-text">All textbooks</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+    <a href="https://github.com/ComplexSystemsIntelligence/modellalapu-donteshozas/tree/main/en/text/kezikonyv/" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+    <div class="dropdown">
+      <a href="" title="Download" id="quarto-navigation-tool-dropdown-0" class="quarto-navigation-tool dropdown-toggle px-1" data-bs-toggle="dropdown" aria-expanded="false" role="link" aria-label="Download"><i class="bi bi-download"></i></a>
+      <ul class="dropdown-menu" aria-labelledby="quarto-navigation-tool-dropdown-0">
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="../model-based-decision-making.pdf">
+              <i class="bi bi-file-pdf pe-1"></i>
+            Download PDF
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="../model-based-decision-making.epub">
+              <i class="bi bi-journal pe-1"></i>
+            Download ePub
+            </a>
+          </li>
+      </ul>
+    </div>
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/22-strategic-interaction.html">Part VI – Other actors, cooperation and learning</a></li><li class="breadcrumb-item"><a href="../chapters/24-learning.html"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Learning, collective forecasting and many-model thinking</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Section">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/" class="sidebar-logo-link">
+      <img src="../assets/logo/pe-cimer-nevjel-fekvo-kek.svg" alt="University of Pannonia" class="sidebar-logo light-content py-0 d-lg-inline d-none">
+      <img src="../assets/logo/pe-cimer-nevjel-fekvo-kek.svg" alt="University of Pannonia" class="sidebar-logo dark-content py-0 d-lg-inline d-none">
+      </a>
+      </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Part I – Understanding the decision situation</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/01-models.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Why and how do we think with models?</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/02-problem.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Framing the decision problem</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/03-judgement.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Human judgement, self-knowledge and decision biases</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/04-alternatives.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Generating options and creative problem solving</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Part II – Personal and strategic overview</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/05-priorities.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Personal goals, attention and priorities</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/06-strategy.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">The strategic picture and portfolio thinking</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Part III – Multi-criteria decision support</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/07-criteria.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Criteria, measurement scales and exclusion conditions</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/08-value-functions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Value functions, weights and additive evaluation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/09-ahp.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">AHP: pairwise comparison</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/10-topsis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">TOPSIS and closeness to the ideal solution</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/11-outranking.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Outranking: PROMETHEE and ELECTRE</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/12-group-robustness.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Group decisions, sensitivity and robustness</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/13-portfolio.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Resource allocation and multi-objective optimisation</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Part IV – Uncertainty and information</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/14-decision-trees.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Decision trees, probability and the value of information</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/15-monte-carlo.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Monte Carlo simulation and uncertain consequences</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/16-deep-uncertainty.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Deep uncertainty, rare events and robust decisions</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Part V – Data, time and complex systems</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/17-data-causality.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Data, forecasting, causality and model validation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/18-system-dynamics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">System dynamics: stocks, feedback, stability and chaos</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/19-state-transitions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">State transitions and sequential decisions</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/20-diffusion.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Tipping points, diffusion and path dependence</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/21-networks.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Networks, aggregation and emergent consequences</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">Part VI – Other actors, cooperation and learning</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/22-strategic-interaction.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Strategic interactions</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/23-cooperation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Cooperation, common resources and mechanism design</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/24-learning.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Learning, collective forecasting and many-model thinking</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/25-team.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Team, motivation, conflict and the leader’s decision</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-7-label">Part VII – AI support and integrated decision practice</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/26-ai-support.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">AI support in the decision process</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/27-integrated-decision.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">The integrated decision: from the question to a conditional recommendation</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" aria-controls="quarto-sidebar-section-8" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-8-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-8" aria-labelledby="quarto-sidebar-section-8-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/a-mathematics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Mathematical background</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/b-python.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">A short guide to Python</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/c-tools.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Digital tools: apps, workbooks and notebooks</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/d-cases.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">The cases and data of the book</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/e-model-library.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">E</span>&nbsp; <span class="chapter-title">Model library</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/f-glossary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">F</span>&nbsp; <span class="chapter-title">Glossary</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#sec-replikator" id="toc-sec-replikator" class="nav-link active" data-scroll-target="#sec-replikator"><span class="header-section-number">24.1</span> Replicator dynamics: how successful rules spread</a></li>
+  <li><a href="#sec-felfedezes" id="toc-sec-felfedezes" class="nav-link" data-scroll-target="#sec-felfedezes"><span class="header-section-number">24.2</span> Exploration, exploitation and double-loop learning</a></li>
+  <li><a href="#sec-felidezes" id="toc-sec-felidezes" class="nav-link" data-scroll-target="#sec-felidezes"><span class="header-section-number">24.3</span> Spaced recall: individual learning</a></li>
+  <li><a href="#sec-diverzitas" id="toc-sec-diverzitas" class="nav-link" data-scroll-target="#sec-diverzitas"><span class="header-section-number">24.4</span> Collective forecasting and the diversity prediction theorem</a></li>
+  <li><a href="#sec-korrelalt" id="toc-sec-korrelalt" class="nav-link" data-scroll-target="#sec-korrelalt"><span class="header-section-number">24.5</span> Correlated errors, conformity and group discussion</a></li>
+  <li><a href="#sec-modellportfolio" id="toc-sec-modellportfolio" class="nav-link" data-scroll-target="#sec-modellportfolio"><span class="header-section-number">24.6</span> Model portfolio and assumption-based model choice</a></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/ComplexSystemsIntelligence/modellalapu-donteshozas/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/22-strategic-interaction.html">Part VI – Other actors, cooperation and learning</a></li><li class="breadcrumb-item"><a href="../chapters/24-learning.html"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Learning, collective forecasting and many-model thinking</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-tanulas" class="quarto-section-identifier"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Learning, collective forecasting and many-model thinking</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><img src="../abrak/gen/terkep-24.svg" class="img-fluid" style="width:96.0%"></p>
+<div class="nyitokartya nyitotortenet" id="kartya-F24"><div class="nk-felirat">Opening story</div><div class="nk-cim">How many pounds does the ox weigh?</div><div class="nk-tartalom">
+<p>In the autumn of 1906 the 84-year-old Francis Galton visited the West of England Fat Stock and Poultry Exhibition in Plymouth. A fat ox was on display, and for sixpence anyone could guess what the animal would weigh once slaughtered and dressed; the best guesses won prizes. After the competition Galton asked for the 787 legible tickets. The question was how far people go wrong when “the voice of the people” decides a matter that calls for expertise: there were butchers and farmers among the guessers, but also many who knew nothing about cattle <span class="citation" data-cites="galton1907">(<a href="../references.html#ref-galton1907" role="doc-biblioref">Galton 1907</a>)</span>.</p>
+<p>The result came as a surprise. When the guesses were put in order, the middlemost value as Galton published it was 1,207 pounds, and the weight of the dressed ox was 1,198 pounds: the “voice of the people” was less than 1% out, more accurate than the vast majority of the guessers. A later re-analysis of the original worksheets found two small slips (the middlemost guess was in fact 1,208 pounds and the weight 1,197) but confirmed the conclusion; what is more, the mean of the guesses matched the true weight to the pound <span class="citation" data-cites="wallis2014">(<a href="../references.html#ref-wallis2014" role="doc-biblioref">Wallis 2014</a>)</span>.</p>
+<p><strong>The point:</strong> Pooling many independent estimates is often more accurate than the typical individual estimate. A simple identity tells us exactly when, and by how much (Figure <a href="#fig-galton" class="quarto-xref"><span>24.1</span></a>).</p>
+<p><strong>Question:</strong> Which of your important estimates do you leave to a single person, although you could collect several opinions independent of one another?</p>
+</div><div class="nk-lab"><span class="nk-statusz">True story, with source</span><a class="nk-gomb" href="../../practice/apps/h24-learning.html#K22" target="_blank" rel="noopener">Try it</a></div></div>
+<div class="doboz doboz-video"><div class="doboz-cim">Video: Why different minds decide better</div><div class="doboz-tartalom">
+<iframe class="video-keret" src="https://www.youtube-nocookie.com/embed/pJYnp9dHgPA?rel=0" title="Video: Why different minds decide better" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen=""></iframe>
+<p>The chapter in a few minutes. <a href="https://youtu.be/pJYnp9dHgPA" target="_blank" rel="noopener">Watch on YouTube</a></p>
+</div></div>
+<div id="fig-galton" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-galton-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/f24-galton.svg" class="img-fluid figure-img" style="width:98.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-galton-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;24.1: Galton’s ox. The distribution curve of the 787 guesses, from Galton’s own table: the guesses were scattered, yet the middlemost guess hardly differs from the true weight.
+</figcaption>
+</figure>
+</div>
+<p>A decision maker not only decides but also learns: from experience, from the success of others, from their own mistakes and from the estimates of others. This chapter presents a few formal models of learning. <strong>Replicator dynamics</strong> describes how successful rules spread by imitation. The dilemma of <strong>exploration and exploitation</strong> and <strong>double-loop learning</strong> are two key questions of organisational learning. The <strong>diversity prediction theorem</strong> states exactly when the estimate of a group is better than that of the individuals. Finally, many-model thinking expresses a lesson that runs through all the chapters: instead of a single model, a multitude of models often gives a more reliable picture <span class="citation" data-cites="page2018">(<a href="../references.html#ref-page2018" role="doc-biblioref">Page 2018</a>)</span>.</p>
+<div class="doboz doboz-cel"><div class="doboz-cim">Learning outcomes</div><div class="doboz-tartalom">
+<p>By the end of this chapter you will be able to</p>
+<ul>
+<li>calculate a replicator step and interpret the discrete selection identity;</li>
+<li>explain why a strategy that nobody follows at the start cannot appear through imitation;</li>
+<li>distinguish single-loop from double-loop learning in the case of an organisational error;</li>
+<li>check the diversity prediction theorem on a small example, and distinguish diversity from accuracy;</li>
+<li>recognise the danger of correlated errors and conformity in group estimation;</li>
+<li>put together a model portfolio, and justify the choice of model on the basis of the assumptions.</li>
+</ul>
+</div></div>
+<p>The chapter begins with replicator dynamics, then turns to exploration, exploitation and double-loop learning. The third section covers individual learning and spaced recall. The fourth and fifth sections present the mathematics and the pitfalls of collective forecasting, and the last one many-model thinking.</p>
+<section id="sec-replikator" class="level2" data-number="24.1">
+<h2 data-number="24.1" class="anchored" data-anchor-id="sec-replikator"><span class="header-section-number">24.1</span> Replicator dynamics: how successful rules spread</h2>
+<p><strong>Replicator dynamics</strong> is the basic model of evolutionary game theory <span class="citation" data-cites="taylor1978 hofbauer1998">(<a href="../references.html#ref-taylor1978" role="doc-biblioref">Taylor and Jonker 1978</a>; <a href="../references.html#ref-hofbauer1998" role="doc-biblioref">Hofbauer and Sigmund 1998</a>)</span>. Several strategies (rules of behaviour) exist side by side in a population; the share of each strategy grows in proportion to how much more successful it is than the average. One step of the discrete-time version is</p>
+<p><span class="math display">\[
+p_i' = p_i \,\frac{f_i}{\bar f}, \qquad \bar f = \sum_j p_j f_j,
+\]</span></p>
+<p>where <span class="math inline">\(p_i\)</span> is the share of strategy <span class="math inline">\(i\)</span>, <span class="math inline">\(f_i\)</span> its success (“fitness”), and <span class="math inline">\(\bar f\)</span> the average success. In the language of organisations: organisations or employees imitate the practices that have proved more successful around them.</p>
+<div class="doboz doboz-eset7"><div class="doboz-cim">CASE07 – Imitating launch strategies</div><div class="doboz-tartalom">
+<p>The organisations of a sector introduce new services with three kinds of strategy: <strong>A</strong> fast, full-scale launch; <strong>B</strong> gradual launch; <strong>C</strong> pilot launch. At the start 50, 30 and 20% of the organisations follow the three strategies. Every quarter the organisations move towards the more successful strategies. A fourth strategy, <strong>D</strong> (platform-based launch), is followed by nobody at the start. The success values are illustrative.</p>
+</div></div>
+<p>In the first 12 quarters the success values are <span class="math inline">\(f = (1.0,\ 1.3,\ 1.1)\)</span>. In the first step the average success is <span class="math inline">\(\bar f = 0.5\cdot1.0 + 0.3\cdot1.3 + 0.2\cdot1.1 = 1.11\)</span>, and the new shares are</p>
+<p><span class="math display">\[
+p' = \left(\frac{0.5\cdot1.0}{1.11},\ \frac{0.3\cdot1.3}{1.11},\ \frac{0.2\cdot1.1}{1.11}\right) = (0.4505,\ 0.3514,\ 0.1982).
+\]</span></p>
+<p>With the new shares the average success rises to 1.1252. The increase (0.01523) is exactly equal to the variance of success divided by its mean: <span class="math inline">\(\operatorname{Var}_p(f)/\bar f = 0.0169/1.11 = 0.01523\)</span>. This is the <strong>discrete selection identity</strong>: with constant success values, the average success increases in one step by exactly <span class="math inline">\(\operatorname{Var}_p(f)/\bar f\)</span>. The relationship is a simple version of Ronald Fisher’s <strong>fundamental theorem of natural selection</strong> <span class="citation" data-cites="fisher1930">(<a href="../references.html#ref-fisher1930" role="doc-biblioref">Fisher 1930</a>)</span>; the general case is described by the Price equation, which also includes the change in success itself <span class="citation" data-cites="price1970">(<a href="../references.html#ref-price1970" role="doc-biblioref">Price 1970</a>)</span>.</p>
+<div class="doboz doboz-hiba"><div class="doboz-cim">Fisher's theorem holds under precise conditions</div><div class="doboz-tartalom">
+<p>The statement “average success always increases” is true only if the success values do not change and do not depend on the shares of the strategies. If the environment changes, or if the success of a strategy depends on how many follow it (as in the games of Chapter <a href="22-strategic-interaction.html" class="quarto-xref"><span>22</span></a>), average success can also fall. The theorem does not say that imitation always brings improvement, but that under fixed conditions the size of the improvement depends on diversity.</p>
+</div></div>
+<div class="doboz doboz-kitekintes"><div class="doboz-cim">Fisher's theorem and Six Sigma: a contradiction?</div><div class="doboz-tartalom">
+<p>According to Fisher’s theorem the rate of improvement is proportional to diversity: the greater the variance of success, the faster the average grows. Six Sigma (Section <a href="15-monte-carlo.html#sec-hat-szigma" class="quarto-xref"><span>15.6</span></a>), on the other hand, aims precisely at reducing variation. The two pieces of advice do not contradict each other, however; they apply to different situations <span class="citation" data-cites="page_modelthinking">(<a href="../references.html#ref-page_modelthinking" role="doc-biblioref">Page, n.d.</a>)</span>. If the goal is known and stable (for example the weight tolerance of a packaging machine), variation is a loss, and reducing it improves performance. If the environment is changing, or we do not yet know which solution is the best, variety is the raw material of learning, and diversity that is eradicated too early hinders later adaptation. In the terms of Section <a href="#sec-felfedezes" class="quarto-xref"><span>24.2</span></a>: Six Sigma follows the logic of <em>exploitation</em>, Fisher’s theorem that of <em>exploration</em> <span class="citation" data-cites="march1991">(<a href="../references.html#ref-march1991" role="doc-biblioref">March 1991</a>)</span>. An organisation that works well keeps the two apart: it standardises its proven processes, and deliberately maintains variety in the areas where it experiments.</p>
+</div></div>
+<div id="fig-replikator" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-replikator-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/f25-replikator.svg" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-replikator-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;24.2: Shares of the launch strategies under replicator dynamics. In quarter 12 the environment changes, and D becomes the most successful strategy. Without replenishment D never appears (a); with 2% replenishment, 89% of the organisations follow D by quarter 30 (b).
+</figcaption>
+</figure>
+</div>
+<p>Figure <a href="#fig-replikator" class="quarto-xref"><span>24.2</span></a> also shows the change of environment after quarter 12: the success values become <span class="math inline">\(f = (1.2,\ 0.9,\ 1.0,\ 1.5)\)</span>. Strategy B, which had attracted 86% of the organisations at the time of the change, is quickly pushed back. The most important lesson, however, is about strategy D: although it is the most successful after the change, <strong>without replenishment it never appears</strong>, because a share of zero remains zero in the replicator step. The population chooses the best of the existing strategies (A), and 89% of the organisations follow it. If, on the other hand, 2% of the organisations try out a new strategy at random in every step (replenishment, “mutation”), D reaches a share of 89% by quarter 30. <strong>Imitation only chooses among options that have already been tried; for something new, exploration is needed.</strong></p>
+</section>
+<section id="sec-felfedezes" class="level2" data-number="24.2">
+<h2 data-number="24.2" class="anchored" data-anchor-id="sec-felfedezes"><span class="header-section-number">24.2</span> Exploration, exploitation and double-loop learning</h2>
+<p>James March described the tension between <strong>exploration</strong> (looking for new possibilities, experimenting) and <strong>exploitation</strong> (refining existing knowledge and applying it efficiently) as the basic dilemma of organisational learning <span class="citation" data-cites="march1991">(<a href="../references.html#ref-march1991" role="doc-biblioref">March 1991</a>)</span>. The returns of exploitation are fast and certain, those of exploration slow and uncertain; organisations therefore tend to focus too much on exploitation, which in the long run leads to a “success trap”. Figure <a href="#fig-replikator" class="quarto-xref"><span>24.2</span></a> shows the same thing: replenishment is exploration, without which the population locks itself into the best existing solution.</p>
+<div class="nyitokartya" id="kartya-D51"><div class="nk-cim">Do you fix the error, or rethink the goal as well?</div><div class="nk-tartalom">
+<p>A project keeps slipping. Every time, the team draws up a tighter schedule, but the delay remains. Finally someone asks: are we sure we have set the right goal?</p>
+<p><strong>The point:</strong> Besides correcting the error, it is worth reviewing the goals and the underlying assumptions too.</p>
+<p><strong>Question:</strong> Behind which of your recurring problems might there be a wrong assumption?</p>
+</div><div class="nk-lab"><span class="nk-statusz">Illustrative, fictional situation</span><a class="nk-gomb" href="../../practice/apps/h24-learning.html#D51" target="_blank" rel="noopener">Try it</a></div></div>
+<p>In the distinction drawn by Chris Argyris and Donald Schön, <strong>single-loop learning</strong> modifies the action while leaving the goals and the assumptions unchanged, whereas <strong>double-loop learning</strong> also reviews the goals, the norms and the underlying assumptions <span class="citation" data-cites="argyris1978 krogerus2011">(<a href="../references.html#ref-argyris1978" role="doc-biblioref">Argyris and Schön 1978</a>; <a href="../references.html#ref-krogerus2011" role="doc-biblioref">Krogerus and Tschäppeler 2011</a>)</span>. A thermostat is a single-loop learner: it adjusts the heating to the set temperature, but does not ask whether the set value is right.</p>
+<div id="fig-ketthurku" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ketthurku-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/f25-ketthurku.svg" class="img-fluid figure-img" style="width:92.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ketthurku-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;24.3: Single-loop and double-loop learning. Single-loop learning adjusts the action; double-loop learning also reviews the goals and the assumptions.
+</figcaption>
+</figure>
+</div>
+<p>Figure <a href="#fig-ketthurku" class="quarto-xref"><span>24.3</span></a> shows the two loops. For the slipping project, the single-loop answer is a tighter schedule; the double-loop question is whether the goal was realistic, whether the workload was estimated correctly, and whether the order of the tasks is right. Double-loop learning needs a safe climate in which questioning the assumptions does not count as an attack; this is the subject of Chapter <a href="25-team.html" class="quarto-xref"><span>25</span></a>. The decision journal (Section <a href="01-models.html#sec-dontesi-naplo" class="quarto-xref"><span>1.5</span></a>) is a tool of double-loop learning: the recorded assumptions can later be compared with experience.</p>
+<div class="doboz doboz-demo"><div class="doboz-cim">Try it: single-loop and double-loop learning</div><div class="doboz-tartalom">
+<p>Choose a recurring error, and decide whether to modify the action or the goal or assumption. The app uses a simple model to show how the effect of the two responses develops over several rounds.</p>
+</div><iframe class="beagyazott-demo" src="../../practice/apps/h24-learning.html#D51" title="Try it: single-loop and double-loop learning" loading="lazy" style="width:100%;height:760px;border:1px solid #d8dee6;border-radius:4px;background:#fff"></iframe><p class="demo-lab"><a href="../../practice/apps/h24-learning.html#D51" target="_blank" rel="noopener">Open in a new tab</a></p></div>
+</section>
+<section id="sec-felidezes" class="level2" data-number="24.3">
+<h2 data-number="24.3" class="anchored" data-anchor-id="sec-felidezes"><span class="header-section-number">24.3</span> Spaced recall: individual learning</h2>
+<div class="nyitokartya" id="kartya-D21"><div class="nk-cim">When should you review what you have learnt?</div><div class="nk-tartalom">
+<p>You learn the concepts of a new field the night before an important client meeting. A month later you remember almost nothing; your colleague, who went over them every few days, does.</p>
+<p><strong>The point:</strong> Repetition spread over time gives more lasting memory than the same amount of time in one block.</p>
+<p><strong>Question:</strong> Which part of your knowledge would you review regularly, and at what intervals?</p>
+</div><div class="nk-lab"><span class="nk-statusz">Illustrative, fictional situation</span><a class="nk-gomb" href="../../practice/apps/h24-learning.html#D21" target="_blank" rel="noopener">Try it</a></div></div>
+<p>It has been known since Hermann Ebbinghaus’s experiments of 1885, with Ebbinghaus as the only subject, that the probability of recalling learnt material falls rapidly with time (the <strong>forgetting curve</strong>), and that repetition slows down forgetting <span class="citation" data-cites="ebbinghaus1885">(<a href="../references.html#ref-ebbinghaus1885" role="doc-biblioref">Ebbinghaus 1885</a>)</span>; a modern replication has confirmed the result <span class="citation" data-cites="murre2015">(<a href="../references.html#ref-murre2015" role="doc-biblioref">Murre and Dros 2015</a>)</span>. The <strong>spacing effect</strong> is one of the best-supported phenomena of cognitive psychology: practice spread over time gives more lasting memory than the same amount of practice in one block <span class="citation" data-cites="cepeda2006">(<a href="../references.html#ref-cepeda2006" role="doc-biblioref">Cepeda et al. 2006</a>)</span>. The SuperMemo method, for example, schedules repetitions at increasing intervals <span class="citation" data-cites="wozniak1994">(<a href="../references.html#ref-wozniak1994" role="doc-biblioref">Wozniak and Gorzelańczyk 1994</a>)</span>.</p>
+<div id="fig-felejtes" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-felejtes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/f25-felejtes.svg" class="img-fluid figure-img" style="width:92.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-felejtes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;24.4: Illustrative forgetting curves. After each repetition forgetting slows down (the half-life doubles). The curves show the mechanism, not a generally optimal schedule.
+</figcaption>
+</figure>
+</div>
+<p>Figure <a href="#fig-felejtes" class="quarto-xref"><span>24.4</span></a> shows a simple model: the probability of recall is <span class="math inline">\(R(t) = e^{-t/s}\)</span>, where the “stability” <span class="math inline">\(s\)</span> doubles after each repetition. In reality the optimal interval between repetitions also depends on how long the knowledge has to be retained: in the large experiment by Cepeda and co-authors the optimal gap was about 20–40% of the retention period for one week’s retention, but only 5–10% for one year’s <span class="citation" data-cites="cepeda2008">(<a href="../references.html#ref-cepeda2008" role="doc-biblioref">Cepeda et al. 2008</a>)</span>.</p>
+<div class="doboz doboz-hiba"><div class="doboz-cim">The illustrative schedule is not a general optimum</div><div class="doboz-tartalom">
+<p>The repetition times in the figure are illustrative. The optimal schedule depends on the material, the learner, the desired retention period and how successful recall is; for a concrete schedule, follow the research literature on learning.</p>
+</div></div>
+<div class="doboz doboz-demo"><div class="doboz-cim">Try it: spaced recall</div><div class="doboz-tartalom">
+<p>Place the repetition times on the forgetting curve, and watch how the probability of recall changes on an exam day of your choice. The app points out that the assumption of the model (the doubling of stability) is an illustration.</p>
+</div><iframe class="beagyazott-demo" src="../../practice/apps/h24-learning.html#D21" title="Try it: spaced recall" loading="lazy" style="width:100%;height:720px;border:1px solid #d8dee6;border-radius:4px;background:#fff"></iframe><p class="demo-lab"><a href="../../practice/apps/h24-learning.html#D21" target="_blank" rel="noopener">Open in a new tab</a></p></div>
+</section>
+<section id="sec-diverzitas" class="level2" data-number="24.4">
+<h2 data-number="24.4" class="anchored" data-anchor-id="sec-diverzitas"><span class="header-section-number">24.4</span> Collective forecasting and the diversity prediction theorem</h2>
+<div class="nyitokartya" id="kartya-K22"><div class="nk-cim">Beans in a jar</div><div class="nk-tartalom">
+<p>Jack Treynor, a former editor of the financial analysts’ journal, took a jar of beans to two university classes and asked the students to guess, independently of one another, how many beans were in it. In both classes the mean of the guesses was very close to the true number, and only one or two students guessed better than the mean <span class="citation" data-cites="treynor1987">(<a href="../references.html#ref-treynor1987" role="doc-biblioref">Treynor 1987</a>)</span>. Decades later Michael Mauboussin repeated the experiment with 73 business school students. The guesses ranged from 250 to 4,100, the true number was 1,116, the mean of the guesses was 1,151 – and only two students guessed better than the group <span class="citation" data-cites="mauboussin2009">(<a href="../references.html#ref-mauboussin2009" role="doc-biblioref">Mauboussin 2009</a>)</span>.</p>
+<p><strong>The point:</strong> The estimate of the group is better the more accurate the individuals are and the more their estimates differ from one another. Errors cancel each other out if they are independent.</p>
+<p><strong>Question:</strong> How would you collect your team’s estimates so that they remain independent?</p>
+</div><div class="nk-lab"><span class="nk-statusz">Real situation, with source</span><a class="nk-gomb" href="../../practice/apps/h24-learning.html#K22" target="_blank" rel="noopener">Try it</a></div></div>
+<p>Galton’s ox and Treynor’s jar of beans show the same thing; James Surowiecki popularised the phenomenon under the name “the wisdom of crowds” <span class="citation" data-cites="surowiecki2004">(<a href="../references.html#ref-surowiecki2004" role="doc-biblioref">Surowiecki 2004</a>)</span>. When it works is stated by a simple but exact identity.</p>
+<div class="doboz doboz-fogalom"><div class="doboz-cim">Diversity prediction theorem</div><div class="doboz-tartalom">
+<p>Let <span class="math inline">\(x_1,\dots,x_n\)</span> be the individual estimates, <span class="math inline">\(\bar x\)</span> their mean and <span class="math inline">\(\theta\)</span> the true value. Then</p>
+<p><span class="math display">\[
+\underbrace{(\bar x - \theta)^2}_{\text{error of the group}} \;=\; \underbrace{\frac1n\sum_{i=1}^n (x_i - \theta)^2}_{\text{average individual error}} \;-\; \underbrace{\frac1n\sum_{i=1}^n (x_i - \bar x)^2}_{\text{diversity}}.
+\]</span></p>
+<p>The squared error of the group mean equals the average individual squared error minus the diversity (variance) of the estimates <span class="citation" data-cites="page2007 hong2004 krogh1995">(<a href="../references.html#ref-page2007" role="doc-biblioref">Page 2007</a>; <a href="../references.html#ref-hong2004" role="doc-biblioref">Hong and Page 2004</a>; <a href="../references.html#ref-krogh1995" role="doc-biblioref">Krogh and Vedelsby 1995</a>)</span>.</p>
+</div></div>
+<p>Although the literature calls it a <strong>theorem</strong>, the relationship is an identity. Mathematically it is simple – a decomposition of the squared error – but its consequence goes deep: the accuracy of the group rests on two independent factors, the knowledge of the individuals and the diversity of the estimates.</p>
+<div id="fig-diverzitas" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-diverzitas-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/f25-diverzitas.svg" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-diverzitas-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;24.5: The diversity prediction theorem on the example of CASE04. The average of the individual errors (1275.0) is the sum of the diversity (1205.6) and the error of the group mean (69.4).
+</figcaption>
+</figure>
+</div>
+<p>In the customer service case of CASE04 (Chapter <a href="17-data-causality.html" class="quarto-xref"><span>17</span></a>) three forecasters estimate the number of customers for the next day: 480, 545 and 560; the actual value is 520 (Figure <a href="#fig-diverzitas" class="quarto-xref"><span>24.5</span></a>). The average of the individual squared errors is <span class="math inline">\((40^2 + 25^2 + 40^2)/3 = 1275.0\)</span>. The mean of the estimates is 528.3, and its squared error is 69.4. The diversity is 1205.6, and indeed <span class="math inline">\(1275.0 = 1205.6 + 69.4\)</span>; the discrepancy in the numerical check is of the order of <span class="math inline">\(10^{-12}\)</span>, that is, machine precision. The group is therefore much better than its average member, because the estimates differ considerably and <strong>err in opposite directions</strong>.</p>
+<p>Two consequences of the identity are important. First, the group mean is <strong>never worse</strong> than the average individual (diversity is not negative). Second, the group is good if the individuals are accurate <strong>and</strong> different. Diversity alone is not enough, and neither is accuracy.</p>
+</section>
+<section id="sec-korrelalt" class="level2" data-number="24.5">
+<h2 data-number="24.5" class="anchored" data-anchor-id="sec-korrelalt"><span class="header-section-number">24.5</span> Correlated errors, conformity and group discussion</h2>
+<p>If the forecasters err in the same direction, diversity is small and averaging hardly helps. If the three estimates are 540, 548 and 556, the average individual error is 826.7, the diversity only 42.7, and the error of the group mean 784.0: the group is hardly better than its average member. Typical sources of correlated errors are a shared data source, shared training and methods, and <strong>social influence</strong>.</p>
+<p>In the experiment by Lorenz and co-authors, information about nothing more than the estimates of the others was enough to impair the participants’ estimates: the estimates moved closer together, diversity fell, the accuracy of the group did not improve, and meanwhile the participants grew more confident <span class="citation" data-cites="lorenz2011">(<a href="../references.html#ref-lorenz2011" role="doc-biblioref">Lorenz et al. 2011</a>)</span>. Irving Janis described the phenomenon of <strong>groupthink</strong>: cohesive groups tend to suppress dissenting opinions and to overestimate the correctness of their own decisions <span class="citation" data-cites="janis1972">(<a href="../references.html#ref-janis1972" role="doc-biblioref">Janis 1972</a>)</span>.</p>
+<p>The practical lesson concerns the order in which estimates are collected. <strong>Independent individual estimates first</strong>, discussion only afterwards. The value of the discussion is that it brings to the surface the information and the arguments behind the differing estimates; if we talk first and estimate only afterwards, the diversity may be lost. In Philip Tetlock’s forecasting tournaments the best results were achieved by teams that started from independent estimates, then got to know one another’s arguments and updated their estimates <span class="citation" data-cites="tetlock2015">(<a href="../references.html#ref-tetlock2015" role="doc-biblioref">Tetlock and Gardner 2015</a>)</span>.</p>
+<div class="doboz doboz-demo"><div class="doboz-cim">Try it: collective forecasting and the replicator step</div><div class="doboz-tartalom">
+<p>First enter your own estimate of the number of customers for the next day, then move the estimates of the three forecasters and the actual value. The app continuously checks the diversity prediction theorem. In the replicator view you can set the success values, the time of the change of environment and the rate of replenishment.</p>
+</div><iframe class="beagyazott-demo" src="../../practice/apps/h24-learning.html#K22" title="Try it: collective forecasting and the replicator step" loading="lazy" style="width:100%;height:900px;border:1px solid #d8dee6;border-radius:4px;background:#fff"></iframe><p class="demo-lab"><a href="../../practice/apps/h24-learning.html#K22" target="_blank" rel="noopener">Open in a new tab</a></p></div>
+</section>
+<section id="sec-modellportfolio" class="level2" data-number="24.6">
+<h2 data-number="24.6" class="anchored" data-anchor-id="sec-modellportfolio"><span class="header-section-number">24.6</span> Model portfolio and assumption-based model choice</h2>
+<p>The diversity prediction theorem holds not only for human estimates but also for models. If we apply several models resting on different assumptions to the same question, and compare or average their results, the differing errors of the models partly cancel each other out. This is the basic idea of <strong>many-model thinking</strong> <span class="citation" data-cites="page2018">(<a href="../references.html#ref-page2018" role="doc-biblioref">Page 2018</a>)</span>.</p>
+<p>The best-known business evidence for the idea is the Netflix Prize. In October 2006 Netflix offered one million dollars to whoever could predict users’ film ratings at least 10% more accurately than the company’s own recommender system, and published some one hundred million anonymised ratings for the purpose. The competition lasted almost three years, and more than forty thousand teams from 186 countries took part <span class="citation" data-cites="netflix2009">(<a href="../references.html#ref-netflix2009" role="doc-biblioref">Netflix, Inc. 2009</a>)</span>. The winner, a team called BellKor’s Pragmatic Chaos, was itself an alliance of three earlier competitors, and its solution was a combination of several hundred different models: neighbourhood methods, matrix factorisations and models handling temporal effects <span class="citation" data-cites="koren2009">(<a href="../references.html#ref-koren2009" role="doc-biblioref">Koren 2009</a>)</span>. The runner-up, a team with the telling name The Ensemble, achieved an equally accurate result; what decided the matter was that the winners had submitted their solution 20 minutes earlier. The two best teams thus proved the same lesson: what won was not a single model, however sophisticated, but the combination of many models making different errors. The chapters of this book have followed the same practice: we analysed the vehicle choice of CASE02 with the additive value model, AHP, TOPSIS, PROMETHEE and ELECTRE as well, and in Chapter <a href="12-group-robustness.html" class="quarto-xref"><span>12</span></a> the comparison of the results showed how robust the ranking is.</p>
+<p>There are three considerations when putting together a model portfolio. <strong>Difference in assumptions:</strong> the models should capture different mechanisms (for example a Markov model and a system dynamics model); the errors of models that differ only in their parameters are strongly correlated. <strong>Accuracy:</strong> every model has to be reliable within its own range of validity. <strong>Assumption-based choice:</strong> if the models disagree, we should not average blindly, but ask which model’s assumptions fit the concrete situation better; this is double-loop learning at the level of models.</p>
+<div class="doboz doboz-osszefoglalo"><div class="doboz-cim">Summary</div><div class="doboz-tartalom">
+<ul>
+<li>In replicator dynamics the share of the strategies changes in proportion to their relative success; with constant success values the average success increases in one step by exactly <span class="math inline">\(\operatorname{Var}_p(f)/\bar f\)</span>.</li>
+<li>A strategy that nobody follows at the start never appears through imitation: for something new, exploration (replenishment) is needed.</li>
+<li>The balance between exploration and exploitation is the basic question of organisational learning; double-loop learning also reviews the goals and the assumptions.</li>
+<li>Repetition spread over time gives more lasting knowledge; the concrete schedule depends on the retention goal.</li>
+<li>According to the diversity prediction theorem, the error of the group mean is the average individual error minus the diversity; the group is good if its members are accurate and different.</li>
+<li>Correlated errors and social influence reduce diversity; independent estimates first, discussion afterwards.</li>
+<li>A model portfolio consists of models that differ in their assumptions and are accurate within their own range; where they disagree, they prompt us to review the assumptions.</li>
+</ul>
+</div></div>
+<div class="doboz doboz-onell"><div class="doboz-cim">Check yourself</div><div class="doboz-tartalom">
+<ol type="1">
+<li>Calculate a replicator step with the shares <span class="math inline">\(p = (0.6,\ 0.4)\)</span> and the success values <span class="math inline">\(f = (1.0,\ 1.5)\)</span>.</li>
+<li>Why does strategy D not appear without replenishment, although it is the most successful?</li>
+<li>What is the difference between single-loop and double-loop learning in the case of a recurring delay?</li>
+<li>Four estimates: 90, 100, 110, 120; the true value is 100. Check the diversity prediction theorem.</li>
+<li>Why is it worth collecting the estimates before the discussion?</li>
+</ol>
+<details class="megoldas"><summary>Solution</summary>
+<ol type="1">
+<li><span class="math inline">\(\bar f = 0.6 + 0.6 = 1.2\)</span>; <span class="math inline">\(p' = (0.6/1.2,\ 0.6/1.2) = (0.5,\ 0.5)\)</span>.</li>
+<li>Because the replicator step multiplies the share by the success: a share of zero remains zero. The population chooses only among strategies that are already being followed.</li>
+<li>Single-loop learning modifies the action (a tighter schedule); double-loop learning also reviews the goal and the assumptions (whether the goal is realistic, whether the estimate of the workload is right).</li>
+<li>Mean 105, error of the group <span class="math inline">\(5^2 = 25\)</span>. Average individual error <span class="math inline">\((100 + 0 + 100 + 400)/4 = 150\)</span>. Diversity <span class="math inline">\((225 + 25 + 25 + 225)/4 = 125\)</span>. Indeed <span class="math inline">\(25 = 150 - 125\)</span>.</li>
+<li>Because discussion brings the estimates closer together, reduces diversity, and may increase the error of the group mean. Once the independent estimates have been collected, discussion brings to the surface the arguments behind the differences.</li>
+</ol>
+</details>
+</div></div>
+<div class="doboz doboz-forras"><div class="doboz-cim">Further reading</div><div class="doboz-tartalom">
+<ul>
+<li>Page, S. E. (2018): <em>The Model Thinker</em> – many-model thinking, replicator dynamics, diversity prediction theorem <span class="citation" data-cites="page2018">(<a href="../references.html#ref-page2018" role="doc-biblioref">Page 2018</a>)</span>.</li>
+<li>March, J. G. (1991): Exploration and exploitation in organizational learning <span class="citation" data-cites="march1991">(<a href="../references.html#ref-march1991" role="doc-biblioref">March 1991</a>)</span>.</li>
+<li>Argyris, C., Schön, D. A. (1978): <em>Organizational Learning</em> – double-loop learning <span class="citation" data-cites="argyris1978">(<a href="../references.html#ref-argyris1978" role="doc-biblioref">Argyris and Schön 1978</a>)</span>.</li>
+<li>Cepeda, N. J. et al.&nbsp;(2006, 2008) – the spacing effect <span class="citation" data-cites="cepeda2006 cepeda2008">(<a href="../references.html#ref-cepeda2006" role="doc-biblioref">Cepeda et al. 2006</a>, <a href="../references.html#ref-cepeda2008" role="doc-biblioref">2008</a>)</span>.</li>
+<li>Galton, F. (1907); Wallis, K. F. (2014) – the ox-weighing competition and its re-analysis <span class="citation" data-cites="galton1907 wallis2014">(<a href="../references.html#ref-galton1907" role="doc-biblioref">Galton 1907</a>; <a href="../references.html#ref-wallis2014" role="doc-biblioref">Wallis 2014</a>)</span>.</li>
+<li>Treynor, J. L. (1987); Mauboussin, M. J. (2009) – the bean jar experiment <span class="citation" data-cites="treynor1987 mauboussin2009">(<a href="../references.html#ref-treynor1987" role="doc-biblioref">Treynor 1987</a>; <a href="../references.html#ref-mauboussin2009" role="doc-biblioref">Mauboussin 2009</a>)</span>.</li>
+<li>Lorenz, J. et al.&nbsp;(2011): How social influence can undermine the wisdom of crowd effect <span class="citation" data-cites="lorenz2011">(<a href="../references.html#ref-lorenz2011" role="doc-biblioref">Lorenz et al. 2011</a>)</span>.</li>
+<li>Koren, Y. (2009); Netflix (2009) – the Netflix Prize and the combination of models <span class="citation" data-cites="koren2009 netflix2009">(<a href="../references.html#ref-koren2009" role="doc-biblioref">Koren 2009</a>; <a href="../references.html#ref-netflix2009" role="doc-biblioref">Netflix, Inc. 2009</a>)</span>.</li>
+</ul>
+</div></div>
+<div class="doboz doboz-labor"><div class="doboz-cim">Exercise</div><div class="doboz-tartalom">
+<p>In Exercise 24 of <em>Deciding in Practice</em> you can use the learning app (H24) to try out replicator dynamics, double-loop learning, spaced recall and the diversity prediction theorem. The E24 workbook calculates the diversity prediction theorem and a replicator step with visible formulas; the N24 notebook simulates the replicator paths with a change of environment and replenishment.</p>
+</div></div>
+
+
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-argyris1978" class="csl-entry" role="listitem">
+Argyris, Chris, and Donald A. Schön. 1978. <em>Organizational Learning: A Theory of Action Perspective</em>. Addison-Wesley.
+</div>
+<div id="ref-cepeda2006" class="csl-entry" role="listitem">
+Cepeda, Nicholas J., Harold Pashler, Edward Vul, John T. Wixted, and Doug Rohrer. 2006. <span>‘Distributed Practice in Verbal Recall Tasks: A Review and Quantitative Synthesis’</span>. <em>Psychological Bulletin</em> 132 (3): 354–80. <a href="https://doi.org/10.1037/0033-2909.132.3.354">https://doi.org/10.1037/0033-2909.132.3.354</a>.
+</div>
+<div id="ref-cepeda2008" class="csl-entry" role="listitem">
+Cepeda, Nicholas J., Edward Vul, Doug Rohrer, John T. Wixted, and Harold Pashler. 2008. <span>‘Spacing Effects in Learning: A Temporal Ridgeline of Optimal Retention’</span>. <em>Psychological Science</em> 19 (11): 1095–102. <a href="https://doi.org/10.1111/j.1467-9280.2008.02209.x">https://doi.org/10.1111/j.1467-9280.2008.02209.x</a>.
+</div>
+<div id="ref-ebbinghaus1885" class="csl-entry" role="listitem">
+Ebbinghaus, Hermann. 1885. <em>Über Das Gedächtnis: Untersuchungen Zur Experimentellen Psychologie</em>. Duncker &amp; Humblot.
+</div>
+<div id="ref-fisher1930" class="csl-entry" role="listitem">
+Fisher, Ronald A. 1930. <em>The Genetical Theory of Natural Selection</em>. Clarendon Press.
+</div>
+<div id="ref-galton1907" class="csl-entry" role="listitem">
+Galton, Francis. 1907. <span>‘Vox Populi’</span>. <em>Nature</em> 75 (1949): 450–51. <a href="https://doi.org/10.1038/075450a0">https://doi.org/10.1038/075450a0</a>.
+</div>
+<div id="ref-hofbauer1998" class="csl-entry" role="listitem">
+Hofbauer, Josef, and Karl Sigmund. 1998. <em>Evolutionary Games and Population Dynamics</em>. Cambridge University Press.
+</div>
+<div id="ref-hong2004" class="csl-entry" role="listitem">
+Hong, Lu, and Scott E. Page. 2004. <span>‘Groups of Diverse Problem Solvers Can Outperform Groups of High-Ability Problem Solvers’</span>. <em>Proceedings of the National Academy of Sciences</em> 101 (46): 16385–89. <a href="https://doi.org/10.1073/pnas.0403723101">https://doi.org/10.1073/pnas.0403723101</a>.
+</div>
+<div id="ref-janis1972" class="csl-entry" role="listitem">
+Janis, Irving L. 1972. <em>Victims of Groupthink</em>. Houghton Mifflin.
+</div>
+<div id="ref-koren2009" class="csl-entry" role="listitem">
+Koren, Yehuda. 2009. <em>The <span>BellKor</span> Solution to the <span>Netflix</span> Grand Prize</em>. Netflix Prize.
+</div>
+<div id="ref-krogerus2011" class="csl-entry" role="listitem">
+Krogerus, Mikael, and Roman Tschäppeler. 2011. <em>The Decision Book: Fifty Models for Strategic Thinking</em>. Translated by Jenny Piening. Profile Books.
+</div>
+<div id="ref-krogh1995" class="csl-entry" role="listitem">
+Krogh, Anders, and Jesper Vedelsby. 1995. <span>‘Neural Network Ensembles, Cross Validation, and Active Learning’</span>. <em>Advances in Neural Information Processing Systems 7</em>, 231–38.
+</div>
+<div id="ref-lorenz2011" class="csl-entry" role="listitem">
+Lorenz, Jan, Heiko Rauhut, Frank Schweitzer, and Dirk Helbing. 2011. <span>‘How Social Influence Can Undermine the Wisdom of Crowd Effect’</span>. <em>Proceedings of the National Academy of Sciences</em> 108 (22): 9020–25. <a href="https://doi.org/10.1073/pnas.1008636108">https://doi.org/10.1073/pnas.1008636108</a>.
+</div>
+<div id="ref-march1991" class="csl-entry" role="listitem">
+March, James G. 1991. <span>‘Exploration and Exploitation in Organizational Learning’</span>. <em>Organization Science</em> 2 (1): 71–87. <a href="https://doi.org/10.1287/orsc.2.1.71">https://doi.org/10.1287/orsc.2.1.71</a>.
+</div>
+<div id="ref-mauboussin2009" class="csl-entry" role="listitem">
+Mauboussin, Michael J. 2009. <em>Think Twice: Harnessing the Power of Counterintuition</em>. Harvard Business Press.
+</div>
+<div id="ref-murre2015" class="csl-entry" role="listitem">
+Murre, Jaap M. J., and Joeri Dros. 2015. <span>‘Replication and Analysis of <span>Ebbinghaus’</span> Forgetting Curve’</span>. <em>PLoS ONE</em> 10 (7): e0120644. <a href="https://doi.org/10.1371/journal.pone.0120644">https://doi.org/10.1371/journal.pone.0120644</a>.
+</div>
+<div id="ref-netflix2009" class="csl-entry" role="listitem">
+Netflix, Inc. 2009. <em>Netflix Awards $1 Million <span>Netflix Prize</span> and Announces Second $1 Million Challenge</em>. Press release (PR Newswire), New York, 21 September 2009.
+</div>
+<div id="ref-page2007" class="csl-entry" role="listitem">
+Page, Scott E. 2007. <em>The Difference: How the Power of Diversity Creates Better Groups, Firms, Schools, and Societies</em>. Princeton University Press.
+</div>
+<div id="ref-page2018" class="csl-entry" role="listitem">
+Page, Scott E. 2018. <em>The Model Thinker: What You Need to Know to Make Data Work for You</em>. Basic Books.
+</div>
+<div id="ref-page_modelthinking" class="csl-entry" role="listitem">
+Page, Scott E. n.d. <em>Model Thinking</em>. Michigan Online, University of Michigan, online kurzus. <a href="https://online.umich.edu/courses/model-thinking/">https://online.umich.edu/courses/model-thinking/</a>.
+</div>
+<div id="ref-price1970" class="csl-entry" role="listitem">
+Price, George R. 1970. <span>‘Selection and Covariance’</span>. <em>Nature</em> 227: 520–21. <a href="https://doi.org/10.1038/227520a0">https://doi.org/10.1038/227520a0</a>.
+</div>
+<div id="ref-surowiecki2004" class="csl-entry" role="listitem">
+Surowiecki, James. 2004. <em>The Wisdom of Crowds</em>. Doubleday.
+</div>
+<div id="ref-taylor1978" class="csl-entry" role="listitem">
+Taylor, Peter D., and Leo B. Jonker. 1978. <span>‘Evolutionary Stable Strategies and Game Dynamics’</span>. <em>Mathematical Biosciences</em> 40 (1–2): 145–56. <a href="https://doi.org/10.1016/0025-5564(78)90077-9">https://doi.org/10.1016/0025-5564(78)90077-9</a>.
+</div>
+<div id="ref-tetlock2015" class="csl-entry" role="listitem">
+Tetlock, Philip E., and Dan Gardner. 2015. <em>Superforecasting: The Art and Science of Prediction</em>. Crown.
+</div>
+<div id="ref-treynor1987" class="csl-entry" role="listitem">
+Treynor, Jack L. 1987. <span>‘Market Efficiency and the Bean Jar Experiment’</span>. <em>Financial Analysts Journal</em> 43 (3): 50–53. <a href="https://doi.org/10.2469/faj.v43.n3.50">https://doi.org/10.2469/faj.v43.n3.50</a>.
+</div>
+<div id="ref-wallis2014" class="csl-entry" role="listitem">
+Wallis, Kenneth F. 2014. <span>‘Revisiting <span class="nocase">Francis Galton’s</span> Forecasting Competition’</span>. <em>Statistical Science</em> 29 (3): 420–24. <a href="https://doi.org/10.1214/14-STS468">https://doi.org/10.1214/14-STS468</a>.
+</div>
+<div id="ref-wozniak1994" class="csl-entry" role="listitem">
+Wozniak, Piotr A., and Edward J. Gorzelańczyk. 1994. <span>‘Optimization of Repetition Spacing in the Practice of Learning’</span>. <em>Acta Neurobiologiae Experimentalis</em> 54 (1): 59–62.
+</div>
+</div>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/complexsystemsintelligence\.github\.io\/modellalapu-donteshozas\/en\/handbook\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../chapters/23-cooperation.html" class="pagination-link" aria-label="Cooperation, common resources and mechanism design">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Cooperation, common resources and mechanism design</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../chapters/25-team.html" class="pagination-link" aria-label="Team, motivation, conflict and the leader's decision">
+        <span class="nav-page-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Team, motivation, conflict and the leader’s decision</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>© 2026 János Abonyi · University of Pannonia · CC BY-NC-SA 4.0</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/ComplexSystemsIntelligence/modellalapu-donteshozas/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></div>
+    <div class="nav-footer-right">
+<p><a href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/practice/">Deciding in Practice</a> · <a href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/practice/apps/cards.html" target="_blank" rel="noopener">Card browser</a></p>
+</div>
+  </div>
+</footer>
+
+
+
+
+<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

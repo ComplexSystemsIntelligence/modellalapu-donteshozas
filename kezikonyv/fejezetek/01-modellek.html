@@ -1,0 +1,1486 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="hu" xml:lang="hu"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="Nyílt hozzáférésű tankönyv arról, hogyan válasszunk és használjunk modelleket egy döntési helyzetben: a probléma megfogalmazásától a többkritériumos értékelésen, a bizonytalanság, a dinamika és a stratégiai kölcsönhatás modellezésén át az ellenőrizhető, felülvizsgálható döntési javaslatig.">
+
+<title>1&nbsp; Miért és hogyan gondolkodunk modellekkel? – Modellalapú döntéshozatal</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../fejezetek/02-problema.html" rel="next">
+<link href="../index.html" rel="prev">
+<link href="../assets/logo/pe-favicon.png" rel="icon" type="image/png">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-18038207a4bfd50187eff2b2f0526436.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-8187b262a145b32fbb858808a975f018.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Nincs találat",
+    "search-matching-documents-text": "találat",
+    "search-copy-link-title": "Keresési hivatkozás másolása",
+    "search-hide-matches-text": "További találatok elrejtése",
+    "search-more-match-text": "további találat ebben a fejezetben",
+    "search-more-matches-text": "további találat ebben a fejezetben",
+    "search-clear-button-title": "Törlés",
+    "search-text-placeholder": "Keresés a könyvben",
+    "search-detached-cancel-button-title": "Mégse",
+    "search-submit-button-title": "Keresés",
+    "search-label": "Keresés"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+<script data-goatcounter="https://complexsystemsintelligence.goatcounter.com/count" async="" src="//gc.zgo.at/count.js"></script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<meta property="og:title" content="1&nbsp; Miért és hogyan gondolkodunk modellekkel? – Modellalapú döntéshozatal">
+<meta property="og:description" content="Nyílt hozzáférésű tankönyv arról, hogyan válasszunk és használjunk modelleket egy döntési helyzetben: a probléma megfogalmazásától a többkritériumos értékelésen, a bizonytalanság, a dinamika és a stratégiai kölcsönhatás modellezésén át az ellenőrizhető, felülvizsgálható döntési javaslatig.">
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/kezikonyv/abrak/gen/terkep-01.svg">
+<meta property="og:site_name" content="Modellalapú döntéshozatal">
+<link rel="alternate" hreflang="hu" href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/kezikonyv/fejezetek/01-modellek.html"><link rel="alternate" hreflang="en" href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/handbook/chapters/01-models.html"><link rel="alternate" hreflang="x-default" href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/handbook/chapters/01-models.html"></head>
+
+<body class="nav-sidebar docked nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/">
+    <span class="navbar-title">Modellalapú döntéshozatal</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Navigáció ki/be" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link active" href="../index.html" aria-current="page"> 
+<span class="menu-text">Tankönyv</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/"> 
+<span class="menu-text">Döntés közben</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/handbook/chapters/01-models.html"> 
+<span class="menu-text">English</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://complexsystemsintelligence.github.io/#textbooks"> 
+<span class="menu-text">Összes tankönyv</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+    <a href="https://github.com/ComplexSystemsIntelligence/modellalapu-donteshozas/tree/main/kezikonyv/" title="Forráskód" class="quarto-navigation-tool px-1" aria-label="Forráskód"><i class="bi bi-github"></i></a>
+    <div class="dropdown">
+      <a href="" title="Letöltés" id="quarto-navigation-tool-dropdown-0" class="quarto-navigation-tool dropdown-toggle px-1" data-bs-toggle="dropdown" aria-expanded="false" role="link" aria-label="Letöltés"><i class="bi bi-download"></i></a>
+      <ul class="dropdown-menu" aria-labelledby="quarto-navigation-tool-dropdown-0">
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="../modellalapu-donteshozas.pdf">
+              <i class="bi bi-file-pdf pe-1"></i>
+            Letöltés PDF
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="../modellalapu-donteshozas.epub">
+              <i class="bi bi-journal pe-1"></i>
+            Letöltés ePub
+            </a>
+          </li>
+      </ul>
+    </div>
+</div>
+            <div id="quarto-search" class="" title="Keresés"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Oldalsáv ki/be" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../fejezetek/01-modellek.html">I. rész – A döntési helyzet megértése</a></li><li class="breadcrumb-item"><a href="../fejezetek/01-modellek.html"><span class="chapter-number">1.</span>&nbsp; <span class="chapter-title">Miért és hogyan gondolkodunk modellekkel?</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Section">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/" class="sidebar-logo-link">
+      <img src="../assets/logo/pe-cimer-nevjel-fekvo-kek.svg" alt="Pannon Egyetem" class="sidebar-logo light-content py-0 d-lg-inline d-none">
+      <img src="../assets/logo/pe-cimer-nevjel-fekvo-kek.svg" alt="Pannon Egyetem" class="sidebar-logo dark-content py-0 d-lg-inline d-none">
+      </a>
+      </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Előszó</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">I. rész – A döntési helyzet megértése</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/01-modellek.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">1.</span>&nbsp; <span class="chapter-title">Miért és hogyan gondolkodunk modellekkel?</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/02-problema.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2.</span>&nbsp; <span class="chapter-title">A döntési probléma megfogalmazása</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/03-itelet.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3.</span>&nbsp; <span class="chapter-title">Emberi ítélet, önismeret és döntési torzítások</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/04-alternativak.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4.</span>&nbsp; <span class="chapter-title">Lehetőségek előállítása és kreatív problémamegoldás</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">II. rész – Személyes és stratégiai áttekintés</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/05-prioritasok.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5.</span>&nbsp; <span class="chapter-title">Személyes célok, figyelem és prioritások</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/06-strategia.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6.</span>&nbsp; <span class="chapter-title">Stratégiai helyzetkép és portfóliógondolkodás</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">III. rész – Többkritériumos döntéstámogatás</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/07-kriteriumok.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7.</span>&nbsp; <span class="chapter-title">Kritériumok, mérési skálák és kizáró feltételek</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/08-ertekfuggvenyek.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8.</span>&nbsp; <span class="chapter-title">Értékfüggvények, súlyok és additív értékelés</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/09-ahp.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9.</span>&nbsp; <span class="chapter-title">AHP: páronkénti összehasonlítás</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/10-topsis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10.</span>&nbsp; <span class="chapter-title">TOPSIS és az ideális megoldás közelsége</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/11-outranking.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11.</span>&nbsp; <span class="chapter-title">Outranking: PROMETHEE és ELECTRE</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/12-csoport-robusztussag.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12.</span>&nbsp; <span class="chapter-title">Csoportos döntés, érzékenység és robusztusság</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/13-portfolio.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13.</span>&nbsp; <span class="chapter-title">Erőforrás-elosztás és többcélú optimalizálás</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">IV. rész – Bizonytalanság és információ</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/14-dontesi-fak.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14.</span>&nbsp; <span class="chapter-title">Döntési fák, valószínűség és az információ értéke</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/15-monte-carlo.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15.</span>&nbsp; <span class="chapter-title">Monte Carlo-szimuláció és bizonytalan következmények</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/16-mely-bizonytalansag.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16.</span>&nbsp; <span class="chapter-title">Mély bizonytalanság, ritka esemény és robusztus döntés</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">V. rész – Adatok, idő és összetett rendszerek</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/17-adatok-oksag.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17.</span>&nbsp; <span class="chapter-title">Adatok, előrejelzés, okság és modellvalidálás</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/18-idobeli-kovetkezmenyek.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18.</span>&nbsp; <span class="chapter-title">Rendszerdinamika: készletek, visszacsatolás, stabilitás és káosz</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/19-allapotvaltasok.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19.</span>&nbsp; <span class="chapter-title">Állapotváltások és szekvenciális döntések</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/20-diffuzio.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20.</span>&nbsp; <span class="chapter-title">Fordulópontok, diffúzió és útfüggőség</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/21-halozatok.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21.</span>&nbsp; <span class="chapter-title">Hálózatok, aggregáció és emergens következmények</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">VI. rész – Más szereplők, együttműködés és tanulás</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/22-strategiai-kolcsonhatas.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22.</span>&nbsp; <span class="chapter-title">Stratégiai kölcsönhatások</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/23-egyuttmukodes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23.</span>&nbsp; <span class="chapter-title">Együttműködés, közös erőforrás és mechanizmustervezés</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/24-tanulas.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24.</span>&nbsp; <span class="chapter-title">Tanulás, közös előrejelzés és többmodellű gondolkodás</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/25-csapat.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25.</span>&nbsp; <span class="chapter-title">Csapat, motiváció, konfliktus és vezetői döntés</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-7-label">VII. rész – MI-támogatás és integrált döntési gyakorlat</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/26-mi-tamogatas.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26.</span>&nbsp; <span class="chapter-title">MI-támogatás a döntési folyamatban</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/27-integralt-muhely.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">27.</span>&nbsp; <span class="chapter-title">Integrált döntés: a kérdéstől a feltételes ajánlásig</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../irodalom.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Irodalom</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" aria-controls="quarto-sidebar-section-8" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-8-label">Függelékek</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-8" aria-labelledby="quarto-sidebar-section-8-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fuggelek/a-matematika.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A.</span>&nbsp; <span class="chapter-title">Matematikai alapok</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fuggelek/b-python.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B.</span>&nbsp; <span class="chapter-title">Rövid Python-útmutató</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fuggelek/c-eszkozok.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">C.</span>&nbsp; <span class="chapter-title">Digitális eszközök: alkalmazások, munkafüzetek és notebookok</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fuggelek/d-esetek.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">D.</span>&nbsp; <span class="chapter-title">A könyv esetei és adatai</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fuggelek/e-modelltar.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">E.</span>&nbsp; <span class="chapter-title">Modelltár</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fuggelek/f-fogalomtar.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">F.</span>&nbsp; <span class="chapter-title">Fogalomtár</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Ezen az oldalon</h2>
+   
+  <ul>
+  <li><a href="#sec-modell-fogalma" id="toc-sec-modell-fogalma" class="nav-link active" data-scroll-target="#sec-modell-fogalma"><span class="header-section-number">1.1.</span> Mi a modell?</a></li>
+  <li><a href="#sec-modellszerepek" id="toc-sec-modellszerepek" class="nav-link" data-scroll-target="#sec-modellszerepek"><span class="header-section-number">1.2.</span> Milyen modellek vannak?</a></li>
+  <li><a href="#sec-tobb-nezopont" id="toc-sec-tobb-nezopont" class="nav-link" data-scroll-target="#sec-tobb-nezopont"><span class="header-section-number">1.3.</span> Egy válság, három modell</a>
+  <ul class="collapse">
+  <li><a href="#sec-harom-nezopont-laptop" id="toc-sec-harom-nezopont-laptop" class="nav-link" data-scroll-target="#sec-harom-nezopont-laptop"><span class="header-section-number">1.3.1.</span> Ugyanez a te asztalodon</a></li>
+  </ul></li>
+  <li><a href="#sec-modell-osszetevoi" id="toc-sec-modell-osszetevoi" class="nav-link" data-scroll-target="#sec-modell-osszetevoi"><span class="header-section-number">1.4.</span> Feltevés, mechanizmus, adat és preferencia</a></li>
+  <li><a href="#sec-dontesi-naplo" id="toc-sec-dontesi-naplo" class="nav-link" data-scroll-target="#sec-dontesi-naplo"><span class="header-section-number">1.5.</span> A döntési folyamat és a döntési napló</a></li>
+  <li><a href="#sec-modellekbe-vetett-hit" id="toc-sec-modellekbe-vetett-hit" class="nav-link" data-scroll-target="#sec-modellekbe-vetett-hit"><span class="header-section-number">1.6.</span> Mennyire bízhatsz a modellekben?</a>
+  <ul class="collapse">
+  <li><a href="#sec-modellek-modellje" id="toc-sec-modellek-modellje" class="nav-link" data-scroll-target="#sec-modellek-modellje"><span class="header-section-number">1.6.1.</span> Amikor a bevált modell cserben hagy</a></li>
+  <li><a href="#sec-elemzes-melysege" id="toc-sec-elemzes-melysege" class="nav-link" data-scroll-target="#sec-elemzes-melysege"><span class="header-section-number">1.6.2.</span> Mennyi gondolkodást érdemes egy döntésbe fektetni?</a></li>
+  <li><a href="#sec-kovetkezo-modell" id="toc-sec-kovetkezo-modell" class="nav-link" data-scroll-target="#sec-kovetkezo-modell"><span class="header-section-number">1.6.3.</span> Ugyanaz a probléma, három nézet</a></li>
+  </ul></li>
+  <li><a href="#sec-konyv-hasznalata" id="toc-sec-konyv-hasznalata" class="nav-link" data-scroll-target="#sec-konyv-hasznalata"><span class="header-section-number">1.7.</span> A könyv és a digitális eszközök használata</a></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/ComplexSystemsIntelligence/modellalapu-donteshozas/edit/main/kezikonyv/fejezetek/01-modellek.qmd" class="toc-action"><i class="bi bi-github"></i>Oldal szerkesztése</a></li><li><a href="https://github.com/ComplexSystemsIntelligence/modellalapu-donteshozas/issues/new" class="toc-action"><i class="bi empty"></i>Hiba vagy javaslat bejelentése</a></li><li><a href="https://github.com/ComplexSystemsIntelligence/modellalapu-donteshozas/blob/main/kezikonyv/fejezetek/01-modellek.qmd" class="toc-action"><i class="bi empty"></i>Forrás megtekintése</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../fejezetek/01-modellek.html">I. rész – A döntési helyzet megértése</a></li><li class="breadcrumb-item"><a href="../fejezetek/01-modellek.html"><span class="chapter-number">1.</span>&nbsp; <span class="chapter-title">Miért és hogyan gondolkodunk modellekkel?</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-modellek" class="quarto-section-identifier"><span class="chapter-number">1.</span>&nbsp; <span class="chapter-title">Miért és hogyan gondolkodunk modellekkel?</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><img src="../abrak/gen/terkep-01.svg" class="img-fluid" style="width:96.0%"></p>
+<div class="nyitokartya nyitotortenet" id="kartya-F01"><div class="nk-felirat">Nyitótörténet</div><div class="nk-cim">Tizenhárom nap</div><div class="nk-tartalom">
+<p>1962. október 16-án reggel John F. Kennedy elé fényképeket tesznek. Két nappal korábban egy U-2 felderítőgép Kuba nyugati része fölött repült, és a képeken egyértelműen kivehetők a közepes hatótávolságú szovjet rakéták épülő indítóállásai. Néhány hét, és a rakéták percek alatt elérhetnék Washingtont. Kennedy összehívja legszűkebb tanácsadói körét, és tizenhárom napon át szinte megszakítás nélkül tanácskoznak <span class="citation" data-cites="allison1999 kennedy1969">(<a href="../irodalom.html#ref-allison1999" role="doc-biblioref">Allison és Zelikow 1999</a>; <a href="../irodalom.html#ref-kennedy1969" role="doc-biblioref">Kennedy 1969</a>)</span>.</p>
+<p>Hat lehetőség kerül az asztalra: nem tenni semmit, diplomáciai nyomást gyakorolni, titokban Castróhoz fordulni, megszállni a szigetet, célzott légicsapást mérni a rakétákra, vagy tengeri zárlatot vonni Kuba köré. A katonai vezetők többsége a légicsapás mellett érvel; egyikük szerint a zárlat majdnem akkora gyengeség lenne, mint a müncheni megbékítés 1938-ban <span class="citation" data-cites="may1997">(<a href="../irodalom.html#ref-may1997" role="doc-biblioref">May és Zelikow 1997</a>)</span>. Kennedy fejében egy másik történet jár: nemrég olvasta, hogyan sodródtak bele az európai nagyhatalmak 1914-ben egy háborúba, amelyet egyikük sem akart, csupán mert félreértették egymás lépéseit <span class="citation" data-cites="kennedy1969">(<a href="../irodalom.html#ref-kennedy1969" role="doc-biblioref">Kennedy 1969</a>)</span>. Végül a zárlatot választja, és „karanténnak” nevezi, mert a blokád a nemzetközi jogban háborús cselekmény.</p>
+<p>Október 27-én, a válság legsötétebb napján Kuba fölött lelőnek egy amerikai felderítőgépet, a pilóta meghal, Moszkvából pedig egy új, keményebb levél érkezik. Kennedy később úgy becsülte, hogy a háború esélye ezekben a napokban „egy a háromhoz és fele-fele között” volt <span class="citation" data-cites="allison1969">(<a href="../irodalom.html#ref-allison1969" role="doc-biblioref">Allison 1969</a>)</span>. Másnap Hruscsov a moszkvai rádióban bejelenti a rakéták leszerelését; cserébe az Egyesült Államok megígéri, hogy nem támadja meg Kubát, és titokban a törökországi amerikai rakéták kivonását is vállalja. Harminc évvel később, egy 1992-es havannai konferencián derül ki, hogy a szigeten akkor már közel száz taktikai atomtöltet is volt, amelyről az amerikai vezetés nem tudott. Egy megszállás szinte biztosan atomfegyverrel találkozott volna <span class="citation" data-cites="nsarchive2013">(<a href="../irodalom.html#ref-nsarchive2013" role="doc-biblioref">Savranskaya és mtsai. 2013</a>)</span>.</p>
+<p><strong>A lényeg:</strong> A legnagyobb tétű döntéseket is modellek alakítják: a döntéshozók fejében lévő történetek, a szervezetek bevett eljárásai és a hiányos, olykor téves kép a világról. Aki ezeket a modelleket kimondja és összeveti, jobban dönt.</p>
+<p><strong>Kérdés:</strong> Melyik „történet” – milyen korábbi helyzet vagy hasonlat – vezeti a gondolkodásodat abban a döntésben, amelyen most dolgozol?</p>
+</div><div class="nk-lab"><span class="nk-statusz">Valós történet, forrással</span><a class="nk-gomb" href="../../gyakorlat/alkalmazasok/h01-nezopontok.html#F01" target="_blank" rel="noopener">Próbáld ki</a></div></div>
+<div class="doboz doboz-video"><div class="doboz-cim">Videó: Miért gondolkodjunk modellekben?</div><div class="doboz-tartalom">
+<iframe class="video-keret" src="https://www.youtube-nocookie.com/embed/_8VmdUH0EDA?rel=0&amp;hl=hu&amp;cc_load_policy=1&amp;cc_lang_pref=hu" title="Videó: Miért gondolkodjunk modellekben?" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen=""></iframe>
+<p>A fejezet gondolatmenete néhány percben: angol nyelvű videó magyar felirattal. <a href="https://youtu.be/_8VmdUH0EDA" target="_blank" rel="noopener">Megnyitás a YouTube-on</a></p>
+</div></div>
+<p>A kubai rakétaválság tankönyvi eset lett, és nem véletlenül. Szinte minden benne van, ami egy döntést nehézzé tesz: óriási tét, szorító határidő, hiányos és részben téves információ, egymásnak ellentmondó célok, több szereplő, akik egymás lépéseire reagálnak, és olyan következmények, amelyeket nem lehet visszacsinálni. A te döntéseid tétje szerencsére kisebb, a szerkezetük azonban gyakran hasonló. Ebben a fejezetben azt nézzük meg, mit nevezünk modellnek, milyen modellek vannak, hogyan világíthatja meg ugyanazt a helyzetet több modell, és mennyi gondolkodást, elemzést és tanulást érdemes egy-egy döntésbe fektetni.</p>
+<div class="doboz doboz-cel"><div class="doboz-cim">Tanulási eredmények</div><div class="doboz-tartalom">
+<p>A fejezet végére képes leszel</p>
+<ul>
+<li>megmondani, mi a modell, és miért éppen az egyszerűsítés teszi használhatóvá;</li>
+<li>a modelleket formájuk, céljuk és a döntésben betöltött szerepük szerint megkülönböztetni;</li>
+<li>ugyanazt a döntési helyzetet több modell szemével megvizsgálni, és megmagyarázni, miért vezetnek eltérő következtetésre;</li>
+<li>egy döntési vitában szétválasztani a feltevéseket, a mechanizmust, az adatokat és a preferenciákat;</li>
+<li>elkülöníteni a döntés minőségét a szerencsés vagy szerencsétlen kimeneteltől, és döntési naplót vezetni;</li>
+<li>eldönteni, mennyi elemzést és információt érdemes egy adott döntésre fordítani.</li>
+</ul>
+</div></div>
+<p>A fejezet hat lépésben halad. Először a modell fogalmát bontjuk ki: mit jelent az egyszerűsítés, és mi köze a célhoz. Utána áttekintjük, milyen formájú és milyen szerepű modellekkel találkozol a könyvben. A harmadik lépésben visszatérünk a rakétaválsághoz, és megnézzük, hogyan magyarázza ugyanazt az eseménysort három különböző modell; ezt egy hétköznapi beszerzési döntésen magad is kipróbálhatod. A negyedik lépés a modellek négy alkotóelemét választja szét, az ötödik a döntés minőségéről és a döntési naplóról szól. Végül arról lesz szó, mennyire bízhatsz a modellekben, és mennyi tudásba érdemes befektetned.</p>
+<section id="sec-modell-fogalma" class="level2" data-number="1.1">
+<h2 data-number="1.1" class="anchored" data-anchor-id="sec-modell-fogalma"><span class="header-section-number">1.1.</span> Mi a modell?</h2>
+<p>Amikor egy ajánlatot drágának tartasz, egy belső viszonyítási ponthoz méred. Amikor azt mondod, hogy egy útvonal gyorsabb, a tapasztalataidból becsülsz. Amikor egy projektet fontosnak nevezel, egy kimondatlan értékrendet alkalmazol. Minden döntés mögött ott van tehát valamilyen modell, akkor is, ha soha nem írod le. A modellalapú döntéshozatal ezeket a rejtett modelleket láthatóvá, ellenőrizhetővé és összehasonlíthatóvá teszi.</p>
+<div id="fig-modellezes" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-modellezes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/f01-modellezes.svg" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-modellezes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<span class="abraszam">1.1. ábra.</span> A modellezés köre. A valóságból egy kérdés kedvéért kiemeled azt, ami lényeges, a többit szándékosan elhagyod; a modellben következtetsz, majd a következtetést visszaviszed a valóságba, és ellenőrzöd. Ha nem állja ki a próbát, a kör újraindul.
+</figcaption>
+</figure>
+</div>
+<div class="doboz doboz-fogalom"><div class="doboz-cim">Modell</div><div class="doboz-tartalom">
+<p>A <strong>modell</strong> a valóság egy részének céltudatosan egyszerűsített, kifejezett leírása. Arra való, hogy egy kérdésről a valóság közvetlen kipróbálása nélkül gondolkodhass, számolhass vagy érvelhess. A modell lehet szöveges keret, ábra, táblázat, egyenletrendszer, számítógépes program vagy akár egy kézzelfogható makett.</p>
+</div></div>
+<p>A meghatározás három eleme egyformán fontos.</p>
+<p><strong>Az egyszerűsítés nem hiba, hanem a modell lényege.</strong> Egy térkép azért használható, mert nem mutat meg minden fát. Egy egy az egyben méretarányos, minden részletet tartalmazó térkép pontosan akkora és pontosan olyan áttekinthetetlen lenne, mint maga a táj. A modell attól ér valamit, hogy <em>kevesebb</em>, mint a valóság: az elhagyott részletek helyén ott a figyelem, amelyet a lényegre fordíthatsz.</p>
+<p><strong>A cél dönti el, mit szabad elhagyni.</strong> Ugyanarról a városról egészen más térképet rajzol a túrázónak, a taxisnak és a metróval utazónak, aki jó térképet akar adni a kezükbe. A legszebb példa erre a londoni metró 1933-as térképe. Harry Beck műszaki rajzoló felismerte, hogy a föld alatt utazót nem érdekli, valójában milyen messze vannak egymástól az állomások, és merre kanyarog az alagút: csak az, melyik vonalon hányadik megálló jön, és hol lehet átszállni. Ezért eltorzította a távolságokat, kiegyenesítette a vonalakat, és csak vízszintes, függőleges és 45 fokos szakaszokat hagyott meg. Földrajzi értelemben a térkép „hamis”, az utasok mégis azonnal megszerették, és a világ metrótérképeinek nagy része ma is ezt a mintát követi <span class="citation" data-cites="garland1994">(<a href="../irodalom.html#ref-garland1994" role="doc-biblioref">Garland 1994</a>)</span> (<a href="#fig-egyszerusites" class="quarto-xref"><span>1.2</span></a>. ábra).</p>
+<div id="fig-egyszerusites" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-egyszerusites-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/f01-metro.svg" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-egyszerusites-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<span class="abraszam">1.2. ábra.</span> Ugyanaz a hálózat két modellben. Bal oldalon a földrajzilag hű kép: kanyargó vonalak, valódi távolságok. Jobb oldalon az utazó kérdésére szabott egyszerűsítés: csak a sorrend és az átszállási pontok maradnak meg. Egyik sem „a valóság”; a jobb oldali azért jobb, mert a kérdés a „hol szálljak át?”, nem az „hány méter?”.
+</figcaption>
+</figure>
+</div>
+<p><strong>A kifejezettség teszi a modellt vitathatóvá.</strong> A fejedben lévő elképzelést senki sem tudja megvizsgálni, néha még te magad sem. A leírt, lerajzolt vagy kiszámolt modellt viszont mások is átnézhetik, kipróbálhatják, és rámutathatnak, hol téved. A rakétaválság idején a zárlat és a légicsapás hívei végső soron két kimondatlan modellről, két történelmi hasonlatról vitatkoztak; amikor ezek a hasonlatok kimondva az asztalra kerültek, a vita is érdemibbé vált.</p>
+<p>Ebből az is következik, hogy egy modellt nem az igazsága, hanem a célhoz mért <strong>használhatósága</strong> alapján ítélsz meg. <em>Minden modell téved, de némelyik hasznos</em> – így szól George Box statisztikus sokat idézett mondata <span class="citation" data-cites="box1976">(<a href="../irodalom.html#ref-box1976" role="doc-biblioref">Box 1976</a>)</span>. Egy egyszerű súlyozott pontozás teljesen megfelel egy irodabútor kiválasztásához, és súlyosan félrevezető lehet egy kórházi beruházás rangsorolásánál, ha a kötelező biztonsági feltételeket nem kezeli külön (<a href="07-kriteriumok.html" class="quarto-xref"><span>7</span></a>. fejezet). Ugyanaz a modell az egyik kérdésre kiváló, a másikra veszélyes.</p>
+<div class="doboz doboz-hiba"><div class="doboz-cim">A térkép nem a táj</div><div class="doboz-tartalom">
+<p>A modell egyszerűsítése akkor válik veszélyessé, amikor elfelejted, hogy egyszerűsítés. A metrótérkép alapján senki sem tervezne gyalogtúrát, egy táblázat számai alapján viszont könnyen elhisszük, hogy ismerjük a helyzetet. Minden modell mellé érdemes odaírni, mit hagy el szándékosan, és mely kérdésekre <em>nem</em> alkalmas.</p>
+</div></div>
+</section>
+<section id="sec-modellszerepek" class="level2" data-number="1.2">
+<h2 data-number="1.2" class="anchored" data-anchor-id="sec-modellszerepek"><span class="header-section-number">1.2.</span> Milyen modellek vannak?</h2>
+<p>A modelleket háromféleképpen érdemes csoportosítani: a formájuk, a céljuk és a döntésben betöltött szerepük szerint.</p>
+<p><strong>Forma szerint</strong> a modellek egy létrán helyezkednek el (<a href="#fig-modellformak" class="quarto-xref"><span>1.3</span></a>. ábra). A legalsó fokon a <strong>szöveges modell</strong> áll: egy elv, egy szabály, egy hasonlat („ez olyan, mint München 1938-ban”). Fölötte a <strong>grafikus modell</strong>: egy folyamatábra, egy kétdimenziós rács, egy célfa. Aztán a <strong>táblázatos modell</strong>, amely lehetőségeket és szempontokat rendez sorokba és oszlopokba. A <strong>matematikai modell</strong> egyenletekkel írja le a kapcsolatokat, a <strong>szimulációs modell</strong> pedig számítógépen játssza le, mi történhet sok-sok lehetséges jövőben. Ahogy felfelé haladsz, a modell egyre pontosabb és egyre jobban ellenőrizhető lesz, de egyre több feltevést is kell kimondanod, és egyre kevesebben értik meg első ránézésre. A jó döntéshozó nem a legfelső fokra törekszik, hanem arra a fokra, ahol a kérdése megválaszolható.</p>
+<div id="fig-modellformak" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-modellformak-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/f01-formak.svg" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-modellformak-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<span class="abraszam">1.3. ábra.</span> A modellek formáinak létrája. Felfelé haladva nő a pontosság és az ellenőrizhetőség, de nő a kimondandó feltevések száma, és csökken az első ránézésre érthetőség. A kérdés dönti el, melyik fokra érdemes fellépni.
+</figcaption>
+</figure>
+</div>
+<p><strong>Cél szerint</strong> hét felhasználási módot érdemes megkülönböztetni <span class="citation" data-cites="page2018">(<a href="../irodalom.html#ref-page2018" role="doc-biblioref">Page 2018</a>)</span>. A modell segíthet <strong>érvelni</strong> (mi következik a feltevéseimből?), <strong>magyarázni</strong> (miért történt?), <strong>tervezni</strong> (hogyan alakítsam ki a rendszert?), <strong>kommunikálni</strong> (hogyan mutassam meg másoknak?), <strong>cselekedni</strong> (mit tegyek most?), <strong>előre jelezni</strong> (mi fog történni?) és <strong>feltárni</strong> (mi lenne, ha…?). A döntéshozatalban mind a hét előfordul, de nem ugyanazzal a modellel. Ami jól magyaráz egy mechanizmust, nem feltétlenül jelez jól előre, és ami jól előre jelez, nem feltétlenül mondja meg, mit tegyél.</p>
+<p>Egy harmadik megkülönböztetés a döntéstudomány alapfogalma <span class="citation" data-cites="bell1988">(<a href="../irodalom.html#ref-bell1988" role="doc-biblioref">Bell és mtsai. 1988</a>)</span>. A <strong>leíró</strong> (deskriptív) modell azt mondja meg, hogyan döntenek ténylegesen az emberek, torzításaikkal és rövidítéseikkel együtt (<a href="03-itelet.html" class="quarto-xref"><span>3</span></a>. fejezet). A <strong>normatív</strong> modell azt, hogyan döntene egy tökéletesen következetes, minden információt felhasználó döntéshozó. Az <strong>előíró</strong> (preskriptív) modell pedig a kettő között hidat ver: azt mutatja meg, hogyan dönthetnek jobban a valódi, korlátozott emberek. Ez a könyv elsősorban előíró szándékú: a normatív modellekből veszi a mércét, a leíró modellekből a figyelmeztetéseket.</p>
+<p><strong>A döntésben betöltött szerep szerint</strong> hat típust különböztetünk meg (<a href="#fig-modelltipusok" class="quarto-xref"><span>1.4</span></a>. ábra és <a href="#tbl-modelltipusok" class="quarto-xref"><span>1.1</span></a>. táblázat). Egy konkrét eszköz több típus elemeit is hordozhatja.</p>
+<div id="fig-modelltipusok" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-modelltipusok-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/f01-modelltipusok.svg" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-modelltipusok-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<span class="abraszam">1.4. ábra.</span> A modellek hat szerepe a döntéstámogatásban. Balról jobbra haladva egyre több a formális feltevés és az ellenőrizhető számítás; minden típusnál más az, amit a használat előtt tisztázni kell.
+</figcaption>
+</figure>
+</div>
+<div id="tbl-modelltipusok" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-modelltipusok-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<span class="abraszam">1.1. táblázat.</span> A modellek szerepei és a használatuk előtt tisztázandó kérdések
+</figcaption>
+<div aria-describedby="tbl-modelltipusok-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Típus</th>
+<th style="text-align: left;">Mit ad?</th>
+<th style="text-align: left;">Mit kell tisztázni használat előtt?</th>
+<th style="text-align: left;">Példa a könyvben</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Gondolkodási keret</td>
+<td style="text-align: left;">kérdéseket, elrendezést, a megbeszélés szerkezetét</td>
+<td style="text-align: left;">a kitöltés és az önértékelés korlátait</td>
+<td style="text-align: left;">fontosság–sürgősség rács, Johari-ablak</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Leíró viselkedési modell</td>
+<td style="text-align: left;">hipotézist arról, hogyan döntenek az emberek</td>
+<td style="text-align: left;">milyen megfigyelés támasztja alá, milyen körben érvényes</td>
+<td style="text-align: left;">keretezési hatás, elsüllyedt költség</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Magyarázó, dinamikai modell</td>
+<td style="text-align: left;">mechanizmust és feltételes következményt</td>
+<td style="text-align: left;">az egyenleteket, a szabályokat, a kiinduló állapotot</td>
+<td style="text-align: left;">rendszerdinamika, terjedési modell</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Előrejelző modell</td>
+<td style="text-align: left;">becsült jövőbeli vagy ismeretlen értéket</td>
+<td style="text-align: left;">a tesztadatokon mért hibát és az alkalmazási tartományt</td>
+<td style="text-align: left;">regresszió, közös előrejelzés</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Preferencia- vagy döntési modell</td>
+<td style="text-align: left;">összehasonlítást egy megadott értékrend szerint</td>
+<td style="text-align: left;">a skálákat, a súlyokat, az átváltásokat</td>
+<td style="text-align: left;">súlyozott értékmodell, AHP, döntési fa</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Optimalizálási, intézménytervezési modell</td>
+<td style="text-align: left;">választást korlátok mellett, illetve szabályrendszert</td>
+<td style="text-align: left;">a megengedett megoldásokat, a célfüggvényt, az ösztönzőket</td>
+<td style="text-align: left;">portfólióválasztás, aukció</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>A típus megnevezése azért fontos, mert mindegyik másfajta bizonyítékot kíván. Egy gondolkodási keret akkor jó, ha segít jobb kérdéseket feltenni; nem kell, és nem is lehet „igaznak” lennie. Egy előrejelző modellt viszont azon mérsz le, mekkora hibát vét olyan adatokon, amelyeket a készítésekor nem látott (<a href="17-adatok-oksag.html" class="quarto-xref"><span>17</span></a>. fejezet). Egy preferenciamodell pedig nem a világot írja le, hanem azt, amit a döntéshozó fontosnak tart; az eredménye csak annyira érvényes, amennyire a súlyok és az értékfüggvények a döntéshozó valódi átváltásait tükrözik (<a href="08-ertekfuggvenyek.html" class="quarto-xref"><span>8</span></a>. fejezet).</p>
+<div class="doboz doboz-hiba"><div class="doboz-cim">A népszerűség nem bizonyíték</div><div class="doboz-tartalom">
+<p>Attól, hogy egy keretet sokan ismernek és szívesen használnak, még nem igazolt. A Maslow-piramisnál, a helyzetfüggő vezetésnél vagy a portfóliórácsoknál ezért mindig külön megnézzük, mit állít a keret, és mi szól mellette vagy ellene (<a href="06-strategia.html" class="quarto-xref"><span>6</span></a>. és <a href="25-csapat.html" class="quarto-xref"><span>25</span></a>. fejezet). Fordítva is igaz: egy pontos számítás eredménye sem erősebb a mögötte álló feltevéseknél.</p>
+</div></div>
+</section>
+<section id="sec-tobb-nezopont" class="level2" data-number="1.3">
+<h2 data-number="1.3" class="anchored" data-anchor-id="sec-tobb-nezopont"><span class="header-section-number">1.3.</span> Egy válság, három modell</h2>
+<p>Térjünk vissza a rakétaválsághoz. Hogyan magyarázod meg utólag, mi történt? A legtermészetesebb válasz az, hogy a két vezető mérlegelte a lehetőségeit, és a számára legjobbat választotta. Graham Allison politológus 1969-es elemzése éppen azt mutatta meg, hogy ez csak az egyik lehetséges modell, és hogy két másik modell olyan részleteket is megmagyaráz, amelyekre az első vak <span class="citation" data-cites="allison1969 allison1999">(<a href="../irodalom.html#ref-allison1969" role="doc-biblioref">Allison 1969</a>; <a href="../irodalom.html#ref-allison1999" role="doc-biblioref">Allison és Zelikow 1999</a>)</span> (<a href="#fig-allison" class="quarto-xref"><span>1.5</span></a>. ábra).</p>
+<div id="fig-allison" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-allison-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/f01-allison.svg" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-allison-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<span class="abraszam">1.5. ábra.</span> Ugyanaz az eseménysor három modell szemével. Mindegyik másra kérdez rá, mást magyaráz meg jól, és mást hagy figyelmen kívül; a teljes kép csak a háromból együtt rajzolódik ki.
+</figcaption>
+</figure>
+</div>
+<ol type="1">
+<li><strong>Az egységes, racionális szereplő modellje.</strong> Az állam úgy viselkedik, mint egyetlen gondolkodó ember: céljai vannak, felméri a lehetőségeit, és a legjobbat választja. Ebben a modellben a zárlat azért nyert, mert erős jelzés volt, de időt és kiutat hagyott Hruscsovnak, míg a légicsapás szovjet áldozatokkal és ellencsapással fenyegetett. A modell erős a nagy vonalak magyarázatában, de nem tud mit kezdeni azzal, ami nem „észszerű”.</li>
+<li><strong>A szervezeti rutinok modellje.</strong> A kormány valójában nagy szervezetek laza szövetsége, és ezek bevett eljárások szerint működnek. A szovjet építőalakulatok a hazai szabványaik szerint, álcázás nélkül építették fel a rakétabázisokat, mert otthon soha nem kellett álcázniuk; ezért ismerhették fel őket a felderítő képeken. Az amerikai légierő pedig a meglévő haditervei alapján nem tudta garantálni, hogy egy csapás az összes rakétát elpusztítja, és ez sokat lendített a zárlat ügyén. Ez a modell a „furcsa” részleteket magyarázza meg, amelyeket senki sem akart, mégis megtörténtek.</li>
+<li><strong>A belső alku modellje.</strong> A döntés a résztvevők közötti alkuk eredménye, és mindenki a saját helyéről látja a helyzetet: a katonai vezetők a katonai megoldást, a politikusok a politikai következményeket. A végeredmény ebben a modellben senkinek sem az eredeti javaslata, hanem a vita, a tekintély és a belpolitikai helyzet közös terméke. A titkos törökországi rakétaalku is ilyen: nyilvánosan azért nem lehetett vállalni, mert otthon gyengeségnek tűnt volna.</li>
+</ol>
+<p>Melyik modell az igaz? A kérdés rossz. Mindhárom egy-egy reflektor, amely a színpad más részét világítja meg. A racionális modell megmondja, <em>mit</em> érdemes választani; a szervezeti modell, hogy a választékot és a végrehajtást <em>mi</em> korlátozza; az alkumodell, hogy a végeredményt <em>kik</em> és milyen erőviszonyok formálják. Egy vezető, aki csak az elsőben gondolkodik, meglepődik, amikor a jól megtervezett döntését a szervezet a saját rutinjai szerint hajtja végre, vagy amikor a csapatában valaki a saját pozíciójából érvel.</p>
+<div class="doboz doboz-demo"><div class="doboz-cim">Próbáld ki: egy válság, három modell</div><div class="doboz-tartalom">
+<p>Válassz egy kérdést a válságról (miért a zárlat, miért nem álcázták a bázisokat, miért hátrált meg Hruscsov), és előbb tippeld meg, melyik modell magyarázza a legjobban. Ezután nézd meg mindhárom modell válaszát, és azt is, mit hagy figyelmen kívül az éppen aktív modell.</p>
+</div><iframe class="beagyazott-demo" src="../../gyakorlat/alkalmazasok/h01-nezopontok.html#F01" title="Próbáld ki: egy válság, három modell" loading="lazy" style="width:100%;height:900px;border:1px solid #d8dee6;border-radius:4px;background:#fff"></iframe><p class="demo-lab"><a href="../../gyakorlat/alkalmazasok/h01-nezopontok.html#F01" target="_blank" rel="noopener">Megnyitás külön lapon</a></p></div>
+<section id="sec-harom-nezopont-laptop" class="level3" data-number="1.3.1">
+<h3 data-number="1.3.1" class="anchored" data-anchor-id="sec-harom-nezopont-laptop"><span class="header-section-number">1.3.1.</span> Ugyanez a te asztalodon</h3>
+<p>Nem kell világválság ahhoz, hogy ugyanaz a helyzet több modell szemével mást mutasson. Nézd meg az első futó esetet; a részletes adatok a <a href="../fuggelek/d-esetek.html" class="quarto-xref"><span>D</span></a>. függelékben vannak.</p>
+<div class="nyitokartya" id="kartya-K00"><div class="nk-cim">Ugyanaz a lista, másik választás</div><div class="nk-tartalom">
+<p>Egy tanácsadó cég két csapatvezetője ugyanabból az ötös listából választ laptopot a kollégáinak. Júlia a költségkeretért felel, ezért a vételárat nézi. Márk csapata hetente háromszor vonaton és ügyfélnél dolgozik, neki az egész napos akkumulátor a legfontosabb. Ugyanazt a táblázatot látják, mégis mást javasolnak, és mindketten jó okkal.</p>
+<p><strong>A lényeg:</strong> A választás attól is függ, melyik célhoz és használati helyzethez keresel megoldást.</p>
+<p><strong>Kérdés:</strong> Melyik két különböző nézőpontból vizsgálnád meg a saját következő beszerzésedet?</p>
+</div><div class="nk-lab"><span class="nk-statusz">Szemléltető, kitalált helyzet</span><a class="nk-gomb" href="../../gyakorlat/alkalmazasok/h01-nezopontok.html#K00" target="_blank" rel="noopener">Próbáld ki</a></div></div>
+<div class="doboz doboz-eset1"><div class="doboz-cim">CASE01 – Laptopok egy tanácsadó csapatnak</div><div class="doboz-tartalom">
+<p>Egy tanácsadó cég IT-vezetője öt laptop közül választ (L1–L5) a terepen dolgozó kollégáknak. Ismeri a vételárat, a tömeget, az akkumulátoros üzemidőt, egy összevont teljesítménypontszámot és a gyártói szerviz hosszát. Három kérdést tehet fel: melyik a legolcsóbb, melyik bírja ki egy teljes ügyfélnapot, és melyikkel jár a legkevesebb kiadással a következő négy évben. Az adatok szintetikusak, a cél a módszer bemutatása.</p>
+</div></div>
+<p>A három kérdéshez három modell tartozik (<a href="#fig-harom-nezopont" class="quarto-xref"><span>1.6</span></a>. ábra):</p>
+<ol type="1">
+<li><strong>Költségnézőpont.</strong> A modell egyetlen változót néz: a vételárat. Az eredmény L2 (220 ezer Ft).</li>
+<li><strong>Használati nézőpont.</strong> Két kötelező feltételt szab: legalább 10 óra üzemidőt és legfeljebb 1,5 kg tömeget. A feltételeknek L1, L3 és L5 felel meg, közülük a leghosszabb üzemidejű L3 (18 óra, 1,4 kg).</li>
+<li><strong>Jövőbeli nézőpont.</strong> Négyéves várható költséget becsül. A vételárhoz hozzáadja a rövid üzemidő miatt szükséges második akkumulátor és töltő árát (40 ezer Ft, ha az üzemidő 10 óránál rövidebb), a négy évből hiányzó szervizévek kiterjesztett garanciáját (évi 30 ezer Ft), és a gyenge teljesítmény miatti idő előtti csere várható költségét (50% esély egy 250 ezer forintos cserére, ha a teljesítménypont 70 alatti). Ezzel L5 a legkedvezőbb (290 ezer Ft), L2 a második (320 ezer Ft), L3 és L4 egyaránt 440, L1 pedig 445 ezer Ft.</li>
+</ol>
+<div id="fig-harom-nezopont" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-harom-nezopont-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/f01-harom-nezopont.svg" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-harom-nezopont-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<span class="abraszam">1.6. ábra.</span> Ugyanaz a beszerzési döntés három modell szemével. Mindhárom helyesen számol, de más kérdésre válaszol, és mást hagy el. A szürke dobozok mutatják az elhagyott szempontokat.
+</figcaption>
+</figure>
+</div>
+<p>A három modell három különböző választást ad, pedig egyik sem számol rosszul. A különbség a kérdésben és az elhagyott tényezőkben van. A költségnézőpont nem látja, hogy L2 rövid üzemideje miatt pótakkumulátorra lesz szükség. A használati nézőpont nem látja, hogy L3 a legdrágább. A jövőbeli nézőpont feltevései (a csere 50%-os esélye, az évi garanciadíj) szemléltető becslések; ha a valódi esély csak 20%, akkor L1 négyéves költsége 370 ezer forintra csökken, és a sorrend megváltozik. A három modell együtt mégis többet mond bármelyiknél külön: L5 az egyetlen gép, amely mindhárom nézőpontból a jobbak közé tartozik, ezért jó jelöltje egy megalapozott javaslatnak.</p>
+<p>Ez a <strong>sokmodellű gondolkodás</strong> lényege: ha több, egymástól eltérő feltevésekre épülő modell ugyanarra a következtetésre jut, a következtetés erősebb; ha pedig eltérnek, az eltérés megmutatja, melyik feltevést kell tisztázni <span class="citation" data-cites="page2018">(<a href="../irodalom.html#ref-page2018" role="doc-biblioref">Page 2018</a>)</span>. A <a href="24-tanulas.html" class="quarto-xref"><span>24</span></a>. fejezetben ezt pontosan is megfogalmazzuk, és látni fogjuk, hogy a modellek egyetértése csak akkor erősít, ha a tévedéseik nem ugyanabból a forrásból erednek.</p>
+<div class="doboz doboz-demo"><div class="doboz-cim">Próbáld ki: nézőpontváltás a laptopbeszerzésben</div><div class="doboz-tartalom">
+<p>Előbb tippeld meg, melyik gépet javasolnád. Ezután válts a három nézőpont között, és változtasd meg a jövőbeli nézőpont két feltevését (a csere esélyét és a garancia évi díját). Figyeld meg, melyik feltevésnél változik meg a javaslat, és melyik szempontot hagyja el az éppen aktív modell.</p>
+</div><iframe class="beagyazott-demo" src="../../gyakorlat/alkalmazasok/h01-nezopontok.html#K00" title="Próbáld ki: nézőpontváltás a laptopbeszerzésben" loading="lazy" style="width:100%;height:1020px;border:1px solid #d8dee6;border-radius:4px;background:#fff"></iframe><p class="demo-lab"><a href="../../gyakorlat/alkalmazasok/h01-nezopontok.html#K00" target="_blank" rel="noopener">Megnyitás külön lapon</a></p></div>
+<div class="doboz doboz-kitekintes"><div class="doboz-cim">Átviteli példa: kapacitásbővítés egy ügyfélszolgálaton</div><div class="doboz-tartalom">
+<p>Egy ügyfélszolgálat vezetője azt mérlegeli, felvegyen-e két új munkatársat. A rövid távú költségmodell szerint a bővítés drága. A torlódási modell szerint viszont a várakozási idő a teljes kihasználtsághoz közeledve nem egyenletesen, hanem egyre meredekebben nő (<a href="19-allapotvaltasok.html" class="quarto-xref"><span>19</span></a>. fejezet), így néhány százaléknyi többletkapacitás nagyon sok várakozást takaríthat meg. A két modell nem mond ellent egymásnak: más kérdésre felel. A döntéshez mindkettő kell, és a vezetőnek ki kell mondania, mennyi várakozási időt ér meg neki egy forint.</p>
+</div></div>
+</section>
+</section>
+<section id="sec-modell-osszetevoi" class="level2" data-number="1.4">
+<h2 data-number="1.4" class="anchored" data-anchor-id="sec-modell-osszetevoi"><span class="header-section-number">1.4.</span> Feltevés, mechanizmus, adat és preferencia</h2>
+<p>Egy döntéstámogató modell négy, egymástól jól elválasztható összetevőből épül fel (<a href="#fig-osszetevok" class="quarto-xref"><span>1.7</span></a>. ábra). A szétválasztás azért hasznos, mert vitás helyzetben megmutatja, <em>miben</em> nem értetek egyet.</p>
+<div id="fig-osszetevok" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-osszetevok-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/f01-osszetevok.svg" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-osszetevok-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<span class="abraszam">1.7. ábra.</span> A döntéstámogató modell négy építőköve. A feltevések keretezik a modellt, a mechanizmus összeköti a változókat, az adatok számot adnak, a preferenciák pedig megmondják, mi a jobb. A viták többsége egyetlen kőről szól.
+</figcaption>
+</figure>
+</div>
+<ul>
+<li><strong>Feltevések.</strong> Mit tekintesz adottnak, és mit hagysz el? A laptopesetben ilyen feltevés, hogy négy év a használati idő, és hogy a teljesítménypont előre jelzi az idő előtti cserét. A rakétaválságban az amerikai vezetés azt feltételezte, hogy a szigeten nincsenek bevethető taktikai atomfegyverek – és tévedett.</li>
+<li><strong>Mechanizmus.</strong> Hogyan kapcsolódnak egymáshoz a változók? A négyéves költségmodellben a mechanizmus egy egyszerű összeadás; egy rendszerdinamikai modellben a beáramlás és a kiáramlás különbsége; egy terjedési modellben a kapcsolatokon keresztüli fertőződés.</li>
+<li><strong>Adatok.</strong> Milyen számokat helyettesítesz be, honnan származnak, mennyire megbízhatók? A könyvben mindig jelöljük, hogy mért, becsült, szakértői ítéleten alapuló vagy szintetikus értékről van-e szó (<a href="../fuggelek/d-esetek.html" class="quarto-xref"><span>D</span></a>. függelék).</li>
+<li><strong>Preferenciák.</strong> Mit tartasz jobbnak, és mennyivel? A preferencia nem az adatokból következik, hanem a döntéshozó értékrendjéből. Két ember ugyanazokból az adatokból jogosan juthat eltérő választásra, ha másképp értékeli a kisebb tömeget a magasabb árhoz képest.</li>
+</ul>
+<p>A legtöbb döntési vita valójában ezek közül egyetlen összetevőről szól, csak a résztvevők nem mondják ki. A pénzügyi és a műszaki vezető ugyanazt a beruházást vitatja, de az egyik az adatokban (a becsült megtakarítás megbízhatóságában) kételkedik, a másik a preferenciákban (mennyit ér a kisebb kiesés) gondolkodik másképp. Ha a vitát összetevőnként folytatjátok, gyorsabban kiderül, hol kell új adat, és hol egy kimondott értékválasztás. A <a href="25-csapat.html" class="quarto-xref"><span>25</span></a>. fejezet ezt a szétválasztást a csoportos megbeszélés eszközeként is bemutatja.</p>
+</section>
+<section id="sec-dontesi-naplo" class="level2" data-number="1.5">
+<h2 data-number="1.5" class="anchored" data-anchor-id="sec-dontesi-naplo"><span class="header-section-number">1.5.</span> A döntési folyamat és a döntési napló</h2>
+<p>A könyv minden fejezete egy visszatérő folyamat valamelyik lépéséhez kapcsolódik: helyzet, döntési kérdés, célok és érintettek, lehetőségek, következménymodell, preferenciák, összehasonlítás, bizonytalanság és érzékenység, döntési javaslat, követés és tanulás. A fejezetek elején álló kis térkép mutatja, hol tartunk. A lépések nem szigorúan egymás utániak: egy érzékenységvizsgálat után például gyakran vissza kell térni a szempontokhoz vagy a lehetőségekhez. A folyamat a döntéselemzés klasszikus leírásait <span class="citation" data-cites="raiffa1968 clemen2014">(<a href="../irodalom.html#ref-raiffa1968" role="doc-biblioref">Raiffa 1968</a>; <a href="../irodalom.html#ref-clemen2014" role="doc-biblioref">Clemen és Reilly 2014</a>)</span> és a gyakorlati útmutatók PrOACT-szerkezetét (<em>problem, objectives, alternatives, consequences, trade-offs</em>) követi <span class="citation" data-cites="hammond1999">(<a href="../irodalom.html#ref-hammond1999" role="doc-biblioref">Hammond és mtsai. 1999</a>)</span>.</p>
+<div class="doboz doboz-fogalom"><div class="doboz-cim">Döntésminőség és kimenetel</div><div class="doboz-tartalom">
+<p>A <strong>döntés minősége</strong> azon múlik, mennyire jól használtad fel a döntés pillanatában rendelkezésre álló információt, lehetőségeket és értékeket. A <strong>kimenetel</strong> az, ami utána ténylegesen történt. Bizonytalan helyzetben egy jó döntés is vezethet rossz kimenetelhez, és egy rossz döntés is végződhet szerencsésen <span class="citation" data-cites="howard1988 spetzler2016">(<a href="../irodalom.html#ref-howard1988" role="doc-biblioref">Howard 1988</a>; <a href="../irodalom.html#ref-spetzler2016" role="doc-biblioref">Spetzler és mtsai. 2016</a>)</span>.</p>
+</div></div>
+<p>A két fogalom összekeverése a döntéshozatal egyik leggyakoribb hibája; a profi pókerjátékosok külön szót is használnak rá (<em>resulting</em>), mert a kártyaasztalnál naponta tapasztalják, hogy a jó lépés is hozhat vereséget <span class="citation" data-cites="duke2018">(<a href="../irodalom.html#ref-duke2018" role="doc-biblioref">Duke 2018</a>)</span>. Gondolj bele: ha a rakétaválság rosszul végződik, az utókor ugyanazt a karanténdöntést könnyelmű hibának tartaná; ha a légicsapás hívei győznek, és a szigeten nincsenek taktikai atomtöltetek, talán ők lennének a hősök. A döntés minőségét a döntés pillanatában rendelkezésre álló tudáshoz kell mérni, nem a kimenetelhez. Aki a döntéseit kizárólag a végeredményük alapján ítéli meg, az a szerencsét képességnek, a balszerencsét hibának tulajdonítja, és nem tanul a valódi hibáiból (<a href="03-itelet.html" class="quarto-xref"><span>3</span></a>. fejezet).</p>
+<p>A védekezés legegyszerűbb eszköze a <strong>döntési napló</strong>: a döntés pillanatában leírod, mit tudsz, mit feltételezel, mit vársz, és mi változtatná meg a véleményedet (<a href="#fig-modellnaplo" class="quarto-xref"><span>1.8</span></a>. ábra).</p>
+<div id="fig-modellnaplo" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-modellnaplo-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/f01-modellnaplo.svg" class="img-fluid figure-img" style="width:96.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-modellnaplo-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<span class="abraszam">1.8. ábra.</span> A döntési napló hat rovata. A változtatási feltétel előre rögzíti, milyen új információ esetén kell a javaslatot újragondolni.
+</figcaption>
+</figure>
+</div>
+<p>A napló hat rovata hat kérdés. <em>Mi a kérdés?</em> (Pontosan, a döntéshozóval és az időhorizonttal együtt.) <em>Milyen modellt használok, és milyen nézőpontból?</em> <em>Mit feltételezek?</em> <em>Mi az eredmény?</em> <em>Hogyan ellenőriztem?</em> (Kézi számítással, másik eszközzel, egy szélső eset kipróbálásával.) <em>Mi fordítaná meg a javaslatot?</em> Az utolsó rovat a legértékesebb. Ha előre leírod, hogy „ha a csere esélye 30% alá esik, L1 is versenyképes”, akkor később nem kell utólagos magyarázatot gyártanod. A <a href="27-integralt-muhely.html" class="quarto-xref"><span>27</span></a>. fejezet saját projektje is ezt a naplót bővíti teljes döntési feljegyzéssé.</p>
+</section>
+<section id="sec-modellekbe-vetett-hit" class="level2" data-number="1.6">
+<h2 data-number="1.6" class="anchored" data-anchor-id="sec-modellekbe-vetett-hit"><span class="header-section-number">1.6.</span> Mennyire bízhatsz a modellekben?</h2>
+<section id="sec-modellek-modellje" class="level3" data-number="1.6.1">
+<h3 data-number="1.6.1" class="anchored" data-anchor-id="sec-modellek-modellje"><span class="header-section-number">1.6.1.</span> Amikor a bevált modell cserben hagy</h3>
+<div class="nyitokartya" id="kartya-D17"><div class="nk-cim">Mennyire hiszel egy bevált táblázatnak?</div><div class="nk-tartalom">
+<p>A cég keresleti előrejelző táblázata három éve hibátlanul működik, ezért idén is erre épül a költségvetés. Senki sem kérdezi meg, milyen feltevések miatt volt eddig pontos, és hogy ezek a feltevések idén is érvényesek-e.</p>
+<p><strong>A lényeg:</strong> Egy modell megbízhatósága addig tart, ameddig a feltevései érvényesek.</p>
+<p><strong>Kérdés:</strong> Melyik feltevés megváltozása tenné érvénytelenné a te kedvenc táblázatodat?</p>
+</div><div class="nk-lab"><span class="nk-statusz">Szemléltető, kitalált helyzet</span><a class="nk-gomb" href="../../gyakorlat/alkalmazasok/h01-nezopontok.html#D17" target="_blank" rel="noopener">Próbáld ki</a></div></div>
+<p>1994-ben néhány kiváló kereskedő és két későbbi közgazdasági Nobel-díjas megalapította a Long-Term Capital Management fedezeti alapot. A modelljeik a piaci árfolyamok közötti apró eltérésekre fogadtak, és évekig lenyűgöző hozamot hoztak. A modellek azonban a múltbeli adatokból becsült, viszonylag stabil kapcsolatokra épültek. Amikor 1998 nyarán Oroszország fizetésképtelenné vált, a befektetők világszerte a biztonságosnak tartott papírokba menekültek, és az addig elválaszthatatlannak hitt árfolyamok egyszerre mozdultak rossz irányba. Néhány hét alatt több milliárd dollár veszett el, és a New York-i Fed szervezte meg az alap mentését, hogy a csőd ne rántsa magával a pénzügyi rendszert <span class="citation" data-cites="lowenstein2000">(<a href="../irodalom.html#ref-lowenstein2000" role="doc-biblioref">Lowenstein 2000</a>)</span>.</p>
+<p>A tanulság nem az, hogy a modellek rosszak voltak. Kiválóan működtek – egészen addig, amíg a feltevéseik érvényesek voltak. Egy modell három okból veszítheti el az érvényességét: megváltozik a környezet (a kereslet szerkezete, a technológia, a szabályozás), megváltozik a kérdés (például a költség helyett a szolgáltatás biztonsága lesz a fő szempont), vagy kiderül, hogy egy eddig elhanyagolt tényező mégis számít. Az LTCM esetében mindhárom egyszerre következett be.</p>
+<p>A védekezés nem a modellek elvetése, hanem a feltevések kifejezett nyilvántartása. Minden fontos feltevés mellé érdemes odaírni, milyen megfigyelés jelezné, hogy már nem érvényes. A <a href="16-mely-bizonytalansag.html" class="quarto-xref"><span>16</span></a>. fejezetben ezt adaptív döntési tervként, jelzőszámokkal és felülvizsgálati küszöbökkel fogalmazzuk meg.</p>
+<div class="doboz doboz-demo"><div class="doboz-cim">Próbáld ki: mi marad, ha egy feltevés elesik?</div><div class="doboz-tartalom">
+<p>Egy egyszerű keresleti modell három feltevésre épül. Kapcsold ki egyenként a feltevéseket, és figyeld meg, melyik következtetés marad érvényben, és melyik esik el.</p>
+</div><iframe class="beagyazott-demo" src="../../gyakorlat/alkalmazasok/h01-nezopontok.html#D17" title="Próbáld ki: mi marad, ha egy feltevés elesik?" loading="lazy" style="width:100%;height:900px;border:1px solid #d8dee6;border-radius:4px;background:#fff"></iframe><p class="demo-lab"><a href="../../gyakorlat/alkalmazasok/h01-nezopontok.html#D17" target="_blank" rel="noopener">Megnyitás külön lapon</a></p></div>
+</section>
+<section id="sec-elemzes-melysege" class="level3" data-number="1.6.2">
+<h3 data-number="1.6.2" class="anchored" data-anchor-id="sec-elemzes-melysege"><span class="header-section-number">1.6.2.</span> Mennyi gondolkodást érdemes egy döntésbe fektetni?</h3>
+<p>Nem minden döntés érdemel egy rakétaválságnyi tanácskozást. Ha minden apróságot alaposan végiggondolnál, semmire sem maradna időd; ha a nagy döntéseket is rutinból hoznád meg, előbb-utóbb nagyot hibáznál. Az elemzés mélysége maga is döntés, és két kérdésen múlik (<a href="#fig-elemzesmelyseg" class="quarto-xref"><span>1.9</span></a>. ábra).</p>
+<p>Az első: <strong>mekkora a tét, és mennyire visszafordítható a döntés?</strong> Egy könnyen visszacsinálható, kis tétű döntésnél – melyik projektmenedzsment-eszközt próbáljátok ki egy hónapig – a gyors döntés és a menet közbeni javítás olcsóbb, mint bármilyen elemzés. Egy nagy tétű, nehezen visszafordítható döntésnél – egy gyár helyszíne, egy kulcsember felvétele, egy cégfelvásárlás – viszont minden óra gondolkodás megtérülhet. A második: <strong>mennyire új és bizonytalan a helyzet?</strong> Ha a helyzet ismerős, a bevált szabály vagy a tapasztalt kolléga tanácsa többnyire elég. Ha új, és sok múlik a bizonytalan körülményeken, érdemes a lehetőségeket kibővíteni, több modellel megvizsgálni, és megkérdezni, mennyit érne egy-egy további információ.</p>
+<div id="fig-elemzesmelyseg" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-elemzesmelyseg-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/f01-melyseg.svg" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-elemzesmelyseg-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<span class="abraszam">1.9. ábra.</span> Mennyi elemzés kell? A tét és a visszafordíthatóság, valamint a helyzet újdonsága és bizonytalansága együtt dönti el, hogy elég-e egy bevált szabály, egy gyors modell, egy kis kísérlet, vagy alapos, többmodelles elemzés kell.
+</figcaption>
+</figure>
+</div>
+<p>A két kérdésből négy jellegzetes helyzet adódik:</p>
+<ul>
+<li><strong>kis tét, ismerős helyzet:</strong> dönts gyorsan, egy bevált szabály vagy szokás szerint, és ne fordíts rá több figyelmet;</li>
+<li><strong>kis tét, új helyzet:</strong> próbáld ki kicsiben, és tanulj a tapasztalatból; a kísérlet többet ér, mint a hosszas elemzés;</li>
+<li><strong>nagy tét, ismerős helyzet:</strong> használj egy bevált modellt vagy ellenőrzőlistát, és kérj valakitől egy második véleményt;</li>
+<li><strong>nagy tét, új és bizonytalan helyzet:</strong> itt éri meg igazán az alapos munka – a kérdés pontos megfogalmazása, több lehetőség kidolgozása, több modell összevetése, és annak mérlegelése, mennyi további információt érdemes beszerezni.</li>
+</ul>
+<p>Az információgyűjtésnek is ára van: idő, pénz, és az elszalasztott lehetőségek. Egy üzleti döntésnél ritkán éri meg megvárni, hogy minden kérdésre biztos válasz legyen; mire az összes adat beérkezik, a lehetőség már elmúlt. A <a href="14-dontesi-fak.html" class="quarto-xref"><span>14</span></a>. fejezetben pontosan kiszámoljuk, mennyit ér egy-egy információ: azt, hogy mennyivel javítaná a döntésedet, ha a bizonytalan körülményről többet tudnál. Ha ez kevesebb, mint az információ megszerzésének ára, nem érdemes rá várni.</p>
+<p>Ugyanez a mérlegelés igaz a saját tudásodra is. A könyv sok modellt mutat be, de nem mindegyiket kell mindenkinek mélyen ismernie.</p>
+<div class="nyitokartya" id="kartya-D29"><div class="nk-cim">Melyik módszert tanulnád meg először?</div><div class="nk-tartalom">
+<p>Egy csapatvezető idén három új elemzési módszert szeretne megtanulni. Az egyiket egy délután alatt el lehet sajátítani, és havonta hasznát venné. A másik hónapokig tart, és csak évente egyszer-kétszer kerül elő.</p>
+<p><strong>A lényeg:</strong> A tanulásra fordított idő is döntés: a várható hasznot és a ráfordítást együtt kell mérlegelni.</p>
+<p><strong>Kérdés:</strong> Melyik módszert tennéd a saját munkádban a „gyors haszon” mezőbe?</p>
+</div><div class="nk-lab"><span class="nk-statusz">Szemléltető, kitalált helyzet</span><a class="nk-gomb" href="../../gyakorlat/alkalmazasok/h01-nezopontok.html#D29" target="_blank" rel="noopener">Próbáld ki</a></div></div>
+<p>A saját tanulási tervedhez két szempontot érdemes együtt nézni: mennyire lenne hasznos egy módszer a te munkádban, és mennyi idő elsajátítani. Az <a href="#fig-tudasterkep" class="quarto-xref"><span>1.10</span></a>. ábra ezt a könyv néhány módszerére mutatja meg. A bal felső mező a <strong>gyors haszon</strong>: a várható érték vagy a súlyozott összeg kevés idő alatt megtanulható, és szinte minden döntésnél jól jön. A jobb felső mező a <strong>tudatos befektetés</strong>: az érzékenységvizsgálat vagy a Bayes-frissítés több munkát kíván, de sokféle helyzetben megtérül. Az alsó sor módszereit gyakran elég felismerni, és csak akkor kell mélyebben megtanulni, ha a feladat valóban megkívánja.</p>
+<div id="fig-tudasterkep" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-tudasterkep-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/f01-tudasterkep.svg" class="img-fluid figure-img" style="width:88.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-tudasterkep-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<span class="abraszam">1.10. ábra.</span> Szemléltető tudástérkép a könyv néhány módszeréről. A pozíció a te munkádtól és előismereteidtől függ; a térkép a saját tanulási terved kiindulópontja, nem általános rangsor.
+</figcaption>
+</figure>
+</div>
+<p>A térkép nem mér semmit: egy beszélgetés kiindulópontja arról, mire érdemes időt fordítanod. A pozíciók személyesek. Egy logisztikai elemzőnek a Monte Carlo-szimuláció a gyors haszon mezőbe kerülhet, egy humánerőforrás-szakembernek a tudatos befektetésbe vagy éppen az alsó sorba.</p>
+<div class="doboz doboz-demo"><div class="doboz-cim">Próbáld ki: saját tudástérkép</div><div class="doboz-tartalom">
+<p>Helyezd el a felsorolt módszereket a két tengelyen a saját munkád alapján. Az alkalmazás megmutatja, melyik mezőbe kerültek, és javaslatot tesz a következő lépésre.</p>
+</div><iframe class="beagyazott-demo" src="../../gyakorlat/alkalmazasok/h01-nezopontok.html#D29" title="Próbáld ki: saját tudástérkép" loading="lazy" style="width:100%;height:860px;border:1px solid #d8dee6;border-radius:4px;background:#fff"></iframe><p class="demo-lab"><a href="../../gyakorlat/alkalmazasok/h01-nezopontok.html#D29" target="_blank" rel="noopener">Megnyitás külön lapon</a></p></div>
+</section>
+<section id="sec-kovetkezo-modell" class="level3" data-number="1.6.3">
+<h3 data-number="1.6.3" class="anchored" data-anchor-id="sec-kovetkezo-modell"><span class="header-section-number">1.6.3.</span> Ugyanaz a probléma, három nézet</h3>
+<div class="nyitokartya" id="kartya-D52"><div class="nk-cim">Táblázat, hálózat vagy idősor?</div><div class="nk-tartalom">
+<p>A projektek rendszeresen késnek. A feladatlistában minden csapat túlterheltnek látszik. Ha felrajzolod, ki kitől vár eredményt, kiderül, hogy egyetlen csapat a szűk keresztmetszet. A heti adatsorban pedig egy visszatérő minta is felsejlik.</p>
+<p><strong>A lényeg:</strong> Minden nézet mást tesz láthatóvá, és mást rejt el.</p>
+<p><strong>Kérdés:</strong> Melyik nézetben keresnéd először a késések okát?</p>
+</div><div class="nk-lab"><span class="nk-statusz">Szemléltető, kitalált helyzet</span><a class="nk-gomb" href="../../gyakorlat/alkalmazasok/h01-nezopontok.html#D52" target="_blank" rel="noopener">Próbáld ki</a></div></div>
+<p>Ugyanazt a helyzetet leírhatod táblázattal (lehetőségek és szempontok, <a href="07-kriteriumok.html" class="quarto-xref"><span>7</span></a>. fejezet), hálózattal (szereplők és kapcsolataik, <a href="21-halozatok.html" class="quarto-xref"><span>21</span></a>. fejezet) vagy idősorral (állapotok és változások, <a href="17-adatok-oksag.html" class="quarto-xref"><span>17</span></a>. fejezet). A táblázat a szempontok összevetésére jó, de elrejti a függőségeket. A hálózat a kapcsolatokat és a szűk keresztmetszeteket mutatja meg, de nem mondja meg, mennyit ér egy-egy javulás. Az idősor a változásokat és a mintázatokat teszi láthatóvá, de a mechanizmusról önmagában keveset árul el. A <a href="04-alternativak.html" class="quarto-xref"><span>4</span></a>. fejezetben látni fogod, hogy egy jól megválasztott nézet néha egy nehéz problémát is egyszerűvé tesz.</p>
+<div class="doboz doboz-demo"><div class="doboz-cim">Próbáld ki: nézetváltás</div><div class="doboz-tartalom">
+<p>Ugyanazt a késési problémát nézd meg táblázatos, hálózati és idősoros nézetben. Mindegyik nézet alatt megjelenik, mit mutat meg és mit hagy el.</p>
+</div><iframe class="beagyazott-demo" src="../../gyakorlat/alkalmazasok/h01-nezopontok.html#D52" title="Próbáld ki: nézetváltás" loading="lazy" style="width:100%;height:900px;border:1px solid #d8dee6;border-radius:4px;background:#fff"></iframe><p class="demo-lab"><a href="../../gyakorlat/alkalmazasok/h01-nezopontok.html#D52" target="_blank" rel="noopener">Megnyitás külön lapon</a></p></div>
+</section>
+</section>
+<section id="sec-konyv-hasznalata" class="level2" data-number="1.7">
+<h2 data-number="1.7" class="anchored" data-anchor-id="sec-konyv-hasznalata"><span class="header-section-number">1.7.</span> A könyv és a digitális eszközök használata</h2>
+<p>A könyv három, együtt használható olvasási réteget kínál. A <strong>megértés</strong> rétege minden olvasónak szól: a nyitótörténet, a rövid nyitókártya, a közérthető magyarázat, a módszert bemutató ábra és a böngészőben futó kipróbálás együtt egy 5–8 perces tanulási egységet ad. Az <strong>alkalmazás</strong> rétege kidolgozott számításokat, Excel-munkafüzeteket és döntési feljegyzéseket tartalmaz. Az <strong>elemzés</strong> rétege képleteket, levezetéseket, Python-notebookokat és modellösszehasonlítást kínál; ide tartoznak a fejezetekbe illesztett rövid <strong>Python-demók</strong> is, amelyek a szöveg számait újra előállítják, és átírva saját kísérletre is használhatók (a nyelv alapjait a <a href="../fuggelek/b-python.html" class="quarto-xref"><span>B</span></a>. függelék foglalja össze). A három réteg ugyanazt a döntési kérdést követi, így a képletek átugrása után is követhető a gondolatmenet.</p>
+<p>Minden módszer ugyanazt az ívet járja be. A <strong>nyitókártya</strong> egy rövid helyzettel, egyetlen felismeréssel és egy kérdéssel indít. A <strong>grafikus összefoglaló</strong> – egy letisztult ábra – egyetlen pillantásra megmutatja a módszer logikáját. Ezután jön a <strong>szöveges magyarázat</strong>, majd a <strong>„Próbáld ki”</strong> doboz, amelyben előbb tippelsz, aztán változtatsz, és megfigyeled a következményt. A <strong>formalizálás</strong> a pontos jelöléseket és egy kis, kézzel követhető számítást ad. Végül a <em>Döntés közben</em> kötet az Excel-munkafüzetekhez, a Colab-notebookokhoz és a mintapromptokhoz vezet. A kártyák a <a href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/kartyak.html" target="_blank" rel="noopener">kártyalapozóban</a> egymás után is lapozhatók.</p>
+<p>Az <a href="../fuggelek/e-modelltar.html" class="quarto-xref"><span>E</span></a>. függelék modelltára a könyv gondolkodási modelljeit és módszercsaládjait kereshető formában gyűjti össze. Gyakorló szakemberként onnan is érdemes indulnod: minden tételnél megtalálod a kártya címét, azt a szakaszt, ahol részletesen tárgyaljuk, és a hozzá tartozó interaktív nézetet.</p>
+<div class="doboz doboz-hiba"><div class="doboz-cim">A precíz képlet hamis biztonságot adhat</div><div class="doboz-tartalom">
+<p>Egy pontatlan feltevés pontos képletbe helyettesítve pontatlan eredményt ad, csak éppen sok tizedesjeggyel. A laptopesetben a négyéves költség egy ezer forintra kerekített szám, de a mögötte álló csereesély durva becslés. Ezért a könyvben az eredmények mellett mindig megadjuk, melyik feltevés megváltozása fordítaná meg a következtetést. A tizedesjegyek száma soha ne sugalljon nagyobb biztonságot, mint amennyit a leggyengébb bemenet indokol.</p>
+</div></div>
+<div class="doboz doboz-osszefoglalo"><div class="doboz-cim">Összefoglalás</div><div class="doboz-tartalom">
+<ul>
+<li>A modell a valóság céltudatosan egyszerűsített, kifejezett leírása. Az egyszerűsítés a lényege, a cél dönti el, mit szabad elhagyni, a kifejezettség pedig vitathatóvá teszi; a mércéje a célhoz mért használhatóság.</li>
+<li>A modelleket formájuk (szöveges, grafikus, táblázatos, matematikai, szimulációs), céljuk (érvelés, magyarázat, tervezés, kommunikáció, cselekvés, előrejelzés, feltárás) és a döntésben betöltött szerepük szerint érdemes megkülönböztetni; a leíró, a normatív és az előíró modell más-más kérdésre felel.</li>
+<li>Ugyanaz a helyzet több modell szemével eltérő képet ad. A rakétaválságban a racionális szereplő, a szervezeti rutinok és a belső alku modellje együtt magyarázza meg, mi történt; egy beszerzési döntésnél a költség-, a használati és a jövőbeli nézőpont együtt mutatja meg a megalapozott javaslatot.</li>
+<li>A döntéstámogató modell négy összetevője a feltevés, a mechanizmus, az adat és a preferencia; a viták többsége ezek közül egyetlen összetevőről szól.</li>
+<li>A döntés minőségét a döntés pillanatának tudásához kell mérni, nem a kimenetelhez; a döntési napló előre rögzíti a kérdést, a modellt, a feltevéseket, az eredményt, az ellenőrzést és a változtatási feltételt.</li>
+<li>A modellekbe vetett bizalom addig tart, ameddig a feltevéseik érvényesek. Az elemzés mélységét a tét, a visszafordíthatóság és a helyzet újdonsága szabja meg.</li>
+</ul>
+</div></div>
+<div class="doboz doboz-onell"><div class="doboz-cim">Önellenőrzés</div><div class="doboz-tartalom">
+<ol type="1">
+<li>Miért lehet egy földrajzilag „hamis” metrótérkép jobb modell, mint egy hű térkép?</li>
+<li>Mi a különbség egy gondolkodási keret és egy előrejelző modell bizonyítékigénye között?</li>
+<li>A rakétaválság melyik részletét magyarázza jobban a szervezeti rutinok modellje, mint a racionális szereplő modellje?</li>
+<li>A laptopesetben a csere esélye 50% helyett 20%. Számold ki L1 négyéves költségét, és add meg az új sorrend első három helyét!</li>
+<li>Egy kolléga azt mondja: „Tavaly ugyanezzel a módszerrel döntöttünk, és bejött, tehát a módszer jó.” Mit vetnél ellen?</li>
+<li>Egy beruházási vitában az egyik fél szerint a megtakarítás túlbecsült, a másik szerint a kisebb kiesés nem ér ennyit. A modell melyik összetevőjéről szól az egyik, és melyikről a másik ellenvetés?</li>
+<li>Mekkora elemzést érdemes fordítani arra, hogy egy csapat melyik online jegyzetelő eszközt próbálja ki egy hónapig? És egy új telephely kiválasztására? Indokold a két szempont alapján!</li>
+</ol>
+<details class="megoldas"><summary>Megoldás</summary>
+<ol type="1">
+<li>Mert a modellt a célja szerint kell megítélni. Az utazó kérdése az, hogy melyik vonalon hányadik megálló jön, és hol szállhat át; ehhez a sorrend és a kapcsolatok kellenek, a valódi távolságok csak zavarnának. Az elhagyott részlet a modell erőssége.</li>
+<li>A gondolkodási keret attól jó, hogy segít jobb kérdéseket feltenni és a megbeszélést rendezni; nem tesz ellenőrizhető állítást a világról, ezért az „igazsága” nem vizsgálható. Az előrejelző modell számszerű állítást tesz egy ismeretlen értékről, ezért a készítésekor nem látott adatokon mért hibájával és az alkalmazási tartományával kell igazolni.</li>
+<li>Például azt, hogy a szovjet bázisokat álcázás nélkül, a hazai szabványok szerint építették fel, ezért könnyen felismerhetők voltak; vagy azt, hogy a légierő meglévő haditervei miatt nem lehetett „sebészi pontosságú” csapást ígérni. Ezeket senki sem akarta így, a szervezetek bevett eljárásaiból következtek.</li>
+<li>L1: <span class="math inline">\(290 + 0 + 30 + 0{,}2\cdot250 = 370\)</span> ezer Ft. Az új sorrend eleje: L5 (290), L2 (320), L1 (370). L5 és L2 helye nem változik, mert az ő teljesítménypontjuk legalább 70, így a csereesély nem érinti őket.</li>
+<li>Egyetlen kedvező kimenetel nem bizonyítja a döntés vagy a módszer minőségét: lehetett szerencse is. Azt kell megnézni, hogy a döntés idején a módszer feltevései érvényesek voltak-e, és hogy ma is azok-e; sokat segítene, ha lenne a tavalyi döntésről döntési napló.</li>
+<li>Az első az adatokról szól (a becsült megtakarítás megbízhatósága), a második a preferenciákról (mennyit ér a kiesés csökkenése a költséghez képest).</li>
+<li>A jegyzetelő eszköz kis tétű, könnyen visszafordítható döntés: elég gyorsan választani és egy hónap után értékelni. A telephely nagy tétű, nehezen visszafordítható, és sok bizonytalan körülménytől függ: itt érdemes több lehetőséget kidolgozni, több modellel megvizsgálni, és mérlegelni, mennyi további információt éri meg beszerezni.</li>
+</ol>
+</details>
+</div></div>
+<div class="doboz doboz-forras"><div class="doboz-cim">Továbbolvasás</div><div class="doboz-tartalom">
+<ul>
+<li>Allison, G., Zelikow, P. (1999): <em>Essence of Decision: Explaining the Cuban Missile Crisis.</em> 2. kiadás – a három modell részletes kifejtése a válság dokumentumai alapján <span class="citation" data-cites="allison1999">(<a href="../irodalom.html#ref-allison1999" role="doc-biblioref">Allison és Zelikow 1999</a>)</span>.</li>
+<li>Page, S. E. (2018): <em>The Model Thinker.</em> – a modellek felhasználási módjai és a sokmodellű gondolkodás <span class="citation" data-cites="page2018">(<a href="../irodalom.html#ref-page2018" role="doc-biblioref">Page 2018</a>)</span>.</li>
+<li>Clemen, R. T., Reilly, T. (2014): <em>Making Hard Decisions with DecisionTools</em>, 1. fejezet – a döntéselemzés folyamata <span class="citation" data-cites="clemen2014">(<a href="../irodalom.html#ref-clemen2014" role="doc-biblioref">Clemen és Reilly 2014</a>)</span>.</li>
+<li>Hammond, J. S., Keeney, R. L., Raiffa, H. (1999): <em>Smart Choices</em> – a PrOACT-szerkezet gyakorlati bemutatása <span class="citation" data-cites="hammond1999">(<a href="../irodalom.html#ref-hammond1999" role="doc-biblioref">Hammond és mtsai. 1999</a>)</span>.</li>
+</ul>
+</div></div>
+<div class="doboz doboz-labor"><div class="doboz-cim">Gyakorlat</div><div class="doboz-tartalom">
+<p>A <em>Döntés közben</em> kötet 1. gyakorlatában a nézőpontváltó alkalmazással (H01) a rakétaválság három modelljét és a laptopbeszerzés három nézőpontját próbálhatod ki, megnézheted, mi történik, ha egy feltevés elesik, és elkészítheted az első döntési naplódat egy saját döntésedről. Ehhez a fejezethez nem tartozik munkafüzet vagy notebook: a cél a fogalmi alapok rögzítése.</p>
+</div></div>
+
+
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-allison1969" class="csl-entry" role="listitem">
+Allison, Graham T. 1969. <span>„Conceptual Models and the <span>Cuban</span> Missile Crisis”</span>. <em>American Political Science Review</em> 63 (3): 689–718. <a href="https://doi.org/10.2307/1954423">https://doi.org/10.2307/1954423</a>.
+</div>
+<div id="ref-allison1999" class="csl-entry" role="listitem">
+Allison, Graham, és Philip Zelikow. 1999. <em>Essence of Decision: Explaining the <span>Cuban</span> Missile Crisis</em>. 2. kiad. Longman.
+</div>
+<div id="ref-bell1988" class="csl-entry" role="listitem">
+Bell, David E., Howard Raiffa, és Amos Tversky, szerk. 1988. <em>Decision Making: Descriptive, Normative, and Prescriptive Interactions</em>. Cambridge University Press. <a href="https://doi.org/10.1017/CBO9780511598951">https://doi.org/10.1017/CBO9780511598951</a>.
+</div>
+<div id="ref-box1976" class="csl-entry" role="listitem">
+Box, George E. P. 1976. <span>„Science and Statistics”</span>. <em>Journal of the American Statistical Association</em> 71 (356): 791–99. <a href="https://doi.org/10.1080/01621459.1976.10480949">https://doi.org/10.1080/01621459.1976.10480949</a>.
+</div>
+<div id="ref-clemen2014" class="csl-entry" role="listitem">
+Clemen, Robert T., és Terence Reilly. 2014. <em>Making Hard Decisions with DecisionTools</em>. 3. kiad. Cengage Learning.
+</div>
+<div id="ref-duke2018" class="csl-entry" role="listitem">
+Duke, Annie. 2018. <em>Thinking in Bets: Making Smarter Decisions When You Don’t Have All the Facts</em>. Portfolio/Penguin.
+</div>
+<div id="ref-garland1994" class="csl-entry" role="listitem">
+Garland, Ken. 1994. <em>Mr Beck’s Underground Map</em>. Capital Transport.
+</div>
+<div id="ref-hammond1999" class="csl-entry" role="listitem">
+Hammond, John S., Ralph L. Keeney, és Howard Raiffa. 1999. <em>Smart Choices: A Practical Guide to Making Better Decisions</em>. Harvard Business School Press.
+</div>
+<div id="ref-howard1988" class="csl-entry" role="listitem">
+Howard, Ronald A. 1988. <span>„Decision Analysis: Practice and Promise”</span>. <em>Management Science</em> 34 (6): 679–95. <a href="https://doi.org/10.1287/mnsc.34.6.679">https://doi.org/10.1287/mnsc.34.6.679</a>.
+</div>
+<div id="ref-kennedy1969" class="csl-entry" role="listitem">
+Kennedy, Robert F. 1969. <em>Thirteen Days: A Memoir of the <span>Cuban</span> Missile Crisis</em>. W. W. Norton.
+</div>
+<div id="ref-lowenstein2000" class="csl-entry" role="listitem">
+Lowenstein, Roger. 2000. <em>When Genius Failed: The Rise and Fall of <span>Long-Term Capital Management</span></em>. Random House.
+</div>
+<div id="ref-may1997" class="csl-entry" role="listitem">
+May, Ernest R., és Philip D. Zelikow, szerk. 1997. <em>The <span>Kennedy</span> Tapes: Inside the White House during the <span>Cuban</span> Missile Crisis</em>. Harvard University Press.
+</div>
+<div id="ref-page2018" class="csl-entry" role="listitem">
+Page, Scott E. 2018. <em>The Model Thinker: What You Need to Know to Make Data Work for You</em>. Basic Books.
+</div>
+<div id="ref-raiffa1968" class="csl-entry" role="listitem">
+Raiffa, Howard. 1968. <em>Decision Analysis: Introductory Lectures on Choices under Uncertainty</em>. Addison-Wesley.
+</div>
+<div id="ref-nsarchive2013" class="csl-entry" role="listitem">
+Savranskaya, Svetlana, Thomas Blanton, és Anna Melyakova. 2013. <em>Last Nuclear Weapons Left <span>Cuba</span> in December 1962</em>. National Security Archive Electronic Briefing Book No. 449. <a href="https://nsarchive2.gwu.edu/NSAEBB/NSAEBB449/">https://nsarchive2.gwu.edu/NSAEBB/NSAEBB449/</a>.
+</div>
+<div id="ref-spetzler2016" class="csl-entry" role="listitem">
+Spetzler, Carl, Hannah Winter, és Jennifer Meyer. 2016. <em>Decision Quality: Value Creation from Better Business Decisions</em>. Wiley.
+</div>
+</div>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Kimásolva!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Kimásolva!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/complexsystemsintelligence\.github\.io\/modellalapu-donteshozas\/kezikonyv\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../index.html" class="pagination-link" aria-label="Előszó">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Előszó</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../fejezetek/02-problema.html" class="pagination-link" aria-label="A döntési probléma megfogalmazása">
+        <span class="nav-page-text"><span class="chapter-number">2.</span>&nbsp; <span class="chapter-title">A döntési probléma megfogalmazása</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>© 2026 Abonyi János · Pannon Egyetem · CC BY-NC-SA 4.0</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/ComplexSystemsIntelligence/modellalapu-donteshozas/edit/main/kezikonyv/fejezetek/01-modellek.qmd" class="toc-action"><i class="bi bi-github"></i>Oldal szerkesztése</a></li><li><a href="https://github.com/ComplexSystemsIntelligence/modellalapu-donteshozas/issues/new" class="toc-action"><i class="bi empty"></i>Hiba vagy javaslat bejelentése</a></li><li><a href="https://github.com/ComplexSystemsIntelligence/modellalapu-donteshozas/blob/main/kezikonyv/fejezetek/01-modellek.qmd" class="toc-action"><i class="bi empty"></i>Forrás megtekintése</a></li></ul></div></div>
+    <div class="nav-footer-right">
+<p><a href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/">Döntés közben</a> · <a href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/kartyak.html" target="_blank" rel="noopener">Kártyalapozó</a></p>
+</div>
+  </div>
+</footer>
+
+
+
+
+<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

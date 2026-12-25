@@ -1,0 +1,1561 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-GB" xml:lang="en-GB"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="Open-access textbook on choosing and using models in a decision situation: from framing the problem, through multi-criteria evaluation and the modelling of uncertainty, dynamics and strategic interaction, to a decision proposal that can be checked and reviewed.">
+
+<title>21&nbsp; Networks, aggregation and emergent consequences – Model-Based Decision Making</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../chapters/22-strategic-interaction.html" rel="next">
+<link href="../chapters/20-diffusion.html" rel="prev">
+<link href="../assets/logo/pe-favicon.png" rel="icon" type="image/png">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-18038207a4bfd50187eff2b2f0526436.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-8187b262a145b32fbb858808a975f018.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+<script data-goatcounter="https://complexsystemsintelligence.goatcounter.com/count" async="" src="//gc.zgo.at/count.js"></script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<meta property="og:title" content="21&nbsp; Networks, aggregation and emergent consequences – Model-Based Decision Making">
+<meta property="og:description" content="Open-access textbook on choosing and using models in a decision situation: from framing the problem, through multi-criteria evaluation and the modelling of uncertainty, dynamics and strategic interaction, to a decision proposal that can be checked and reviewed.">
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/handbook/abrak/gen/terkep-21.svg">
+<meta property="og:site_name" content="Model-Based Decision Making">
+<link rel="alternate" hreflang="hu" href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/kezikonyv/fejezetek/21-halozatok.html"><link rel="alternate" hreflang="en" href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/handbook/chapters/21-networks.html"><link rel="alternate" hreflang="x-default" href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/handbook/chapters/21-networks.html"></head>
+
+<body class="nav-sidebar docked nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/">
+    <span class="navbar-title">Model-Based Decision Making</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link active" href="../index.html" aria-current="page"> 
+<span class="menu-text">Textbook</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/practice/"> 
+<span class="menu-text">Deciding in Practice</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/kezikonyv/fejezetek/21-halozatok.html"> 
+<span class="menu-text">Magyar</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://complexsystemsintelligence.github.io/#textbooks"> 
+<span class="menu-text">All textbooks</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+    <a href="https://github.com/ComplexSystemsIntelligence/modellalapu-donteshozas/tree/main/en/text/kezikonyv/" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+    <div class="dropdown">
+      <a href="" title="Download" id="quarto-navigation-tool-dropdown-0" class="quarto-navigation-tool dropdown-toggle px-1" data-bs-toggle="dropdown" aria-expanded="false" role="link" aria-label="Download"><i class="bi bi-download"></i></a>
+      <ul class="dropdown-menu" aria-labelledby="quarto-navigation-tool-dropdown-0">
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="../model-based-decision-making.pdf">
+              <i class="bi bi-file-pdf pe-1"></i>
+            Download PDF
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="../model-based-decision-making.epub">
+              <i class="bi bi-journal pe-1"></i>
+            Download ePub
+            </a>
+          </li>
+      </ul>
+    </div>
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/17-data-causality.html">Part V – Data, time and complex systems</a></li><li class="breadcrumb-item"><a href="../chapters/21-networks.html"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Networks, aggregation and emergent consequences</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Section">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/" class="sidebar-logo-link">
+      <img src="../assets/logo/pe-cimer-nevjel-fekvo-kek.svg" alt="University of Pannonia" class="sidebar-logo light-content py-0 d-lg-inline d-none">
+      <img src="../assets/logo/pe-cimer-nevjel-fekvo-kek.svg" alt="University of Pannonia" class="sidebar-logo dark-content py-0 d-lg-inline d-none">
+      </a>
+      </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Part I – Understanding the decision situation</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/01-models.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Why and how do we think with models?</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/02-problem.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Framing the decision problem</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/03-judgement.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Human judgement, self-knowledge and decision biases</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/04-alternatives.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Generating options and creative problem solving</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Part II – Personal and strategic overview</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/05-priorities.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Personal goals, attention and priorities</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/06-strategy.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">The strategic picture and portfolio thinking</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Part III – Multi-criteria decision support</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/07-criteria.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Criteria, measurement scales and exclusion conditions</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/08-value-functions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Value functions, weights and additive evaluation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/09-ahp.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">AHP: pairwise comparison</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/10-topsis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">TOPSIS and closeness to the ideal solution</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/11-outranking.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Outranking: PROMETHEE and ELECTRE</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/12-group-robustness.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Group decisions, sensitivity and robustness</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/13-portfolio.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Resource allocation and multi-objective optimisation</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Part IV – Uncertainty and information</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/14-decision-trees.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Decision trees, probability and the value of information</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/15-monte-carlo.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Monte Carlo simulation and uncertain consequences</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/16-deep-uncertainty.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Deep uncertainty, rare events and robust decisions</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Part V – Data, time and complex systems</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/17-data-causality.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Data, forecasting, causality and model validation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/18-system-dynamics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">System dynamics: stocks, feedback, stability and chaos</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/19-state-transitions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">State transitions and sequential decisions</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/20-diffusion.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Tipping points, diffusion and path dependence</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/21-networks.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Networks, aggregation and emergent consequences</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">Part VI – Other actors, cooperation and learning</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/22-strategic-interaction.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Strategic interactions</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/23-cooperation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Cooperation, common resources and mechanism design</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/24-learning.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Learning, collective forecasting and many-model thinking</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/25-team.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Team, motivation, conflict and the leader’s decision</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-7-label">Part VII – AI support and integrated decision practice</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/26-ai-support.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">AI support in the decision process</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/27-integrated-decision.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">The integrated decision: from the question to a conditional recommendation</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" aria-controls="quarto-sidebar-section-8" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-8-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-8" aria-labelledby="quarto-sidebar-section-8-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/a-mathematics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Mathematical background</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/b-python.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">A short guide to Python</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/c-tools.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Digital tools: apps, workbooks and notebooks</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/d-cases.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">The cases and data of the book</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/e-model-library.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">E</span>&nbsp; <span class="chapter-title">Model library</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/f-glossary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">F</span>&nbsp; <span class="chapter-title">Glossary</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#sec-graf" id="toc-sec-graf" class="nav-link active" data-scroll-target="#sec-graf"><span class="header-section-number">21.1</span> Graph, degree, path and centrality</a></li>
+  <li><a href="#sec-kicsi-vilag" id="toc-sec-kicsi-vilag" class="nav-link" data-scroll-target="#sec-kicsi-vilag"><span class="header-section-number">21.2</span> Small world and weak ties</a></li>
+  <li><a href="#sec-preferencialis" id="toc-sec-preferencialis" class="nav-link" data-scroll-target="#sec-preferencialis"><span class="header-section-number">21.3</span> Preferential attachment and concentration</a>
+  <ul class="collapse">
+  <li><a href="#sec-hosszu-farok" id="toc-sec-hosszu-farok" class="nav-link" data-scroll-target="#sec-hosszu-farok"><span class="header-section-number">21.3.1</span> The long tail</a></li>
+  </ul></li>
+  <li><a href="#sec-schelling" id="toc-sec-schelling" class="nav-link" data-scroll-target="#sec-schelling"><span class="header-section-number">21.4</span> Local rules: the Schelling model and cellular automata</a></li>
+  <li><a href="#sec-eletjatek" id="toc-sec-eletjatek" class="nav-link" data-scroll-target="#sec-eletjatek"><span class="header-section-number">21.5</span> Game of Life, elementary cellular automata and fractals</a></li>
+  <li><a href="#sec-kapcsolati-terkep" id="toc-sec-kapcsolati-terkep" class="nav-link" data-scroll-target="#sec-kapcsolati-terkep"><span class="header-section-number">21.6</span> Contact map and knowledge flow</a>
+  <ul class="collapse">
+  <li><a href="#sec-csaladfa" id="toc-sec-csaladfa" class="nav-link" data-scroll-target="#sec-csaladfa"><span class="header-section-number">21.6.1</span> The family tree of referrals</a></li>
+  <li><a href="#sec-kapcsolati-celabra" id="toc-sec-kapcsolati-celabra" class="nav-link" data-scroll-target="#sec-kapcsolati-celabra"><span class="header-section-number">21.6.2</span> Network target</a></li>
+  </ul></li>
+  <li><a href="#sec-halozati-beavatkozas" id="toc-sec-halozati-beavatkozas" class="nav-link" data-scroll-target="#sec-halozati-beavatkozas"><span class="header-section-number">21.7</span> Network intervention and the limits of aggregation</a></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/ComplexSystemsIntelligence/modellalapu-donteshozas/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/17-data-causality.html">Part V – Data, time and complex systems</a></li><li class="breadcrumb-item"><a href="../chapters/21-networks.html"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Networks, aggregation and emergent consequences</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-halozatok" class="quarto-section-identifier"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Networks, aggregation and emergent consequences</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><img src="../abrak/gen/terkep-21.svg" class="img-fluid" style="width:96.0%"></p>
+<div class="nyitokartya nyitotortenet" id="kartya-F21"><div class="nk-felirat">Opening story</div><div class="nk-cim">Fifty metres</div><div class="nk-tartalom">
+<p>In the 1970s Thomas Allen, a researcher at MIT, studied where engineers get the technical information they need for their work. For months he and his team recorded who talked to whom in development laboratories. The strongest explanatory factor was not the organisational unit, nor rank, nor field of expertise, but distance. The further apart two engineers’ desks were, the less often they talked to each other, and beyond about fifty metres weekly technical conversation practically ceased <span class="citation" data-cites="allen1977">(<a href="../references.html#ref-allen1977" role="doc-biblioref">Allen 1977</a>)</span>.</p>
+<p>Nobody had decided not to talk to the colleague at the end of the corridor. The islands of information were created by the layout of the offices and the lack of chance encounters (Figure <a href="#fig-allen" class="quarto-xref"><span>21.1</span></a>). Allen later worked with architects to apply his results to the design of research centres: by the placing of common areas, stairs and project rooms they deliberately shaped the network of contacts <span class="citation" data-cites="allen2006">(<a href="../references.html#ref-allen2006" role="doc-biblioref">Allen and Henn 2006</a>)</span>.</p>
+<p><strong>The point:</strong> The structure of contacts – who is in touch with whom, and by what route information reaches them – often matters more than the intentions of individuals. Structure can be designed.</p>
+<p><strong>Question:</strong> Which two groups in your organisation are separated by “distance”, physically or in terms of the usual channels, and what would link them?</p>
+</div><div class="nk-lab"><span class="nk-statusz">True story, with source</span><a class="nk-gomb" href="../../practice/apps/h21-networks.html#K19" target="_blank" rel="noopener">Try it</a></div></div>
+<div class="doboz doboz-video"><div class="doboz-cim">Video: Why do groups get results nobody wanted?</div><div class="doboz-tartalom">
+<iframe class="video-keret" src="https://www.youtube-nocookie.com/embed/bafj7akIhL8?rel=0" title="Video: Why do groups get results nobody wanted?" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen=""></iframe>
+<p>The chapter in a few minutes. <a href="https://youtu.be/bafj7akIhL8" target="_blank" rel="noopener">Watch on YouTube</a></p>
+</div></div>
+<div id="fig-allen" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-allen-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/f21-allen.svg" class="img-fluid figure-img" style="width:98.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-allen-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;21.1: The Allen curve. The chance of a weekly technical conversation falls steeply with the distance between desks: islands of information are created by structure.
+</figcaption>
+</figure>
+</div>
+<p>The behaviour of an organisation, a market or a community is not simply the sum of the behaviour of the individuals in it. Individuals affect one another through their contacts, and the structure of those contacts often matters more than the characteristics of the individuals. This chapter presents the basic concepts of networks and the system-level patterns that develop from local rules, that is, <strong>emergent</strong> phenomena. The same local rule can give quite different results on two different webs of contacts; and a common pattern can develop that no single participant wanted <span class="citation" data-cites="newman2018 page2018">(<a href="../references.html#ref-newman2018" role="doc-biblioref">Newman 2018</a>; <a href="../references.html#ref-page2018" role="doc-biblioref">Page 2018</a>)</span>.</p>
+<div class="doboz doboz-cel"><div class="doboz-cim">Learning outcomes</div><div class="doboz-tartalom">
+<p>By the end of this chapter you will be able to</p>
+<ul>
+<li>draw a small network, and calculate degree, path length and two measures of centrality;</li>
+<li>explain the small-world phenomenon and the role of weak ties;</li>
+<li>recognise the connection between preferential attachment and concentration;</li>
+<li>demonstrate a system pattern (Schelling model, cellular automaton) that does not follow directly from individual intentions;</li>
+<li>show, using the Game of Life, elementary cellular automata and fractals, how simple local rules give rise to complex, self-similar patterns, and what this means for predictability;</li>
+<li>draw up a contact map and a knowledge map, and derive a network intervention from them;</li>
+<li>state the limits of aggregation and of illustration by simulation.</li>
+</ul>
+</div></div>
+<p>The chapter begins with the basic concepts of graphs and goes on to the small-world phenomenon and weak ties. The third section presents preferential attachment and the long tail model, the fourth the patterns that develop from local rules, the fifth the Game of Life, elementary cellular automata and fractals. The sixth section deals with maps of contacts and knowledge flows, the last with network interventions and the limits of aggregation.</p>
+<div class="doboz doboz-eset6"><div class="doboz-cim">CASE06 – The information network of cooperating actors</div><div class="doboz-tartalom">
+<p>The companies of an industrial park, the operator of the park and the local water utility jointly manage the park’s reservoir. Information (the water level, planned withdrawals, the drought forecast) spreads along the contacts between the actors. The coordinator wants to know how information can reach everybody quickly, and where the network has a weak point. The figures are illustrative.</p>
+</div></div>
+<section id="sec-graf" class="level2" data-number="21.1">
+<h2 data-number="21.1" class="anchored" data-anchor-id="sec-graf"><span class="header-section-number">21.1</span> Graph, degree, path and centrality</h2>
+<div class="nyitokartya" id="kartya-K19"><div class="nk-cim">Who links the two groups?</div><div class="nk-tartalom">
+<p>In a network everybody has the same number of contacts. Yet two people stand out: every piece of information that flows between the two groups passes through them.</p>
+<p><strong>The point:</strong> The number of contacts and the role played in the network are two different things; centrality has to be measured in more than one way.</p>
+<p><strong>Question:</strong> Whom would you invite first to a meeting if you wanted to bring the two groups together?</p>
+</div><div class="nk-lab"><span class="nk-statusz">Illustrative, fictional situation</span><a class="nk-gomb" href="../../practice/apps/h21-networks.html#K19" target="_blank" rel="noopener">Try it</a></div></div>
+<p>A <strong>network</strong> (graph) consists of nodes and the edges between them. The nodes may be people, organisations or towns, the edges contacts, flows of information or trade. A few basic measures <span class="citation" data-cites="newman2018">(<a href="../references.html#ref-newman2018" role="doc-biblioref">Newman 2018</a>)</span>:</p>
+<ul>
+<li>the <strong>degree</strong> of a node is the number of its connections;</li>
+<li>the <strong>path length</strong> between two nodes is the number of edges on the shortest path linking them; the <strong>average path length</strong> (<span class="math inline">\(L\)</span>) is its average over all pairs of nodes;</li>
+<li>the <strong>clustering coefficient</strong> (<span class="math inline">\(C\)</span>) measures the proportion of a node’s neighbours that are also connected to each other (“my friends’ friends are friends of each other”);</li>
+<li><strong>betweenness centrality</strong> measures the proportion of the shortest paths between pairs of nodes that pass through a given node.</li>
+</ul>
+<div id="fig-kozpontisag" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-kozpontisag-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/f22-kozpontisag.svg" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-kozpontisag-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;21.2: A small network with two triangular groups and a bridge. Nodes 2–7 have the same degree, but the betweenness of nodes 4 and 5 is many times that of the others: every shortest path between the groups runs through them.
+</figcaption>
+</figure>
+</div>
+<p>In the network of Figure <a href="#fig-kozpontisag" class="quarto-xref"><span>21.2</span></a>, nodes 2–7 each have three connections: in terms of degree they are alike. Betweenness, however, tells quite a different story: the value of 0.571 for nodes 4 and 5 is many times that of the others (at most 0.119), because every shortest path between the two groups passes through them. They are the bridges of the network and also its weak points: if the 4–5 connection is lost, the network breaks up into two islands. Which measure of centrality to choose therefore depends on the question: degree measures local influence, betweenness the role of intermediary.</p>
+<div class="doboz doboz-demo"><div class="doboz-cim">Try it: network and agent workshop</div><div class="doboz-tartalom">
+<p>First guess which node has the highest betweenness. Then add and delete connections, and watch the measures change. In the Schelling and cellular automaton views you can also change the local rules and the order of updating.</p>
+</div><iframe class="beagyazott-demo" src="../../practice/apps/h21-networks.html#K19" title="Try it: network and agent workshop" loading="lazy" style="width:100%;height:1040px;border:1px solid #d8dee6;border-radius:4px;background:#fff"></iframe><p class="demo-lab"><a href="../../practice/apps/h21-networks.html#K19" target="_blank" rel="noopener">Open in a new tab</a></p></div>
+</section>
+<section id="sec-kicsi-vilag" class="level2" data-number="21.2">
+<h2 data-number="21.2" class="anchored" data-anchor-id="sec-kicsi-vilag"><span class="header-section-number">21.2</span> Small world and weak ties</h2>
+<div class="nyitokartya" id="kartya-D35"><div class="nk-cim">How many steps are you from anyone?</div><div class="nk-tartalom">
+<p>All the staff talk only to their immediate neighbours, so news is slow to reach the other end of the building. By chance two colleagues end up in the same project, and suddenly news travels much faster.</p>
+<p><strong>The point:</strong> A few distant connections can dramatically shorten the average path in an otherwise local network.</p>
+<p><strong>Question:</strong> Where in your organisation are the two people who would be worth connecting?</p>
+</div><div class="nk-lab"><span class="nk-statusz">Illustrative, fictional situation</span><a class="nk-gomb" href="../../practice/apps/h21-networks.html#D35" target="_blank" rel="noopener">Try it</a></div></div>
+<p>In Stanley Milgram’s famous experiment the participants had to get a letter to a target person they did not know, using personal acquaintances only; the letters that arrived did so in about six steps on average <span class="citation" data-cites="milgram1967 travers1969">(<a href="../references.html#ref-milgram1967" role="doc-biblioref">Milgram 1967</a>; <a href="../references.html#ref-travers1969" role="doc-biblioref">Travers and Milgram 1969</a>)</span>. This is the origin of the phrase “six degrees of separation”. Duncan Watts and Steven Strogatz showed that this does not require a random network: in a regular ring made up of local connections, a few random, distant connections are enough to reduce the average path length dramatically, while clustering remains high. They called this a <strong>small-world</strong> network <span class="citation" data-cites="watts1998">(<a href="../references.html#ref-watts1998" role="doc-biblioref">Watts and Strogatz 1998</a>)</span>.</p>
+<div id="fig-kicsivilag" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-kicsivilag-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/f22-kicsivilag.svg" class="img-fluid figure-img" style="width:96.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-kicsivilag-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;21.3: A regular ring (every node is connected to its two nearest neighbours on each side) and the same with two distant connections. The average path length falls from 2.90 to 2.35, while clustering hardly changes.
+</figcaption>
+</figure>
+</div>
+<p>In the ring of twenty nodes in Figure <a href="#fig-kicsivilag" class="quarto-xref"><span>21.3</span></a>, two distant connections reduce the average path length from 2.90 to 2.35, by about 19%, and the clustering coefficient only from 0.50 to 0.46. Mark Granovetter had pointed out the strength of <strong>weak ties</strong> even earlier. He studied how professionals and managers in a Boston suburb changed jobs, and found that of those who had got a new job through a contact, only one in six had been seeing that person often; the majority had seen them only occasionally or rarely <span class="citation" data-cites="granovetter1973">(<a href="../references.html#ref-granovetter1973" role="doc-biblioref">Granovetter 1973</a>)</span>. New information thus often comes not from the close circle of friends but from more distant acquaintances, because they can see into other circles.</p>
+<div class="doboz doboz-hiba"><div class="doboz-cim">A short average path length does not mean fast communication that reaches everybody</div><div class="doboz-tartalom">
+<p>Average path length tells us how close information <em>could</em> be to everybody if everybody passed it on. In reality information can get stuck or distorted, and connections are not equally active. Even in a small-world network spreading can be slow if the people who act as bridges are overloaded or have no interest in passing things on.</p>
+</div></div>
+<div class="doboz doboz-demo"><div class="doboz-cim">Try it: small world</div><div class="doboz-tartalom">
+<p>Start from a regular ring and add distant connections one by one. Watch how the average path length and clustering change, and how many new connections it takes to halve the path length.</p>
+</div><iframe class="beagyazott-demo" src="../../practice/apps/h21-networks.html#D35" title="Try it: small world" loading="lazy" style="width:100%;height:820px;border:1px solid #d8dee6;border-radius:4px;background:#fff"></iframe><p class="demo-lab"><a href="../../practice/apps/h21-networks.html#D35" target="_blank" rel="noopener">Open in a new tab</a></p></div>
+</section>
+<section id="sec-preferencialis" class="level2" data-number="21.3">
+<h2 data-number="21.3" class="anchored" data-anchor-id="sec-preferencialis"><span class="header-section-number">21.3</span> Preferential attachment and concentration</h2>
+<p>In many real networks degrees are very uneven: a few nodes have a great many connections, most have few. According to the model of Albert-László Barabási and Réka Albert, this comes from <strong>preferential attachment</strong>: new nodes are more likely to connect to those that already have many connections (“the rich get richer”) <span class="citation" data-cites="barabasi1999">(<a href="../references.html#ref-barabasi1999" role="doc-biblioref">Barabási and Albert 1999</a>)</span>. The mechanism is the network relative of the Pólya urn in Section <a href="20-diffusion.html#sec-polya" class="quarto-xref"><span>20.5</span></a>, and produces a highly concentrated degree distribution, often resembling a power law.</p>
+<section id="sec-hosszu-farok" class="level3" data-number="21.3.1">
+<h3 data-number="21.3.1" class="anchored" data-anchor-id="sec-hosszu-farok"><span class="header-section-number">21.3.1</span> The long tail</h3>
+<div class="nyitokartya" id="kartya-D37"><div class="nk-cim">Are many small ones worth more than a few big ones?</div><div class="nk-tartalom">
+<p>A large part of an online bookshop’s sales comes from the most popular books. Yet the many books that are individually rarely sought add up to a considerable turnover if storing and finding them costs next to nothing.</p>
+<p><strong>The point:</strong> The “tail” of a concentrated distribution can also be significant if the cost of reaching small items is low.</p>
+<p><strong>Question:</strong> Which small items, taken together, are significant in what you do?</p>
+</div><div class="nk-lab"><span class="nk-statusz">Illustrative, fictional situation</span><a class="nk-gomb" href="../../practice/apps/h21-networks.html#D37" target="_blank" rel="noopener">Try it</a></div></div>
+<p>Chris Anderson used the term <strong>long tail</strong> to describe how in online retail the products that are rarely sought can add up to substantial demand, because a shop without shelves can offer them at low cost <span class="citation" data-cites="anderson2006">(<a href="../references.html#ref-anderson2006" role="doc-biblioref">Anderson 2006</a>)</span>. Brynjolfsson, Hu and Smith estimated that in the online book trade, books not available in traditional shops created a considerable consumer surplus <span class="citation" data-cites="brynjolfsson2003">(<a href="../references.html#ref-brynjolfsson2003" role="doc-biblioref">Brynjolfsson et al. 2003</a>)</span>. In the illustrative distribution of Figure <a href="#fig-hosszufarok" class="quarto-xref"><span>21.4</span></a>, the 20 most popular of the 200 items account for 47% of demand, and the other 180 for 53%.</p>
+<div id="fig-hosszufarok" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-hosszufarok-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/f22-hosszufarok.svg" class="img-fluid figure-img" style="width:88.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-hosszufarok-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;21.4: An illustrative, concentrated distribution of demand. The 20 most popular items (the “head”) account for 47% of demand, the other 180 items (the “tail”) for 53%.
+</figcaption>
+</figure>
+</div>
+<p>The long tail and the Pareto principle (Section <a href="05-priorities.html#sec-pareto" class="quarto-xref"><span>5.5</span></a>) are two views of the same distribution. The Pareto principle draws attention to the head (“a few items account for most of the result”), the long tail to the tail (“many small ones together are worth a lot”). Which matters more depends on the cost of reaching the small items. If handling every item involves the same fixed cost, the tail may make a loss; if handling is almost free, the tail is valuable. We saw the same in portfolio selection (Chapter <a href="13-portfolio.html" class="quarto-xref"><span>13</span></a>): small projects (P5) are often useful precisely for filling up the budget.</p>
+<div class="doboz doboz-demo"><div class="doboz-cim">Try it: long tail</div><div class="doboz-tartalom">
+<p>Change the concentration of the distribution and the service cost per item. The app calculates the contribution and the return of the head and the tail, and shows where the tail turns loss-making.</p>
+</div><iframe class="beagyazott-demo" src="../../practice/apps/h21-networks.html#D37" title="Try it: long tail" loading="lazy" style="width:100%;height:800px;border:1px solid #d8dee6;border-radius:4px;background:#fff"></iframe><p class="demo-lab"><a href="../../practice/apps/h21-networks.html#D37" target="_blank" rel="noopener">Open in a new tab</a></p></div>
+</section>
+</section>
+<section id="sec-schelling" class="level2" data-number="21.4">
+<h2 data-number="21.4" class="anchored" data-anchor-id="sec-schelling"><span class="header-section-number">21.4</span> Local rules: the Schelling model and cellular automata</h2>
+<p>Thomas Schelling’s model of 1971 is perhaps the most famous example of emergence <span class="citation" data-cites="schelling1971">(<a href="../references.html#ref-schelling1971" role="doc-biblioref">Schelling 1971</a>)</span>. Two kinds of actor live on a grid with a few empty places. Each actor is satisfied if at least a certain proportion of its neighbours are similar to it; if it is not satisfied, it moves to a random empty place. Schelling originally ran the model by hand, moving two kinds of coin around on a chessboard <span class="citation" data-cites="schelling1978">(<a href="../references.html#ref-schelling1978" role="doc-biblioref">Schelling 1978</a>)</span>. His surprising discovery was that even a mild preference (for example, that at least a third of the neighbours should be similar) leads to strong segregation (Figure <a href="#fig-schelling" class="quarto-xref"><span>21.5</span></a>). In our simulation the average proportion of similar neighbours rises from an initial 49% to 79%, although nobody wanted more than 33%.</p>
+<div id="fig-schelling" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-schelling-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/f22-schelling.svg" class="img-fluid figure-img" style="width:94.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-schelling-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;21.5: The Schelling model on a 20 × 20 grid with 10% empty places and a satisfaction threshold of 1/3. The proportion of similar neighbours rises from 49% to 79%.
+</figcaption>
+</figure>
+</div>
+<p><strong>Cellular automata</strong> display complicated patterns from even simpler local rules: in John Conway’s Game of Life and Stephen Wolfram’s one-dimensional automata, rules that work from the states of a few neighbours give many kinds of behaviour, from regular to chaotic <span class="citation" data-cites="gardner1970 wolfram2002">(<a href="../references.html#ref-gardner1970" role="doc-biblioref">Gardner 1970</a>; <a href="../references.html#ref-wolfram2002" role="doc-biblioref">Wolfram 2002</a>)</span>. Section <a href="#sec-eletjatek" class="quarto-xref"><span>21.5</span></a> presents these in detail.</p>
+<p>The lesson of these models for the decision maker: <strong>there is not always a simple relationship between the local rule and the system-level outcome</strong>. In an organisation, sensible local decisions (everybody consults those close to them) can create a common pattern (silos) that nobody wanted. An intervention therefore has to be aimed at the structure, not at the intentions of individuals.</p>
+<div class="doboz doboz-hiba"><div class="doboz-cim">Simulation is illustration, not empirical proof</div><div class="doboz-tartalom">
+<p>The Schelling model shows that mild individual preferences can <em>in principle</em> lead to strong segregation. It does not prove that this mechanism is at work in a particular city or organisation; that takes empirical study. The result of the simulation also depends on the details: on the order of updating (whether the actors move simultaneously or one after another), on the definition of the neighbourhood and on how the edges of the grid are handled. These must always be documented.</p>
+</div></div>
+</section>
+<section id="sec-eletjatek" class="level2" data-number="21.5">
+<h2 data-number="21.5" class="anchored" data-anchor-id="sec-eletjatek"><span class="header-section-number">21.5</span> Game of Life, elementary cellular automata and fractals</h2>
+<div class="nyitokartya" id="kartya-K38"><div class="nk-cim">Gliders on the Go board</div><div class="nk-tartalom">
+<p>In 1970 the Cambridge mathematician John Conway and his students spent months experimenting with counters on a Go board: they were looking for a simple rule under which living cells neither die out nor multiply without limit. When they had found it, his colleague Richard Guy was examining a shape made of five cells and saw to his surprise that after four steps it was the same as at the beginning, only one square further on: it had “set off”. Yet the rules only count neighbours; there is not a word about movement in them. Conway offered fifty dollars to anyone who could find a shape that grows without limit; the prize was won that same year by Bill Gosper, who worked at MIT <span class="citation" data-cites="gardner1970">(<a href="../references.html#ref-gardner1970" role="doc-biblioref">Gardner 1970</a>)</span>.</p>
+<p><strong>The point:</strong> Moving, growing or self-repeating patterns can emerge from simple, local and deterministic rules. System-level behaviour cannot be read directly from the rules, and often it can be discovered only by simulation.</p>
+<p><strong>Question:</strong> After how many steps does the “glider” regain its original shape, and in which direction does it move meanwhile?</p>
+</div><div class="nk-lab"><span class="nk-statusz">Real situation, with source</span><a class="nk-gomb" href="../../practice/apps/h21-networks.html#K38" target="_blank" rel="noopener">Try it</a></div></div>
+<p>The <strong>cellular automaton</strong> is the purest model of patterns developing from local rules: every cell of a grid is in one of a finite number of states and is updated at every step on the basis of its own state and those of its neighbours, by the same rule everywhere. The idea comes from John von Neumann, who introduced it in the 1940s as a theoretical model of machines that reproduce themselves <span class="citation" data-cites="vonneumann1966">(<a href="../references.html#ref-vonneumann1966" role="doc-biblioref">Neumann 1966</a>)</span>. The best-known cellular automaton is John Conway’s <strong>Game of Life</strong> of 1970: on a square grid every cell is alive or dead, and the next step is decided by the eight neighbours <span class="citation" data-cites="gardner1970">(<a href="../references.html#ref-gardner1970" role="doc-biblioref">Gardner 1970</a>)</span>:</p>
+<ul>
+<li>a dead cell comes to life if it has exactly three living neighbours;</li>
+<li>a living cell stays alive if it has two or three living neighbours;</li>
+<li>in all other cases the cell dies or remains dead.</li>
+</ul>
+<p>A surprisingly rich world is born of the three rules (Figure <a href="#fig-eletjatek" class="quarto-xref"><span>21.6</span></a>). There are <strong>still lifes</strong>, which do not change (for example the 2 × 2 block), <strong>oscillators</strong>, which repeat periodically (the blinker, made up of three cells), and <strong>gliders</strong>, which take on the same shape every four steps while moving one cell diagonally; this is the answer to the question on the card. Gosper’s prize-winning pattern, the <strong>glider gun</strong>, emits a new glider every thirty steps, so the population grows without limit from a finite initial state. The <strong>R-pentomino</strong>, made up of five cells, keeps changing for 1103 steps: its population peaks at 319 cells at step 821, and only after that does it settle at 116 living cells.</p>
+<div id="fig-eletjatek" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-eletjatek-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/f22-eletjatek.svg" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-eletjatek-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;21.6: Two characteristic behaviours of the Game of Life. a) After four steps the glider takes on the same shape, shifted one cell diagonally. b) The population of the R-pentomino, which starts from five cells: it settles after more than a thousand steps of irregular development.
+</figcaption>
+</figure>
+</div>
+<p>The deepest property of the Game of Life is that it is a <strong>universal computer</strong>: with a suitable initial state any algorithm can be executed in it <span class="citation" data-cites="berlekamp1982">(<a href="../references.html#ref-berlekamp1982" role="doc-biblioref">Berlekamp et al. 1982</a>)</span>. It also follows that there is no general short cut to predicting its future: no procedure exists that would decide in every case whether an initial state will ever die out, and often the behaviour can be discovered only by simulating it step by step. Stephen Wolfram calls this property <strong>computational irreducibility</strong> <span class="citation" data-cites="wolfram2002">(<a href="../references.html#ref-wolfram2002" role="doc-biblioref">Wolfram 2002</a>)</span>.</p>
+<p>Wolfram studied <strong>elementary cellular automata</strong>: in a one-dimensional row every cell is 0 or 1, and its next state depends on its own state and those of its two neighbours <span class="citation" data-cites="wolfram2002">(<a href="../references.html#ref-wolfram2002" role="doc-biblioref">Wolfram 2002</a>)</span>. Assigning a new state to each of the <span class="math inline">\(2^3 = 8\)</span> possible states of the three cells gives <span class="math inline">\(2^8 = 256\)</span> rules, which are named by the binary number formed from the eight outputs; Rule 30, for example, is the output sequence 00011110. Wolfram sorted the rules into four classes <span class="citation" data-cites="wolfram1984">(<a href="../references.html#ref-wolfram1984" role="doc-biblioref">Wolfram 1984</a>)</span>. In the first class a uniform final state develops from almost every initial state, in the second stable or periodic structures, in the third a chaotic, random-looking pattern, and in the fourth interacting structures, some fixed in place and some travelling: this is complexity at the edge between order and chaos.</p>
+<p>Figure <a href="#fig-wolfram" class="quarto-xref"><span>21.7</span></a> shows four characteristic rules. Rule 30 creates a chaotic pattern from a single cell, which has also been used to generate random numbers. From a single cell Rule 90 draws the Sierpiński triangle: the pattern is self-similar, and every row number <span class="math inline">\((2^k - 1)\)</span> has exactly <span class="math inline">\(2^k\)</span> living cells. Rule 110 belongs to the fourth class; Matthew Cook proved that, like the Game of Life, it is capable of universal computation <span class="citation" data-cites="cook2004">(<a href="../references.html#ref-cook2004" role="doc-biblioref">Cook 2004</a>)</span>. Rule 184 is the simplest model of road traffic: every “car” moves forward when the place in front of it is empty, and if the density of cars exceeds one half, waves of congestion develop that travel backwards. Its probabilistic extension, the Nagel–Schreckenberg model, is the classic explanation of traffic jams that seem to form for no reason <span class="citation" data-cites="nagel1992">(<a href="../references.html#ref-nagel1992" role="doc-biblioref">Nagel and Schreckenberg 1992</a>)</span>.</p>
+<div id="fig-wolfram" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-wolfram-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/f22-wolfram.svg" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-wolfram-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;21.7: Space–time diagrams of four elementary cellular automata; time runs downwards. From a single cell Rule 30 creates a chaotic pattern and Rule 90 a self-similar one (Sierpiński triangle); from a random initial state, interacting, travelling structures appear in Rule 110, and waves of congestion travelling backwards in Rule 184.
+</figcaption>
+</figure>
+</div>
+<p>Self-similar patterns were named <strong>fractals</strong> by Benoît Mandelbrot <span class="citation" data-cites="mandelbrot1982">(<a href="../references.html#ref-mandelbrot1982" role="doc-biblioref">Mandelbrot 1982</a>)</span>. The parts of a fractal resemble the whole on a small scale, so fractals cannot be characterised by the usual integer dimension. If a shape consists of <span class="math inline">\(N\)</span> copies of itself, each scaled by a factor of <span class="math inline">\(r\)</span>, its <strong>similarity dimension</strong> is <span id="eq-fraktaldimenzio"><span class="math display">\[
+D = \frac{\log N}{\log (1/r)} .
+\tag{21.1}\]</span></span> The Sierpiński triangle consists of three copies scaled down to half size, so <span class="math inline">\(D = \log 3/\log 2 \approx 1.585\)</span>: more than a line but less than a surface. The dimension can also be estimated from data by <strong>box counting</strong>: we count how many squares of side <span class="math inline">\(\varepsilon\)</span> are needed to cover the shape, and use the fact that <span class="math inline">\(N(\varepsilon) \sim \varepsilon^{-D}\)</span>. Mandelbrot’s famous question of how long the coast of Britain is pointed to exactly this: the measured length depends on the length of the measuring rod, because the coast reveals new bays and headlands at every scale <span class="citation" data-cites="mandelbrot1967">(<a href="../references.html#ref-mandelbrot1967" role="doc-biblioref">Mandelbrot 1967</a>)</span>.</p>
+<p>Fractals can also be produced by a random procedure. In the <strong>chaos game</strong> we choose one of the vertices of a triangle at random and move halfway towards it from the present point; after a few thousand steps the cloud of points draws the Sierpiński triangle <span class="citation" data-cites="barnsley1988">(<a href="../references.html#ref-barnsley1988" role="doc-biblioref">Barnsley 1988</a>)</span>. The <strong>Mandelbrot set</strong> is the set of complex numbers <span class="math inline">\(c\)</span> for which the map <span class="math inline">\(z \mapsto z^2 + c\)</span>, started from zero, remains bounded (Figure <a href="#fig-fraktal" class="quarto-xref"><span>21.8</span></a>). The part of the set that lies on the real axis is related to the logistic map in Section <a href="18-system-dynamics.html#sec-bifurkacio" class="quarto-xref"><span>18.8</span></a>: along the real axis the same period-doubling cascade appears, with the same Feigenbaum ratios.</p>
+<div id="fig-fraktal" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-fraktal-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/f22-fraktal.svg" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-fraktal-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;21.8: Fractals. a) 60,000 points of the chaos game: a regular Sierpiński triangle from random steps. b) Box counting: the relationship between the logarithms of the number of covering squares and of the size of the squares is a straight line, whose slope (1.61) is an estimate of the fractal dimension (theoretical value 1.585). c) The Mandelbrot set; the shade shows after how many steps the trajectory leaves the circle of radius 2.
+</figcaption>
+</figure>
+</div>
+<p>There are three lessons for the decision maker. First: rich patterns that are hard to foresee can emerge from simple local rules; if a surprising pattern appears in an organisation or a market, there is not necessarily a complicated cause or a designer behind it. Second: the behaviour of some systems can be discovered only by simulation, so agent-based models and simulation are tools not of exact prediction but of exploring the possible outcomes. Third: a fractal structure means that measurement depends on scale; with a fractal-like phenomenon (a coastline, a network, a strongly fluctuating time series) the measured quantity depends on the resolution, so we must always state the scale at which we are measuring.</p>
+<div class="doboz doboz-demo"><div class="doboz-cim">Try it: the Game of Life</div><div class="doboz-tartalom">
+<p>First guess after how many steps the glider’s shape is repeated. Then choose an initial pattern (glider, blinker, glider gun, R-pentomino or random), draw a pattern of your own by clicking, and start the animation; the graph shows how the population develops.</p>
+</div><iframe class="beagyazott-demo" src="../../practice/apps/h21-networks.html#K38" title="Try it: the Game of Life" loading="lazy" style="width:100%;height:1150px;border:1px solid #d8dee6;border-radius:4px;background:#fff"></iframe><p class="demo-lab"><a href="../../practice/apps/h21-networks.html#K38" target="_blank" rel="noopener">Open in a new tab</a></p></div>
+<div class="doboz doboz-demo"><div class="doboz-cim">Try it: elementary cellular automata and fractals</div><div class="doboz-tartalom">
+<p>Choose a Wolfram rule and see which class it belongs to; play the chaos game with different polygons and step ratios, and estimate the dimension of the shape that appears; zoom in on the boundary of the Mandelbrot set.</p>
+</div><iframe class="beagyazott-demo" src="../../practice/apps/h21-networks.html#K39" title="Try it: elementary cellular automata and fractals" loading="lazy" style="width:100%;height:1200px;border:1px solid #d8dee6;border-radius:4px;background:#fff"></iframe><p class="demo-lab"><a href="../../practice/apps/h21-networks.html#K39" target="_blank" rel="noopener">Open in a new tab</a></p></div>
+<div class="doboz doboz-pydemo"><div class="doboz-cim">The Game of Life: glider and R-pentomino</div><div class="doboz-tartalom">
+<p>The number of neighbours is the sum of the copies of the grid shifted in eight directions (<code>np.roll</code>); the edges of the grid wrap around, so we choose a grid large enough for the departing gliders not to come back.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> step(G):</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""One step of the Game of Life (on a grid with wrap-around edges)."""</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>    N <span class="op">=</span> <span class="bu">sum</span>(np.roll(np.roll(G, i, <span class="dv">0</span>), j, <span class="dv">1</span>)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>            <span class="cf">for</span> i <span class="kw">in</span> (<span class="op">-</span><span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">1</span>) <span class="cf">for</span> j <span class="kw">in</span> (<span class="op">-</span><span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">1</span>)</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>            <span class="cf">if</span> (i, j) <span class="op">!=</span> (<span class="dv">0</span>, <span class="dv">0</span>))</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> ((N <span class="op">==</span> <span class="dv">3</span>) <span class="op">|</span> ((G <span class="op">==</span> <span class="dv">1</span>) <span class="op">&amp;</span> (N <span class="op">==</span> <span class="dv">2</span>))).astype(np.uint8)</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="co"># Glider: the same shape after four steps, shifted diagonally</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>G <span class="op">=</span> np.zeros((<span class="dv">10</span>, <span class="dv">10</span>), np.uint8)</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> r, c <span class="kw">in</span> [(<span class="dv">0</span>, <span class="dv">1</span>), (<span class="dv">1</span>, <span class="dv">2</span>), (<span class="dv">2</span>, <span class="dv">0</span>), (<span class="dv">2</span>, <span class="dv">1</span>), (<span class="dv">2</span>, <span class="dv">2</span>)]:</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>    G[r, c] <span class="op">=</span> <span class="dv">1</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>H <span class="op">=</span> G.copy()</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">4</span>):</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>    H <span class="op">=</span> step(H)</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"shifted glider after 4 steps:"</span>,</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>      np.array_equal(H, np.roll(np.roll(G, <span class="dv">1</span>, <span class="dv">0</span>), <span class="dv">1</span>, <span class="dv">1</span>)))</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a><span class="co"># R-pentomino: more than a thousand steps of development from five cells</span></span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>n <span class="op">=</span> <span class="dv">900</span></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>G <span class="op">=</span> np.zeros((n, n), np.uint8)</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> r, c <span class="kw">in</span> [(<span class="dv">0</span>, <span class="dv">1</span>), (<span class="dv">0</span>, <span class="dv">2</span>), (<span class="dv">1</span>, <span class="dv">0</span>), (<span class="dv">1</span>, <span class="dv">1</span>), (<span class="dv">2</span>, <span class="dv">1</span>)]:</span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>    G[n <span class="op">//</span> <span class="dv">2</span> <span class="op">+</span> r, n <span class="op">//</span> <span class="dv">2</span> <span class="op">+</span> c] <span class="op">=</span> <span class="dv">1</span></span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>population <span class="op">=</span> [<span class="bu">int</span>(G.<span class="bu">sum</span>())]</span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> t <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1200</span>):</span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>    G <span class="op">=</span> step(G)</span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>    population.append(<span class="bu">int</span>(G.<span class="bu">sum</span>()))</span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>pop <span class="op">=</span> np.array(population)</span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>last <span class="op">=</span> np.nonzero(np.diff(pop))[<span class="dv">0</span>].<span class="bu">max</span>() <span class="op">+</span> <span class="dv">1</span></span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"largest population: </span><span class="sc">{</span>pop<span class="sc">.</span><span class="bu">max</span>()<span class="sc">}</span><span class="ss"> "</span></span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a>      <span class="ss">f"at step </span><span class="sc">{</span>pop<span class="sc">.</span>argmax()<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"the population last changes at step </span><span class="sc">{</span>last<span class="sc">}</span><span class="ss">; "</span></span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a>      <span class="ss">f"final population: </span><span class="sc">{</span>pop[<span class="op">-</span><span class="dv">1</span>]<span class="sc">}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The output: after four steps the glider returns, shifted; the population of the R-pentomino peaks at 319 at step 821, changes for the last time at step 1103, and the final population is 116.</p>
+</div></div>
+<div class="doboz doboz-pydemo"><div class="doboz-cim">Elementary cellular automata</div><div class="doboz-tartalom">
+<p>The binary digits of the rule number give the new state for each of the eight neighbourhood cases; the index of a case is the binary value of the three cells (left · 4 + centre · 2 + right).</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> elementary(rule, width<span class="op">=</span><span class="dv">201</span>, steps<span class="op">=</span><span class="dv">100</span>, random<span class="op">=</span><span class="va">False</span>):</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Space-time diagram of a Wolfram elementary cellular automaton."""</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>    table <span class="op">=</span> np.array([(rule <span class="op">&gt;&gt;</span> k) <span class="op">&amp;</span> <span class="dv">1</span> <span class="cf">for</span> k <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">8</span>)])</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> random:</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>        x <span class="op">=</span> np.random.default_rng(<span class="dv">1</span>).integers(<span class="dv">0</span>, <span class="dv">2</span>, width)</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>    <span class="cf">else</span>:</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>        x <span class="op">=</span> np.zeros(width, <span class="bu">int</span>)</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>        x[width <span class="op">//</span> <span class="dv">2</span>] <span class="op">=</span> <span class="dv">1</span>           <span class="co"># a single living cell in the middle</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>    rows <span class="op">=</span> [x]</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(steps <span class="op">-</span> <span class="dv">1</span>):</span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>        left, right <span class="op">=</span> np.roll(x, <span class="dv">1</span>), np.roll(x, <span class="op">-</span><span class="dv">1</span>)</span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>        x <span class="op">=</span> table[<span class="dv">4</span> <span class="op">*</span> left <span class="op">+</span> <span class="dv">2</span> <span class="op">*</span> x <span class="op">+</span> right]</span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>        rows.append(x)</span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> np.array(rows)</span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>fig, axs <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">4</span>, figsize<span class="op">=</span>(<span class="dv">12</span>, <span class="fl">3.2</span>))</span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> ax, (rule, rnd) <span class="kw">in</span> <span class="bu">zip</span>(axs, [(<span class="dv">30</span>, <span class="va">False</span>), (<span class="dv">90</span>, <span class="va">False</span>),</span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>                                 (<span class="dv">110</span>, <span class="va">True</span>), (<span class="dv">184</span>, <span class="va">True</span>)]):</span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a>    ax.imshow(elementary(rule, random<span class="op">=</span>rnd), cmap<span class="op">=</span><span class="st">"Blues"</span>,</span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a>              interpolation<span class="op">=</span><span class="st">"nearest"</span>)</span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a>    ax.set_title(<span class="ss">f"Rule </span><span class="sc">{</span>rule<span class="sc">}</span><span class="ss">"</span>)<span class="op">;</span> ax.axis(<span class="st">"off"</span>)</span>
+<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a>plt.show()</span>
+<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a><span class="co"># Rule 90: row number (2^k - 1) has 2^k living cells</span></span>
+<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a>D <span class="op">=</span> elementary(<span class="dv">90</span>, width<span class="op">=</span><span class="dv">257</span>, steps<span class="op">=</span><span class="dv">129</span>)</span>
+<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>([<span class="bu">int</span>(D[<span class="dv">2</span><span class="op">**</span>k <span class="op">-</span> <span class="dv">1</span>].<span class="bu">sum</span>()) <span class="cf">for</span> k <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">8</span>)])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The output consists of the four space–time diagrams and the cell counts of Rule 90: 1, 2, 4, 8, 16, 32, 64, 128.</p>
+</div></div>
+<div class="doboz doboz-pydemo"><div class="doboz-cim">Chaos game, box counting and the Mandelbrot set</div><div class="doboz-tartalom">
+<p>For box counting we sort the points into squares of side <span class="math inline">\(\varepsilon\)</span>, count the squares that are not empty, and estimate the dimension from the slope of the log-log line.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Chaos game: a regular fractal from random steps</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(<span class="dv">0</span>)</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>vertices <span class="op">=</span> np.array([[<span class="dv">0</span>, <span class="dv">0</span>], [<span class="dv">1</span>, <span class="dv">0</span>], [<span class="fl">0.5</span>, np.sqrt(<span class="dv">3</span>) <span class="op">/</span> <span class="dv">2</span>]])</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>p <span class="op">=</span> np.array([<span class="fl">0.3</span>, <span class="fl">0.3</span>])</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>points <span class="op">=</span> np.empty((<span class="dv">60_000</span>, <span class="dv">2</span>))</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="bu">len</span>(points)):</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>    p <span class="op">=</span> (p <span class="op">+</span> vertices[rng.integers(<span class="dv">3</span>)]) <span class="op">/</span> <span class="dv">2</span>   <span class="co"># halfway to a vertex</span></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>    points[i] <span class="op">=</span> p</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a><span class="co"># Box counting: N(eps) ~ eps^(-D)</span></span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>sizes <span class="op">=</span> np.array([<span class="dv">1</span><span class="op">/</span><span class="dv">8</span>, <span class="dv">1</span><span class="op">/</span><span class="dv">16</span>, <span class="dv">1</span><span class="op">/</span><span class="dv">32</span>, <span class="dv">1</span><span class="op">/</span><span class="dv">64</span>, <span class="dv">1</span><span class="op">/</span><span class="dv">128</span>])</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>counts <span class="op">=</span> [<span class="bu">len</span>(np.unique(np.floor(points[<span class="dv">100</span>:] <span class="op">/</span> e), axis<span class="op">=</span><span class="dv">0</span>))</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>          <span class="cf">for</span> e <span class="kw">in</span> sizes]</span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>D <span class="op">=</span> <span class="op">-</span>np.polyfit(np.log(sizes), np.log(counts), <span class="dv">1</span>)[<span class="dv">0</span>]</span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"dimension estimated by box counting: </span><span class="sc">{</span>D<span class="sc">:.3f}</span><span class="ss"> "</span></span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>      <span class="ss">f"(theory: log 3 / log 2 = </span><span class="sc">{</span>np<span class="sc">.</span>log(<span class="dv">3</span>) <span class="op">/</span> np<span class="sc">.</span>log(<span class="dv">2</span>)<span class="sc">:.3f}</span><span class="ss">)"</span>)</span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a><span class="co"># Mandelbrot set: the c for which z -&gt; z^2 + c remains bounded</span></span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a>x, y <span class="op">=</span> np.meshgrid(np.linspace(<span class="op">-</span><span class="fl">2.2</span>, <span class="fl">0.8</span>, <span class="dv">600</span>),</span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a>                   np.linspace(<span class="op">-</span><span class="fl">1.3</span>, <span class="fl">1.3</span>, <span class="dv">520</span>))</span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a>c <span class="op">=</span> x <span class="op">+</span> <span class="ot">1j</span> <span class="op">*</span> y</span>
+<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a>z <span class="op">=</span> np.zeros_like(c)</span>
+<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a>steps <span class="op">=</span> np.zeros(c.shape, <span class="bu">int</span>)</span>
+<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> k <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">80</span>):</span>
+<span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a>    inside <span class="op">=</span> np.<span class="bu">abs</span>(z) <span class="op">&lt;=</span> <span class="dv">2</span></span>
+<span id="cb3-29"><a href="#cb3-29" aria-hidden="true" tabindex="-1"></a>    z[inside] <span class="op">=</span> z[inside] <span class="op">**</span> <span class="dv">2</span> <span class="op">+</span> c[inside]</span>
+<span id="cb3-30"><a href="#cb3-30" aria-hidden="true" tabindex="-1"></a>    steps[inside] <span class="op">+=</span> <span class="dv">1</span></span>
+<span id="cb3-31"><a href="#cb3-31" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-32"><a href="#cb3-32" aria-hidden="true" tabindex="-1"></a>fig, (a1, a2) <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="dv">10</span>, <span class="fl">4.2</span>))</span>
+<span id="cb3-33"><a href="#cb3-33" aria-hidden="true" tabindex="-1"></a>a1.scatter(<span class="op">*</span>points[<span class="dv">100</span>:].T, s<span class="op">=</span><span class="fl">0.1</span>, color<span class="op">=</span><span class="st">"navy"</span>)</span>
+<span id="cb3-34"><a href="#cb3-34" aria-hidden="true" tabindex="-1"></a>a1.set_aspect(<span class="st">"equal"</span>)<span class="op">;</span> a1.axis(<span class="st">"off"</span>)</span>
+<span id="cb3-35"><a href="#cb3-35" aria-hidden="true" tabindex="-1"></a>a2.imshow(steps, cmap<span class="op">=</span><span class="st">"Blues_r"</span>, extent<span class="op">=</span>(<span class="op">-</span><span class="fl">2.2</span>, <span class="fl">0.8</span>, <span class="op">-</span><span class="fl">1.3</span>, <span class="fl">1.3</span>))</span>
+<span id="cb3-36"><a href="#cb3-36" aria-hidden="true" tabindex="-1"></a>a2.set_xlabel(<span class="st">"Re c"</span>)<span class="op">;</span> a2.set_ylabel(<span class="st">"Im c"</span>)</span>
+<span id="cb3-37"><a href="#cb3-37" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The output: the dimension estimated by box counting is 1.610, the theoretical value 1.585; the two figures appear alongside.</p>
+</div></div>
+</section>
+<section id="sec-kapcsolati-terkep" class="level2" data-number="21.6">
+<h2 data-number="21.6" class="anchored" data-anchor-id="sec-kapcsolati-terkep"><span class="header-section-number">21.6</span> Contact map and knowledge flow</h2>
+<p>Network thinking can also be applied to the decision maker’s own contacts. Two simple drawings help with this.</p>
+<section id="sec-csaladfa" class="level3" data-number="21.6.1">
+<h3 data-number="21.6.1" class="anchored" data-anchor-id="sec-csaladfa"><span class="header-section-number">21.6.1</span> The family tree of referrals</h3>
+<div class="nyitokartya" id="kartya-D07"><div class="nk-cim">Where do your clients come from?</div><div class="nk-tartalom">
+<p>A consultant thinks through how their clients found them. It turns out that most of the present clients came, directly or indirectly, through the recommendation of a single earlier client.</p>
+<p><strong>The point:</strong> The tree of origin of referrals shows how far your business depends on a few intermediaries.</p>
+<p><strong>Question:</strong> Who is the intermediary on whom most of your contacts depend?</p>
+</div><div class="nk-lab"><span class="nk-statusz">Illustrative, fictional situation</span><a class="nk-gomb" href="../../practice/apps/h21-networks.html#D07" target="_blank" rel="noopener">Try it</a></div></div>
+<p>The <strong>family tree model</strong> suggests drawing where our clients, ideas or contacts come from, as if we were drawing a family tree <span class="citation" data-cites="krogerus2011">(<a href="../references.html#ref-krogerus2011" role="doc-biblioref">Krogerus and Tschäppeler 2011</a>)</span>. The tree reveals <strong>concentration</strong>: if most of the contacts originate from a single intermediary, the business is vulnerable, because losing that intermediary cuts off many later contacts as well. This is betweenness centrality on a personal scale.</p>
+<div class="doboz doboz-demo"><div class="doboz-cim">Try it: tree of referrals</div><div class="doboz-tartalom">
+<p>Add referral links to the tree, and see how large a share depends on a single intermediary. The app highlights the largest concentration.</p>
+</div><iframe class="beagyazott-demo" src="../../practice/apps/h21-networks.html#D07" title="Try it: tree of referrals" loading="lazy" style="width:100%;height:780px;border:1px solid #d8dee6;border-radius:4px;background:#fff"></iframe><p class="demo-lab"><a href="../../practice/apps/h21-networks.html#D07" target="_blank" rel="noopener">Open in a new tab</a></p></div>
+</section>
+<section id="sec-kapcsolati-celabra" class="level3" data-number="21.6.2">
+<h3 data-number="21.6.2" class="anchored" data-anchor-id="sec-kapcsolati-celabra"><span class="header-section-number">21.6.2</span> Network target</h3>
+<div class="nyitokartya" id="kartya-D28"><div class="nk-cim">Whom do you keep in touch with, and how often?</div><div class="nk-tartalom">
+<p>You look through your calendar: for most of the week you have meetings with the same few people. You have not spoken for six months to those who would bring a new point of view.</p>
+<p><strong>The point:</strong> On a simple map, the type and frequency of your contacts show where your network is narrowing.</p>
+<p><strong>Question:</strong> Which of your contacts would you strengthen in order to gain new information?</p>
+</div><div class="nk-lab"><span class="nk-statusz">Illustrative, fictional situation</span><a class="nk-gomb" href="../../practice/apps/h21-networks.html#D28" target="_blank" rel="noopener">Try it</a></div></div>
+<p>The <strong>network target</strong> places our contacts in concentric circles according to how often we keep in touch with them, and sorts them into categories (professional, personal, adviser) <span class="citation" data-cites="krogerus2011">(<a href="../references.html#ref-krogerus2011" role="doc-biblioref">Krogerus and Tschäppeler 2011</a>)</span>. According to the theory of weak ties <span class="citation" data-cites="granovetter1973">(<a href="../references.html#ref-granovetter1973" role="doc-biblioref">Granovetter 1973</a>)</span>, the contacts in the outer circles are the sources of new information; if these fade, our network narrows. The target is a tool for reflection that suggests one concrete step: which contact is worth deliberately strengthening.</p>
+<div class="doboz doboz-demo"><div class="doboz-cim">Try it: network target</div><div class="doboz-tartalom">
+<p>Place your contacts by category and frequency. The app redraws the target and shows in which category or circle your network has thinned out.</p>
+</div><iframe class="beagyazott-demo" src="../../practice/apps/h21-networks.html#D28" title="Try it: network target" loading="lazy" style="width:100%;height:780px;border:1px solid #d8dee6;border-radius:4px;background:#fff"></iframe><p class="demo-lab"><a href="../../practice/apps/h21-networks.html#D28" target="_blank" rel="noopener">Open in a new tab</a></p></div>
+</section>
+</section>
+<section id="sec-halozati-beavatkozas" class="level2" data-number="21.7">
+<h2 data-number="21.7" class="anchored" data-anchor-id="sec-halozati-beavatkozas"><span class="header-section-number">21.7</span> Network intervention and the limits of aggregation</h2>
+<p>Network analysis leads to proposals for intervention. In CASE06 the coordinator is considering three options. <strong>Building a bridge:</strong> a new connection between two separate groups (for example between the manufacturing companies and the operator of the park) reduces the path length and ends the network’s dependence on a single bridge. <strong>Relieving the bridges:</strong> actors with high betweenness may be overloaded; a second connecting channel (a shared message board) reduces vulnerability. <strong>Changing the local rule:</strong> if the actors pass information on only to their immediate neighbours, a simple rule (“everybody also forwards the drought alert to two actors who are not their neighbours”) can change the structure of the whole network without any new relationships having to be set up.</p>
+<p>Aggregation has its limits too. An average indicator (average degree, average path length) can hide important details of the structure: two networks may have the same average degree, yet one is connected and the other falls into two parts. Likewise, the average of individual characteristics does not predict the behaviour of the group, as the threshold model in Section <a href="20-diffusion.html#sec-kuszobmodell" class="quarto-xref"><span>20.3</span></a> showed. For a decision, the structure itself has to be examined.</p>
+<div class="doboz doboz-kitekintes"><div class="doboz-cim">Transfer example: Schelling and the Game of Life in practice</div><div class="doboz-tartalom">
+<p>Exercise 21 of the volume <em>Deciding in Practice</em> offers two separate presets. In the Schelling model you can change the satisfaction threshold and the order of updating, and observe at which threshold the system switches from weak mixing to strong segregation. In the Game of Life you can follow the fate of a few simple initial patterns. Both examples show that the relationship between the local rule and the outcome can be understood only by examining the rule <em>and</em> the structure together.</p>
+</div></div>
+<div class="doboz doboz-osszefoglalo"><div class="doboz-cim">Summary</div><div class="doboz-tartalom">
+<ul>
+<li>A network consists of nodes and edges; degree measures local connections, betweenness the role of intermediary, and the two can differ.</li>
+<li>In a local network a few distant connections dramatically reduce the average path length (small world); weak ties are the sources of new information.</li>
+<li>Preferential attachment produces a concentrated degree distribution; the long tail draws attention to the joint significance of many small items when reaching them is cheap.</li>
+<li>According to the Schelling model and cellular automata, local rules can also produce a system-level pattern that nobody wanted; simulation is illustration, not empirical proof.</li>
+<li>The Game of Life and elementary Rule 110 are capable of universal computation, so in general their behaviour can be discovered only by simulation. Fractals are self-similar and of non-integer dimension, and a quantity measured on them depends on the scale of measurement.</li>
+<li>The family tree and the network target make the concentration and narrowing of a personal network visible.</li>
+<li>A network intervention is aimed at the structure: building bridges, relieving bridges or changing the local rule; average indicators can hide the essence of the structure.</li>
+</ul>
+</div></div>
+<div class="doboz doboz-onell"><div class="doboz-cim">Check yourself</div><div class="doboz-tartalom">
+<ol type="1">
+<li>What is the difference between degree and betweenness centrality?</li>
+<li>Why do a few distant connections reduce the average path length much more than they reduce clustering?</li>
+<li>The long tail and the Pareto principle are two views of the same distribution. What determines which of them matters more in a decision?</li>
+<li>In the Schelling model everybody wants only a third of their neighbours to be similar, yet the final result is 79%. What does this teach us about the relationship between individual intentions and the system-level outcome?</li>
+<li>Two networks have the same average degree. Does it follow that information spreads equally fast in them?</li>
+<li>In the Game of Life a dead cell has three living neighbours and a living cell has four. What will happen to them in the next step?</li>
+<li>A shape consists of four copies of itself, scaled down to a third (Koch curve). What is its similarity dimension?</li>
+<li>Why is it impossible to say of every initial state of the Game of Life, without simulation, whether it will die out?</li>
+</ol>
+<details class="megoldas"><summary>Solution</summary>
+<ol type="1">
+<li>Degree is the number of direct connections; betweenness measures the proportion of shortest paths that pass through the node, that is, its role as an intermediary.</li>
+<li>Because one distant connection shortens the paths of many pairs of nodes at once (of every pair close to the two ends of the connection), whereas it changes clustering only in the local structure of its two endpoints.</li>
+<li>The cost of reaching the small items: if handling every item involves a considerable fixed cost, the head matters more; if handling is almost free, the joint value of the tail can be significant.</li>
+<li>That the system-level outcome does not follow directly from individual intentions: through interactions, mild individual preferences can create a strong common pattern. An intervention therefore has to be aimed at the structure and the rules.</li>
+<li>No.&nbsp;The average degree hides the structure: one network may be connected and of the small-world type, while the other may fall into two parts isolated from each other.</li>
+<li>The dead cell comes to life (exactly three living neighbours), the living cell dies (four neighbours: overpopulation).</li>
+<li><span class="math inline">\(D = \log 4/\log 3 \approx 1.262\)</span>.</li>
+<li>Because the Game of Life is a universal computer: the question of dying out is related to the halting problem, so there is no general procedure that would give a correct answer in finite time for every initial state.</li>
+</ol>
+</details>
+</div></div>
+<div class="doboz doboz-forras"><div class="doboz-cim">Further reading</div><div class="doboz-tartalom">
+<ul>
+<li>Allen, T. J. (1977); Allen, T. J., Henn, G. (2006) – distance and technical communication, the architecture of innovation <span class="citation" data-cites="allen1977 allen2006">(<a href="../references.html#ref-allen1977" role="doc-biblioref">Allen 1977</a>; <a href="../references.html#ref-allen2006" role="doc-biblioref">Allen and Henn 2006</a>)</span>.</li>
+<li>Newman, M. (2018): <em>Networks</em> – a comprehensive textbook of network theory <span class="citation" data-cites="newman2018">(<a href="../references.html#ref-newman2018" role="doc-biblioref">Newman 2018</a>)</span>.</li>
+<li>Watts, D. J., Strogatz, S. H. (1998) – small-world networks <span class="citation" data-cites="watts1998">(<a href="../references.html#ref-watts1998" role="doc-biblioref">Watts and Strogatz 1998</a>)</span>.</li>
+<li>Granovetter, M. S. (1973): The strength of weak ties <span class="citation" data-cites="granovetter1973">(<a href="../references.html#ref-granovetter1973" role="doc-biblioref">Granovetter 1973</a>)</span>.</li>
+<li>Barabási, A.-L., Albert, R. (1999) – preferential attachment <span class="citation" data-cites="barabasi1999">(<a href="../references.html#ref-barabasi1999" role="doc-biblioref">Barabási and Albert 1999</a>)</span>.</li>
+<li>Schelling, T. C. (1971; 1978): Dynamic models of segregation; <em>Micromotives and Macrobehavior</em> <span class="citation" data-cites="schelling1971 schelling1978">(<a href="../references.html#ref-schelling1971" role="doc-biblioref">Schelling 1971</a>, <a href="../references.html#ref-schelling1978" role="doc-biblioref">1978</a>)</span>.</li>
+<li>Gardner, M. (1970); Berlekamp, E. R., Conway, J. H., Guy, R. K. (1982) – the Game of Life and its universality <span class="citation" data-cites="gardner1970 berlekamp1982">(<a href="../references.html#ref-gardner1970" role="doc-biblioref">Gardner 1970</a>; <a href="../references.html#ref-berlekamp1982" role="doc-biblioref">Berlekamp et al. 1982</a>)</span>.</li>
+<li>Wolfram, S. (1984; 2002); Cook, M. (2004) – the classes of elementary cellular automata and the universality of Rule 110 <span class="citation" data-cites="wolfram1984 wolfram2002 cook2004">(<a href="../references.html#ref-wolfram1984" role="doc-biblioref">Wolfram 1984</a>, <a href="../references.html#ref-wolfram2002" role="doc-biblioref">2002</a>; <a href="../references.html#ref-cook2004" role="doc-biblioref">Cook 2004</a>)</span>.</li>
+<li>Mandelbrot, B. B. (1982): <em>The Fractal Geometry of Nature</em>; Barnsley, M. (1988): <em>Fractals Everywhere</em> – fractals and fractal dimension <span class="citation" data-cites="mandelbrot1982 barnsley1988">(<a href="../references.html#ref-mandelbrot1982" role="doc-biblioref">Mandelbrot 1982</a>; <a href="../references.html#ref-barnsley1988" role="doc-biblioref">Barnsley 1988</a>)</span>.</li>
+</ul>
+</div></div>
+<div class="doboz doboz-labor"><div class="doboz-cim">Exercise</div><div class="doboz-tartalom">
+<p>In Exercise 21 of the volume <em>Deciding in Practice</em> you can use the network app (H21) to try out the measures of centrality, the small world, the long tail, the Schelling model, the Game of Life, elementary cellular automata and fractals, and propose a new connection for the CASE06 network. Notebook N21 builds the network from the adjacency table and documents the order of updating and the boundary condition.</p>
+</div></div>
+
+
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-allen1977" class="csl-entry" role="listitem">
+Allen, Thomas J. 1977. <em>Managing the Flow of Technology: Technology Transfer and the Dissemination of Technological Information Within the <span>R&amp;D</span> Organization</em>. MIT Press.
+</div>
+<div id="ref-allen2006" class="csl-entry" role="listitem">
+Allen, Thomas J., and Gunter Henn. 2006. <em>The Organization and Architecture of Innovation: Managing the Flow of Technology</em>. Butterworth-Heinemann.
+</div>
+<div id="ref-anderson2006" class="csl-entry" role="listitem">
+Anderson, Chris. 2006. <em>The Long Tail: Why the Future of Business Is Selling Less of More</em>. Hyperion.
+</div>
+<div id="ref-barabasi1999" class="csl-entry" role="listitem">
+Barabási, Albert-László, and Réka Albert. 1999. <span>‘Emergence of Scaling in Random Networks’</span>. <em>Science</em> 286 (5439): 509–12. <a href="https://doi.org/10.1126/science.286.5439.509">https://doi.org/10.1126/science.286.5439.509</a>.
+</div>
+<div id="ref-barnsley1988" class="csl-entry" role="listitem">
+Barnsley, Michael F. 1988. <em>Fractals Everywhere</em>. Academic Press.
+</div>
+<div id="ref-berlekamp1982" class="csl-entry" role="listitem">
+Berlekamp, Elwyn R., John H. Conway, and Richard K. Guy. 1982. <em>Winning Ways for Your Mathematical Plays</em>. Vol. 2. Academic Press.
+</div>
+<div id="ref-brynjolfsson2003" class="csl-entry" role="listitem">
+Brynjolfsson, Erik, Yu Jeffrey Hu, and Michael D. Smith. 2003. <span>‘Consumer Surplus in the Digital Economy: Estimating the Value of Increased Product Variety at Online Booksellers’</span>. <em>Management Science</em> 49 (11): 1580–96. <a href="https://doi.org/10.1287/mnsc.49.11.1580.20580">https://doi.org/10.1287/mnsc.49.11.1580.20580</a>.
+</div>
+<div id="ref-cook2004" class="csl-entry" role="listitem">
+Cook, Matthew. 2004. <span>‘Universality in Elementary Cellular Automata’</span>. <em>Complex Systems</em> 15 (1): 1–40.
+</div>
+<div id="ref-gardner1970" class="csl-entry" role="listitem">
+Gardner, Martin. 1970. <span>‘Mathematical Games: The Fantastic Combinations of John Conway’s New Solitaire Game <span>“Life”</span>’</span>. <em>Scientific American</em> 223 (4): 120–23.
+</div>
+<div id="ref-granovetter1973" class="csl-entry" role="listitem">
+Granovetter, Mark S. 1973. <span>‘The Strength of Weak Ties’</span>. <em>American Journal of Sociology</em> 78 (6): 1360–80. <a href="https://doi.org/10.1086/225469">https://doi.org/10.1086/225469</a>.
+</div>
+<div id="ref-krogerus2011" class="csl-entry" role="listitem">
+Krogerus, Mikael, and Roman Tschäppeler. 2011. <em>The Decision Book: Fifty Models for Strategic Thinking</em>. Translated by Jenny Piening. Profile Books.
+</div>
+<div id="ref-mandelbrot1967" class="csl-entry" role="listitem">
+Mandelbrot, Benoit B. 1967. <span>‘How Long Is the Coast of Britain? Statistical Self-Similarity and Fractional Dimension’</span>. <em>Science</em> 156 (3775): 636–38. <a href="https://doi.org/10.1126/science.156.3775.636">https://doi.org/10.1126/science.156.3775.636</a>.
+</div>
+<div id="ref-mandelbrot1982" class="csl-entry" role="listitem">
+Mandelbrot, Benoit B. 1982. <em>The Fractal Geometry of Nature</em>. W. H. Freeman.
+</div>
+<div id="ref-milgram1967" class="csl-entry" role="listitem">
+Milgram, Stanley. 1967. <span>‘The Small World Problem’</span>. <em>Psychology Today</em> 1 (1): 61–67.
+</div>
+<div id="ref-nagel1992" class="csl-entry" role="listitem">
+Nagel, Kai, and Michael Schreckenberg. 1992. <span>‘A Cellular Automaton Model for Freeway Traffic’</span>. <em>Journal de Physique I</em> 2 (12): 2221–29. <a href="https://doi.org/10.1051/jp1:1992277">https://doi.org/10.1051/jp1:1992277</a>.
+</div>
+<div id="ref-vonneumann1966" class="csl-entry" role="listitem">
+Neumann, John von. 1966. <em>Theory of Self-Reproducing Automata</em>. Edited by Arthur W. Burks. University of Illinois Press.
+</div>
+<div id="ref-newman2018" class="csl-entry" role="listitem">
+Newman, Mark. 2018. <em>Networks</em>. 2nd edn. Oxford University Press.
+</div>
+<div id="ref-page2018" class="csl-entry" role="listitem">
+Page, Scott E. 2018. <em>The Model Thinker: What You Need to Know to Make Data Work for You</em>. Basic Books.
+</div>
+<div id="ref-schelling1971" class="csl-entry" role="listitem">
+Schelling, Thomas C. 1971. <span>‘Dynamic Models of Segregation’</span>. <em>The Journal of Mathematical Sociology</em> 1 (2): 143–86. <a href="https://doi.org/10.1080/0022250X.1971.9989794">https://doi.org/10.1080/0022250X.1971.9989794</a>.
+</div>
+<div id="ref-schelling1978" class="csl-entry" role="listitem">
+Schelling, Thomas C. 1978. <em>Micromotives and Macrobehavior</em>. W. W. Norton.
+</div>
+<div id="ref-travers1969" class="csl-entry" role="listitem">
+Travers, Jeffrey, and Stanley Milgram. 1969. <span>‘An Experimental Study of the Small World Problem’</span>. <em>Sociometry</em> 32 (4): 425–43. <a href="https://doi.org/10.2307/2786545">https://doi.org/10.2307/2786545</a>.
+</div>
+<div id="ref-watts1998" class="csl-entry" role="listitem">
+Watts, Duncan J., and Steven H. Strogatz. 1998. <span>‘Collective Dynamics of <span>“Small-World”</span> Networks’</span>. <em>Nature</em> 393 (6684): 440–42. <a href="https://doi.org/10.1038/30918">https://doi.org/10.1038/30918</a>.
+</div>
+<div id="ref-wolfram1984" class="csl-entry" role="listitem">
+Wolfram, Stephen. 1984. <span>‘Universality and Complexity in Cellular Automata’</span>. <em>Physica D</em> 10 (1–2): 1–35. <a href="https://doi.org/10.1016/0167-2789(84)90245-8">https://doi.org/10.1016/0167-2789(84)90245-8</a>.
+</div>
+<div id="ref-wolfram2002" class="csl-entry" role="listitem">
+Wolfram, Stephen. 2002. <em>A New Kind of Science</em>. Wolfram Media.
+</div>
+</div>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/complexsystemsintelligence\.github\.io\/modellalapu-donteshozas\/en\/handbook\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../chapters/20-diffusion.html" class="pagination-link" aria-label="Tipping points, diffusion and path dependence">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Tipping points, diffusion and path dependence</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../chapters/22-strategic-interaction.html" class="pagination-link" aria-label="Strategic interactions">
+        <span class="nav-page-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Strategic interactions</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>© 2026 János Abonyi · University of Pannonia · CC BY-NC-SA 4.0</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/ComplexSystemsIntelligence/modellalapu-donteshozas/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></div>
+    <div class="nav-footer-right">
+<p><a href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/practice/">Deciding in Practice</a> · <a href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/practice/apps/cards.html" target="_blank" rel="noopener">Card browser</a></p>
+</div>
+  </div>
+</footer>
+
+
+
+
+<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

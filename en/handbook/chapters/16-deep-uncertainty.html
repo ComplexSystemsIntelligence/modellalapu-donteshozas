@@ -1,0 +1,1294 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-GB" xml:lang="en-GB"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="Open-access textbook on choosing and using models in a decision situation: from framing the problem, through multi-criteria evaluation and the modelling of uncertainty, dynamics and strategic interaction, to a decision proposal that can be checked and reviewed.">
+
+<title>16&nbsp; Deep uncertainty, rare events and robust decisions – Model-Based Decision Making</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../chapters/17-data-causality.html" rel="next">
+<link href="../chapters/15-monte-carlo.html" rel="prev">
+<link href="../assets/logo/pe-favicon.png" rel="icon" type="image/png">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-18038207a4bfd50187eff2b2f0526436.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-8187b262a145b32fbb858808a975f018.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+<script data-goatcounter="https://complexsystemsintelligence.goatcounter.com/count" async="" src="//gc.zgo.at/count.js"></script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<meta property="og:title" content="16&nbsp; Deep uncertainty, rare events and robust decisions – Model-Based Decision Making">
+<meta property="og:description" content="Open-access textbook on choosing and using models in a decision situation: from framing the problem, through multi-criteria evaluation and the modelling of uncertainty, dynamics and strategic interaction, to a decision proposal that can be checked and reviewed.">
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/handbook/abrak/gen/terkep-16.svg">
+<meta property="og:site_name" content="Model-Based Decision Making">
+<link rel="alternate" hreflang="hu" href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/kezikonyv/fejezetek/16-mely-bizonytalansag.html"><link rel="alternate" hreflang="en" href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/handbook/chapters/16-deep-uncertainty.html"><link rel="alternate" hreflang="x-default" href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/handbook/chapters/16-deep-uncertainty.html"></head>
+
+<body class="nav-sidebar docked nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/">
+    <span class="navbar-title">Model-Based Decision Making</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link active" href="../index.html" aria-current="page"> 
+<span class="menu-text">Textbook</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/practice/"> 
+<span class="menu-text">Deciding in Practice</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/kezikonyv/fejezetek/16-mely-bizonytalansag.html"> 
+<span class="menu-text">Magyar</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://complexsystemsintelligence.github.io/#textbooks"> 
+<span class="menu-text">All textbooks</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+    <a href="https://github.com/ComplexSystemsIntelligence/modellalapu-donteshozas/tree/main/en/text/kezikonyv/" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+    <div class="dropdown">
+      <a href="" title="Download" id="quarto-navigation-tool-dropdown-0" class="quarto-navigation-tool dropdown-toggle px-1" data-bs-toggle="dropdown" aria-expanded="false" role="link" aria-label="Download"><i class="bi bi-download"></i></a>
+      <ul class="dropdown-menu" aria-labelledby="quarto-navigation-tool-dropdown-0">
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="../model-based-decision-making.pdf">
+              <i class="bi bi-file-pdf pe-1"></i>
+            Download PDF
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="../model-based-decision-making.epub">
+              <i class="bi bi-journal pe-1"></i>
+            Download ePub
+            </a>
+          </li>
+      </ul>
+    </div>
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/14-decision-trees.html">Part IV – Uncertainty and information</a></li><li class="breadcrumb-item"><a href="../chapters/16-deep-uncertainty.html"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Deep uncertainty, rare events and robust decisions</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Section">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/" class="sidebar-logo-link">
+      <img src="../assets/logo/pe-cimer-nevjel-fekvo-kek.svg" alt="University of Pannonia" class="sidebar-logo light-content py-0 d-lg-inline d-none">
+      <img src="../assets/logo/pe-cimer-nevjel-fekvo-kek.svg" alt="University of Pannonia" class="sidebar-logo dark-content py-0 d-lg-inline d-none">
+      </a>
+      </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Part I – Understanding the decision situation</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/01-models.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Why and how do we think with models?</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/02-problem.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Framing the decision problem</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/03-judgement.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Human judgement, self-knowledge and decision biases</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/04-alternatives.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Generating options and creative problem solving</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Part II – Personal and strategic overview</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/05-priorities.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Personal goals, attention and priorities</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/06-strategy.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">The strategic picture and portfolio thinking</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Part III – Multi-criteria decision support</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/07-criteria.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Criteria, measurement scales and exclusion conditions</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/08-value-functions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Value functions, weights and additive evaluation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/09-ahp.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">AHP: pairwise comparison</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/10-topsis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">TOPSIS and closeness to the ideal solution</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/11-outranking.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Outranking: PROMETHEE and ELECTRE</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/12-group-robustness.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Group decisions, sensitivity and robustness</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/13-portfolio.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Resource allocation and multi-objective optimisation</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Part IV – Uncertainty and information</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/14-decision-trees.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Decision trees, probability and the value of information</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/15-monte-carlo.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Monte Carlo simulation and uncertain consequences</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/16-deep-uncertainty.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Deep uncertainty, rare events and robust decisions</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Part V – Data, time and complex systems</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/17-data-causality.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Data, forecasting, causality and model validation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/18-system-dynamics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">System dynamics: stocks, feedback, stability and chaos</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/19-state-transitions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">State transitions and sequential decisions</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/20-diffusion.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Tipping points, diffusion and path dependence</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/21-networks.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Networks, aggregation and emergent consequences</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">Part VI – Other actors, cooperation and learning</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/22-strategic-interaction.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Strategic interactions</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/23-cooperation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Cooperation, common resources and mechanism design</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/24-learning.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Learning, collective forecasting and many-model thinking</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/25-team.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Team, motivation, conflict and the leader’s decision</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-7-label">Part VII – AI support and integrated decision practice</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/26-ai-support.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">AI support in the decision process</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/27-integrated-decision.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">The integrated decision: from the question to a conditional recommendation</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" aria-controls="quarto-sidebar-section-8" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-8-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-8" aria-labelledby="quarto-sidebar-section-8-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/a-mathematics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Mathematical background</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/b-python.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">A short guide to Python</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/c-tools.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Digital tools: apps, workbooks and notebooks</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/d-cases.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">The cases and data of the book</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/e-model-library.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">E</span>&nbsp; <span class="chapter-title">Model library</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/f-glossary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">F</span>&nbsp; <span class="chapter-title">Glossary</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#sec-kockazat-vs-melybiz" id="toc-sec-kockazat-vs-melybiz" class="nav-link active" data-scroll-target="#sec-kockazat-vs-melybiz"><span class="header-section-number">16.1</span> Known risk and disputed visions of the future</a></li>
+  <li><a href="#sec-forgatokonyv" id="toc-sec-forgatokonyv" class="nav-link" data-scroll-target="#sec-forgatokonyv"><span class="header-section-number">16.2</span> Scenarios, stress tests and model errors</a></li>
+  <li><a href="#sec-maximin" id="toc-sec-maximin" class="nav-link" data-scroll-target="#sec-maximin"><span class="header-section-number">16.3</span> Maximin and minimax regret</a></li>
+  <li><a href="#sec-fekete-hattyu" id="toc-sec-fekete-hattyu" class="nav-link" data-scroll-target="#sec-fekete-hattyu"><span class="header-section-number">16.4</span> Black swans and the limits of predictability</a></li>
+  <li><a href="#sec-kockazati-intelligencia" id="toc-sec-kockazati-intelligencia" class="nav-link" data-scroll-target="#sec-kockazati-intelligencia"><span class="header-section-number">16.5</span> Risk intelligence: how well do you know your own uncertainty?</a></li>
+  <li><a href="#sec-svajci-sajt" id="toc-sec-svajci-sajt" class="nav-link" data-scroll-target="#sec-svajci-sajt"><span class="header-section-number">16.6</span> Swiss cheese: layers of defence and common causes of failure</a></li>
+  <li><a href="#sec-adaptiv" id="toc-sec-adaptiv" class="nav-link" data-scroll-target="#sec-adaptiv"><span class="header-section-number">16.7</span> Adaptive plan, indicators and review thresholds</a></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/ComplexSystemsIntelligence/modellalapu-donteshozas/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/14-decision-trees.html">Part IV – Uncertainty and information</a></li><li class="breadcrumb-item"><a href="../chapters/16-deep-uncertainty.html"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Deep uncertainty, rare events and robust decisions</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-mely-bizonytalansag" class="quarto-section-identifier"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Deep uncertainty, rare events and robust decisions</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><img src="../abrak/gen/terkep-16.svg" class="img-fluid" style="width:96.0%"></p>
+<div class="nyitokartya nyitotortenet" id="kartya-F16"><div class="nk-felirat">Opening story</div><div class="nk-cim">Preparing for what nobody predicted</div><div class="nk-tartalom">
+<p>At the end of the 1960s the oil industry was considered one of the most predictable industries in the world. The price of oil had been low and stable for years, demand grew year after year, and companies simply extended the trends of the past. In the London planning group of Royal Dutch/Shell a French economist, Pierre Wack, and his colleague Ted Newland thought differently. They asked not what the <em>most likely</em> future would be, but what different futures were <em>possible</em> and what would follow from them <span class="citation" data-cites="wack1985a">(<a href="../references.html#ref-wack1985a" role="doc-biblioref">Wack 1985b</a>)</span>.</p>
+<p>In 1972 the group presented scenarios to the company’s managers in which the oil-producing countries take control of their reserves and the price suddenly jumps. To many people this seemed inconceivable at the time. Wack and his colleagues also learned that a scenario is worth something only if it changes the way managers think: if it is detailed and plausible enough for them to think through what they would do in it <span class="citation" data-cites="wack1985b">(<a href="../references.html#ref-wack1985b" role="doc-biblioref">Wack 1985a</a>)</span>.</p>
+<p>In October 1973 the oil crisis broke out, and within a few months the price had risen several times over. Shell’s management did not know <em>when</em> the crisis would come, but they were prepared for the possibility <em>that</em> it might. The company adapted faster than its competitors, and by the end of the decade it had become one of the strongest players in the industry <span class="citation" data-cites="wack1985a">(<a href="../references.html#ref-wack1985a" role="doc-biblioref">Wack 1985b</a>)</span>.</p>
+<p><strong>The point:</strong> If the probabilities of the future cannot be estimated reliably, it is not worth building on a single forecast. What is needed is a decision that holds up in many plausible futures, and that can be modified if the future turns out differently.</p>
+<p><strong>Question:</strong> Which future do you consider inconceivable in your own field today, and what would you do if it happened after all?</p>
+</div><div class="nk-lab"><span class="nk-statusz">True story, with source</span><a class="nk-gomb" href="../../practice/apps/h16-stress-test.html#K14" target="_blank" rel="noopener">Try it</a></div></div>
+<div class="doboz doboz-video"><div class="doboz-cim">Video: How to decide under deep uncertainty</div><div class="doboz-tartalom">
+<iframe class="video-keret" src="https://www.youtube-nocookie.com/embed/c3qnEsbpQJY?rel=0" title="Video: How to decide under deep uncertainty" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen=""></iframe>
+<p>The chapter in a few minutes. <a href="https://youtu.be/c3qnEsbpQJY" target="_blank" rel="noopener">Watch on YouTube</a></p>
+</div></div>
+<div id="fig-tolcser" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-tolcser-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/f16-tolcser.svg" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-tolcser-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;16.1: A forecast and the scenarios. The forecast draws a single “most likely” path with a narrow band. The scenarios work out a few futures that differ from each other in substance, including the one that clashes most with current thinking.
+</figcaption>
+</figure>
+</div>
+<p>Decision trees and Monte Carlo simulation both assume that we can describe uncertainty with probabilities. For many important decisions this does not hold. We do not know how likely it is that the price of energy will double, what regulation will come in five years’ time, or whether there will be a lasting regional infrastructure failure. Nor do experts agree on which visions of the future are plausible and how probable they are. Such a situation is called <strong>deep uncertainty</strong> <span class="citation" data-cites="lempert2003 marchau2019">(<a href="../references.html#ref-lempert2003" role="doc-biblioref">Lempert et al. 2003</a>; <a href="../references.html#ref-marchau2019" role="doc-biblioref">Marchau et al. 2019</a>)</span>. This chapter presents tools for making decisions that are well founded, robust and open to review even without probabilities.</p>
+<div class="doboz doboz-cel"><div class="doboz-cim">Learning outcomes</div><div class="doboz-tartalom">
+<p>By the end of this chapter you will be able to</p>
+<ul>
+<li>distinguish known risk from the deep uncertainty of disputed visions of the future;</li>
+<li>apply scenarios and a stress test to a decision proposal;</li>
+<li>evaluate alternatives without probabilities using the maximin and minimax regret rules;</li>
+<li>interpret the idea of the black swan and the limits of predictability;</li>
+<li>recognise common causes of failure in layers of defence;</li>
+<li>formulate an adaptive decision plan with indicators and review thresholds.</li>
+</ul>
+</div></div>
+<p>The chapter begins with the difference between known risk and deep uncertainty. It then discusses scenarios and the stress test, followed by decision rules without probabilities, applied to CASE02. The fourth section deals with black swans and the limits of predictability, the fifth with risk intelligence and the sixth with layers of defence. The chapter closes with the adaptive plan.</p>
+<section id="sec-kockazat-vs-melybiz" class="level2" data-number="16.1">
+<h2 data-number="16.1" class="anchored" data-anchor-id="sec-kockazat-vs-melybiz"><span class="header-section-number">16.1</span> Known risk and disputed visions of the future</h2>
+<p>Economics has long distinguished between <strong>risk</strong>, where the possible outcomes and their probabilities are known, and <strong>uncertainty</strong>, where they are not. In decision support this difference is a matter of degree. The probability that a shipment will be late can be estimated well from experience: this is risk. The price of energy in five years’ time is uncertain, but we have an idea of the range of possible values: this is uncertainty that can be handled with a simulation. The content of a new regulation, a technological breakthrough or a lasting infrastructure failure, on the other hand, is something where even experts do not agree on what is plausible, and where stating a probability would be arbitrary. This is <strong>deep uncertainty</strong>.</p>
+<p>Under deep uncertainty the goal of decision support changes. We do not maximise the expected value on the basis of an uncertain probability distribution; we look for a decision that performs acceptably in many plausible futures (<strong>robust</strong>) and that can be modified if the future turns out differently from what was expected (<strong>adaptive</strong>) <span class="citation" data-cites="lempert2003 haasnoot2013">(<a href="../references.html#ref-lempert2003" role="doc-biblioref">Lempert et al. 2003</a>; <a href="../references.html#ref-haasnoot2013" role="doc-biblioref">Haasnoot et al. 2013</a>)</span>.</p>
+</section>
+<section id="sec-forgatokonyv" class="level2" data-number="16.2">
+<h2 data-number="16.2" class="anchored" data-anchor-id="sec-forgatokonyv"><span class="header-section-number">16.2</span> Scenarios, stress tests and model errors</h2>
+<div class="nyitokartya" id="kartya-K14"><div class="nk-cim">Best in one future, or good enough in many?</div><div class="nk-tartalom">
+<p>According to the baseline calculation D is the best. When recalculated in four stress scenarios, A comes out on top twice, and in the worst case D performs much worse than A.</p>
+<p><strong>The point:</strong> If the probability of the visions of the future is disputed, we may also choose a solution that is not the best in any future but does not cause great regret in any of them either.</p>
+<p><strong>Question:</strong> Would you rather choose the solution that is best in the baseline, or the one that is acceptable even in the worst case?</p>
+</div><div class="nk-lab"><span class="nk-statusz">Illustrative, fictional situation</span><a class="nk-gomb" href="../../practice/apps/h16-stress-test.html#K14" target="_blank" rel="noopener">Try it</a></div></div>
+<p>A <strong>scenario</strong> is a plausible, internally consistent vision of the future; it is not a forecast but the working out of a “what if” question (Figure <a href="#fig-tolcser" class="quarto-xref"><span>16.1</span></a>). A <strong>stress test</strong> loads a decision proposal with unfavourable but plausible scenarios and examines where it becomes vulnerable. When selecting the scenarios, the aim is not to cover the most likely ones but to examine futures that are <em>different</em> from the point of view of the decision.</p>
+<div class="doboz doboz-eset2"><div class="doboz-cim">CASE02 – Four stress scenarios</div><div class="doboz-tartalom">
+<p>Besides the baseline we examine four scenarios, each evaluated by modifying the raw data, with the baseline weights and the fixed anchors.</p>
+<ul>
+<li><strong>Energy price jump:</strong> fuel becomes 30% and electricity 150% more expensive; this increases the five-year cost by HUF 1.2 million for A, 2.0 million for B, 2.8 million for C and 2.9 million for D.</li>
+<li><strong>Infrastructure failure:</strong> charging opportunities in the region deteriorate permanently; the actual range of the electric candidates (C, D) decreases by 30% and their downtime increases by 4 days a year, that of the plug-in hybrid (B) by 1 day.</li>
+<li><strong>Tight financing:</strong> because of rising loan interest rates the candidates that are purchased (A, D) become HUF 1.5 million more expensive, those that are leased (B, C) HUF 0.5 million.</li>
+<li><strong>High mileage:</strong> annual mileage increases by 40%, the cost of energy accordingly, and downtime by 1 day a year for every candidate.</li>
+</ul>
+<p>We do not assign probabilities to the scenarios. The figures are illustrative.</p>
+</div></div>
+<p>The result is shown in Figure <a href="#fig-hoterkep" class="quarto-xref"><span>16.2</span></a>. D is first in the baseline and in the tight financing and high mileage scenarios, A in the energy price jump and infrastructure failure scenarios. C is not competitive in any of the scenarios.</p>
+<div id="fig-hoterkep" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-hoterkep-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/f17-hoterkep.svg" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-hoterkep-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;16.2: The additive value and regret of the CASE02 candidates in five scenarios. Bold numbers mark the best candidate of each scenario; the bottom row shows the worst value and the largest regret.
+</figcaption>
+</figure>
+</div>
+<p>The stress test is also a tool for uncovering model errors. If a scenario tests an assumption of the model that nobody has disputed so far (for example that range does not depend on the charging network), the result says something not only about the candidates but also about the model. This is why it is worth discussing the scenarios with people who did not take part in building the model.</p>
+</section>
+<section id="sec-maximin" class="level2" data-number="16.3">
+<h2 data-number="16.3" class="anchored" data-anchor-id="sec-maximin"><span class="header-section-number">16.3</span> Maximin and minimax regret</h2>
+<p>If we do not know the probabilities of the scenarios, two classic decision rules help.</p>
+<p><strong>Maximin</strong> <span class="citation" data-cites="wald1950">(<a href="../references.html#ref-wald1950" role="doc-biblioref">Wald 1950</a>)</span>: for every candidate we look at the value in the worst scenario, and choose the candidate for which this is the best. It is a cautious rule that prepares for the worst case. In CASE02 the worst values are A 65.6, B 62.3, C 52.0 and D 63.1; the maximin choice is <strong>A</strong>.</p>
+<p><strong>Minimax regret</strong> <span class="citation" data-cites="savage1951">(<a href="../references.html#ref-savage1951" role="doc-biblioref">Savage 1951</a>)</span>: for a given candidate and scenario, <strong>regret</strong> is the loss we feel if it turns out afterwards that another candidate would have been better in that scenario: <span class="math inline">\(r(a,s) = \max_b V(b,s) - V(a,s)\)</span>. For every candidate we look at the largest regret, and choose the candidate for which this is the smallest. In CASE02 the largest regrets are A 4.3 (high mileage), B 5.5, C 17.5 and D 6.4 (infrastructure failure); the minimax regret choice is also <strong>A</strong>.</p>
+<p>This is an important result. D is the best in the baseline, and D wins in three of the five scenarios. Yet the two robust rules choose A, because the worst case of D (the energy price jump and the infrastructure failure) is more serious than the worst case of A. Which choice is better depends on the decision maker’s willingness to take risks and on how plausible they consider the unfavourable scenarios. Robustness analysis does not settle this judgement, but it makes it visible.</p>
+<div class="doboz doboz-fogalom"><div class="doboz-cim">Robustness</div><div class="doboz-tartalom">
+<p>A decision is <strong>robust</strong> if it performs acceptably across a wide range of plausible visions of the future. The definition of robustness is always tied to a chosen rule (for example maximin, minimax regret, or meeting a threshold in a given proportion of the scenarios), so the report has to state which definition was applied <span class="citation" data-cites="marchau2019">(<a href="../references.html#ref-marchau2019" role="doc-biblioref">Marchau et al. 2019</a>)</span>.</p>
+</div></div>
+<div class="doboz doboz-demo"><div class="doboz-cim">Try it: stress test and regret</div><div class="doboz-tartalom">
+<p>First guess which candidate the minimax regret rule would choose. Then switch the scenarios on and off, modify their effects, and observe how the choices of maximin and minimax regret change, along with the winner of each scenario.</p>
+</div><iframe class="beagyazott-demo" src="../../practice/apps/h16-stress-test.html#K14" title="Try it: stress test and regret" loading="lazy" style="width:100%;height:1000px;border:1px solid #d8dee6;border-radius:4px;background:#fff"></iframe><p class="demo-lab"><a href="../../practice/apps/h16-stress-test.html#K14" target="_blank" rel="noopener">Open in a new tab</a></p></div>
+</section>
+<section id="sec-fekete-hattyu" class="level2" data-number="16.4">
+<h2 data-number="16.4" class="anchored" data-anchor-id="sec-fekete-hattyu"><span class="header-section-number">16.4</span> Black swans and the limits of predictability</h2>
+<div class="nyitokartya" id="kartya-D39"><div class="nk-cim">What do past data not teach us?</div><div class="nk-tartalom">
+<p>A service has been running smoothly for years, and according to the risk table everything is fine. One day something happens that has never occurred in the earlier data and that nobody has prepared for.</p>
+<p><strong>The point:</strong> The probability of something that has never happened cannot be estimated from past data; vulnerability therefore has to be examined separately.</p>
+<p><strong>Question:</strong> What would be the “never seen” event of your system, and how well would the system withstand it?</p>
+</div><div class="nk-lab"><span class="nk-statusz">Illustrative, fictional situation</span><a class="nk-gomb" href="../../practice/apps/h16-stress-test.html#D39" target="_blank" rel="noopener">Try it</a></div></div>
+<p>For centuries every known swan in Europe was white, and “black swan” became a synonym for the impossible. Then, in 1697, a Dutch expedition saw black swans in Western Australia. A single observation was enough to invalidate the experience of centuries. Today we use the term <strong>black swan</strong> for a rare, high-impact event that is unexpected on the basis of earlier experience and yet seems explicable afterwards <span class="citation" data-cites="taleb2007">(<a href="../references.html#ref-taleb2007" role="doc-biblioref">Taleb 2007</a>)</span>.</p>
+<p>A simple picture shows the essence of the phenomenon. A turkey is fed every morning for a thousand days. Every day is further proof that the human is its friend, and the turkey’s confidence grows day by day. The thousand and first day is Thanksgiving. For the turkey, the feeling of greatest safety arrived at precisely the moment of greatest danger <span class="citation" data-cites="taleb2007">(<a href="../references.html#ref-taleb2007" role="doc-biblioref">Taleb 2007</a>)</span>.</p>
+<p>We know this in the corporate and engineering worlds too. The Fukushima nuclear power plant was designed for a tsunami that was considered realistic on the basis of earlier data; in March 2011 the wave was much higher than that, it flooded the site, and the backup power supply failed as well <span class="citation" data-cites="iaea2015">(<a href="../references.html#ref-iaea2015" role="doc-biblioref">International Atomic Energy Agency 2015</a>)</span>. For decision support the idea carries two lessons.</p>
+<p>The first is <strong>epistemological</strong>: the probability of something that has never happened cannot be estimated from past data. In such cases a risk figure that looks precise gives a false sense of security. The second is <strong>practical</strong>: even if we cannot estimate the probability of the event, we can still examine our <em>vulnerability</em>. What would happen to the system if such an event occurred? How well could it adapt? This is exactly the question that the stress test asks.</p>
+<div class="doboz doboz-demo"><div class="doboz-cim">Try it: a missing stress case</div><div class="doboz-tartalom">
+<p>One scenario is missing from the baseline model. Add it, and observe how much the recommendation changes and how large the regret of the earlier winner becomes.</p>
+</div><iframe class="beagyazott-demo" src="../../practice/apps/h16-stress-test.html#D39" title="Try it: a missing stress case" loading="lazy" style="width:100%;height:860px;border:1px solid #d8dee6;border-radius:4px;background:#fff"></iframe><p class="demo-lab"><a href="../../practice/apps/h16-stress-test.html#D39" target="_blank" rel="noopener">Open in a new tab</a></p></div>
+<div class="doboz doboz-hiba"><div class="doboz-cim">Do not give an unknown extreme an arbitrary precise probability</div><div class="doboz-tartalom">
+<p>It is tempting to give a rare event a probability of “one in ten thousand” so that it fits into an expected value calculation. If that number has no basis, the calculation looks precise but in fact hides an arbitrary assumption. Under deep uncertainty it is more honest to treat the scenario as a stress test, without a probability, and to ask what we would do if it happened.</p>
+</div></div>
+</section>
+<section id="sec-kockazati-intelligencia" class="level2" data-number="16.5">
+<h2 data-number="16.5" class="anchored" data-anchor-id="sec-kockazati-intelligencia"><span class="header-section-number">16.5</span> Risk intelligence: how well do you know your own uncertainty?</h2>
+<div id="fig-kalibracio-mely" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-kalibracio-mely-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/f16-kalibracio.svg" class="img-fluid figure-img" style="width:78.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-kalibracio-mely-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;16.3: Calibration: stated probability and actual frequency (illustrative). The points of a well-calibrated forecaster lie along the diagonal; the 90% certainty of an overconfident expert means being right only two thirds of the time.
+</figcaption>
+</figure>
+</div>
+<p>Deep uncertainty does not mean that we know nothing. It means that we have to know precisely <em>how much</em> we know. The British philosopher Dylan Evans named this ability <strong>risk intelligence</strong>: the ability to estimate realistically how certain you are of something <span class="citation" data-cites="evans2012">(<a href="../references.html#ref-evans2012" role="doc-biblioref">Evans 2012</a>)</span>.</p>
+<p>It turns out that most experts are worse at this than they would think. If they give an interval “with 90% certainty” for each of ten questions, the correct answer often falls into only five or six of them (Section <a href="03-judgement.html#sec-onismeret" class="quarto-xref"><span>3.4</span></a>). There is one profession, however, that performs excellently: weather forecasters. When American meteorologists said 70% for rain, it did in fact rain in roughly 70% of cases <span class="citation" data-cites="murphy1977">(<a href="../references.html#ref-murphy1977" role="doc-biblioref">Murphy and Winkler 1977</a>)</span>. The reason is not talent but feedback: the forecaster states the probability every day, learns the result the next day, and over the years finds out what their own 70% means (Figure <a href="#fig-kalibracio-mely" class="quarto-xref"><span>16.3</span></a>).</p>
+<p>In management decisions feedback is rare and delayed, so calibration has to be practised deliberately. Three simple habits help. State in numbers how certain you are of a forecast, and write it in your decision journal. Give an interval instead of a single number. And when the result is known, compare it with your estimate: in time you will see how certain your “almost certain” is.</p>
+</section>
+<section id="sec-svajci-sajt" class="level2" data-number="16.6">
+<h2 data-number="16.6" class="anchored" data-anchor-id="sec-svajci-sajt"><span class="header-section-number">16.6</span> Swiss cheese: layers of defence and common causes of failure</h2>
+<div class="nyitokartya" id="kartya-D30"><div class="nk-cim">Are four layers of defence safe enough?</div><div class="nk-tartalom">
+<p>There are four layers of defence against service outage: a backup vehicle, a warranty, a dual charging plan and monitoring indicators. Each of them rarely fails. A regional power cut, however, makes two of them unusable at the same time.</p>
+<p><strong>The point:</strong> Independent layers rarely fail together, but a common cause can weaken several layers at once.</p>
+<p><strong>Question:</strong> Which two of your layers of defence have a common weak point?</p>
+</div><div class="nk-lab"><span class="nk-statusz">Illustrative, fictional situation</span><a class="nk-gomb" href="../../practice/apps/h16-stress-test.html#D30" target="_blank" rel="noopener">Try it</a></div></div>
+<p>James Reason’s <strong>Swiss cheese model</strong> describes how accidents develop as a series of layers of defence: there are “holes” (errors, deficiencies) in every layer, and trouble occurs when the holes line up and the hazard passes through every layer <span class="citation" data-cites="reason1990 reason2000">(<a href="../references.html#ref-reason1990" role="doc-biblioref">Reason 1990</a>, <a href="../references.html#ref-reason2000" role="doc-biblioref">2000</a>)</span>. The model is one of the basic ideas of the systems approach to error: an accident is rarely the consequence of a single person or a single error, and much more often of the combined weakness of several layers (Figure <a href="#fig-svajci" class="quarto-xref"><span>16.4</span></a>).</p>
+<div id="fig-svajci" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-svajci-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/f17-svajci.svg" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-svajci-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;16.4: The Swiss cheese model applied to the service continuity layers of CASE02. A common cause (a regional power cut) weakens several layers at once, and the holes line up.
+</figcaption>
+</figure>
+</div>
+<p>The lesson of the model for decision support is the <strong>common cause of failure</strong>. If four layers each fail with a probability of 10% and the failures are independent, all four fail at once with a probability of only <span class="math inline">\(0.1^4 = 0.0001\)</span>. If, however, a common cause such as a regional power cut makes two layers unusable at the same time, the independent calculation underestimates the risk by orders of magnitude. In CASE02 the charging plan of the electric vehicle and the charging of the backup vehicle both depend on the power supply. A more robust plan chooses a backup whose weak point is different, for example a leased hybrid vehicle.</p>
+<div class="doboz doboz-demo"><div class="doboz-cim">Try it: layers of defence</div><div class="doboz-tartalom">
+<p>Set the failure probabilities of four layers of defence, and link two layers with a common cause. The app compares the results of the independent and the common-cause calculation and shows the possible failure paths.</p>
+</div><iframe class="beagyazott-demo" src="../../practice/apps/h16-stress-test.html#D30" title="Try it: layers of defence" loading="lazy" style="width:100%;height:860px;border:1px solid #d8dee6;border-radius:4px;background:#fff"></iframe><p class="demo-lab"><a href="../../practice/apps/h16-stress-test.html#D30" target="_blank" rel="noopener">Open in a new tab</a></p></div>
+</section>
+<section id="sec-adaptiv" class="level2" data-number="16.7">
+<h2 data-number="16.7" class="anchored" data-anchor-id="sec-adaptiv"><span class="header-section-number">16.7</span> Adaptive plan, indicators and review thresholds</h2>
+<p>A robust decision is not necessarily a single, final choice. An <strong>adaptive plan</strong> makes an initial decision and records in advance which <strong>indicators</strong> we monitor and at which <strong>review threshold</strong> we switch to an alternative path worked out beforehand <span class="citation" data-cites="haasnoot2013">(<a href="../references.html#ref-haasnoot2013" role="doc-biblioref">Haasnoot et al. 2013</a>)</span>. The plan thus exploits the advantages of the future considered most likely and at the same time protects against unfavourable futures.</p>
+<p>The analysis of CASE02 suggests such a plan (Figure <a href="#fig-adaptiv" class="quarto-xref"><span>16.5</span></a>). The organisation chooses candidate D, because it is the best in the baseline and in two stress scenarios, but on two conditions. First, it concludes a warranty agreement for battery replacement, which reduces the largest cost risk of D (Section <a href="15-monte-carlo.html#sec-mc-erzekenyseg" class="quarto-xref"><span>15.7</span></a>). Second, it sets two review thresholds: if the price of electricity stays above HUF 160/kWh for three months, or annual downtime exceeds 6 days, the organisation switches to leasing a hybrid backup vehicle (type A). A preliminary framework contract for leasing the backup is part of the plan, so the switch can be carried out quickly.</p>
+<div id="fig-adaptiv" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-adaptiv-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/f17-adaptiv.svg" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-adaptiv-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;16.5: Adaptive decision plan for CASE02. The initial decision is D; when the quarterly indicators reach a review threshold, they trigger a switching path worked out beforehand.
+</figcaption>
+</figure>
+</div>
+<p>The adaptive plan combines the tools of the chapter. The scenarios showed where the baseline decision is vulnerable; regret showed what this costs; the Swiss cheese model showed that the backup must have a different weak point; and the indicators and thresholds connect the decision to the follow-up plan of Chapter <a href="27-integrated-decision.html" class="quarto-xref"><span>27</span></a>.</p>
+<div class="doboz doboz-kitekintes"><div class="doboz-cim">Transfer example: water shortage at the shared reservoir of an industrial park (CASE06)</div><div class="doboz-tartalom">
+<p>The companies of the industrial park are deciding on the expansion of their shared reservoir. Long-term precipitation forecasts are disputed, and experts do not agree on the frequency of drought. The companies examine three scenarios (unchanged climate, more frequent drought, extreme multi-year drought) and choose the expansion option whose largest regret is the smallest. The decision is adaptive: they start with a smaller expansion and record that if the level of the reservoir falls below 20% in two consecutive summers, the second stage of the expansion begins. In Chapter <a href="23-cooperation.html" class="quarto-xref"><span>23</span></a> we examine the same reservoir from the point of view of rules of use and incentives.</p>
+</div></div>
+<div class="doboz doboz-osszefoglalo"><div class="doboz-cim">Summary</div><div class="doboz-tartalom">
+<ul>
+<li>Shell’s scenarios did not predict the date of the 1973 oil crisis, but they prepared the managers for the possibility that it might happen.</li>
+<li>Under deep uncertainty the probability of the visions of the future is disputed; the goal is a robust and adaptive decision, not the maximisation of expected value.</li>
+<li>A scenario is a plausible vision of the future, not a forecast; the stress test uncovers the vulnerability of the proposal and the hidden assumptions of the model.</li>
+<li>Maximin optimises for the worst case, minimax regret for the largest loss in hindsight; in CASE02 both choose A, although D is the best in the baseline and in two stress scenarios.</li>
+<li>The definition of robustness always has to be named.</li>
+<li>A black swan is a rare event that cannot be estimated from the past; instead of its probability we have to examine our vulnerability.</li>
+<li>Risk intelligence is the realistic estimation of our own uncertainty; well-calibrated estimation can be learned with practice and feedback.</li>
+<li>In the Swiss cheese model a common cause can weaken several layers of defence, so the independent calculation may underestimate the risk.</li>
+<li>An adaptive plan contains an initial decision, indicators, review thresholds and an alternative path worked out beforehand.</li>
+</ul>
+</div></div>
+<div class="doboz doboz-onell"><div class="doboz-cim">Check yourself</div><div class="doboz-tartalom">
+<ol type="1">
+<li>What is the difference between risk and deep uncertainty?</li>
+<li>Calculate the regrets in a scenario where the values are A 60, B 66, C 55 and D 64.</li>
+<li>Why may maximin and minimax regret choose a different candidate from the one that is best in the baseline?</li>
+<li>Four independent layers of defence each fail with a probability of 5%. What is the probability that they all fail together? How does this change if two layers fail at the same time, from a common cause, with a probability of 5%?</li>
+<li>What is the role of the review threshold in an adaptive plan?</li>
+</ol>
+<details class="megoldas"><summary>Solution</summary>
+<ol type="1">
+<li>With risk, the outcomes and their probabilities are known or can be estimated well; under deep uncertainty the probabilities, and even the range of plausible visions of the future, are disputed.</li>
+<li>The best value is 66 (B). The regrets are A 6, B 0, C 11 and D 2.</li>
+<li>Because the candidate that is best in the baseline may perform much worse in one or more unfavourable scenarios; the robust rules look at the worst case or the largest regret, not at the baseline.</li>
+<li>If they are independent, <span class="math inline">\(0.05^4 = 6.25\cdot10^{-6}\)</span>. If two layers fail together from a common cause with a probability of 5%, the probability of joint failure is about <span class="math inline">\(0.05\cdot0.05\cdot0.05 = 1.25\cdot10^{-4}\)</span>, that is, twenty times higher.</li>
+<li>It records in advance which observable change requires the initial decision to be reviewed and the alternative path worked out beforehand to be started; the decision can thus adapt, and there is no need to manufacture a justification afterwards.</li>
+</ol>
+</details>
+</div></div>
+<div class="doboz doboz-forras"><div class="doboz-cim">Further reading</div><div class="doboz-tartalom">
+<ul>
+<li>Wack, P. (1985a; 1985b) – scenario planning at Shell <span class="citation" data-cites="wack1985a wack1985b">(<a href="../references.html#ref-wack1985a" role="doc-biblioref">Wack 1985b</a>, <a href="../references.html#ref-wack1985b" role="doc-biblioref">1985a</a>)</span>.</li>
+<li>Evans, D. (2012): <em>Risk Intelligence</em> – risk intelligence and calibration <span class="citation" data-cites="evans2012">(<a href="../references.html#ref-evans2012" role="doc-biblioref">Evans 2012</a>)</span>.</li>
+<li>Lempert, R. J., Popper, S. W., Bankes, S. C. (2003); Marchau, V. A. W. J. et al.&nbsp;(eds, 2019) – deep uncertainty and robust decision making <span class="citation" data-cites="lempert2003 marchau2019">(<a href="../references.html#ref-lempert2003" role="doc-biblioref">Lempert et al. 2003</a>; <a href="../references.html#ref-marchau2019" role="doc-biblioref">Marchau et al. 2019</a>)</span>.</li>
+<li>Haasnoot, M. et al.&nbsp;(2013): Dynamic adaptive policy pathways <span class="citation" data-cites="haasnoot2013">(<a href="../references.html#ref-haasnoot2013" role="doc-biblioref">Haasnoot et al. 2013</a>)</span>.</li>
+<li>Wald, A. (1950); Savage, L. J. (1951) – the maximin and minimax regret rules <span class="citation" data-cites="wald1950 savage1951">(<a href="../references.html#ref-wald1950" role="doc-biblioref">Wald 1950</a>; <a href="../references.html#ref-savage1951" role="doc-biblioref">Savage 1951</a>)</span>.</li>
+<li>Reason, J. (2000): Human error: models and management <span class="citation" data-cites="reason2000">(<a href="../references.html#ref-reason2000" role="doc-biblioref">Reason 2000</a>)</span>.</li>
+<li>Taleb, N. N. (2007): <em>The Black Swan</em> <span class="citation" data-cites="taleb2007">(<a href="../references.html#ref-taleb2007" role="doc-biblioref">Taleb 2007</a>)</span>.</li>
+</ul>
+</div></div>
+<div class="doboz doboz-labor"><div class="doboz-cim">Exercise</div><div class="doboz-tartalom">
+<p>In Exercise 16 of <em>Deciding in Practice</em> you can use the stress test app (H16) to add scenarios, calculate the choices of maximin and minimax regret, and try out the Swiss cheese model. Workbook E16 and notebook N16 record the scenario–alternative table, the regret table and two intervention thresholds; the report also contains the chosen definition of robustness.</p>
+</div></div>
+
+
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-evans2012" class="csl-entry" role="listitem">
+Evans, Dylan. 2012. <em>Risk Intelligence: How to Live with Uncertainty</em>. Free Press.
+</div>
+<div id="ref-haasnoot2013" class="csl-entry" role="listitem">
+Haasnoot, Marjolijn, Jan H. Kwakkel, Warren E. Walker, and Judith ter Maat. 2013. <span>‘Dynamic Adaptive Policy Pathways: A Method for Crafting Robust Decisions for a Deeply Uncertain World’</span>. <em>Global Environmental Change</em> 23 (2): 485–98. <a href="https://doi.org/10.1016/j.gloenvcha.2012.12.006">https://doi.org/10.1016/j.gloenvcha.2012.12.006</a>.
+</div>
+<div id="ref-iaea2015" class="csl-entry" role="listitem">
+International Atomic Energy Agency. 2015. <em>The <span>Fukushima Daiichi</span> Accident. Report by the Director General</em>. IAEA.
+</div>
+<div id="ref-lempert2003" class="csl-entry" role="listitem">
+Lempert, Robert J., Steven W. Popper, and Steven C. Bankes. 2003. <em>Shaping the Next One Hundred Years: New Methods for Quantitative, Long-Term Policy Analysis</em>. RAND Corporation.
+</div>
+<div id="ref-marchau2019" class="csl-entry" role="listitem">
+Marchau, Vincent A. W. J., Warren E. Walker, Pieter J. T. M. Bloemen, and Steven W. Popper, eds. 2019. <em>Decision Making Under Deep Uncertainty: From Theory to Practice</em>. Springer. <a href="https://doi.org/10.1007/978-3-030-05252-2">https://doi.org/10.1007/978-3-030-05252-2</a>.
+</div>
+<div id="ref-murphy1977" class="csl-entry" role="listitem">
+Murphy, Allan H., and Robert L. Winkler. 1977. <span>‘Reliability of Subjective Probability Forecasts of Precipitation and Temperature’</span>. <em>Journal of the Royal Statistical Society. Series C (Applied Statistics)</em> 26 (1): 41–47. <a href="https://doi.org/10.2307/2346866">https://doi.org/10.2307/2346866</a>.
+</div>
+<div id="ref-reason1990" class="csl-entry" role="listitem">
+Reason, James. 1990. <em>Human Error</em>. Cambridge University Press.
+</div>
+<div id="ref-reason2000" class="csl-entry" role="listitem">
+Reason, James. 2000. <span>‘Human Error: Models and Management’</span>. <em>BMJ</em> 320 (7237): 768–70. <a href="https://doi.org/10.1136/bmj.320.7237.768">https://doi.org/10.1136/bmj.320.7237.768</a>.
+</div>
+<div id="ref-savage1951" class="csl-entry" role="listitem">
+Savage, Leonard J. 1951. <span>‘The Theory of Statistical Decision’</span>. <em>Journal of the American Statistical Association</em> 46 (253): 55–67. <a href="https://doi.org/10.1080/01621459.1951.10500768">https://doi.org/10.1080/01621459.1951.10500768</a>.
+</div>
+<div id="ref-taleb2007" class="csl-entry" role="listitem">
+Taleb, Nassim Nicholas. 2007. <em>The Black Swan: The Impact of the Highly Improbable</em>. Random House.
+</div>
+<div id="ref-wack1985b" class="csl-entry" role="listitem">
+Wack, Pierre. 1985a. <span>‘Scenarios: Shooting the Rapids’</span>. <em>Harvard Business Review</em> 63 (6): 139–50.
+</div>
+<div id="ref-wack1985a" class="csl-entry" role="listitem">
+Wack, Pierre. 1985b. <span>‘Scenarios: Uncharted Waters Ahead’</span>. <em>Harvard Business Review</em> 63 (5): 73–89.
+</div>
+<div id="ref-wald1950" class="csl-entry" role="listitem">
+Wald, Abraham. 1950. <em>Statistical Decision Functions</em>. Wiley.
+</div>
+</div>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/complexsystemsintelligence\.github\.io\/modellalapu-donteshozas\/en\/handbook\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../chapters/15-monte-carlo.html" class="pagination-link" aria-label="Monte Carlo simulation and uncertain consequences">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Monte Carlo simulation and uncertain consequences</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../chapters/17-data-causality.html" class="pagination-link" aria-label="Data, forecasting, causality and model validation">
+        <span class="nav-page-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Data, forecasting, causality and model validation</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>© 2026 János Abonyi · University of Pannonia · CC BY-NC-SA 4.0</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/ComplexSystemsIntelligence/modellalapu-donteshozas/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></div>
+    <div class="nav-footer-right">
+<p><a href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/practice/">Deciding in Practice</a> · <a href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/practice/apps/cards.html" target="_blank" rel="noopener">Card browser</a></p>
+</div>
+  </div>
+</footer>
+
+
+
+
+<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

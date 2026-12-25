@@ -1,0 +1,1603 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-GB" xml:lang="en-GB"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="Open-access textbook on choosing and using models in a decision situation: from framing the problem, through multi-criteria evaluation and the modelling of uncertainty, dynamics and strategic interaction, to a decision proposal that can be checked and reviewed.">
+
+<title>18&nbsp; System dynamics: stocks, feedback, stability and chaos – Model-Based Decision Making</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../chapters/19-state-transitions.html" rel="next">
+<link href="../chapters/17-data-causality.html" rel="prev">
+<link href="../assets/logo/pe-favicon.png" rel="icon" type="image/png">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-18038207a4bfd50187eff2b2f0526436.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-8187b262a145b32fbb858808a975f018.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+<script data-goatcounter="https://complexsystemsintelligence.goatcounter.com/count" async="" src="//gc.zgo.at/count.js"></script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<meta property="og:title" content="18&nbsp; System dynamics: stocks, feedback, stability and chaos – Model-Based Decision Making">
+<meta property="og:description" content="Open-access textbook on choosing and using models in a decision situation: from framing the problem, through multi-criteria evaluation and the modelling of uncertainty, dynamics and strategic interaction, to a decision proposal that can be checked and reviewed.">
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/handbook/abrak/gen/terkep-18.svg">
+<meta property="og:site_name" content="Model-Based Decision Making">
+<link rel="alternate" hreflang="hu" href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/kezikonyv/fejezetek/18-idobeli-kovetkezmenyek.html"><link rel="alternate" hreflang="en" href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/handbook/chapters/18-system-dynamics.html"><link rel="alternate" hreflang="x-default" href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/handbook/chapters/18-system-dynamics.html"></head>
+
+<body class="nav-sidebar docked nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/">
+    <span class="navbar-title">Model-Based Decision Making</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link active" href="../index.html" aria-current="page"> 
+<span class="menu-text">Textbook</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/practice/"> 
+<span class="menu-text">Deciding in Practice</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/kezikonyv/fejezetek/18-idobeli-kovetkezmenyek.html"> 
+<span class="menu-text">Magyar</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://complexsystemsintelligence.github.io/#textbooks"> 
+<span class="menu-text">All textbooks</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+    <a href="https://github.com/ComplexSystemsIntelligence/modellalapu-donteshozas/tree/main/en/text/kezikonyv/" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+    <div class="dropdown">
+      <a href="" title="Download" id="quarto-navigation-tool-dropdown-0" class="quarto-navigation-tool dropdown-toggle px-1" data-bs-toggle="dropdown" aria-expanded="false" role="link" aria-label="Download"><i class="bi bi-download"></i></a>
+      <ul class="dropdown-menu" aria-labelledby="quarto-navigation-tool-dropdown-0">
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="../model-based-decision-making.pdf">
+              <i class="bi bi-file-pdf pe-1"></i>
+            Download PDF
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="../model-based-decision-making.epub">
+              <i class="bi bi-journal pe-1"></i>
+            Download ePub
+            </a>
+          </li>
+      </ul>
+    </div>
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/17-data-causality.html">Part V – Data, time and complex systems</a></li><li class="breadcrumb-item"><a href="../chapters/18-system-dynamics.html"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">System dynamics: stocks, feedback, stability and chaos</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Section">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/" class="sidebar-logo-link">
+      <img src="../assets/logo/pe-cimer-nevjel-fekvo-kek.svg" alt="University of Pannonia" class="sidebar-logo light-content py-0 d-lg-inline d-none">
+      <img src="../assets/logo/pe-cimer-nevjel-fekvo-kek.svg" alt="University of Pannonia" class="sidebar-logo dark-content py-0 d-lg-inline d-none">
+      </a>
+      </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Part I – Understanding the decision situation</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/01-models.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Why and how do we think with models?</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/02-problem.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Framing the decision problem</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/03-judgement.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Human judgement, self-knowledge and decision biases</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/04-alternatives.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Generating options and creative problem solving</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Part II – Personal and strategic overview</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/05-priorities.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Personal goals, attention and priorities</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/06-strategy.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">The strategic picture and portfolio thinking</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Part III – Multi-criteria decision support</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/07-criteria.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Criteria, measurement scales and exclusion conditions</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/08-value-functions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Value functions, weights and additive evaluation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/09-ahp.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">AHP: pairwise comparison</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/10-topsis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">TOPSIS and closeness to the ideal solution</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/11-outranking.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Outranking: PROMETHEE and ELECTRE</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/12-group-robustness.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Group decisions, sensitivity and robustness</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/13-portfolio.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Resource allocation and multi-objective optimisation</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Part IV – Uncertainty and information</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/14-decision-trees.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Decision trees, probability and the value of information</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/15-monte-carlo.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Monte Carlo simulation and uncertain consequences</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/16-deep-uncertainty.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Deep uncertainty, rare events and robust decisions</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Part V – Data, time and complex systems</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/17-data-causality.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Data, forecasting, causality and model validation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/18-system-dynamics.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">System dynamics: stocks, feedback, stability and chaos</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/19-state-transitions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">State transitions and sequential decisions</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/20-diffusion.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Tipping points, diffusion and path dependence</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/21-networks.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Networks, aggregation and emergent consequences</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">Part VI – Other actors, cooperation and learning</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/22-strategic-interaction.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Strategic interactions</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/23-cooperation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Cooperation, common resources and mechanism design</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/24-learning.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Learning, collective forecasting and many-model thinking</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/25-team.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Team, motivation, conflict and the leader’s decision</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-7-label">Part VII – AI support and integrated decision practice</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/26-ai-support.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">AI support in the decision process</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/27-integrated-decision.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">The integrated decision: from the question to a conditional recommendation</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" aria-controls="quarto-sidebar-section-8" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-8-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-8" aria-labelledby="quarto-sidebar-section-8-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/a-mathematics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Mathematical background</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/b-python.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">A short guide to Python</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/c-tools.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Digital tools: apps, workbooks and notebooks</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/d-cases.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">The cases and data of the book</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/e-model-library.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">E</span>&nbsp; <span class="chapter-title">Model library</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/f-glossary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">F</span>&nbsp; <span class="chapter-title">Glossary</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#sec-keszlet-aram" id="toc-sec-keszlet-aram" class="nav-link active" data-scroll-target="#sec-keszlet-aram"><span class="header-section-number">18.1</span> Stock, flow and unit of measurement</a></li>
+  <li><a href="#sec-novekedes-tipusai" id="toc-sec-novekedes-tipusai" class="nav-link" data-scroll-target="#sec-novekedes-tipusai"><span class="header-section-number">18.2</span> Additive and compound change</a></li>
+  <li><a href="#sec-kesleltetes" id="toc-sec-kesleltetes" class="nav-link" data-scroll-target="#sec-kesleltetes"><span class="header-section-number">18.3</span> Delay and the feedback loop</a>
+  <ul class="collapse">
+  <li><a href="#sec-lenges" id="toc-sec-lenges" class="nav-link" data-scroll-target="#sec-lenges"><span class="header-section-number">18.3.1</span> Two classic oscillations: the hog cycle and the beer game</a></li>
+  <li><a href="#sec-ragadozo-zsakmany" id="toc-sec-ragadozo-zsakmany" class="nav-link" data-scroll-target="#sec-ragadozo-zsakmany"><span class="header-section-number">18.3.2</span> Predator and prey: a cycle from two stocks</a></li>
+  <li><a href="#sec-torlodas" id="toc-sec-torlodas" class="nav-link" data-scroll-target="#sec-torlodas"><span class="header-section-number">18.3.3</span> Congestion and the nonlinearity of utilisation</a></li>
+  </ul></li>
+  <li><a href="#sec-allapotter" id="toc-sec-allapotter" class="nav-link" data-scroll-target="#sec-allapotter"><span class="header-section-number">18.4</span> State space: difference and differential equations</a></li>
+  <li><a href="#sec-egyensuly" id="toc-sec-egyensuly" class="nav-link" data-scroll-target="#sec-egyensuly"><span class="header-section-number">18.5</span> Equilibrium and stability</a></li>
+  <li><a href="#sec-ljapunov" id="toc-sec-ljapunov" class="nav-link" data-scroll-target="#sec-ljapunov"><span class="header-section-number">18.6</span> Lyapunov’s idea and convergence</a></li>
+  <li><a href="#sec-logisztikus" id="toc-sec-logisztikus" class="nav-link" data-scroll-target="#sec-logisztikus"><span class="header-section-number">18.7</span> Growth models and the resource limit</a>
+  <ul class="collapse">
+  <li><a href="#sec-solow" id="toc-sec-solow" class="nav-link" data-scroll-target="#sec-solow"><span class="header-section-number">18.7.1</span> The Solow model: accumulation and innovation</a></li>
+  </ul></li>
+  <li><a href="#sec-bifurkacio" id="toc-sec-bifurkacio" class="nav-link" data-scroll-target="#sec-bifurkacio"><span class="header-section-number">18.8</span> Bifurcation and chaos: the logistic map</a></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/ComplexSystemsIntelligence/modellalapu-donteshozas/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/17-data-causality.html">Part V – Data, time and complex systems</a></li><li class="breadcrumb-item"><a href="../chapters/18-system-dynamics.html"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">System dynamics: stocks, feedback, stability and chaos</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-idobeli-kovetkezmenyek" class="quarto-section-identifier"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">System dynamics: stocks, feedback, stability and chaos</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><img src="../abrak/gen/terkep-18.svg" class="img-fluid" style="width:96.0%"></p>
+<div class="nyitokartya nyitotortenet" id="kartya-F18"><div class="nk-felirat">Opening story</div><div class="nk-cim">The wave that came from within</div><div class="nk-tartalom">
+<p>In the mid-1950s the managers of General Electric’s household appliance plants in Kentucky were struggling with a strange phenomenon. Employment rose and fell in waves of roughly three years: at one time they were running three or four shifts and hiring continuously, and a few years later half the plant had to be laid off. The managers suspected the business cycle, but that did not explain the size of the swings <span class="citation" data-cites="forrester1995">(<a href="../references.html#ref-forrester1995" role="doc-biblioref">Forrester 1995</a>)</span>.</p>
+<p>Jay Forrester, a newly appointed MIT professor, had previously designed computers and control systems. He asked the managers what rules they followed when deciding on hiring, production and inventory. Then, on a notebook page and by hand, he worked out how production, inventory and employment would develop from week to week if everybody followed exactly these rules. The calculation produced waves even when he took customer demand to be almost constant <span class="citation" data-cites="forrester1995">(<a href="../references.html#ref-forrester1995" role="doc-biblioref">Forrester 1995</a>)</span>.</p>
+<p>So the wave did not come from outside, but from the plant’s own decision rules: from information that arrived late, from hiring that took weeks, and from managers who also wanted to refill the depleted warehouse. This insight gave birth to <strong>system dynamics</strong> <span class="citation" data-cites="forrester1961">(<a href="../references.html#ref-forrester1961" role="doc-biblioref">Forrester 1961</a>)</span>.</p>
+<p><strong>The point:</strong> The behaviour of a system is often caused by its own structure – its stocks, flows, feedbacks and delays – and not by an external disturbance. Those who understand the structure can also change the behaviour.</p>
+<p><strong>Question:</strong> Which of your recurring problems do you believe comes from outside, although it may be caused by your own rules?</p>
+</div><div class="nk-lab"><span class="nk-statusz">True story, with source</span><a class="nk-gomb" href="../../practice/apps/h18-stocks.html#F18" target="_blank" rel="noopener">Try it</a></div></div>
+<div class="doboz doboz-video"><div class="doboz-cim">Video: Why do problems keep coming back? System dynamics</div><div class="doboz-tartalom">
+<iframe class="video-keret" src="https://www.youtube-nocookie.com/embed/2yeXnw1OZlc?rel=0" title="Video: Why do problems keep coming back? System dynamics" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen=""></iframe>
+<p>The chapter in a few minutes. <a href="https://youtu.be/2yeXnw1OZlc" target="_blank" rel="noopener">Watch on YouTube</a></p>
+</div></div>
+<div id="fig-forrester" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-forrester-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/f18-forrester.svg" class="img-fluid figure-img" style="width:96.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-forrester-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;18.1: The wave comes from within (illustrative simulation). Customer demand rises once, slightly; because of the company’s own rules, production and employment swing for months before they settle.
+</figcaption>
+</figure>
+</div>
+<p>The consequences of many decisions unfold over time, not in a single moment. A capacity expansion takes weeks to have an effect, an investment takes years to pay back, the user base of a service grows gradually and eventually saturates. In such situations the value of a decision depends on how the state of the system develops over several time steps. This chapter presents the foundations of <strong>system dynamics</strong>. The state of a system is described by <strong>stocks</strong> (state variables), which are filled and drained by <strong>flows</strong>. Stocks and flows are linked in <strong>feedback loops</strong>, and the loops contain <strong>delays</strong>. These few elements are enough to understand why a cleared backlog grows back, why a well-intentioned control rule oscillates, why cycles repeat without any external cause, when a system returns to its equilibrium, and how a very simple rule can lead to chaotic, unpredictable behaviour <span class="citation" data-cites="sterman2000 meadows2008 strogatz2015">(<a href="../references.html#ref-sterman2000" role="doc-biblioref">Sterman 2000</a>; <a href="../references.html#ref-meadows2008" role="doc-biblioref">Meadows 2008</a>; <a href="../references.html#ref-strogatz2015" role="doc-biblioref">Strogatz 2015</a>)</span>.</p>
+<div class="doboz doboz-cel"><div class="doboz-cim">Learning outcomes</div><div class="doboz-tartalom">
+<p>By the end of this chapter you will be able to</p>
+<ul>
+<li>write down a stock balance, and tell a stock from a flow by its unit of measurement;</li>
+<li>recognise how delayed feedback causes oscillation and cycles, and how two interacting stocks produce a closed cycle;</li>
+<li>compare additive (linear) and compound (exponential) growth, and recognise the role of a resource limit;</li>
+<li>recognise the effect of delays and feedback loops on an intervention;</li>
+<li>write down a simple state-space model with difference and differential equations;</li>
+<li>define equilibrium and stability, and decide the stability of a linear system from its eigenvalues;</li>
+<li>explain the essence of Lyapunov’s idea and the conditions of convergence;</li>
+<li>demonstrate bifurcation and chaotic behaviour on the logistic map, and interpret the Lyapunov exponent.</li>
+</ul>
+</div></div>
+<p>The chapter begins with the concepts of stocks and flows and illustrates them with the backlog in CASE04. It goes on to the basic types of growth, to feedback and to delay, with two classic stories of oscillation, and then to predator–prey cycles. The next part presents the state-space model, the precise concepts of equilibrium and stability, and Lyapunov’s idea. The last two sections deal with models of saturating growth (the logistic and the Solow model) and show how the same simple equation leads to bifurcation and chaos.</p>
+<section id="sec-keszlet-aram" class="level2" data-number="18.1">
+<h2 data-number="18.1" class="anchored" data-anchor-id="sec-keszlet-aram"><span class="header-section-number">18.1</span> Stock, flow and unit of measurement</h2>
+<div class="nyitokartya" id="kartya-K16"><div class="nk-cim">What stays in the bath?</div><div class="nk-tartalom">
+<p>Ten litres a minute run into the bath and eight run out. You can open the drain wider for one minute, but afterwards the water level goes on rising just as it did before.</p>
+<p><strong>The point:</strong> The level of a stock is determined not by a one-off intervention but by the lasting difference between inflow and outflow.</p>
+<p><strong>Question:</strong> How large a lasting change would be needed for the level to stop rising?</p>
+</div><div class="nk-lab"><span class="nk-statusz">Illustrative, fictional situation</span><a class="nk-gomb" href="../../practice/apps/h18-stocks.html#K16" target="_blank" rel="noopener">Try it</a></div></div>
+<p>The two basic concepts of dynamic systems are the <strong>stock</strong> and the <strong>flow</strong> <span class="citation" data-cites="forrester1961 sterman2000">(<a href="../references.html#ref-forrester1961" role="doc-biblioref">Forrester 1961</a>; <a href="../references.html#ref-sterman2000" role="doc-biblioref">Sterman 2000</a>)</span>. A stock is a quantity that can be measured at a given moment: the backlog (cases), the inventory (units), the balance of a bank account (forints), the number of users (people). A flow is the change in a stock per unit of time: incoming cases (cases/week), completions (cases/week), deposits (forints/month). The simplest check is the <strong>unit of measurement</strong>: a stock has no unit of time in it, a flow does. Another test: if everything stopped for a moment, the stock would remain (the goods are still in the warehouse) and the flow would vanish (there are no more deliveries). Stocks are therefore the <strong>state variables</strong> of the system: they carry the memory of the past, and the future arises from them and from the decision rules.</p>
+<p>A stock accumulates the difference between inflow and outflow. With discrete time steps,</p>
+<p><span id="eq-keszletmerleg"><span class="math display">\[
+B(t+1) = B(t) + \text{arrivals}(t) - \text{completions}(t) .
+\tag{18.1}\]</span></span></p>
+<div class="doboz doboz-eset4"><div class="doboz-cim">CASE04 – The growing backlog</div><div class="doboz-tartalom">
+<p>The customer service centre receives 500 cases a week, and its present capacity is 480 cases a week. The initial backlog is 300 cases. In the fourth week management organises an extra effort: that week 150 additional cases are processed. In another version they create a lasting additional capacity of 40 cases a week (by hiring a part-time colleague), which takes effect two weeks after the decision. The figures are illustrative.</p>
+</div></div>
+<p>Figure <a href="#fig-keszlet" class="quarto-xref"><span>18.2</span></a> shows the structure of the system, Figure <a href="#fig-hatralek" class="quarto-xref"><span>18.3</span></a> the effect of the two interventions. After the extra effort the backlog falls from 380 to 250, but since arrivals (500) still exceed completions (480), it then grows again by 20 cases a week and reaches 550 by the twentieth week, more than before the intervention. The lasting expansion works with a delay of two weeks: until then the backlog keeps growing (to 420), but afterwards, since completions (520) exceed arrivals, it falls by 20 cases a week and is down to 140 by the twentieth week.</p>
+<div id="fig-keszlet" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-keszlet-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/f19-keszlet.svg" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-keszlet-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;18.2: The stock-and-flow structure of the CASE04 backlog. The decision to expand capacity affects completions with a delay.
+</figcaption>
+</figure>
+</div>
+<div id="fig-hatralek" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-hatralek-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/f19-hatralek.svg" class="img-fluid figure-img" style="width:92.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-hatralek-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;18.3: The backlog under two interventions. The one-off extra effort reduces the backlog only temporarily; the small, lasting additional capacity works with a delay, but its effect lasts.
+</figcaption>
+</figure>
+</div>
+<p>The lesson answers the question on the opening card: what keeps a backlog low is not a one-off campaign but a change in the <em>lasting</em> relationship between inflow and outflow. To achieve that, either completions have to be raised permanently, or arrivals reduced (for example with a self-service online interface that answers the frequent questions). The same “bathtub logic” holds for a bank account, for the carbon dioxide accumulating in the atmosphere, or for the knowledge of a company: the level is shaped by the lasting difference between inflow and outflow, not by a few big, one-off efforts.</p>
+<div class="doboz doboz-demo"><div class="doboz-cim">Try it: stock and feedback</div><div class="doboz-tartalom">
+<p>First guess where the backlog will be in the twentieth week after a one-off extra effort. Then change the arrivals, the capacity, the form of the intervention and the delay. The app draws the time path and tells you if the system does not reach a stable state.</p>
+</div><iframe class="beagyazott-demo" src="../../practice/apps/h18-stocks.html#K16" title="Try it: stock and feedback" loading="lazy" style="width:100%;height:1000px;border:1px solid #d8dee6;border-radius:4px;background:#fff"></iframe><p class="demo-lab"><a href="../../practice/apps/h18-stocks.html#K16" target="_blank" rel="noopener">Open in a new tab</a></p></div>
+</section>
+<section id="sec-novekedes-tipusai" class="level2" data-number="18.2">
+<h2 data-number="18.2" class="anchored" data-anchor-id="sec-novekedes-tipusai"><span class="header-section-number">18.2</span> Additive and compound change</h2>
+<p>Growth has two basic types (Figure <a href="#fig-novekedes" class="quarto-xref"><span>18.4</span></a>). In <strong>additive</strong> (linear) growth the same amount is added to the stock in every period: <span class="math inline">\(x(t+1) = x(t) + a\)</span>. In <strong>compound</strong> (exponential) growth the amount added is proportional to the stock: <span class="math inline">\(x(t+1) = (1+r)\,x(t)\)</span>, so <span class="math inline">\(x(t) = x(0)\,(1+r)^t\)</span>. Exponential growth looks slow at first and then keeps accelerating: at 10% growth per period the stock doubles in about seven periods (<span class="math inline">\(\ln 2/\ln 1.1 \approx 7.3\)</span>) and grows seventeenfold in thirty.</p>
+<p>Exponential growth is the sign of <strong>positive feedback</strong>: the larger the stock, the faster it grows. In reality this never lasts for ever, because sooner or later some resource limits it. The last two sections of the chapter are about this.</p>
+<div id="fig-novekedes" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-novekedes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/f19-novekedes.svg" class="img-fluid figure-img" style="width:88.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-novekedes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;18.4: Additive, compound and logistic growth. Compound growth is slower than additive growth at first, then quickly overtakes it; logistic growth saturates towards a capacity limit.
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="sec-kesleltetes" class="level2" data-number="18.3">
+<h2 data-number="18.3" class="anchored" data-anchor-id="sec-kesleltetes"><span class="header-section-number">18.3</span> Delay and the feedback loop</h2>
+<p>The two most important structural elements of dynamic systems are the <strong>feedback loop</strong> and the <strong>delay</strong> <span class="citation" data-cites="sterman2000">(<a href="../references.html#ref-sterman2000" role="doc-biblioref">Sterman 2000</a>)</span>. <strong>Negative</strong> (balancing) feedback steers the system towards a target state: if the backlog grows, management assigns more capacity to it, and the backlog falls. <strong>Positive</strong> (reinforcing) feedback drives it away from the target state: if the backlog grows, the staff are overloaded, more of them fall ill, capacity drops, and the backlog grows further.</p>
+<p>A <strong>delay</strong> is the time that passes between an intervention and its effect. Because of the delay even negative feedback can cause fluctuation: if management decides on the basis of the present backlog but the decision takes effect only two weeks later, it can easily overreact; the backlog then falls below the desired level, and rises above it again once capacity has been cut. This is exactly what happened in General Electric’s plants too (Figure <a href="#fig-forrester" class="quarto-xref"><span>18.1</span></a>): delayed but well-intentioned decisions generated strong fluctuations <span class="citation" data-cites="forrester1961">(<a href="../references.html#ref-forrester1961" role="doc-biblioref">Forrester 1961</a>)</span>.</p>
+<section id="sec-lenges" class="level3" data-number="18.3.1">
+<h3 data-number="18.3.1" class="anchored" data-anchor-id="sec-lenges"><span class="header-section-number">18.3.1</span> Two classic oscillations: the hog cycle and the beer game</h3>
+<p>Agriculture has long known the phenomenon. When the price of pigs is high, many farmers expand their herds. But it takes months for piglets to become pigs ready for slaughter, and when they all reach the market at once, the price falls. The farmers then reduce their herds, later there is a shortage, and the price shoots up again. For decades, therefore, the pig market swung in cycles of several years; economics described the phenomenon as the <strong>cobweb theorem</strong> <span class="citation" data-cites="ezekiel1938">(<a href="../references.html#ref-ezekiel1938" role="doc-biblioref">Ezekiel 1938</a>)</span>. Nobody made a bad decision: everybody reacted sensibly to today’s price, only the effect of the decision arrived late.</p>
+<p>The second story became famous through a classroom game. The <strong>beer game</strong> has been played at MIT since the 1960s: four players form a simple supply chain (retailer, wholesaler, distributor, brewery), each sees only their own inventory, and each places a weekly order with their supplier. Customer demand rises once, slightly, at the beginning of the game and then stays constant. Yet orders and inventories begin to swing in huge waves, and the waves are largest at the end of the chain, at the brewery. When the players are asked about it afterwards, most of them suspect erratic fluctuations in customer demand, although it was constant <span class="citation" data-cites="sterman1989">(<a href="../references.html#ref-sterman1989" role="doc-biblioref">Sterman 1989</a>)</span>. The lesson is the same as Forrester’s: people systematically underestimate delayed feedback, and attribute the wave of their own reactions to the outside world.</p>
+<p>What can you do in such a case? Three things. See the whole chain, not just your own warehouse; take account of what is already on its way (the quantity ordered but not yet received); and react more patiently, in smaller steps, because in a delayed system fast, strong intervention amplifies the oscillation.</p>
+</section>
+<section id="sec-ragadozo-zsakmany" class="level3" data-number="18.3.2">
+<h3 data-number="18.3.2" class="anchored" data-anchor-id="sec-ragadozo-zsakmany"><span class="header-section-number">18.3.2</span> Predator and prey: a cycle from two stocks</h3>
+<div id="fig-lotka" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-lotka-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/f18-lotka.svg" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-lotka-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;18.5: Predator and prey. Two interacting stocks: the prey feeds the predator, the predator consumes the prey. Plotted against time they form cycles shifted relative to each other; on the state plane, a closed loop.
+</figcaption>
+</figure>
+</div>
+<p>After the First World War the Italian biologist Umberto D’Ancona noticed something odd in the fish market data of the Adriatic ports: in the war years, when there was hardly any fishing, the share of predatory fish such as sharks in the catch had gone up. His father-in-law, the mathematician Vito Volterra, explained the phenomenon with a simple model <span class="citation" data-cites="volterra1926">(<a href="../references.html#ref-volterra1926" role="doc-biblioref">Volterra 1926</a>)</span>. There are two stocks: the prey and the predator. The prey reproduces by itself and is consumed by the predator; the predator lives on the prey and dies out without it. When prey is plentiful, predators multiply; this makes the prey decline, so later the predators dwindle too, and the prey multiplies again (Figure <a href="#fig-lotka" class="quarto-xref"><span>18.5</span></a>). The model produces a cycle without any external cause, in which the predator follows the prey with a lag of a quarter of a period. In the model, a pause in fishing increases precisely the share of predators, just as in D’Ancona’s data.</p>
+<p>A similar cycle can be seen in the fur trade records of the Hudson’s Bay Company: for nearly a hundred years the number of Canadian lynx pelts peaked roughly every ten years <span class="citation" data-cites="elton1942">(<a href="../references.html#ref-elton1942" role="doc-biblioref">Elton and Nicholson 1942</a>)</span>. Real ecosystems are more complicated, of course, but the lesson of the structure is general: if two stocks feed and consume each other, cycles arise. The same pattern may appear on the market between a successful product and the imitators that build on it, or in an organisation between workload and the energy of the staff.</p>
+</section>
+<section id="sec-torlodas" class="level3" data-number="18.3.3">
+<h3 data-number="18.3.3" class="anchored" data-anchor-id="sec-torlodas"><span class="header-section-number">18.3.3</span> Congestion and the nonlinearity of utilisation</h3>
+<p>In a service system waiting does not grow linearly with utilisation but ever more steeply. In the simplest queueing model the average time spent in the system is <span class="math inline">\(W = 1/(\mu - \lambda)\)</span>, where <span class="math inline">\(\lambda\)</span> is the arrival rate and <span class="math inline">\(\mu\)</span> the service rate; if utilisation <span class="math inline">\(\rho = \lambda/\mu\)</span> rises from 80% to 90%, waiting doubles, and at 95% it quadruples. This is why a small amount of additional capacity brings a disproportionately large improvement in a system that is almost fully utilised, as the capacity expansion example in Section <a href="01-models.html#sec-tobb-nezopont" class="quarto-xref"><span>1.3</span></a> also showed. Models of queues, Little’s law and the advantage of a shared queue are discussed in detail in Section <a href="19-state-transitions.html#sec-varakozasi-sorok" class="quarto-xref"><span>19.5</span></a>.</p>
+</section>
+</section>
+<section id="sec-allapotter" class="level2" data-number="18.4">
+<h2 data-number="18.4" class="anchored" data-anchor-id="sec-allapotter"><span class="header-section-number">18.4</span> State space: difference and differential equations</h2>
+<div class="nyitokartya" id="kartya-K33"><div class="nk-cim">Why does the backlog swing more and more?</div><div class="nk-tartalom">
+<p>Orsi has been running the customer service centre of an energy supplier for two months. Every Monday morning she looks at the backlog and, on that basis, asks for more or fewer temporary staff for the following week. In the first weeks she was patient: she wanted to work off the excess in two weeks, and the backlog settled nicely. Then, after a bad month, she resolved that from now on she would make it disappear within a week. Since then the backlog has been swinging ever more widely, although every week Orsi does exactly what seems sensible at the time.</p>
+<p><strong>The point:</strong> The behaviour of a system is determined not only by the individual decisions but by the way the decision rule and the states are linked. A rule that is too strong and acts with a delay can make even a well-intentioned intervention unstable.</p>
+<p><strong>Question:</strong> What happens to the backlog if Orsi wants to work off the excess in less than a week?</p>
+</div><div class="nk-lab"><span class="nk-statusz">Illustrative, fictional situation</span><a class="nk-gomb" href="../../practice/apps/h18-stocks.html#K33" target="_blank" rel="noopener">Try it</a></div></div>
+<p>In the models so far a single stock was changing. Most systems, however, are described by several interacting quantities: backlog and capacity, inventory and the orders outstanding at the supplier, capital and employment. The <strong>state</strong> is the set of quantities whose knowledge, together with the future inputs, determines the further behaviour of the system; every other detail of the past is, in this sense, superfluous. The same idea lies behind the Markov assumption in Chapter <a href="19-state-transitions.html" class="quarto-xref"><span>19</span></a>, applied there to discrete states and random transitions <span class="citation" data-cites="luenberger1979 astrom2021">(<a href="../references.html#ref-luenberger1979" role="doc-biblioref">Luenberger 1979</a>; <a href="../references.html#ref-astrom2021" role="doc-biblioref">Åström and Murray 2021</a>)</span>.</p>
+<div class="doboz doboz-fogalom"><div class="doboz-cim">State-space model</div><div class="doboz-tartalom">
+<p>A <strong>state-space model</strong> describes how the state vector <span class="math inline">\(x(t)\)</span> changes over time as a function of the inputs <span class="math inline">\(u(t)\)</span> (interventions, external effects). In discrete time a <strong>difference equation</strong> gives the next state; in continuous time a <strong>differential equation</strong> gives the rate of change: <span id="eq-allapotter"><span class="math display">\[
+x(t+1) = f\bigl(x(t), u(t)\bigr), \qquad \dot x(t) = \frac{\mathrm{d}x}{\mathrm{d}t} = F\bigl(x(t), u(t)\bigr) .
+\tag{18.2}\]</span></span> The observed output is a function of the state: <span class="math inline">\(y(t) = g\bigl(x(t)\bigr)\)</span>. In the linear case <span class="math inline">\(x(t+1) = A\,x(t) + B\,u(t)\)</span> and <span class="math inline">\(\dot x = A\,x + B\,u\)</span>, respectively.</p>
+</div></div>
+<p>Figure <a href="#fig-allapotter" class="quarto-xref"><span>18.6</span></a> shows the structure. The state update calculates the next state from the present state and the input; the decision maker intervenes on the basis of the observed output, and this feedback closes the loop. The stock balance in Section <a href="#sec-keszlet-aram" class="quarto-xref"><span>18.1</span></a>, Equation (<a href="#eq-keszletmerleg" class="quarto-xref"><span>18.1</span></a>), was a difference equation with one state; the next example links two states.</p>
+<div id="fig-allapotter" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-allapotter-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/f19-allapotter.svg" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-allapotter-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;18.6: The structure of the state-space model. The state is the “memory” of the system: the next state can be calculated from it and from the input. The decision rule intervenes on the basis of the observed output and so closes a feedback loop.
+</figcaption>
+</figure>
+</div>
+<p>Let us describe the customer service centre of CASE04 with two states: <span class="math inline">\(x_1\)</span> is the deviation of the backlog from its target level (cases), <span class="math inline">\(x_2\)</span> the deviation of capacity from arrivals, that is, the excess capacity (cases/week). The deviation of the backlog falls by the amount of the excess capacity. Every week the manager adjusts capacity towards the level that would work off the excess backlog in <span class="math inline">\(\tau\)</span> weeks, making up a fraction <span class="math inline">\(\alpha\)</span> of the shortfall: <span id="eq-hatralek-allapot"><span class="math display">\[
+x_1(t+1) = x_1(t) - x_2(t), \qquad x_2(t+1) = x_2(t) + \alpha\Bigl(\frac{x_1(t)}{\tau} - x_2(t)\Bigr),
+\tag{18.3}\]</span></span> that is, <span class="math inline">\(x(t+1) = A\,x(t)\)</span> with the matrix <span class="math inline">\(A = \begin{pmatrix} 1 &amp; -1 \\ \alpha/\tau &amp; 1-\alpha \end{pmatrix}\)</span>. The target state is <span class="math inline">\(x^* = (0, 0)\)</span>: no excess backlog and no excess capacity.</p>
+<p>The relationship between the continuous and the discrete model is simple. If we approximate the differential equation <span class="math inline">\(\dot x = F(x)\)</span> with a step size of <span class="math inline">\(\Delta t\)</span>, the <strong>Euler method</strong> gives the difference equation <span class="math inline">\(x(t+\Delta t) \approx x(t) + \Delta t\,F\bigl(x(t)\bigr)\)</span>. The model above is precisely the version with a one-week step of the continuous system <span class="math inline">\(\dot x_1 = -x_2\)</span>, <span class="math inline">\(\dot x_2 = \alpha(x_1/\tau - x_2)\)</span>, and here the step size is the rhythm of decisions: Orsi looks at the backlog once a week and makes her changes then. The next section will show that this seemingly technical detail is decisive for stability.</p>
+</section>
+<section id="sec-egyensuly" class="level2" data-number="18.5">
+<h2 data-number="18.5" class="anchored" data-anchor-id="sec-egyensuly"><span class="header-section-number">18.5</span> Equilibrium and stability</h2>
+<p>The <strong>equilibrium</strong> of a dynamic system is a state in which the stocks do not change: inflow and outflow are equal. In the backlog model there is an equilibrium when arrivals equal completions; the backlog can then remain constant at any level.</p>
+<p>The existence of an equilibrium, however, does not mean that the system will get there, or stay there (Figure <a href="#fig-stabilitas" class="quarto-xref"><span>18.7</span></a>). An equilibrium is <strong>stable</strong> if the system returns to it after a small displacement, and <strong>unstable</strong> if even a small displacement drives it away. A ball resting at the bottom of a valley is in stable equilibrium, a ball balancing on top of a hill in unstable equilibrium: both can stay at rest, but only the first returns after a small push.</p>
+<div id="fig-stabilitas" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-stabilitas-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/f19-stabilitas.svg" class="img-fluid figure-img" style="width:88.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-stabilitas-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;18.7: Stable and unstable equilibrium. The ball can stay at rest in both positions, but only in the one on the left does it return after a small displacement.
+</figcaption>
+</figure>
+</div>
+<div class="doboz doboz-fogalom"><div class="doboz-cim">Equilibrium and stability</div><div class="doboz-tartalom">
+<p>The state <span class="math inline">\(x^*\)</span> is an <strong>equilibrium</strong> (rest point or fixed point) if the system does not move away from it: <span class="math inline">\(f(x^*) = x^*\)</span> in discrete time, <span class="math inline">\(F(x^*) = 0\)</span> in continuous time. The equilibrium is</p>
+<ul>
+<li><strong>stable</strong> (in the sense of Lyapunov) if for every <span class="math inline">\(\varepsilon &gt; 0\)</span>, however small, there is a <span class="math inline">\(\delta &gt; 0\)</span> such that trajectories starting closer to <span class="math inline">\(x^*\)</span> than <span class="math inline">\(\delta\)</span> remain closer to it than <span class="math inline">\(\varepsilon\)</span> throughout;</li>
+<li><strong>asymptotically stable</strong> if it is stable and trajectories starting nearby tend to <span class="math inline">\(x^*\)</span>;</li>
+<li><strong>unstable</strong> if it is not stable: after an arbitrarily small displacement there is still a trajectory that moves away from it.</li>
+</ul>
+</div></div>
+<p>In practice stability is mostly decided by <strong>linearisation</strong> <span class="citation" data-cites="luenberger1979 strogatz2015">(<a href="../references.html#ref-luenberger1979" role="doc-biblioref">Luenberger 1979</a>; <a href="../references.html#ref-strogatz2015" role="doc-biblioref">Strogatz 2015</a>)</span>. In a small neighbourhood of the equilibrium the system is well approximated by a linear one, and the behaviour of the linear system is determined by the eigenvalues <span class="math inline">\(\lambda_i\)</span> of the matrix. The equilibrium is asymptotically stable if <span id="eq-stabilitas"><span class="math display">\[
+\text{in discrete time } |\lambda_i| &lt; 1, \qquad \text{in continuous time } \operatorname{Re}\lambda_i &lt; 0 \qquad \text{for all } i ;
+\tag{18.4}\]</span></span> and unstable if any eigenvalue has an absolute value greater than 1 (or a positive real part, respectively). In the case of a single variable, <span class="math inline">\(x(t+1) = f\bigl(x(t)\bigr)\)</span>, the condition is <span class="math inline">\(|f'(x^*)| &lt; 1\)</span>. Complex eigenvalues indicate oscillation: damped if their absolute value is less than 1, growing if it is greater.</p>
+<p>In the simplest case, with one variable, stability can be seen directly. If, following a balancing rule, management changes capacity every week by <span class="math inline">\(k\)</span> times the deviation from the target level, the deviation of the backlog from the target is <span class="math inline">\(e(t+1) = (1-k)\,e(t)\)</span>. The system returns to the target level if <span class="math inline">\(|1-k| &lt; 1\)</span>, that is, <span class="math inline">\(0 &lt; k &lt; 2\)</span>. If <span class="math inline">\(k &gt; 1\)</span>, the system overshoots and oscillates, but the oscillation dies away; if <span class="math inline">\(k \ge 2\)</span>, it does not die away, and the intervention does more harm than good.</p>
+<p>In the backlog model with two states (<a href="#eq-hatralek-allapot" class="quarto-xref"><span>18.3</span></a>) the eigenvalues are the roots of the equation <span class="math inline">\(\lambda^2 - (2-\alpha)\lambda + 1 - \alpha + \alpha/\tau = 0\)</span>. With <span class="math inline">\(\alpha = 0.5\)</span> and <span class="math inline">\(\tau = 2\)</span> weeks, <span class="math inline">\(\lambda = 0.75 \pm 0.43\,i\)</span>, with an absolute value of 0.87: the backlog returns to the target level with a damped oscillation (Figure <a href="#fig-fazis" class="quarto-xref"><span>18.8</span></a>). If Orsi is impatient and wants to work off the excess in <span class="math inline">\(\tau = 0.8\)</span> weeks, <span class="math inline">\(|\lambda| = 1.06\)</span>, so the oscillation grows from week to week. A short calculation shows that for <span class="math inline">\(0 &lt; \alpha &lt; 2\)</span> the system is stable exactly when <span class="math inline">\(\tau &gt; 1\)</span> week: when the manager does not try to work off the excess faster than the rhythm of their own decisions allows. This is the answer to the question on the card: too fast a target does not speed up the recovery but becomes the source of the oscillation.</p>
+<div id="fig-fazis" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-fazis-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/f19-fazis.svg" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-fazis-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;18.8: Trajectories of the backlog model with two states, starting from an excess backlog of 40 cases. On the left, the deviation of the backlog over time; on the right, the same trajectories on the state plane, where a point is the joint state of the backlog and the excess capacity. The stable trajectories spiral into the target state (the origin), the unstable one spirals outwards.
+</figcaption>
+</figure>
+</div>
+<p>It is worth comparing this with the continuous-time version. The matrix of the system <span class="math inline">\(\dot x_1 = -x_2\)</span>, <span class="math inline">\(\dot x_2 = \alpha(x_1/\tau - x_2)\)</span> has trace <span class="math inline">\(-\alpha &lt; 0\)</span> and determinant <span class="math inline">\(\alpha/\tau &gt; 0\)</span>, so both eigenvalues have a negative real part: a manager who adjusted continuously, at every moment, would stabilise the backlog for any <span class="math inline">\(\tau\)</span>. The instability is therefore caused not by the rule itself but by the combination of the rule and the weekly rhythm of decisions. This is the precise form of the lesson about delays in Section <a href="#sec-kesleltetes" class="quarto-xref"><span>18.3</span></a>: the less often we measure and intervene, the more cautious the rule has to be.</p>
+<div class="doboz doboz-demo"><div class="doboz-cim">Try it: state space and stability</div><div class="doboz-tartalom">
+<p>First guess what happens if Orsi wants to work off the excess in less than a week. Then change the pace of adjustment (<span class="math inline">\(\alpha\)</span>) and the clearing time (<span class="math inline">\(\tau\)</span>): the app draws the time path and the state plane, calculates the eigenvalues, and compares the weekly and the continuous rhythm of decisions.</p>
+</div><iframe class="beagyazott-demo" src="../../practice/apps/h18-stocks.html#K33" title="Try it: state space and stability" loading="lazy" style="width:100%;height:1150px;border:1px solid #d8dee6;border-radius:4px;background:#fff"></iframe><p class="demo-lab"><a href="../../practice/apps/h18-stocks.html#K33" target="_blank" rel="noopener">Open in a new tab</a></p></div>
+<div class="doboz doboz-pydemo"><div class="doboz-cim">State-space model, eigenvalues and stability</div><div class="doboz-tartalom">
+<p>The code calculates the eigenvalues of the matrix of model (<a href="#eq-hatralek-allapot" class="quarto-xref"><span>18.3</span></a>), then draws the trajectory by repeating the multiplication <span class="math inline">\(x(t+1) = A\,x(t)\)</span>. The last part examines the continuous-time version, whose matrix is <span class="math inline">\(A - I\)</span>.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> system(alpha, tau):</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""State: (deviation of the backlog, excess capacity).</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="co">    alpha: weekly pace of capacity adjustment,</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="co">    tau: time allowed for clearing the excess backlog (weeks)."""</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> np.array([[<span class="fl">1.0</span>, <span class="op">-</span><span class="fl">1.0</span>],</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>                     [alpha <span class="op">/</span> tau, <span class="fl">1.0</span> <span class="op">-</span> alpha]])</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> tau <span class="kw">in</span> [<span class="fl">2.0</span>, <span class="fl">1.2</span>, <span class="fl">0.8</span>]:</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>    lam <span class="op">=</span> np.linalg.eigvals(system(<span class="fl">0.5</span>, tau))</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>    r <span class="op">=</span> np.<span class="bu">abs</span>(lam).<span class="bu">max</span>()</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"tau = </span><span class="sc">{</span>tau<span class="sc">}</span><span class="ss">: |lambda| = </span><span class="sc">{</span>r<span class="sc">:.3f}</span><span class="ss"> -&gt;"</span>,</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>          <span class="st">"stable"</span> <span class="cf">if</span> r <span class="op">&lt;</span> <span class="dv">1</span> <span class="cf">else</span> <span class="st">"unstable"</span>)</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">6</span>, <span class="dv">3</span>))</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> tau, colour <span class="kw">in</span> [(<span class="fl">2.0</span>, <span class="st">"C0"</span>), (<span class="fl">0.8</span>, <span class="st">"C3"</span>)]:</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>    A, x <span class="op">=</span> system(<span class="fl">0.5</span>, tau), np.array([<span class="fl">40.0</span>, <span class="fl">0.0</span>])</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>    path <span class="op">=</span> [x[<span class="dv">0</span>]]</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> week <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">20</span>):</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>        x <span class="op">=</span> A <span class="op">@</span> x                    <span class="co"># x(t+1) = A x(t)</span></span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>        path.append(x[<span class="dv">0</span>])</span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>    ax.plot(path, <span class="st">"o-"</span>, color<span class="op">=</span>colour, label<span class="op">=</span><span class="ss">f"tau = </span><span class="sc">{</span>tau<span class="sc">}</span><span class="ss"> weeks"</span>)</span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>ax.axhline(<span class="dv">0</span>, color<span class="op">=</span><span class="st">"gray"</span>, lw<span class="op">=</span><span class="fl">0.8</span>)</span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>ax.set_xlabel(<span class="st">"week"</span>)<span class="op">;</span> ax.set_ylabel(<span class="st">"deviation of the backlog (cases)"</span>)</span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>ax.legend()<span class="op">;</span> plt.show()</span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a><span class="co"># The continuous-time version (dx/dt = (A - I) x) is always stable</span></span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> tau <span class="kw">in</span> [<span class="fl">2.0</span>, <span class="fl">0.8</span>]:</span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>    lam_c <span class="op">=</span> np.linalg.eigvals(system(<span class="fl">0.5</span>, tau) <span class="op">-</span> np.eye(<span class="dv">2</span>))</span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"continuous, tau = </span><span class="sc">{</span>tau<span class="sc">}</span><span class="ss">: Re(lambda) ="</span>,</span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a>          np.<span class="bu">round</span>(lam_c.real, <span class="dv">3</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The output: for <span class="math inline">\(\tau = 2\)</span> weeks <span class="math inline">\(|\lambda| = 0.866\)</span>, for <span class="math inline">\(\tau = 1.2\)</span> weeks <span class="math inline">\(0.957\)</span> (both stable), for <span class="math inline">\(\tau = 0.8\)</span> weeks <span class="math inline">\(1.061\)</span> (unstable). The real part of the eigenvalues of the continuous version is <span class="math inline">\(-0.25\)</span> in both cases.</p>
+</div></div>
+</section>
+<section id="sec-ljapunov" class="level2" data-number="18.6">
+<h2 data-number="18.6" class="anchored" data-anchor-id="sec-ljapunov"><span class="header-section-number">18.6</span> Lyapunov’s idea and convergence</h2>
+<p>For more complicated, nonlinear systems stability cannot always be derived so simply. The idea of the Russian mathematician Aleksandr Lyapunov was to look in such cases for an “energy-like” function that is smallest at the equilibrium and always decreases as the system moves. If such a <strong>Lyapunov function</strong> exists, the system converges to the equilibrium, even if we cannot calculate its trajectory <span class="citation" data-cites="strogatz2015">(<a href="../references.html#ref-strogatz2015" role="doc-biblioref">Strogatz 2015</a>)</span>.</p>
+<p>The idea is useful in decision making as well. If every step of a process reduces a bounded quantity (for example the dissatisfaction of the participants or the length of a task list), and every step reduces it by at least some fixed minimum, then the process stops after a finite number of steps <span class="citation" data-cites="page2018">(<a href="../references.html#ref-page2018" role="doc-biblioref">Page 2018</a>)</span>. This explains, for example, why voluntary barter (where every exchange benefits both parties) reaches a state in which no further exchange takes place.</p>
+<div class="doboz doboz-hiba"><div class="doboz-cim">The existence of an equilibrium does not prove convergence</div><div class="doboz-tartalom">
+<p>It is a common mistake to find the equilibrium of a model and to assume that the system will get there. Convergence requires stability, and stability depends on the intervention rule, the delay, the rhythm of decisions and the parameters. Extrapolating a constant growth rate is not a mechanism either: it claims that the past pace will continue, but does not say why, or for how long.</p>
+</div></div>
+</section>
+<section id="sec-logisztikus" class="level2" data-number="18.7">
+<h2 data-number="18.7" class="anchored" data-anchor-id="sec-logisztikus"><span class="header-section-number">18.7</span> Growth models and the resource limit</h2>
+<p>If a resource limits an exponentially growing process, growth slows down and the stock saturates towards a <strong>capacity limit</strong>. The simplest model of this kind is <strong>logistic</strong> growth: <span class="math inline">\(x(t+1) = x(t) + r\,x(t)\,(1 - x(t)/K)\)</span>, where <span class="math inline">\(K\)</span> is the capacity (Figure <a href="#fig-novekedes" class="quarto-xref"><span>18.4</span></a>). At first, when <span class="math inline">\(x\)</span> is small, growth is close to exponential; as <span class="math inline">\(x\)</span> approaches <span class="math inline">\(K\)</span>, growth slows down. The logistic curve is S-shaped, and it returns in Chapter <a href="20-diffusion.html" class="quarto-xref"><span>20</span></a> as a model of the spread of innovations. At a high rate of growth per time step, however, the same equation behaves quite differently; the last section of the chapter is about this.</p>
+<section id="sec-solow" class="level3" data-number="18.7.1">
+<h3 data-number="18.7.1" class="anchored" data-anchor-id="sec-solow"><span class="header-section-number">18.7.1</span> The Solow model: accumulation and innovation</h3>
+<div class="nyitokartya" id="kartya-K34"><div class="nk-cim">Why did the factory's growth slow down?</div><div class="nk-tartalom">
+<p>Year after year the management of a manufacturing company installed new production lines and reinvested a good part of the profit, and in the first years output grew spectacularly. Later, although they went on buying machines, growth became slower and slower. The new strategy director would like to understand why before approving the next five-year investment plan.</p>
+<p><strong>The point:</strong> If the marginal product of capital is diminishing, accumulation slows down towards an equilibrium level. Only improving productivity, that is, innovation, can bring lasting growth.</p>
+<p><strong>Question:</strong> If the savings rate rises from 25% to 50%, by what factor does output per head grow in the long run?</p>
+</div><div class="nk-lab"><span class="nk-statusz">Illustrative, fictional situation</span><a class="nk-gomb" href="../../practice/apps/h18-stocks.html#K34" target="_blank" rel="noopener">Try it</a></div></div>
+<p>Solow’s growth model shows the same saturating structure in the capital accumulation of an economy <span class="citation" data-cites="solow1956">(<a href="../references.html#ref-solow1956" role="doc-biblioref">Solow 1956</a>)</span>. In its simplified form without population growth, capital per head is <span class="math inline">\(k\)</span> and output is <span class="math inline">\(y = A\,k^\alpha\)</span>, where <span class="math inline">\(0 &lt; \alpha &lt; 1\)</span>, so the marginal product of capital is diminishing. A fraction <span class="math inline">\(s\)</span> of output is invested, and a fraction <span class="math inline">\(\delta\)</span> of capital becomes obsolete every year: <span id="eq-solow"><span class="math display">\[
+k(t+1) = k(t) + s\,A\,k(t)^\alpha - \delta\,k(t), \qquad k^* = \Bigl(\frac{sA}{\delta}\Bigr)^{1/(1-\alpha)} .
+\tag{18.5}\]</span></span> At the equilibrium, investment exactly replaces depreciation (Figure <a href="#fig-solow" class="quarto-xref"><span>18.9</span></a>). When capital is below <span class="math inline">\(k^*\)</span>, investment is the larger of the two and capital grows; when it is above, depreciation is larger and capital shrinks. The equilibrium is therefore stable, and the rate of growth slows down as it is approached: with <span class="math inline">\(\alpha = 1/3\)</span>, <span class="math inline">\(s = 0.25\)</span>, <span class="math inline">\(\delta = 0.05\)</span>, <span class="math inline">\(A = 1\)</span> and <span class="math inline">\(k(0) = 1\)</span>, output per head grows by 6.3% in the first year, by 2.4% in the tenth and by only 0.3% in the fiftieth.</p>
+<div id="fig-solow" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-solow-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/f19-solow.svg" class="img-fluid figure-img" style="width:90.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-solow-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;18.9: The equilibrium of the Solow model. The intersection of the investment curve and the depreciation line is the equilibrium capital stock; the arrows show that the system moves towards it from both sides. Innovation (a larger <span class="math inline">\(A\)</span>) shifts the investment curve upwards and brings a higher equilibrium.
+</figcaption>
+</figure>
+</div>
+<p>Two conclusions follow from the model that matter to decision makers as well. The first is that raising the savings rate raises only the level, not the lasting rate of growth. With twice the savings, equilibrium capital rises from 11.2 to 31.6, but output only from 2.24 to 3.16, that is, by a factor of <span class="math inline">\(\sqrt 2 \approx 1.41\)</span>, while consumption <em>falls</em> from 1.68 to 1.58. Equilibrium consumption is maximised by the savings rate <span class="math inline">\(s = \alpha\)</span>; this is the so-called golden rule of accumulation <span class="citation" data-cites="phelps1961">(<a href="../references.html#ref-phelps1961" role="doc-biblioref">Phelps 1961</a>)</span>. The second conclusion is that the source of lasting growth is the improvement of productivity, <span class="math inline">\(A\)</span>: a technology that is 10% better raises equilibrium output by 15%, and repeated innovation brings repeated growth. Paul Krugman used this line of reasoning to argue that growth based mainly on drawing in capital and labour, whether in Soviet-type economies or in some East Asian countries, slows down sooner or later <span class="citation" data-cites="krugman1994">(<a href="../references.html#ref-krugman1994" role="doc-biblioref">Krugman 1994</a>)</span>. The lesson about innovation in Section <a href="07-criteria.html#sec-pareto-hatekonysag" class="quarto-xref"><span>7.6</span></a> returns here at the macro level: shifting the front, here the equilibrium level, is worth more than optimising within the existing limits.</p>
+<div class="doboz doboz-demo"><div class="doboz-cim">Try it: the Solow model</div><div class="doboz-tartalom">
+<p>First guess by what factor equilibrium output grows with twice the savings. Then change the savings rate, depreciation and the returns to capital, and launch an innovation boost: the app draws the paths of capital, output and the growth rate.</p>
+</div><iframe class="beagyazott-demo" src="../../practice/apps/h18-stocks.html#K34" title="Try it: the Solow model" loading="lazy" style="width:100%;height:1050px;border:1px solid #d8dee6;border-radius:4px;background:#fff"></iframe><p class="demo-lab"><a href="../../practice/apps/h18-stocks.html#K34" target="_blank" rel="noopener">Open in a new tab</a></p></div>
+<div class="doboz doboz-pydemo"><div class="doboz-cim">The equilibrium and the slowing growth of the Solow model</div><div class="doboz-tartalom">
+<p>Equilibrium capital is given by the equation <span class="math inline">\(s A k^\alpha = \delta k\)</span>; the path is calculated by repeating the difference equation (<a href="#eq-solow" class="quarto-xref"><span>18.5</span></a>).</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>alpha, delta <span class="op">=</span> <span class="dv">1</span> <span class="op">/</span> <span class="dv">3</span>, <span class="fl">0.05</span>       <span class="co"># capital share, depreciation</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> equilibrium(s, A):</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Equilibrium capital and output: s*A*k^alpha = delta*k."""</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>    k <span class="op">=</span> (s <span class="op">*</span> A <span class="op">/</span> delta) <span class="op">**</span> (<span class="dv">1</span> <span class="op">/</span> (<span class="dv">1</span> <span class="op">-</span> alpha))</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> k, A <span class="op">*</span> k <span class="op">**</span> alpha</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> name, s, A <span class="kw">in</span> [(<span class="st">"baseline"</span>, <span class="fl">0.25</span>, <span class="fl">1.0</span>),</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>                   (<span class="st">"twice the savings"</span>, <span class="fl">0.50</span>, <span class="fl">1.0</span>),</span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>                   (<span class="st">"10% better technology"</span>, <span class="fl">0.25</span>, <span class="fl">1.1</span>)]:</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>    k, y <span class="op">=</span> equilibrium(s, A)</span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>name<span class="sc">:25s}</span><span class="ss"> k* = </span><span class="sc">{</span>k<span class="sc">:5.2f}</span><span class="ss">  y* = </span><span class="sc">{</span>y<span class="sc">:4.2f}</span><span class="ss">  "</span></span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>          <span class="ss">f"consumption = </span><span class="sc">{</span>(<span class="dv">1</span> <span class="op">-</span> s) <span class="op">*</span> y<span class="sc">:4.2f}</span><span class="ss">"</span>)</span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a><span class="co"># The path: the rate of growth gradually slows down</span></span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>k <span class="op">=</span> <span class="fl">1.0</span></span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>y_prev <span class="op">=</span> k <span class="op">**</span> alpha</span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> year <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, <span class="dv">51</span>):</span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>    k <span class="op">=</span> k <span class="op">+</span> <span class="fl">0.25</span> <span class="op">*</span> k <span class="op">**</span> alpha <span class="op">-</span> delta <span class="op">*</span> k</span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a>    y <span class="op">=</span> k <span class="op">**</span> alpha</span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> year <span class="kw">in</span> (<span class="dv">1</span>, <span class="dv">10</span>, <span class="dv">50</span>):</span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="ss">f"year </span><span class="sc">{</span>year<span class="sc">}</span><span class="ss">: growth </span><span class="sc">{</span>y <span class="op">/</span> y_prev <span class="op">-</span> <span class="dv">1</span><span class="sc">:.1%}</span><span class="ss">"</span>)</span>
+<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a>    y_prev <span class="op">=</span> y</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The output: in the baseline case <span class="math inline">\(k^* = 11.18\)</span>, <span class="math inline">\(y^* = 2.24\)</span>; with twice the savings <span class="math inline">\(k^* = 31.62\)</span>, <span class="math inline">\(y^* = 3.16\)</span>, and consumption falls from 1.68 to 1.58; with better technology <span class="math inline">\(y^* = 2.58\)</span>. The growth rate in years 1, 10 and 50 is 6.3%, 2.4% and 0.3%.</p>
+</div></div>
+</section>
+</section>
+<section id="sec-bifurkacio" class="level2" data-number="18.8">
+<h2 data-number="18.8" class="anchored" data-anchor-id="sec-bifurkacio"><span class="header-section-number">18.8</span> Bifurcation and chaos: the logistic map</h2>
+<div class="nyitokartya" id="kartya-K35"><div class="nk-cim">Can unpredictability have a single, simple cause?</div><div class="nk-tartalom">
+<p>For forty years the head of a fish farm has been recording how much fish they catch in their ponds each year. There was a decade when the numbers settled nicely, at other times good and poor years alternated, and lately they have been swinging almost unpredictably, although the way the farm is run has hardly changed. The head looks for an external cause: weather, disease, poachers. The farm’s young analyst wonders whether an external cause is needed at all.</p>
+<p><strong>The point:</strong> A change in a single parameter, here the rate of reproduction, can bring qualitatively different behaviour: equilibrium, periodic fluctuation or chaotic swings. Even a simple rule that contains no randomness can be unpredictable in practice.</p>
+<p><strong>Question:</strong> What happens to the long-term behaviour if the reproduction parameter gradually rises from 2.8 to 4?</p>
+</div><div class="nk-lab"><span class="nk-statusz">Illustrative, fictional situation</span><a class="nk-gomb" href="../../practice/apps/h18-stocks.html#K35" target="_blank" rel="noopener">Try it</a></div></div>
+<p>Let us return to the logistic growth of Section <a href="#sec-logisztikus" class="quarto-xref"><span>18.7</span></a>, but now look at a population whose generations follow one another year by year, such as an insect or fish population. With the new variable <span class="math inline">\(y = r\,x/\bigl((1+r)K\bigr)\)</span>, the discrete logistic model <span class="math inline">\(x(t+1) = x(t) + r\,x(t)\,\bigl(1 - x(t)/K\bigr)\)</span> can be brought to the form of the <strong>logistic map</strong>: <span id="eq-logisztikus-lekepezes"><span class="math display">\[
+y(t+1) = R\,y(t)\,\bigl(1 - y(t)\bigr), \qquad R = 1 + r .
+\tag{18.6}\]</span></span> In 1976 the Australian physicist and ecologist Robert May used precisely this seemingly innocent equation to show that even a simple deterministic rule can produce extremely complicated behaviour <span class="citation" data-cites="may1976">(<a href="../references.html#ref-may1976" role="doc-biblioref">May 1976</a>)</span>. In what follows we denote the variable by <span class="math inline">\(x\)</span> again.</p>
+<p>The equation has two equilibria: <span class="math inline">\(x^* = 0\)</span> and <span class="math inline">\(x^* = 1 - 1/R\)</span>. The stability of the second is decided by the derivative: <span class="math inline">\(f'(x^*) = R(1 - 2x^*) = 2 - R\)</span>, so the equilibrium is stable for <span class="math inline">\(1 &lt; R &lt; 3\)</span>. Figure <a href="#fig-pokhalo" class="quarto-xref"><span>18.10</span></a> shows the trajectories on <strong>cobweb plots</strong>: stepping from the parabola to the diagonal and back to the parabola gives the successive values. At <span class="math inline">\(R = 2.8\)</span> the trajectory tends to the equilibrium. At <span class="math inline">\(R = 3\)</span> the derivative is <span class="math inline">\(-1\)</span>, the equilibrium loses its stability, and a stable two-step cycle appears in its place: at <span class="math inline">\(R = 3.3\)</span> the population alternates between a good year (0.82) and a poor one (0.48). This is <strong>period doubling</strong>.</p>
+<div id="fig-pokhalo" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-pokhalo-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/f19-pokhalo.svg" class="img-fluid figure-img" style="width:96.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-pokhalo-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;18.10: Cobweb plots of the logistic map. The parabola gives the value for the next year, and the dashed diagonal is used to step forward. As R increases, the trajectory tends first to an equilibrium, then to a two-step cycle, and finally becomes chaotic; in the bottom right panel, two trajectories whose starting values differ by only 0.0001 are completely different after a few dozen steps.
+</figcaption>
+</figure>
+</div>
+<div class="doboz doboz-fogalom"><div class="doboz-cim">Bifurcation and chaos</div><div class="doboz-tartalom">
+<p>We speak of <strong>bifurcation</strong> when a small change in a parameter, as it passes through a critical value, causes a qualitative change in the long-term behaviour of the system: the number or the stability of the equilibria or cycles changes. <strong>Chaos</strong> is long-term, non-periodic behaviour of a deterministic system that depends sensitively on the initial conditions: two trajectories starting from arbitrarily close initial states move apart over time <span class="citation" data-cites="strogatz2015">(<a href="../references.html#ref-strogatz2015" role="doc-biblioref">Strogatz 2015</a>)</span>.</p>
+</div></div>
+<p>If we increase <span class="math inline">\(R\)</span> further, the doublings follow one another at ever shorter intervals: a cycle of four appears at <span class="math inline">\(R = 1 + \sqrt6 \approx 3.449\)</span>, a cycle of eight at about 3.544, and the sequence ends at <span class="math inline">\(R_\infty \approx 3.5699\)</span> (Figure <a href="#fig-bifurkacio" class="quarto-xref"><span>18.11</span></a>). Mitchell Feigenbaum discovered that the ratio of the lengths of successive doubling intervals tends to a universal constant, <span class="math inline">\(\delta \approx 4.669\)</span>, which is the same for a whole family of maps with a parabola-like shape <span class="citation" data-cites="feigenbaum1978">(<a href="../references.html#ref-feigenbaum1978" role="doc-biblioref">Feigenbaum 1978</a>)</span>. Above <span class="math inline">\(R_\infty\)</span> the behaviour is mostly chaotic but interrupted by periodic windows; the most conspicuous is the period-three window around <span class="math inline">\(R \approx 3.83\)</span>. The bifurcation diagram is, moreover, self-similar: magnify one of its branches and you see a reduced copy of the whole diagram, which makes it a relative of the fractals presented in Section <a href="21-networks.html#sec-eletjatek" class="quarto-xref"><span>21.5</span></a>.</p>
+<div id="fig-bifurkacio" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-bifurkacio-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/f19-bifurkacio.svg" class="img-fluid figure-img" style="width:96.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-bifurkacio-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;18.11: The bifurcation diagram (top) and the Lyapunov exponent (bottom) of the logistic map. For every value of R we have plotted the values after the initial transient. The dashed lines mark the first two doublings and the onset of chaos; where the Lyapunov exponent is positive, the behaviour is chaotic.
+</figcaption>
+</figure>
+</div>
+<p>It was a meteorologist who first noticed sensitive dependence. In 1961 Edward Lorenz was running a simple weather model on his computer and wanted to restart a simulation halfway through. He typed in the starting value from the printed results, rounded to three decimal places instead of six: 0.506 instead of 0.506127. When he came back after a cup of coffee, the new calculation was already showing, after a few simulated weeks, completely different weather from the original. Lorenz realised that the machine had not broken down: the model itself had amplified a deviation of a fraction of a thousandth <span class="citation" data-cites="gleick1987">(<a href="../references.html#ref-gleick1987" role="doc-biblioref">Gleick 1987</a>)</span>. This later became the image of the <strong>butterfly effect</strong>: the flap of a butterfly’s wings in Brazil could in principle set off a tornado in Texas.</p>
+<p>How can sensitive dependence on the initial conditions be measured? If two trajectories are initially <span class="math inline">\(\varepsilon_0\)</span> apart, the distance changes on average as <span class="math inline">\(\varepsilon_t \approx \varepsilon_0\,e^{\lambda t}\)</span>, where <span class="math inline">\(\lambda\)</span> is the <strong>Lyapunov exponent</strong>: <span id="eq-ljapunov-exponens"><span class="math display">\[
+\lambda = \lim_{n\to\infty} \frac1n \sum_{t=0}^{n-1} \ln\bigl|f'(x_t)\bigr| .
+\tag{18.7}\]</span></span> With a negative exponent nearby trajectories converge (to an equilibrium or a cycle), with a positive one they diverge: this is the quantitative criterion of chaos (Figure <a href="#fig-bifurkacio" class="quarto-xref"><span>18.11</span></a>, bottom panel). The measure bears the name of the same Lyapunov whose idea about stability was presented in Section <a href="#sec-ljapunov" class="quarto-xref"><span>18.6</span></a>: it was he who introduced the exponents that characterise the exponential growth rate of solutions. At <span class="math inline">\(R = 3.9\)</span>, <span class="math inline">\(\lambda \approx 0.50\)</span>, so the initial error grows by a factor of about 1.6 per step on average; at <span class="math inline">\(R = 4\)</span>, <span class="math inline">\(\lambda = \ln 2\)</span>, and the error doubles at every step. The practical consequence is the <strong>forecast horizon</strong>: at <span class="math inline">\(R = 3.9\)</span>, a forecast started from an initial state known to an accuracy of 0.0001 is already off by more than 0.1 at step 16 (Figure <a href="#fig-pokhalo" class="quarto-xref"><span>18.10</span></a>, bottom right panel), and even a tenfold improvement in measurement accuracy extends the horizon by only about five steps.</p>
+<p>Chaos is not a peculiarity of the logistic map. In 1963 Lorenz discovered the same sensitivity in a system of three differential equations that roughly approximates atmospheric flow, and inferred from it that weather forecasting has a limit in principle <span class="citation" data-cites="lorenz1963">(<a href="../references.html#ref-lorenz1963" role="doc-biblioref">Lorenz 1963</a>)</span>. In a continuous-time system chaos needs at least three state variables, because in two dimensions trajectories cannot cross and can therefore only tend to an equilibrium or a cycle; in discrete time, by contrast, a single variable is enough <span class="citation" data-cites="strogatz2015">(<a href="../references.html#ref-strogatz2015" role="doc-biblioref">Strogatz 2015</a>)</span>. Laboratory experiments have also confirmed that the behaviour of real populations can change from equilibrium to cycles and chaos in the way the model predicts: Costantino and co-workers set adult mortality high and, by varying the recruitment rate experimentally, moved the size of flour beetle populations from equilibrium through quasiperiodic cycles to chaotic behaviour <span class="citation" data-cites="costantino1997">(<a href="../references.html#ref-costantino1997" role="doc-biblioref">Costantino et al. 1997</a>)</span>.</p>
+<div class="doboz doboz-kitekintes"><div class="doboz-cim">What does chaos mean for a decision maker?</div><div class="doboz-tartalom">
+<p>There are three lessons. First: an irregular time series does not necessarily have an external cause or randomness behind it; a simple rule with feedback can also produce such behaviour, so besides looking for a “culprit” it is worth examining the structure of the system. Second: in a chaotic system accurate long-term forecasting is impossible in principle, but the statistical characteristics (mean, range of fluctuation) can be forecast. The aim of planning is then a robust decision sized for the range, not for an exact trajectory (Chapter <a href="16-deep-uncertainty.html" class="quarto-xref"><span>16</span></a>). Third: behaviour can change suddenly as a function of a parameter. Near its critical value, a slowly changing factor (the rate of reproduction, the strength of a rule, utilisation) can bring a qualitative turn even with a small change, as the tipping points in Chapter <a href="20-diffusion.html" class="quarto-xref"><span>20</span></a> also show.</p>
+</div></div>
+<div class="doboz doboz-demo"><div class="doboz-cim">Try it: bifurcation and chaos</div><div class="doboz-tartalom">
+<p>First guess at which value of R the long-term behaviour starts to alternate between two values. Then move the parameter R: the cobweb plot draws the trajectory step by step, a marker shows where you are on the bifurcation diagram, and two trajectories started from very close initial values illustrate sensitive dependence on the initial conditions.</p>
+</div><iframe class="beagyazott-demo" src="../../practice/apps/h18-stocks.html#K35" title="Try it: bifurcation and chaos" loading="lazy" style="width:100%;height:1200px;border:1px solid #d8dee6;border-radius:4px;background:#fff"></iframe><p class="demo-lab"><a href="../../practice/apps/h18-stocks.html#K35" target="_blank" rel="noopener">Open in a new tab</a></p></div>
+<div class="doboz doboz-pydemo"><div class="doboz-cim">The logistic map: period doubling, chaos and the Lyapunov exponent</div><div class="doboz-tartalom">
+<p>The code first prints the long-term behaviour for a few values of R, then compares the trajectories of two nearby starting values, calculates the Lyapunov exponent, and finally draws the bifurcation diagram.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> trajectory(R, x0, n):</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""The logistic map: x(t+1) = R x(t) (1 - x(t))."""</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>    x <span class="op">=</span> np.empty(n)</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>    x[<span class="dv">0</span>] <span class="op">=</span> x0</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> t <span class="kw">in</span> <span class="bu">range</span>(n <span class="op">-</span> <span class="dv">1</span>):</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>        x[t <span class="op">+</span> <span class="dv">1</span>] <span class="op">=</span> R <span class="op">*</span> x[t] <span class="op">*</span> (<span class="dv">1</span> <span class="op">-</span> x[t])</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> x</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a><span class="co"># Long-term behaviour for different values of R</span></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> R <span class="kw">in</span> [<span class="fl">2.8</span>, <span class="fl">3.3</span>, <span class="fl">3.5</span>, <span class="fl">3.9</span>]:</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"R = </span><span class="sc">{</span>R<span class="sc">}</span><span class="ss">:"</span>, np.<span class="bu">round</span>(trajectory(R, <span class="fl">0.2</span>, <span class="dv">1000</span>)[<span class="op">-</span><span class="dv">6</span>:], <span class="dv">3</span>))</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a><span class="co"># Sensitive dependence on the starting value</span></span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>a, b <span class="op">=</span> trajectory(<span class="fl">3.9</span>, <span class="fl">0.2</span>, <span class="dv">60</span>), trajectory(<span class="fl">3.9</span>, <span class="fl">0.2001</span>, <span class="dv">60</span>)</span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>step <span class="op">=</span> np.argmax(np.<span class="bu">abs</span>(a <span class="op">-</span> b) <span class="op">&gt;</span> <span class="fl">0.1</span>)</span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"the difference of 0.0001 exceeds 0.1 after"</span>, step, <span class="st">"steps"</span>)</span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a><span class="co"># Lyapunov exponent: mean of ln|f'(x)| = ln|R (1 - 2x)|</span></span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> R <span class="kw">in</span> [<span class="fl">2.8</span>, <span class="fl">3.5</span>, <span class="fl">3.9</span>, <span class="fl">4.0</span>]:</span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a>    x <span class="op">=</span> trajectory(R, <span class="fl">0.2</span>, <span class="dv">20000</span>)[<span class="dv">1000</span>:]</span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a>    lyap <span class="op">=</span> np.mean(np.log(np.<span class="bu">abs</span>(R <span class="op">*</span> (<span class="dv">1</span> <span class="op">-</span> <span class="dv">2</span> <span class="op">*</span> x))))</span>
+<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"R = </span><span class="sc">{</span>R<span class="sc">}</span><span class="ss">: Lyapunov exponent </span><span class="sc">{</span>lyap<span class="sc">:+.3f}</span><span class="ss">"</span>)</span>
+<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a><span class="co"># Bifurcation diagram: values after the initial transient for every R</span></span>
+<span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a>Rs <span class="op">=</span> np.linspace(<span class="fl">2.5</span>, <span class="fl">4.0</span>, <span class="dv">1500</span>)</span>
+<span id="cb3-29"><a href="#cb3-29" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> np.full_like(Rs, <span class="fl">0.2</span>)</span>
+<span id="cb3-30"><a href="#cb3-30" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">600</span>):</span>
+<span id="cb3-31"><a href="#cb3-31" aria-hidden="true" tabindex="-1"></a>    x <span class="op">=</span> Rs <span class="op">*</span> x <span class="op">*</span> (<span class="dv">1</span> <span class="op">-</span> x)</span>
+<span id="cb3-32"><a href="#cb3-32" aria-hidden="true" tabindex="-1"></a>points <span class="op">=</span> []</span>
+<span id="cb3-33"><a href="#cb3-33" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">150</span>):</span>
+<span id="cb3-34"><a href="#cb3-34" aria-hidden="true" tabindex="-1"></a>    x <span class="op">=</span> Rs <span class="op">*</span> x <span class="op">*</span> (<span class="dv">1</span> <span class="op">-</span> x)</span>
+<span id="cb3-35"><a href="#cb3-35" aria-hidden="true" tabindex="-1"></a>    points.append(x.copy())</span>
+<span id="cb3-36"><a href="#cb3-36" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">6</span>, <span class="fl">3.2</span>))</span>
+<span id="cb3-37"><a href="#cb3-37" aria-hidden="true" tabindex="-1"></a>plt.plot(np.tile(Rs, <span class="dv">150</span>), np.ravel(points), <span class="st">","</span>, alpha<span class="op">=</span><span class="fl">0.3</span>)</span>
+<span id="cb3-38"><a href="#cb3-38" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">"R"</span>)<span class="op">;</span> plt.ylabel(<span class="st">"long-term values of x"</span>)</span>
+<span id="cb3-39"><a href="#cb3-39" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The output: at <span class="math inline">\(R = 2.8\)</span> the trajectory settles at 0.643, at <span class="math inline">\(R = 3.3\)</span> it alternates between 0.824 and 0.479, at <span class="math inline">\(R = 3.5\)</span> four values repeat, and at <span class="math inline">\(R = 3.9\)</span> there is no repetition. The difference of 0.0001 takes 16 steps to exceed 0.1. The Lyapunov exponent is <span class="math inline">\(-0.22\)</span> at <span class="math inline">\(R = 2.8\)</span>, <span class="math inline">\(-0.87\)</span> at <span class="math inline">\(3.5\)</span>, <span class="math inline">\(+0.50\)</span> at <span class="math inline">\(3.9\)</span>, and <span class="math inline">\(+0.69 = \ln 2\)</span> at <span class="math inline">\(4\)</span>.</p>
+</div></div>
+<div class="doboz doboz-kitekintes"><div class="doboz-cim">Transfer example: the renewal of a common-pool resource (CASE06)</div><div class="doboz-tartalom">
+<p>Every week rainwater and stream water flow into the shared reservoir of an industrial park, and the companies in the park draw water from it. The level of the reservoir is a stock; inflow and withdrawal are flows. If withdrawal persistently exceeds inflow, the reservoir runs dry; if the park regulates withdrawal on the basis of the level (at a low level less may be drawn), negative feedback is created, which stabilises the level. Delay matters here too: if the level is measured only once a month, the rule reacts too late. Chapter <a href="23-cooperation.html" class="quarto-xref"><span>23</span></a> also examines this situation from the point of view of individual incentives.</p>
+</div></div>
+<div class="doboz doboz-osszefoglalo"><div class="doboz-cim">Summary</div><div class="doboz-tartalom">
+<ul>
+<li>A stock is a quantity measurable at a given moment, a flow is the rate at which it changes; the unit of measurement (whether it contains a unit of time) is a simple check.</li>
+<li>A stock is shaped by the lasting difference between inflow and outflow; a one-off intervention has only a temporary effect if the relationship between the flows does not change.</li>
+<li>The behaviour of a system is often caused by its own structure: delayed feedback generates oscillation even without an external disturbance, as in GE’s plants, the hog cycle and the beer game.</li>
+<li>Two interacting stocks (predator and prey) produce a cycle even without an external cause.</li>
+<li>Additive growth is linear, compound growth exponential; exponential growth is a sign of positive feedback, and it cannot be sustained if resources are limited.</li>
+<li>Delay can make even balancing feedback fluctuate; waiting in service systems grows nonlinearly with utilisation.</li>
+<li>A state-space model describes the change of state with a difference or differential equation; the decision rule closes a feedback loop.</li>
+<li>The existence of an equilibrium does not mean stability. In the linear approximation an equilibrium is stable if every eigenvalue has an absolute value less than 1 (discrete time) or a negative real part (continuous time); an infrequent rhythm of decisions can make unstable a rule that is stable in continuous time.</li>
+<li>According to Lyapunov’s idea, a bounded quantity that decreases at every step guarantees convergence.</li>
+<li>Logistic growth is an S-shaped path saturating towards a capacity limit; in the Solow model accumulation slows down to an equilibrium, and lasting growth comes from improving productivity.</li>
+<li>As the reproduction parameter increases, the logistic map passes from equilibrium through period doublings to chaos. With a positive Lyapunov exponent the initial error grows exponentially, and the horizon of accurate forecasting is finite.</li>
+</ul>
+</div></div>
+<div class="doboz doboz-onell"><div class="doboz-cim">Check yourself</div><div class="doboz-tartalom">
+<ol type="1">
+<li>Which of these are stocks and which are flows: inventory, monthly sales, number of users, new registrations per day?</li>
+<li>The backlog is 200 cases, 300 arrive every week, and capacity is 280. How large will the backlog be in ten weeks’ time without intervention?</li>
+<li>Why does the backlog grow again after the one-off extra effort?</li>
+<li>Under a balancing rule <span class="math inline">\(e(t+1) = (1-k)\,e(t)\)</span>. What happens if <span class="math inline">\(k = 0.5\)</span>, <span class="math inline">\(k = 1.5\)</span> and <span class="math inline">\(k = 2.5\)</span>?</li>
+<li>An analyst extrapolates the 8% monthly growth in the number of users over the past two years to the next five years. What would you object?</li>
+<li>In the beer game the retailer one week orders twice as much as they sold, because their warehouse is empty. What happens to the other members of the chain?</li>
+<li>In the predator–prey model fishing is suspended. Why does the share of predators in the catch go up?</li>
+<li>Is the equilibrium <span class="math inline">\((0, 0)\)</span> of the system <span class="math inline">\(x(t+1) = A\,x(t)\)</span> stable if <span class="math inline">\(A = \begin{pmatrix} 0.5 &amp; 0.4 \\ 0 &amp; 1.1 \end{pmatrix}\)</span>?</li>
+<li>In the logistic map <span class="math inline">\(R = 2.5\)</span>. Where is the non-zero equilibrium, is it stable, and how does the trajectory approach it?</li>
+<li>Why can the state of a chaotic system not be forecast accurately in the long run, even if its rule is known exactly?</li>
+</ol>
+<details class="megoldas"><summary>Solution</summary>
+<ol type="1">
+<li>Stocks: inventory, number of users. Flows: monthly sales, new registrations per day.</li>
+<li><span class="math inline">\(200 + 10\cdot(300 - 280) = 400\)</span> cases.</li>
+<li>Because the extra effort reduced the stock only once, and the lasting difference between arrivals (500) and completions (480) did not change; afterwards the backlog again grows by 20 cases a week.</li>
+<li><span class="math inline">\(k = 0.5\)</span>: the deviation is halved every week, monotonic convergence. <span class="math inline">\(k = 1.5\)</span>: the deviation changes sign and is halved, damped oscillation. <span class="math inline">\(k = 2.5\)</span>: the deviation changes sign and grows by a factor of one and a half, the system is unstable.</li>
+<li>Extrapolating exponential growth is not a mechanism; over five years, monthly growth of 8% would mean more than a hundredfold increase, which the size of the market and other resources almost certainly limit. A saturating (for example logistic) model and naming the limiting factor would be better justified.</li>
+<li>The wholesaler perceives the larger order as growth in demand and also orders more, in order to refill their own warehouse. The wave is amplified along the chain and is largest at the brewery; when the over-ordered goods arrive later, orders collapse.</li>
+<li>Fishing thins out both prey and predators. If it is suspended, one source of losses for the predators disappears, and at the equilibrium of the model the average number of predators rises while that of the prey falls. This is because the equilibrium number of prey depends on the parameters of the predator, and that of the predator on the reproduction of the prey and on fishing.</li>
+<li>It is not stable. The matrix is triangular, so its eigenvalues are the elements of the main diagonal: 0.5 and 1.1. Since <span class="math inline">\(|1.1| &gt; 1\)</span>, the second state variable grows by 10% at every step and pulls the first one along with it.</li>
+<li><span class="math inline">\(x^* = 1 - 1/2.5 = 0.6\)</span>; <span class="math inline">\(f'(x^*) = 2 - 2.5 = -0.5\)</span>, so <span class="math inline">\(|f'(x^*)| &lt; 1\)</span> and the equilibrium is stable. Because the derivative is negative, the deviation changes sign and is roughly halved at every step: the trajectory approaches with a damped oscillation.</li>
+<li>Because we never know the initial state perfectly, and in a chaotic system the initial error grows on average as <span class="math inline">\(e^{\lambda t}\)</span> (positive Lyapunov exponent). After a while the error becomes comparable to the full range of the variable; improving the measurement extends the horizon only logarithmically.</li>
+</ol>
+</details>
+</div></div>
+<div class="doboz doboz-forras"><div class="doboz-cim">Further reading</div><div class="doboz-tartalom">
+<ul>
+<li>Sterman, J. D. (2000): <em>Business Dynamics</em> – stocks, flows, feedback and delay <span class="citation" data-cites="sterman2000">(<a href="../references.html#ref-sterman2000" role="doc-biblioref">Sterman 2000</a>)</span>.</li>
+<li>Meadows, D. H. (2008): <em>Thinking in Systems</em> – an accessible introduction to systems thinking <span class="citation" data-cites="meadows2008">(<a href="../references.html#ref-meadows2008" role="doc-biblioref">Meadows 2008</a>)</span>.</li>
+<li>Forrester, J. W. (1961; 1995) – industrial dynamics and the birth of system dynamics <span class="citation" data-cites="forrester1961 forrester1995">(<a href="../references.html#ref-forrester1961" role="doc-biblioref">Forrester 1961</a>, <a href="../references.html#ref-forrester1995" role="doc-biblioref">1995</a>)</span>.</li>
+<li>Ezekiel, M. (1938); Sterman, J. D. (1989) – the cobweb theorem, and the beer game and the misperception of feedback, respectively <span class="citation" data-cites="ezekiel1938 sterman1989">(<a href="../references.html#ref-ezekiel1938" role="doc-biblioref">Ezekiel 1938</a>; <a href="../references.html#ref-sterman1989" role="doc-biblioref">Sterman 1989</a>)</span>.</li>
+<li>Volterra, V. (1926); Elton, C., Nicholson, M. (1942) – the predator–prey model and the lynx cycle <span class="citation" data-cites="volterra1926 elton1942">(<a href="../references.html#ref-volterra1926" role="doc-biblioref">Volterra 1926</a>; <a href="../references.html#ref-elton1942" role="doc-biblioref">Elton and Nicholson 1942</a>)</span>.</li>
+<li>Luenberger, D. G. (1979): <em>Introduction to Dynamic Systems</em>; Åström, K. J., Murray, R. M. (2021): <em>Feedback Systems</em> – state-space models, eigenvalues, stability and feedback <span class="citation" data-cites="luenberger1979 astrom2021">(<a href="../references.html#ref-luenberger1979" role="doc-biblioref">Luenberger 1979</a>; <a href="../references.html#ref-astrom2021" role="doc-biblioref">Åström and Murray 2021</a>)</span>.</li>
+<li>Strogatz, S. H. (2015): <em>Nonlinear Dynamics and Chaos</em> – equilibrium, stability, Lyapunov functions, bifurcation and chaos <span class="citation" data-cites="strogatz2015">(<a href="../references.html#ref-strogatz2015" role="doc-biblioref">Strogatz 2015</a>)</span>.</li>
+<li>May, R. M. (1976); Feigenbaum, M. J. (1978); Lorenz, E. N. (1963); Gleick, J. (1987) – the logistic map, universality and sensitive dependence <span class="citation" data-cites="may1976 feigenbaum1978 lorenz1963 gleick1987">(<a href="../references.html#ref-may1976" role="doc-biblioref">May 1976</a>; <a href="../references.html#ref-feigenbaum1978" role="doc-biblioref">Feigenbaum 1978</a>; <a href="../references.html#ref-lorenz1963" role="doc-biblioref">Lorenz 1963</a>; <a href="../references.html#ref-gleick1987" role="doc-biblioref">Gleick 1987</a>)</span>.</li>
+<li>Solow, R. M. (1956); Phelps, E. S. (1961); Krugman, P. (1994) – the neoclassical growth model, the golden rule and the limits of growth based on accumulation <span class="citation" data-cites="solow1956 phelps1961 krugman1994">(<a href="../references.html#ref-solow1956" role="doc-biblioref">Solow 1956</a>; <a href="../references.html#ref-phelps1961" role="doc-biblioref">Phelps 1961</a>; <a href="../references.html#ref-krugman1994" role="doc-biblioref">Krugman 1994</a>)</span>.</li>
+</ul>
+</div></div>
+<div class="doboz doboz-labor"><div class="doboz-cim">Exercise</div><div class="doboz-tartalom">
+<p>In Exercise 18 of the volume <em>Deciding in Practice</em> you can use the stock model app (H18) to study the CASE04 backlog and the stability of balancing rules, the state-space model with two states, the Solow model and the bifurcations of the logistic map. Workbook E18 contains the stock balance calculated week by week, and notebook N18 covers linear, exponential and logistic growth, the effect of the step size and the Python demos of the chapter; every flow has a unit of time.</p>
+</div></div>
+
+
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-astrom2021" class="csl-entry" role="listitem">
+Åström, Karl Johan, and Richard M. Murray. 2021. <em>Feedback Systems: An Introduction for Scientists and Engineers</em>. 2nd edn. Princeton University Press.
+</div>
+<div id="ref-costantino1997" class="csl-entry" role="listitem">
+Costantino, R. F., R. A. Desharnais, J. M. Cushing, and Brian Dennis. 1997. <span>‘Chaotic Dynamics in an Insect Population’</span>. <em>Science</em> 275 (5298): 389–91. <a href="https://doi.org/10.1126/science.275.5298.389">https://doi.org/10.1126/science.275.5298.389</a>.
+</div>
+<div id="ref-elton1942" class="csl-entry" role="listitem">
+Elton, Charles, and Mary Nicholson. 1942. <span>‘The Ten-Year Cycle in Numbers of the Lynx in <span>Canada</span>’</span>. <em>Journal of Animal Ecology</em> 11 (2): 215–44. <a href="https://doi.org/10.2307/1358">https://doi.org/10.2307/1358</a>.
+</div>
+<div id="ref-ezekiel1938" class="csl-entry" role="listitem">
+Ezekiel, Mordecai. 1938. <span>‘The Cobweb Theorem’</span>. <em>The Quarterly Journal of Economics</em> 52 (2): 255–80. <a href="https://doi.org/10.2307/1881734">https://doi.org/10.2307/1881734</a>.
+</div>
+<div id="ref-feigenbaum1978" class="csl-entry" role="listitem">
+Feigenbaum, Mitchell J. 1978. <span>‘Quantitative Universality for a Class of Nonlinear Transformations’</span>. <em>Journal of Statistical Physics</em> 19 (1): 25–52. <a href="https://doi.org/10.1007/BF01020332">https://doi.org/10.1007/BF01020332</a>.
+</div>
+<div id="ref-forrester1961" class="csl-entry" role="listitem">
+Forrester, Jay W. 1961. <em>Industrial Dynamics</em>. MIT Press.
+</div>
+<div id="ref-forrester1995" class="csl-entry" role="listitem">
+Forrester, Jay W. 1995. <span>‘The Beginning of System Dynamics’</span>. <em>The McKinsey Quarterly</em>, no. 4: 4–16.
+</div>
+<div id="ref-gleick1987" class="csl-entry" role="listitem">
+Gleick, James. 1987. <em>Chaos: Making a New Science</em>. Viking.
+</div>
+<div id="ref-krugman1994" class="csl-entry" role="listitem">
+Krugman, Paul. 1994. <span>‘The Myth of Asia’s Miracle’</span>. <em>Foreign Affairs</em> 73 (6): 62–78. <a href="https://doi.org/10.2307/20046929">https://doi.org/10.2307/20046929</a>.
+</div>
+<div id="ref-lorenz1963" class="csl-entry" role="listitem">
+Lorenz, Edward N. 1963. <span>‘Deterministic Nonperiodic Flow’</span>. <em>Journal of the Atmospheric Sciences</em> 20 (2): 130–41. <a href="https://doi.org/10.1175/1520-0469(1963)020<0130:DNF>2.0.CO;2">https://doi.org/10.1175/1520-0469(1963)020&lt;0130:DNF&gt;2.0.CO;2</a>.
+</div>
+<div id="ref-luenberger1979" class="csl-entry" role="listitem">
+Luenberger, David G. 1979. <em>Introduction to Dynamic Systems: Theory, Models, and Applications</em>. Wiley.
+</div>
+<div id="ref-may1976" class="csl-entry" role="listitem">
+May, Robert M. 1976. <span>‘Simple Mathematical Models with Very Complicated Dynamics’</span>. <em>Nature</em> 261: 459–67. <a href="https://doi.org/10.1038/261459a0">https://doi.org/10.1038/261459a0</a>.
+</div>
+<div id="ref-meadows2008" class="csl-entry" role="listitem">
+Meadows, Donella H. 2008. <em>Thinking in Systems: A Primer</em>. Chelsea Green.
+</div>
+<div id="ref-page2018" class="csl-entry" role="listitem">
+Page, Scott E. 2018. <em>The Model Thinker: What You Need to Know to Make Data Work for You</em>. Basic Books.
+</div>
+<div id="ref-phelps1961" class="csl-entry" role="listitem">
+Phelps, Edmund S. 1961. <span>‘The Golden Rule of Accumulation: A Fable for Growthmen’</span>. <em>American Economic Review</em> 51 (4): 638–43.
+</div>
+<div id="ref-solow1956" class="csl-entry" role="listitem">
+Solow, Robert M. 1956. <span>‘A Contribution to the Theory of Economic Growth’</span>. <em>The Quarterly Journal of Economics</em> 70 (1): 65–94. <a href="https://doi.org/10.2307/1884513">https://doi.org/10.2307/1884513</a>.
+</div>
+<div id="ref-sterman1989" class="csl-entry" role="listitem">
+Sterman, John D. 1989. <span>‘Modeling Managerial Behavior: Misperceptions of Feedback in a Dynamic Decision Making Experiment’</span>. <em>Management Science</em> 35 (3): 321–39. <a href="https://doi.org/10.1287/mnsc.35.3.321">https://doi.org/10.1287/mnsc.35.3.321</a>.
+</div>
+<div id="ref-sterman2000" class="csl-entry" role="listitem">
+Sterman, John D. 2000. <em>Business Dynamics: Systems Thinking and Modeling for a Complex World</em>. Irwin/McGraw-Hill.
+</div>
+<div id="ref-strogatz2015" class="csl-entry" role="listitem">
+Strogatz, Steven H. 2015. <em>Nonlinear Dynamics and Chaos</em>. 2nd edn. Westview Press.
+</div>
+<div id="ref-volterra1926" class="csl-entry" role="listitem">
+Volterra, Vito. 1926. <span>‘Fluctuations in the Abundance of a Species Considered Mathematically’</span>. <em>Nature</em> 118: 558–60. <a href="https://doi.org/10.1038/118558a0">https://doi.org/10.1038/118558a0</a>.
+</div>
+</div>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/complexsystemsintelligence\.github\.io\/modellalapu-donteshozas\/en\/handbook\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../chapters/17-data-causality.html" class="pagination-link" aria-label="Data, forecasting, causality and model validation">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Data, forecasting, causality and model validation</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../chapters/19-state-transitions.html" class="pagination-link" aria-label="State transitions and sequential decisions">
+        <span class="nav-page-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">State transitions and sequential decisions</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>© 2026 János Abonyi · University of Pannonia · CC BY-NC-SA 4.0</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/ComplexSystemsIntelligence/modellalapu-donteshozas/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></div>
+    <div class="nav-footer-right">
+<p><a href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/practice/">Deciding in Practice</a> · <a href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/practice/apps/cards.html" target="_blank" rel="noopener">Card browser</a></p>
+</div>
+  </div>
+</footer>
+
+
+
+
+<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

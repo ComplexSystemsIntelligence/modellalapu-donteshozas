@@ -1,0 +1,1608 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-GB" xml:lang="en-GB"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="Open-access textbook on choosing and using models in a decision situation: from framing the problem, through multi-criteria evaluation and the modelling of uncertainty, dynamics and strategic interaction, to a decision proposal that can be checked and reviewed.">
+
+<title>13&nbsp; Resource allocation and multi-objective optimisation – Model-Based Decision Making</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../chapters/14-decision-trees.html" rel="next">
+<link href="../chapters/12-group-robustness.html" rel="prev">
+<link href="../assets/logo/pe-favicon.png" rel="icon" type="image/png">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-18038207a4bfd50187eff2b2f0526436.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-8187b262a145b32fbb858808a975f018.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+<script data-goatcounter="https://complexsystemsintelligence.goatcounter.com/count" async="" src="//gc.zgo.at/count.js"></script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<meta property="og:title" content="13&nbsp; Resource allocation and multi-objective optimisation – Model-Based Decision Making">
+<meta property="og:description" content="Open-access textbook on choosing and using models in a decision situation: from framing the problem, through multi-criteria evaluation and the modelling of uncertainty, dynamics and strategic interaction, to a decision proposal that can be checked and reviewed.">
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/handbook/abrak/gen/terkep-13.svg">
+<meta property="og:site_name" content="Model-Based Decision Making">
+<link rel="alternate" hreflang="hu" href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/kezikonyv/fejezetek/13-portfolio.html"><link rel="alternate" hreflang="en" href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/handbook/chapters/13-portfolio.html"><link rel="alternate" hreflang="x-default" href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/handbook/chapters/13-portfolio.html"></head>
+
+<body class="nav-sidebar docked nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/">
+    <span class="navbar-title">Model-Based Decision Making</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link active" href="../index.html" aria-current="page"> 
+<span class="menu-text">Textbook</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/practice/"> 
+<span class="menu-text">Deciding in Practice</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/kezikonyv/fejezetek/13-portfolio.html"> 
+<span class="menu-text">Magyar</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://complexsystemsintelligence.github.io/#textbooks"> 
+<span class="menu-text">All textbooks</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+    <a href="https://github.com/ComplexSystemsIntelligence/modellalapu-donteshozas/tree/main/en/text/kezikonyv/" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+    <div class="dropdown">
+      <a href="" title="Download" id="quarto-navigation-tool-dropdown-0" class="quarto-navigation-tool dropdown-toggle px-1" data-bs-toggle="dropdown" aria-expanded="false" role="link" aria-label="Download"><i class="bi bi-download"></i></a>
+      <ul class="dropdown-menu" aria-labelledby="quarto-navigation-tool-dropdown-0">
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="../model-based-decision-making.pdf">
+              <i class="bi bi-file-pdf pe-1"></i>
+            Download PDF
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="../model-based-decision-making.epub">
+              <i class="bi bi-journal pe-1"></i>
+            Download ePub
+            </a>
+          </li>
+      </ul>
+    </div>
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/07-criteria.html">Part III – Multi-criteria decision support</a></li><li class="breadcrumb-item"><a href="../chapters/13-portfolio.html"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Resource allocation and multi-objective optimisation</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Section">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/" class="sidebar-logo-link">
+      <img src="../assets/logo/pe-cimer-nevjel-fekvo-kek.svg" alt="University of Pannonia" class="sidebar-logo light-content py-0 d-lg-inline d-none">
+      <img src="../assets/logo/pe-cimer-nevjel-fekvo-kek.svg" alt="University of Pannonia" class="sidebar-logo dark-content py-0 d-lg-inline d-none">
+      </a>
+      </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Part I – Understanding the decision situation</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/01-models.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Why and how do we think with models?</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/02-problem.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Framing the decision problem</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/03-judgement.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Human judgement, self-knowledge and decision biases</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/04-alternatives.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Generating options and creative problem solving</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Part II – Personal and strategic overview</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/05-priorities.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Personal goals, attention and priorities</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/06-strategy.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">The strategic picture and portfolio thinking</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Part III – Multi-criteria decision support</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/07-criteria.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Criteria, measurement scales and exclusion conditions</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/08-value-functions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Value functions, weights and additive evaluation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/09-ahp.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">AHP: pairwise comparison</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/10-topsis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">TOPSIS and closeness to the ideal solution</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/11-outranking.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Outranking: PROMETHEE and ELECTRE</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/12-group-robustness.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Group decisions, sensitivity and robustness</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/13-portfolio.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Resource allocation and multi-objective optimisation</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Part IV – Uncertainty and information</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/14-decision-trees.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Decision trees, probability and the value of information</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/15-monte-carlo.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Monte Carlo simulation and uncertain consequences</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/16-deep-uncertainty.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Deep uncertainty, rare events and robust decisions</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Part V – Data, time and complex systems</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/17-data-causality.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Data, forecasting, causality and model validation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/18-system-dynamics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">System dynamics: stocks, feedback, stability and chaos</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/19-state-transitions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">State transitions and sequential decisions</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/20-diffusion.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Tipping points, diffusion and path dependence</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/21-networks.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Networks, aggregation and emergent consequences</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">Part VI – Other actors, cooperation and learning</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/22-strategic-interaction.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Strategic interactions</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/23-cooperation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Cooperation, common resources and mechanism design</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/24-learning.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Learning, collective forecasting and many-model thinking</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/25-team.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Team, motivation, conflict and the leader’s decision</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-7-label">Part VII – AI support and integrated decision practice</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/26-ai-support.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">AI support in the decision process</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/27-integrated-decision.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">The integrated decision: from the question to a conditional recommendation</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" aria-controls="quarto-sidebar-section-8" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-8-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-8" aria-labelledby="quarto-sidebar-section-8-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/a-mathematics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Mathematical background</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/b-python.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">A short guide to Python</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/c-tools.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Digital tools: apps, workbooks and notebooks</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/d-cases.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">The cases and data of the book</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/e-model-library.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">E</span>&nbsp; <span class="chapter-title">Model library</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/f-glossary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">F</span>&nbsp; <span class="chapter-title">Glossary</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#sec-portfolio-vs-egy" id="toc-sec-portfolio-vs-egy" class="nav-link active" data-scroll-target="#sec-portfolio-vs-egy"><span class="header-section-number">13.1</span> Selecting one alternative versus portfolio selection</a></li>
+  <li><a href="#sec-portfolio-modell" id="toc-sec-portfolio-modell" class="nav-link" data-scroll-target="#sec-portfolio-modell"><span class="header-section-number">13.2</span> Decision variables, objective functions and feasibility</a></li>
+  <li><a href="#sec-hatizsak" id="toc-sec-hatizsak" class="nav-link" data-scroll-target="#sec-hatizsak"><span class="header-section-number">13.3</span> The knapsack problem and complete enumeration</a></li>
+  <li><a href="#sec-pareto-front" id="toc-sec-pareto-front" class="nav-link" data-scroll-target="#sec-pareto-front"><span class="header-section-number">13.4</span> Pareto front, weighted objective and epsilon constraint</a></li>
+  <li><a href="#sec-lp" id="toc-sec-lp" class="nav-link" data-scroll-target="#sec-lp"><span class="header-section-number">13.5</span> Continuous resource allocation: linear programming</a>
+  <ul class="collapse">
+  <li><a href="#sec-szallitasi" id="toc-sec-szallitasi" class="nav-link" data-scroll-target="#sec-szallitasi"><span class="header-section-number">13.5.1</span> The transportation problem</a></li>
+  </ul></li>
+  <li><a href="#sec-magyar-modszer" id="toc-sec-magyar-modszer" class="nav-link" data-scroll-target="#sec-magyar-modszer"><span class="header-section-number">13.6</span> Assignment and the Hungarian method</a></li>
+  <li><a href="#sec-vegrehajthato" id="toc-sec-vegrehajthato" class="nav-link" data-scroll-target="#sec-vegrehajthato"><span class="header-section-number">13.7</span> Selecting a feasible project package</a></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/ComplexSystemsIntelligence/modellalapu-donteshozas/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/07-criteria.html">Part III – Multi-criteria decision support</a></li><li class="breadcrumb-item"><a href="../chapters/13-portfolio.html"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Resource allocation and multi-objective optimisation</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-portfolio" class="quarto-section-identifier"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Resource allocation and multi-objective optimisation</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><img src="../abrak/gen/terkep-13.svg" class="img-fluid" style="width:96.0%"></p>
+<div class="nyitokartya nyitotortenet" id="kartya-F13"><div class="nk-felirat">Opening story</div><div class="nk-cim">The question of the Plywood Trust</div><div class="nk-tartalom">
+<p>In 1938 the laboratory of a plywood factory in Leningrad turned to a young mathematician, the twenty-six-year-old Leonid Kantorovich. Their question was a practical one. There are several kinds of wood and several kinds of peeling machine, each machine processes each material at a different rate, and the factory has to make various products in given proportions. How should the materials be divided among the machines so as to produce as much as possible? <span class="citation" data-cites="kantorovich1960">(<a href="../references.html#ref-kantorovich1960" role="doc-biblioref">Kantorovich 1960</a>)</span></p>
+<p>The number of possible allocations was enormous, and trying them all was out of the question. Kantorovich noticed that the problem follows a general pattern: one quantity has to be maximised while many inequalities have to hold. He worked out a method in which every scarce resource has a multiplier attached to it. These “resolving multipliers” showed how much one more unit of each scarce resource would be worth; in essence, they were prices. In a planned economy this counted as a suspicious idea, and his work stayed on the margins for decades <span class="citation" data-cites="gardner1990">(<a href="../references.html#ref-gardner1990" role="doc-biblioref">Gardner 1990</a>)</span>.</p>
+<p>In 1975 Kantorovich shared the Nobel Memorial Prize in Economic Sciences with the Dutch-American Tjalling Koopmans for the theory of the optimum allocation of resources. What he devised for the plywood factory is now called <strong>linear programming</strong>, and his multipliers are called <strong>shadow prices</strong>.</p>
+<p><strong>The point:</strong> If several options compete for the same scarce resources, the best solution is not the list of the best items but the best <em>combination</em>. The model also shows how much it would be worth to widen each bottleneck.</p>
+<p><strong>Question:</strong> Which resource is the bottleneck in your work, and how much would one more unit of it be worth?</p>
+</div><div class="nk-lab"><span class="nk-statusz">True story, with source</span><a class="nk-gomb" href="../../practice/apps/h13-portfolio.html#K11" target="_blank" rel="noopener">Try it</a></div></div>
+<div class="doboz doboz-video"><div class="doboz-cim">Video: How to share scarce resources</div><div class="doboz-tartalom">
+<iframe class="video-keret" src="https://www.youtube-nocookie.com/embed/RCZyFR0z4Sw?rel=0" title="Video: How to share scarce resources" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen=""></iframe>
+<p>The chapter in a few minutes. <a href="https://youtu.be/RCZyFR0z4Sw" target="_blank" rel="noopener">Watch on YouTube</a></p>
+</div></div>
+<p>In the chapters so far we have selected a single alternative from several. In many decisions, however, we have to select not one but <em>several</em> options at the same time: which projects to fund, which products to develop, which courses to launch. The choice is limited by shared resources, and the options also affect one another: one can be implemented only together with another, while two others may exclude each other. This is the problem of <strong>portfolio selection</strong>. In Section <a href="06-strategy.html#sec-projektportfolio" class="quarto-xref"><span>6.2.2</span></a> we saw that a portfolio chart does not tell us which package fits into the budget. This chapter formulates that question as an optimisation problem, and also solves it for the eight projects of CASE03 by complete enumeration.</p>
+<div class="doboz doboz-cel"><div class="doboz-cim">Learning outcomes</div><div class="doboz-tartalom">
+<p>By the end of this chapter you will be able to</p>
+<ul>
+<li>distinguish the selection of one alternative from portfolio selection;</li>
+<li>write down the decision variables, the objective function and the constraints (budget, capacity, mutual exclusion, dependency);</li>
+<li>recognise the knapsack problem, and know when it can be solved by complete enumeration;</li>
+<li>point out a dominated package, and compare two non-dominated packages;</li>
+<li>distinguish the supported and unsupported points of the Pareto front, and explain the difference between the weighted sum and the epsilon constraint;</li>
+<li>formulate and graphically solve a linear programming problem with two variables, and interpret the shadow prices;</li>
+<li>formulate a transportation problem and an assignment problem, and solve a small assignment problem with the Hungarian method;</li>
+<li>select a feasible package and justify the compromise.</li>
+</ul>
+</div></div>
+<p>The chapter begins with the difference between portfolio selection and selecting a single option. It then sets out the elements of the model (decision variables, objective function, constraints) and presents the knapsack problem and complete enumeration. The fourth section discusses bi-objective and multi-objective optimisation, the Pareto front, the weighted sum and the epsilon constraint. The fifth and sixth sections present two elementary families of operations research problems: continuous resource allocation (linear programming, the transportation problem) and assignment with the Hungarian method. The chapter closes with the selection of a feasible package.</p>
+<section id="sec-portfolio-vs-egy" class="level2" data-number="13.1">
+<h2 data-number="13.1" class="anchored" data-anchor-id="sec-portfolio-vs-egy"><span class="header-section-number">13.1</span> Selecting one alternative versus portfolio selection</h2>
+<p>When we select a single option, the candidates exclude each other: we buy one vehicle, we accept one of the offers. In portfolio selection the options can be implemented side by side, and the object of the decision is the <strong>package</strong>. With eight projects there are <span class="math inline">\(2^8 = 256\)</span> possible packages, including the empty package (we implement nothing) and the full package (we implement everything).</p>
+<p>The most important difference between the two problems is that the value of a package is not always the sum of the values of its projects, and that the feasibility of a package depends on the <em>combined</em> resource needs of the projects. The best individual project is not necessarily part of the best package: if it ties up a lot of resources, it may crowd out two or three smaller projects that are worth more together. A ranking of projects, even one produced with a sophisticated multi-criteria method, is therefore no substitute for comparing packages.</p>
+</section>
+<section id="sec-portfolio-modell" class="level2" data-number="13.2">
+<h2 data-number="13.2" class="anchored" data-anchor-id="sec-portfolio-modell"><span class="header-section-number">13.2</span> Decision variables, objective functions and feasibility</h2>
+<div class="nyitokartya" id="kartya-K11"><div class="nk-cim">Which package fits, and what does it deliver?</div><div class="nk-tartalom">
+<p>Eight projects and two limits: cost and working hours. One of the projects can start only together with another, and two exclude each other. From the ranking on the wall, nobody can tell which package is the best.</p>
+<p><strong>The point:</strong> Portfolio selection is optimisation under constraints; what we have to find are the feasible packages and the trade-offs between them.</p>
+<p><strong>Question:</strong> How much benefit would you give up for a more sustainable package?</p>
+</div><div class="nk-lab"><span class="nk-statusz">Illustrative, fictional situation</span><a class="nk-gomb" href="../../practice/apps/h13-portfolio.html#K11" target="_blank" rel="noopener">Try it</a></div></div>
+<p>The portfolio model consists of three elements <span class="citation" data-cites="kellerer2004 ehrgott2005">(<a href="../references.html#ref-kellerer2004" role="doc-biblioref">Kellerer et al. 2004</a>; <a href="../references.html#ref-ehrgott2005" role="doc-biblioref">Ehrgott 2005</a>)</span>.</p>
+<p><strong>Decision variables.</strong> We assign a binary variable to every project: <span class="math inline">\(x_i = 1\)</span> if project <span class="math inline">\(P_i\)</span> is implemented, and <span class="math inline">\(x_i = 0\)</span> if it is not.</p>
+<p><strong>Objective function.</strong> It expresses what we want to maximise or minimise. With a single objective this may be, for example, the total benefit: <span class="math inline">\(\max\ \sum_i e_i\,x_i\)</span>. With multiple objectives there are several objective functions, for example the benefit and the sustainability contribution.</p>
+<p><strong>Constraints.</strong> They determine which packages are <strong>feasible</strong>. The most common types of constraint are:</p>
+<ul>
+<li><strong>budget:</strong> <span class="math inline">\(\sum_i k_i\,x_i \le K\)</span>;</li>
+<li><strong>capacity:</strong> <span class="math inline">\(\sum_i o_i\,x_i \le O\)</span> (working hours, machine time, specialists);</li>
+<li><strong>mutual exclusion:</strong> <span class="math inline">\(x_1 + x_7 \le 1\)</span> (at most one of P1 and P7);</li>
+<li><strong>dependency:</strong> <span class="math inline">\(x_4 \le x_2\)</span> (P4 only together with P2).</li>
+</ul>
+<div class="doboz doboz-eset3"><div class="doboz-cim">CASE03 – The portfolio model</div><div class="doboz-tartalom">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Project</th>
+<th style="text-align: right;">Cost <span class="math inline">\(k_i\)</span></th>
+<th style="text-align: right;">Working hours <span class="math inline">\(o_i\)</span></th>
+<th style="text-align: right;">Benefit <span class="math inline">\(e_i\)</span></th>
+<th style="text-align: right;">Sustainability contribution <span class="math inline">\(f_i\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">P1</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">P2</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">P3</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">P4</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">P5</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">P6</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">P7</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">7</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">P8</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">3</td>
+</tr>
+</tbody>
+</table>
+<p>Constraints: <span class="math inline">\(\sum k_i x_i \le 12\)</span>, <span class="math inline">\(\sum o_i x_i \le 15\)</span>, <span class="math inline">\(x_4 \le x_2\)</span>, <span class="math inline">\(x_1 + x_7 \le 1\)</span>, <span class="math inline">\(x_i \in \{0,1\}\)</span>. The data are synthetic.</p>
+</div></div>
+<div id="fig-fuggoseg" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-fuggoseg-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/f13-fuggoseg.svg" class="img-fluid figure-img" style="width:92.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-fuggoseg-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;13.1: The projects of CASE03 and the relationships between them. The turquoise arrow marks the dependency (P4 only with P2), the dashed line the mutual exclusion (P1 or P7).
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="sec-hatizsak" class="level2" data-number="13.3">
+<h2 data-number="13.3" class="anchored" data-anchor-id="sec-hatizsak"><span class="header-section-number">13.3</span> The knapsack problem and complete enumeration</h2>
+<p>The version with a single objective and a single cost constraint is the classic <strong>knapsack problem</strong>: which items should we put into a knapsack of limited capacity so that their total value is as large as possible <span class="citation" data-cites="kellerer2004">(<a href="../references.html#ref-kellerer2004" role="doc-biblioref">Kellerer et al. 2004</a>)</span>? It is one of the fundamental problems of combinatorial optimisation, and in the general case it is computationally hard (NP-hard). In practice, however, integer linear programming solvers quickly solve even problems with many thousands of variables.</p>
+<p>For a small problem the safest procedure is <strong>complete enumeration</strong>: we examine every possible package. In CASE03 there are 256 packages, of which <strong>92 are feasible</strong> (the others exceed one of the limits, or violate the dependency or the mutual exclusion). Complete enumeration is important in this book for two reasons. First, it is guaranteed to find the optimum. Second, it is a means of verification: the result of an optimiser should always be compared with it on the small case.</p>
+<p>The optimum when only the benefit is maximised is the package <strong>P2 + P3 + P4 + P5</strong>: its cost is 12, its working hours 15, its benefit 33 and its sustainability contribution 16. The package uses up both limits exactly, and it contains P4, because of which P2 also has to be selected. It is worth comparing with two simple <em>greedy</em> rules. If we add projects in decreasing order of benefit for as long as they fit, we obtain the package P2 + P5 + P6 + P7 with a benefit of 31. If we proceed by the ratio of benefit to cost, we obtain P2 + P3 + P5 + P7 with a benefit of 30. Both greedy rules are worse than the optimum, because they take neither the dependency nor the combinations into account.</p>
+<div class="doboz doboz-hiba"><div class="doboz-cim">Funding the ranking in order is not optimal</div><div class="doboz-tartalom">
+<p>Funding the projects with the highest individual scores one after the other does not guarantee a good portfolio. In CASE03, P4, which has the largest benefit, can be implemented only together with P2, and the greedy order selects P7, which excludes P1. The optimum also contains P5, the project with the smallest benefit, because it exactly fills what is left of the budget. It is the packages that have to be compared, not the projects.</p>
+</div></div>
+</section>
+<section id="sec-pareto-front" class="level2" data-number="13.4">
+<h2 data-number="13.4" class="anchored" data-anchor-id="sec-pareto-front"><span class="header-section-number">13.4</span> Pareto front, weighted objective and epsilon constraint</h2>
+<div id="fig-portfolio-front" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-portfolio-front-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/f13-front.svg" class="img-fluid figure-img" style="width:96.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-portfolio-front-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;13.2: The 92 feasible packages of CASE03 in the space of cost and benefit, with the 13-point Pareto front. The dashed line is the convex hull of the supported points; the turquoise circles are the unsupported points, which cannot be found with a weighted sum.
+</figcaption>
+</figure>
+</div>
+<p>Most portfolio decisions have several objectives. In CASE03 the sustainability contribution matters as well as the benefit, and it also makes sense to treat cost as an objective: the budget need not be used up if a cheaper package is worth almost as much.</p>
+<div class="doboz doboz-fogalom"><div class="doboz-cim">Pareto-optimal package</div><div class="doboz-tartalom">
+<p>A feasible package is <strong>Pareto-optimal</strong> (non-dominated) if there is no other feasible package that is at least as good in every objective and strictly better in at least one. The set of objective values of the Pareto-optimal packages is the <strong>Pareto front</strong>.</p>
+</div></div>
+<p>Figure <a href="#fig-portfolio-front" class="quarto-xref"><span>13.2</span></a> shows the 92 feasible packages in the space of cost and benefit. The Pareto front consists of 13 points: for every cost level, the package whose benefit cannot be exceeded by a cheaper one. A <strong>dominated package</strong> is, for example, P5 + P6 + P7 + P8 (cost 10, benefit 26): the package P1 + P2 + P3 + P5 costs the same and delivers 27, while P3 + P5 + P7 + P8 delivers 25 for 9 units. Comparing two non-dominated packages shows the real trade-off: between P2 + P3 + P4 + P5 (12 units, 33) and P3 + P5 + P7 (7 units, 20), 5 units of cost buy 13 units of benefit.</p>
+<p>There are two classic procedures for solving multi-objective problems.</p>
+<p><strong>Weighted sum.</strong> We merge the objectives into a single objective function: <span class="math inline">\(\max\ \alpha\cdot\text{benefit} - (1-\alpha)\cdot\text{cost}\)</span>. Different values of <span class="math inline">\(\alpha\)</span> give different Pareto points. The weighted sum, however, finds only the <strong>supported points</strong> of the front: those that lie on the convex hull of the front. In CASE03 only six of the 13 points on the front are supported (at costs of 0, 1, 2, 3, 7 and 12 units). The other seven, such as P1 + P3 (5 units, 14) or P2 + P3 + P4 (11 units, 30), are <strong>unsupported</strong>: they are not optimal under any weighting, because they lie below the convex hull. This is common in discrete problems <span class="citation" data-cites="ehrgott2005">(<a href="../references.html#ref-ehrgott2005" role="doc-biblioref">Ehrgott 2005</a>)</span>.</p>
+<p><strong>Epsilon constraint.</strong> We optimise one of the objectives and treat the others as constraints: <span class="math inline">\(\max\)</span> benefit, subject to cost <span class="math inline">\(\le \varepsilon\)</span> <span class="citation" data-cites="haimes1971">(<a href="../references.html#ref-haimes1971" role="doc-biblioref">Haimes et al. 1971</a>)</span>. If we vary <span class="math inline">\(\varepsilon\)</span> from 0 to 12, we obtain every point of the front, including the unsupported ones. The epsilon constraint is also more natural for the decision maker: “what is the most benefit we can get from 9 units?” is easier to answer than “how much is a unit of cost worth in benefit?”.</p>
+<div class="doboz doboz-pelda"><div class="doboz-cim">The trade-off between benefit and sustainability</div><div class="doboz-tartalom">
+<p>If we treat cost not as an objective but as a constraint (at most 12) and look at two objectives, the benefit and the sustainability contribution, the Pareto front consists of only two points. The package P2 + P3 + P4 + P5 gives a benefit of 33 and a sustainability contribution of 16; the package P3 + P5 + P6 + P7 + P8 gives 32 and 19. By giving up one unit of benefit we gain three units of sustainability contribution. This is no longer a question of optimisation but a value judgement: the decision maker has to decide whether it is worth it.</p>
+</div></div>
+<div class="doboz doboz-demo"><div class="doboz-cim">Try it: portfolio selector</div><div class="doboz-tartalom">
+<p>First guess how many of the 256 packages are feasible. Then select projects, change the limits, and switch the dependency and exclusion rules on and off. The app lists the feasible packages, draws the Pareto front, and shows what the weighted sum finds and what the epsilon constraint finds.</p>
+</div><iframe class="beagyazott-demo" src="../../practice/apps/h13-portfolio.html#K11" title="Try it: portfolio selector" loading="lazy" style="width:100%;height:1060px;border:1px solid #d8dee6;border-radius:4px;background:#fff"></iframe><p class="demo-lab"><a href="../../practice/apps/h13-portfolio.html#K11" target="_blank" rel="noopener">Open in a new tab</a></p></div>
+</section>
+<section id="sec-lp" class="level2" data-number="13.5">
+<h2 data-number="13.5" class="anchored" data-anchor-id="sec-lp"><span class="header-section-number">13.5</span> Continuous resource allocation: linear programming</h2>
+<div id="fig-lp" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-lp-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/f13-lp.svg" class="img-fluid figure-img" style="width:82.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-lp-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;13.3: Nóra’s production plan as a graph. The feasible plans form a pentagon; the lines connecting points of equal contribution (turquoise) are parallel, and the largest contribution that is still feasible is reached at the vertex (20, 60). The sourdough constraint is not binding here: at the optimum there is slack of 20 batches.
+</figcaption>
+</figure>
+</div>
+<div class="nyitokartya" id="kartya-K27"><div class="nk-cim">How much bread and how many rolls?</div><div class="nk-tartalom">
+<p>At dawn two products are made in Nóra’s bakery: sourdough bread and cinnamon rolls. The bread earns more but takes up twice as much room in the oven, the two bakers have only so many hours, and there is only enough sourdough starter for forty batches of bread. Until now Nóra has decided by feel; this time she sits down behind the counter with a pencil and a squared notebook.</p>
+<p><strong>The point:</strong> If the objective and the constraints are linear, the set of feasible plans is a polygon, and the best plan is always at one of its vertices. The shadow price shows how much one more unit of a scarce resource would be worth.</p>
+<p><strong>Question:</strong> Which resource would you pay for to have one more unit of it, and for which is it not worth paying anything?</p>
+</div><div class="nk-lab"><span class="nk-statusz">Illustrative, fictional situation</span><a class="nk-gomb" href="../../practice/apps/h13-portfolio.html#K27" target="_blank" rel="noopener">Try it</a></div></div>
+<p>In the knapsack problem the projects are indivisible: we either implement a project or we do not. In many resource allocation questions, however, the quantity can vary continuously: how many batches to make, how many hours to spend on a task, how much to ship along a route. If the objective function and the constraints are all linear functions of the decision variables, we speak of a <strong>linear programming</strong> (LP) problem: <span id="eq-lp"><span class="math display">\[
+\max_{x} \; c^{\top}x \quad \text{subject to} \quad Ax \le b, \; x \ge 0 .
+\tag{13.1}\]</span></span> After Kantorovich’s work, the American George Dantzig, working on planning problems for the US Air Force in 1947, developed the simplex method, which is still used to solve them today <span class="citation" data-cites="dantzig1963">(<a href="../references.html#ref-dantzig1963" role="doc-biblioref">Dantzig 1963</a>)</span>.</p>
+<div class="doboz doboz-pelda"><div class="doboz-cim">Nóra's production plan</div><div class="doboz-tartalom">
+<p>Let <span class="math inline">\(x_1\)</span> be the daily number of batches of bread and <span class="math inline">\(x_2\)</span> that of rolls. A batch of bread brings a contribution of HUF 3,000 and a batch of rolls HUF 2,000. The oven can handle 100 baking units a day (bread takes 2 units, rolls 1), the two bakers work 80 hours (one hour per batch), and there is enough starter for at most 40 batches of bread. With the contribution in thousand HUF: <span class="math display">\[
+\max\; z = 3x_1 + 2x_2, \qquad 2x_1 + x_2 \le 100,\quad x_1 + x_2 \le 80,\quad x_1 \le 40,\quad x_1, x_2 \ge 0 .
+\]</span> The feasible region is a pentagon (Figure <a href="#fig-lp" class="quarto-xref"><span>13.3</span></a>); its vertices and the corresponding contributions are (0, 0) → 0, (40, 0) → 120, (40, 20) → 160, (20, 60) → 180 and (0, 80) → 160 thousand HUF. The optimum is the vertex (20, 60): twenty batches of bread and sixty of rolls, with a contribution of HUF 180,000 a day.</p>
+</div></div>
+<p>The graphical solution illustrates the <strong>fundamental theorem</strong> of linear programming: if the problem has a finite optimum, there is also an optimal vertex. The simplex method therefore moves from vertex to vertex, always stepping to a better neighbour, and quickly solves even problems with many thousands of variables <span class="citation" data-cites="hillier2021">(<a href="../references.html#ref-hillier2021" role="doc-biblioref">Hillier and Lieberman 2021</a>)</span>.</p>
+<p>For decision making, its most valuable by-product is the <strong>shadow price</strong> (dual variable). The shadow price shows by how much the optimal objective value would increase if the right-hand side of a constraint were raised by one unit. In Nóra’s case the shadow price of both the oven and the working time is HUF 1,000, and that of the starter is 0: one more working hour is worth at most HUF 1,000, and there is no point in buying more starter as long as there is slack of 20 batches at the optimum anyway. A shadow price is valid only within a <em>sensitivity range</em>; if the extension changes which constraints are binding, we have to recalculate.</p>
+<div class="doboz doboz-hiba"><div class="doboz-cim">Continuous solution of an integer problem</div><div class="doboz-tartalom">
+<p>If the decision variables can take only integer values (projects, vehicles, employees), rounding the continuous LP solution may violate a constraint or end up far from the integer optimum. In such cases the continuous solution only gives a <em>bound</em> on the objective value; the real solution requires integer programming or, for a small problem, complete enumeration (Section <a href="#sec-hatizsak" class="quarto-xref"><span>13.3</span></a>). The transportation and assignment problems are exceptions: because of the special structure of their constraints, the LP solution is automatically integer.</p>
+</div></div>
+<section id="sec-szallitasi" class="level3" data-number="13.5.1">
+<h3 data-number="13.5.1" class="anchored" data-anchor-id="sec-szallitasi"><span class="header-section-number">13.5.1</span> The transportation problem</h3>
+<p>One of the first applications of linear programming was the <strong>transportation problem</strong>: the supply of several sites has to be matched to the demand of several points of use at the lowest transport cost <span class="citation" data-cites="hitchcock1941">(<a href="../references.html#ref-hitchcock1941" role="doc-biblioref">Hitchcock 1941</a>)</span>. Nóra’s two bakeries (P1: 50 crates a day, P2: 70) supply three cafés (K1: 30, K2: 40, K3: 50 crates). The transport cost per crate, in hundreds of HUF:</p>
+<div id="tbl-szallitasi" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-szallitasi-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;13.1: The costs of the transportation problem (hundred HUF/crate)
+</figcaption>
+<div aria-describedby="tbl-szallitasi-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: right;">K1</th>
+<th style="text-align: right;">K2</th>
+<th style="text-align: right;">K3</th>
+<th style="text-align: right;">supply</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">P1</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">50</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">P2</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">70</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">demand</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">40</td>
+<td style="text-align: right;">50</td>
+<td style="text-align: right;">120</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>The decision variable <span class="math inline">\(x_{ij}\)</span> is the number of crates taken from bakery P<span class="math inline">\(i\)</span> to café K<span class="math inline">\(j\)</span>; the constraints say that every bakery ships its entire supply and that the demand of every café is met. The optimal plan: P1 takes 30 crates to K1 and 20 to K3, and P2 takes 40 to K2 and 30 to K3; the daily cost is 630 (hundred HUF), that is, HUF 63,000. The plan is not a greedy allocation of the cheapest routes: K3 is supplied by both bakeries, because the rest of P1’s capacity could be placed elsewhere only at a higher cost.</p>
+<div class="doboz doboz-pydemo"><div class="doboz-cim">Linear programming and the transportation problem</div><div class="doboz-tartalom">
+<p><code>scipy.optimize.linprog</code> minimises, so we enter the contribution with a negative sign. The HiGHS solver also returns the dual variables (shadow prices).</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy.optimize <span class="im">import</span> linprog</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Production plan: x1 bread, x2 rolls (batches/day)</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>c <span class="op">=</span> [<span class="op">-</span><span class="dv">3</span>, <span class="op">-</span><span class="dv">2</span>]               <span class="co"># contribution, thousand HUF/batch (linprog minimises)</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>A <span class="op">=</span> [[<span class="dv">2</span>, <span class="dv">1</span>],               <span class="co"># oven: 2 and 1 baking units, at most 100</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>     [<span class="dv">1</span>, <span class="dv">1</span>],               <span class="co"># labour: 1 working hour each, at most 80</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>     [<span class="dv">1</span>, <span class="dv">0</span>]]               <span class="co"># starter: at most 40 batches of bread</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>b <span class="op">=</span> [<span class="dv">100</span>, <span class="dv">80</span>, <span class="dv">40</span>]</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>res <span class="op">=</span> linprog(c, A_ub<span class="op">=</span>A, b_ub<span class="op">=</span>b, method<span class="op">=</span><span class="st">"highs"</span>)</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>x1, x2 <span class="op">=</span> res.x</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"optimum: x1 = </span><span class="sc">{</span>x1<span class="sc">:.0f}</span><span class="ss">, x2 = </span><span class="sc">{</span>x2<span class="sc">:.0f}</span><span class="ss">, "</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>      <span class="ss">f"contribution = </span><span class="sc">{</span><span class="op">-</span>res<span class="sc">.</span>fun<span class="sc">:.0f}</span><span class="ss"> thousand HUF/day"</span>)</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>shadow <span class="op">=</span> <span class="op">-</span>res.ineqlin.marginals    <span class="co"># shadow prices (dual variables)</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> name, y <span class="kw">in</span> <span class="bu">zip</span>([<span class="st">"oven"</span>, <span class="st">"labour"</span>, <span class="st">"starter"</span>], shadow):</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"  shadow price – </span><span class="sc">{</span>name<span class="sc">}</span><span class="ss">: </span><span class="sc">{</span>y<span class="sc">:.2f}</span><span class="ss"> thousand HUF / unit"</span>)</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="co"># Transportation problem: from 2 bakeries to 3 cafés (crates/day)</span></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>supply <span class="op">=</span> [<span class="dv">50</span>, <span class="dv">70</span>]</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>demand <span class="op">=</span> [<span class="dv">30</span>, <span class="dv">40</span>, <span class="dv">50</span>]</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>cost <span class="op">=</span> np.array([[<span class="dv">4</span>, <span class="dv">6</span>, <span class="dv">9</span>],        <span class="co"># hundred HUF/crate</span></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>                 [<span class="dv">5</span>, <span class="dv">3</span>, <span class="dv">7</span>]])</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>m, n <span class="op">=</span> cost.shape</span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>A_eq, b_eq <span class="op">=</span> [], []</span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(m):                 <span class="co"># every bakery ships everything</span></span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>    row <span class="op">=</span> np.zeros(m <span class="op">*</span> n)<span class="op">;</span> row[i <span class="op">*</span> n:(i <span class="op">+</span> <span class="dv">1</span>) <span class="op">*</span> n] <span class="op">=</span> <span class="dv">1</span></span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>    A_eq.append(row)<span class="op">;</span> b_eq.append(supply[i])</span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> j <span class="kw">in</span> <span class="bu">range</span>(n):                 <span class="co"># the demand of every café is met</span></span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>    row <span class="op">=</span> np.zeros(m <span class="op">*</span> n)<span class="op">;</span> row[j::n] <span class="op">=</span> <span class="dv">1</span></span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>    A_eq.append(row)<span class="op">;</span> b_eq.append(demand[j])</span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>res <span class="op">=</span> linprog(cost.ravel(), A_eq<span class="op">=</span>A_eq, b_eq<span class="op">=</span>b_eq, method<span class="op">=</span><span class="st">"highs"</span>)</span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"transportation plan (crates):"</span>)</span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(res.x.reshape(m, n).<span class="bu">round</span>().astype(<span class="bu">int</span>))</span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"total cost: </span><span class="sc">{</span>res<span class="sc">.</span>fun<span class="sc">:.0f}</span><span class="ss"> hundred HUF"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Output of the run: the optimum is <span class="math inline">\(x_1 = 20\)</span>, <span class="math inline">\(x_2 = 60\)</span>, HUF 180,000; the shadow price of the oven and of labour is 1 and that of the starter 0; the cost of the transportation plan is 630 (hundred HUF).</p>
+</div></div>
+</section>
+</section>
+<section id="sec-magyar-modszer" class="level2" data-number="13.6">
+<h2 data-number="13.6" class="anchored" data-anchor-id="sec-magyar-modszer"><span class="header-section-number">13.6</span> Assignment and the Hungarian method</h2>
+<div id="fig-magyar" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-magyar-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/f13-magyar.svg" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-magyar-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;13.4: The steps of the Hungarian method in the example of the four colleagues. After row and column reduction three lines cover the zeros (middle); after the adjustment four independent zeros give the optimal assignment of 13 hours (bottom).
+</figcaption>
+</figure>
+</div>
+<div class="nyitokartya" id="kartya-K26"><div class="nk-cim">Who should take which task?</div><div class="nk-tartalom">
+<p>On Monday morning Gergő, who leads a small team, hands out four tasks to four colleagues: updating the website, the newsletter, a data analysis and a round of customer calls. Everyone is better at something different. At first Gergő goes down the list and gives each person the free task that is shortest for them, then stops to wonder whether it could be done better.</p>
+<p><strong>The point:</strong> In an assignment problem, decisions that are taken in turn and are good one by one may add up to a bad whole. The Hungarian method is guaranteed to find the matching with the lowest total cost, without having to look at every possibility.</p>
+<p><strong>Question:</strong> How much better can a well-considered assignment be than the rule “everyone gets what is best for them”?</p>
+</div><div class="nk-lab"><span class="nk-statusz">Illustrative, fictional situation</span><a class="nk-gomb" href="../../practice/apps/h13-portfolio.html#K26" target="_blank" rel="noopener">Try it</a></div></div>
+<p>In the <strong>assignment problem</strong>, <span class="math inline">\(n\)</span> tasks have to be assigned to <span class="math inline">\(n\)</span> people so that everyone gets exactly one task and the total cost (time, money) is as small as possible. With binary variables (<span class="math inline">\(x_{ij} = 1\)</span> if person <span class="math inline">\(i\)</span> gets task <span class="math inline">\(j\)</span>): <span class="math display">\[
+\min \sum_{i=1}^{n}\sum_{j=1}^{n} c_{ij}\,x_{ij}, \qquad \sum_{j} x_{ij} = 1 \;\;\forall i, \qquad \sum_{i} x_{ij} = 1 \;\;\forall j, \qquad x_{ij} \in \{0, 1\} .
+\]</span> The number of possible assignments is <span class="math inline">\(n!\)</span>: 24 for four people, already 3.6 million for ten, and more than <span class="math inline">\(2 \cdot 10^{18}\)</span> for twenty. Complete enumeration soon becomes hopeless, and the greedy rule “everyone gets what is best for them” is not reliable either.</p>
+<div class="doboz doboz-pelda"><div class="doboz-cim">Four colleagues, four tasks</div><div class="doboz-tartalom">
+<p>The estimated working times in hours:</p>
+<div id="tbl-hozzarendeles" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-hozzarendeles-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;13.2: Working-time matrix of the assignment problem (hours)
+</figcaption>
+<div aria-describedby="tbl-hozzarendeles-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: right;">website</th>
+<th style="text-align: right;">newsletter</th>
+<th style="text-align: right;">data</th>
+<th style="text-align: right;">calls</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Anna</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Bence</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Csilla</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Dani</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">7</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>Under the greedy rule Anna gets the website (3 hours), Bence the customer calls (3), Csilla the newsletter from what remains (6) and Dani the data analysis (7): 19 hours in total. The optimal assignment is Anna – calls (4), Bence – data (5), Csilla – website (2), Dani – newsletter (2), 13 hours in total. We save six hours even though none of the colleagues gets the task that is shortest for them, except Csilla and Dani.</p>
+</div></div>
+<p>The <strong>Hungarian method</strong> was published by Harold Kuhn in 1955. He gave it this name as a tribute to the 1931 results of two Hungarian mathematicians, Dénes Kőnig and Jenő Egerváry <span class="citation" data-cites="kuhn1955 konig1931 egervary1931">(<a href="../references.html#ref-kuhn1955" role="doc-biblioref">Kuhn 1955</a>; <a href="../references.html#ref-konig1931" role="doc-biblioref">Kőnig 1931</a>; <a href="../references.html#ref-egervary1931" role="doc-biblioref">Egerváry 1931</a>)</span>. It rests on two simple observations. The first: if we subtract the same number from every element of a row or column of the matrix, the cost of every possible assignment changes by the same amount, so the optimal assignment does not change. The second is Kőnig’s theorem: the smallest number of lines (rows and columns) covering the zeros of a matrix equals the largest number of independent zeros (zeros in different rows and columns). The procedure (Figure <a href="#fig-magyar" class="quarto-xref"><span>13.4</span></a>):</p>
+<ol type="1">
+<li><strong>Row reduction:</strong> from every row we subtract the smallest element of the row; <strong>column reduction:</strong> from every column the smallest element of the column.</li>
+<li><strong>Covering:</strong> we cover the zeros with as few lines as possible. If the number of lines is <span class="math inline">\(n\)</span>, there are <span class="math inline">\(n\)</span> independent zeros, and these give the optimal assignment.</li>
+<li><strong>Adjustment:</strong> if fewer lines are enough, we subtract the smallest uncovered element from the uncovered elements and add it to the elements covered twice; then we return to step 2.</li>
+</ol>
+<p>In the example, three lines (the rows of Bence and Dani and the website column) cover the zeros after the reduction, so one adjustment is needed; the uncovered minimum is 1. After that there are four independent zeros, which give the 13-hour assignment. The procedure runs in polynomial time proportional to <span class="math inline">\(n^3\)</span> <span class="citation" data-cites="munkres1957">(<a href="../references.html#ref-munkres1957" role="doc-biblioref">Munkres 1957</a>)</span>, so it can also be used for problems with several hundred participants.</p>
+<p>The assignment model can be extended flexibly. If we want to maximise (for example the satisfaction of the colleagues), we subtract every element from the largest element of the matrix. If there are more tasks than people, we add dummy people at zero cost; for a forbidden pair we enter a very high cost. The model turns up in many places, from shift scheduling through matching vehicles with loads to putting together examination boards.</p>
+<div class="doboz doboz-kitekintes"><div class="doboz-cim">Matching with preferences: stable matching</div><div class="doboz-tartalom">
+<p>The assignment problem minimises a single total cost. In other situations both sides have preferences of their own: students and supervisors, residents and hospitals, schools and applicants. Here the aim is a <strong>stable matching</strong>: there should be no pair whose two members would both rather be with each other than with the partners assigned to them. The 1962 algorithm of David Gale and Lloyd Shapley always finds such a matching <span class="citation" data-cites="gale1962">(<a href="../references.html#ref-gale1962" role="doc-biblioref">Gale and Shapley 1962</a>)</span>; in 2012 Shapley and Alvin Roth received the Nobel Memorial Prize in Economic Sciences for the theory of stable matchings and its practical application.</p>
+</div></div>
+<div class="doboz doboz-demo"><div class="doboz-cim">Try it: the Hungarian method step by step</div><div class="doboz-tartalom">
+<p>First guess the smallest total working time. Then follow the row and column reduction, the covering and the adjustment step by step. Edit the matrix, and compare the optimum with the greedy assignment and with complete enumeration.</p>
+</div><iframe class="beagyazott-demo" src="../../practice/apps/h13-portfolio.html#K26" title="Try it: the Hungarian method step by step" loading="lazy" style="width:100%;height:1150px;border:1px solid #d8dee6;border-radius:4px;background:#fff"></iframe><p class="demo-lab"><a href="../../practice/apps/h13-portfolio.html#K26" target="_blank" rel="noopener">Open in a new tab</a></p></div>
+<div class="doboz doboz-pydemo"><div class="doboz-cim">Assignment: Hungarian method, greedy rule and complete enumeration</div><div class="doboz-tartalom">
+<p><code>scipy.optimize.linear_sum_assignment</code> implements an efficient variant of the Hungarian method. For a small problem, complete enumeration also serves as a check.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> itertools</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy.optimize <span class="im">import</span> linear_sum_assignment</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>colleagues <span class="op">=</span> [<span class="st">"Anna"</span>, <span class="st">"Bence"</span>, <span class="st">"Csilla"</span>, <span class="st">"Dani"</span>]</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>tasks <span class="op">=</span> [<span class="st">"website"</span>, <span class="st">"newsletter"</span>, <span class="st">"data"</span>, <span class="st">"calls"</span>]</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>C <span class="op">=</span> np.array([[<span class="dv">3</span>, <span class="dv">8</span>, <span class="dv">7</span>, <span class="dv">4</span>],          <span class="co"># estimated working time (hours)</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>              [<span class="dv">5</span>, <span class="dv">7</span>, <span class="dv">5</span>, <span class="dv">3</span>],</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>              [<span class="dv">2</span>, <span class="dv">6</span>, <span class="dv">6</span>, <span class="dv">8</span>],</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>              [<span class="dv">3</span>, <span class="dv">2</span>, <span class="dv">7</span>, <span class="dv">7</span>]])</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>row, col <span class="op">=</span> linear_sum_assignment(C)  <span class="co"># a variant of the Hungarian method</span></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i, j <span class="kw">in</span> <span class="bu">zip</span>(row, col):</span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>colleagues[i]<span class="sc">:7s}</span><span class="ss"> -&gt; </span><span class="sc">{</span>tasks[j]<span class="sc">:10s}</span><span class="ss"> </span><span class="sc">{</span>C[i, j]<span class="sc">}</span><span class="ss"> hours"</span>)</span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"optimum:"</span>, C[row, col].<span class="bu">sum</span>(), <span class="st">"hours"</span>)</span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a><span class="co"># Check by complete enumeration (4! = 24 possibilities)</span></span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>perm <span class="op">=</span> <span class="bu">min</span>(itertools.permutations(<span class="bu">range</span>(<span class="dv">4</span>)),</span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>           key<span class="op">=</span><span class="kw">lambda</span> p: <span class="bu">sum</span>(C[i, p[i]] <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">4</span>)))</span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"complete enumeration:"</span>, <span class="bu">sum</span>(C[i, perm[i]] <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">4</span>)))</span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a><span class="co"># Greedy rule: in turn, everyone takes the shortest free task</span></span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a>free, greedy <span class="op">=</span> <span class="bu">set</span>(<span class="bu">range</span>(<span class="dv">4</span>)), <span class="dv">0</span></span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">4</span>):</span>
+<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a>    j <span class="op">=</span> <span class="bu">min</span>(free, key<span class="op">=</span><span class="kw">lambda</span> j: C[i, j])</span>
+<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a>    free.remove(j)</span>
+<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a>    greedy <span class="op">+=</span> C[i, j]</span>
+<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"greedy rule:"</span>, greedy, <span class="st">"hours"</span>)</span>
+<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a><span class="co"># First step of the Hungarian method: row, then column reduction</span></span>
+<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a>R <span class="op">=</span> C <span class="op">-</span> C.<span class="bu">min</span>(axis<span class="op">=</span><span class="dv">1</span>, keepdims<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a>R <span class="op">=</span> R <span class="op">-</span> R.<span class="bu">min</span>(axis<span class="op">=</span><span class="dv">0</span>, keepdims<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"reduced matrix:"</span>)</span>
+<span id="cb2-34"><a href="#cb2-34" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(R)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Output of the run: Anna – calls, Bence – data, Csilla – website, Dani – newsletter, 13 hours in total (complete enumeration also gives 13); the greedy rule gives 19 hours. The reduced matrix is identical to the middle matrix of Figure <a href="#fig-magyar" class="quarto-xref"><span>13.4</span></a>.</p>
+</div></div>
+</section>
+<section id="sec-vegrehajthato" class="level2" data-number="13.7">
+<h2 data-number="13.7" class="anchored" data-anchor-id="sec-vegrehajthato"><span class="header-section-number">13.7</span> Selecting a feasible project package</h2>
+<p>The result of the optimisation is not a decision but a <em>narrowed-down choice</em>: the packages of the Pareto front, from which the decision maker chooses. The choice weighs up four considerations.</p>
+<ol type="1">
+<li><strong>The trade-off between the objectives.</strong> How much is one unit of sustainability contribution worth compared with the benefit? This can be recorded with the tools of Chapter <a href="08-value-functions.html" class="quarto-xref"><span>8</span></a>.</li>
+<li><strong>The reserve.</strong> A package that uses up the limits completely leaves no reserve for cost overruns. P2 + P3 + P4 (11 units, 30) leaves a reserve of one unit, at the price of three units of benefit.</li>
+<li><strong>The risk.</strong> The failure of a large project (P4) affects a large part of the portfolio; several smaller projects may mean a more balanced risk. This can be quantified by the simulation in Chapter <a href="15-monte-carlo.html" class="quarto-xref"><span>15</span></a>.</li>
+<li><strong>The practicability.</strong> Considerations not included in the model, such as the availability of project managers or the timing of the projects.</li>
+</ol>
+<p>The proposal is therefore a comparison of a small number of packages on the front, with the considerations weighed explicitly. In CASE03 a reasonable proposal is the package P2 + P3 + P4 + P5, with the addition that if the sustainability commitments become stronger, the package P3 + P5 + P6 + P7 + P8 gives three units of sustainability contribution for one unit of benefit.</p>
+<div class="doboz doboz-kitekintes"><div class="doboz-cim">Transfer example: allocating service capacity (CASE04)</div><div class="doboz-tartalom">
+<p>A customer service department divides its staff among four channels (telephone, chat, email, in person). The objectives are cost and waiting time. Waiting time does not grow linearly with utilisation but more and more steeply (Chapter <a href="18-system-dynamics.html" class="quarto-xref"><span>18</span></a>), so the Pareto front is strongly curved: a little extra capacity improves an overloaded channel a great deal and an underloaded one hardly at all. Here too the weighted sum leads to supported points, while the epsilon constraint asks a natural question: what is the lowest cost if the average wait must not exceed three minutes?</p>
+</div></div>
+<div class="doboz doboz-osszefoglalo"><div class="doboz-cim">Summary</div><div class="doboz-tartalom">
+<ul>
+<li>Kantorovich’s problem at the plywood factory shows the essence of the chapter: when options compete for scarce resources, the question is the best combination, and the value of the bottlenecks can be measured as a shadow price.</li>
+<li>Portfolio selection chooses several options at once under shared resource constraints; a ranking of projects is no substitute for comparing packages.</li>
+<li>The elements of the model are the binary decision variables, the objective function and the constraints (budget, capacity, mutual exclusion, dependency).</li>
+<li>The knapsack problem is hard in the general case, but for a small problem complete enumeration is guaranteed to solve it and is also a means of verification; of the 256 packages of CASE03, 92 are feasible, and the benefit optimum is P2 + P3 + P4 + P5 (33).</li>
+<li>Greedy rules do not take dependencies and combinations into account, so they may give a worse package.</li>
+<li>The Pareto front is the set of non-dominated packages; the weighted sum finds only the supported points, the epsilon constraint the unsupported ones as well.</li>
+<li>Linear programming works with continuous variables, a linear objective and linear constraints; the optimum is at a vertex of the feasible region, and the shadow price shows the value of one more unit of a scarce resource.</li>
+<li>The LP solution of the transportation and assignment problems is integer; the Hungarian method (row and column reduction, covering, adjustment) solves the assignment in polynomial time, and it can be considerably better than the greedy assignment.</li>
+<li>Optimisation gives a narrowed-down choice; selecting the final package means weighing the trade-off between the objectives, the reserve, the risk and the practicability.</li>
+</ul>
+</div></div>
+<div class="doboz doboz-onell"><div class="doboz-cim">Check yourself</div><div class="doboz-tartalom">
+<ol type="1">
+<li>What is the difference between selecting one alternative and portfolio selection?</li>
+<li>Write down the constraints “at least one of P3 and P8 has to be implemented” and “P6 only if P3 as well”.</li>
+<li>Is the package P1 + P2 + P4 feasible? If so, what is its benefit?</li>
+<li>Why does the weighted sum not find the package P1 + P3, although it is on the Pareto front?</li>
+<li>A manager wants to fund the first four projects of the ranking (P4, P7, P2, P1). What problem do they run into?</li>
+<li>In Nóra’s bakery the working time increases from 80 to 81 hours. By how much does the daily contribution change, and why would it not change if the starter limit rose from 40 to 41 batches?</li>
+<li>In the assignment example Dani falls ill and is replaced by Erika, whose working time is 4 hours for each of the four tasks. Do the tasks of Anna, Bence and Csilla change?</li>
+</ol>
+<details class="megoldas"><summary>Solution</summary>
+<ol type="1">
+<li>When selecting a single option, the candidates exclude each other and we choose one; in portfolio selection several options can be implemented at the same time, and the object of the decision is the package, whose feasibility depends on the combined resource needs of the projects and the relationships between them.</li>
+<li><span class="math inline">\(x_3 + x_8 \ge 1\)</span> and <span class="math inline">\(x_6 \le x_3\)</span>.</li>
+<li>Cost <span class="math inline">\(3 + 4 + 5 = 12\)</span>, working hours <span class="math inline">\(5 + 4 + 6 = 15\)</span>; the dependency is satisfied (P2 is included) and P7 is not included. It is feasible, and its benefit is <span class="math inline">\(8 + 10 + 14 = 32\)</span>.</li>
+<li>Because the point P1 + P3 (5 units, 14) lies below the convex hull of the supported points: on the segment connecting the supported points at 3 and 7 units, the value at 5 units would be <span class="math inline">\(9 + (20-9)\cdot2/4 = 14.5\)</span>, and 14 is less than this. This package will therefore not be the best under any weighting, although it is not dominated.</li>
+<li>The cost of the four projects is <span class="math inline">\(5 + 4 + 4 + 3 = 16\)</span>, while the budget is 12; moreover, P1 and P7 exclude each other. The package is infeasible on two counts.</li>
+<li>The shadow price of working time is HUF 1,000, so the contribution increases by about HUF 1,000 (the new optimum is <span class="math inline">\(x_1 = 19\)</span>, <span class="math inline">\(x_2 = 62\)</span>, <span class="math inline">\(z = 181\)</span>). The starter constraint is not binding (there is slack of 20 batches at the optimum), its shadow price is 0, and raising the limit changes nothing.</li>
+<li>No.&nbsp;Erika does any of the tasks in 4 hours, and according to complete enumeration the only optimum is Anna – calls (4), Bence – data (5), Csilla – website (2), Erika – newsletter (4), 15 hours in total. Erika thus takes Dani’s place; the assignment of the others stays the same because their working times have not changed, and the newsletter is no more expensive for Erika than any other task.</li>
+</ol>
+</details>
+</div></div>
+<div class="doboz doboz-forras"><div class="doboz-cim">Further reading</div><div class="doboz-tartalom">
+<ul>
+<li>Kantorovich, L. V. (1960); Gardner, R. (1990) – the birth of linear programming in the plywood factory and the resolving multipliers <span class="citation" data-cites="kantorovich1960 gardner1990">(<a href="../references.html#ref-kantorovich1960" role="doc-biblioref">Kantorovich 1960</a>; <a href="../references.html#ref-gardner1990" role="doc-biblioref">Gardner 1990</a>)</span>.</li>
+<li>Kellerer, H., Pferschy, U., Pisinger, D. (2004): <em>Knapsack Problems.</em> Springer – the knapsack problem and its variants <span class="citation" data-cites="kellerer2004">(<a href="../references.html#ref-kellerer2004" role="doc-biblioref">Kellerer et al. 2004</a>)</span>.</li>
+<li>Ehrgott, M. (2005): <em>Multicriteria Optimization</em> – Pareto optimality, supported and unsupported points <span class="citation" data-cites="ehrgott2005">(<a href="../references.html#ref-ehrgott2005" role="doc-biblioref">Ehrgott 2005</a>)</span>.</li>
+<li>Haimes, Y. Y., Lasdon, L. S., Wismer, D. A. (1971) – the epsilon-constraint method <span class="citation" data-cites="haimes1971">(<a href="../references.html#ref-haimes1971" role="doc-biblioref">Haimes et al. 1971</a>)</span>.</li>
+<li>Hillier, F. S., Lieberman, G. J. (2021): <em>Introduction to Operations Research</em> – linear programming, transportation and assignment problems <span class="citation" data-cites="hillier2021">(<a href="../references.html#ref-hillier2021" role="doc-biblioref">Hillier and Lieberman 2021</a>)</span>.</li>
+<li>Kuhn, H. W. (1955): The Hungarian method for the assignment problem – the Hungarian method <span class="citation" data-cites="kuhn1955">(<a href="../references.html#ref-kuhn1955" role="doc-biblioref">Kuhn 1955</a>)</span>.</li>
+</ul>
+</div></div>
+<div class="doboz doboz-labor"><div class="doboz-cim">Exercise</div><div class="doboz-tartalom">
+<p>In Exercise 13 of <em>Deciding in Practice</em> you can examine all 256 packages with the portfolio selector (H13) and compare the results of the weighted sum and the epsilon constraint. In view K27 you can follow the linear programming problem of the production plan graphically, and in view K26 the Hungarian method step by step. Workbook E13 carries out the complete enumeration with formulas, without Solver; notebook N13 does the same calculation in Python and checks the dominance test with the directions of the objectives taken into account; it also runs the LP and assignment demos of this chapter.</p>
+</div></div>
+
+
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-dantzig1963" class="csl-entry" role="listitem">
+Dantzig, George B. 1963. <em>Linear Programming and Extensions</em>. Princeton University Press.
+</div>
+<div id="ref-egervary1931" class="csl-entry" role="listitem">
+Egerváry, Jenő. 1931. <span>‘Mátrixok Kombinatorikus Tulajdonságairól [on Combinatorial Properties of Matrices]’</span>. <em>Matematikai És Fizikai Lapok</em> 38: 16–28.
+</div>
+<div id="ref-ehrgott2005" class="csl-entry" role="listitem">
+Ehrgott, Matthias. 2005. <em>Multicriteria Optimization</em>. 2nd edn. Springer. <a href="https://doi.org/10.1007/3-540-27659-9">https://doi.org/10.1007/3-540-27659-9</a>.
+</div>
+<div id="ref-gale1962" class="csl-entry" role="listitem">
+Gale, David, and Lloyd S. Shapley. 1962. <span>‘College Admissions and the Stability of Marriage’</span>. <em>The American Mathematical Monthly</em> 69 (1): 9–15. <a href="https://doi.org/10.2307/2312726">https://doi.org/10.2307/2312726</a>.
+</div>
+<div id="ref-gardner1990" class="csl-entry" role="listitem">
+Gardner, Roy. 1990. <span>‘<span>L. V. Kantorovich</span>: The Price Implications of Optimal Planning’</span>. <em>Journal of Economic Literature</em> 28 (2): 638–48.
+</div>
+<div id="ref-haimes1971" class="csl-entry" role="listitem">
+Haimes, Yacov Y., Leon S. Lasdon, and David A. Wismer. 1971. <span>‘On a Bicriterion Formulation of the Problems of Integrated System Identification and System Optimization’</span>. <em>IEEE Transactions on Systems, Man, and Cybernetics</em> SMC-1 (3): 296–97. <a href="https://doi.org/10.1109/TSMC.1971.4308298">https://doi.org/10.1109/TSMC.1971.4308298</a>.
+</div>
+<div id="ref-hillier2021" class="csl-entry" role="listitem">
+Hillier, Frederick S., and Gerald J. Lieberman. 2021. <em>Introduction to Operations Research</em>. 11th edn. McGraw-Hill.
+</div>
+<div id="ref-hitchcock1941" class="csl-entry" role="listitem">
+Hitchcock, Frank L. 1941. <span>‘The Distribution of a Product from Several Sources to Numerous Localities’</span>. <em>Journal of Mathematics and Physics</em> 20 (1–4): 224–30. <a href="https://doi.org/10.1002/sapm1941201224">https://doi.org/10.1002/sapm1941201224</a>.
+</div>
+<div id="ref-kantorovich1960" class="csl-entry" role="listitem">
+Kantorovich, Leonid V. 1960. <span>‘Mathematical Methods of Organizing and Planning Production’</span>. <em>Management Science</em> 6 (4): 366–422. <a href="https://doi.org/10.1287/mnsc.6.4.366">https://doi.org/10.1287/mnsc.6.4.366</a>.
+</div>
+<div id="ref-kellerer2004" class="csl-entry" role="listitem">
+Kellerer, Hans, Ulrich Pferschy, and David Pisinger. 2004. <em>Knapsack Problems</em>. Springer. <a href="https://doi.org/10.1007/978-3-540-24777-7">https://doi.org/10.1007/978-3-540-24777-7</a>.
+</div>
+<div id="ref-konig1931" class="csl-entry" role="listitem">
+Kőnig, Dénes. 1931. <span>‘Gráfok És Mátrixok [Graphs and Matrices]’</span>. <em>Matematikai És Fizikai Lapok</em> 38: 116–19.
+</div>
+<div id="ref-kuhn1955" class="csl-entry" role="listitem">
+Kuhn, Harold W. 1955. <span>‘The Hungarian Method for the Assignment Problem’</span>. <em>Naval Research Logistics Quarterly</em> 2 (1–2): 83–97. <a href="https://doi.org/10.1002/nav.3800020109">https://doi.org/10.1002/nav.3800020109</a>.
+</div>
+<div id="ref-munkres1957" class="csl-entry" role="listitem">
+Munkres, James. 1957. <span>‘Algorithms for the Assignment and Transportation Problems’</span>. <em>Journal of the Society for Industrial and Applied Mathematics</em> 5 (1): 32–38. <a href="https://doi.org/10.1137/0105003">https://doi.org/10.1137/0105003</a>.
+</div>
+</div>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/complexsystemsintelligence\.github\.io\/modellalapu-donteshozas\/en\/handbook\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../chapters/12-group-robustness.html" class="pagination-link" aria-label="Group decisions, sensitivity and robustness">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Group decisions, sensitivity and robustness</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../chapters/14-decision-trees.html" class="pagination-link" aria-label="Decision trees, probability and the value of information">
+        <span class="nav-page-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Decision trees, probability and the value of information</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>© 2026 János Abonyi · University of Pannonia · CC BY-NC-SA 4.0</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/ComplexSystemsIntelligence/modellalapu-donteshozas/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></div>
+    <div class="nav-footer-right">
+<p><a href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/practice/">Deciding in Practice</a> · <a href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/practice/apps/cards.html" target="_blank" rel="noopener">Card browser</a></p>
+</div>
+  </div>
+</footer>
+
+
+
+
+<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

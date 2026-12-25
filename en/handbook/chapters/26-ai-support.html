@@ -1,0 +1,1208 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-GB" xml:lang="en-GB"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="Open-access textbook on choosing and using models in a decision situation: from framing the problem, through multi-criteria evaluation and the modelling of uncertainty, dynamics and strategic interaction, to a decision proposal that can be checked and reviewed.">
+
+<title>26&nbsp; AI support in the decision process – Model-Based Decision Making</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../chapters/27-integrated-decision.html" rel="next">
+<link href="../chapters/25-team.html" rel="prev">
+<link href="../assets/logo/pe-favicon.png" rel="icon" type="image/png">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-18038207a4bfd50187eff2b2f0526436.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-8187b262a145b32fbb858808a975f018.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+<script data-goatcounter="https://complexsystemsintelligence.goatcounter.com/count" async="" src="//gc.zgo.at/count.js"></script>
+
+
+<meta property="og:title" content="26&nbsp; AI support in the decision process – Model-Based Decision Making">
+<meta property="og:description" content="Open-access textbook on choosing and using models in a decision situation: from framing the problem, through multi-criteria evaluation and the modelling of uncertainty, dynamics and strategic interaction, to a decision proposal that can be checked and reviewed.">
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/handbook/abrak/gen/terkep-26.svg">
+<meta property="og:site_name" content="Model-Based Decision Making">
+<link rel="alternate" hreflang="hu" href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/kezikonyv/fejezetek/26-mi-tamogatas.html"><link rel="alternate" hreflang="en" href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/handbook/chapters/26-ai-support.html"><link rel="alternate" hreflang="x-default" href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/handbook/chapters/26-ai-support.html"></head>
+
+<body class="nav-sidebar docked nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/">
+    <span class="navbar-title">Model-Based Decision Making</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link active" href="../index.html" aria-current="page"> 
+<span class="menu-text">Textbook</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/practice/"> 
+<span class="menu-text">Deciding in Practice</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/kezikonyv/fejezetek/26-mi-tamogatas.html"> 
+<span class="menu-text">Magyar</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://complexsystemsintelligence.github.io/#textbooks"> 
+<span class="menu-text">All textbooks</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+    <a href="https://github.com/ComplexSystemsIntelligence/modellalapu-donteshozas/tree/main/en/text/kezikonyv/" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+    <div class="dropdown">
+      <a href="" title="Download" id="quarto-navigation-tool-dropdown-0" class="quarto-navigation-tool dropdown-toggle px-1" data-bs-toggle="dropdown" aria-expanded="false" role="link" aria-label="Download"><i class="bi bi-download"></i></a>
+      <ul class="dropdown-menu" aria-labelledby="quarto-navigation-tool-dropdown-0">
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="../model-based-decision-making.pdf">
+              <i class="bi bi-file-pdf pe-1"></i>
+            Download PDF
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="../model-based-decision-making.epub">
+              <i class="bi bi-journal pe-1"></i>
+            Download ePub
+            </a>
+          </li>
+      </ul>
+    </div>
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/26-ai-support.html">Part VII – AI support and integrated decision practice</a></li><li class="breadcrumb-item"><a href="../chapters/26-ai-support.html"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">AI support in the decision process</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Section">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/" class="sidebar-logo-link">
+      <img src="../assets/logo/pe-cimer-nevjel-fekvo-kek.svg" alt="University of Pannonia" class="sidebar-logo light-content py-0 d-lg-inline d-none">
+      <img src="../assets/logo/pe-cimer-nevjel-fekvo-kek.svg" alt="University of Pannonia" class="sidebar-logo dark-content py-0 d-lg-inline d-none">
+      </a>
+      </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Part I – Understanding the decision situation</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/01-models.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Why and how do we think with models?</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/02-problem.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Framing the decision problem</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/03-judgement.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Human judgement, self-knowledge and decision biases</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/04-alternatives.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Generating options and creative problem solving</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Part II – Personal and strategic overview</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/05-priorities.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Personal goals, attention and priorities</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/06-strategy.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">The strategic picture and portfolio thinking</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Part III – Multi-criteria decision support</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/07-criteria.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Criteria, measurement scales and exclusion conditions</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/08-value-functions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Value functions, weights and additive evaluation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/09-ahp.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">AHP: pairwise comparison</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/10-topsis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">TOPSIS and closeness to the ideal solution</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/11-outranking.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Outranking: PROMETHEE and ELECTRE</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/12-group-robustness.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Group decisions, sensitivity and robustness</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/13-portfolio.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Resource allocation and multi-objective optimisation</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Part IV – Uncertainty and information</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/14-decision-trees.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Decision trees, probability and the value of information</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/15-monte-carlo.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Monte Carlo simulation and uncertain consequences</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/16-deep-uncertainty.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Deep uncertainty, rare events and robust decisions</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Part V – Data, time and complex systems</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/17-data-causality.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Data, forecasting, causality and model validation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/18-system-dynamics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">System dynamics: stocks, feedback, stability and chaos</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/19-state-transitions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">State transitions and sequential decisions</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/20-diffusion.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Tipping points, diffusion and path dependence</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/21-networks.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Networks, aggregation and emergent consequences</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">Part VI – Other actors, cooperation and learning</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/22-strategic-interaction.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Strategic interactions</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/23-cooperation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Cooperation, common resources and mechanism design</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/24-learning.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Learning, collective forecasting and many-model thinking</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/25-team.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Team, motivation, conflict and the leader’s decision</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-7-label">Part VII – AI support and integrated decision practice</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/26-ai-support.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">AI support in the decision process</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/27-integrated-decision.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">The integrated decision: from the question to a conditional recommendation</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" aria-controls="quarto-sidebar-section-8" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-8-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-8" aria-labelledby="quarto-sidebar-section-8-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/a-mathematics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Mathematical background</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/b-python.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">A short guide to Python</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/c-tools.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Digital tools: apps, workbooks and notebooks</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/d-cases.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">The cases and data of the book</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/e-model-library.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">E</span>&nbsp; <span class="chapter-title">Model library</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/f-glossary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">F</span>&nbsp; <span class="chapter-title">Glossary</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#sec-mi-feladatbontas" id="toc-sec-mi-feladatbontas" class="nav-link active" data-scroll-target="#sec-mi-feladatbontas"><span class="header-section-number">26.1</span> Task breakdown and human responsibility for the decision</a></li>
+  <li><a href="#sec-mi-generalas" id="toc-sec-mi-generalas" class="nav-link" data-scroll-target="#sec-mi-generalas"><span class="header-section-number">26.2</span> Generating alternatives and criteria</a></li>
+  <li><a href="#sec-mi-forras" id="toc-sec-mi-forras" class="nav-link" data-scroll-target="#sec-mi-forras"><span class="header-section-number">26.3</span> Structuring data and checking sources</a></li>
+  <li><a href="#sec-mi-szamitas" id="toc-sec-mi-szamitas" class="nav-link" data-scroll-target="#sec-mi-szamitas"><span class="header-section-number">26.4</span> Linking a calculation tool with a verbal explanation</a></li>
+  <li><a href="#sec-mi-kritika" id="toc-sec-mi-kritika" class="nav-link" data-scroll-target="#sec-mi-kritika"><span class="header-section-number">26.5</span> Sensitivity, counter-arguments and criticism of assumptions</a></li>
+  <li><a href="#sec-mi-naplo" id="toc-sec-mi-naplo" class="nav-link" data-scroll-target="#sec-mi-naplo"><span class="header-section-number">26.6</span> Logging, reproducibility and review</a></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/ComplexSystemsIntelligence/modellalapu-donteshozas/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/26-ai-support.html">Part VII – AI support and integrated decision practice</a></li><li class="breadcrumb-item"><a href="../chapters/26-ai-support.html"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">AI support in the decision process</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-mi" class="quarto-section-identifier"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">AI support in the decision process</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><img src="../abrak/gen/terkep-26.svg" class="img-fluid" style="width:96.0%"></p>
+<div class="nyitokartya nyitotortenet" id="kartya-F26"><div class="nk-felirat">Opening story</div><div class="nk-cim">Six rulings that never existed</div><div class="nk-tartalom">
+<p>In early 2023 a New York law firm filed a brief against the airline Avianca in a passenger’s claim for damages. The brief cited six earlier court decisions, with exact numbers, quotations and the names of judges. The lawyers on the other side could not find any of them, and neither could the judge. It turned out that one of the lawyers had had ChatGPT look for the citations and, when doubts arose, had asked the program itself whether the rulings were real; it answered yes.</p>
+<p>On 22 June 2023 federal judge P. Kevin Castel imposed a fine of 5,000 dollars on the firm and the two lawyers. According to the reasoning, the fault was not that they had used AI, but that they had abandoned their own responsibility: they did not check the sources, and stood by them even when the court questioned them <span class="citation" data-cites="mata2023">(<a href="../references.html#ref-mata2023" role="doc-biblioref">United States District Court, Southern District of New York 2023</a>)</span>.</p>
+<p><strong>The point:</strong> AI is fast and confident, but fluent text is not evidence. A proposal has to be tied to a source and to a calculation that can be checked, and it is the human being who is responsible for the decision (Figure <a href="#fig-avianca" class="quarto-xref"><span>26.1</span></a>).</p>
+<p><strong>Question:</strong> Which piece of your work made with AI have you passed on without checking every claim in it?</p>
+</div><div class="nk-lab"><span class="nk-statusz">True story, with source</span><a class="nk-gomb" href="../../practice/apps/h26-checking-ai.html#K23" target="_blank" rel="noopener">Try it</a></div></div>
+<div class="doboz doboz-video"><div class="doboz-cim">Video: Can you trust AI with a decision?</div><div class="doboz-tartalom">
+<iframe class="video-keret" src="https://www.youtube-nocookie.com/embed/8YJGjHRLrXk?rel=0" title="Video: Can you trust AI with a decision?" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen=""></iframe>
+<p>The chapter in a few minutes. <a href="https://youtu.be/8YJGjHRLrXk" target="_blank" rel="noopener">Watch on YouTube</a></p>
+</div></div>
+<div id="fig-avianca" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-avianca-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/f26-avianca.svg" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-avianca-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;26.1: Mata v. Avianca. The fault was not the use of AI but the missing check: nobody looked up the citations in the original source.
+</figcaption>
+</figure>
+</div>
+<p>Large language models and other artificial intelligence (AI) tools can be used quickly and well in many steps of the decision process: they suggest alternatives and criteria, structure data, formulate counter-arguments, and write an intelligible explanation of the result of a calculation. At the same time they produce fluent, confident text even when the content is wrong or made up. This chapter shows how AI can be fitted into the decision process built up in this book in such a way that <strong>responsibility for the decision stays with people</strong>, and every claim has a status that can be checked.</p>
+<div class="doboz doboz-hiba"><div class="doboz-cim">Two “AIs” in this book</div><div class="doboz-tartalom">
+<p>The AI model in Chapter <a href="25-team.html" class="quarto-xref"><span>25</span></a> is an abbreviation of <em>Appreciative Inquiry</em> (strengths-based inquiry). This chapter is about artificial intelligence, and here AI always means that.</p>
+</div></div>
+<div class="doboz doboz-cel"><div class="doboz-cim">Learning outcomes</div><div class="doboz-tartalom">
+<p>By the end of this chapter you will be able to</p>
+<ul>
+<li>break a decision task down into steps that AI can support and steps that remain a human responsibility;</li>
+<li>ask an AI tool for candidate alternatives and criteria, and evaluate them with the filters of the earlier chapters;</li>
+<li>tie the AI’s factual and numerical claims to a source and to a tested calculation;</li>
+<li>separate a generated proposal from a verified result, and assign a status to every claim;</li>
+<li>use AI to formulate counter-arguments and to criticise assumptions;</li>
+<li>put together an AI-supported workflow that is reproducible, logged and open to review.</li>
+</ul>
+</div></div>
+<p>The chapter starts with task breakdown and the question of responsibility. It then goes through the steps of the decision process where AI can help: generating candidates, structuring data, linking calculation and explanation, and criticising assumptions. The last section is about logging, reproducibility and the regulatory framework.</p>
+<section id="sec-mi-feladatbontas" class="level2" data-number="26.1">
+<h2 data-number="26.1" class="anchored" data-anchor-id="sec-mi-feladatbontas"><span class="header-section-number">26.1</span> Task breakdown and human responsibility for the decision</h2>
+<div class="nyitokartya" id="kartya-K23"><div class="nk-cim">Which step do you entrust to AI, and which not?</div><div class="nk-tartalom">
+<p>You are preparing a procurement decision. You can ask the AI for ideas, a summary, a calculation and a recommendation as well. If you leave every step to it, you will no longer be able to say which claim comes from where.</p>
+<p><strong>The point:</strong> AI support is useful where its contribution can be checked; responsibility for the decision and for the checking lies with people.</p>
+<p><strong>Question:</strong> In your own decision process, the result of which step would be the easiest for you to check?</p>
+</div><div class="nk-lab"><span class="nk-statusz">Illustrative, fictional situation</span><a class="nk-gomb" href="../../practice/apps/h26-checking-ai.html#K23" target="_blank" rel="noopener">Try it</a></div></div>
+<p>The first question about AI support is not what the tool can do, but what kind of contribution, in which step of the decision process, <strong>can be checked</strong>. Figure <a href="#fig-mi-folyamat" class="quarto-xref"><span>26.2</span></a> shows such a workflow. Formulating the question and making the decision are human tasks; generating candidates and writing the explanation can be well supported by AI; the numerical result, however, is supplied by a <strong>tested calculation</strong> (code or a workbook), not by the language model.</p>
+<div id="fig-mi-folyamat" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-mi-folyamat-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/f27-folyamat.svg" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-mi-folyamat-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;26.2: AI-supported decision workflow. The AI supplies candidates and explanation, the numerical result is produced by a tested calculation; every claim has a status: generated, verified or rejected.
+</figcaption>
+</figure>
+</div>
+<p>There is also an empirical reason for stressing human responsibility. <strong>Automation bias</strong> means that people tend to accept the suggestion of an automated system uncritically and pay less attention to contradictory signs; the phenomenon can be observed in experts too <span class="citation" data-cites="parasuraman2010">(<a href="../references.html#ref-parasuraman2010" role="doc-biblioref">Parasuraman and Manzey 2010</a>)</span>. In a field experiment by Dell’Acqua and co-authors, consultants worked faster and to a higher standard with AI on tasks that lay within its capabilities, but on a task that lay outside them those using AI reached a wrong conclusion more often than those working without it <span class="citation" data-cites="dellacqua2023">(<a href="../references.html#ref-dellacqua2023" role="doc-biblioref">Dell’Acqua et al. 2023</a>)</span>. The boundary of AI’s capabilities is therefore uneven, and not always visible.</p>
+<p>Nor can the organisation shift responsibility onto the machine. In November 2022 a Canadian passenger was told by the chatbot on Air Canada’s website that the reduced bereavement fare could be claimed back even after the journey. The airline’s policy did not allow this, and in the dispute the company argued that it was not responsible for the information given by the chatbot. In February 2024 the Civil Resolution Tribunal of British Columbia rejected this argument: the company is responsible for all the information on its website, whether it comes from a static page or a chatbot, and it has to compensate the passenger for the loss <span class="citation" data-cites="moffatt2024">(<a href="../references.html#ref-moffatt2024" role="doc-biblioref">Civil Resolution Tribunal of British Columbia 2024</a>)</span>.</p>
+</section>
+<section id="sec-mi-generalas" class="level2" data-number="26.2">
+<h2 data-number="26.2" class="anchored" data-anchor-id="sec-mi-generalas"><span class="header-section-number">26.2</span> Generating alternatives and criteria</h2>
+<p>The strength of AI is fast, wide-ranging idea generation. The methods of Chapter <a href="04-alternatives.html" class="quarto-xref"><span>4</span></a> (morphological box, SCAMPER, change of viewpoint) are well complemented by asking the AI for further alternatives or candidate criteria. The generated candidates, however, have to be evaluated with the same filters as any other proposal: whether they satisfy the must constraints (Section <a href="07-criteria.html#sec-kotelezo-korlat" class="quarto-xref"><span>7.3</span></a>), and whether they meet the requirements for criteria (completeness, non-redundancy, measurability, preferential independence; Chapter <a href="07-criteria.html" class="quarto-xref"><span>7</span></a>).</p>
+<div class="doboz doboz-prompt"><div class="doboz-cim">Sample prompt: asking for candidate criteria</div><div class="doboz-tartalom">
+<p>“We are choosing a new vehicle for an organisation’s fleet from five alternatives. Our current criteria are: total cost of ownership, CO₂ emissions, range, downtime. Suggest at most five further candidate criteria. For each one state: what it measures, how it could be measured, and whether it overlaps with any of the existing criteria. Do not invent numerical data or references; if a claim is uncertain, mark it.”</p>
+</div></div>
+<div class="doboz doboz-eset2"><div class="doboz-cim">CASE02 – The AI proposes a criterion and a ranking</div><div class="doboz-tartalom">
+<p>For the mobility decision of CASE02 the team asked the AI for candidate criteria and a preliminary ranking. The AI suggested charging time as a new criterion, and put solution E (small shared electric city car + weekly rental car) in first place because it has the lowest cost.</p>
+</div></div>
+<p>Figure <a href="#fig-mi-allitasok" class="quarto-xref"><span>26.3</span></a> shows five claims made by the AI and the result of checking them. The first place of solution E is <strong>rejected</strong>: with its range of 180 km, E does not satisfy the must constraint of 250 km (Section <a href="04-alternatives.html#sec-eloszures" class="quarto-xref"><span>4.6</span></a>), so it cannot appear in the ranking. Charging time remains a <strong>candidate</strong>: it is relevant, but may overlap with downtime, and the team has to decide whether to include it. This is the situation of the opening card: a confident, fluent proposal that ignored a basic constraint.</p>
+<div id="fig-mi-allitasok" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-mi-allitasok-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/f27-allitasok.svg" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-mi-allitasok-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;26.3: Five claims made by the AI in CASE02, and how they were checked. Some of the claims are verified, others are rejected or awaiting a source.
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="sec-mi-forras" class="level2" data-number="26.3">
+<h2 data-number="26.3" class="anchored" data-anchor-id="sec-mi-forras"><span class="header-section-number">26.3</span> Structuring data and checking sources</h2>
+<p>Language models are prone to <strong>hallucination</strong>: they generate content that is fluent and plausible, but contradicts the source material or is made up, including references that do not exist <span class="citation" data-cites="ji2023">(<a href="../references.html#ref-ji2023" role="doc-biblioref">Ji et al. 2023</a>)</span>. Every factual claim supplied by the AI therefore has to be tied to a source. If no source can be given, the claim has the status <strong>awaiting source</strong>, and cannot go into the decision document. In Figure <a href="#fig-mi-allitasok" class="quarto-xref"><span>26.3</span></a> the claim “the maintenance of an electric car costs half as much” is of this kind: it may be true, but it does not appear in our own data, and the AI gave no source.</p>
+<p>On the other hand, AI is well suited to <strong>structuring existing data</strong>: arranging the data of quotations, contracts and e-mails in a table. Checking is simple in this case: every cell of the table can be traced back to the original document. It is good practice to make a spot check (for example every tenth cell) and to compare the totals of the whole table with the source.</p>
+</section>
+<section id="sec-mi-szamitas" class="level2" data-number="26.4">
+<h2 data-number="26.4" class="anchored" data-anchor-id="sec-mi-szamitas"><span class="header-section-number">26.4</span> Linking a calculation tool with a verbal explanation</h2>
+<p>Language models can also make mistakes in arithmetic, and do not always signal that the result of a calculation is uncertain. The reliable solution is a <strong>division of labour</strong>: the numerical result is supplied by a tested calculation (the Python scripts in the <code>_shared/esetek</code> folder of the book, the workbooks of <em>Deciding in Practice</em>, or the apps), and the language model writes an explanation from the result of the calculation. In CASE02 the claim “the value of D is 73.4, that of A is 71.8” is <strong>verified</strong>, because it matches the result of the tested calculation (73.375 and 71.75).</p>
+<p>The relationship between a model’s confidence and its correctness is called <strong>calibration</strong> (Section <a href="03-judgement.html#sec-ellenorzo-eszkozok" class="quarto-xref"><span>3.6</span></a>). Modern neural networks are often poorly calibrated, generally overconfident <span class="citation" data-cites="guo2017">(<a href="../references.html#ref-guo2017" role="doc-biblioref">Guo et al. 2017</a>)</span>. Under certain conditions language models are able to indicate how sure they are of an answer <span class="citation" data-cites="kadavath2022">(<a href="../references.html#ref-kadavath2022" role="doc-biblioref"><span class="nocase">Kadavath et al.</span> 2022</a>)</span>, but a confidently worded text is <strong>not a calibrated decision probability</strong>. If a probability is needed, it has to be derived from a model, from data or from a calibrated expert estimate.</p>
+<div class="doboz doboz-prompt"><div class="doboz-cim">Sample prompt: an explanation from the result of the calculation</div><div class="doboz-tartalom">
+<p>“The table below is the result of a tested additive value model (alternatives, weights, partial scores, total score). Write an explanation of at most 150 words from it for an executive summary. Use only the figures in the table; do not recalculate anything, and do not add any new claim. At the end list the assumptions on which the result depends most.”</p>
+</div></div>
+</section>
+<section id="sec-mi-kritika" class="level2" data-number="26.5">
+<h2 data-number="26.5" class="anchored" data-anchor-id="sec-mi-kritika"><span class="header-section-number">26.5</span> Sensitivity, counter-arguments and criticism of assumptions</h2>
+<p>One of the most useful roles of AI is that of a <strong>critical partner</strong>: raising counter-arguments, missing considerations and hidden assumptions. This is a practical application of the multi-perspective thinking of Section <a href="01-models.html#sec-tobb-nezopont" class="quarto-xref"><span>1.3</span></a> and of the warning in Section <a href="24-learning.html#sec-korrelalt" class="quarto-xref"><span>24.5</span></a>: the AI can be one more, independent “estimator”, provided that we do not ask it to repeat our own opinion.</p>
+<p>The last claim in Figure <a href="#fig-mi-allitasok" class="quarto-xref"><span>26.3</span></a> (“the first place of D is certain”) is <strong>rejected</strong>, because according to the rank acceptability analysis of Section <a href="12-group-robustness.html#sec-rangelfogadottsag" class="quarto-xref"><span>12.5</span></a>, with weight changes of ±30% D is first in only 83.2% of cases, and A in the rest. The ranking is therefore robust, but not certain. We can ask the AI sensitivity questions (“with what weights would the order change?”), but the answer has to be checked by calculation.</p>
+<div class="doboz doboz-prompt"><div class="doboz-cim">Sample prompt: criticism of assumptions</div><div class="doboz-tartalom">
+<p>“I have been given the following decision proposal: [proposal]. List the five assumptions on which the proposal depends most. For each one describe what data or observation would refute it, and what would happen to the decision if the assumption did not hold. Do not evaluate the proposal as a whole; examine only the assumptions.”</p>
+</div></div>
+<div class="doboz doboz-kitekintes"><div class="doboz-cim">Transfer example: an overconfident launch proposal</div><div class="doboz-tartalom">
+<p>For the launch of the new service in CASE07 the AI firmly recommended an “immediate, full-scale launch”. According to the decision tree of Chapter <a href="14-decision-trees.html#sec-informacio" class="quarto-xref"><span>14.5</span></a>, the expected value of the survey (EVSI = 9.6) exceeds its cost, and the replicator model of Chapter <a href="24-learning.html" class="quarto-xref"><span>24</span></a> warns that when the environment changes, a previously successful strategy can quickly lose ground. Taken together, therefore, several models justify a more cautious, stepwise launch; the confidence of the AI is no substitute for this analysis.</p>
+</div></div>
+</section>
+<section id="sec-mi-naplo" class="level2" data-number="26.6">
+<h2 data-number="26.6" class="anchored" data-anchor-id="sec-mi-naplo"><span class="header-section-number">26.6</span> Logging, reproducibility and review</h2>
+<p>You can stand behind an AI-supported decision if it can be <strong>traced</strong> afterwards: what question we asked, with what tool (and what version of it), what it answered, what we checked, and what the status of the claims turned out to be. The decision journal of Section <a href="01-models.html#sec-dontesi-naplo" class="quarto-xref"><span>1.5</span></a> is extended with this AI log. For the sake of reproducibility the code and the data of the calculations are kept under version control, and the answers of the language model are kept verbatim, with the date.</p>
+<p>The regulatory frameworks follow the same direction. The AI Risk Management Framework of the American NIST defines four functions (govern, map, measure, manage) for trustworthy AI <span class="citation" data-cites="nist2023airmf">(<a href="../references.html#ref-nist2023airmf" role="doc-biblioref">National Institute of Standards and Technology 2023</a>)</span>, and its supplementary profile for generative AI deals separately with confabulation, that is, false content presented with confidence <span class="citation" data-cites="nist2024genai">(<a href="../references.html#ref-nist2024genai" role="doc-biblioref">National Institute of Standards and Technology 2024</a>)</span>. The EU AI Act (2024/1689) introduced risk-based regulation <span class="citation" data-cites="euaiact2024">(<a href="../references.html#ref-euaiact2024" role="doc-biblioref">European Parliament and Council 2024</a>)</span>; the “Digital Omnibus” amendment adopted in July 2026 postponed the application of the obligations for high-risk systems under Annex III (among them applications in education and recruitment) to 2 December 2027 <span class="citation" data-cites="euomnibus2026">(<a href="../references.html#ref-euomnibus2026" role="doc-biblioref">European Commission 2026</a>)</span>. At the level of the organisation the ISO/IEC 42001 standard provides a framework for an AI management system <span class="citation" data-cites="iso42001">(<a href="../references.html#ref-iso42001" role="doc-biblioref">ISO/IEC 2023</a>)</span>. The details of the regulation always have to be checked against the text in force at the time of application.</p>
+<div class="doboz doboz-demo"><div class="doboz-cim">Try it: checking AI proposals</div><div class="doboz-tartalom">
+<p>The app works with pre-recorded AI answers, without any external service or key. First mark which claims you would accept, then run the checks (constraints, recalculation, source, sensitivity). The app assigns a status to every claim, and produces an error correction log. In the two other views you can try out the generation of alternatives and the criticism of assumptions.</p>
+</div><iframe class="beagyazott-demo" src="../../practice/apps/h26-checking-ai.html#K23" title="Try it: checking AI proposals" loading="lazy" style="width:100%;height:980px;border:1px solid #d8dee6;border-radius:4px;background:#fff"></iframe><p class="demo-lab"><a href="../../practice/apps/h26-checking-ai.html#K23" target="_blank" rel="noopener">Open in a new tab</a></p></div>
+<div class="doboz doboz-osszefoglalo"><div class="doboz-cim">Summary</div><div class="doboz-tartalom">
+<ul>
+<li>AI is useful in the steps of the decision process that can be checked: generating candidates, structuring data, explanation, counter-arguments; the question and the decision are a human responsibility.</li>
+<li>Every AI claim has a status: generated, verified (supported by a source or a tested calculation) or rejected.</li>
+<li>Generated candidates have to be filtered with the same constraints and requirements for criteria as any other proposal.</li>
+<li>The numerical result is supplied by a tested calculation, and the language model writes the explanation; confident text is not a calibrated probability.</li>
+<li>As a critical partner the AI can raise counter-arguments and assumptions, but claims about sensitivity have to be checked by calculation.</li>
+<li>An AI-supported decision is logged, reproducible and open to review; the regulatory frameworks (NIST AI RMF, EU AI Act, ISO/IEC 42001) expect the same.</li>
+</ul>
+</div></div>
+<div class="doboz doboz-onell"><div class="doboz-cim">Check yourself</div><div class="doboz-tartalom">
+<ol type="1">
+<li>Why is it not the language model that supplies the numerical result in the proposed workflow?</li>
+<li>What check would catch the error of the AI putting an excluded alternative in first place?</li>
+<li>What is the difference between a claim with the status “awaiting source” and one with the status “rejected”?</li>
+<li>Why is a confident AI answer no substitute for a probability estimate?</li>
+<li>What has to be recorded in an entry of an AI log?</li>
+</ol>
+<details class="megoldas"><summary>Solution</summary>
+<ol type="1">
+<li>Because language models can also make mistakes in arithmetic, and do not always signal the error; the tested calculation is reproducible and can be checked.</li>
+<li>Checking the must constraints (pre-screening): the range of solution E (180 km) does not reach the constraint of 250 km.</li>
+<li>A claim “awaiting source” may be true, but is not yet supported, so it cannot go into the decision document; a “rejected” claim has turned out to be wrong, impossible to check, or in breach of a constraint.</li>
+<li>Because the confidence of language models is often poorly calibrated; a decision probability has to be derived from a model, from data or from a calibrated expert estimate.</li>
+<li>The question (prompt), the tool and its version, the date, the verbatim answer, the checks carried out and the status of the claims, as well as what was included in the decision.</li>
+</ol>
+</details>
+</div></div>
+<div class="doboz doboz-forras"><div class="doboz-cim">Further reading</div><div class="doboz-tartalom">
+<ul>
+<li>Mata v. Avianca (2023); Moffatt v. Air Canada (2024) – two rulings on responsibility for false information produced with AI <span class="citation" data-cites="mata2023 moffatt2024">(<a href="../references.html#ref-mata2023" role="doc-biblioref">United States District Court, Southern District of New York 2023</a>; <a href="../references.html#ref-moffatt2024" role="doc-biblioref">Civil Resolution Tribunal of British Columbia 2024</a>)</span>.</li>
+<li>Ji, Z. et al.&nbsp;(2023): Survey of hallucination in natural language generation <span class="citation" data-cites="ji2023">(<a href="../references.html#ref-ji2023" role="doc-biblioref">Ji et al. 2023</a>)</span>.</li>
+<li>Parasuraman, R., Manzey, D. H. (2010) – automation bias <span class="citation" data-cites="parasuraman2010">(<a href="../references.html#ref-parasuraman2010" role="doc-biblioref">Parasuraman and Manzey 2010</a>)</span>.</li>
+<li>Dell’Acqua, F. et al.&nbsp;(2023) – the uneven boundary of AI’s capabilities in knowledge work <span class="citation" data-cites="dellacqua2023">(<a href="../references.html#ref-dellacqua2023" role="doc-biblioref">Dell’Acqua et al. 2023</a>)</span>.</li>
+<li>NIST (2023, 2024): AI RMF 1.0 and the generative AI profile <span class="citation" data-cites="nist2023airmf nist2024genai">(<a href="../references.html#ref-nist2023airmf" role="doc-biblioref">National Institute of Standards and Technology 2023</a>, <a href="../references.html#ref-nist2024genai" role="doc-biblioref">2024</a>)</span>.</li>
+<li>Regulation (EU) 2024/1689 and its 2026 amendment <span class="citation" data-cites="euaiact2024 euomnibus2026">(<a href="../references.html#ref-euaiact2024" role="doc-biblioref">European Parliament and Council 2024</a>; <a href="../references.html#ref-euomnibus2026" role="doc-biblioref">European Commission 2026</a>)</span>.</li>
+</ul>
+</div></div>
+<div class="doboz doboz-labor"><div class="doboz-cim">Exercise</div><div class="doboz-tartalom">
+<p>In Exercise 26 of <em>Deciding in Practice</em> you can use the AI checking app (H26) to check pre-recorded AI answers and produce an error correction log. The N26 notebook runs the calculations of CASE02 and compares them with the answer of an optional external AI call (switched off by default). The outcome of the workshop is a checked workflow, an error correction log and a rejected AI proposal with the reasons for the rejection.</p>
+</div></div>
+
+
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-moffatt2024" class="csl-entry" role="listitem">
+Civil Resolution Tribunal of British Columbia. 2024. <em>Moffatt v. Air Canada, 2024 <span>BCCRT</span> 149</em>. 14 February 2024.
+</div>
+<div id="ref-dellacqua2023" class="csl-entry" role="listitem">
+Dell’Acqua, Fabrizio, Edward McFowland, Ethan R. Mollick, et al. 2023. <em>Navigating the Jagged Technological Frontier: Field Experimental Evidence of the Effects of <span>AI</span> on Knowledge Worker Productivity and Quality</em>. Working Paper Nos 24-013. Harvard Business School. <a href="https://doi.org/10.2139/ssrn.4573321">https://doi.org/10.2139/ssrn.4573321</a>.
+</div>
+<div id="ref-euomnibus2026" class="csl-entry" role="listitem">
+European Commission. 2026. <em>Digital Omnibus on <span>AI</span>: Amendments to Regulation (<span>EU</span>) 2024/1689 – Questions and Answers on the Digital Package</em>. Digital strategy website of the European Commission. <a href="https://digital-strategy.ec.europa.eu/en/faqs/digital-package">https://digital-strategy.ec.europa.eu/en/faqs/digital-package</a>.
+</div>
+<div id="ref-euaiact2024" class="csl-entry" role="listitem">
+European Parliament and Council. 2024. <em>Regulation (EU) 2024/1689 Laying down Harmonised Rules on Artificial Intelligence (Artificial Intelligence Act)</em>. Official Journal of the European Union, L series, 12 July 2024. <a href="https://eur-lex.europa.eu/eli/reg/2024/1689/oj">https://eur-lex.europa.eu/eli/reg/2024/1689/oj</a>.
+</div>
+<div id="ref-guo2017" class="csl-entry" role="listitem">
+Guo, Chuan, Geoff Pleiss, Yu Sun, and Kilian Q. Weinberger. 2017. <span>‘On Calibration of Modern Neural Networks’</span>. <em>Proceedings of the 34th International Conference on Machine Learning, PMLR</em> 70: 1321–30.
+</div>
+<div id="ref-iso42001" class="csl-entry" role="listitem">
+ISO/IEC. 2023. <em><span>ISO/IEC</span> 42001:2023 Information Technology – Artificial Intelligence – Management System</em>. International Organization for Standardization.
+</div>
+<div id="ref-ji2023" class="csl-entry" role="listitem">
+Ji, Ziwei, Nayeon Lee, Rita Frieske, et al. 2023. <span>‘Survey of Hallucination in Natural Language Generation’</span>. <em>ACM Computing Surveys</em> 55 (12): 248:1–38. <a href="https://doi.org/10.1145/3571730">https://doi.org/10.1145/3571730</a>.
+</div>
+<div id="ref-kadavath2022" class="csl-entry" role="listitem">
+<span class="nocase">Kadavath, Saurav, Tom Conerly, Amanda Askell, et al.</span> 2022. <em>Language Models (Mostly) Know What They Know</em>. arXiv:2207.05221. <a href="https://doi.org/10.48550/arXiv.2207.05221">https://doi.org/10.48550/arXiv.2207.05221</a>.
+</div>
+<div id="ref-nist2023airmf" class="csl-entry" role="listitem">
+National Institute of Standards and Technology. 2023. <em>Artificial Intelligence Risk Management Framework (AI RMF 1.0)</em>. NIST AI 100-1. NIST. <a href="https://doi.org/10.6028/NIST.AI.100-1">https://doi.org/10.6028/NIST.AI.100-1</a>.
+</div>
+<div id="ref-nist2024genai" class="csl-entry" role="listitem">
+National Institute of Standards and Technology. 2024. <em>Artificial Intelligence Risk Management Framework: Generative Artificial Intelligence Profile</em>. NIST AI 600-1. NIST. <a href="https://doi.org/10.6028/NIST.AI.600-1">https://doi.org/10.6028/NIST.AI.600-1</a>.
+</div>
+<div id="ref-parasuraman2010" class="csl-entry" role="listitem">
+Parasuraman, Raja, and Dietrich H. Manzey. 2010. <span>‘Complacency and Bias in Human Use of Automation: An Attentional Integration’</span>. <em>Human Factors</em> 52 (3): 381–410. <a href="https://doi.org/10.1177/0018720810376055">https://doi.org/10.1177/0018720810376055</a>.
+</div>
+<div id="ref-mata2023" class="csl-entry" role="listitem">
+United States District Court, Southern District of New York. 2023. <em>Mata v. Avianca, Inc., No. 22-Cv-01461 (<span>PKC</span>): Opinion and Order on Sanctions</em>. 22 June 2023.
+</div>
+</div>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/complexsystemsintelligence\.github\.io\/modellalapu-donteshozas\/en\/handbook\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../chapters/25-team.html" class="pagination-link" aria-label="Team, motivation, conflict and the leader's decision">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Team, motivation, conflict and the leader’s decision</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../chapters/27-integrated-decision.html" class="pagination-link" aria-label="The integrated decision: from the question to a conditional recommendation">
+        <span class="nav-page-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">The integrated decision: from the question to a conditional recommendation</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>© 2026 János Abonyi · University of Pannonia · CC BY-NC-SA 4.0</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/ComplexSystemsIntelligence/modellalapu-donteshozas/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></div>
+    <div class="nav-footer-right">
+<p><a href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/practice/">Deciding in Practice</a> · <a href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/practice/apps/cards.html" target="_blank" rel="noopener">Card browser</a></p>
+</div>
+  </div>
+</footer>
+
+
+
+
+<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

@@ -1,0 +1,1736 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-GB" xml:lang="en-GB"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="Open-access textbook on choosing and using models in a decision situation: from framing the problem, through multi-criteria evaluation and the modelling of uncertainty, dynamics and strategic interaction, to a decision proposal that can be checked and reviewed.">
+
+<title>7&nbsp; Criteria, measurement scales and exclusion conditions – Model-Based Decision Making</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../chapters/08-value-functions.html" rel="next">
+<link href="../chapters/06-strategy.html" rel="prev">
+<link href="../assets/logo/pe-favicon.png" rel="icon" type="image/png">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-18038207a4bfd50187eff2b2f0526436.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-8187b262a145b32fbb858808a975f018.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+<script data-goatcounter="https://complexsystemsintelligence.goatcounter.com/count" async="" src="//gc.zgo.at/count.js"></script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<meta property="og:title" content="7&nbsp; Criteria, measurement scales and exclusion conditions – Model-Based Decision Making">
+<meta property="og:description" content="Open-access textbook on choosing and using models in a decision situation: from framing the problem, through multi-criteria evaluation and the modelling of uncertainty, dynamics and strategic interaction, to a decision proposal that can be checked and reviewed.">
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/handbook/abrak/gen/terkep-07.svg">
+<meta property="og:site_name" content="Model-Based Decision Making">
+<link rel="alternate" hreflang="hu" href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/kezikonyv/fejezetek/07-kriteriumok.html"><link rel="alternate" hreflang="en" href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/handbook/chapters/07-criteria.html"><link rel="alternate" hreflang="x-default" href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/handbook/chapters/07-criteria.html"></head>
+
+<body class="nav-sidebar docked nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/">
+    <span class="navbar-title">Model-Based Decision Making</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link active" href="../index.html" aria-current="page"> 
+<span class="menu-text">Textbook</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/practice/"> 
+<span class="menu-text">Deciding in Practice</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/kezikonyv/fejezetek/07-kriteriumok.html"> 
+<span class="menu-text">Magyar</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://complexsystemsintelligence.github.io/#textbooks"> 
+<span class="menu-text">All textbooks</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+    <a href="https://github.com/ComplexSystemsIntelligence/modellalapu-donteshozas/tree/main/en/text/kezikonyv/" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+    <div class="dropdown">
+      <a href="" title="Download" id="quarto-navigation-tool-dropdown-0" class="quarto-navigation-tool dropdown-toggle px-1" data-bs-toggle="dropdown" aria-expanded="false" role="link" aria-label="Download"><i class="bi bi-download"></i></a>
+      <ul class="dropdown-menu" aria-labelledby="quarto-navigation-tool-dropdown-0">
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="../model-based-decision-making.pdf">
+              <i class="bi bi-file-pdf pe-1"></i>
+            Download PDF
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="../model-based-decision-making.epub">
+              <i class="bi bi-journal pe-1"></i>
+            Download ePub
+            </a>
+          </li>
+      </ul>
+    </div>
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/07-criteria.html">Part III – Multi-criteria decision support</a></li><li class="breadcrumb-item"><a href="../chapters/07-criteria.html"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Criteria, measurement scales and exclusion conditions</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Section">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/" class="sidebar-logo-link">
+      <img src="../assets/logo/pe-cimer-nevjel-fekvo-kek.svg" alt="University of Pannonia" class="sidebar-logo light-content py-0 d-lg-inline d-none">
+      <img src="../assets/logo/pe-cimer-nevjel-fekvo-kek.svg" alt="University of Pannonia" class="sidebar-logo dark-content py-0 d-lg-inline d-none">
+      </a>
+      </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Part I – Understanding the decision situation</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/01-models.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Why and how do we think with models?</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/02-problem.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Framing the decision problem</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/03-judgement.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Human judgement, self-knowledge and decision biases</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/04-alternatives.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Generating options and creative problem solving</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Part II – Personal and strategic overview</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/05-priorities.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Personal goals, attention and priorities</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/06-strategy.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">The strategic picture and portfolio thinking</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Part III – Multi-criteria decision support</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/07-criteria.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Criteria, measurement scales and exclusion conditions</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/08-value-functions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Value functions, weights and additive evaluation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/09-ahp.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">AHP: pairwise comparison</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/10-topsis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">TOPSIS and closeness to the ideal solution</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/11-outranking.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Outranking: PROMETHEE and ELECTRE</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/12-group-robustness.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Group decisions, sensitivity and robustness</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/13-portfolio.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Resource allocation and multi-objective optimisation</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Part IV – Uncertainty and information</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/14-decision-trees.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Decision trees, probability and the value of information</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/15-monte-carlo.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Monte Carlo simulation and uncertain consequences</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/16-deep-uncertainty.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Deep uncertainty, rare events and robust decisions</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Part V – Data, time and complex systems</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/17-data-causality.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Data, forecasting, causality and model validation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/18-system-dynamics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">System dynamics: stocks, feedback, stability and chaos</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/19-state-transitions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">State transitions and sequential decisions</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/20-diffusion.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Tipping points, diffusion and path dependence</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/21-networks.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Networks, aggregation and emergent consequences</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">Part VI – Other actors, cooperation and learning</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/22-strategic-interaction.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Strategic interactions</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/23-cooperation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Cooperation, common resources and mechanism design</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/24-learning.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Learning, collective forecasting and many-model thinking</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/25-team.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Team, motivation, conflict and the leader’s decision</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-7-label">Part VII – AI support and integrated decision practice</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/26-ai-support.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">AI support in the decision process</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/27-integrated-decision.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">The integrated decision: from the question to a conditional recommendation</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" aria-controls="quarto-sidebar-section-8" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-8-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-8" aria-labelledby="quarto-sidebar-section-8-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/a-mathematics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Mathematical background</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/b-python.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">A short guide to Python</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/c-tools.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Digital tools: apps, workbooks and notebooks</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/d-cases.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">The cases and data of the book</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/e-model-library.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">E</span>&nbsp; <span class="chapter-title">Model library</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/f-glossary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">F</span>&nbsp; <span class="chapter-title">Glossary</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#sec-kriteriumszotar" id="toc-sec-kriteriumszotar" class="nav-link active" data-scroll-target="#sec-kriteriumszotar"><span class="header-section-number">7.1</span> From the objectives tree to the criteria dictionary</a></li>
+  <li><a href="#sec-skalak" id="toc-sec-skalak" class="nav-link" data-scroll-target="#sec-skalak"><span class="header-section-number">7.2</span> Measurement scales and the direction of criteria</a></li>
+  <li><a href="#sec-kotelezo-korlat" id="toc-sec-kotelezo-korlat" class="nav-link" data-scroll-target="#sec-kotelezo-korlat"><span class="header-section-number">7.3</span> Must constraints and acceptability thresholds</a></li>
+  <li><a href="#sec-redundancia-kettos" id="toc-sec-redundancia-kettos" class="nav-link" data-scroll-target="#sec-redundancia-kettos"><span class="header-section-number">7.4</span> Redundancy, double counting and preferential dependence</a></li>
+  <li><a href="#sec-ertekelesi-tablazat" id="toc-sec-ertekelesi-tablazat" class="nav-link" data-scroll-target="#sec-ertekelesi-tablazat"><span class="header-section-number">7.5</span> The performance table, dominance and missing data</a></li>
+  <li><a href="#sec-pareto-hatekonysag" id="toc-sec-pareto-hatekonysag" class="nav-link" data-scroll-target="#sec-pareto-hatekonysag"><span class="header-section-number">7.6</span> Pareto efficiency: price, quality and time</a></li>
+  <li><a href="#sec-szubjektiv-tengelyek" id="toc-sec-szubjektiv-tengelyek" class="nav-link" data-scroll-target="#sec-szubjektiv-tengelyek"><span class="header-section-number">7.7</span> Subjective axes and preference spaces</a>
+  <ul class="collapse">
+  <li><a href="#sec-zenei-matrix" id="toc-sec-zenei-matrix" class="nav-link" data-scroll-target="#sec-zenei-matrix"><span class="header-section-number">7.7.1</span> What does “well known” mean?</a></li>
+  <li><a href="#sec-politikai-iranytu" id="toc-sec-politikai-iranytu" class="nav-link" data-scroll-target="#sec-politikai-iranytu"><span class="header-section-number">7.7.2</span> Preference space: two vendors on the beach</a></li>
+  </ul></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/ComplexSystemsIntelligence/modellalapu-donteshozas/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/07-criteria.html">Part III – Multi-criteria decision support</a></li><li class="breadcrumb-item"><a href="../chapters/07-criteria.html"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Criteria, measurement scales and exclusion conditions</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-kriteriumok" class="quarto-section-identifier"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Criteria, measurement scales and exclusion conditions</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><img src="../abrak/gen/terkep-07.svg" class="img-fluid" style="width:96.0%"></p>
+<div class="nyitokartya nyitotortenet" id="kartya-F07"><div class="nk-felirat">Opening story</div><div class="nk-cim">Eight is great</div><div class="nk-tartalom">
+<p>For decades the American bank Wells Fargo was the textbook example of cross-selling: it proudly reported how many products (current account, savings account, credit card, online service) each of its customers used on average. The target was eight products per customer, simply because <em>eight</em> rhymes with <em>great</em> <span class="citation" data-cites="senate2016">(<a href="../references.html#ref-senate2016" role="doc-biblioref">U.S. Senate Committee on Banking, Housing, and Urban Affairs 2016</a>)</span>. Branches were given daily targets, progress was checked several times a day, and bonuses and jobs depended on the numbers.</p>
+<p>The metric grew nicely. Then, in September 2016, it came out what lay behind it: according to the bank’s own analysis, between 2011 and 2015 its employees had opened some one and a half million deposit accounts and applied for more than half a million credit cards without the customers’ knowledge. The regulators imposed fines totalling 185 million dollars, the bank had by then dismissed about 5,300 employees, and the chief executive soon resigned <span class="citation" data-cites="cfpb2016 senate2016">(<a href="../references.html#ref-cfpb2016" role="doc-biblioref">Consumer Financial Protection Bureau 2016</a>; <a href="../references.html#ref-senate2016" role="doc-biblioref">U.S. Senate Committee on Banking, Housing, and Urban Affairs 2016</a>)</span> (Figure <a href="#fig-wellsfargo" class="quarto-xref"><span>7.1</span></a>).</p>
+<p>The goal, a deep and lasting customer relationship, was a good one. The metric, the number of products, was at first a good indicator of it. But when the metric itself became the goal, it came adrift from what it was supposed to measure. The British anthropologist Marilyn Strathern summed up the phenomenon in a single sentence: once a measure is turned into a target, it stops being a good measure <span class="citation" data-cites="strathern1997">(<a href="../references.html#ref-strathern1997" role="doc-biblioref">Strathern 1997</a>)</span>.</p>
+<p><strong>The point:</strong> The definition of a criterion does not merely measure reality, it also shapes it. Before you score anything, be clear about what you really want to achieve, and how the metric could be met while the goal suffers.</p>
+<p><strong>Question:</strong> Which of your metrics could be improved in a way that makes the thing it is meant to measure worse?</p>
+</div><div class="nk-lab"><span class="nk-statusz">True story, with source</span><a class="nk-gomb" href="../../practice/apps/h07-criteria.html#K02" target="_blank" rel="noopener">Try it</a></div></div>
+<div class="doboz doboz-video"><div class="doboz-cim">Video: What should you measure?</div><div class="doboz-tartalom">
+<iframe class="video-keret" src="https://www.youtube-nocookie.com/embed/c9dRVoYXWQc?rel=0" title="Video: What should you measure?" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen=""></iframe>
+<p>The chapter in a few minutes. <a href="https://youtu.be/c9dRVoYXWQc" target="_blank" rel="noopener">Watch on YouTube</a></p>
+</div></div>
+<div id="fig-wellsfargo" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-wellsfargo-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/f07-wellsfargo.svg" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-wellsfargo-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;7.1: When a metric becomes a target. A metric indicates the real goal; if quotas and bonuses are built on the metric, behaviour adapts to the metric, and the report parts company with reality.
+</figcaption>
+</figure>
+</div>
+<p>Multiple criteria decision analysis (MCDA) is the central part of this book. Over seven chapters we examine how many different and often conflicting criteria can be compared in a transparent and verifiable way. The first step is neither the weighting nor the formula, but clarifying <em>what we measure</em> and <em>what we value</em>. This chapter discusses the definition of criteria, measurement scales, must constraints and the structure of the performance table. A large share of errors arises right here, and no method, however sophisticated, can correct them afterwards.</p>
+<div class="doboz doboz-cel"><div class="doboz-cim">Learning outcomes</div><div class="doboz-tartalom">
+<p>By the end of this chapter you will be able to</p>
+<ul>
+<li>turn an objectives tree into a criteria dictionary: definition, direction, unit, range, data source and person responsible;</li>
+<li>distinguish quantitative, ordinal and categorical scales, and know which operations are permitted on them;</li>
+<li>tell apart benefit, cost and target-value criteria;</li>
+<li>apply must constraints before scoring, and document the screening so that it can be traced;</li>
+<li>recognise redundancy, double counting and preferential dependence;</li>
+<li>check for dominance, and treat missing data as a separate status;</li>
+<li>determine the Pareto front of a set of offers, interpret the trade-offs along the front, and recognise when an innovation pushes the front outwards.</li>
+</ul>
+</div></div>
+<p>The chapter begins with the path from the objectives tree to the criteria dictionary. It then discusses measurement scales and the direction of criteria, followed by must constraints and acceptability thresholds. The fourth section deals with overlaps and dependencies between criteria, the fifth with the complete performance table, dominance and missing data. The sixth section moves from dominance to the concept of the Pareto front, using an example of price, quality and delivery time, and shows how an innovation shifts the front. The chapter closes with two short positioning frameworks that show the limits of using subjective axes.</p>
+<section id="sec-kriteriumszotar" class="level2" data-number="7.1">
+<h2 data-number="7.1" class="anchored" data-anchor-id="sec-kriteriumszotar"><span class="header-section-number">7.1</span> From the objectives tree to the criteria dictionary</h2>
+<div id="fig-szotar" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-szotar-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/f07-szotar.svg" class="img-fluid figure-img" style="width:96.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-szotar-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;7.2: The “identity card” of a criterion. The criteria dictionary records six elements for every criterion; shown here is the cost criterion of CASE02.
+</figcaption>
+</figure>
+</div>
+<p>In Section <a href="02-problem.html#sec-celfa" class="quarto-xref"><span>2.2.2</span></a> we broke the objectives tree of CASE02 down into three sub-objectives and six measurable criteria. A criterion is usable if everyone understands the same thing by it and it can be measured unambiguously on the candidates. This is ensured by the <strong>criteria dictionary</strong>, which records six elements for each criterion (Figure <a href="#fig-szotar" class="quarto-xref"><span>7.2</span></a>):</p>
+<ul>
+<li><strong>definition:</strong> what exactly we measure (for example “five-year total cost of ownership at constant prices: purchase, energy, maintenance and insurance, less the residual value”);</li>
+<li><strong>direction:</strong> whether a larger or a smaller value is better, or a target value;</li>
+<li><strong>unit:</strong> million HUF, g CO₂e/km, km, days/year, number, points;</li>
+<li><strong>range and anchors:</strong> between what values the candidates fall, and against what fixed reference points we measure;</li>
+<li><strong>data source:</strong> where the value comes from (offer, measurement, estimate, expert judgement);</li>
+<li><strong>person responsible:</strong> who collects the data and who checks them.</li>
+</ul>
+<div class="doboz doboz-eset2"><div class="doboz-cim">CASE02 – The criteria dictionary</div><div class="doboz-tartalom">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Criterion</th>
+<th style="text-align: left;">Symbol</th>
+<th style="text-align: left;">Direction</th>
+<th style="text-align: left;">Unit</th>
+<th style="text-align: left;">Lower / upper anchor</th>
+<th style="text-align: left;">Data source</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Five-year total cost of ownership</td>
+<td style="text-align: left;">C1</td>
+<td style="text-align: left;">smaller is better</td>
+<td style="text-align: left;">million HUF, constant prices</td>
+<td style="text-align: left;">8 / 18</td>
+<td style="text-align: left;">offers and own calculation</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Estimated life-cycle emissions</td>
+<td style="text-align: left;">C2</td>
+<td style="text-align: left;">smaller is better</td>
+<td style="text-align: left;">g CO₂e/km</td>
+<td style="text-align: left;">0 / 200</td>
+<td style="text-align: left;">estimate with a uniform system boundary</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Range</td>
+<td style="text-align: left;">C3</td>
+<td style="text-align: left;">larger is better</td>
+<td style="text-align: left;">km</td>
+<td style="text-align: left;">200 / 600</td>
+<td style="text-align: left;">manufacturer’s data, corrected for winter</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Annual downtime</td>
+<td style="text-align: left;">C4</td>
+<td style="text-align: left;">smaller is better</td>
+<td style="text-align: left;">days/year</td>
+<td style="text-align: left;">0 / 20</td>
+<td style="text-align: left;">service statistics, estimate</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Accessible service points</td>
+<td style="text-align: left;">C5</td>
+<td style="text-align: left;">larger is better</td>
+<td style="text-align: left;">number in the region</td>
+<td style="text-align: left;">0 / 10</td>
+<td style="text-align: left;">partner lists</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Comfort score</td>
+<td style="text-align: left;">C6</td>
+<td style="text-align: left;">larger is better</td>
+<td style="text-align: left;">0–100 points</td>
+<td style="text-align: left;">0 / 100</td>
+<td style="text-align: left;">anchored rating</td>
+</tr>
+</tbody>
+</table>
+<p>Must constraint: range of at least 250 km. Anchors of the comfort scale: 0 = unacceptable for the job; 50 = meets the basic requirement; 100 = the highest level desired for the job in question. The data are synthetic.</p>
+</div></div>
+<p>The anchors are the least conspicuous elements, but among the most important ones. The anchors of C1 (HUF 8 and 18 million) are not the minimum and maximum of the candidates but a range fixed in advance: the set of values that the decision maker considers realistic for a decision of this kind. In Chapter <a href="08-value-functions.html" class="quarto-xref"><span>8</span></a> we shall see that the meaning of the weights depends on these anchors: if we narrow the range, the same weight comes to mean something else.</p>
+<div class="nyitokartya" id="kartya-K02"><div class="nk-cim">Would you choose the cheapest offer?</div><div class="nk-tartalom">
+<p>You are choosing among five mobility solutions for the next five years. At the meeting, the cheapest offer gets most of the attention. Only at the end does it turn out that the range of this vehicle is not enough even for the regular weekly job.</p>
+<p><strong>The point:</strong> The first thing to clarify is which options meet the indispensable conditions.</p>
+<p><strong>Question:</strong> Which requirement would you check before you start scoring the offers?</p>
+</div><div class="nk-lab"><span class="nk-statusz">Illustrative, fictional situation</span><a class="nk-gomb" href="../../practice/apps/h07-criteria.html#K02" target="_blank" rel="noopener">Try it</a></div></div>
+</section>
+<section id="sec-skalak" class="level2" data-number="7.2">
+<h2 data-number="7.2" class="anchored" data-anchor-id="sec-skalak"><span class="header-section-number">7.2</span> Measurement scales and the direction of criteria</h2>
+<div id="fig-skalak" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-skalak-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/f07-skalak.svg" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-skalak-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;7.3: The four measurement scales and the operations permitted on them. A weighted sum needs values measured at least on an interval scale and transformed to a common scale.
+</figcaption>
+</figure>
+</div>
+<p>Measurement is more than assigning numbers: the operations we can perform on the numbers depend on the type of scale (Figure <a href="#fig-skalak" class="quarto-xref"><span>7.3</span></a>). On a <strong>nominal</strong> (categorical) scale only equality is meaningful: “hybrid” and “electric” are neither smaller nor larger than each other. On an <strong>ordinal</strong> scale the order is meaningful but the size of the differences is not: if we measure comfort with the grades “poor, adequate, excellent”, we do not know whether the difference between adequate and excellent is the same as that between poor and adequate. On an <strong>interval scale</strong> differences can be compared, but zero is arbitrary. On a <strong>ratio scale</strong> there is a true zero, and ratios are meaningful too: 400 km is twice as much as 200 km.</p>
+<p>The practical consequence is that ordinal values (grades from 1 to 5) must not be averaged or added up with weights without thinking, because the result depends on which numbers we assigned to the grades. If we have to score all the same, we <strong>anchor</strong> the grades: we attach an observable description to each of them (“3 = in the driver’s seat, 4 hours of driving a day causes no complaints even among half of the test drivers”), and confirm with the decision maker that the differences between the grades are roughly equal. This turns the ordinal scale into an interval scale, but doing so is a <em>value judgement</em> that has to be documented.</p>
+<p>A criterion can have one of three <strong>directions</strong>. For a <strong>benefit criterion</strong> a larger value is better (range, service points), for a <strong>cost criterion</strong> a smaller one (cost, emissions, downtime). For a <strong>target-value criterion</strong> an intermediate value is the best, and value falls off in both directions: the screen size of the laptops in CASE01 is like this, because a 14-inch screen strikes the best balance between portability and comfort, a 13-inch one is already small, and a 16-inch one is heavy. A target-value criterion is given a non-monotonic value function (Chapter <a href="08-value-functions.html" class="quarto-xref"><span>8</span></a>).</p>
+<div class="doboz doboz-demo"><div class="doboz-cim">Try it: criteria editor and screening</div><div class="doboz-tartalom">
+<p>First guess how many candidates remain with a minimum range of 300 km. Then change the direction and scale of the criteria and the value of the must constraint. The app shows the screened performance table and the data quality list, and in the dominance view the dominated candidates.</p>
+</div><iframe class="beagyazott-demo" src="../../practice/apps/h07-criteria.html#K02" title="Try it: criteria editor and screening" loading="lazy" style="width:100%;height:1080px;border:1px solid #d8dee6;border-radius:4px;background:#fff"></iframe><p class="demo-lab"><a href="../../practice/apps/h07-criteria.html#K02" target="_blank" rel="noopener">Open in a new tab</a></p></div>
+</section>
+<section id="sec-kotelezo-korlat" class="level2" data-number="7.3">
+<h2 data-number="7.3" class="anchored" data-anchor-id="sec-kotelezo-korlat"><span class="header-section-number">7.3</span> Must constraints and acceptability thresholds</h2>
+<div id="fig-szuro" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-szuro-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/f07-szuro.svg" class="img-fluid figure-img" style="width:96.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-szuro-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;7.4: The place of screening in the evaluation process. A must constraint filters before scoring; an excluded candidate gets no position in the ranking, and the reason for exclusion is entered in the log of the option set.
+</figcaption>
+</figure>
+</div>
+<div class="doboz doboz-fogalom"><div class="doboz-cim">Must constraint and compensation</div><div class="doboz-tartalom">
+<p>A <strong>must constraint</strong> is a condition that every acceptable alternative has to satisfy. <strong>Compensation</strong> means that a poor result on one criterion can be offset by a good result on another. The weighted sum is <em>fully compensatory</em>: a large enough advantage on any criterion offsets any disadvantage on any other. A must constraint, by contrast, is <em>non-compensatory</em>.</p>
+</div></div>
+<p>In CASE02 candidate E is the cheapest (HUF 9 million) and the cleanest (10 g/km), and its downtime is small too. Its range, however, is only 180 km, while the long weekly trip is 240 km. If we treat range as just another criterion to be scored, E may come out on top of the ranking thanks to its excellent cost and emissions, although it cannot do the job. The minimum range is therefore a <strong>must constraint</strong>: screening excludes E before scoring (Figure <a href="#fig-szuro" class="quarto-xref"><span>7.4</span></a>).</p>
+<p>Constraints must be chosen with care, because every constraint is a strong value judgement: it claims that below the limit no other advantage counts. A good constraint has three properties. It is <strong>justified:</strong> there is a real requirement behind the limit (the 240 km weekly trip), not just habit. It is <strong>measurable:</strong> it can be decided unambiguously who meets it. And it is <strong>minimal:</strong> we introduce only as many constraints as are truly indispensable; every other consideration appears as a criterion, in a compensatory way. In Section <a href="04-alternatives.html#sec-rejtett-korlatok" class="quarto-xref"><span>4.4</span></a> we saw that an unnecessary constraint can exclude good options just as a missing constraint can let bad ones in.</p>
+<div class="doboz doboz-pelda"><div class="doboz-cim">The screening log in CASE02</div><div class="doboz-tartalom">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Candidate</th>
+<th style="text-align: right;">Range</th>
+<th style="text-align: left;">Screening</th>
+<th style="text-align: left;">Note</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">A</td>
+<td style="text-align: right;">600 km</td>
+<td style="text-align: left;">passes</td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">B</td>
+<td style="text-align: right;">550 km</td>
+<td style="text-align: left;">passes</td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">C</td>
+<td style="text-align: right;">400 km</td>
+<td style="text-align: left;">passes</td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">D</td>
+<td style="text-align: right;">450 km</td>
+<td style="text-align: left;">passes</td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">E</td>
+<td style="text-align: right;">180 km</td>
+<td style="text-align: left;"><strong>fails</strong></td>
+<td style="text-align: left;">the 240 km weekly trip cannot be made; to be re-examined if the schedule can be reorganised</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">current state</td>
+<td style="text-align: right;">520 km</td>
+<td style="text-align: left;"><strong>fails</strong></td>
+<td style="text-align: left;">would exceed the contractual mileage limit over five years</td>
+</tr>
+</tbody>
+</table>
+<p>The log also records <em>what change</em> would require an excluded candidate to be re-examined.</p>
+</div></div>
+</section>
+<section id="sec-redundancia-kettos" class="level2" data-number="7.4">
+<h2 data-number="7.4" class="anchored" data-anchor-id="sec-redundancia-kettos"><span class="header-section-number">7.4</span> Redundancy, double counting and preferential dependence</h2>
+<div id="fig-kettos" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-kettos-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/f07-kettos.svg" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-kettos-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;7.5: Recognising double counting. The financial effect of energy consumption is already included in cost; as a separate criterion it would enter the score twice. The environmental effect is a different value, so it can be a criterion in its own right.
+</figcaption>
+</figure>
+</div>
+<p>A list of criteria is good if every important consideration is on it and none appears twice. <strong>Double counting</strong> occurs when the same consequence shows up in two criteria (Figure <a href="#fig-kettos" class="quarto-xref"><span>7.5</span></a>). In CASE02 energy consumption is already included in cost C1 (the price of energy is part of the total cost of ownership). If we added consumption as a separate criterion, its financial effect would enter the score twice, and consumption would get a disproportionately large weight. Emissions C2, on the other hand, are not double counting, because they represent a different value: the environmental effect, not the cost. If we later built a carbon price into the cost, the two criteria would partly overlap, and that would have to be discussed.</p>
+<p><strong>Redundancy</strong> is a broader concept: two criteria move closely together across the candidates because they are two manifestations of the same underlying property (such as engine power and acceleration). Redundancy is not always an error, but it increases the effective weight of the underlying property. The practical test: if we merged the two criteria, would the thing we want to measure change?</p>
+<p><strong>Preferential dependence</strong> is a subtler problem. Additive evaluation (Chapter <a href="08-value-functions.html" class="quarto-xref"><span>8</span></a>) assumes that the evaluation of one criterion does not depend on the levels of the others. This is not always true: a longer range may be worth less if there are plenty of service points and charging stations, because a shorter range is then less of a nuisance. If we detect such a dependence, we have three options: redefine the criteria (for example “feasibility of the weekly route” as a single criterion), choose a model that also allows interaction, or handle the dependence with sensitivity analysis. The precise conditions of preferential independence were worked out in the classic work of multi-attribute utility theory <span class="citation" data-cites="keeney1976">(<a href="../references.html#ref-keeney1976" role="doc-biblioref">Keeney and Raiffa 1976</a>)</span>.</p>
+</section>
+<section id="sec-ertekelesi-tablazat" class="level2" data-number="7.5">
+<h2 data-number="7.5" class="anchored" data-anchor-id="sec-ertekelesi-tablazat"><span class="header-section-number">7.5</span> The performance table, dominance and missing data</h2>
+<p>After screening, the <strong>performance table</strong> (also called a consequence table) shows the raw performance of the candidates on each criterion, with units. The table for CASE02:</p>
+<div id="tbl-case02-nyers" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-case02-nyers-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;7.1: The performance table of CASE02 after screening (synthetic data)
+</figcaption>
+<div aria-describedby="tbl-case02-nyers-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Candidate</th>
+<th style="text-align: right;">C1 [million HUF]</th>
+<th style="text-align: right;">C2 [g/km]</th>
+<th style="text-align: right;">C3 [km]</th>
+<th style="text-align: right;">C4 [days/year]</th>
+<th style="text-align: right;">C5 [number]</th>
+<th style="text-align: right;">C6 [points]</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">A hybrid, purchase</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">150</td>
+<td style="text-align: right;">600</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">65</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">B plug-in hybrid, lease</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">90</td>
+<td style="text-align: right;">550</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">75</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">C electric, lease with green electricity</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">400</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">85</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">D electric, purchase</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">70</td>
+<td style="text-align: right;">450</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">80</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>Every candidate in the table has a weakness: A is the cheapest and has the longest range, but it emits the most; C is the cleanest and most comfortable, but the most expensive; D has the least downtime and the most service points, but its range is middling. This is the typical multi-criteria situation: no candidate is best at everything.</p>
+<div class="doboz doboz-fogalom"><div class="doboz-cim">Dominance</div><div class="doboz-tartalom">
+<p>Alternative <span class="math inline">\(a\)</span> <strong>dominates</strong> alternative <span class="math inline">\(b\)</span> if it is at least as good on every criterion and strictly better on at least one. Under any non-negative weighting, a dominated alternative can at best tie for first place, so it can be excluded before ranking.</p>
+</div></div>
+<p>Among the four candidates of CASE02 <strong>there is no dominance</strong>: whichever two we look at, each is better than the other on at least one criterion. This matters because it means that the final order is decided by the preferences, that is, by the weights and the value functions. Figure <a href="#fig-dominancia" class="quarto-xref"><span>7.6</span></a> also warns of a trap: if we look at only two criteria (cost and downtime), D dominates both B and C. When all six criteria are considered, however, this dominance disappears, because B and C are better than D on emissions and comfort. Dominance must therefore always be examined on the full set of criteria.</p>
+<div id="fig-dominancia" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-dominancia-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/f07-dominancia.svg" class="img-fluid figure-img" style="width:72.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-dominancia-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;7.6: Dominance on two criteria. Candidate X, which falls in the area dominated by D, can be excluded; in these two dimensions B and C also fall in the dominated area, but when all six criteria are considered they are not dominated. The axes are reversed so that better is to the right and upwards.
+</figcaption>
+</figure>
+</div>
+<p><strong>Missing data</strong> need special treatment. The most common mistake is that the spreadsheet takes an empty cell as zero: a missing downtime figure would then receive the best value (0 days), a missing range the worst (0 km). Missing data are therefore <em>a separate status</em>. We can choose among three sound procedures: obtain the data before calculating; stop the calculation affected and indicate that the result cannot be interpreted; or prepare a documented imputation scenario (for example with the most favourable and the least favourable realistic value) and see whether the ranking changes.</p>
+<div class="doboz doboz-kitekintes"><div class="doboz-cim">Transfer example: subjective rating in the choice of a laptop (CASE01)</div><div class="doboz-tartalom">
+<p>The office manager of the consulting team rates the keyboards of the laptops on a scale of 1 to 5. Before putting the ratings into a weighted sum, the manager attaches a description to each grade: 1 = unsuitable for typing for more than an hour; 3 = comfortable throughout a lecture with note-taking; 5 = comfortable even for a full day of writing. The next question is whether the difference between 3 and 4 is worth as much as that between 1 and 2. As it is not, the manager assigns an uneven value scale to the grades 1–5 (0, 40, 70, 90, 100), and enters this choice in the decision journal as well.</p>
+</div></div>
+</section>
+<section id="sec-pareto-hatekonysag" class="level2" data-number="7.6">
+<h2 data-number="7.6" class="anchored" data-anchor-id="sec-pareto-hatekonysag"><span class="header-section-number">7.6</span> Pareto efficiency: price, quality and time</h2>
+<div class="nyitokartya" id="kartya-K24"><div class="nk-cim">Fast, good or cheap?</div><div class="nk-tartalom">
+<p>Nóra opened a small bakery in the spring and would like a website. Eleven offers arrive: one is cheap but takes two months; another is fast and beautiful but costs half a month’s revenue. A friend laughs and quotes the old saying: “fast, good, cheap: pick two”.</p>
+<p><strong>The point:</strong> If one offer is at least as good as another in every respect and better in something, we can let the weaker one go without regret. What remains, the Pareto front, is the real choice; along the front there are only trade-offs.</p>
+<p><strong>Question:</strong> Which of the eleven offers would you exclude at once, and between which ones do you really have to weigh things up?</p>
+</div><div class="nk-lab"><span class="nk-statusz">Illustrative, fictional situation</span><a class="nk-gomb" href="../../practice/apps/h07-criteria.html#K24" target="_blank" rel="noopener">Try it</a></div></div>
+<div id="fig-pareto" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-pareto-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/f07-pareto.svg" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-pareto-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;7.7: The website offers in the plane of price and quality. The thick blue line is the Pareto front; below it and to its right lies the dominated area, where for every offer there is one that is both cheaper <em>and</em> better. Offers L and M, produced with a new way of working, push the front outwards (turquoise dashed line) and make four offers dominated that were non-dominated on the three criteria until then (A, B, H, K).
+</figcaption>
+</figure>
+</div>
+<p>One of the oldest lessons of project management is that cost, time and quality conflict with each other: this is the “iron triangle” <span class="citation" data-cites="atkinson1999">(<a href="../references.html#ref-atkinson1999" role="doc-biblioref">Atkinson 1999</a>)</span>. The concept of dominance from the previous section makes this lesson precise. Consider a set of alternatives <span class="math inline">\(A\)</span> and <span class="math inline">\(k\)</span> criteria, summarised by the vector <span class="math inline">\(f(a) = (f_1(a), \dots, f_k(a))\)</span>; for simplicity we want to maximise each of them (a cost criterion is taken with the opposite sign).</p>
+<div class="doboz doboz-fogalom"><div class="doboz-cim">Pareto efficiency and the Pareto front</div><div class="doboz-tartalom">
+<p>Alternative <span class="math inline">\(a\)</span> <strong>dominates</strong> <span class="math inline">\(b\)</span> (<span class="math inline">\(a \succ b\)</span>) if <span class="math inline">\(f_i(a) \ge f_i(b)\)</span> for every <span class="math inline">\(i\)</span> and <span class="math inline">\(f_j(a) &gt; f_j(b)\)</span> for at least one <span class="math inline">\(j\)</span>. Alternative <span class="math inline">\(a \in A\)</span> is <strong>Pareto efficient</strong> (non-dominated) if there is no <span class="math inline">\(b \in A\)</span> that dominates it. The set of Pareto-efficient alternatives is <span class="math display">\[
+P = \{\, a \in A : \nexists\, b \in A,\; b \succ a \,\},
+\]</span> and their image in the space of the criteria, <span class="math inline">\(f(P)\)</span>, is the <strong>Pareto front</strong>. The <strong>ideal point</strong> consists of the best attainable value on each criterion; it usually cannot be realised, because the criteria conflict.</p>
+</div></div>
+<p>The concept bears the name of the Italian economist Vilfredo Pareto, who studied a state of economic welfare in which nobody’s position can be improved without making somebody else’s worse <span class="citation" data-cites="pareto1906">(<a href="../references.html#ref-pareto1906" role="doc-biblioref">Pareto 1906</a>)</span>. Multi-objective optimisation applies the same idea to criteria: along the front, one criterion can be improved only at the expense of another <span class="citation" data-cites="ehrgott2005">(<a href="../references.html#ref-ehrgott2005" role="doc-biblioref">Ehrgott 2005</a>)</span>.</p>
+<div class="doboz doboz-pelda"><div class="doboz-cim">Eleven offers for a website</div><div class="doboz-tartalom">
+<p>Nóra’s eleven offers on three criteria:</p>
+<div id="tbl-pareto-ajanlatok" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-pareto-ajanlatok-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;7.2: Website offers by price, quality and delivery time (illustrative data)
+</figcaption>
+<div aria-describedby="tbl-pareto-ajanlatok-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 8%">
+<col style="width: 8%">
+<col style="width: 8%">
+<col style="width: 8%">
+<col style="width: 8%">
+<col style="width: 8%">
+<col style="width: 8%">
+<col style="width: 8%">
+<col style="width: 8%">
+<col style="width: 8%">
+<col style="width: 8%">
+<col style="width: 8%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Offer</th>
+<th style="text-align: right;">A</th>
+<th style="text-align: right;">B</th>
+<th style="text-align: right;">C</th>
+<th style="text-align: right;">D</th>
+<th style="text-align: right;">E</th>
+<th style="text-align: right;">F</th>
+<th style="text-align: right;">G</th>
+<th style="text-align: right;">H</th>
+<th style="text-align: right;">I</th>
+<th style="text-align: right;">J</th>
+<th style="text-align: right;">K</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">price (thousand HUF) ↓</td>
+<td style="text-align: right;">450</td>
+<td style="text-align: right;">600</td>
+<td style="text-align: right;">380</td>
+<td style="text-align: right;">520</td>
+<td style="text-align: right;">700</td>
+<td style="text-align: right;">400</td>
+<td style="text-align: right;">650</td>
+<td style="text-align: right;">480</td>
+<td style="text-align: right;">550</td>
+<td style="text-align: right;">820</td>
+<td style="text-align: right;">590</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">quality (points) ↑</td>
+<td style="text-align: right;">70</td>
+<td style="text-align: right;">85</td>
+<td style="text-align: right;">55</td>
+<td style="text-align: right;">68</td>
+<td style="text-align: right;">92</td>
+<td style="text-align: right;">52</td>
+<td style="text-align: right;">80</td>
+<td style="text-align: right;">78</td>
+<td style="text-align: right;">75</td>
+<td style="text-align: right;">95</td>
+<td style="text-align: right;">74</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">delivery time (working days) ↓</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">25</td>
+<td style="text-align: right;">40</td>
+<td style="text-align: right;">35</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">45</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">28</td>
+<td style="text-align: right;">40</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">18</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>Pairwise comparison finds four dominated offers. D is dominated by both A and H (each of them is cheaper, better and faster), F by C, G by B, and I by H. The remaining seven offers (A, B, C, E, H, J and K) form the three-dimensional Pareto front: improving on any of them in one respect means losing out in another.</p>
+</div></div>
+<p>Figure <a href="#fig-pareto" class="quarto-xref"><span>7.7</span></a> shows the offers in the plane of price and quality. Two lessons can be read from it. The first is the <strong>trade-off</strong>: as we move along the front, a quality point costs more and more. Stepping from C to A we gain 15 points for HUF 70,000 (about HUF 4,700 per point), from B to E 7 points for HUF 100,000 (about HUF 14,000), and from E to J only 3 points for HUF 120,000 (HUF 40,000 per point). The front thus shows <em>diminishing returns</em>, and at this stage the decision is about how much one more quality point is worth to us; the value functions and weights of Chapter <a href="08-value-functions.html" class="quarto-xref"><span>8</span></a> make this question measurable. The second lesson comes from offer K: in the price–quality plane it is dominated by H, yet it lies on the three-dimensional front, because it is the second fastest offer. This is the same warning as with Figure <a href="#fig-dominancia" class="quarto-xref"><span>7.6</span></a>: leaving out a criterion leads to false exclusion.</p>
+<p><strong>Innovation shifts the front.</strong> Choosing along the front always involves giving something up: we pay for better quality with time or money. Real progress is when the front itself moves towards the ideal point. Suppose two agencies make offers using a new way of working, based on templates and automated testing: L for HUF 420,000, with a quality of 80 points, in 20 days; M for HUF 520,000, with 90 points, in 15 days. The new front will be C, L, M, E and J: L dominates A and H, and M dominates B and K. Four offers that used to be efficient lose their point in a single step, although none of them has got worse; a better option has simply appeared. The same picture holds in business competition: improving operational effectiveness pushes the <strong>productivity frontier</strong> outwards, whereas strategy is about where a company positions itself on that frontier <span class="citation" data-cites="porter1996">(<a href="../references.html#ref-porter1996" role="doc-biblioref">Porter 1996</a>)</span>. The most successful new offerings often break precisely the accustomed trade-off. In the 1980s Cirque du Soleil gave up the two most expensive elements of the traditional circus, animal acts and star performers, and offered in return a theatrical experience of story, music and spectacle. It became cheaper and more valuable than its competitors at the same time, so it did not choose a point on the front but pushed the front outwards <span class="citation" data-cites="kim2005">(<a href="../references.html#ref-kim2005" role="doc-biblioref">Kim and Mauborgne 2005</a>)</span>. The methods for generating alternatives in Chapter <a href="04-alternatives.html" class="quarto-xref"><span>4</span></a> therefore do not search only along the front; they can also aim at shifting it. The Solow model in Chapter <a href="18-system-dynamics.html" class="quarto-xref"><span>18</span></a> shows the same thing for the economy as a whole.</p>
+<div class="doboz doboz-hiba"><div class="doboz-cim">A dominated alternative can influence the choice too</div><div class="doboz-tartalom">
+<p>In principle we can drop a dominated offer without a second thought, yet behavioural experiments show that its presence shifts the choice. If an offer is accompanied by a “decoy” that is slightly worse and clearly dominated by it, more people choose the dominating offer than without the decoy; this is the <em>decoy effect</em> <span class="citation" data-cites="huber1982">(<a href="../references.html#ref-huber1982" role="doc-biblioref">Huber et al. 1982</a>)</span>. It is therefore worth carrying out Pareto screening at the start of the decision, in writing, and logging the excluded offers with reasons: once the decoy has disappeared from the table, it no longer frames the comparison (cf.&nbsp;Section <a href="03-judgement.html#sec-keretezes" class="quarto-xref"><span>3.2</span></a>).</p>
+</div></div>
+<div class="doboz doboz-demo"><div class="doboz-cim">Try it: the Pareto front and how it shifts</div><div class="doboz-tartalom">
+<p>First guess how many offers remain on the three-dimensional front. Then switch axes (price–quality, price–delivery time, quality–delivery time) and watch which points land on the front in the projection. Finally, turn on the innovation: the app shows which earlier front points become dominated.</p>
+</div><iframe class="beagyazott-demo" src="../../practice/apps/h07-criteria.html#K24" title="Try it: the Pareto front and how it shifts" loading="lazy" style="width:100%;height:1150px;border:1px solid #d8dee6;border-radius:4px;background:#fff"></iframe><p class="demo-lab"><a href="../../practice/apps/h07-criteria.html#K24" target="_blank" rel="noopener">Open in a new tab</a></p></div>
+<div class="doboz doboz-pydemo"><div class="doboz-cim">Pareto screening and shifting the front</div><div class="doboz-tartalom">
+<p>The code checks dominance directly from the definition: it compares every offer with every other. The vector <code>direction</code> indicates on which criteria a smaller value is better; there the code calculates with the opposite sign, so that it can maximise everything.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>names <span class="op">=</span> <span class="bu">list</span>(<span class="st">"ABCDEFGHIJK"</span>)</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="co"># price (thousand HUF), quality (points), delivery time (working days)</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>X <span class="op">=</span> np.array([[<span class="dv">450</span>, <span class="dv">70</span>, <span class="dv">30</span>], [<span class="dv">600</span>, <span class="dv">85</span>, <span class="dv">25</span>], [<span class="dv">380</span>, <span class="dv">55</span>, <span class="dv">40</span>],</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>              [<span class="dv">520</span>, <span class="dv">68</span>, <span class="dv">35</span>], [<span class="dv">700</span>, <span class="dv">92</span>, <span class="dv">20</span>], [<span class="dv">400</span>, <span class="dv">52</span>, <span class="dv">45</span>],</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>              [<span class="dv">650</span>, <span class="dv">80</span>, <span class="dv">30</span>], [<span class="dv">480</span>, <span class="dv">78</span>, <span class="dv">28</span>], [<span class="dv">550</span>, <span class="dv">75</span>, <span class="dv">40</span>],</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>              [<span class="dv">820</span>, <span class="dv">95</span>, <span class="dv">15</span>], [<span class="dv">590</span>, <span class="dv">74</span>, <span class="dv">18</span>]], dtype<span class="op">=</span><span class="bu">float</span>)</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>direction <span class="op">=</span> np.array([<span class="op">-</span><span class="dv">1</span>, <span class="dv">1</span>, <span class="op">-</span><span class="dv">1</span>])   <span class="co"># -1: smaller is better</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> dominates(a, b, sgn):</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""True if a is at least as good as b in every respect</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="co">    and strictly better in at least one."""</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>    a, b <span class="op">=</span> a <span class="op">*</span> sgn, b <span class="op">*</span> sgn        <span class="co"># so we maximise everything</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> np.<span class="bu">all</span>(a <span class="op">&gt;=</span> b) <span class="kw">and</span> np.<span class="bu">any</span>(a <span class="op">&gt;</span> b)</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> pareto(X, sgn):</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> [i <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="bu">len</span>(X))</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>            <span class="cf">if</span> <span class="kw">not</span> <span class="bu">any</span>(dominates(X[j], X[i], sgn)</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>                       <span class="cf">for</span> j <span class="kw">in</span> <span class="bu">range</span>(<span class="bu">len</span>(X)) <span class="cf">if</span> j <span class="op">!=</span> i)]</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>front <span class="op">=</span> pareto(X, direction)</span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Pareto front:"</span>, <span class="st">" "</span>.join(names[i] <span class="cf">for</span> i <span class="kw">in</span> front))</span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="bu">len</span>(X)):</span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>    by <span class="op">=</span> [names[j] <span class="cf">for</span> j <span class="kw">in</span> <span class="bu">range</span>(<span class="bu">len</span>(X))</span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>          <span class="cf">if</span> dominates(X[j], X[i], direction)]</span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> by:</span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="ss">f"  </span><span class="sc">{</span>names[i]<span class="sc">}</span><span class="ss"> is dominated by: </span><span class="sc">{</span>by<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a><span class="co"># Innovation: two new offers using a new way of working</span></span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a>X2 <span class="op">=</span> np.vstack([X, [[<span class="dv">420</span>, <span class="dv">80</span>, <span class="dv">20</span>], [<span class="dv">520</span>, <span class="dv">90</span>, <span class="dv">15</span>]]])</span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a>names2 <span class="op">=</span> names <span class="op">+</span> [<span class="st">"L"</span>, <span class="st">"M"</span>]</span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a>front2 <span class="op">=</span> pareto(X2, direction)</span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"New front:"</span>, <span class="st">" "</span>.join(names2[i] <span class="cf">for</span> i <span class="kw">in</span> front2))</span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a><span class="co"># Front in the price–quality plane before and after the innovation</span></span>
+<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">6</span>, <span class="dv">4</span>))</span>
+<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a>ax.scatter(X2[:, <span class="dv">0</span>], X2[:, <span class="dv">1</span>], color<span class="op">=</span><span class="st">"lightgray"</span>)</span>
+<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> Y, nm, colour <span class="kw">in</span> [(X, names, <span class="st">"C0"</span>), (X2, names2, <span class="st">"C1"</span>)]:</span>
+<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a>    f2 <span class="op">=</span> <span class="bu">sorted</span>(pareto(Y[:, :<span class="dv">2</span>], direction[:<span class="dv">2</span>]), key<span class="op">=</span><span class="kw">lambda</span> i: Y[i, <span class="dv">0</span>])</span>
+<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a>    ax.step(Y[f2, <span class="dv">0</span>], Y[f2, <span class="dv">1</span>], where<span class="op">=</span><span class="st">"post"</span>, color<span class="op">=</span>colour)</span>
+<span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> i <span class="kw">in</span> f2:</span>
+<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a>        ax.annotate(nm[i], Y[i, :<span class="dv">2</span>], xytext<span class="op">=</span>(<span class="dv">4</span>, <span class="dv">4</span>),</span>
+<span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a>                    textcoords<span class="op">=</span><span class="st">"offset points"</span>)</span>
+<span id="cb1-46"><a href="#cb1-46" aria-hidden="true" tabindex="-1"></a>ax.set_xlabel(<span class="st">"price (thousand HUF)"</span>)<span class="op">;</span> ax.set_ylabel(<span class="st">"quality (points)"</span>)</span>
+<span id="cb1-47"><a href="#cb1-47" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The output: the front is A, B, C, E, H, J and K; D is dominated by A and H, F by C, G by B, and I by H. After the innovation the front is C, E, J, L and M.</p>
+</div></div>
+</section>
+<section id="sec-szubjektiv-tengelyek" class="level2" data-number="7.7">
+<h2 data-number="7.7" class="anchored" data-anchor-id="sec-szubjektiv-tengelyek"><span class="header-section-number">7.7</span> Subjective axes and preference spaces</h2>
+<p>Some criteria cannot be measured with an instrument: “familiarity”, “customer satisfaction” or “convenience” are the result of a judgement. The next two frameworks show how hard it is to put such criteria on a scale, and how much the result depends on the definition of the axis. Both are <em>illustrative positioning</em>, not measuring instruments.</p>
+<section id="sec-zenei-matrix" class="level3" data-number="7.7.1">
+<h3 data-number="7.7.1" class="anchored" data-anchor-id="sec-zenei-matrix"><span class="header-section-number">7.7.1</span> What does “well known” mean?</h3>
+<div class="nyitokartya" id="kartya-D16"><div class="nk-cim">What does it mean to be well known?</div><div class="nk-tartalom">
+<p>A product team places six of its products on two axes: how well customers know them, and how satisfied they are with them. The marketing person’s map turns out quite different from the salesperson’s, and soon the argument is about what “well known” means in the first place: that customers mention the product unprompted, or that it appears a lot in our campaigns.</p>
+<p><strong>The point:</strong> On subjective axes, placement also depends on how the axis is interpreted; the disagreement is often about the definition, not about the products.</p>
+<p><strong>Question:</strong> How would you define one of the axes so that everyone understands the same thing by it?</p>
+</div><div class="nk-lab"><span class="nk-statusz">Illustrative, fictional situation</span><a class="nk-gomb" href="../../practice/apps/h07-criteria.html#D16" target="_blank" rel="noopener">Try it</a></div></div>
+<p>The difference between the two maps is not about the products but about the axis. One person is thinking of customers’ unprompted mentions, the other of how visible the products are in advertising, and the two can give quite different orders. The same problem appears in multi-criteria evaluation when “comfort” or “user experience” is scored without anchoring. The solution is the same: every grade of the axis needs an observable description, and the method of measurement has to be written into the criteria dictionary.</p>
+<div class="doboz doboz-demo"><div class="doboz-cim">Try it: subjective axes</div><div class="doboz-tartalom">
+<p>Place six products on two subjective axes, then change the definition of the “well known” axis. Watch how much the arrangement changes, and which groupings survive.</p>
+</div><iframe class="beagyazott-demo" src="../../practice/apps/h07-criteria.html#D16" title="Try it: subjective axes" loading="lazy" style="width:100%;height:780px;border:1px solid #d8dee6;border-radius:4px;background:#fff"></iframe><p class="demo-lab"><a href="../../practice/apps/h07-criteria.html#D16" target="_blank" rel="noopener">Open in a new tab</a></p></div>
+</section>
+<section id="sec-politikai-iranytu" class="level3" data-number="7.7.2">
+<h3 data-number="7.7.2" class="anchored" data-anchor-id="sec-politikai-iranytu"><span class="header-section-number">7.7.2</span> Preference space: two vendors on the beach</h3>
+<div class="nyitokartya" id="kartya-D22"><div class="nk-cim">Are they closer, or did we just ask differently?</div><div class="nk-tartalom">
+<p>A customer survey places customer groups along two dimensions, price sensitivity and demand for convenience. Two groups end up surprisingly far apart, although they answered most questions alike. It turns out that one group took the “flexibility” question to be about delivery times, the other about paying in instalments.</p>
+<p><strong>The point:</strong> Distance in a preference space also depends on the choice of dimensions and questions.</p>
+<p><strong>Question:</strong> Rewording which question would change the distance between the two groups the most?</p>
+</div><div class="nk-lab"><span class="nk-statusz">Illustrative, fictional situation</span><a class="nk-gomb" href="../../practice/apps/h07-criteria.html#D22" target="_blank" rel="noopener">Try it</a></div></div>
+<div id="fig-hotelling" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-hotelling-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/f07-hotelling.svg" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-hotelling-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;7.8: Hotelling’s beach. For the customers it would be best if the two vendors stood at the quarter points of the beach; in competition, however, both drift towards the middle until they end up side by side.
+</figcaption>
+</figure>
+</div>
+<p>In 1929 the American economist Harold Hotelling used a simple image to explain why competing products resemble each other so much <span class="citation" data-cites="hotelling1929">(<a href="../references.html#ref-hotelling1929" role="doc-biblioref">Hotelling 1929</a>)</span>. Imagine a long beach with bathers spread evenly along it, and two ice-cream vendors who sell the same ice cream at the same price. Everyone goes to the nearer vendor. For the customers it would be best if one vendor stood a quarter of the way along the beach and the other three quarters of the way: then nobody would have to walk more than a quarter of the beach (Figure <a href="#fig-hotelling" class="quarto-xref"><span>7.8</span></a>). For the vendors, however, it pays to drift a little towards the middle, because that way they win over some of the other’s customers. In the end both stand side by side in the middle of the beach, and those lying at the two ends have to walk half its length.</p>
+<p>The beach is a one-dimensional <strong>preference space</strong>: customers and products are located along an axis, and everyone chooses the one nearest to them. The idea was later applied to political competition too, to explain why party programmes converge <span class="citation" data-cites="downs1957">(<a href="../references.html#ref-downs1957" role="doc-biblioref">Downs 1957</a>)</span>, but it is just as useful in business practice: segmentation, product positioning and pricing all think in such a space. The methodological lesson is twofold. Distance depends on the selection and interpretation of the questions, and two dimensions often hide differences that would show up in a third. In Chapter <a href="10-topsis.html" class="quarto-xref"><span>10</span></a> the TOPSIS method likewise builds on distance from an ideal point, and there too we shall see that distance depends on the scales and weights chosen.</p>
+<div class="doboz doboz-demo"><div class="doboz-cim">Try it: distance in a preference space</div><div class="doboz-tartalom">
+<p>Place two customer groups in a two-dimensional space, then modify the interpretation of the “flexibility” question. The app calculates the distance and shows which dimension is responsible for the change.</p>
+</div><iframe class="beagyazott-demo" src="../../practice/apps/h07-criteria.html#D22" title="Try it: distance in a preference space" loading="lazy" style="width:100%;height:780px;border:1px solid #d8dee6;border-radius:4px;background:#fff"></iframe><p class="demo-lab"><a href="../../practice/apps/h07-criteria.html#D22" target="_blank" rel="noopener">Open in a new tab</a></p></div>
+<div class="doboz doboz-hiba"><div class="doboz-cim">Adding up different units directly</div><div class="doboz-tartalom">
+<p>You often see a table in which millions of forints, kilometres and grades from 1 to 5 are added up directly. The result is meaningless, because it depends on the units we measured in: if cost is written in thousands of forints, it dwarfs every other criterion. Before adding up, every criterion has to be transformed to a common, interpreted scale, and this transformation is itself a value judgement. That is what the next chapter is about.</p>
+</div></div>
+<div class="doboz doboz-osszefoglalo"><div class="doboz-cim">Summary</div><div class="doboz-tartalom">
+<ul>
+<li>A criterion not only measures behaviour but also shapes it: when a metric becomes a target, it can come adrift from what it was supposed to measure.</li>
+<li>For every criterion, the criteria dictionary records the definition, the direction, the unit, the range and anchors, the data source and the person responsible.</li>
+<li>The type of measurement scale determines which operations are permitted; ordinal values may be added up only after anchoring and a documented value judgement.</li>
+<li>A criterion can be a benefit, a cost or a target-value criterion; a target-value criterion is given a non-monotonic value function.</li>
+<li>A must constraint is non-compensatory, so it filters before scoring; the constraint has to be justified, measurable and minimal, and the screening has to be logged.</li>
+<li>Double counting takes the same consequence into account twice; redundancy and preferential dependence threaten the conditions of the additive model.</li>
+<li>Dominance has to be examined on the full set of criteria; there is no dominance among the four candidates of CASE02, so the final order is decided by the preferences.</li>
+<li>Missing data are a separate status, not zero.</li>
+<li>The non-dominated alternatives form the Pareto front; along the front there are only trade-offs, and real progress is a shift of the front, which a new solution (an innovation) can bring about.</li>
+</ul>
+</div></div>
+<div class="doboz doboz-onell"><div class="doboz-cim">Check yourself</div><div class="doboz-tartalom">
+<ol type="1">
+<li>What is the difference between a must constraint and a criterion? Why is it not enough to treat range as a criterion with a large weight?</li>
+<li>On what scales do we measure the six criteria of CASE02? Which of them needed anchoring, and why?</li>
+<li>A new candidate, F: cost 11, emissions 80, range 440, downtime 4, service points 8, comfort 75. Is it dominated by any of the CASE02 candidates?</li>
+<li>An analyst would include both “consumption” and “five-year cost” as criteria. When is this double counting, and when is it not?</li>
+<li>A spreadsheet takes a missing downtime figure as zero. In which direction does this distort the result, and what should be done instead?</li>
+<li>Nóra receives a twelfth offer: HUF 500,000, 72 points, 26 working days. Does it get onto the Pareto front (alongside the eleven offers before the innovation), and if so, which offer does it make dominated?</li>
+</ol>
+<details class="megoldas"><summary>Solution</summary>
+<ol type="1">
+<li>A must constraint is a condition that every acceptable candidate has to meet; nothing compensates for violating it. A criterion is compensatory: a poor result can be offset by an advantage elsewhere. A criterion can be compensated for however large its weight, so a candidate that is cheap and clean enough could win even though it cannot do the job.</li>
+<li>C1–C5 on ratio scales (with a true zero), C6 on an anchored 0–100 scale that can be treated as an interval scale. Comfort needed anchoring because it is originally a subjective rating in grades.</li>
+<li>D dominates F: D’s cost is 11 (equal), its emissions 70 (better), its range 450 (better), its downtime 3 (better), its service points 9 (better), its comfort 80 (better). F can therefore be excluded.</li>
+<li>It is double counting if we include consumption because of its financial effect, since the price of energy is already part of the total cost of ownership. It is not if consumption represents a different value that does not appear in the cost, such as uncertainty of energy supply; that, however, has to be justified separately.</li>
+<li>Downtime is a cost criterion, so zero is the best value: the missing data give the candidate an unjustified advantage. Instead, the data should be obtained, or the calculation stopped, or the sensitivity of the ranking examined with a documented imputation scenario.</li>
+<li>It does, because none of the offers dominates it: H is cheaper and better but slower (28 &gt; 26 days); A is cheaper but worse and slower; the offers that are faster (B, E, J, K) are all more expensive. The new offer dominates D (520, 68, 35), which, however, was already dominated before, so it does not push any front point out.</li>
+</ol>
+</details>
+</div></div>
+<div class="doboz doboz-forras"><div class="doboz-cim">Further reading</div><div class="doboz-tartalom">
+<ul>
+<li>Belton, V., Stewart, T. J. (2002): <em>Multiple Criteria Decision Analysis</em>, Chapters 3–4 – problem structuring and criteria <span class="citation" data-cites="belton2002">(<a href="../references.html#ref-belton2002" role="doc-biblioref">Belton and Stewart 2002</a>)</span>.</li>
+<li>Keeney, R. L., Raiffa, H. (1976): <em>Decisions with Multiple Objectives</em> – preferential independence <span class="citation" data-cites="keeney1976">(<a href="../references.html#ref-keeney1976" role="doc-biblioref">Keeney and Raiffa 1976</a>)</span>.</li>
+<li>Dodgson, J. S. et al.&nbsp;(2009): <em>Multi-Criteria Analysis: A Manual</em> – the performance table and the practical handling of criteria <span class="citation" data-cites="dodgson2009">(<a href="../references.html#ref-dodgson2009" role="doc-biblioref">Dodgson et al. 2009</a>)</span>.</li>
+<li>HM Treasury and DESNZ (2024) – the official British guidance on multi-criteria analysis <span class="citation" data-cites="hmt2024mcda">(<a href="../references.html#ref-hmt2024mcda" role="doc-biblioref">HM Treasury and Department for Energy Security and Net Zero 2024</a>)</span>.</li>
+<li>Ehrgott, M. (2005): <em>Multicriteria Optimization</em> – the mathematical treatment of Pareto efficiency and the front <span class="citation" data-cites="ehrgott2005">(<a href="../references.html#ref-ehrgott2005" role="doc-biblioref">Ehrgott 2005</a>)</span>.</li>
+<li>U.S. Senate (2016) and CFPB (2016) – documents of the Wells Fargo case <span class="citation" data-cites="senate2016 cfpb2016">(<a href="../references.html#ref-senate2016" role="doc-biblioref">U.S. Senate Committee on Banking, Housing, and Urban Affairs 2016</a>; <a href="../references.html#ref-cfpb2016" role="doc-biblioref">Consumer Financial Protection Bureau 2016</a>)</span>.</li>
+<li>Hotelling, H. (1929): Stability in Competition – the beach and spatial competition <span class="citation" data-cites="hotelling1929">(<a href="../references.html#ref-hotelling1929" role="doc-biblioref">Hotelling 1929</a>)</span>.</li>
+<li>Porter, M. E. (1996): What is strategy? – the productivity frontier and strategic position <span class="citation" data-cites="porter1996">(<a href="../references.html#ref-porter1996" role="doc-biblioref">Porter 1996</a>)</span>.</li>
+</ul>
+</div></div>
+<div class="doboz doboz-labor"><div class="doboz-cim">Exercise</div><div class="doboz-tartalom">
+<p>In Exercise 7 of <em>Deciding in Practice</em> you can use the criteria editor (H07) to prepare the criteria dictionary of CASE02 or of a decision of your own, apply the must constraints and examine dominance; in the K24 view you can also try out the Pareto front and how it shifts. Workbook E07 contains the criteria dictionary, the data quality table and the screening log; empty cells do not turn into zeros but are flagged separately. Notebook N07 runs the Python demo of this chapter.</p>
+</div></div>
+
+
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-atkinson1999" class="csl-entry" role="listitem">
+Atkinson, Roger. 1999. <span>‘Project Management: Cost, Time and Quality, Two Best Guesses and a Phenomenon, Its Time to Accept Other Success Criteria’</span>. <em>International Journal of Project Management</em> 17 (6): 337–42. <a href="https://doi.org/10.1016/S0263-7863(98)00069-6">https://doi.org/10.1016/S0263-7863(98)00069-6</a>.
+</div>
+<div id="ref-belton2002" class="csl-entry" role="listitem">
+Belton, Valerie, and Theodor J. Stewart. 2002. <em>Multiple Criteria Decision Analysis: An Integrated Approach</em>. Kluwer Academic Publishers. <a href="https://doi.org/10.1007/978-1-4615-1495-4">https://doi.org/10.1007/978-1-4615-1495-4</a>.
+</div>
+<div id="ref-cfpb2016" class="csl-entry" role="listitem">
+Consumer Financial Protection Bureau. 2016. <em>Consent Order in the Matter of <span>Wells Fargo Bank, N.A.</span></em> 2016-CFPB-0015. Administrative Proceeding File No. 2016-CFPB-0015. <a href="https://files.consumerfinance.gov/f/documents/092016_cfpb_WFBconsentorder.pdf">https://files.consumerfinance.gov/f/documents/092016_cfpb_WFBconsentorder.pdf</a>.
+</div>
+<div id="ref-dodgson2009" class="csl-entry" role="listitem">
+Dodgson, J. S., M. Spackman, A. Pearman, and L. D. Phillips. 2009. <em>Multi-Criteria Analysis: A Manual</em>. Department for Communities; Local Government. <a href="https://www.gov.uk/government/publications/multi-criteria-analysis-manual-for-making-government-policy">https://www.gov.uk/government/publications/multi-criteria-analysis-manual-for-making-government-policy</a>.
+</div>
+<div id="ref-downs1957" class="csl-entry" role="listitem">
+Downs, Anthony. 1957. <em>An Economic Theory of Democracy</em>. Harper &amp; Row.
+</div>
+<div id="ref-ehrgott2005" class="csl-entry" role="listitem">
+Ehrgott, Matthias. 2005. <em>Multicriteria Optimization</em>. 2nd edn. Springer. <a href="https://doi.org/10.1007/3-540-27659-9">https://doi.org/10.1007/3-540-27659-9</a>.
+</div>
+<div id="ref-hmt2024mcda" class="csl-entry" role="listitem">
+HM Treasury, and Department for Energy Security and Net Zero. 2024. <em>Use of Multi-Criteria Decision Analysis in Options Appraisal of Economic Cases</em>. Green Book supplementary guidance. <a href="https://www.gov.uk/government/publications/green-book-supplementary-guidance-use-of-multi-criteria-decision-analysis">https://www.gov.uk/government/publications/green-book-supplementary-guidance-use-of-multi-criteria-decision-analysis</a>.
+</div>
+<div id="ref-hotelling1929" class="csl-entry" role="listitem">
+Hotelling, Harold. 1929. <span>‘Stability in Competition’</span>. <em>The Economic Journal</em> 39 (153): 41–57. <a href="https://doi.org/10.2307/2224214">https://doi.org/10.2307/2224214</a>.
+</div>
+<div id="ref-huber1982" class="csl-entry" role="listitem">
+Huber, Joel, John W. Payne, and Christopher Puto. 1982. <span>‘Adding Asymmetrically Dominated Alternatives: Violations of Regularity and the Similarity Hypothesis’</span>. <em>Journal of Consumer Research</em> 9 (1): 90–98. <a href="https://doi.org/10.1086/208899">https://doi.org/10.1086/208899</a>.
+</div>
+<div id="ref-keeney1976" class="csl-entry" role="listitem">
+Keeney, Ralph L., and Howard Raiffa. 1976. <em>Decisions with Multiple Objectives: Preferences and Value Tradeoffs</em>. Wiley.
+</div>
+<div id="ref-kim2005" class="csl-entry" role="listitem">
+Kim, W. Chan, and Renée Mauborgne. 2005. <em>Blue Ocean Strategy: How to Create Uncontested Market Space and Make the Competition Irrelevant</em>. Harvard Business School Press.
+</div>
+<div id="ref-pareto1906" class="csl-entry" role="listitem">
+Pareto, Vilfredo. 1906. <em>Manuale Di Economia Politica</em>. Società Editrice Libraria.
+</div>
+<div id="ref-porter1996" class="csl-entry" role="listitem">
+Porter, Michael E. 1996. <span>‘What Is Strategy?’</span> <em>Harvard Business Review</em> 74 (6): 61–78.
+</div>
+<div id="ref-strathern1997" class="csl-entry" role="listitem">
+Strathern, Marilyn. 1997. <span>‘<span>“Improving Ratings”</span>: Audit in the <span>British</span> University System’</span>. <em>European Review</em> 5 (3): 305–21.
+</div>
+<div id="ref-senate2016" class="csl-entry" role="listitem">
+U.S. Senate Committee on Banking, Housing, and Urban Affairs. 2016. <em>An Examination of <span>Wells Fargo</span>’s Unauthorized Accounts and the Regulatory Response</em>. Hearing, S. Hrg. 114-510, September 20, 2016. <a href="https://www.govinfo.gov/content/pkg/CHRG-114shrg23001/html/CHRG-114shrg23001.htm">https://www.govinfo.gov/content/pkg/CHRG-114shrg23001/html/CHRG-114shrg23001.htm</a>.
+</div>
+</div>
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/complexsystemsintelligence\.github\.io\/modellalapu-donteshozas\/en\/handbook\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../chapters/06-strategy.html" class="pagination-link" aria-label="The strategic picture and portfolio thinking">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">The strategic picture and portfolio thinking</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../chapters/08-value-functions.html" class="pagination-link" aria-label="Value functions, weights and additive evaluation">
+        <span class="nav-page-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Value functions, weights and additive evaluation</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>© 2026 János Abonyi · University of Pannonia · CC BY-NC-SA 4.0</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/ComplexSystemsIntelligence/modellalapu-donteshozas/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></div>
+    <div class="nav-footer-right">
+<p><a href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/practice/">Deciding in Practice</a> · <a href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/practice/apps/cards.html" target="_blank" rel="noopener">Card browser</a></p>
+</div>
+  </div>
+</footer>
+
+
+
+
+<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

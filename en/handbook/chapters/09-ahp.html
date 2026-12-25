@@ -1,0 +1,1273 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-GB" xml:lang="en-GB"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="Open-access textbook on choosing and using models in a decision situation: from framing the problem, through multi-criteria evaluation and the modelling of uncertainty, dynamics and strategic interaction, to a decision proposal that can be checked and reviewed.">
+
+<title>9&nbsp; AHP: pairwise comparison – Model-Based Decision Making</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../chapters/10-topsis.html" rel="next">
+<link href="../chapters/08-value-functions.html" rel="prev">
+<link href="../assets/logo/pe-favicon.png" rel="icon" type="image/png">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-18038207a4bfd50187eff2b2f0526436.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-8187b262a145b32fbb858808a975f018.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+<script data-goatcounter="https://complexsystemsintelligence.goatcounter.com/count" async="" src="//gc.zgo.at/count.js"></script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<meta property="og:title" content="9&nbsp; AHP: pairwise comparison – Model-Based Decision Making">
+<meta property="og:description" content="Open-access textbook on choosing and using models in a decision situation: from framing the problem, through multi-criteria evaluation and the modelling of uncertainty, dynamics and strategic interaction, to a decision proposal that can be checked and reviewed.">
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/handbook/abrak/gen/terkep-09.svg">
+<meta property="og:site_name" content="Model-Based Decision Making">
+<link rel="alternate" hreflang="hu" href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/kezikonyv/fejezetek/09-ahp.html"><link rel="alternate" hreflang="en" href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/handbook/chapters/09-ahp.html"><link rel="alternate" hreflang="x-default" href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/handbook/chapters/09-ahp.html"></head>
+
+<body class="nav-sidebar docked nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/">
+    <span class="navbar-title">Model-Based Decision Making</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link active" href="../index.html" aria-current="page"> 
+<span class="menu-text">Textbook</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/practice/"> 
+<span class="menu-text">Deciding in Practice</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/kezikonyv/fejezetek/09-ahp.html"> 
+<span class="menu-text">Magyar</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://complexsystemsintelligence.github.io/#textbooks"> 
+<span class="menu-text">All textbooks</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+    <a href="https://github.com/ComplexSystemsIntelligence/modellalapu-donteshozas/tree/main/en/text/kezikonyv/" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+    <div class="dropdown">
+      <a href="" title="Download" id="quarto-navigation-tool-dropdown-0" class="quarto-navigation-tool dropdown-toggle px-1" data-bs-toggle="dropdown" aria-expanded="false" role="link" aria-label="Download"><i class="bi bi-download"></i></a>
+      <ul class="dropdown-menu" aria-labelledby="quarto-navigation-tool-dropdown-0">
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="../model-based-decision-making.pdf">
+              <i class="bi bi-file-pdf pe-1"></i>
+            Download PDF
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="../model-based-decision-making.epub">
+              <i class="bi bi-journal pe-1"></i>
+            Download ePub
+            </a>
+          </li>
+      </ul>
+    </div>
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/07-criteria.html">Part III – Multi-criteria decision support</a></li><li class="breadcrumb-item"><a href="../chapters/09-ahp.html"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">AHP: pairwise comparison</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Section">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/" class="sidebar-logo-link">
+      <img src="../assets/logo/pe-cimer-nevjel-fekvo-kek.svg" alt="University of Pannonia" class="sidebar-logo light-content py-0 d-lg-inline d-none">
+      <img src="../assets/logo/pe-cimer-nevjel-fekvo-kek.svg" alt="University of Pannonia" class="sidebar-logo dark-content py-0 d-lg-inline d-none">
+      </a>
+      </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Part I – Understanding the decision situation</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/01-models.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Why and how do we think with models?</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/02-problem.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Framing the decision problem</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/03-judgement.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Human judgement, self-knowledge and decision biases</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/04-alternatives.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Generating options and creative problem solving</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Part II – Personal and strategic overview</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/05-priorities.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Personal goals, attention and priorities</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/06-strategy.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">The strategic picture and portfolio thinking</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Part III – Multi-criteria decision support</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/07-criteria.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Criteria, measurement scales and exclusion conditions</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/08-value-functions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Value functions, weights and additive evaluation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/09-ahp.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">AHP: pairwise comparison</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/10-topsis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">TOPSIS and closeness to the ideal solution</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/11-outranking.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Outranking: PROMETHEE and ELECTRE</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/12-group-robustness.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Group decisions, sensitivity and robustness</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/13-portfolio.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Resource allocation and multi-objective optimisation</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Part IV – Uncertainty and information</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/14-decision-trees.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Decision trees, probability and the value of information</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/15-monte-carlo.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Monte Carlo simulation and uncertain consequences</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/16-deep-uncertainty.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Deep uncertainty, rare events and robust decisions</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Part V – Data, time and complex systems</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/17-data-causality.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Data, forecasting, causality and model validation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/18-system-dynamics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">System dynamics: stocks, feedback, stability and chaos</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/19-state-transitions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">State transitions and sequential decisions</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/20-diffusion.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Tipping points, diffusion and path dependence</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/21-networks.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Networks, aggregation and emergent consequences</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">Part VI – Other actors, cooperation and learning</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/22-strategic-interaction.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Strategic interactions</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/23-cooperation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Cooperation, common resources and mechanism design</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/24-learning.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Learning, collective forecasting and many-model thinking</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/25-team.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Team, motivation, conflict and the leader’s decision</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-7-label">Part VII – AI support and integrated decision practice</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/26-ai-support.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">AI support in the decision process</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/27-integrated-decision.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">The integrated decision: from the question to a conditional recommendation</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" aria-controls="quarto-sidebar-section-8" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-8-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-8" aria-labelledby="quarto-sidebar-section-8-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/a-mathematics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Mathematical background</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/b-python.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">A short guide to Python</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/c-tools.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Digital tools: apps, workbooks and notebooks</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/d-cases.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">The cases and data of the book</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/e-model-library.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">E</span>&nbsp; <span class="chapter-title">Model library</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/f-glossary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">F</span>&nbsp; <span class="chapter-title">Glossary</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#sec-ahp-hierarchia" id="toc-sec-ahp-hierarchia" class="nav-link active" data-scroll-target="#sec-ahp-hierarchia"><span class="header-section-number">9.1</span> Hierarchy and comparison question</a></li>
+  <li><a href="#sec-ahp-matrix" id="toc-sec-ahp-matrix" class="nav-link" data-scroll-target="#sec-ahp-matrix"><span class="header-section-number">9.2</span> The positive reciprocal matrix and the judgement scale</a></li>
+  <li><a href="#sec-ahp-sajatvektor" id="toc-sec-ahp-sajatvektor" class="nav-link" data-scroll-target="#sec-ahp-sajatvektor"><span class="header-section-number">9.3</span> Priorities from the principal eigenvector</a></li>
+  <li><a href="#sec-ahp-konzisztencia" id="toc-sec-ahp-konzisztencia" class="nav-link" data-scroll-target="#sec-ahp-konzisztencia"><span class="header-section-number">9.4</span> Consistency index and consistency ratio</a></li>
+  <li><a href="#sec-ahp-geom" id="toc-sec-ahp-geom" class="nav-link" data-scroll-target="#sec-ahp-geom"><span class="header-section-number">9.5</span> Eigenvector and geometric mean</a></li>
+  <li><a href="#sec-ahp-vs-mavt" id="toc-sec-ahp-vs-mavt" class="nav-link" data-scroll-target="#sec-ahp-vs-mavt"><span class="header-section-number">9.6</span> Full AHP and a value model with AHP weights</a></li>
+  <li><a href="#sec-ahp-csoport" id="toc-sec-ahp-csoport" class="nav-link" data-scroll-target="#sec-ahp-csoport"><span class="header-section-number">9.7</span> Group judgement and sensitivity</a></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/ComplexSystemsIntelligence/modellalapu-donteshozas/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/07-criteria.html">Part III – Multi-criteria decision support</a></li><li class="breadcrumb-item"><a href="../chapters/09-ahp.html"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">AHP: pairwise comparison</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-ahp" class="quarto-section-identifier"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">AHP: pairwise comparison</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><img src="../abrak/gen/terkep-09.svg" class="img-fluid" style="width:96.0%"></p>
+<div class="nyitokartya nyitotortenet" id="kartya-F09"><div class="nk-felirat">Opening story</div><div class="nk-cim">Moral algebra</div><div class="nk-tartalom">
+<p>In the summer of 1772 Joseph Priestley, one of the best-known English chemists of the age, faced a difficult decision. The Earl of Shelburne had offered him a position as librarian and intellectual companion, which promised a secure income and plenty of free time for research. In Leeds, however, he lived comfortably and productively, and had never thought of moving. For months he could not decide, so he turned to his friend Benjamin Franklin for advice <span class="citation" data-cites="franklin1772">(<a href="../references.html#ref-franklin1772" role="doc-biblioref">Franklin 1772</a>)</span>.</p>
+<p>Franklin did not tell him what to do. Instead he described a method that he used himself. Divide the paper in two, write the arguments for on one side and those against on the other, and for three or four days note down whatever comes to mind. Then estimate the weight of the arguments and look for matches: if one argument on one side weighs as much as two on the other, strike out all three. If in the end nothing remains to be struck out and no new consideration occurs to you for a few days, you will see which way the scales tip. Franklin called this <em>moral</em> or <em>prudential algebra</em> (Figure <a href="#fig-franklin" class="quarto-xref"><span>9.1</span></a>).</p>
+<p>The brilliance of the method is that Franklin did not ask for absolute weights. He did not ask how much an argument is worth in itself, but <em>how much it is worth compared with another</em>. People can answer that far more reliably. In December Priestley finally accepted the offer.</p>
+<p><strong>The point:</strong> Comparing two things is easier than evaluating everything at once. Weights can be calculated from pairwise judgements, and contradictions among the judgements become visible too.</p>
+<p><strong>Question:</strong> If you compared the arguments in your next big decision in pairs, which two would cancel each other out?</p>
+</div><div class="nk-lab"><span class="nk-statusz">True story, with source</span><a class="nk-gomb" href="../../practice/apps/h09-ahp.html#K05" target="_blank" rel="noopener">Try it</a></div></div>
+<div class="doboz doboz-video"><div class="doboz-cim">Video: Compare in pairs: from judgements to weights with AHP</div><div class="doboz-tartalom">
+<iframe class="video-keret" src="https://www.youtube-nocookie.com/embed/m92ytwLO9pU?rel=0" title="Video: Compare in pairs: from judgements to weights with AHP" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen=""></iframe>
+<p>The chapter in a few minutes. <a href="https://youtu.be/m92ytwLO9pU" target="_blank" rel="noopener">Watch on YouTube</a></p>
+</div></div>
+<div id="fig-franklin" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-franklin-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/f09-franklin.svg" class="img-fluid figure-img" style="width:88.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-franklin-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;9.1: Franklin’s moral algebra. We compare the arguments in pairs: if one argument weighs as much as two on the other side, we strike out all three. What remains at the end shows which way the scales tip.
+</figcaption>
+</figure>
+</div>
+<p>Many people find it easier to say which of two things is more important, and by how much, than to give weights to six criteria at once. The <strong>analytic hierarchy process</strong> (AHP) makes Franklin’s idea precise. The American mathematician Thomas Saaty developed it in the 1970s <span class="citation" data-cites="saaty1980 saaty1990">(<a href="../references.html#ref-saaty1980" role="doc-biblioref">Saaty 1980</a>, <a href="../references.html#ref-saaty1990" role="doc-biblioref">1990</a>)</span>, and it has since become one of the most widely applied multi-criteria methods. AHP does four things (Figure <a href="#fig-ahp" class="quarto-xref"><span>9.2</span></a>): it asks for judgements in pairs (“how many times more important?”), arranges the judgements in a reciprocal matrix, calculates weights from the matrix, and measures how well the judgements fit together.</p>
+<div id="fig-ahp" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ahp-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/f09-ahp.svg" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ahp-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;9.2: The logic of AHP in one figure. Three pairwise judgements give a reciprocal matrix, the matrix gives weights, and an index shows how consistent the judgements are. The example uses the three groups of objectives of CASE02.
+</figcaption>
+</figure>
+</div>
+<p>This chapter presents all three steps, and also what to watch out for when weights obtained with AHP are used in an additive value model.</p>
+<div class="doboz doboz-cel"><div class="doboz-cim">Learning outcomes</div><div class="doboz-tartalom">
+<p>By the end of this chapter you will be able to</p>
+<ul>
+<li>arrange a decision problem in a hierarchy, and word the comparison question correctly;</li>
+<li>build a positive reciprocal pairwise comparison matrix, and check the reciprocal property;</li>
+<li>calculate priorities with the principal eigenvector and with the geometric mean, and explain the difference between the two;</li>
+<li>calculate and interpret the consistency index and the consistency ratio;</li>
+<li>distinguish full AHP from a value model with AHP weights;</li>
+<li>aggregate group judgements, and name the two ways of doing so.</li>
+</ul>
+</div></div>
+<p>The chapter begins with the hierarchy and the comparison question, because here too a good question is a precondition of a correct result. It then discusses the pairwise comparison matrix, the calculation of priorities and the measurement of consistency. The fourth section compares the eigenvector and geometric mean procedures, the fifth examines the relationship between AHP weights and swing weights, and the last one deals with group judgements.</p>
+<section id="sec-ahp-hierarchia" class="level2" data-number="9.1">
+<h2 data-number="9.1" class="anchored" data-anchor-id="sec-ahp-hierarchia"><span class="header-section-number">9.1</span> Hierarchy and comparison question</h2>
+<p>The first step of AHP is to arrange the decision problem in a <strong>hierarchy</strong>: the overall goal at the top, the groups of objectives below it, the criteria below those, and the alternatives at the lowest level. This is essentially the objectives tree of Section <a href="02-problem.html#sec-celfa" class="quarto-xref"><span>2.2.2</span></a>, with the level of the alternatives added. At each level we compare the elements that belong to the same parent in pairs, with respect to that parent: the three groups of objectives with respect to the overall goal, the two criteria of economy with respect to economy, and so on.</p>
+<p>The wording of the question is of key importance. The question “how much more important is economy than environmental impact?” falls into the same trap as the rangeless importance question in Section <a href="08-value-functions.html#sec-swing" class="quarto-xref"><span>8.2</span></a>: it does not say <em>how large</em> a difference in economy and environmental impact we are talking about. A well-worded question refers to the ranges: “in our decision, how much more important is the cost difference between the candidates (HUF 8–18 million) than the difference in emissions (0–200 g/km)?” This brings the AHP judgement close to the swing judgement.</p>
+</section>
+<section id="sec-ahp-matrix" class="level2" data-number="9.2">
+<h2 data-number="9.2" class="anchored" data-anchor-id="sec-ahp-matrix"><span class="header-section-number">9.2</span> The positive reciprocal matrix and the judgement scale</h2>
+<div class="nyitokartya" id="kartya-K05"><div class="nk-cim">How much more important?</div><div class="nk-tartalom">
+<p>Three groups of objectives need weights: economy, environment, usability. It is hard to compare three at once, but for any two of them you can easily say which is more important, and roughly by how much.</p>
+<p><strong>The point:</strong> Weights can be calculated from pairwise judgements, and the consistency of the judgements can be measured too.</p>
+<p><strong>Question:</strong> How many times more important is economy to you than environmental impact in this decision?</p>
+</div><div class="nk-lab"><span class="nk-statusz">Illustrative, fictional situation</span><a class="nk-gomb" href="../../practice/apps/h09-ahp.html#K05" target="_blank" rel="noopener">Try it</a></div></div>
+<p>We collect the pairwise judgements in an <span class="math inline">\(n\times n\)</span> <strong>pairwise comparison matrix</strong>. Element <span class="math inline">\(a_{ij}\)</span> expresses how many times more important element <span class="math inline">\(i\)</span> is than element <span class="math inline">\(j\)</span>. AHP uses a <strong>judgement scale</strong> from 1 to 9 (Figure <a href="#fig-ahp-skala" class="quarto-xref"><span>9.3</span></a>): 1 means equal importance, 3 moderately, 5 strongly, 7 very strongly and 9 extremely more important, while the even numbers are intermediate grades <span class="citation" data-cites="saaty1980">(<a href="../references.html#ref-saaty1980" role="doc-biblioref">Saaty 1980</a>)</span>.</p>
+<div id="fig-ahp-skala" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ahp-skala-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/f09-skala.svg" class="img-fluid figure-img" style="width:92.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ahp-skala-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;9.3: Saaty’s judgement scale. Even values are intermediate grades; the reverse comparison receives the reciprocal value.
+</figcaption>
+</figure>
+</div>
+<div class="doboz doboz-fogalom"><div class="doboz-cim">Positive reciprocal matrix</div><div class="doboz-tartalom">
+<p>A matrix <span class="math inline">\(A = (a_{ij})\)</span> is <strong>positive reciprocal</strong> if all its elements are positive, <span class="math inline">\(a_{ji} = 1/a_{ij}\)</span> and <span class="math inline">\(a_{ii} = 1\)</span>. For an <span class="math inline">\(n\times n\)</span> matrix it is therefore enough to give <span class="math inline">\(n(n-1)/2\)</span> judgements: three for three elements, fifteen for six. The matrix is <strong>consistent</strong> if <span class="math inline">\(a_{ik} = a_{ij}\,a_{jk}\)</span> for every <span class="math inline">\(i, j, k\)</span>: if A is twice as important as B, and B twice as important as C, then A is four times as important as C.</p>
+</div></div>
+<div class="doboz doboz-pelda"><div class="doboz-cim">A consistent matrix</div><div class="doboz-tartalom">
+<p>The matrix <span class="math display">\[
+A = \begin{pmatrix} 1 &amp; 2 &amp; 4 \\ 1/2 &amp; 1 &amp; 2 \\ 1/4 &amp; 1/2 &amp; 1 \end{pmatrix}
+\]</span> is consistent: <span class="math inline">\(a_{13} = 4 = a_{12}\,a_{23} = 2\cdot2\)</span>. In a consistent matrix every column is proportional to the same weight vector; here the first column is <span class="math inline">\((1,\ 1/2,\ 1/4)\)</span>, normalised <span class="math inline">\((4/7,\ 2/7,\ 1/7) \approx (0.571,\ 0.286,\ 0.143)\)</span>. This is the priority vector.</p>
+</div></div>
+</section>
+<section id="sec-ahp-sajatvektor" class="level2" data-number="9.3">
+<h2 data-number="9.3" class="anchored" data-anchor-id="sec-ahp-sajatvektor"><span class="header-section-number">9.3</span> Priorities from the principal eigenvector</h2>
+<p>Real judgements are rarely fully consistent: someone may say that A is twice as important as B and B twice as important as C, and yet call A only three times as important as C, not exactly four times. In such a case there is no weight vector that reproduces every judgement exactly. AHP therefore calculates the priorities from the <strong>principal right eigenvector</strong> of the matrix, which takes all the judgements into account at once:</p>
+<p><span id="eq-ahp-sajat"><span class="math display">\[
+A\,w = \lambda_{\max}\,w, \qquad \sum_i w_i = 1 ,
+\tag{9.1}\]</span></span></p>
+<p>where <span class="math inline">\(\lambda_{\max}\)</span> is the largest eigenvalue. By the Perron–Frobenius theorem, a positive matrix has a unique largest positive eigenvalue with a positive eigenvector. For a consistent matrix <span class="math inline">\(\lambda_{\max} = n\)</span>, and the eigenvector is the weight vector above; the less consistent the matrix, the more <span class="math inline">\(\lambda_{\max}\)</span> exceeds <span class="math inline">\(n\)</span>. A simple way to approximate the eigenvector is <strong>power iteration</strong>: we repeatedly multiply an arbitrary positive starting vector by <span class="math inline">\(A\)</span> and normalise it, until the change falls below a fixed threshold. Workbook E09 uses the simpler geometric mean, which for a <span class="math inline">\(3\times 3\)</span> matrix gives exactly the principal eigenvector (Section <a href="#sec-ahp-geom" class="quarto-xref"><span>9.5</span></a>).</p>
+<div class="doboz doboz-eset2"><div class="doboz-cim">CASE02 – Weighting the groups of objectives with AHP</div><div class="doboz-tartalom">
+<p>The finance director compares the three groups of objectives. In the director’s judgement, economy is three times as important as the environment, usability is also three times as important as the environment, and economy and usability are equally important. The matrix <span class="math display">\[
+\begin{pmatrix} 1 &amp; 3 &amp; 1 \\ 1/3 &amp; 1 &amp; 1/3 \\ 1 &amp; 3 &amp; 1 \end{pmatrix}
+\]</span> is consistent (<span class="math inline">\(a_{13} = 1 = a_{12}\,a_{23} = 3\cdot\tfrac13\)</span>), the priority vector is <span class="math inline">\((3/7,\ 1/7,\ 3/7) \approx (0.429,\ 0.143,\ 0.429)\)</span>, and <span class="math inline">\(\lambda_{\max} = 3\)</span> (Figure <a href="#fig-ahp-paros" class="quarto-xref"><span>9.4</span></a>, left).</p>
+</div></div>
+</section>
+<section id="sec-ahp-konzisztencia" class="level2" data-number="9.4">
+<h2 data-number="9.4" class="anchored" data-anchor-id="sec-ahp-konzisztencia"><span class="header-section-number">9.4</span> Consistency index and consistency ratio</h2>
+<p>AHP measures the consistency of the judgements with two indicators:</p>
+<p><span id="eq-ahp-ci"><span class="math display">\[
+\text{CI} = \frac{\lambda_{\max} - n}{n - 1}, \qquad \text{CR} = \frac{\text{CI}}{\text{RI}_n} ,
+\tag{9.2}\]</span></span></p>
+<p>where <span class="math inline">\(\text{RI}_n\)</span> is the <strong>random index</strong>: the average CI of randomly filled <span class="math inline">\(n\times n\)</span> reciprocal matrices. In the original table of the method, <span class="math inline">\(\text{RI}_3 = 0.58\)</span>, <span class="math inline">\(\text{RI}_4 = 0.90\)</span>, <span class="math inline">\(\text{RI}_5 = 1.12\)</span> and <span class="math inline">\(\text{RI}_6 = 1.24\)</span> <span class="citation" data-cites="saaty1980">(<a href="../references.html#ref-saaty1980" role="doc-biblioref">Saaty 1980</a>)</span>. Other authors have published slightly different tables, so the table used always has to be named. The often quoted limit <span class="math inline">\(\text{CR} \le 0.10\)</span> is a <em>practical indicator</em>, not a statistical test. For matrices with one or two elements CR is not defined: a single judgement cannot be inconsistent with itself.</p>
+<div class="doboz doboz-pelda"><div class="doboz-cim">Judgements that run in a circle</div><div class="doboz-tartalom">
+<p>According to another participant, economy is three times as important as the environment and the environment three times as important as usability, but usability is twice as important as economy. The judgements run in a circle (Figure <a href="#fig-ahp-paros" class="quarto-xref"><span>9.4</span></a>, right). The matrix is <span class="math display">\[
+\begin{pmatrix} 1 &amp; 3 &amp; 1/2 \\ 1/3 &amp; 1 &amp; 3 \\ 2 &amp; 1/3 &amp; 1 \end{pmatrix},
+\]</span> for which <span class="math inline">\(\lambda_{\max} = 4.002\)</span>, <span class="math inline">\(\text{CI} = (4.002 - 3)/2 = 0.501\)</span> and <span class="math inline">\(\text{CR} = 0.501/0.58 = 0.864\)</span>. The priority vector <span class="math inline">\((0.379,\ 0.331,\ 0.289)\)</span> is almost uniform: the circular judgements cancel each other out. The high CR signals that the judgements have to be reconsidered.</p>
+</div></div>
+<div id="fig-ahp-paros" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ahp-paros-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/f09-paros.svg" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ahp-paros-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;9.4: Consistent and circular pairwise judgements. The arrow points from the more important element to the less important one, and the number is the strength of the judgement. The consistency ratio signals the contradiction, but does not say which judgement should be changed.
+</figcaption>
+</figure>
+</div>
+<div class="doboz doboz-hiba"><div class="doboz-cim">A low CR does not prove correctness</div><div class="doboz-tartalom">
+<p>The consistency ratio measures only whether the judgements agree <em>with each other</em>. Even a fully consistent matrix can be wrong if the decision maker consistently misjudges, or if the question was asked without a range. Conversely, a slightly higher CR is not necessarily a problem: with four or five elements, real judgements are rarely fully consistent. A high CR is an invitation to talk: in which judgement is the deviation largest, and why?</p>
+</div></div>
+<div class="doboz doboz-demo"><div class="doboz-cim">Try it: AHP judgements</div><div class="doboz-tartalom">
+<p>First guess what the CR will be if you reverse the third judgement. Then set the three pairwise judgements with the sliders. The app calculates the eigenvector and geometric mean priorities, <span class="math inline">\(\lambda_{\max}\)</span>, CI and CR, and shows which judgement deviates most from the value implied by the others.</p>
+</div><iframe class="beagyazott-demo" src="../../practice/apps/h09-ahp.html#K05" title="Try it: AHP judgements" loading="lazy" style="width:100%;height:1020px;border:1px solid #d8dee6;border-radius:4px;background:#fff"></iframe><p class="demo-lab"><a href="../../practice/apps/h09-ahp.html#K05" target="_blank" rel="noopener">Open in a new tab</a></p></div>
+</section>
+<section id="sec-ahp-geom" class="level2" data-number="9.5">
+<h2 data-number="9.5" class="anchored" data-anchor-id="sec-ahp-geom"><span class="header-section-number">9.5</span> Eigenvector and geometric mean</h2>
+<p>Besides the eigenvector, the other widespread way of calculating priorities is the <strong>geometric mean of the rows</strong>: we multiply the elements of each row, take the <span class="math inline">\(n\)</span>-th root, and normalise <span class="citation" data-cites="crawford1985">(<a href="../references.html#ref-crawford1985" role="doc-biblioref">Crawford and Williams 1985</a>)</span>:</p>
+<p><span id="eq-ahp-geom"><span class="math display">\[
+w_i = \frac{\left(\prod_{j=1}^n a_{ij}\right)^{1/n}}{\sum_k \left(\prod_{j=1}^n a_{kj}\right)^{1/n}} .
+\tag{9.3}\]</span></span></p>
+<p>For a consistent matrix the two procedures give the same result. For an inconsistent one they generally differ slightly; for a <span class="math inline">\(3\times 3\)</span> matrix, however, the two always coincide, as the circular example above also shows. The geometric mean has two advantages: it is simple to calculate (a single formula in a spreadsheet), and it is the solution of the logarithmic least squares method, so it can also be interpreted statistically. The eigenvector is the original computation of the method, and the consistency index builds on it as well. The basic procedure of this book is the principal eigenvector; we present the geometric mean for comparison, and notebook N09 calculates both.</p>
+</section>
+<section id="sec-ahp-vs-mavt" class="level2" data-number="9.6">
+<h2 data-number="9.6" class="anchored" data-anchor-id="sec-ahp-vs-mavt"><span class="header-section-number">9.6</span> Full AHP and a value model with AHP weights</h2>
+<p>AHP is applied in two ways, and it is important to name which one we are using.</p>
+<ul>
+<li><strong>Full AHP</strong> makes pairwise comparisons at every level of the hierarchy, including the alternatives: “in the mobility decision, how much better is A than B in terms of cost?” The priorities of the alternatives are added up with the weights of the criteria.</li>
+<li>A <strong>value model with AHP weights</strong> determines only the weights of the criteria by pairwise comparison, and evaluates the alternatives with value functions, as in Chapter <a href="08-value-functions.html" class="quarto-xref"><span>8</span></a>.</li>
+</ul>
+<p>A well-known and disputed property of full AHP is that adding a new, even irrelevant alternative can change the order of the existing ones (<em>rank reversal</em>). In 1983 two British researchers showed this with a startlingly simple example: if an exact copy of one of the existing candidates is added to the list, the order of the other two can be reversed, although nothing new has been learned about them. The phenomenon stems from the way the priorities are normalised <span class="citation" data-cites="belton1983">(<a href="../references.html#ref-belton1983" role="doc-biblioref">Belton and Gear 1983</a>)</span>. In a value model with AHP weights and fixed anchors it does not occur, because the values of the alternatives do not depend on each other.</p>
+<div id="fig-ahp-hierarchia" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ahp-hierarchia-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/f09-hierarchia.svg" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ahp-hierarchia-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;9.5: The hierarchy of CASE02 with local priorities obtained by AHP and the global weights calculated from them. A global weight is the product of the priority of the group of objectives and the local priority.
+</figcaption>
+</figure>
+</div>
+<p>In CASE02 the weights of the groups of objectives are <span class="math inline">\((0.429,\ 0.143,\ 0.429)\)</span>. If the finance director considers cost twice as important as downtime within economy, and range twice as important as service points and as comfort within usability, the global weights are: cost 0.286, downtime 0.143, emissions 0.143, range 0.214, service points and comfort 0.107 each (Figure <a href="#fig-ahp-hierarchia" class="quarto-xref"><span>9.5</span></a>). With these weights the additive values are A 73.39, D 73.04, B 71.07 and C 62.32, so <strong>A takes the lead</strong>, just ahead of D.</p>
+<p>The deviation from the baseline weights (cost 0.35, range 0.15) has two sources. One is that the pairwise judgements give range a larger weight than the baseline does; in Section <a href="08-value-functions.html#sec-erzekenyseg-additiv" class="quarto-xref"><span>8.4</span></a> we saw that A moves ahead once the weight of range exceeds 0.1853. The other is that the AHP questions did not refer to the ranges, so it is not clear whether the judgements express the same trade-off as the swing weights. The lesson is not that one procedure is good and the other bad, but that the discrepancy has to be cleared up with the decision maker: which judgement better reflects their true trade-offs?</p>
+</section>
+<section id="sec-ahp-csoport" class="level2" data-number="9.7">
+<h2 data-number="9.7" class="anchored" data-anchor-id="sec-ahp-csoport"><span class="header-section-number">9.7</span> Group judgement and sensitivity</h2>
+<p>If several participants give pairwise judgements, there are two ways to aggregate them <span class="citation" data-cites="forman1998">(<a href="../references.html#ref-forman1998" role="doc-biblioref">Forman and Peniwati 1998</a>)</span>. In the <strong>aggregation of individual judgements</strong> (AIJ) we form a single matrix from the element-by-element geometric mean of the participants’ judgements, and calculate priorities from that. The geometric mean is the only mean that preserves the reciprocal property <span class="citation" data-cites="aczel1983">(<a href="../references.html#ref-aczel1983" role="doc-biblioref">Aczél and Saaty 1983</a>)</span>. In the <strong>aggregation of individual priorities</strong> (AIP) everyone gets their own priority vector, and we average these. AIJ is justified when the group acts as a single joint decision maker; AIP when the individuals are separate decision makers whose views we want to compare.</p>
+<div class="doboz doboz-pelda"><div class="doboz-cim">Aggregating two participants</div><div class="doboz-tartalom">
+<p>The priorities of the finance director are <span class="math inline">\((0.429,\ 0.143,\ 0.429)\)</span>. According to the sustainability officer, economy and environment are equally important, and usability is twice as important as either; the officer’s priorities are <span class="math inline">\((0.25,\ 0.25,\ 0.50)\)</span>. The geometric mean of the judgements (AIJ) gives <span class="math inline">\((0.334,\ 0.193,\ 0.473)\)</span>, the arithmetic mean of the priorities (AIP) <span class="math inline">\((0.339,\ 0.196,\ 0.464)\)</span>. The difference here is small, but the method of aggregation always has to be named. Instead of merging the weights, it is often more informative to examine the individual profiles separately as well; Chapter <a href="12-group-robustness.html" class="quarto-xref"><span>12</span></a> does this.</p>
+</div></div>
+<div class="doboz doboz-kitekintes"><div class="doboz-cim">Transfer example: project priorities with two stakeholder profiles (CASE03)</div><div class="doboz-tartalom">
+<p>In evaluating the eight projects of CASE03, the chief financial officer and the sustainability officer compare two groups of objectives, the benefit and the contribution to sustainability. According to the chief financial officer the benefit is three times as important (<span class="math inline">\(0.75\)</span>, <span class="math inline">\(0.25\)</span>); according to the sustainability officer the two are equally important (<span class="math inline">\(0.5\)</span>, <span class="math inline">\(0.5\)</span>). The two profiles give different project rankings. In Chapter <a href="13-portfolio.html" class="quarto-xref"><span>13</span></a> we shall see that the ranking of the projects and the package that can actually be funded may differ, so for the final decision it is the packages that have to be compared.</p>
+</div></div>
+<div class="doboz doboz-osszefoglalo"><div class="doboz-cim">Summary</div><div class="doboz-tartalom">
+<ul>
+<li>Franklin’s moral algebra and AHP build on the same insight: comparing two things is easier and more reliable than giving absolute weights.</li>
+<li>AHP arranges the problem in a hierarchy, calculates priorities from pairwise judgements, and measures the consistency of the judgements.</li>
+<li>The pairwise comparison matrix is positive reciprocal; it is consistent if every judgement follows from the others (<span class="math inline">\(a_{ik} = a_{ij}a_{jk}\)</span>).</li>
+<li>The priorities are given by the principal right eigenvector; for a consistent matrix <span class="math inline">\(\lambda_{\max} = n\)</span>, and <span class="math inline">\(\text{CI} = (\lambda_{\max}-n)/(n-1)\)</span>, <span class="math inline">\(\text{CR} = \text{CI}/\text{RI}_n\)</span>; the limit of 0.10 is a practical indicator, and the RI table used has to be named.</li>
+<li>A low CR does not prove that the judgements are correct; a high CR is an invitation to talk.</li>
+<li>The geometric mean procedure is simpler, and for a <span class="math inline">\(3\times3\)</span> matrix it coincides with the eigenvector.</li>
+<li>Full AHP and a value model with AHP weights are different procedures; rank reversal can occur in full AHP.</li>
+<li>AHP judgements without a range may express a different trade-off from swing weights; in CASE02, A takes the lead with the AHP weights.</li>
+<li>Group judgements can be aggregated by the geometric mean of the judgements (AIJ) or by averaging the priorities (AIP); the method has to be named.</li>
+</ul>
+</div></div>
+<div class="doboz doboz-onell"><div class="doboz-cim">Check yourself</div><div class="doboz-tartalom">
+<ol type="1">
+<li>How many independent judgements are needed for a 5×5 pairwise comparison matrix?</li>
+<li>Is the following matrix consistent: <span class="math inline">\(a_{12} = 2\)</span>, <span class="math inline">\(a_{23} = 3\)</span>, <span class="math inline">\(a_{13} = 5\)</span>? If not, what value of <span class="math inline">\(a_{13}\)</span> would make it so?</li>
+<li>The largest eigenvalue of a 4×4 matrix is 4.24. What are CI and CR with Saaty’s table?</li>
+<li>What is the difference between full AHP and a value model with AHP weights, and in which of them can rank reversal occur?</li>
+<li>An analyst says that CR = 0.03 proves that the group’s weights are correct. What would you object?</li>
+</ol>
+<details class="megoldas"><summary>Solution</summary>
+<ol type="1">
+<li><span class="math inline">\(n(n-1)/2 = 5\cdot4/2 = 10\)</span> judgements.</li>
+<li>No, because <span class="math inline">\(a_{12}\,a_{23} = 6 \ne 5\)</span>. It would be consistent if <span class="math inline">\(a_{13} = 6\)</span>.</li>
+<li><span class="math inline">\(\text{CI} = (4.24 - 4)/3 = 0.08\)</span>; <span class="math inline">\(\text{CR} = 0.08/0.90 \approx 0.089\)</span>, below the practical limit of 0.10.</li>
+<li>Full AHP compares the alternatives in pairs as well, and normalises their priorities; a value model with AHP weights determines only the criteria weights by pairwise comparison, and evaluates the alternatives with value functions that have fixed anchors. Rank reversal can occur in full AHP.</li>
+<li>CR measures only the internal consistency of the judgements, not their correctness. A set of judgements that is consistently wrong, or that answers a question asked without a range, can be consistent too. The trade-offs have to be checked separately with the decision maker.</li>
+</ol>
+</details>
+</div></div>
+<div class="doboz doboz-forras"><div class="doboz-cim">Further reading</div><div class="doboz-tartalom">
+<ul>
+<li>Franklin, B. (1772): letter to Joseph Priestley – the description of moral algebra <span class="citation" data-cites="franklin1772">(<a href="../references.html#ref-franklin1772" role="doc-biblioref">Franklin 1772</a>)</span>.</li>
+<li>Saaty, T. L. (1980): <em>The Analytic Hierarchy Process</em>; Saaty, T. L. (1990): How to make a decision – the original descriptions of the method <span class="citation" data-cites="saaty1980 saaty1990">(<a href="../references.html#ref-saaty1980" role="doc-biblioref">Saaty 1980</a>, <a href="../references.html#ref-saaty1990" role="doc-biblioref">1990</a>)</span>.</li>
+<li>Crawford, G., Williams, C. (1985) – the geometric mean procedure <span class="citation" data-cites="crawford1985">(<a href="../references.html#ref-crawford1985" role="doc-biblioref">Crawford and Williams 1985</a>)</span>.</li>
+<li>Aczél, J., Saaty, T. L. (1983); Forman, E., Peniwati, K. (1998) – the aggregation of group judgements <span class="citation" data-cites="aczel1983 forman1998">(<a href="../references.html#ref-aczel1983" role="doc-biblioref">Aczél and Saaty 1983</a>; <a href="../references.html#ref-forman1998" role="doc-biblioref">Forman and Peniwati 1998</a>)</span>.</li>
+<li>Belton, V., Gear, T. (1983) – the problem of rank reversal <span class="citation" data-cites="belton1983">(<a href="../references.html#ref-belton1983" role="doc-biblioref">Belton and Gear 1983</a>)</span>.</li>
+</ul>
+</div></div>
+<div class="doboz doboz-labor"><div class="doboz-cim">Exercise</div><div class="doboz-tartalom">
+<p>In Exercise 9 of <em>Deciding in Practice</em> you can use the AHP app (H09) to enter pairwise judgements and examine the priorities and the consistency. Workbook E09 calculates the priorities without macros, from the geometric means of the rows (for a <span class="math inline">\(3\times 3\)</span> matrix this equals the principal eigenvector), and notebook N09 compares the eigenvector and geometric mean procedures and checks the result of the workbook.</p>
+</div></div>
+
+
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-aczel1983" class="csl-entry" role="listitem">
+Aczél, János, and Thomas L. Saaty. 1983. <span>‘Procedures for Synthesizing Ratio Judgements’</span>. <em>Journal of Mathematical Psychology</em> 27 (1): 93–102. <a href="https://doi.org/10.1016/0022-2496(83)90028-7">https://doi.org/10.1016/0022-2496(83)90028-7</a>.
+</div>
+<div id="ref-belton1983" class="csl-entry" role="listitem">
+Belton, Valerie, and Tony Gear. 1983. <span>‘On a Short-Coming of Saaty’s Method of Analytic Hierarchies’</span>. <em>Omega</em> 11 (3): 228–30. <a href="https://doi.org/10.1016/0305-0483(83)90047-6">https://doi.org/10.1016/0305-0483(83)90047-6</a>.
+</div>
+<div id="ref-crawford1985" class="csl-entry" role="listitem">
+Crawford, Gordon, and Cindy Williams. 1985. <span>‘A Note on the Analysis of Subjective Judgment Matrices’</span>. <em>Journal of Mathematical Psychology</em> 29 (4): 387–405. <a href="https://doi.org/10.1016/0022-2496(85)90002-1">https://doi.org/10.1016/0022-2496(85)90002-1</a>.
+</div>
+<div id="ref-forman1998" class="csl-entry" role="listitem">
+Forman, Ernest, and Kirti Peniwati. 1998. <span>‘Aggregating Individual Judgments and Priorities with the Analytic Hierarchy Process’</span>. <em>European Journal of Operational Research</em> 108 (1): 165–69. <a href="https://doi.org/10.1016/S0377-2217(97)00244-0">https://doi.org/10.1016/S0377-2217(97)00244-0</a>.
+</div>
+<div id="ref-franklin1772" class="csl-entry" role="listitem">
+Franklin, Benjamin. 1772. <em>Letter to <span>Joseph Priestley</span>, 19 September 1772</em>. The Papers of Benjamin Franklin, vol. 19, Yale University Press, 1975, pp. 299–300; Founders Online, National Archives. <a href="https://founders.archives.gov/documents/Franklin/01-19-02-0200">https://founders.archives.gov/documents/Franklin/01-19-02-0200</a>.
+</div>
+<div id="ref-saaty1980" class="csl-entry" role="listitem">
+Saaty, Thomas L. 1980. <em>The Analytic Hierarchy Process</em>. McGraw-Hill.
+</div>
+<div id="ref-saaty1990" class="csl-entry" role="listitem">
+Saaty, Thomas L. 1990. <span>‘How to Make a Decision: The Analytic Hierarchy Process’</span>. <em>European Journal of Operational Research</em> 48 (1): 9–26. <a href="https://doi.org/10.1016/0377-2217(90)90057-I">https://doi.org/10.1016/0377-2217(90)90057-I</a>.
+</div>
+</div>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/complexsystemsintelligence\.github\.io\/modellalapu-donteshozas\/en\/handbook\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../chapters/08-value-functions.html" class="pagination-link" aria-label="Value functions, weights and additive evaluation">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Value functions, weights and additive evaluation</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../chapters/10-topsis.html" class="pagination-link" aria-label="TOPSIS and closeness to the ideal solution">
+        <span class="nav-page-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">TOPSIS and closeness to the ideal solution</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>© 2026 János Abonyi · University of Pannonia · CC BY-NC-SA 4.0</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/ComplexSystemsIntelligence/modellalapu-donteshozas/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></div>
+    <div class="nav-footer-right">
+<p><a href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/practice/">Deciding in Practice</a> · <a href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/practice/apps/cards.html" target="_blank" rel="noopener">Card browser</a></p>
+</div>
+  </div>
+</footer>
+
+
+
+
+<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

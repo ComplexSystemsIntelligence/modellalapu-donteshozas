@@ -1,0 +1,1464 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="hu" xml:lang="hu"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="Nyílt hozzáférésű tankönyv arról, hogyan válasszunk és használjunk modelleket egy döntési helyzetben: a probléma megfogalmazásától a többkritériumos értékelésen, a bizonytalanság, a dinamika és a stratégiai kölcsönhatás modellezésén át az ellenőrizhető, felülvizsgálható döntési javaslatig.">
+
+<title>14&nbsp; Döntési fák, valószínűség és az információ értéke – Modellalapú döntéshozatal</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../fejezetek/15-monte-carlo.html" rel="next">
+<link href="../fejezetek/13-portfolio.html" rel="prev">
+<link href="../assets/logo/pe-favicon.png" rel="icon" type="image/png">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-18038207a4bfd50187eff2b2f0526436.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-8187b262a145b32fbb858808a975f018.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Nincs találat",
+    "search-matching-documents-text": "találat",
+    "search-copy-link-title": "Keresési hivatkozás másolása",
+    "search-hide-matches-text": "További találatok elrejtése",
+    "search-more-match-text": "további találat ebben a fejezetben",
+    "search-more-matches-text": "további találat ebben a fejezetben",
+    "search-clear-button-title": "Törlés",
+    "search-text-placeholder": "Keresés a könyvben",
+    "search-detached-cancel-button-title": "Mégse",
+    "search-submit-button-title": "Keresés",
+    "search-label": "Keresés"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+<script data-goatcounter="https://complexsystemsintelligence.goatcounter.com/count" async="" src="//gc.zgo.at/count.js"></script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<meta property="og:title" content="14&nbsp; Döntési fák, valószínűség és az információ értéke – Modellalapú döntéshozatal">
+<meta property="og:description" content="Nyílt hozzáférésű tankönyv arról, hogyan válasszunk és használjunk modelleket egy döntési helyzetben: a probléma megfogalmazásától a többkritériumos értékelésen, a bizonytalanság, a dinamika és a stratégiai kölcsönhatás modellezésén át az ellenőrizhető, felülvizsgálható döntési javaslatig.">
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/kezikonyv/abrak/gen/terkep-14.svg">
+<meta property="og:site_name" content="Modellalapú döntéshozatal">
+<link rel="alternate" hreflang="hu" href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/kezikonyv/fejezetek/14-dontesi-fak.html"><link rel="alternate" hreflang="en" href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/handbook/chapters/14-decision-trees.html"><link rel="alternate" hreflang="x-default" href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/handbook/chapters/14-decision-trees.html"></head>
+
+<body class="nav-sidebar docked nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/">
+    <span class="navbar-title">Modellalapú döntéshozatal</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Navigáció ki/be" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link active" href="../index.html" aria-current="page"> 
+<span class="menu-text">Tankönyv</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/"> 
+<span class="menu-text">Döntés közben</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/handbook/chapters/14-decision-trees.html"> 
+<span class="menu-text">English</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://complexsystemsintelligence.github.io/#textbooks"> 
+<span class="menu-text">Összes tankönyv</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+    <a href="https://github.com/ComplexSystemsIntelligence/modellalapu-donteshozas/tree/main/kezikonyv/" title="Forráskód" class="quarto-navigation-tool px-1" aria-label="Forráskód"><i class="bi bi-github"></i></a>
+    <div class="dropdown">
+      <a href="" title="Letöltés" id="quarto-navigation-tool-dropdown-0" class="quarto-navigation-tool dropdown-toggle px-1" data-bs-toggle="dropdown" aria-expanded="false" role="link" aria-label="Letöltés"><i class="bi bi-download"></i></a>
+      <ul class="dropdown-menu" aria-labelledby="quarto-navigation-tool-dropdown-0">
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="../modellalapu-donteshozas.pdf">
+              <i class="bi bi-file-pdf pe-1"></i>
+            Letöltés PDF
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="../modellalapu-donteshozas.epub">
+              <i class="bi bi-journal pe-1"></i>
+            Letöltés ePub
+            </a>
+          </li>
+      </ul>
+    </div>
+</div>
+            <div id="quarto-search" class="" title="Keresés"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Oldalsáv ki/be" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../fejezetek/14-dontesi-fak.html">IV. rész – Bizonytalanság és információ</a></li><li class="breadcrumb-item"><a href="../fejezetek/14-dontesi-fak.html"><span class="chapter-number">14.</span>&nbsp; <span class="chapter-title">Döntési fák, valószínűség és az információ értéke</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Section">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/" class="sidebar-logo-link">
+      <img src="../assets/logo/pe-cimer-nevjel-fekvo-kek.svg" alt="Pannon Egyetem" class="sidebar-logo light-content py-0 d-lg-inline d-none">
+      <img src="../assets/logo/pe-cimer-nevjel-fekvo-kek.svg" alt="Pannon Egyetem" class="sidebar-logo dark-content py-0 d-lg-inline d-none">
+      </a>
+      </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Előszó</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">I. rész – A döntési helyzet megértése</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/01-modellek.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1.</span>&nbsp; <span class="chapter-title">Miért és hogyan gondolkodunk modellekkel?</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/02-problema.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2.</span>&nbsp; <span class="chapter-title">A döntési probléma megfogalmazása</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/03-itelet.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3.</span>&nbsp; <span class="chapter-title">Emberi ítélet, önismeret és döntési torzítások</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/04-alternativak.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4.</span>&nbsp; <span class="chapter-title">Lehetőségek előállítása és kreatív problémamegoldás</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">II. rész – Személyes és stratégiai áttekintés</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/05-prioritasok.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5.</span>&nbsp; <span class="chapter-title">Személyes célok, figyelem és prioritások</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/06-strategia.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6.</span>&nbsp; <span class="chapter-title">Stratégiai helyzetkép és portfóliógondolkodás</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">III. rész – Többkritériumos döntéstámogatás</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/07-kriteriumok.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7.</span>&nbsp; <span class="chapter-title">Kritériumok, mérési skálák és kizáró feltételek</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/08-ertekfuggvenyek.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8.</span>&nbsp; <span class="chapter-title">Értékfüggvények, súlyok és additív értékelés</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/09-ahp.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9.</span>&nbsp; <span class="chapter-title">AHP: páronkénti összehasonlítás</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/10-topsis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10.</span>&nbsp; <span class="chapter-title">TOPSIS és az ideális megoldás közelsége</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/11-outranking.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11.</span>&nbsp; <span class="chapter-title">Outranking: PROMETHEE és ELECTRE</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/12-csoport-robusztussag.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12.</span>&nbsp; <span class="chapter-title">Csoportos döntés, érzékenység és robusztusság</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/13-portfolio.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13.</span>&nbsp; <span class="chapter-title">Erőforrás-elosztás és többcélú optimalizálás</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">IV. rész – Bizonytalanság és információ</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/14-dontesi-fak.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">14.</span>&nbsp; <span class="chapter-title">Döntési fák, valószínűség és az információ értéke</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/15-monte-carlo.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15.</span>&nbsp; <span class="chapter-title">Monte Carlo-szimuláció és bizonytalan következmények</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/16-mely-bizonytalansag.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16.</span>&nbsp; <span class="chapter-title">Mély bizonytalanság, ritka esemény és robusztus döntés</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">V. rész – Adatok, idő és összetett rendszerek</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/17-adatok-oksag.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17.</span>&nbsp; <span class="chapter-title">Adatok, előrejelzés, okság és modellvalidálás</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/18-idobeli-kovetkezmenyek.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18.</span>&nbsp; <span class="chapter-title">Rendszerdinamika: készletek, visszacsatolás, stabilitás és káosz</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/19-allapotvaltasok.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19.</span>&nbsp; <span class="chapter-title">Állapotváltások és szekvenciális döntések</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/20-diffuzio.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20.</span>&nbsp; <span class="chapter-title">Fordulópontok, diffúzió és útfüggőség</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/21-halozatok.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21.</span>&nbsp; <span class="chapter-title">Hálózatok, aggregáció és emergens következmények</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">VI. rész – Más szereplők, együttműködés és tanulás</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/22-strategiai-kolcsonhatas.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22.</span>&nbsp; <span class="chapter-title">Stratégiai kölcsönhatások</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/23-egyuttmukodes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23.</span>&nbsp; <span class="chapter-title">Együttműködés, közös erőforrás és mechanizmustervezés</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/24-tanulas.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24.</span>&nbsp; <span class="chapter-title">Tanulás, közös előrejelzés és többmodellű gondolkodás</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/25-csapat.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25.</span>&nbsp; <span class="chapter-title">Csapat, motiváció, konfliktus és vezetői döntés</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-7-label">VII. rész – MI-támogatás és integrált döntési gyakorlat</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/26-mi-tamogatas.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26.</span>&nbsp; <span class="chapter-title">MI-támogatás a döntési folyamatban</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/27-integralt-muhely.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">27.</span>&nbsp; <span class="chapter-title">Integrált döntés: a kérdéstől a feltételes ajánlásig</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../irodalom.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Irodalom</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" aria-controls="quarto-sidebar-section-8" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-8-label">Függelékek</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-8" aria-labelledby="quarto-sidebar-section-8-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fuggelek/a-matematika.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A.</span>&nbsp; <span class="chapter-title">Matematikai alapok</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fuggelek/b-python.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B.</span>&nbsp; <span class="chapter-title">Rövid Python-útmutató</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fuggelek/c-eszkozok.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">C.</span>&nbsp; <span class="chapter-title">Digitális eszközök: alkalmazások, munkafüzetek és notebookok</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fuggelek/d-esetek.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">D.</span>&nbsp; <span class="chapter-title">A könyv esetei és adatai</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fuggelek/e-modelltar.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">E.</span>&nbsp; <span class="chapter-title">Modelltár</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fuggelek/f-fogalomtar.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">F.</span>&nbsp; <span class="chapter-title">Fogalomtár</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Ezen az oldalon</h2>
+   
+  <ul>
+  <li><a href="#sec-fa-elemei" id="toc-sec-fa-elemei" class="nav-link active" data-scroll-target="#sec-fa-elemei"><span class="header-section-number">14.1.</span> A döntési fa felépítése</a>
+  <ul class="collapse">
+  <li><a href="#sec-valoszinuseg" id="toc-sec-valoszinuseg" class="nav-link" data-scroll-target="#sec-valoszinuseg"><span class="header-section-number">14.1.1.</span> Valószínűség, feltételes valószínűség és várható érték</a></li>
+  <li><a href="#sec-elojelek" id="toc-sec-elojelek" class="nav-link" data-scroll-target="#sec-elojelek"><span class="header-section-number">14.1.2.</span> Költségek és előjelek a fa útjain</a></li>
+  </ul></li>
+  <li><a href="#sec-visszagongyolites" id="toc-sec-visszagongyolites" class="nav-link" data-scroll-target="#sec-visszagongyolites"><span class="header-section-number">14.2.</span> Mit kezdj egy kész fával?</a>
+  <ul class="collapse">
+  <li><a href="#sec-rollback" id="toc-sec-rollback" class="nav-link" data-scroll-target="#sec-rollback"><span class="header-section-number">14.2.1.</span> Visszagöngyölítés</a></li>
+  <li><a href="#sec-dontesi-kuszob" id="toc-sec-dontesi-kuszob" class="nav-link" data-scroll-target="#sec-dontesi-kuszob"><span class="header-section-number">14.2.2.</span> Feltételes döntési szabály és küszöb</a></li>
+  <li><a href="#sec-ki-mit-ertekel" id="toc-sec-ki-mit-ertekel" class="nav-link" data-scroll-target="#sec-ki-mit-ertekel"><span class="header-section-number">14.2.3.</span> Ki mit tart fontosnak?</a></li>
+  <li><a href="#sec-fa-forgatokonyv" id="toc-sec-fa-forgatokonyv" class="nav-link" data-scroll-target="#sec-fa-forgatokonyv"><span class="header-section-number">14.2.4.</span> Forgatókönyvek a fán</a></li>
+  </ul></li>
+  <li><a href="#sec-hasznossag" id="toc-sec-hasznossag" class="nav-link" data-scroll-target="#sec-hasznossag"><span class="header-section-number">14.3.</span> Kockázati attitűd és várható hasznosság</a></li>
+  <li><a href="#sec-prior-poszterior" id="toc-sec-prior-poszterior" class="nav-link" data-scroll-target="#sec-prior-poszterior"><span class="header-section-number">14.4.</span> Bayes-frissítés: mit jelent egy új jelzés?</a>
+  <ul class="collapse">
+  <li><a href="#sec-alaprata" id="toc-sec-alaprata" class="nav-link" data-scroll-target="#sec-alaprata"><span class="header-section-number">14.4.1.</span> Előzetes és utólagos valószínűség</a></li>
+  <li><a href="#sec-termeszetes-gyakorisag" id="toc-sec-termeszetes-gyakorisag" class="nav-link" data-scroll-target="#sec-termeszetes-gyakorisag"><span class="header-section-number">14.4.2.</span> Természetes gyakoriságok és Bayes-tábla</a></li>
+  </ul></li>
+  <li><a href="#sec-informacio" id="toc-sec-informacio" class="nav-link" data-scroll-target="#sec-informacio"><span class="header-section-number">14.5.</span> Mennyit ér az információ?</a>
+  <ul class="collapse">
+  <li><a href="#sec-mikor-adat" id="toc-sec-mikor-adat" class="nav-link" data-scroll-target="#sec-mikor-adat"><span class="header-section-number">14.5.1.</span> Mikor érdemes további adatot gyűjteni?</a></li>
+  </ul></li>
+  <li><a href="#sec-kimenetel-ujra" id="toc-sec-kimenetel-ujra" class="nav-link" data-scroll-target="#sec-kimenetel-ujra"><span class="header-section-number">14.6.</span> Kimenetel és döntésminőség</a></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/ComplexSystemsIntelligence/modellalapu-donteshozas/edit/main/kezikonyv/fejezetek/14-dontesi-fak.qmd" class="toc-action"><i class="bi bi-github"></i>Oldal szerkesztése</a></li><li><a href="https://github.com/ComplexSystemsIntelligence/modellalapu-donteshozas/issues/new" class="toc-action"><i class="bi empty"></i>Hiba vagy javaslat bejelentése</a></li><li><a href="https://github.com/ComplexSystemsIntelligence/modellalapu-donteshozas/blob/main/kezikonyv/fejezetek/14-dontesi-fak.qmd" class="toc-action"><i class="bi empty"></i>Forrás megtekintése</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../fejezetek/14-dontesi-fak.html">IV. rész – Bizonytalanság és információ</a></li><li class="breadcrumb-item"><a href="../fejezetek/14-dontesi-fak.html"><span class="chapter-number">14.</span>&nbsp; <span class="chapter-title">Döntési fák, valószínűség és az információ értéke</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-dontesi-fak" class="quarto-section-identifier"><span class="chapter-number">14.</span>&nbsp; <span class="chapter-title">Döntési fák, valószínűség és az információ értéke</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><img src="../abrak/gen/terkep-14.svg" class="img-fluid" style="width:96.0%"></p>
+<div class="nyitokartya nyitotortenet" id="kartya-F14"><div class="nk-felirat">Nyitótörténet</div><div class="nk-cim">Június 5., hajnali négy óra</div><div class="nk-tartalom">
+<p>1944 júniusában Dwight D. Eisenhower tábornok, a szövetséges erők főparancsnoka a történelem legnagyobb partraszállásáról döntött. A dagály, a hold és a hajnali fény csak néhány napon volt megfelelő: június 5., 6. és 7. körül, utána legközelebb csak két hét múlva. A kiszemelt nap június 5. volt. Június 4-én hajnalban azonban a fő meteorológus, James Stagg skót meteorológus vihart jelzett, és Eisenhower egy nappal elhalasztotta az indulást <span class="citation" data-cites="stagg1971">(<a href="../irodalom.html#ref-stagg1971" role="doc-biblioref">Stagg 1971</a>)</span>.</p>
+<p>Június 4-én este, miközben odakint zuhogott az eső és fújt a szél, Stagg új hírrel érkezett: a viharban rövid szünet várható június 6-ára. Június 5-én hajnalban, a portsmouth-i főhadiszálláson Eisenhower röviden végiggondolta a lehetőségeket. Ha most elindul, és Staggnek igaza van, a partraszállás nehéz, de lehetséges. Ha Stagg téved, a csapatok viharban, szétszórva érnek partot. Ha halaszt, két hétig kell várni, miközben a hatalmas sereg titka kiszivároghat – és senki sem tudja, milyen idő lesz június 19-én. Eisenhower a halasztás helyett az indulást választotta <span class="citation" data-cites="ross2014">(<a href="../irodalom.html#ref-ross2014" role="doc-biblioref">Ross 2014</a>)</span> (<a href="#fig-dday" class="quarto-xref"><span>14.1</span></a>. ábra).</p>
+<p>Június 6-án az idő valóban elviselhetőre fordult. Június 19-én pedig, a következő lehetséges időpontban, a csatornán évtizedek óta nem látott vihar tört ki, amely napokra megbénította a partraszállás utánpótlását, és az egyik mesterséges kikötőt teljesen tönkretette.</p>
+<p>Eisenhower a döntés napján egy rövid üzenetet is írt, arra az esetre, ha a partraszállás kudarcba fullad: abban egyedül magára vállalta a felelősséget. Az üzenet a zsebében maradt <span class="citation" data-cites="eisenhower1944">(<a href="../irodalom.html#ref-eisenhower1944" role="doc-biblioref">Eisenhower 1944</a>)</span>.</p>
+<p><strong>A lényeg:</strong> Bizonytalan helyzetben a döntés egy fa: választások és véletlen események váltják egymást. A jó döntés azon múlik, mit tudsz a döntés pillanatában, mennyire valószínűek az egyes kimenetelek, és mennyit érnek neked – nem azon, mi történik végül.</p>
+<p><strong>Kérdés:</strong> Melyik nagy döntésedben volt olyan információ, amely megváltoztatta, mit teszel – és mennyit fizettél volna előre érte?</p>
+</div><div class="nk-lab"><span class="nk-statusz">Valós történet, forrással</span><a class="nk-gomb" href="../../gyakorlat/alkalmazasok/h14-dontesi-fa.html#K12" target="_blank" rel="noopener">Próbáld ki</a></div></div>
+<div class="doboz doboz-video"><div class="doboz-cim">Videó: Hogyan dönts, ha nem lehetsz biztos?</div><div class="doboz-tartalom">
+<iframe class="video-keret" src="https://www.youtube-nocookie.com/embed/ycgT0WQxfbY?rel=0&amp;hl=hu&amp;cc_load_policy=1&amp;cc_lang_pref=hu" title="Videó: Hogyan dönts, ha nem lehetsz biztos?" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen=""></iframe>
+<p>A fejezet gondolatmenete néhány percben: angol nyelvű videó magyar felirattal. <a href="https://youtu.be/ycgT0WQxfbY" target="_blank" rel="noopener">Megnyitás a YouTube-on</a></p>
+</div></div>
+<div id="fig-dday" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-dday-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/f14-dday.svg" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-dday-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<span class="abraszam">14.1. ábra.</span> 1944. június 5., hajnal: a döntés fája. A négyzet a döntés, a körök a véletlen események. Az előrejelzés a döntés előtt érkezett, ezért a fa bal oldalára kerül; az időjárás és a titok sorsa a döntés után dől el.
+</figcaption>
+</figure>
+</div>
+<p>Az eddigi fejezetekben a jelöltek következményeit ismertnek tekintettük: tudtuk, mennyibe kerül egy jármű és mekkora a hatótávja. A valóságban a következmények gyakran bizonytalanok, és azon múlnak, mi történik a döntés után: megérkezik-e időben egy szállítmány, sikeres lesz-e egy pilot, emelkedik-e az energiaár. A könyv negyedik része a bizonytalanság kezelésével foglalkozik. Ez a fejezet az alapeszközt, a <strong>döntési fát</strong> mutatja be: hogyan rajzolj fel egy bizonytalan döntést, hogyan számold ki, melyik ág éri meg jobban, hogyan vedd figyelembe, mennyire kerülöd a kockázatot, hogyan frissítsd a becsléseidet egy új jelzés hatására, és mennyit érdemes fizetni egy információért, mielőtt döntesz.</p>
+<div class="doboz doboz-cel"><div class="doboz-cim">Tanulási eredmények</div><div class="doboz-tartalom">
+<p>A fejezet végére képes leszel</p>
+<ul>
+<li>egy bizonytalan döntést döntési fába rendezni, és megkülönböztetni a döntési és a véletlen csomópontot;</li>
+<li>feltételes valószínűségekkel és várható értékkel számolni, és helyesen könyvelni a költségeket a fa útjain;</li>
+<li>egy fát visszafelé kiértékelni, feltételes döntési szabályt megfogalmazni és döntési küszöböt számolni;</li>
+<li>megmagyarázni a kockázati attitűdöt, és várható hasznossággal, biztos egyenértékkel számolni;</li>
+<li>természetes gyakoriságokkal és Bayes-táblával frissíteni egy valószínűséget, és elkerülni az alapráta elhanyagolását;</li>
+<li>kiszámítani a tökéletes (EVPI) és a részleges (EVSI) információ várható értékét, és megindokolni, mikor érdemes további adatot gyűjteni;</li>
+<li>elkülöníteni a döntés minőségét a kimeneteltől.</li>
+</ul>
+</div></div>
+<p>A fejezet négy nagy részből áll. Az elsőben a döntési fa felépítését és kiértékelését tanulod meg egy egyszerű szállítási döntésen: a csomópontokat, a valószínűségeket, a költségek könyvelését, a visszagöngyölítést és a döntési küszöböt. A második rész azt mutatja meg, mit kezdj azzal, hogy a kockázat nem mindenkinek ugyanannyit ér: a hasznosságot és a biztos egyenértéket. A harmadik rész a Bayes-frissítésé: hogyan változtassa meg egy új jelzés a becslésedet. A negyedik rész a kettőt összeköti, és megmutatja, mennyit ér egy információ, mielőtt döntesz. A fejezet a kimenetel és a döntésminőség különbségével zárul.</p>
+<section id="sec-fa-elemei" class="level2" data-number="14.1">
+<h2 data-number="14.1" class="anchored" data-anchor-id="sec-fa-elemei"><span class="header-section-number">14.1.</span> A döntési fa felépítése</h2>
+<div id="fig-dontesi-fa" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-dontesi-fa-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/f14-fa.svg" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-dontesi-fa-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<span class="abraszam">14.2. ábra.</span> A döntési fa három építőköve egy egyszerű szállítási döntésen. A végpontokon a teljes út nettó költsége áll; a véletlen csomópont várható költsége 360, a döntési csomópontban a kisebb várható költségű ág nyer.
+</figcaption>
+</figure>
+</div>
+<p>A döntési fa a döntések és a bizonytalan események időbeli sorrendjét ábrázolja balról jobbra haladva <span class="citation" data-cites="raiffa1968 clemen2014">(<a href="../irodalom.html#ref-raiffa1968" role="doc-biblioref">Raiffa 1968</a>; <a href="../irodalom.html#ref-clemen2014" role="doc-biblioref">Clemen és Reilly 2014</a>)</span>. Három építőköve van (<a href="#fig-dontesi-fa" class="quarto-xref"><span>14.2</span></a>. ábra).</p>
+<ul>
+<li><strong>Döntési csomópont</strong> (négyzet): itt te választasz; az ágak a lehetséges alternatívák.</li>
+<li><strong>Véletlen csomópont</strong> (kör): itt a környezet „választ”; az ágak a lehetséges <strong>események</strong> vagy <strong>állapotok</strong>, valószínűségükkel. Egy véletlen csomópont ágainak valószínűsége együtt 1.</li>
+<li><strong>Végpont</strong> (háromszög): itt a teljes út következménye áll, például a nettó költség vagy a nettó haszon.</li>
+</ul>
+<p>A fa sorrendje nem formai kérdés. Ami egy döntési csomóponttól balra van, azt a döntés pillanatában már tudod; ami jobbra, azt még nem. Eisenhower fáján Stagg előrejelzése a döntés előtt érkezett, ezért balra került; az időjárás tényleges alakulása a döntés után dőlt el, ezért jobbra. Ha egy információ a döntés előtt érkezik, a véletlen csomópont a döntési csomópont elé kerül, és ez megváltoztatja a fa értékét. A fejezet negyedik része éppen ezt használja ki.</p>
+<div class="doboz doboz-eset"><div class="doboz-cim">Szállítás a vásárra</div><div class="doboz-tartalom">
+<p>Egy gépgyártó cég egy nemzetközi szakvásárra viszi az új bemutatógépét. A közúti szállítás 200 ezer forintba kerül, de a tapasztalatok szerint 0,4 az esélye, hogy a határátkelők és a torlódások miatt nem ér oda a megnyitóra; ekkor az utolsó pillanatban egy pótpéldányt kell légi futárral küldeni, újabb 400 ezer forintért. A légi szállítás eleve 400 ezer forint, és biztosan időben érkezik. A számértékek szemléltetők.</p>
+</div></div>
+<section id="sec-valoszinuseg" class="level3" data-number="14.1.1">
+<h3 data-number="14.1.1" class="anchored" data-anchor-id="sec-valoszinuseg"><span class="header-section-number">14.1.1.</span> Valószínűség, feltételes valószínűség és várható érték</h3>
+<p>A döntési fában a valószínűségek kétféle forrásból jöhetnek. Lehetnek <strong>gyakoriságon</strong> alapulók: a szállítmányok az esetek 40%-ában késtek, amikor ezen az útvonalon a vásár idején szállítottak. És lehetnek <strong>szubjektívek</strong>: egy tapasztalt szakértő 60%-ra becsli egy pilot sikerét, vagy egy meteorológus azt mondja, „nagy eséllyel” lesz szünet a viharban. A szubjektív valószínűség a döntéselméletben teljes jogú fogalom, ha következetes, és ha kifejezetten rögzítjük, kinek a becslése, és min alapul <span class="citation" data-cites="raiffa1968">(<a href="../irodalom.html#ref-raiffa1968" role="doc-biblioref">Raiffa 1968</a>)</span>. A valószínűségek az <a href="../fuggelek/a-matematika.html" class="quarto-xref"><span>A</span></a>. függelékben összefoglalt szabályoknak engedelmeskednek.</p>
+<p>A <strong>feltételes valószínűség</strong> <span class="math inline">\(P(B \mid A)\)</span> annak esélye, hogy <span class="math inline">\(B\)</span> bekövetkezik, ha tudjuk, hogy <span class="math inline">\(A\)</span> bekövetkezett. A döntési fa egy véletlen csomópontjának valószínűségei mindig feltételesek az odáig vezető út eseményeire: annak esélye, hogy egy pilot után a teljes bevezetés sikeres lesz, attól függ, hogyan sikerült a pilot.</p>
+<div class="doboz doboz-fogalom"><div class="doboz-cim">Várható érték</div><div class="doboz-tartalom">
+<p>Egy véletlen csomópont <strong>várható értéke</strong> a kimenetelek valószínűségekkel súlyozott átlaga: <span class="math inline">\(E[X] = \sum_k p_k\,x_k\)</span>. A várható érték egy hosszú távú átlag: ha ugyanezt a döntést sokszor, egymástól függetlenül meghoznád, a kimenetelek átlaga ehhez tartana.</p>
+</div></div>
+</section>
+<section id="sec-elojelek" class="level3" data-number="14.1.2">
+<h3 data-number="14.1.2" class="anchored" data-anchor-id="sec-elojelek"><span class="header-section-number">14.1.2.</span> Költségek és előjelek a fa útjain</h3>
+<p>A legtöbb hiba a döntési fákban nem a valószínűségekben, hanem a következmények könyvelésében történik. Két szabály segít.</p>
+<p><strong>Egységes előjel és cél.</strong> Döntsd el, hogy költséget minimalizálsz vagy hasznot maximalizálsz, és tartsd magad ehhez. Ha a végpontokon nettó költség áll, a döntési csomópontban a minimumot választod; ha nettó haszon, a maximumot.</p>
+<p><strong>A teljes út nettó következménye a végponton.</strong> A végpontra az egész út összes költségét és hasznát írd, egyszer. A szállítási példában a közúti szállítás 200 ezer forint; ha késik, a pótlás további 400 ezer. A késés végpontján tehát a nettó költség <span class="math inline">\(200 + 400 = 600\)</span>, nem 400 és nem 200. Ha a 200-at az ágon is levonnád, és a végponton is szerepeltetnéd, kétszer számolnád el.</p>
+</section>
+</section>
+<section id="sec-visszagongyolites" class="level2" data-number="14.2">
+<h2 data-number="14.2" class="anchored" data-anchor-id="sec-visszagongyolites"><span class="header-section-number">14.2.</span> Mit kezdj egy kész fával?</h2>
+<div class="nyitokartya" id="kartya-K12"><div class="nk-cim">Visszafelé kell gondolkodni?</div><div class="nk-tartalom">
+<p>A döntési fa balról jobbra mutatja az eseményeket: előbb a szállítás módja, aztán az út. A kiértékelés mégis jobbról balra halad, a végpontoktól a döntésig.</p>
+<p><strong>A lényeg:</strong> Egy döntés értékét a későbbi események és döntések várható következményei adják; ezért a fát a végpontoktól visszafelé kell kiértékelni.</p>
+<p><strong>Kérdés:</strong> Mekkora a közúti szállítás várható költsége, ha a késés esélye 0,4?</p>
+</div><div class="nk-lab"><span class="nk-statusz">Szemléltető, kitalált helyzet</span><a class="nk-gomb" href="../../gyakorlat/alkalmazasok/h14-dontesi-fa.html#K12" target="_blank" rel="noopener">Próbáld ki</a></div></div>
+<p>Egy felrajzolt fával négy dolgot tehetsz. <strong>Kiértékelheted</strong>: kiszámolod, melyik ág éri meg jobban. <strong>Döntési szabályt</strong> olvashatsz ki belőle: megtudod, milyen feltételek mellett melyik ág a jobb. <strong>Érzékenységet</strong> vizsgálhatsz: megnézed, mennyire bizonytalan becslés mellett fordul meg a döntés. És <strong>megbeszélheted</strong> másokkal: a fa közös nyelv, amelyen láthatóvá válik, ki mit gondol a valószínűségekről és a következményekről.</p>
+<section id="sec-rollback" class="level3" data-number="14.2.1">
+<h3 data-number="14.2.1" class="anchored" data-anchor-id="sec-rollback"><span class="header-section-number">14.2.1.</span> Visszagöngyölítés</h3>
+<p>A döntési fát a <strong>visszagöngyölítés</strong> (<em>rollback</em>) eljárásával értékeled ki: a végpontoktól haladsz visszafelé. Egy véletlen csomópontban a várható értéket számolod, egy döntési csomópontban a cél szerint a legjobb ágat választod, a többit levágod <span class="citation" data-cites="raiffa1968">(<a href="../irodalom.html#ref-raiffa1968" role="doc-biblioref">Raiffa 1968</a>)</span>.</p>
+<p>A szállítási példában (<a href="#fig-dontesi-fa" class="quarto-xref"><span>14.2</span></a>. ábra) a véletlen csomópont várható költsége <span class="math inline">\(0{,}6\cdot200 + 0{,}4\cdot600 = 360\)</span> ezer forint. A döntési csomópontban a közúti (360) és a légi szállítás (400) közül a kisebb várható költségű a közúti. Egy kockázatsemleges döntéshozónak tehát a közúti szállítást érdemes választania.</p>
+<p>Több lépcsős fánál ugyanígy haladsz: minden döntési csomópontban az ott elérhető legjobb ágat választod, és ennek értéke kerül a fa egy szinttel feljebb lévő csomópontjába. A végén nem egyetlen döntést kapsz, hanem egy teljes <strong>stratégiát</strong>: mit teszel most, és mit teszel később, attól függően, mi történik közben.</p>
+</section>
+<section id="sec-dontesi-kuszob" class="level3" data-number="14.2.2">
+<h3 data-number="14.2.2" class="anchored" data-anchor-id="sec-dontesi-kuszob"><span class="header-section-number">14.2.2.</span> Feltételes döntési szabály és küszöb</h3>
+<div id="fig-fa-kuszob" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-fa-kuszob-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/f14-kuszob.svg" class="img-fluid figure-img" style="width:82.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-fa-kuszob-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<span class="abraszam">14.3. ábra.</span> A közúti szállítás várható költsége a késés valószínűségének függvényében. A döntési küszöb <span class="math inline">\(p^{*} = 0{,}5\)</span>; ez alatt a közúti szállítás a kedvezőbb.
+</figcaption>
+</figure>
+</div>
+<p>A döntési fa legértékesebb eredménye nem egyetlen szám, hanem egy <strong>feltételes döntési szabály</strong>. A közúti szállítás várható költsége <span class="math inline">\(200 + 400p\)</span>, ahol <span class="math inline">\(p\)</span> a késés esélye; ez akkor kisebb 400-nál, ha <span class="math inline">\(p &lt; 0{,}5\)</span> (<a href="#fig-fa-kuszob" class="quarto-xref"><span>14.3</span></a>. ábra). A szabály tehát: <em>ha a késés esélye 0,5 alatt van, szállíts közúton, különben légi úton</em>.</p>
+<p>A szabály azt is megmutatja, mit érdemes pontosan megbecsülni. Nem kell tudnod, hogy a késés esélye pontosan 0,4 vagy 0,42, csak azt, hogy 0,5 alatt van-e. Ha a csapatban valaki 0,3-ra, más 0,45-re becsli, a vitát nem kell eldönteni: mindkét becslés ugyanarra a döntésre vezet. Ha viszont valaki 0,6-ot mond, érdemes leülni, és megbeszélni, mire alapozza. Így a fa a beszélgetést is a lényegre tereli.</p>
+</section>
+<section id="sec-ki-mit-ertekel" class="level3" data-number="14.2.3">
+<h3 data-number="14.2.3" class="anchored" data-anchor-id="sec-ki-mit-ertekel"><span class="header-section-number">14.2.3.</span> Ki mit tart fontosnak?</h3>
+<p>Egy döntési fa végpontjain nem mindig pénz áll, és nem mindenki értékeli ugyanúgy ugyanazt a kimenetelt. A szállítási példában a pénzügyi vezető számára a késés 400 ezer forintos többletköltség. Az értékesítési vezető számára viszont a megnyitóról lekésett gép egy elszalasztott első benyomás a legfontosabb vevők előtt, amelynek az ára sokkal nagyobb lehet. Ha a végpontok értékét ő írja be, könnyen a légi szállítás nyer.</p>
+<p>Ilyenkor a fa szerkezete közös, csak a végpontok értéke eltérő. Érdemes a fát mindkét értékeléssel kiszámolni, és megnézni, megfordul-e a döntés. Ha nem, a vita fölösleges. Ha igen, a valódi kérdés nem a valószínűség, hanem az, mennyit ér a szervezetnek egy jó első benyomás – és ezt a kérdést nyíltan kell feltenni, nem a valószínűségek csendes igazgatásával.</p>
+</section>
+<section id="sec-fa-forgatokonyv" class="level3" data-number="14.2.4">
+<h3 data-number="14.2.4" class="anchored" data-anchor-id="sec-fa-forgatokonyv"><span class="header-section-number">14.2.4.</span> Forgatókönyvek a fán</h3>
+<p>A fa ágait <strong>forgatókönyvként</strong> is olvashatod. Minden út a gyökértől egy végpontig egy történet: „közúton küldjük, a határon feltartják, a pótgép légi úton érkezik, de a megnyitóra még odaér”. Ha a fát így mondod el a csapatnak, kiderül, melyik történetet nem gondolta végig senki – például azt, hogy a pótgép is késhet. Ilyenkor új ág kerül a fára. A forgatókönyvekről részletesebben a <a href="16-mely-bizonytalansag.html" class="quarto-xref"><span>16</span></a>. fejezetben lesz szó; ott olyan helyzeteket vizsgálunk, ahol a valószínűségeket már nem lehet megbízhatóan megbecsülni.</p>
+<div class="doboz doboz-demo"><div class="doboz-cim">Próbáld ki: döntési fa visszagöngyölítése</div><div class="doboz-tartalom">
+<p>Előbb tippeld meg, melyik szállítási módot választanád 0,4-es késési esély mellett. Ezután változtasd a valószínűséget, a költségeket és a kockázati attitűdöt. Az alkalmazás visszagöngyölíti a fát, kiírja a várható költséget, a biztos egyenértéket és a döntési küszöböt, és jelzi, ha egy véletlen csomópont valószínűségeinek összege nem 1.</p>
+</div><iframe class="beagyazott-demo" src="../../gyakorlat/alkalmazasok/h14-dontesi-fa.html#K12" title="Próbáld ki: döntési fa visszagöngyölítése" loading="lazy" style="width:100%;height:1000px;border:1px solid #d8dee6;border-radius:4px;background:#fff"></iframe><p class="demo-lab"><a href="../../gyakorlat/alkalmazasok/h14-dontesi-fa.html#K12" target="_blank" rel="noopener">Megnyitás külön lapon</a></p></div>
+</section>
+</section>
+<section id="sec-hasznossag" class="level2" data-number="14.3">
+<h2 data-number="14.3" class="anchored" data-anchor-id="sec-hasznossag"><span class="header-section-number">14.3.</span> Kockázati attitűd és várható hasznosság</h2>
+<div id="fig-hasznossag" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-hasznossag-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/f14-hasznossag.svg" class="img-fluid figure-img" style="width:86.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-hasznossag-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<span class="abraszam">14.4. ábra.</span> Kockázatsemleges, kockázatkerülő és kockázatvállaló attitűd költségekre. A kockázatkerülő döntéshozó számára a nagy költség aránytalanul nagy kárt jelent; a közúti szállítás biztos egyenértéke 425 ezer forint, több a légi szállítás 400 ezer forintjánál.
+</figcaption>
+</figure>
+</div>
+<p>1738-ban Daniel Bernoulli svájci matematikus egy furcsa játékot írt le, amelyet később szentpétervári paradoxonnak neveztek el <span class="citation" data-cites="bernoulli1954">(<a href="../irodalom.html#ref-bernoulli1954" role="doc-biblioref">Bernoulli 1954</a>)</span>. Egy érmét addig dobnak fel, amíg fej nem jön. Ha az első dobás fej, 2 dukátot kapsz, ha a második, 4-et, ha a harmadik, 8-at, és így tovább, mindig a duplájára nő a nyeremény. Mennyit fizetnél azért, hogy játszhass? A várható nyeremény végtelen: <span class="math inline">\(\tfrac12\cdot2 + \tfrac14\cdot4 + \tfrac18\cdot8 + \dots = 1 + 1 + 1 + \dots\)</span> Mégsem fizetne senki néhány dukátnál többet. Bernoulli magyarázata az volt, hogy a pénz <em>értéke</em> nem nő arányosan a mennyiségével: az első ezer dukát sokkal többet ér, mint a millió után következő ezer. Ebből a gondolatból született a hasznosság fogalma.</p>
+<p>A várható érték szerinti döntés akkor indokolt, ha a döntéshozó <strong>kockázatsemleges</strong>: egy bizonytalan kimenetel ugyanannyit ér neki, mint a várható értéke. Sokan azonban nem ilyenek. Egy 360 ezer forint várható költségű, de 40% eséllyel 600 ezer forintba kerülő lehetőség helyett szívesebben fizetnek biztosan 400-at, mert a 600 ezer forint egy szűkös vásári keretet szétfeszítene. Ők <strong>kockázatkerülők</strong>.</p>
+<p>A kockázati attitűdöt a <strong>hasznosságfüggvény</strong> fejezi ki, amelyet Neumann János és Oskar Morgenstern axiomatikusan megalapozott <span class="citation" data-cites="vonneumann1944">(<a href="../irodalom.html#ref-vonneumann1944" role="doc-biblioref">Neumann és Morgenstern 1944</a>)</span>. A <strong>várható hasznosság</strong> elve szerint azt az alternatívát érdemes választani, amelynek a kimenetelei hasznosságának várható értéke a legnagyobb. Kockázatkerülő döntéshozónál a költségek „kára” gyorsabban nő, mint a költség (<a href="#fig-hasznossag" class="quarto-xref"><span>14.4</span></a>. ábra). Egy gyakran használt alak az exponenciális hasznosságfüggvény, amelynek egyetlen paramétere, az <span class="math inline">\(R\)</span> <strong>kockázattűrés</strong>, kifejezi, mennyire kerüli a döntéshozó a kockázatot: minél kisebb <span class="math inline">\(R\)</span>, annál kockázatkerülőbb <span class="citation" data-cites="clemen2014">(<a href="../irodalom.html#ref-clemen2014" role="doc-biblioref">Clemen és Reilly 2014</a>)</span>.</p>
+<div class="doboz doboz-fogalom"><div class="doboz-cim">Biztos egyenérték</div><div class="doboz-tartalom">
+<p>Egy bizonytalan lehetőség <strong>biztos egyenértéke</strong> az a biztos összeg, amelyet a döntéshozó egyformán értékel a bizonytalan lehetőséggel. Kockázatkerülő döntéshozónál költségek esetén a biztos egyenérték nagyobb a várható költségnél; a különbség a <strong>kockázati prémium</strong>.</p>
+</div></div>
+<p>A szállítási példában, költségekre felírt exponenciális hasznossággal és <span class="math inline">\(R = 300\)</span> ezer forintos kockázattűréssel, a közúti szállítás biztos egyenértéke</p>
+<p><span class="math display">\[
+\text{CE} = R\,\ln\!\left(0{,}6\,e^{200/R} + 0{,}4\,e^{600/R}\right) = 300\cdot\ln(4{,}124) \approx 425
+\]</span></p>
+<p>ezer forint. Ez több, mint a légi szállítás biztos 400 ezer forintja, így ez a döntéshozó a <strong>légi szállítást</strong> választja. A kockázati prémium <span class="math inline">\(425 - 360 = 65\)</span> ezer forint: ennyit hajlandó fizetni azért, hogy a bizonytalanságot elkerülje. A kockázattűrés küszöbértéke, amelynél a két lehetőség egyenértékű, <span class="math inline">\(R^{*} \approx 493\)</span> ezer forint. <span class="math inline">\(R = 300\)</span> mellett a döntési küszöb is eltolódik: a közúti szállítás csak akkor kedvezőbb, ha a késés esélye 0,34 alatt van, nem 0,5 alatt.</p>
+<p>A hasznosságfüggvény felvétele gyakorlati kérdés: a döntéshozónak egyszerű sorsolásokat mutatunk („inkább fizetnél biztosan X-et, vagy 50–50% eséllyel 200-at vagy 600-at?”), és a válaszokból becsüljük <span class="math inline">\(R\)</span>-et. A valóságos döntések azonban eltérhetnek a várható hasznosság elvétől; a <a href="03-itelet.html#sec-keretezes" class="quarto-xref"><span>3.2</span></a>. szakaszban láttuk, hogy veszteségek esetén gyakran kockázatvállalók vagyunk <span class="citation" data-cites="kahneman1979">(<a href="../irodalom.html#ref-kahneman1979" role="doc-biblioref">Kahneman és Tversky 1979</a>)</span>. A döntéstámogatásban a várható hasznosság <em>normatív</em> modell: azt írja le, hogyan érdemes következetesen dönteni, ha elfogadjuk az axiómáit.</p>
+<div class="doboz doboz-hiba"><div class="doboz-cim">A várható költség nem egy tényleges számla</div><div class="doboz-tartalom">
+<p>A 360 ezer forintos várható költséget soha senki nem fizeti ki: a cég vagy 200-at, vagy 600-at fizet. A várható érték egy hosszú távú átlag, amely ismételt döntéseknél értelmes. Egyszeri, nagy tétű döntésnél a kimenetelek eloszlása, különösen a legrosszabb eset, külön figyelmet érdemel. Eisenhower sem várható értéket számolt: azt nézte, melyik rossz kimenetel lenne még elviselhető. Ezért kell a döntési fa mellé a kockázati attitűdöt vagy a kimenetelek eloszlását is megvizsgálni (<a href="15-monte-carlo.html" class="quarto-xref"><span>15</span></a>. fejezet).</p>
+</div></div>
+</section>
+<section id="sec-prior-poszterior" class="level2" data-number="14.4">
+<h2 data-number="14.4" class="anchored" data-anchor-id="sec-prior-poszterior"><span class="header-section-number">14.4.</span> Bayes-frissítés: mit jelent egy új jelzés?</h2>
+<div id="fig-orvosok" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-orvosok-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/f14-orvosok.svg" class="img-fluid figure-img" style="width:96.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-orvosok-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<span class="abraszam">14.5. ábra.</span> Természetes gyakoriságok egy szűrővizsgálatra, ezer nő példáján. A 98 pozitív eredményből csak 9 jelez valódi betegséget; a pozitív lelet utáni esély nagyjából 1 a 10-hez.
+</figcaption>
+</figure>
+</div>
+<p>Gerd Gigerenzer német pszichológus 2007-ben 160 nőgyógyásznak tette fel ugyanazt a kérdést <span class="citation" data-cites="gigerenzer2007">(<a href="../irodalom.html#ref-gigerenzer2007" role="doc-biblioref">Gigerenzer és mtsai. 2007</a>)</span>. Egy szűrővizsgálaton részt vevő nők 1%-a beteg. Ha valaki beteg, a vizsgálat 90% eséllyel pozitív; ha egészséges, 9% eséllyel ad téves pozitív eredményt. Egy nő eredménye pozitív. Mekkora az esélye, hogy valóban beteg? Az orvosok leggyakoribb válasza 90% volt. A helyes válasz nagyjából 10%.</p>
+<p>A hiba nem az orvosokban volt, hanem a számok formájában. Képzelj el ezer nőt (<a href="#fig-orvosok" class="quarto-xref"><span>14.5</span></a>. ábra). Közülük tíz beteg, és a vizsgálat kilencüknél pozitív. A 990 egészséges közül 89 kap téves pozitív eredményt. Összesen tehát 98 pozitív lelet van, és ebből csak 9 jelez valódi betegséget. Amikor Gigerenzer egy egyórás előadáson megtanította az orvosoknak, hogyan fordítsák le a valószínűségeket ilyen <strong>természetes gyakoriságokra</strong>, a résztvevők 87%-a helyesen válaszolt.</p>
+<p>A tanulság üzleti döntésekre is érvényes. Egy „80%-os megbízhatóságú” piackutatás, egy „90%-os pontosságú” hitelbírálati modell vagy egy tapasztalt kolléga „jó érzése” mind jelzés, amelynek az értéke attól is függ, mennyire gyakori az, amit jelez.</p>
+<section id="sec-alaprata" class="level3" data-number="14.4.1">
+<h3 data-number="14.4.1" class="anchored" data-anchor-id="sec-alaprata"><span class="header-section-number">14.4.1.</span> Előzetes és utólagos valószínűség</h3>
+<p>Az <strong>előzetes valószínűség</strong> (<em>prior</em>) az, amit egy eseményről a jelzés előtt gondolsz; az <strong>utólagos valószínűség</strong> (<em>poszterior</em>) az, amit a jelzés ismeretében gondolsz. A Bayes-tétel összekapcsolja a kettőt:</p>
+<p><span id="eq-bayes"><span class="math display">\[
+P(H \mid E) = \frac{P(E \mid H)\,P(H)}{P(E)},
+\tag{14.1}\]</span></span></p>
+<p><span class="math display">\[
+P(E) = P(E \mid H)\,P(H) + P(E \mid \neg H)\,P(\neg H) ,
+\]</span></p>
+<p>ahol <span class="math inline">\(H\)</span> a hipotézis (például „a piac sikeres”), <span class="math inline">\(E\)</span> a jelzés (például „a felmérés pozitív”). A <span class="math inline">\(P(E \mid H)\)</span> a jelzés <strong>találati valószínűsége</strong> (a jelzés megbízhatósága, ha a hipotézis igaz), a <span class="math inline">\(P(E \mid \neg H)\)</span> a <strong>téves riasztás</strong> valószínűsége.</p>
+<p>A gyakori hiba az <strong>alapráta elhanyagolása</strong> (<em>base rate neglect</em>), a valószínűségi ítéletek egyik legismertebb torzítása <span class="citation" data-cites="tversky1974">(<a href="../irodalom.html#ref-tversky1974" role="doc-biblioref">Tversky és Kahneman 1974</a>)</span>. A pozitív jelzés utáni valószínűség a találati valószínűségtől <em>és</em> az alaprátától (a priortól) is függ. Ha az, amit keresel, előzetesen ritka, sok pozitív jelzés téves riasztás lesz – ahogy a szűrővizsgálatnál is.</p>
+<div class="doboz doboz-eset7"><div class="doboz-cim">CASE07 – Felmérés egy új szolgáltatás előtt</div><div class="doboz-tartalom">
+<p>Egy képzési és tanácsadó cég egy új vállalati program bevezetését mérlegeli. A szakértők szerint 40% az esélye, hogy a piac sikeres lesz. Sikeres piac esetén a bevezetés öt év alatt 60 millió forint nettó hasznot hoz, sikertelen esetén 30 millió forint veszteséget; elállás esetén a nettó eredmény 0. Egy piackutató cég 2 millió forintért felmérést ajánl. A korábbi tapasztalatok szerint sikeres piac esetén a felmérés 80% eséllyel ad pozitív eredményt, sikertelen piac esetén 20% eséllyel. A számértékek szemléltetők.</p>
+</div></div>
+</section>
+<section id="sec-termeszetes-gyakorisag" class="level3" data-number="14.4.2">
+<h3 data-number="14.4.2" class="anchored" data-anchor-id="sec-termeszetes-gyakorisag"><span class="header-section-number">14.4.2.</span> Természetes gyakoriságok és Bayes-tábla</h3>
+<div class="nyitokartya" id="kartya-K13"><div class="nk-cim">Mit jelent egy pozitív felmérés?</div><div class="nk-tartalom">
+<p>A felmérés 80% eséllyel jelez pozitívat, ha a piac jó, és 20% eséllyel, ha rossz. A piac 40% eséllyel jó. A felmérés pozitív lett. Mekkora most a siker esélye?</p>
+<p><strong>A lényeg:</strong> Az új jelzés alapján a korábbi becslést kell frissíteni, és ehhez a jelzés megbízhatósága mellett az előzetes esély is kell.</p>
+<p><strong>Kérdés:</strong> Tippeld meg előre: 80%, 73% vagy 50% a siker esélye a pozitív felmérés után?</p>
+</div><div class="nk-lab"><span class="nk-statusz">Szemléltető, kitalált helyzet</span><a class="nk-gomb" href="../../gyakorlat/alkalmazasok/h14-informacio.html#K13" target="_blank" rel="noopener">Próbáld ki</a></div></div>
+<div id="fig-gyakorisag" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-gyakorisag-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/f15-gyakorisag.svg" class="img-fluid figure-img" style="width:92.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-gyakorisag-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<span class="abraszam">14.6. ábra.</span> Természetes gyakoriságok a CASE07 felmérésére. Ezer hasonló helyzetből 440-ben pozitív a jelzés, és ebből 320-ban sikeres a piac.
+</figcaption>
+</figure>
+</div>
+<p>Képzelj el 1000 hasonló helyzetet (<a href="#fig-gyakorisag" class="quarto-xref"><span>14.6</span></a>. ábra). Ebből 400-ban sikeres a piac, és a felmérés közülük 320-ban pozitív; 600-ban sikertelen, és a felmérés közülük 120-ban pozitív. Pozitív felmérés összesen 440 esetben van, ebből 320 sikeres. A pozitív felmérés utáni sikervalószínűség tehát <span class="math inline">\(320/440 = 0{,}727\)</span> – nem 80%.</p>
+<p>Ugyanez a számítás <strong>Bayes-táblában</strong>:</p>
+<div id="tbl-bayes" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-bayes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<span class="abraszam">14.1. táblázat.</span> Bayes-tábla a pozitív felmérésre
+</figcaption>
+<div aria-describedby="tbl-bayes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Állapot</th>
+<th style="text-align: right;">Prior</th>
+<th style="text-align: right;"><span class="math inline">\(P(\text{pozitív} \mid \cdot)\)</span></th>
+<th style="text-align: right;">Együttes: prior × találat</th>
+<th style="text-align: right;">Poszterior</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">sikeres piac</td>
+<td style="text-align: right;">0,40</td>
+<td style="text-align: right;">0,80</td>
+<td style="text-align: right;">0,32</td>
+<td style="text-align: right;"><span class="math inline">\(0{,}32/0{,}44 = 0{,}727\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">sikertelen piac</td>
+<td style="text-align: right;">0,60</td>
+<td style="text-align: right;">0,20</td>
+<td style="text-align: right;">0,12</td>
+<td style="text-align: right;"><span class="math inline">\(0{,}12/0{,}44 = 0{,}273\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">összesen</td>
+<td style="text-align: right;">1,00</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"><span class="math inline">\(P(\text{pozitív}) = 0{,}44\)</span></td>
+<td style="text-align: right;">1,00</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>Negatív felmérés után ugyanígy: <span class="math inline">\(P(\text{siker} \mid \text{negatív}) = 0{,}4\cdot0{,}2/0{,}56 = 0{,}08/0{,}56 = 0{,}143\)</span>.</p>
+<div class="doboz doboz-hiba"><div class="doboz-cim">A megbízhatóság nem a pozitív jelzés utáni siker valószínűsége</div><div class="doboz-tartalom">
+<p>A <span class="math inline">\(P(\text{pozitív} \mid \text{siker}) = 0{,}8\)</span> és a <span class="math inline">\(P(\text{siker} \mid \text{pozitív})\)</span> két különböző mennyiség. Az első a felmérés tulajdonsága, a második a döntéshez szükséges valószínűség, és az alaprátától is függ. A CASE07-ben a második 0,727, nem 0,8; ha a prior 10% lenne, csak 0,31.</p>
+</div></div>
+</section>
+</section>
+<section id="sec-informacio" class="level2" data-number="14.5">
+<h2 data-number="14.5" class="anchored" data-anchor-id="sec-informacio"><span class="header-section-number">14.5.</span> Mennyit ér az információ?</h2>
+<div id="fig-informacio-fak" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-informacio-fak-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/f15-fak.svg" class="img-fluid figure-img" style="width:74.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-informacio-fak-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<span class="abraszam">14.7. ábra.</span> A CASE07 döntési fája információ nélkül és a felmérés után. A felmérés után a döntés a jelzéstől függ: pozitív jelzésnél bevezetés, negatívnál elállás.
+</figcaption>
+</figure>
+</div>
+<p>Eisenhower számára Stagg előrejelzése volt a döntés kulcsa. Mennyit ért ez az információ? Annyit, amennyivel jobb döntést hozhatott a birtokában, mint nélküle. Ez az <strong>információ értékének</strong> alapgondolata <span class="citation" data-cites="howard1966 raiffa1968">(<a href="../irodalom.html#ref-howard1966" role="doc-biblioref">Howard 1966</a>; <a href="../irodalom.html#ref-raiffa1968" role="doc-biblioref">Raiffa 1968</a>)</span>. Az információ pénzbe és időbe kerül, és nem mindig éri meg. A döntési fa megmutatja, mennyit érdemes fizetni érte: összevetjük a döntés várható értékét információ nélkül és információval (<a href="#fig-informacio-fak" class="quarto-xref"><span>14.7</span></a>. ábra).</p>
+<p><strong>Információ nélkül.</strong> A bevezetés várható értéke <span class="math inline">\(0{,}4\cdot60 + 0{,}6\cdot(-30) = 6\)</span> millió forint, az elállásé 0. A kockázatsemleges döntés: bevezetés, várható értéke <strong>6</strong>.</p>
+<p><strong>Tökéletes információval.</strong> Ha egy „jós” előre megmondaná, sikeres lesz-e a piac, sikeres piac esetén bevezetnél (+60), sikertelen esetén elállnál (0). Mivel a jós válaszát még nem ismered, a várható érték <span class="math inline">\(0{,}4\cdot60 + 0{,}6\cdot0 = 24\)</span>.</p>
+<div class="doboz doboz-fogalom"><div class="doboz-cim">A tökéletes információ várható értéke (EVPI)</div><div class="doboz-tartalom">
+<p><span class="math display">\[
+\text{EVPI} = E[\text{érték tökéletes információval}] - E[\text{érték információ nélkül}] .
+\]</span> Az EVPI felső határ: semmilyen információért nem érdemes többet fizetni, mert egyetlen információ sem lehet jobb a tökéletesnél.</p>
+</div></div>
+<p>A CASE07-ben <span class="math inline">\(\text{EVPI} = 24 - 6 = 18\)</span> millió forint. Az információ abból nyeri az értékét, hogy a sikertelen piac 60%-os esetében elkerülheted a 30 millió forintos veszteséget: <span class="math inline">\(0{,}6\cdot30 = 18\)</span>.</p>
+<p><strong>Részleges információval (felméréssel).</strong> A felmérés nem tökéletes, ezért a döntést a jelzés után újra kell optimalizálni. Pozitív jelzés után a bevezetés várható értéke <span class="math inline">\(0{,}727\cdot60 + 0{,}273\cdot(-30) = 35{,}5\)</span> millió forint, tehát bevezetsz. Negatív jelzés után <span class="math inline">\(0{,}143\cdot60 + 0{,}857\cdot(-30) = -17{,}1\)</span>, tehát elállsz (0). A felméréssel a várható érték <span class="math inline">\(0{,}44\cdot35{,}5 + 0{,}56\cdot0 = 15{,}6\)</span>.</p>
+<div class="doboz doboz-fogalom"><div class="doboz-cim">A részleges információ várható értéke (EVSI)</div><div class="doboz-tartalom">
+<p><span class="math display">\[
+\text{EVSI} = E[\text{érték újraoptimalizált döntéssel}] - E[\text{érték információ nélkül}] .
+\]</span> Kockázatsemleges, pénzben értékelő modellben <span class="math inline">\(0 \le \text{EVSI} \le \text{EVPI}\)</span>. A jelzés díját külön vonjuk le: a <strong>nettó információérték</strong> EVSI mínusz a díj.</p>
+</div></div>
+<p>A CASE07-ben <span class="math inline">\(\text{EVSI} = 15{,}6 - 6 = 9{,}6\)</span> millió forint, a felmérés díja 2 millió, a nettó információérték <strong>7,6 millió forint</strong>. A felmérést érdemes megrendelni. A döntési stratégia: <em>rendeld meg a felmérést; ha pozitív, vezesd be a programot, ha negatív, állj el</em>.</p>
+<div class="doboz doboz-hiba"><div class="doboz-cim">Az információ értékéhez nem használható változatlan alapdöntés</div><div class="doboz-tartalom">
+<p>A leggyakoribb számítási hiba, hogy az információ után is ugyanazt a döntést tételezzük fel, mint előtte (mindig bevezetünk), és csak a valószínűségeket módosítjuk. Ilyenkor az információ értéke nulla jönne ki, mert a várható érték nem változik. Az információ azért ér valamit, mert <em>megváltoztatja a döntést</em> bizonyos jelzések esetén. Ezért a jelzés után minden ágon újra kell optimalizálni.</p>
+</div></div>
+<div class="doboz doboz-demo"><div class="doboz-cim">Próbáld ki: információérték</div><div class="doboz-tartalom">
+<p>Előbb tippelj a pozitív felmérés utáni sikervalószínűségre. Ezután változtasd a priort, a találati és a téves riasztási valószínűséget és a felmérés díját. Az alkalmazás kiszámítja a poszteriort, az információ nélküli és az információval hozott döntést, az EVPI-t, az EVSI-t és a nettó értéket, és a tökéletes jelzés nézetben megmutatja, hogy ekkor EVSI = EVPI.</p>
+</div><iframe class="beagyazott-demo" src="../../gyakorlat/alkalmazasok/h14-informacio.html#K13" title="Próbáld ki: információérték" loading="lazy" style="width:100%;height:1020px;border:1px solid #d8dee6;border-radius:4px;background:#fff"></iframe><p class="demo-lab"><a href="../../gyakorlat/alkalmazasok/h14-informacio.html#K13" target="_blank" rel="noopener">Megnyitás külön lapon</a></p></div>
+<section id="sec-mikor-adat" class="level3" data-number="14.5.1">
+<h3 data-number="14.5.1" class="anchored" data-anchor-id="sec-mikor-adat"><span class="header-section-number">14.5.1.</span> Mikor érdemes további adatot gyűjteni?</h3>
+<div id="fig-evpi" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-evpi-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/f15-evpi.svg" class="img-fluid figure-img" style="width:88.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-evpi-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<span class="abraszam">14.8. ábra.</span> A tökéletes és a részleges információ értéke a sikeres piac előzetes valószínűségének függvényében. Az információ a döntés legbizonytalanabb pontján ér a legtöbbet; a szaggatott vonal a felmérés díja.
+</figcaption>
+</figure>
+</div>
+<p>Az információ értéke nem állandó; a priortól, a következményektől és a jelzés minőségétől függ (<a href="#fig-evpi" class="quarto-xref"><span>14.8</span></a>. ábra). Három általános tanulság adódik.</p>
+<p><strong>Az információ akkor ér a legtöbbet, ha a döntés a legbizonytalanabb.</strong> A CASE07-ben az EVPI a <span class="math inline">\(p = 1/3\)</span> priornál a legnagyobb (20 millió forint): ott egyezik meg a bevezetés és az elállás várható értéke. Ha a siker szinte biztos vagy szinte kizárt, az információ alig változtatna a döntésen, ezért alig ér valamit.</p>
+<p><strong>Ha az információ nem változtatna a döntésen, nem ér semmit.</strong> A felmérés EVSI-je <span class="math inline">\(p &lt; 0{,}11\)</span> és <span class="math inline">\(p &gt; 0{,}67\)</span> esetén nulla: ilyen priornál a felmérés eredményétől függetlenül ugyanaz lenne a döntés. Ezért egy felmérés előtt nem azt kell először megkérdezni, mennyire pontos, hanem azt, <em>változtatna-e az eredménye azon, amit tenni fogsz</em>.</p>
+<p><strong>A gyenge jelzés kevesebbet ér.</strong> Ha a felmérés találati valószínűsége csökken, az EVSI csökken, és egy ponton a díj alá esik. A tökéletes jelzésnél (100% találat, 0% téves riasztás) az EVSI egyenlő az EVPI-vel.</p>
+<div class="doboz doboz-kitekintes"><div class="doboz-cim">Átviteli példa: egy akciós ajánlat és a változó prior</div><div class="doboz-tartalom">
+<p>Egy beszerző egy autóflotta-ajánlatról dönt, amelynek kedvező ára csak egy hétig él. Egy szakértő két nap alatt fel tudná mérni a márka szervizhálózatának megbízhatóságát. A döntési fát érdemes minden lehetséges priorra újraszámolni, mert a beszerző maga sem biztos a saját előzetes becslésében. Ha az információ értéke a szóba jöhető priorok egész tartományában meghaladja a szakértő díját és a két nap késedelem várható költségét, a vizsgálatot érdemes elvégezni; ha csak egy szűk tartományban, akkor a döntés valószínűleg az információ nélkül is helyes.</p>
+</div></div>
+</section>
+</section>
+<section id="sec-kimenetel-ujra" class="level2" data-number="14.6">
+<h2 data-number="14.6" class="anchored" data-anchor-id="sec-kimenetel-ujra"><span class="header-section-number">14.6.</span> Kimenetel és döntésminőség</h2>
+<p>Tegyük fel, hogy a cég a közúti szállítást választja, és a gép késik. Rossz döntés volt? Nem feltétlenül. Ha a késés esélye valóban 0,4 volt, a döntés a kockázatsemleges döntéshozó számára jó volt, a kimenetel pedig balszerencsés. Az <a href="01-modellek.html#sec-dontesi-naplo" class="quarto-xref"><span>1.5</span></a>. szakaszban bevezetett különbségtétel itt kap pontos tartalmat: a döntés minőségét az határozza meg, hogy a döntés pillanatában ismert valószínűségekkel, következményekkel és preferenciákkal a legjobb alternatívát választottuk-e <span class="citation" data-cites="howard1988">(<a href="../irodalom.html#ref-howard1988" role="doc-biblioref">Howard 1988</a>)</span>.</p>
+<p>Eisenhower üzenete, amelyet a kudarc esetére írt, ennek a gondolatnak a legszebb példája. Nem azt írta benne, hogy rossz volt az előrejelzés, vagy hogy a katonák nem teljesítettek. Azt írta, hogy a döntést a legjobb elérhető információ alapján hozta, és ha hiba volt, az egyedül az övé. Aki így gondolkodik, az a kimenetel után is tud tanulni: meg tudja különböztetni a rossz becslést a rossz szerencsétől.</p>
+<p>A döntési fa és a döntési napló együtt teszi lehetővé ezt a <strong>tanulást</strong>. Ha a késés gyakrabban fordul elő, mint 0,4-es eséllyel, a valószínűségi becslés volt rossz, és azt kell javítani. Ha a valószínűség helyes volt, de a 600 ezer forintos kimenetel elfogadhatatlannak bizonyult, a kockázati attitűdöt kell újragondolni. Egyetlen kimenetelből azonban egyik következtetést sem lehet levonni; ehhez több hasonló döntés tapasztalata kell.</p>
+<div class="doboz doboz-kitekintes"><div class="doboz-cim">Átviteli példa: pilot utáni bevezetés (CASE07)</div><div class="doboz-tartalom">
+<p>A képzőcég az új vállalati programról két lépésben is dönthet: először egy kis pilotot indít, utána a pilot eredményének ismeretében dönt a teljes bevezetésről. A döntési fa két döntési és két véletlen csomópontot tartalmaz: pilot vagy azonnali bevezetés; a pilot sikere; teljes bevezetés vagy elállás; a piac kedvező vagy kedvezőtlen alakulása. A visszagöngyölítés feltételes stratégiát ad: „indítsunk pilotot, és ha sikeres, vezessük be teljesen, ha nem, álljunk el”. A pilot értékét ugyanúgy számolhatod ki, mint a felmérését: az EVSI-vel, a pilot költségét és a késedelmet levonva.</p>
+</div></div>
+<div class="doboz doboz-osszefoglalo"><div class="doboz-cim">Összefoglalás</div><div class="doboz-tartalom">
+<ul>
+<li>A döntési fa a döntések és a bizonytalan események időbeli sorrendjét ábrázolja; ami a döntéstől balra van, azt a döntéskor már tudod.</li>
+<li>Egy véletlen csomópont ágainak valószínűsége együtt 1; a végpontokon a teljes út nettó következménye áll, a költségeket egyszer, egységes előjellel kell könyvelni.</li>
+<li>A visszagöngyölítés a végpontoktól visszafelé halad: véletlen csomópontban várható érték, döntési csomópontban a legjobb ág. Az eredmény feltételes stratégia és döntési küszöb.</li>
+<li>A fa a beszélgetés eszköze is: megmutatja, kinek mi a fontos, és melyik becslés változtatná meg a döntést.</li>
+<li>A kockázati attitűdöt a hasznosságfüggvény fejezi ki; kockázatkerülő döntéshozónál a biztos egyenérték nagyobb a várható költségnél, és a döntés megfordulhat.</li>
+<li>A Bayes-tétel a priort a jelzés találati és téves riasztási valószínűségével poszteriorrá frissíti; a természetes gyakoriságok az alapráta elhanyagolását segítenek elkerülni.</li>
+<li>Az EVPI minden információ árának felső határa; az EVSI a jelzés utáni újraoptimalizálással számolt érték. Az információ a legbizonytalanabb döntésnél ér a legtöbbet, és nem ér semmit, ha nem változtatna a döntésen.</li>
+<li>A döntés minőségét el kell választani a kimeneteltől.</li>
+</ul>
+</div></div>
+<div class="doboz doboz-onell"><div class="doboz-cim">Önellenőrzés</div><div class="doboz-tartalom">
+<ol type="1">
+<li>Mi a különbség a döntési és a véletlen csomópont között, és miért számít a csomópontok sorrendje?</li>
+<li>Egy véletlen csomópontnak három ága van, 0,5, 0,3 és 0,25 valószínűséggel. Mi a probléma?</li>
+<li>A szállítási példában a késés esélye 0,3, a pótlás ára 500 ezer forint. Melyik szállítási módot választja egy kockázatsemleges döntéshozó?</li>
+<li>Mi a kockázati prémium, és mekkora a szállítási példában <span class="math inline">\(R = 300\)</span> mellett?</li>
+<li>Számold ki a pozitív felmérés utáni sikervalószínűséget, ha a prior 0,2, a találati valószínűség 0,8, a téves riasztásé 0,2!</li>
+<li>Mekkora az EVPI a CASE07-ben, ha a sikeres piac priorja 0,5?</li>
+<li>Egy kolléga az információ értékét úgy számolja, hogy a jelzés után is mindig bevezetést feltételez. Milyen eredményt kap, és miért hibás?</li>
+<li>A cég közúton szállított, és a gép késett. Egy kolléga szerint ez bizonyítja, hogy rossz volt a döntés. Mit válaszolnál?</li>
+</ol>
+<details class="megoldas"><summary>Megoldás</summary>
+<ol type="1">
+<li>A döntési csomópontban a döntéshozó választ, a véletlen csomópontban a környezet, valószínűségek szerint. A sorrend azt fejezi ki, mit tud a döntéshozó a döntés pillanatában: ami a döntési csomóponttól balra van, azt már tudja.</li>
+<li>A valószínűségek összege <span class="math inline">\(1{,}05 \ne 1\)</span>; a csomópont hibás, a valószínűségeket javítani kell.</li>
+<li>A közúti szállítás várható költsége <span class="math inline">\(0{,}7\cdot200 + 0{,}3\cdot(200 + 500) = 140 + 210 = 350\)</span>, kevesebb 400-nál, tehát a közúti szállítást.</li>
+<li>A kockázati prémium a biztos egyenérték és a várható érték különbsége; itt <span class="math inline">\(425 - 360 = 65\)</span> ezer forint, ennyit hajlandó fizetni a döntéshozó a bizonytalanság elkerüléséért.</li>
+<li><span class="math inline">\(P(\text{pozitív}) = 0{,}2\cdot0{,}8 + 0{,}8\cdot0{,}2 = 0{,}32\)</span>; <span class="math inline">\(P(\text{siker} \mid \text{pozitív}) = 0{,}16/0{,}32 = 0{,}5\)</span>.</li>
+<li>Információ nélkül a bevezetés várható értéke <span class="math inline">\(0{,}5\cdot60 - 0{,}5\cdot30 = 15\)</span>; tökéletes információval <span class="math inline">\(0{,}5\cdot60 = 30\)</span>; <span class="math inline">\(\text{EVPI} = 15\)</span> millió forint.</li>
+<li>Nulla információértéket kap, mert a várható érték nem változik, ha a döntés sem változik. A hiba az, hogy az információ értéke éppen abból ered, hogy bizonyos jelzések esetén megváltoztatjuk a döntést; ezért a jelzés után újra kell optimalizálni.</li>
+<li>Egyetlen kedvezőtlen kimenetel nem bizonyítja a döntés rossz voltát. Ha a 0,4-es késési esély és a következmények helyesek voltak, a kockázatsemleges döntéshozónak a közúti szállítás volt a jobb döntés, a kimenetel balszerencsés. Azt kell megvizsgálni, helyes volt-e a valószínűségi becslés és a kockázati attitűd.</li>
+</ol>
+</details>
+</div></div>
+<div class="doboz doboz-forras"><div class="doboz-cim">Továbbolvasás</div><div class="doboz-tartalom">
+<ul>
+<li>Stagg, J. M. (1971): <em>Forecast for Overlord</em>; Ross, J. (2014): <em>The Forecast for D-Day</em> – a partraszállás időjárási döntése <span class="citation" data-cites="stagg1971 ross2014">(<a href="../irodalom.html#ref-stagg1971" role="doc-biblioref">Stagg 1971</a>; <a href="../irodalom.html#ref-ross2014" role="doc-biblioref">Ross 2014</a>)</span>.</li>
+<li>Raiffa, H. (1968): <em>Decision Analysis</em> – a döntési fák, a visszagöngyölítés és az információ értéke <span class="citation" data-cites="raiffa1968">(<a href="../irodalom.html#ref-raiffa1968" role="doc-biblioref">Raiffa 1968</a>)</span>.</li>
+<li>Clemen, R. T., Reilly, T. (2014): <em>Making Hard Decisions with DecisionTools</em> – döntési fák, hasznosság és információérték <span class="citation" data-cites="clemen2014">(<a href="../irodalom.html#ref-clemen2014" role="doc-biblioref">Clemen és Reilly 2014</a>)</span>.</li>
+<li>Bernoulli, D. (1738/1954); von Neumann, J., Morgenstern, O. (1944) – a hasznosság gondolata és axiomatikus megalapozása <span class="citation" data-cites="bernoulli1954 vonneumann1944">(<a href="../irodalom.html#ref-bernoulli1954" role="doc-biblioref">Bernoulli 1954</a>; <a href="../irodalom.html#ref-vonneumann1944" role="doc-biblioref">Neumann és Morgenstern 1944</a>)</span>.</li>
+<li>Gigerenzer, G. és mtsai (2007) – a természetes gyakoriságok és az orvosi statisztikák <span class="citation" data-cites="gigerenzer2007">(<a href="../irodalom.html#ref-gigerenzer2007" role="doc-biblioref">Gigerenzer és mtsai. 2007</a>)</span>.</li>
+<li>Howard, R. A. (1966; 1988) – az információ értéke és a döntésminőség <span class="citation" data-cites="howard1966 howard1988">(<a href="../irodalom.html#ref-howard1966" role="doc-biblioref">Howard 1966</a>, <a href="../irodalom.html#ref-howard1988" role="doc-biblioref">1988</a>)</span>.</li>
+</ul>
+</div></div>
+<div class="doboz doboz-labor"><div class="doboz-cim">Gyakorlat</div><div class="doboz-tartalom">
+<p>A <em>Döntés közben</em> kötet 14. gyakorlatában a döntési fa alkalmazással (H14) a szállítási döntést és egy saját döntési fát értékelhetsz ki, kockázatsemleges és kockázatkerülő attitűddel; az információérték-alkalmazással pedig a CASE07 felmérésének és a tökéletes információnak az értékét vizsgálhatod különböző priorok mellett. Az E14 munkafüzet és az N14 notebook ugyanezeket a számításokat végzi, és ellenőrzi, hogy a véletlen csomópontok valószínűségeinek összege 1, valamint hogy <span class="math inline">\(0 \le \text{EVSI} \le \text{EVPI}\)</span>.</p>
+</div></div>
+
+
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-bernoulli1954" class="csl-entry" role="listitem">
+Bernoulli, Daniel. 1954. <span>„Exposition of a New Theory on the Measurement of Risk”</span>. <em>Econometrica</em> 22 (1): 23–36. <a href="https://doi.org/10.2307/1909829">https://doi.org/10.2307/1909829</a>.
+</div>
+<div id="ref-clemen2014" class="csl-entry" role="listitem">
+Clemen, Robert T., és Terence Reilly. 2014. <em>Making Hard Decisions with DecisionTools</em>. 3. kiad. Cengage Learning.
+</div>
+<div id="ref-eisenhower1944" class="csl-entry" role="listitem">
+Eisenhower, Dwight D. 1944. <em>„In Case of Failure” – kézzel írt üzenet, 1944. június 5.</em> Dwight D. Eisenhower Presidential Library, Abilene.
+</div>
+<div id="ref-gigerenzer2007" class="csl-entry" role="listitem">
+Gigerenzer, Gerd, Wolfgang Gaissmaier, Elke Kurz-Milcke, Lisa M. Schwartz, és Steven Woloshin. 2007. <span>„Helping Doctors and Patients Make Sense of Health Statistics”</span>. <em>Psychological Science in the Public Interest</em> 8 (2): 53–96. <a href="https://doi.org/10.1111/j.1539-6053.2008.00033.x">https://doi.org/10.1111/j.1539-6053.2008.00033.x</a>.
+</div>
+<div id="ref-howard1966" class="csl-entry" role="listitem">
+Howard, Ronald A. 1966. <span>„Information Value Theory”</span>. <em>IEEE Transactions on Systems Science and Cybernetics</em> 2 (1): 22–26. <a href="https://doi.org/10.1109/TSSC.1966.300074">https://doi.org/10.1109/TSSC.1966.300074</a>.
+</div>
+<div id="ref-howard1988" class="csl-entry" role="listitem">
+Howard, Ronald A. 1988. <span>„Decision Analysis: Practice and Promise”</span>. <em>Management Science</em> 34 (6): 679–95. <a href="https://doi.org/10.1287/mnsc.34.6.679">https://doi.org/10.1287/mnsc.34.6.679</a>.
+</div>
+<div id="ref-kahneman1979" class="csl-entry" role="listitem">
+Kahneman, Daniel, és Amos Tversky. 1979. <span>„Prospect Theory: An Analysis of Decision under Risk”</span>. <em>Econometrica</em> 47 (2): 263–91. <a href="https://doi.org/10.2307/1914185">https://doi.org/10.2307/1914185</a>.
+</div>
+<div id="ref-vonneumann1944" class="csl-entry" role="listitem">
+Neumann, John von, és Oskar Morgenstern. 1944. <em>Theory of Games and Economic Behavior</em>. Princeton University Press.
+</div>
+<div id="ref-raiffa1968" class="csl-entry" role="listitem">
+Raiffa, Howard. 1968. <em>Decision Analysis: Introductory Lectures on Choices under Uncertainty</em>. Addison-Wesley.
+</div>
+<div id="ref-ross2014" class="csl-entry" role="listitem">
+Ross, John. 2014. <em>The Forecast for <span>D-Day</span>: And the Weatherman behind <span>Ike</span>’s Greatest Gamble</em>. Lyons Press.
+</div>
+<div id="ref-stagg1971" class="csl-entry" role="listitem">
+Stagg, James M. 1971. <em>Forecast for Overlord: June 6, 1944</em>. Ian Allan.
+</div>
+<div id="ref-tversky1974" class="csl-entry" role="listitem">
+Tversky, Amos, és Daniel Kahneman. 1974. <span>„Judgment under Uncertainty: Heuristics and Biases”</span>. <em>Science</em> 185 (4157): 1124–31. <a href="https://doi.org/10.1126/science.185.4157.1124">https://doi.org/10.1126/science.185.4157.1124</a>.
+</div>
+</div>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Kimásolva!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Kimásolva!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/complexsystemsintelligence\.github\.io\/modellalapu-donteshozas\/kezikonyv\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../fejezetek/13-portfolio.html" class="pagination-link" aria-label="Erőforrás-elosztás és többcélú optimalizálás">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">13.</span>&nbsp; <span class="chapter-title">Erőforrás-elosztás és többcélú optimalizálás</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../fejezetek/15-monte-carlo.html" class="pagination-link" aria-label="Monte Carlo-szimuláció és bizonytalan következmények">
+        <span class="nav-page-text"><span class="chapter-number">15.</span>&nbsp; <span class="chapter-title">Monte Carlo-szimuláció és bizonytalan következmények</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>© 2026 Abonyi János · Pannon Egyetem · CC BY-NC-SA 4.0</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/ComplexSystemsIntelligence/modellalapu-donteshozas/edit/main/kezikonyv/fejezetek/14-dontesi-fak.qmd" class="toc-action"><i class="bi bi-github"></i>Oldal szerkesztése</a></li><li><a href="https://github.com/ComplexSystemsIntelligence/modellalapu-donteshozas/issues/new" class="toc-action"><i class="bi empty"></i>Hiba vagy javaslat bejelentése</a></li><li><a href="https://github.com/ComplexSystemsIntelligence/modellalapu-donteshozas/blob/main/kezikonyv/fejezetek/14-dontesi-fak.qmd" class="toc-action"><i class="bi empty"></i>Forrás megtekintése</a></li></ul></div></div>
+    <div class="nav-footer-right">
+<p><a href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/">Döntés közben</a> · <a href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/gyakorlat/alkalmazasok/kartyak.html" target="_blank" rel="noopener">Kártyalapozó</a></p>
+</div>
+  </div>
+</footer>
+
+
+
+
+<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

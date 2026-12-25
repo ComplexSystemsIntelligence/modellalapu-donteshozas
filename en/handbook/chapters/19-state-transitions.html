@@ -1,0 +1,1403 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-GB" xml:lang="en-GB"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="Open-access textbook on choosing and using models in a decision situation: from framing the problem, through multi-criteria evaluation and the modelling of uncertainty, dynamics and strategic interaction, to a decision proposal that can be checked and reviewed.">
+
+<title>19&nbsp; State transitions and sequential decisions – Model-Based Decision Making</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../chapters/20-diffusion.html" rel="next">
+<link href="../chapters/18-system-dynamics.html" rel="prev">
+<link href="../assets/logo/pe-favicon.png" rel="icon" type="image/png">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-18038207a4bfd50187eff2b2f0526436.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-8187b262a145b32fbb858808a975f018.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+<script data-goatcounter="https://complexsystemsintelligence.goatcounter.com/count" async="" src="//gc.zgo.at/count.js"></script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<meta property="og:title" content="19&nbsp; State transitions and sequential decisions – Model-Based Decision Making">
+<meta property="og:description" content="Open-access textbook on choosing and using models in a decision situation: from framing the problem, through multi-criteria evaluation and the modelling of uncertainty, dynamics and strategic interaction, to a decision proposal that can be checked and reviewed.">
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/handbook/abrak/gen/terkep-19.svg">
+<meta property="og:site_name" content="Model-Based Decision Making">
+<link rel="alternate" hreflang="hu" href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/kezikonyv/fejezetek/19-allapotvaltasok.html"><link rel="alternate" hreflang="en" href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/handbook/chapters/19-state-transitions.html"><link rel="alternate" hreflang="x-default" href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/handbook/chapters/19-state-transitions.html"></head>
+
+<body class="nav-sidebar docked nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/">
+    <span class="navbar-title">Model-Based Decision Making</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link active" href="../index.html" aria-current="page"> 
+<span class="menu-text">Textbook</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/practice/"> 
+<span class="menu-text">Deciding in Practice</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/kezikonyv/fejezetek/19-allapotvaltasok.html"> 
+<span class="menu-text">Magyar</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://complexsystemsintelligence.github.io/#textbooks"> 
+<span class="menu-text">All textbooks</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+    <a href="https://github.com/ComplexSystemsIntelligence/modellalapu-donteshozas/tree/main/en/text/kezikonyv/" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+    <div class="dropdown">
+      <a href="" title="Download" id="quarto-navigation-tool-dropdown-0" class="quarto-navigation-tool dropdown-toggle px-1" data-bs-toggle="dropdown" aria-expanded="false" role="link" aria-label="Download"><i class="bi bi-download"></i></a>
+      <ul class="dropdown-menu" aria-labelledby="quarto-navigation-tool-dropdown-0">
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="../model-based-decision-making.pdf">
+              <i class="bi bi-file-pdf pe-1"></i>
+            Download PDF
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="../model-based-decision-making.epub">
+              <i class="bi bi-journal pe-1"></i>
+            Download ePub
+            </a>
+          </li>
+      </ul>
+    </div>
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/17-data-causality.html">Part V – Data, time and complex systems</a></li><li class="breadcrumb-item"><a href="../chapters/19-state-transitions.html"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">State transitions and sequential decisions</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Section">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/" class="sidebar-logo-link">
+      <img src="../assets/logo/pe-cimer-nevjel-fekvo-kek.svg" alt="University of Pannonia" class="sidebar-logo light-content py-0 d-lg-inline d-none">
+      <img src="../assets/logo/pe-cimer-nevjel-fekvo-kek.svg" alt="University of Pannonia" class="sidebar-logo dark-content py-0 d-lg-inline d-none">
+      </a>
+      </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Part I – Understanding the decision situation</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/01-models.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Why and how do we think with models?</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/02-problem.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Framing the decision problem</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/03-judgement.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Human judgement, self-knowledge and decision biases</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/04-alternatives.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Generating options and creative problem solving</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Part II – Personal and strategic overview</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/05-priorities.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Personal goals, attention and priorities</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/06-strategy.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">The strategic picture and portfolio thinking</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Part III – Multi-criteria decision support</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/07-criteria.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Criteria, measurement scales and exclusion conditions</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/08-value-functions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Value functions, weights and additive evaluation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/09-ahp.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">AHP: pairwise comparison</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/10-topsis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">TOPSIS and closeness to the ideal solution</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/11-outranking.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Outranking: PROMETHEE and ELECTRE</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/12-group-robustness.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Group decisions, sensitivity and robustness</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/13-portfolio.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Resource allocation and multi-objective optimisation</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Part IV – Uncertainty and information</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/14-decision-trees.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Decision trees, probability and the value of information</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/15-monte-carlo.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Monte Carlo simulation and uncertain consequences</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/16-deep-uncertainty.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Deep uncertainty, rare events and robust decisions</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Part V – Data, time and complex systems</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/17-data-causality.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Data, forecasting, causality and model validation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/18-system-dynamics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">System dynamics: stocks, feedback, stability and chaos</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/19-state-transitions.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">State transitions and sequential decisions</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/20-diffusion.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Tipping points, diffusion and path dependence</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/21-networks.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Networks, aggregation and emergent consequences</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">Part VI – Other actors, cooperation and learning</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/22-strategic-interaction.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Strategic interactions</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/23-cooperation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Cooperation, common resources and mechanism design</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/24-learning.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Learning, collective forecasting and many-model thinking</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/25-team.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Team, motivation, conflict and the leader’s decision</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-7-label">Part VII – AI support and integrated decision practice</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/26-ai-support.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">AI support in the decision process</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/27-integrated-decision.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">The integrated decision: from the question to a conditional recommendation</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" aria-controls="quarto-sidebar-section-8" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-8-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-8" aria-labelledby="quarto-sidebar-section-8-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/a-mathematics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Mathematical background</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/b-python.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">A short guide to Python</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/c-tools.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Digital tools: apps, workbooks and notebooks</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/d-cases.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">The cases and data of the book</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/e-model-library.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">E</span>&nbsp; <span class="chapter-title">Model library</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/f-glossary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">F</span>&nbsp; <span class="chapter-title">Glossary</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#sec-markov-feltetel" id="toc-sec-markov-feltetel" class="nav-link active" data-scroll-target="#sec-markov-feltetel"><span class="header-section-number">19.1</span> State and transition: the Markov assumption</a></li>
+  <li><a href="#sec-atmeneti-matrix" id="toc-sec-atmeneti-matrix" class="nav-link" data-scroll-target="#sec-atmeneti-matrix"><span class="header-section-number">19.2</span> The transition matrix with rows summing to one and the multi-step distribution</a></li>
+  <li><a href="#sec-stacionarius" id="toc-sec-stacionarius" class="nav-link" data-scroll-target="#sec-stacionarius"><span class="header-section-number">19.3</span> Stationary state, irreducibility, periodicity and absorption</a></li>
+  <li><a href="#sec-elnyelesi-ido" id="toc-sec-elnyelesi-ido" class="nav-link" data-scroll-target="#sec-elnyelesi-ido"><span class="header-section-number">19.4</span> Expected duration and cumulative cost</a></li>
+  <li><a href="#sec-varakozasi-sorok" id="toc-sec-varakozasi-sorok" class="nav-link" data-scroll-target="#sec-varakozasi-sorok"><span class="header-section-number">19.5</span> Queues: the birth–death process</a></li>
+  <li><a href="#sec-mdp" id="toc-sec-mdp" class="nav-link" data-scroll-target="#sec-mdp"><span class="header-section-number">19.6</span> Action-dependent transitions and the Markov decision process</a></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/ComplexSystemsIntelligence/modellalapu-donteshozas/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/17-data-causality.html">Part V – Data, time and complex systems</a></li><li class="breadcrumb-item"><a href="../chapters/19-state-transitions.html"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">State transitions and sequential decisions</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-allapotvaltasok" class="quarto-section-identifier"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">State transitions and sequential decisions</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><img src="../abrak/gen/terkep-19.svg" class="img-fluid" style="width:96.0%"></p>
+<div class="nyitokartya nyitotortenet" id="kartya-F19"><div class="nk-felirat">Opening story</div><div class="nk-cim">How many lines does Copenhagen need?</div><div class="nk-tartalom">
+<p>In 1908 the Copenhagen Telephone Company hired a young mathematician, Agner Krarup Erlang, to head its newly founded laboratory. The company’s network was expanding fast, and a simple-sounding question weighed on it: how many lines and how many operators should be installed in an exchange? With too few, callers get the engaged tone and are dissatisfied; with too many, much of the expensive equipment stands idle. Erlang was often seen in the streets of Copenhagen with a workman carrying a ladder: he climbed down the manholes and took the measurements himself <span class="citation" data-cites="brockmeyer1948">(<a href="../references.html#ref-brockmeyer1948" role="doc-biblioref">Brockmeyer et al. 1948</a>)</span>.</p>
+<p>In 1909 Erlang showed that the number of calls initiated at random follows a Poisson distribution, and in 1917 he gave formulas for the proportion of calls that find the line engaged, and for the waiting time, at a given number of lines <span class="citation" data-cites="erlang1909 erlang1917">(<a href="../references.html#ref-erlang1909" role="doc-biblioref">Erlang 1909</a>, <a href="../references.html#ref-erlang1917" role="doc-biblioref">1917</a>)</span>. The British Post Office adopted his formula as the basis for calculating the number of lines, and the international unit of telephone traffic is still the erlang (Figure <a href="#fig-erlang" class="quarto-xref"><span>19.1</span></a>).</p>
+<p><strong>The point:</strong> Because of random fluctuation, capacity sized for the average load is not enough. The reserve needed does not have to be guessed from experience: it can be calculated from a model of the transitions between states.</p>
+<p><strong>Question:</strong> Where do you size capacity for the average load, although peaks and random fluctuation decide what the customer experiences?</p>
+</div><div class="nk-lab"><span class="nk-statusz">True story, with source</span><a class="nk-gomb" href="../../practice/apps/h19-markov.html#K36" target="_blank" rel="noopener">Try it</a></div></div>
+<div class="doboz doboz-video"><div class="doboz-cim">Video: What state comes next? Markov chains and queues</div><div class="doboz-tartalom">
+<iframe class="video-keret" src="https://www.youtube-nocookie.com/embed/PLSPtVnS0rY?rel=0" title="Video: What state comes next? Markov chains and queues" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen=""></iframe>
+<p>The chapter in a few minutes. <a href="https://youtu.be/PLSPtVnS0rY" target="_blank" rel="noopener">Watch on YouTube</a></p>
+</div></div>
+<div id="fig-erlang" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-erlang-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/f19-erlang.svg" class="img-fluid figure-img" style="width:96.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-erlang-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;19.1: Erlang’s question: how many lines are needed? If an exchange carries an average of eight simultaneous conversations (8 erlangs), every fourth caller gets the engaged tone with eight lines. Serving 97% of the calls takes 13 lines.
+</figcaption>
+</figure>
+</div>
+<p>The previous chapter examined how continuous quantities (stocks) change over time. Many systems, however, can be described well by a few discrete <strong>states</strong>: a vehicle is working, under repair or awaiting replacement; a customer is active, has paused the subscription or has cancelled it; an employee is being trained, works independently or has left. From period to period the system moves between the states at random. The <strong>Markov chain</strong> describes this behaviour and makes it possible to calculate where the system will be in a few periods’ time, how much time it spends in each state, and what all this costs <span class="citation" data-cites="kemeny1960 norris1997">(<a href="../references.html#ref-kemeny1960" role="doc-biblioref">Kemeny and Snell 1960</a>; <a href="../references.html#ref-norris1997" role="doc-biblioref">Norris 1997</a>)</span>. One of the most important applications of Markov chains is queueing theory, which supports the sizing of customer service centres, surgeries, telephone exchanges and servers.</p>
+<div class="doboz doboz-cel"><div class="doboz-cim">Learning outcomes</div><div class="doboz-tartalom">
+<p>By the end of this chapter you will be able to</p>
+<ul>
+<li>describe a system with states and transition probabilities, and formulate the Markov assumption;</li>
+<li>write down a transition matrix whose rows sum to one, and calculate two transition steps;</li>
+<li>distinguish the multi-step distribution from the stationary distribution;</li>
+<li>identify an absorbing state, and interpret irreducibility and periodicity;</li>
+<li>calculate the expected time to absorption and the cumulative cost;</li>
+<li>describe a queue as a birth–death process, calculate the average waiting time of the M/M/1 and M/M/<span class="math inline">\(c\)</span> models, and apply Little’s law;</li>
+<li>compare the different transitions of two policies, and recognise when the Markov assumption is inadequate.</li>
+</ul>
+</div></div>
+<p>The chapter begins with the concepts of state and transition and with the Markov assumption. It then discusses the transition matrix and the multi-step distribution using the vehicle in CASE02, followed by the stationary state and the structural properties of the chain. The fourth section presents expected duration and cost, the fifth queues as birth–death processes, and the last action-dependent transitions and Markov decision processes.</p>
+<section id="sec-markov-feltetel" class="level2" data-number="19.1">
+<h2 data-number="19.1" class="anchored" data-anchor-id="sec-markov-feltetel"><span class="header-section-number">19.1</span> State and transition: the Markov assumption</h2>
+<div id="fig-onegin" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-onegin-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/f19-onegin.svg" class="img-fluid figure-img" style="width:92.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-onegin-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;19.2: The first Markov chain. The letters of Pushkin’s novel in verse alternate between two states; the chance of the next letter depends on the present one, but hardly at all on the earlier ones.
+</figcaption>
+</figure>
+</div>
+<p>The method was born of a curious calculation. In January 1913 Andrey Markov, a mathematician in St Petersburg, wrote out the first twenty thousand letters of Pushkin’s <em>Eugene Onegin</em> and counted how often a vowel is followed by a vowel and how often by a consonant <span class="citation" data-cites="markov1913 hayes2013">(<a href="../references.html#ref-markov1913" role="doc-biblioref">Markov 1913</a>; <a href="../references.html#ref-hayes2013" role="doc-biblioref">Hayes 2013</a>)</span>. Vowels made up 43% of the letters. If letters were independent of one another, a vowel would be followed by another vowel with a probability of 43% too. Markov found, however, that a vowel comes after a vowel with a probability of only 12.8%, but after a consonant with 66.3% (Figure <a href="#fig-onegin" class="quarto-xref"><span>19.2</span></a>). The text is therefore not a series of independent throws of a die, but it is not predictable either: the next letter depends on the present one, and this one-step memory is described by two numbers. This idea became the <strong>Markov chain</strong>, which today is present everywhere, from customer journey analysis through reliability calculations to the ranking of search engines.</p>
+<div class="doboz doboz-fogalom"><div class="doboz-cim">Markov assumption</div><div class="doboz-tartalom">
+<p>A system that changes state has the <strong>Markov property</strong> if the probability of the next state depends only on the present state and not on how the system got there: <span class="math inline">\(P(X_{t+1} = j \mid X_t = i, X_{t-1}, \dots) = P(X_{t+1} = j \mid X_t = i) = p_{ij}\)</span>.</p>
+</div></div>
+<p>The Markov assumption is a simplification, and we always have to examine how far it is justified. A vehicle’s chance of breaking down probably depends on its age and on how many times it has been repaired; a simple three-state model ignores this. If the past matters, the state has to be extended (for example “working, less than two years old” and “working, older”), and the chain may then have the Markov property again. Naming a state, however, does not in itself remove the dependence on the past: if the future in the “working” state also depends on earlier repairs, the model will be wrong whatever we call the state.</p>
+</section>
+<section id="sec-atmeneti-matrix" class="level2" data-number="19.2">
+<h2 data-number="19.2" class="anchored" data-anchor-id="sec-atmeneti-matrix"><span class="header-section-number">19.2</span> The transition matrix with rows summing to one and the multi-step distribution</h2>
+<div class="nyitokartya" id="kartya-K17"><div class="nk-cim">Where will the vehicle be in two months' time?</div><div class="nk-tartalom">
+<p>In the next month a working vehicle will still be working with a probability of 85%, will go in for repair with 12%, and will need permanent replacement with 3%. It returns from repair with a probability of 60%.</p>
+<p><strong>The point:</strong> From the transition probabilities, the distribution of states after several steps can be calculated by simple matrix multiplication.</p>
+<p><strong>Question:</strong> Take a guess: what is the chance that the vehicle will be working in two months’ time?</p>
+</div><div class="nk-lab"><span class="nk-statusz">Illustrative, fictional situation</span><a class="nk-gomb" href="../../practice/apps/h19-markov.html#K17" target="_blank" rel="noopener">Try it</a></div></div>
+<p>We collect the transition probabilities in an <span class="math inline">\(n\times n\)</span> <strong>transition matrix</strong>, whose element <span class="math inline">\(p_{ij}\)</span> is the probability that the system moves from state <span class="math inline">\(i\)</span> to state <span class="math inline">\(j\)</span> in one step. Every row sums to 1, because the system has to end up somewhere. The book uses the <strong>row vector convention</strong>: if <span class="math inline">\(p(t)\)</span> is the row vector of the state probabilities at time <span class="math inline">\(t\)</span>, then</p>
+<p><span id="eq-markov-lepes"><span class="math display">\[
+p(t+1) = p(t)\,P, \qquad p(t) = p(0)\,P^t .
+\tag{19.1}\]</span></span></p>
+<div class="doboz doboz-eset2"><div class="doboz-cim">CASE02 – The states of the vehicle</div><div class="doboz-tartalom">
+<p>In any month the organisation’s vehicle is in one of three states: working, under repair, or awaiting replacement (because of a breakdown that cannot be repaired). If maintenance is postponed, a working vehicle will be working next month with a probability of 0.85, will go in for repair with 0.12, and will need replacement with 0.03. A vehicle under repair returns to operation with a probability of 0.60, stays under repair with 0.35, and needs replacement with 0.05. The awaiting-replacement state is absorbing: the model describes the life of the current vehicle. With regular maintenance, the transitions of the working vehicle are 0.92, 0.07 and 0.01. The figures are illustrative.</p>
+</div></div>
+<div id="fig-markov-graf" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-markov-graf-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/f20-graf.svg" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-markov-graf-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;19.3: The three-state Markov chain of the vehicle with postponed maintenance. The awaiting-replacement state is absorbing; every row of the transition matrix sums to 1.
+</figcaption>
+</figure>
+</div>
+<p>Starting from a working vehicle (<span class="math inline">\(p(0) = (1, 0, 0)\)</span>), after one month <span class="math inline">\(p(1) = (0.85, 0.12, 0.03)\)</span>, which is the first row of the transition matrix. After two months <span class="math inline">\(p(2) = p(1)\,P\)</span>, element by element:</p>
+<p><span class="math display">\[
+\begin{aligned}
+p_1(2) &amp;= 0.85\cdot0.85 + 0.12\cdot0.60 = 0.7945 \quad \text{(working)},\\
+p_2(2) &amp;= 0.85\cdot0.12 + 0.12\cdot0.35 = 0.144 \quad \text{(under repair)},\\
+p_3(2) &amp;= 0.85\cdot0.03 + 0.12\cdot0.05 + 0.03 = 0.0615 \quad \text{(awaiting replacement)}.
+\end{aligned}
+\]</span></p>
+<p>So in two months’ time the vehicle is working with a probability of 79.5%. After twelve months of the postponement policy the figure is only 56%, and with a probability of 33% the vehicle is awaiting replacement (Figure <a href="#fig-markov-savok" class="quarto-xref"><span>19.4</span></a>).</p>
+<div id="fig-markov-savok" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-markov-savok-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/f20-savok.svg" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-markov-savok-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;19.4: State probabilities over twelve months, starting from a working vehicle, with postponed and with regular maintenance.
+</figcaption>
+</figure>
+</div>
+<div class="doboz doboz-demo"><div class="doboz-cim">Try it: Markov states</div><div class="doboz-tartalom">
+<p>First guess the probability of the vehicle working after two months. Then change the transition probabilities and the initial distribution, switch between the postponement and the maintenance policy, and follow the states and the cost over time. The app tells you if a row does not sum to 1.</p>
+</div><iframe class="beagyazott-demo" src="../../practice/apps/h19-markov.html#K17" title="Try it: Markov states" loading="lazy" style="width:100%;height:1000px;border:1px solid #d8dee6;border-radius:4px;background:#fff"></iframe><p class="demo-lab"><a href="../../practice/apps/h19-markov.html#K17" target="_blank" rel="noopener">Open in a new tab</a></p></div>
+</section>
+<section id="sec-stacionarius" class="level2" data-number="19.3">
+<h2 data-number="19.3" class="anchored" data-anchor-id="sec-stacionarius"><span class="header-section-number">19.3</span> Stationary state, irreducibility, periodicity and absorption</h2>
+<p>If every state of a chain can be reached from every other state (the chain is <strong>irreducible</strong>), and it does not alternate cyclically (it is <strong>aperiodic</strong>), then the distribution <span class="math inline">\(p(t)\)</span> tends to a <strong>stationary distribution</strong> <span class="math inline">\(\pi\)</span>, whatever the initial state. The stationary distribution is the solution of the system of equations <span class="math inline">\(\pi = \pi P\)</span>, <span class="math inline">\(\sum_i \pi_i = 1\)</span>: it shows what proportion of time the system spends in each state in the long run <span class="citation" data-cites="norris1997">(<a href="../references.html#ref-norris1997" role="doc-biblioref">Norris 1997</a>)</span>.</p>
+<p>The chain in CASE02 is not irreducible, because there is no way back from the awaiting-replacement state: this is an <strong>absorbing state</strong>, and in the long run every vehicle ends up there. If we extend the model so that after the replacement a new, working vehicle arrives within a month (we move from the awaiting-replacement state to the working state with probability 1), the chain becomes irreducible. Its stationary distribution is <span class="math inline">\(\pi = (0.817, 0.151, 0.032)\)</span>: in the long run the organisation has a working vehicle 81.7% of the time.</p>
+<p>The <em>existence</em> of the stationary distribution and <em>convergence</em> to it are two separate questions. The chain <span class="math inline">\(P = \begin{pmatrix} 0 &amp; 1 \\ 1 &amp; 0 \end{pmatrix}\)</span> is irreducible and its stationary distribution is <span class="math inline">\((0.5, 0.5)\)</span>, but starting from the first state the distribution alternates from month to month between <span class="math inline">\((1, 0)\)</span> and <span class="math inline">\((0, 1)\)</span> and never converges. This is <strong>periodicity</strong>. Pure periodicity is rare in reality, but a strongly cyclical process (for example a load that alternates every half-year) may behave in a similar way.</p>
+</section>
+<section id="sec-elnyelesi-ido" class="level2" data-number="19.4">
+<h2 data-number="19.4" class="anchored" data-anchor-id="sec-elnyelesi-ido"><span class="header-section-number">19.4</span> Expected duration and cumulative cost</h2>
+<p>In an absorbing chain two questions are particularly important: how long does the system remain in the transient states, and how much does this cost? If <span class="math inline">\(Q\)</span> is the matrix restricted to the transient states, element <span class="math inline">\((i,j)\)</span> of the <strong>fundamental matrix</strong> <span class="math inline">\(N = (I - Q)^{-1}\)</span> gives the expected number of periods the system spends in state <span class="math inline">\(j\)</span> if it starts from <span class="math inline">\(i\)</span>. The expected time to absorption is the row sum of the fundamental matrix <span class="citation" data-cites="kemeny1960">(<a href="../references.html#ref-kemeny1960" role="doc-biblioref">Kemeny and Snell 1960</a>)</span>.</p>
+<p>In CASE02, starting from a working vehicle, the expected time until replacement is needed is 30.2 months with postponed maintenance and 72 months with regular maintenance. Regular maintenance therefore more than doubles the expected life of the vehicle. In the first twelve months the proportion of time in operation (availability) rises from 68.4% to 83.1%.</p>
+<p>Costs can be assigned to states and to transitions. If maintenance costs HUF 40,000 in each working month, a month under repair costs HUF 300,000 and a month of waiting for replacement HUF 500,000 (replacement vehicle and lost work), the expected cost of the first year is HUF 1.39 million with postponement and HUF 1.11 million with maintenance. Maintenance thus not only improves availability but is also cheaper, because the repairs and replacements prevented are worth more than the price of maintenance.</p>
+</section>
+<section id="sec-varakozasi-sorok" class="level2" data-number="19.5">
+<h2 data-number="19.5" class="anchored" data-anchor-id="sec-varakozasi-sorok"><span class="header-section-number">19.5</span> Queues: the birth–death process</h2>
+<div class="nyitokartya" id="kartya-K36"><div class="nk-cim">Two queues or one shared queue?</div><div class="nk-tartalom">
+<p>Réka runs the customer service office of an insurance company. In the peak season at the beginning of the year two separate queues wind their way to two counters, and customers are often annoyed that the other queue is moving faster. One of Réka’s colleagues suggests having a single shared queue with numbered tickets, always calling the next customer to the counter that becomes free. Réka is sceptical: the number of counters and clerks stays the same, so why would it be faster?</p>
+<p><strong>The point:</strong> Time spent queueing rises steeply with utilisation. With the same number of clerks a shared queue gives substantially shorter waits, because it can never happen that one counter stands empty while people are queueing at the other.</p>
+<p><strong>Question:</strong> 16 customers arrive per hour, and serving one takes 6 minutes on average. How much time does a customer spend in the office on average with two separate queues, and how much with one shared queue?</p>
+</div><div class="nk-lab"><span class="nk-statusz">Illustrative, fictional situation</span><a class="nk-gomb" href="../../practice/apps/h19-markov.html#K36" target="_blank" rel="noopener">Try it</a></div></div>
+<p>Queueing is one of the best-known dynamic phenomena of everyday life: a customer service office, a doctor’s surgery, a call centre, a server, a production line. <strong>Queueing theory</strong> began with Erlang’s 1909 work on the traffic of telephone exchanges <span class="citation" data-cites="erlang1909 shortle2018">(<a href="../references.html#ref-erlang1909" role="doc-biblioref">Erlang 1909</a>; <a href="../references.html#ref-shortle2018" role="doc-biblioref">Shortle et al. 2018</a>)</span>. We describe the models in David Kendall’s notation: in <span class="math inline">\(A/S/c\)</span>, <span class="math inline">\(A\)</span> denotes the distribution of arrivals, <span class="math inline">\(S\)</span> that of service times and <span class="math inline">\(c\)</span> the number of servers, and the letter M (Markov) refers to random, memoryless arrivals and to exponential service times, respectively <span class="citation" data-cites="kendall1953">(<a href="../references.html#ref-kendall1953" role="doc-biblioref">Kendall 1953</a>)</span>.</p>
+<p>In the simplest model, M/M/1, customers arrive independently of one another at an average rate of <span class="math inline">\(\lambda\)</span> per hour, and a single server serves <span class="math inline">\(\mu\)</span> customers per hour on average. The state of the system is the number of customers in it, <span class="math inline">\(n = 0, 1, 2, \dots\)</span>, and this is a continuous-time Markov chain: <span class="math inline">\(n\)</span> increases by one on an arrival and decreases by one on a departure (Figure <a href="#fig-szulhal" class="quarto-xref"><span>19.5</span></a>). Such a chain is called a <strong>birth–death process</strong>. If utilisation <span class="math inline">\(\rho = \lambda/\mu &lt; 1\)</span>, the stationary distribution of the chain follows from the principle of balanced flow: in the long run the chain crosses every cut between states <span class="math inline">\(n\)</span> and <span class="math inline">\(n+1\)</span> as many times to the right as to the left, <span class="math inline">\(\pi_n\lambda = \pi_{n+1}\mu\)</span>, and therefore <span id="eq-mm1"><span class="math display">\[
+\pi_n = (1-\rho)\,\rho^n, \qquad L = \frac{\rho}{1-\rho}, \qquad W = \frac{1}{\mu - \lambda} ,
+\tag{19.2}\]</span></span> where <span class="math inline">\(L\)</span> is the average number in the system and <span class="math inline">\(W\)</span> the average time spent in the system. If <span class="math inline">\(\rho \ge 1\)</span>, the queue grows without limit and there is no stationary distribution.</p>
+<div id="fig-szulhal" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-szulhal-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/f20-szulhal.svg" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-szulhal-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;19.5: The birth–death chain of the M/M/1 queue. The stationary distribution follows from the balance of the flows across the cuts.
+</figcaption>
+</figure>
+</div>
+<p>The relationship between <span class="math inline">\(L\)</span> and <span class="math inline">\(W\)</span> is <strong>Little’s law</strong>: <span class="math inline">\(L = \lambda W\)</span> <span class="citation" data-cites="little1961">(<a href="../references.html#ref-little1961" role="doc-biblioref">Little 1961</a>)</span>. The law is surprisingly general: it holds for any system in a stationary state, regardless of the distribution of arrival and service times and of the order of service. If a customer service centre has eight cases in progress on average, and four new ones arrive every hour, a case spends two hours in the system on average; we need to know nothing about the details. In production management the same relationship links work in progress, lead time and throughput <span class="citation" data-cites="hopp2008">(<a href="../references.html#ref-hopp2008" role="doc-biblioref">Hopp and Spearman 2008</a>)</span>.</p>
+<p>With several servers (M/M/<span class="math inline">\(c\)</span>), the probability that an arriving customer has to wait is given by the <strong>Erlang C formula</strong>, from which the other characteristics follow: <span id="eq-erlang-c"><span class="math display">\[
+P_{\text{wait}} = \frac{\dfrac{a^c}{c!\,(1-\rho)}}{\displaystyle\sum_{k=0}^{c-1}\frac{a^k}{k!} + \frac{a^c}{c!\,(1-\rho)}}, \qquad W_q = \frac{P_{\text{wait}}}{c\mu - \lambda}, \qquad W = W_q + \frac1\mu ,
+\tag{19.3}\]</span></span> where <span class="math inline">\(a = \lambda/\mu\)</span> is the traffic, <span class="math inline">\(\rho = a/c\)</span> the utilisation and <span class="math inline">\(W_q\)</span> the average time spent in the queue <span class="citation" data-cites="shortle2018">(<a href="../references.html#ref-shortle2018" role="doc-biblioref">Shortle et al. 2018</a>)</span>.</p>
+<p>In Réka’s office 16 customers arrive per hour and serving one takes 6 minutes on average (<span class="math inline">\(\mu = 10\)</span> per hour), so the utilisation of the two counters is 80%. With two separate queues each counter is an M/M/1 system with a rate of <span class="math inline">\(\lambda = 8\)</span>: <span class="math inline">\(W = 1/(10-8)\)</span> hours, that is, 30 minutes, of which 24 minutes are waiting. With one shared queue (M/M/2), 71% of the customers do have to wait, but the average time is only 16.7 minutes (Figure <a href="#fig-sor" class="quarto-xref"><span>19.6</span></a>). With the same two clerks the shared queue cuts the average time nearly in half, because it never happens that one counter stands empty while people are queueing at the other. This is the effect of <strong>pooling</strong>, the theoretical basis of the shared queues in banks, airports and customer service offices. Adding a third clerk (M/M/3) would reduce the average time to 7.2 minutes, of which waiting is little more than one minute. If traffic grows to 18 customers per hour, and utilisation to 90%, the average time rises to 60 minutes with separate queues and to 32 minutes with the shared queue: the nonlinearity described in Section <a href="18-system-dynamics.html#sec-torlodas" class="quarto-xref"><span>18.3.3</span></a> can be seen here in numbers too.</p>
+<div id="fig-sor" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-sor-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/f20-sor.svg" class="img-fluid figure-img" style="width:92.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-sor-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;19.6: Average time spent in the system as a function of utilisation, with two clerks. The shared queue gives a shorter time at every level of utilisation, and the difference widens as the load grows.
+</figcaption>
+</figure>
+</div>
+<p>Waiting is increased not only by utilisation but also by <strong>variability</strong>. According to John Kingman’s approximate formula, for a single server <span id="eq-kingman"><span class="math display">\[
+W_q \approx \frac{c_a^2 + c_s^2}{2}\cdot\frac{\rho}{1-\rho}\cdot t_s ,
+\tag{19.4}\]</span></span> where <span class="math inline">\(t_s\)</span> is the average service time, and <span class="math inline">\(c_a\)</span> and <span class="math inline">\(c_s\)</span> are the coefficients of variation (standard deviation divided by the mean) of the interarrival times and of the service times, respectively <span class="citation" data-cites="kingman1961 hopp2008">(<a href="../references.html#ref-kingman1961" role="doc-biblioref">Kingman 1961</a>; <a href="../references.html#ref-hopp2008" role="doc-biblioref">Hopp and Spearman 2008</a>)</span>. With exponential times <span class="math inline">\(c_a = c_s = 1\)</span>, and the formula gives the exact result of the M/M/1 model. The three factors represent three ways to intervene: reducing utilisation (more capacity), reducing variability (standardised procedures, and appointments, which also even out arrivals) and shortening the service time. If, at a counter with 80% utilisation and an average service time of 6 minutes, we halve the coefficient of variation of the service time, waiting falls from 24 to about 15 minutes without a single new member of staff. The idea of reducing variation in Six Sigma (Section <a href="15-monte-carlo.html#sec-hat-szigma" class="quarto-xref"><span>15.6</span></a>) returns here in the world of services.</p>
+<div class="doboz doboz-hiba"><div class="doboz-cim">Full utilisation is not a goal</div><div class="doboz-tartalom">
+<p>In a service system high utilisation looks efficient, but with random arrivals waiting grows beyond all bounds as <span class="math inline">\(\rho \to 1\)</span>. The management goal that “nobody should stand idle” necessarily means long waits in a queueing system. Spare capacity is not waste but the price of variability; the question is how much shorter waiting times are worth to the customers and to the organisation.</p>
+</div></div>
+<div class="doboz doboz-demo"><div class="doboz-cim">Try it: queues</div><div class="doboz-tartalom">
+<p>First guess how much time a customer spends in the office with two separate queues. Then change the arrival and service rates, the number of counters and the way the queue is organised: the app shows the queues in an animated simulation and compares the measured average time with the Erlang formulas.</p>
+</div><iframe class="beagyazott-demo" src="../../practice/apps/h19-markov.html#K36" title="Try it: queues" loading="lazy" style="width:100%;height:1150px;border:1px solid #d8dee6;border-radius:4px;background:#fff"></iframe><p class="demo-lab"><a href="../../practice/apps/h19-markov.html#K36" target="_blank" rel="noopener">Open in a new tab</a></p></div>
+<div class="doboz doboz-pydemo"><div class="doboz-cim">M/M/1 and M/M/c queues, Little's law and simulation</div><div class="doboz-tartalom">
+<p>The function <code>mmc</code> calculates the Erlang C formula (<a href="#eq-erlang-c" class="quarto-xref"><span>19.3</span></a>); the simulation assigns each arriving customer to the counter that becomes free first, which corresponds to a shared queue served in order of arrival.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> math</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> mmc(lam, mu, c):</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""M/M/c queue: probability of waiting (Erlang C), Wq and W."""</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>    a, rho <span class="op">=</span> lam <span class="op">/</span> mu, lam <span class="op">/</span> (c <span class="op">*</span> mu)</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> rho <span class="op">&gt;=</span> <span class="dv">1</span>:</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="fl">1.0</span>, math.inf, math.inf    <span class="co"># the queue grows without limit</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>    terms <span class="op">=</span> <span class="bu">sum</span>(a<span class="op">**</span>k <span class="op">/</span> math.factorial(k) <span class="cf">for</span> k <span class="kw">in</span> <span class="bu">range</span>(c))</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>    last <span class="op">=</span> a<span class="op">**</span>c <span class="op">/</span> math.factorial(c) <span class="op">/</span> (<span class="dv">1</span> <span class="op">-</span> rho)</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>    p_wait <span class="op">=</span> last <span class="op">/</span> (terms <span class="op">+</span> last)</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>    wq <span class="op">=</span> p_wait <span class="op">/</span> (c <span class="op">*</span> mu <span class="op">-</span> lam)</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> p_wait, wq, wq <span class="op">+</span> <span class="dv">1</span> <span class="op">/</span> mu</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>mu <span class="op">=</span> <span class="fl">10.0</span>              <span class="co"># 10 customers per hour per clerk</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> lam <span class="kw">in</span> [<span class="dv">12</span>, <span class="dv">16</span>, <span class="dv">18</span>]:</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>    w1 <span class="op">=</span> mmc(lam <span class="op">/</span> <span class="dv">2</span>, mu, <span class="dv">1</span>)[<span class="dv">2</span>]         <span class="co"># two separate queues</span></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>    p2, _, w2 <span class="op">=</span> mmc(lam, mu, <span class="dv">2</span>)         <span class="co"># one shared queue</span></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>    w3 <span class="op">=</span> mmc(lam, mu, <span class="dv">3</span>)[<span class="dv">2</span>]             <span class="co"># three counters</span></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"lambda = </span><span class="sc">{</span>lam<span class="sc">}</span><span class="ss">/hour: separate </span><span class="sc">{</span><span class="dv">60</span> <span class="op">*</span> w1<span class="sc">:4.1f}</span><span class="ss"> min, "</span></span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>          <span class="ss">f"shared </span><span class="sc">{</span><span class="dv">60</span> <span class="op">*</span> w2<span class="sc">:4.1f}</span><span class="ss"> min (waiting: </span><span class="sc">{</span>p2<span class="sc">:.0%}</span><span class="ss">), "</span></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>          <span class="ss">f"three counters </span><span class="sc">{</span><span class="dv">60</span> <span class="op">*</span> w3<span class="sc">:4.1f}</span><span class="ss"> min"</span>)</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a><span class="co"># Little's law: L = lambda * W</span></span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>_, wq, w <span class="op">=</span> mmc(<span class="dv">16</span>, mu, <span class="dv">2</span>)</span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"L = </span><span class="sc">{</span><span class="dv">16</span> <span class="op">*</span> w<span class="sc">:.2f}</span><span class="ss"> customers in the system, "</span></span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>      <span class="ss">f"Lq = </span><span class="sc">{</span><span class="dv">16</span> <span class="op">*</span> wq<span class="sc">:.2f}</span><span class="ss"> in the queue"</span>)</span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a><span class="co"># Check with an event-driven simulation</span></span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> simulate(lam, mu, c, n<span class="op">=</span><span class="dv">100_000</span>, seed<span class="op">=</span><span class="dv">1</span>):</span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>    rng <span class="op">=</span> np.random.default_rng(seed)</span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a>    arrival <span class="op">=</span> np.cumsum(rng.exponential(<span class="dv">1</span> <span class="op">/</span> lam, n))</span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a>    service <span class="op">=</span> rng.exponential(<span class="dv">1</span> <span class="op">/</span> mu, n)</span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a>    free <span class="op">=</span> np.zeros(c)          <span class="co"># when each counter becomes free</span></span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a>    time <span class="op">=</span> np.empty(n)</span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(n):</span>
+<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a>        j <span class="op">=</span> np.argmin(free)     <span class="co"># the counter that is free first</span></span>
+<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a>        start <span class="op">=</span> <span class="bu">max</span>(arrival[i], free[j])</span>
+<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a>        free[j] <span class="op">=</span> start <span class="op">+</span> service[i]</span>
+<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a>        time[i] <span class="op">=</span> free[j] <span class="op">-</span> arrival[i]</span>
+<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> time.mean()</span>
+<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> name, lam, c <span class="kw">in</span> [(<span class="st">"shared queue"</span>, <span class="dv">16</span>, <span class="dv">2</span>), (<span class="st">"separate queue"</span>, <span class="dv">8</span>, <span class="dv">1</span>)]:</span>
+<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"simulation, </span><span class="sc">{</span>name<span class="sc">}</span><span class="ss">: "</span></span>
+<span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a>          <span class="ss">f"</span><span class="sc">{</span><span class="dv">60</span> <span class="op">*</span> simulate(lam, mu, c)<span class="sc">:.1f}</span><span class="ss"> min"</span>)</span>
+<span id="cb1-46"><a href="#cb1-46" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-47"><a href="#cb1-47" aria-hidden="true" tabindex="-1"></a><span class="co"># Kingman's approximation: effect of variability at one counter</span></span>
+<span id="cb1-48"><a href="#cb1-48" aria-hidden="true" tabindex="-1"></a>ts, rho <span class="op">=</span> <span class="fl">6.0</span>, <span class="fl">0.8</span>                    <span class="co"># minutes, utilisation</span></span>
+<span id="cb1-49"><a href="#cb1-49" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> cs <span class="kw">in</span> [<span class="fl">1.0</span>, <span class="fl">0.5</span>]:</span>
+<span id="cb1-50"><a href="#cb1-50" aria-hidden="true" tabindex="-1"></a>    wq <span class="op">=</span> (<span class="dv">1</span> <span class="op">+</span> cs<span class="op">**</span><span class="dv">2</span>) <span class="op">/</span> <span class="dv">2</span> <span class="op">*</span> rho <span class="op">/</span> (<span class="dv">1</span> <span class="op">-</span> rho) <span class="op">*</span> ts</span>
+<span id="cb1-51"><a href="#cb1-51" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"coefficient of variation of service time </span><span class="sc">{</span>cs<span class="sc">}</span><span class="ss">: "</span></span>
+<span id="cb1-52"><a href="#cb1-52" aria-hidden="true" tabindex="-1"></a>          <span class="ss">f"Wq = </span><span class="sc">{</span>wq<span class="sc">:.0f}</span><span class="ss"> min"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The output: with 16 customers/hour the average time is 30.0 minutes with separate queues, 16.7 with a shared queue and 7.2 with three counters; with 18 customers/hour it is 60.0 and 31.6 minutes. For the shared queue <span class="math inline">\(L = 4.44\)</span> and <span class="math inline">\(L_q = 2.84\)</span>. The simulation gives 16.8 and 30.3 minutes, respectively. According to Kingman’s approximation, halving the coefficient of variation reduces waiting from 24 to 15 minutes.</p>
+</div></div>
+</section>
+<section id="sec-mdp" class="level2" data-number="19.6">
+<h2 data-number="19.6" class="anchored" data-anchor-id="sec-mdp"><span class="header-section-number">19.6</span> Action-dependent transitions and the Markov decision process</h2>
+<p>Comparing the two policies is the simplest case of a more general idea. In a <strong>Markov decision process</strong> (MDP) the decision maker chooses an action in every state, and the action determines the transition probabilities and the cost <span class="citation" data-cites="puterman1994">(<a href="../references.html#ref-puterman1994" role="doc-biblioref">Puterman 1994</a>)</span>. The aim is a <strong>policy</strong>: a rule that tells us for every state which action to choose, so that the long-term expected cost is as small as possible.</p>
+<p>In CASE02 the policy could also depend on the state: for example, carry out maintenance only when the vehicle returns from a repair. The optimal policy can be calculated with the tools of dynamic programming (value iteration, policy iteration); these go beyond the scope of this book, and the volume <em>Deciding in Practice</em> presents them on a small example with two states.</p>
+<p>The first major business application was a catalogue. At the end of the 1950s Ronald Howard, a doctoral student at MIT, was working for the mail-order company Sears, Roebuck and Company. The question was which customers were worth sending the thick, expensive catalogue in the next season. Howard sorted the customers into roughly fifty states according to when and how much they had last bought; the states changed from season to season, and every transition had an expected profit and the cost of the catalogues sent out attached to it. The action in each state was whether or not the customer should receive a catalogue. It was for this task that he developed the method of <strong>policy iteration</strong> <span class="citation" data-cites="howard1960 howard2002">(<a href="../references.html#ref-howard1960" role="doc-biblioref">Howard 1960</a>, <a href="../references.html#ref-howard2002" role="doc-biblioref">2002</a>)</span>. The lesson still holds: a good decision takes into account not only today’s purchase but also the customer’s future states, because a catalogue that loses money today may bring a returning customer tomorrow. The idea is a repeated version of the decision trees in Chapter <a href="14-decision-trees.html" class="quarto-xref"><span>14</span></a>: in every period a decision is followed by a random event.</p>
+<div class="doboz doboz-hiba"><div class="doboz-cim">The limits of the Markov assumption and of convergence</div><div class="doboz-tartalom">
+<p>There are two common mistakes. One is to neglect dependence on the past because the names of the states conceal it: if the chance of a breakdown increases with age, a constant transition matrix underestimates later breakdowns. The other is to apply the stationary distribution to short-term behaviour: the stationary distribution is valid only in the long run, and in a chain with an absorbing state it cannot even be interpreted in the usual way.</p>
+</div></div>
+<div class="doboz doboz-kitekintes"><div class="doboz-cim">Transfer example: the path of participants in an online course (CASE07)</div><div class="doboz-tartalom">
+<p>In any week the participants of the training company’s new online course are in one of three states: they are actively learning, have paused, or have finished (or given up). The transitions can be estimated from weekly activity. The chain shows in how many weeks a participant can be expected to complete the course, how many drop out along the way, and which transition it would help most to improve (for example by contacting those who have paused in person). The Markov assumption is questionable here as well: someone who has already paused twice is probably more likely to give up, so it is worth extending the state with the number of pauses.</p>
+</div></div>
+<div class="doboz doboz-osszefoglalo"><div class="doboz-cim">Summary</div><div class="doboz-tartalom">
+<ul>
+<li>A Markov chain describes a system with states and transition probabilities; under the Markov assumption the future depends only on the present state.</li>
+<li>Every row of the transition matrix sums to 1; with the row vector convention <span class="math inline">\(p(t+1) = p(t)P\)</span>.</li>
+<li>With postponed maintenance the CASE02 vehicle is working with a probability of 79.5% after two months and 56% after a year.</li>
+<li>In an irreducible, aperiodic chain the distribution tends to the stationary distribution; existence and convergence are separate questions, and a periodic chain does not converge.</li>
+<li>In an absorbing chain the fundamental matrix gives the expected time spent in the states; regular maintenance raises the expected time to replacement from 30 to 72 months and also reduces the cost of the first year.</li>
+<li>A queue is a birth–death process; in the M/M/1 queue <span class="math inline">\(W = 1/(\mu-\lambda)\)</span>, and by Little’s law <span class="math inline">\(L = \lambda W\)</span>. With the same number of servers a shared queue gives shorter waits, and waiting rises steeply with utilisation and variability.</li>
+<li>In a Markov decision process the action determines the transitions; the aim is a policy that is optimal in the long run.</li>
+</ul>
+</div></div>
+<div class="doboz doboz-onell"><div class="doboz-cim">Check yourself</div><div class="doboz-tartalom">
+<ol type="1">
+<li>What does the Markov assumption mean, and when is it violated in a vehicle model?</li>
+<li>Calculate the distribution after two months under the maintenance policy, starting from a working vehicle.</li>
+<li>Why is the original chain of CASE02 not irreducible, and how can it be made so?</li>
+<li>A chain with two states: <span class="math inline">\(P = \begin{pmatrix} 0.9 &amp; 0.1 \\ 0.5 &amp; 0.5 \end{pmatrix}\)</span>. What is its stationary distribution?</li>
+<li>On the basis of the stationary distribution an analyst claims that in the first month the vehicle is working 82% of the time. What is the mistake?</li>
+<li>A customer service centre receives 6 calls per hour, a call takes 8 minutes on average, and one person is on duty. What are the utilisation, the average time spent in the system and the average number of calls in the system (M/M/1)?</li>
+<li>An office has 12 cases in progress on average, and 30 new ones arrive every week. How long does a case take on average?</li>
+<li>Why does a shared queue shorten the average wait if the number of clerks does not change?</li>
+</ol>
+<details class="megoldas"><summary>Solution</summary>
+<ol type="1">
+<li>That the next state depends only on the present one and not on the past. It is violated if, for example, the chance of a breakdown depends on age or on the number of earlier repairs.</li>
+<li><span class="math inline">\(p(1) = (0.92, 0.07, 0.01)\)</span>. The elements of <span class="math inline">\(p(2)\)</span>: <span class="math inline">\(0.92\cdot0.92 + 0.07\cdot0.60 = 0.8884\)</span> (working); <span class="math inline">\(0.92\cdot0.07 + 0.07\cdot0.35 = 0.0889\)</span> (under repair); <span class="math inline">\(0.92\cdot0.01 + 0.07\cdot0.05 + 0.01 = 0.0227\)</span> (awaiting replacement).</li>
+<li>Because there is no way back from the awaiting-replacement state (it is absorbing). If a new, working vehicle arrives after the replacement, that is, if there is a transition from awaiting replacement to working, every state can be reached from every other.</li>
+<li><span class="math inline">\(\pi_1 = 0.9\pi_1 + 0.5\pi_2\)</span>, hence <span class="math inline">\(0.1\pi_1 = 0.5\pi_2\)</span>, <span class="math inline">\(\pi_1 = 5\pi_2\)</span>; since <span class="math inline">\(\pi_1 + \pi_2 = 1\)</span>, <span class="math inline">\(\pi = (5/6, 1/6) \approx (0.833, 0.167)\)</span>.</li>
+<li>The stationary distribution is a long-run proportion; in the first month the distribution is determined by the initial state and the first row of the transition matrix (85% when starting from a working vehicle). Besides, this is not even the stationary distribution of the original absorbing chain.</li>
+<li><span class="math inline">\(\mu = 60/8 = 7.5\)</span> calls per hour, <span class="math inline">\(\rho = 6/7.5 = 0.8\)</span>; <span class="math inline">\(W = 1/(7.5 - 6) \approx 0.667\)</span> hours, that is, 40 minutes; <span class="math inline">\(L = \lambda W = 6\cdot0.667 = 4\)</span> calls.</li>
+<li>By Little’s law <span class="math inline">\(W = L/\lambda = 12/30 = 0.4\)</span> weeks, which is two working days in a five-day week.</li>
+<li>With separate queues it can happen that one clerk is idle while people are queueing at the other; with a shared queue this cannot happen, so capacity is better used and random fluctuations offset one another (pooling effect).</li>
+</ol>
+</details>
+</div></div>
+<div class="doboz doboz-forras"><div class="doboz-cim">Further reading</div><div class="doboz-tartalom">
+<ul>
+<li>Markov, A. A. (1913); Hayes, B. (2013) – the first Markov chain and its history <span class="citation" data-cites="markov1913 hayes2013">(<a href="../references.html#ref-markov1913" role="doc-biblioref">Markov 1913</a>; <a href="../references.html#ref-hayes2013" role="doc-biblioref">Hayes 2013</a>)</span>.</li>
+<li>Kemeny, J. G., Snell, J. L. (1960): <em>Finite Markov Chains</em> – the fundamental matrix and absorbing chains <span class="citation" data-cites="kemeny1960">(<a href="../references.html#ref-kemeny1960" role="doc-biblioref">Kemeny and Snell 1960</a>)</span>.</li>
+<li>Norris, J. R. (1997): <em>Markov Chains</em> – the stationary distribution, irreducibility and periodicity <span class="citation" data-cites="norris1997">(<a href="../references.html#ref-norris1997" role="doc-biblioref">Norris 1997</a>)</span>.</li>
+<li>Erlang, A. K. (1909); Brockmeyer, E. et al.&nbsp;(1948); Kendall, D. G. (1953); Shortle, J. F. et al.&nbsp;(2018): <em>Fundamentals of Queueing Theory</em> – the foundations of queueing theory, the M/M/1 and M/M/c models <span class="citation" data-cites="erlang1909 brockmeyer1948 kendall1953 shortle2018">(<a href="../references.html#ref-erlang1909" role="doc-biblioref">Erlang 1909</a>; <a href="../references.html#ref-brockmeyer1948" role="doc-biblioref">Brockmeyer et al. 1948</a>; <a href="../references.html#ref-kendall1953" role="doc-biblioref">Kendall 1953</a>; <a href="../references.html#ref-shortle2018" role="doc-biblioref">Shortle et al. 2018</a>)</span>.</li>
+<li>Little, J. D. C. (1961); Kingman, J. F. C. (1961); Hopp, W. J., Spearman, M. L. (2008): <em>Factory Physics</em> – Little’s law, the role of variability and the laws of production systems <span class="citation" data-cites="little1961 kingman1961 hopp2008">(<a href="../references.html#ref-little1961" role="doc-biblioref">Little 1961</a>; <a href="../references.html#ref-kingman1961" role="doc-biblioref">Kingman 1961</a>; <a href="../references.html#ref-hopp2008" role="doc-biblioref">Hopp and Spearman 2008</a>)</span>.</li>
+<li>Howard, R. A. (1960; 2002); Puterman, M. L. (1994): <em>Markov Decision Processes</em> – policy iteration, the story of the Sears catalogue and the theory of Markov decision processes <span class="citation" data-cites="howard1960 howard2002 puterman1994">(<a href="../references.html#ref-howard1960" role="doc-biblioref">Howard 1960</a>, <a href="../references.html#ref-howard2002" role="doc-biblioref">2002</a>; <a href="../references.html#ref-puterman1994" role="doc-biblioref">Puterman 1994</a>)</span>.</li>
+</ul>
+</div></div>
+<div class="doboz doboz-labor"><div class="doboz-cim">Exercise</div><div class="doboz-tartalom">
+<p>In Exercise 19 of the volume <em>Deciding in Practice</em> you can use the Markov app (H19) to produce a state table, a state path and a comparison of two policies, and in the queueing view you can compare separate and shared queues by simulation and with the Erlang formulas. Workbook E19 and notebook N19 use the row vector convention, check the row sums, and also contain a periodic counterexample.</p>
+</div></div>
+
+
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-brockmeyer1948" class="csl-entry" role="listitem">
+Brockmeyer, E., H. L. Halstrøm, and Arne Jensen. 1948. <span>‘The Life and Works of <span>A. K. Erlang</span>’</span>. <em>Transactions of the Danish Academy of Technical Sciences</em>, no. 2.
+</div>
+<div id="ref-erlang1909" class="csl-entry" role="listitem">
+Erlang, Agner Krarup. 1909. <span>‘Sandsynlighedsregning Og Telefonsamtaler’</span>. <em>Nyt Tidsskrift for Matematik B</em> 20: 33–39.
+</div>
+<div id="ref-erlang1917" class="csl-entry" role="listitem">
+Erlang, Agner Krarup. 1917. <span>‘L<span>ø</span>sning Af Nogle Problemer Fra Sandsynlighedsregningen Af Betydning for de Automatiske Telefoncentraler’</span>. <em>Elektroteknikeren</em> 13: 5–13.
+</div>
+<div id="ref-hayes2013" class="csl-entry" role="listitem">
+Hayes, Brian. 2013. <span>‘First Links in the <span>Markov</span> Chain’</span>. <em>American Scientist</em> 101 (2): 92–97. <a href="https://doi.org/10.1511/2013.101.92">https://doi.org/10.1511/2013.101.92</a>.
+</div>
+<div id="ref-hopp2008" class="csl-entry" role="listitem">
+Hopp, Wallace J., and Mark L. Spearman. 2008. <em>Factory Physics</em>. 3rd edn. McGraw-Hill/Irwin.
+</div>
+<div id="ref-howard1960" class="csl-entry" role="listitem">
+Howard, Ronald A. 1960. <em>Dynamic Programming and <span>Markov</span> Processes</em>. Technology Press of MIT; Wiley.
+</div>
+<div id="ref-howard2002" class="csl-entry" role="listitem">
+Howard, Ronald A. 2002. <span>‘Comments on the Origin and Application of <span>Markov</span> Decision Processes’</span>. <em>Operations Research</em> 50 (1): 100–102. <a href="https://doi.org/10.1287/opre.50.1.100.17788">https://doi.org/10.1287/opre.50.1.100.17788</a>.
+</div>
+<div id="ref-kemeny1960" class="csl-entry" role="listitem">
+Kemeny, John G., and J. Laurie Snell. 1960. <em>Finite Markov Chains</em>. Van Nostrand.
+</div>
+<div id="ref-kendall1953" class="csl-entry" role="listitem">
+Kendall, David G. 1953. <span>‘Stochastic Processes Occurring in the Theory of Queues and Their Analysis by the Method of the Imbedded <span>M</span>arkov Chain’</span>. <em>The Annals of Mathematical Statistics</em> 24 (3): 338–54. <a href="https://doi.org/10.1214/aoms/1177728975">https://doi.org/10.1214/aoms/1177728975</a>.
+</div>
+<div id="ref-kingman1961" class="csl-entry" role="listitem">
+Kingman, J. F. C. 1961. <span>‘The Single Server Queue in Heavy Traffic’</span>. <em>Mathematical Proceedings of the Cambridge Philosophical Society</em> 57 (4): 902–4. <a href="https://doi.org/10.1017/S0305004100036094">https://doi.org/10.1017/S0305004100036094</a>.
+</div>
+<div id="ref-little1961" class="csl-entry" role="listitem">
+Little, John D. C. 1961. <span>‘A Proof for the Queuing Formula: <span class="math inline">\(L = \lambda W\)</span>’</span>. <em>Operations Research</em> 9 (3): 383–87. <a href="https://doi.org/10.1287/opre.9.3.383">https://doi.org/10.1287/opre.9.3.383</a>.
+</div>
+<div id="ref-markov1913" class="csl-entry" role="listitem">
+Markov, Andrei A. 1913. <span>‘An Example of Statistical Investigation of the Text <em>Eugene Onegin</em> Concerning the Connection of Samples in Chains’</span>. <em>Bulletin de l’Acad<span>é</span>mie Imp<span>é</span>riale Des Sciences de St.-P<span>é</span>tersbourg</em>, 6th series, vol. 7: 153–62.
+</div>
+<div id="ref-norris1997" class="csl-entry" role="listitem">
+Norris, James R. 1997. <em>Markov Chains</em>. Cambridge University Press.
+</div>
+<div id="ref-puterman1994" class="csl-entry" role="listitem">
+Puterman, Martin L. 1994. <em>Markov Decision Processes: Discrete Stochastic Dynamic Programming</em>. Wiley.
+</div>
+<div id="ref-shortle2018" class="csl-entry" role="listitem">
+Shortle, John F., James M. Thompson, Donald Gross, and Carl M. Harris. 2018. <em>Fundamentals of Queueing Theory</em>. 5th edn. Wiley. <a href="https://doi.org/10.1002/9781119453765">https://doi.org/10.1002/9781119453765</a>.
+</div>
+</div>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/complexsystemsintelligence\.github\.io\/modellalapu-donteshozas\/en\/handbook\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../chapters/18-system-dynamics.html" class="pagination-link" aria-label="System dynamics: stocks, feedback, stability and chaos">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">System dynamics: stocks, feedback, stability and chaos</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../chapters/20-diffusion.html" class="pagination-link" aria-label="Tipping points, diffusion and path dependence">
+        <span class="nav-page-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Tipping points, diffusion and path dependence</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>© 2026 János Abonyi · University of Pannonia · CC BY-NC-SA 4.0</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/ComplexSystemsIntelligence/modellalapu-donteshozas/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></div>
+    <div class="nav-footer-right">
+<p><a href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/practice/">Deciding in Practice</a> · <a href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/practice/apps/cards.html" target="_blank" rel="noopener">Card browser</a></p>
+</div>
+  </div>
+</footer>
+
+
+
+
+<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

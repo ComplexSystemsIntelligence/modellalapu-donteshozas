@@ -1,0 +1,1570 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-GB" xml:lang="en-GB"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="Open-access textbook on choosing and using models in a decision situation: from framing the problem, through multi-criteria evaluation and the modelling of uncertainty, dynamics and strategic interaction, to a decision proposal that can be checked and reviewed.">
+
+<title>15&nbsp; Monte Carlo simulation and uncertain consequences – Model-Based Decision Making</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../chapters/16-deep-uncertainty.html" rel="next">
+<link href="../chapters/14-decision-trees.html" rel="prev">
+<link href="../assets/logo/pe-favicon.png" rel="icon" type="image/png">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-18038207a4bfd50187eff2b2f0526436.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-8187b262a145b32fbb858808a975f018.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+<script data-goatcounter="https://complexsystemsintelligence.goatcounter.com/count" async="" src="//gc.zgo.at/count.js"></script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<meta property="og:title" content="15&nbsp; Monte Carlo simulation and uncertain consequences – Model-Based Decision Making">
+<meta property="og:description" content="Open-access textbook on choosing and using models in a decision situation: from framing the problem, through multi-criteria evaluation and the modelling of uncertainty, dynamics and strategic interaction, to a decision proposal that can be checked and reviewed.">
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/handbook/abrak/gen/terkep-15.svg">
+<meta property="og:site_name" content="Model-Based Decision Making">
+<link rel="alternate" hreflang="hu" href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/kezikonyv/fejezetek/15-monte-carlo.html"><link rel="alternate" hreflang="en" href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/handbook/chapters/15-monte-carlo.html"><link rel="alternate" hreflang="x-default" href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/handbook/chapters/15-monte-carlo.html"></head>
+
+<body class="nav-sidebar docked nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/">
+    <span class="navbar-title">Model-Based Decision Making</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link active" href="../index.html" aria-current="page"> 
+<span class="menu-text">Textbook</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/practice/"> 
+<span class="menu-text">Deciding in Practice</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/kezikonyv/fejezetek/15-monte-carlo.html"> 
+<span class="menu-text">Magyar</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://complexsystemsintelligence.github.io/#textbooks"> 
+<span class="menu-text">All textbooks</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+    <a href="https://github.com/ComplexSystemsIntelligence/modellalapu-donteshozas/tree/main/en/text/kezikonyv/" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+    <div class="dropdown">
+      <a href="" title="Download" id="quarto-navigation-tool-dropdown-0" class="quarto-navigation-tool dropdown-toggle px-1" data-bs-toggle="dropdown" aria-expanded="false" role="link" aria-label="Download"><i class="bi bi-download"></i></a>
+      <ul class="dropdown-menu" aria-labelledby="quarto-navigation-tool-dropdown-0">
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="../model-based-decision-making.pdf">
+              <i class="bi bi-file-pdf pe-1"></i>
+            Download PDF
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="../model-based-decision-making.epub">
+              <i class="bi bi-journal pe-1"></i>
+            Download ePub
+            </a>
+          </li>
+      </ul>
+    </div>
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/14-decision-trees.html">Part IV – Uncertainty and information</a></li><li class="breadcrumb-item"><a href="../chapters/15-monte-carlo.html"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Monte Carlo simulation and uncertain consequences</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Section">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/" class="sidebar-logo-link">
+      <img src="../assets/logo/pe-cimer-nevjel-fekvo-kek.svg" alt="University of Pannonia" class="sidebar-logo light-content py-0 d-lg-inline d-none">
+      <img src="../assets/logo/pe-cimer-nevjel-fekvo-kek.svg" alt="University of Pannonia" class="sidebar-logo dark-content py-0 d-lg-inline d-none">
+      </a>
+      </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Part I – Understanding the decision situation</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/01-models.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Why and how do we think with models?</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/02-problem.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Framing the decision problem</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/03-judgement.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Human judgement, self-knowledge and decision biases</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/04-alternatives.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Generating options and creative problem solving</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Part II – Personal and strategic overview</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/05-priorities.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Personal goals, attention and priorities</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/06-strategy.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">The strategic picture and portfolio thinking</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Part III – Multi-criteria decision support</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/07-criteria.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Criteria, measurement scales and exclusion conditions</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/08-value-functions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Value functions, weights and additive evaluation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/09-ahp.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">AHP: pairwise comparison</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/10-topsis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">TOPSIS and closeness to the ideal solution</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/11-outranking.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Outranking: PROMETHEE and ELECTRE</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/12-group-robustness.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Group decisions, sensitivity and robustness</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/13-portfolio.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Resource allocation and multi-objective optimisation</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Part IV – Uncertainty and information</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/14-decision-trees.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Decision trees, probability and the value of information</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/15-monte-carlo.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Monte Carlo simulation and uncertain consequences</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/16-deep-uncertainty.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Deep uncertainty, rare events and robust decisions</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Part V – Data, time and complex systems</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/17-data-causality.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Data, forecasting, causality and model validation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/18-system-dynamics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">System dynamics: stocks, feedback, stability and chaos</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/19-state-transitions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">State transitions and sequential decisions</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/20-diffusion.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Tipping points, diffusion and path dependence</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/21-networks.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Networks, aggregation and emergent consequences</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">Part VI – Other actors, cooperation and learning</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/22-strategic-interaction.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Strategic interactions</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/23-cooperation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Cooperation, common resources and mechanism design</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/24-learning.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Learning, collective forecasting and many-model thinking</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/25-team.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Team, motivation, conflict and the leader’s decision</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-7-label">Part VII – AI support and integrated decision practice</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/26-ai-support.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">AI support in the decision process</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/27-integrated-decision.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">The integrated decision: from the question to a conditional recommendation</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" aria-controls="quarto-sidebar-section-8" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-8-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-8" aria-labelledby="quarto-sidebar-section-8-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/a-mathematics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Mathematical background</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/b-python.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">A short guide to Python</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/c-tools.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Digital tools: apps, workbooks and notebooks</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/d-cases.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">The cases and data of the book</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/e-model-library.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">E</span>&nbsp; <span class="chapter-title">Model library</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/f-glossary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">F</span>&nbsp; <span class="chapter-title">Glossary</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#sec-eloszlasok" id="toc-sec-eloszlasok" class="nav-link active" data-scroll-target="#sec-eloszlasok"><span class="header-section-number">15.1</span> Uncertain inputs and distributions</a></li>
+  <li><a href="#sec-fuggoseg" id="toc-sec-fuggoseg" class="nav-link" data-scroll-target="#sec-fuggoseg"><span class="header-section-number">15.2</span> Dependence and common risk factors</a></li>
+  <li><a href="#sec-szimulacios-hiba" id="toc-sec-szimulacios-hiba" class="nav-link" data-scroll-target="#sec-szimulacios-hiba"><span class="header-section-number">15.3</span> Sampling, repeatability and simulation error</a></li>
+  <li><a href="#sec-clt" id="toc-sec-clt" class="nav-link" data-scroll-target="#sec-clt"><span class="header-section-number">15.4</span> The sum of many small effects: the central limit theorem</a></li>
+  <li><a href="#sec-kvantilis" id="toc-sec-kvantilis" class="nav-link" data-scroll-target="#sec-kvantilis"><span class="header-section-number">15.5</span> Quantiles, loss thresholds and exceedance probability</a></li>
+  <li><a href="#sec-hat-szigma" id="toc-sec-hat-szigma" class="nav-link" data-scroll-target="#sec-hat-szigma"><span class="header-section-number">15.6</span> Process capability and Six Sigma</a></li>
+  <li><a href="#sec-mc-erzekenyseg" id="toc-sec-mc-erzekenyseg" class="nav-link" data-scroll-target="#sec-mc-erzekenyseg"><span class="header-section-number">15.7</span> Input and structural sensitivity</a></li>
+  <li><a href="#sec-bolyongas" id="toc-sec-bolyongas" class="nav-link" data-scroll-target="#sec-bolyongas"><span class="header-section-number">15.8</span> Random walk: luck, prices and competition</a></li>
+  <li><a href="#sec-mc-mcda" id="toc-sec-mc-mcda" class="nav-link" data-scroll-target="#sec-mc-mcda"><span class="header-section-number">15.9</span> Linking the simulation to the evaluation</a></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/ComplexSystemsIntelligence/modellalapu-donteshozas/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/14-decision-trees.html">Part IV – Uncertainty and information</a></li><li class="breadcrumb-item"><a href="../chapters/15-monte-carlo.html"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Monte Carlo simulation and uncertain consequences</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-monte-carlo" class="quarto-section-identifier"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Monte Carlo simulation and uncertain consequences</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><img src="../abrak/gen/terkep-15.svg" class="img-fluid" style="width:96.0%"></p>
+<div class="nyitokartya nyitotortenet" id="kartya-F15"><div class="nk-felirat">Opening story</div><div class="nk-cim">A game of solitaire in Los Alamos</div><div class="nk-tartalom">
+<p>In 1946 the Polish-born mathematician Stanisław Ulam was convalescing from a severe case of encephalitis. He played solitaire in bed, and after a while he began to wonder what the chances were that a Canfield solitaire laid out with 52 cards would come out. He tried to calculate it, but the number of possible deals and moves was hopelessly large. Then it occurred to him that it would be much simpler to play it a hundred times and count how often it came out <span class="citation" data-cites="eckhardt1987">(<a href="../references.html#ref-eckhardt1987" role="doc-biblioref">Eckhardt 1987</a>)</span>.</p>
+<p>Ulam was working in Los Alamos at the time, where they had to calculate how neutrons spread through matter, a problem that was just as hopeless with formulas. He realised that the idea of the solitaire could be carried over: the computer can “play out” the random paths of many thousands of neutrons, and the answer can be read from the average of the many trials. He developed the method together with John von Neumann on the first electronic computers. Its name came from their colleague Nicholas Metropolis, after an uncle of Ulam’s who borrowed money from relatives because he “just had to go to Monte Carlo” <span class="citation" data-cites="metropolis1987">(<a href="../references.html#ref-metropolis1987" role="doc-biblioref">Metropolis 1987</a>)</span>.</p>
+<p>The idea is older, however. In 1777 the French naturalist Georges-Louis Leclerc de Buffon described how, if a needle is dropped on a floor ruled with parallel lines, the probability that it crosses a line depends on the number <span class="math inline">\(\pi\)</span> <span class="citation" data-cites="buffon1777">(<a href="../references.html#ref-buffon1777" role="doc-biblioref">Buffon 1777</a>)</span>. So if we drop a needle often enough and count the crossings, we can also estimate the value of <span class="math inline">\(\pi\)</span>: we are measuring a geometric constant with random experiments (Figure <a href="#fig-buffon" class="quarto-xref"><span>15.1</span></a>).</p>
+<p><strong>The point:</strong> What is hard to calculate is often easy to play out many times. The distribution of many random trials can answer even questions for which there is no formula.</p>
+<p><strong>Question:</strong> In which of your decisions would it help if you could play out the next five years a thousand times and see how often the worst case occurs?</p>
+</div><div class="nk-lab"><span class="nk-statusz">True story, with source</span><a class="nk-gomb" href="../../practice/apps/h15-simulation.html#D38" target="_blank" rel="noopener">Try it</a></div></div>
+<div class="doboz doboz-video"><div class="doboz-cim">Video: Monte Carlo simulation: play out the future</div><div class="doboz-tartalom">
+<iframe class="video-keret" src="https://www.youtube-nocookie.com/embed/Ly0UsYv9_fE?rel=0" title="Video: Monte Carlo simulation: play out the future" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen=""></iframe>
+<p>The chapter in a few minutes. <a href="https://youtu.be/Ly0UsYv9_fE" target="_blank" rel="noopener">Watch on YouTube</a></p>
+</div></div>
+<div id="fig-buffon" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-buffon-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/f15-buffon.svg" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-buffon-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;15.1: Measuring with chance. On the left, Buffon’s needles: the proportion of needles that cross a line depends on <span class="math inline">\(\pi\)</span>, so <span class="math inline">\(\pi\)</span> can be estimated by dropping needles. On the right, the area of an irregular lake: of the random points scattered over the square, the proportion that falls in the lake is the proportion of the area.
+</figcaption>
+</figure>
+</div>
+<p>A decision tree describes uncertainty with a few discrete events. In many decisions, however, the uncertain quantities are continuous (energy price, mileage, demand), and there are many of them at once. In such situations we estimate the distribution of the consequences by <strong>Monte Carlo simulation</strong>: we draw random samples from the uncertain inputs many times, calculate the consequence for each sample, and analyse the distribution of the values obtained. The first scientific description of the method appeared in 1949 <span class="citation" data-cites="metropolis1949">(<a href="../references.html#ref-metropolis1949" role="doc-biblioref">Metropolis and Ulam 1949</a>)</span>; today it is one of the basic tools of risk analysis <span class="citation" data-cites="vose2008">(<a href="../references.html#ref-vose2008" role="doc-biblioref">Vose 2008</a>)</span>. In this chapter we simulate the five-year cost of CASE02 and connect the result to the multi-criteria evaluation. As with Ulam’s solitaire, what matters here is not the formula but the picture that emerges from the many futures played out: what the average is, and how frequent a very bad year is.</p>
+<div class="doboz doboz-cel"><div class="doboz-cim">Learning outcomes</div><div class="doboz-tartalom">
+<p>By the end of this chapter you will be able to</p>
+<ul>
+<li>choose justified distributions for the uncertain inputs of a decision problem;</li>
+<li>handle dependence between inputs and common risk factors;</li>
+<li>formulate and run a simple simulation model with a fixed random seed;</li>
+<li>summarise the distribution of the results (mean, standard deviation, quantiles, exceedance probability);</li>
+<li>distinguish input uncertainty from the error of the Monte Carlo estimate itself;</li>
+<li>explain the central limit theorem and the conditions for applying it;</li>
+<li>calculate process capability indices (<span class="math inline">\(C_p\)</span>, <span class="math inline">\(C_{pk}\)</span>) and defect rates, and interpret the Six Sigma target and its assumptions;</li>
+<li>recognise the characteristics of a random walk, and relate winning streaks to the number of those who try;</li>
+<li>connect the result of a simulation to a multi-criteria evaluation.</li>
+</ul>
+</div></div>
+<p>The chapter begins with uncertain inputs and the choice of distributions. It then discusses the role of dependence and common risk factors, followed by sampling, repeatability and simulation error. The fourth section presents the central limit theorem: why the sum of many small effects is close to normal, and when it is not. Next come the summary of the results and then process capability and Six Sigma, which translates the tails of the normal distribution into the language of quality management. The chapter closes with sensitivity, the random walk (luck and skill) and finally the link between simulation and evaluation.</p>
+<section id="sec-eloszlasok" class="level2" data-number="15.1">
+<h2 data-number="15.1" class="anchored" data-anchor-id="sec-eloszlasok"><span class="header-section-number">15.1</span> Uncertain inputs and distributions</h2>
+<div class="nyitokartya" id="kartya-D38"><div class="nk-cim">What comes out if you play it a thousand times?</div><div class="nk-tartalom">
+<p>The cost table contains a single number each for the energy price, the mileage and the repairs. All three are uncertain. If you could play out the five years a thousand times, the total cost would be different every time.</p>
+<p><strong>The point:</strong> Simulation produces the full distribution of the consequences from the uncertain inputs.</p>
+<p><strong>Question:</strong> What cost would you prepare for if you wanted to exceed the budget no more than once in twenty times?</p>
+</div><div class="nk-lab"><span class="nk-statusz">Illustrative, fictional situation</span><a class="nk-gomb" href="../../practice/apps/h15-simulation.html#D38" target="_blank" rel="noopener">Try it</a></div></div>
+<div id="fig-mc-folyamat" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-mc-folyamat-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/f16-folyamat.svg" class="img-fluid figure-img" style="width:96.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-mc-folyamat-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;15.2: The structure of the CASE02 cost simulation. We calculate the cost of the candidates from the uncertain inputs through common samples; the prices of fuel and electricity are linked by a common factor.
+</figcaption>
+</figure>
+</div>
+<p>The first step of a simulation is to identify the uncertain inputs and to specify a <strong>probability distribution</strong> for each. We choose the distribution on the basis of data, knowledge of the mechanism or expert judgement <span class="citation" data-cites="vose2008">(<a href="../references.html#ref-vose2008" role="doc-biblioref">Vose 2008</a>)</span>. The most common choices are:</p>
+<ul>
+<li><strong>triangular distribution:</strong> if we know only the smallest, the most likely and the largest value (common with expert judgement);</li>
+<li><strong>lognormal distribution:</strong> for positive, right-skewed quantities such as prices, where relative changes matter;</li>
+<li><strong>Bernoulli distribution:</strong> for rare yes–no events, such as a major repair;</li>
+<li><strong>normal distribution:</strong> for the sum of many small, independent effects, provided that negative values cause no problem.</li>
+</ul>
+<div class="doboz doboz-eset2"><div class="doboz-cim">CASE02 – Simulation model of the total cost of ownership</div><div class="doboz-tartalom">
+<p>The five-year cost consists of a fixed part (purchase, maintenance, insurance, minus the residual value), the cost of energy, and a rare, large repair item. The uncertain inputs are as follows. Annual mileage has a triangular distribution (20, 25 and 32 thousand km); the price of fuel is lognormal with a mean of HUF 600/l and a relative standard deviation of 15%; the price of electricity is lognormal with a mean of HUF 80/kWh and a relative standard deviation of 25%. The probability of a major repair within five years is 15% for A (HUF 1.5 million), 10% for B (1.2 million), 5% for C (0.5 million, mostly covered by the lease) and 8% for D (3.0 million, battery replacement). We chose the fixed part so that the expected cost equals the deterministic C1 value (HUF 10, 12, 14 and 11 million); this is an initial assumption of the model, not an adjustment made afterwards. The figures are illustrative.</p>
+</div></div>
+</section>
+<section id="sec-fuggoseg" class="level2" data-number="15.2">
+<h2 data-number="15.2" class="anchored" data-anchor-id="sec-fuggoseg"><span class="header-section-number">15.2</span> Dependence and common risk factors</h2>
+<p>Inputs are rarely independent of each other. The prices of fuel and electricity move together during an energy market shock; mileage and maintenance costs grow together. If we ignore dependence, the simulation misjudges the risk: it shows the distribution of the results as too narrow or too wide, and it misjudges the comparison of the candidates.</p>
+<p>In CASE02 the two energy prices are linked by a <strong>common energy price factor</strong>: the logarithm of each price consists of a common and an individual random component, with a common weight of <span class="math inline">\(\rho = 0.6\)</span>. The other important principle is the use of <strong>common random numbers</strong>: in a given sample the same mileage and the same energy market situation apply to every candidate. The simulation thus measures how the candidates behave <em>in the same future</em>, and does not mix up the difference between the candidates with random variation between samples.</p>
+<p>The effect of dependence is moderate here but clearly visible. With correlated prices the probability that D is cheaper than A over five years is 16.4%; with independent prices it is 18.6%. Because of the correlation the energy costs of the two candidates move together, so the difference between them varies less, and D gets ahead of A less often.</p>
+<div class="doboz doboz-hiba"><div class="doboz-cim">Independent sampling is no substitute for common risk</div><div class="doboz-tartalom">
+<p>If we simulate every candidate with separate, independent samples, or treat the inputs as independent although they have a common cause, the simulation gives a false picture. An energy market shock affects every candidate at the same time, and it has to be described that way in the model too. An input distribution that is too narrow likewise gives a result that looks precise but is misleading: a simulation cannot be more certain than its inputs.</p>
+</div></div>
+</section>
+<section id="sec-szimulacios-hiba" class="level2" data-number="15.3">
+<h2 data-number="15.3" class="anchored" data-anchor-id="sec-szimulacios-hiba"><span class="header-section-number">15.3</span> Sampling, repeatability and simulation error</h2>
+<p>A simulation takes <span class="math inline">\(N\)</span> samples. The mean obtained as a result is itself random: another set of <span class="math inline">\(N\)</span> samples would give a slightly different one. This is the <strong>Monte Carlo error</strong>, measured by the <strong>standard error</strong>: <span class="math inline">\(\text{SE} = s/\sqrt{N}\)</span>, where <span class="math inline">\(s\)</span> is the sample standard deviation. The standard error decreases with the square root of the sample size: four times as many samples halve the error (Figure <a href="#fig-konvergencia" class="quarto-xref"><span>15.3</span></a>).</p>
+<div id="fig-konvergencia" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-konvergencia-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/f16-konvergencia.svg" class="img-fluid figure-img" style="width:82.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-konvergencia-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;15.3: Estimate of the mean cost difference between D and A as a function of the sample size, with twice the standard error. The estimate tends to the theoretical HUF 1.0 million, and the error decreases at a rate of <span class="math inline">\(1/\sqrt{N}\)</span>.
+</figcaption>
+</figure>
+</div>
+<p>It is important to distinguish between two kinds of uncertainty. <strong>Input uncertainty</strong> is a property of the world (we do not know what the price of energy will be); the simulation <em>describes</em> it, and it does not decrease with more samples. <strong>Monte Carlo error</strong> is a property of the calculation; with more samples it can be made as small as we like. In CASE02, with 20,000 samples, the standard error of the mean costs is HUF 0.004–0.007 million, whereas their standard deviation is HUF 0.5–1.0 million: the calculation is precise, the world is uncertain.</p>
+<p>For <strong>repeatability</strong> we need a fixed random <em>seed</em>: the same seed gives the same result. A random seed, however, does not guarantee identical samples across programs and platforms (Excel, Python and the browser use different random number generators). To check one format against another, the book therefore uses a <strong>fixed sample table</strong>: 1,000 pre-generated samples that the H15 app, the E15 workbook and the N15 notebook all read, and on which they must give exactly the same result. The “native” run, with the program’s own random numbers, is a separate mode whose result we examine with a statistical tolerance.</p>
+</section>
+<section id="sec-clt" class="level2" data-number="15.4">
+<h2 data-number="15.4" class="anchored" data-anchor-id="sec-clt"><span class="header-section-number">15.4</span> The sum of many small effects: the central limit theorem</h2>
+<div class="nyitokartya" id="kartya-K28"><div class="nk-cim">Why is the sum of many small effects bell-shaped?</div><div class="nk-tartalom">
+<p>Sunday afternoon, a board game. Bálint is rolling three dice, and his grandmother, who has been playing for fifty years, remarks: “ten or eleven, that’s what comes up most; I’ve never seen an eighteen.” At first Bálint suspects loaded dice, then he takes out a sheet of paper and starts counting up the possibilities.</p>
+<p><strong>The point:</strong> The sum of many independent small effects has a nearly normal (bell-shaped) distribution, whatever the distribution of the individual effects; the standard deviation of the sum grows only with the square root of the number of terms.</p>
+<p><strong>Question:</strong> What shape will the distribution of the sum of thirty dice have, and what about that of the mean of a simulation with twenty thousand samples?</p>
+</div><div class="nk-lab"><span class="nk-statusz">Illustrative, fictional situation</span><a class="nk-gomb" href="../../practice/apps/h15-simulation.html#K28" target="_blank" rel="noopener">Try it</a></div></div>
+<p>The standard error in the previous section, <span class="math inline">\(s/\sqrt N\)</span>, is a consequence of a deeper regularity. If <span class="math inline">\(X_1, X_2, \dots, X_n\)</span> are independent, identically distributed random variables with expected value <span class="math inline">\(\mu\)</span> and finite variance <span class="math inline">\(\sigma^2\)</span>, then their sum has expected value <span class="math inline">\(n\mu\)</span> and standard deviation <span class="math inline">\(\sigma\sqrt n\)</span>, and according to the <strong>central limit theorem</strong> the distribution of the standardised sum tends to the standard normal distribution as <span class="math inline">\(n\)</span> increases: <span id="eq-clt"><span class="math display">\[
+\frac{X_1 + \dots + X_n - n\mu}{\sigma\sqrt{n}} \;\xrightarrow{\;n \to \infty\;}\; \mathcal N(0, 1) .
+\tag{15.1}\]</span></span> The theorem also holds without identical distributions, provided that the terms are independent and none of them dominates the sum <span class="citation" data-cites="feller1968">(<a href="../references.html#ref-feller1968" role="doc-biblioref">Feller 1968</a>)</span>. This is why a normal approximation can describe many measurement errors, the variation in the weight of a product or the cost of a portfolio made up of many small items: each is the sum of many tiny effects that are independent of one another <span class="citation" data-cites="page2018">(<a href="../references.html#ref-page2018" role="doc-biblioref">Page 2018</a>)</span>.</p>
+<div class="doboz doboz-pelda"><div class="doboz-cim">Bálint's dice</div><div class="doboz-tartalom">
+<p>One die has an expected value of 3.5 and a variance of <span class="math inline">\(35/12 \approx 2.92\)</span>. Of the 216 outcomes of three dice, 27 give a sum of ten and 27 a sum of eleven, so their combined probability is 25%; the combined probability of three and eighteen is only 0.9%. Grandmother was right, then, and there is nothing wrong with the dice. The sum of thirty dice has an expected value of 105 and a standard deviation of <span class="math inline">\(\sqrt{30 \cdot 35/12} \approx 9.35\)</span>. The probability that the sum is at most 87 is 3.05% by exact calculation and 3.07% by the normal approximation; the difference is negligible (Figure <a href="#fig-clt" class="quarto-xref"><span>15.4</span></a>).</p>
+</div></div>
+<div id="fig-clt" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-clt-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/f16-clt.svg" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-clt-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;15.4: The central limit theorem at work. Top row: the exact distribution of the sum of one, two, five and thirty dice (bars) and the normal approximation (turquoise curve). Bottom row: the same for terms with a strongly skewed, exponential distribution; the skewness gradually disappears through summation.
+</figcaption>
+</figure>
+</div>
+<p>The theorem has two lessons for decision making. First, it explains why the mean and the standard deviation are so often enough: these two numbers describe the sum of many small, independent effects well. Second, it shows when they are <em>not</em> enough. If a single term dominates the sum (like the rare but expensive battery replacement in CASE02), if the terms move together through a common factor (Section <a href="#sec-fuggoseg" class="quarto-xref"><span>15.2</span></a>), or if the individual terms have a heavy-tailed distribution with infinite variance, the normal approximation underestimates the probability of extreme outcomes. In such cases we have to rely on the quantiles of the simulated distribution, as the next section does.</p>
+<div class="doboz doboz-pydemo"><div class="doboz-cim">Sum of dice: exact distribution, normal approximation and simulation</div><div class="doboz-tartalom">
+<p>The exact distribution is obtained by repeated convolution: the distribution of the sum of two independent variables is the convolution of their distributions. In the normal approximation the continuity correction (<span class="math inline">\(87.5\)</span>) takes account of the difference between a discrete and a continuous distribution.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy.stats <span class="im">import</span> norm</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>die <span class="op">=</span> np.ones(<span class="dv">6</span>) <span class="op">/</span> <span class="dv">6</span>                    <span class="co"># one die: uniform on 1..6</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>mu, var <span class="op">=</span> <span class="fl">3.5</span>, <span class="dv">35</span> <span class="op">/</span> <span class="dv">12</span>                  <span class="co"># expected value and variance</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> sum_distribution(n):</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Exact distribution of the sum of n dice by convolution."""</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>    p <span class="op">=</span> np.array([<span class="fl">1.0</span>])</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(n):</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>        p <span class="op">=</span> np.convolve(p, die)</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> np.arange(n, <span class="dv">6</span> <span class="op">*</span> n <span class="op">+</span> <span class="dv">1</span>), p    <span class="co"># values and probabilities</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>vals, p <span class="op">=</span> sum_distribution(<span class="dv">3</span>)</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>p10_11 <span class="op">=</span> p[vals <span class="op">==</span> <span class="dv">10</span>][<span class="dv">0</span>] <span class="op">+</span> p[vals <span class="op">==</span> <span class="dv">11</span>][<span class="dv">0</span>]</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>p3_18 <span class="op">=</span> p[vals <span class="op">==</span> <span class="dv">3</span>][<span class="dv">0</span>] <span class="op">+</span> p[vals <span class="op">==</span> <span class="dv">18</span>][<span class="dv">0</span>]</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"3 dice: P(10 or 11) = </span><span class="sc">{</span>p10_11<span class="sc">:.3f}</span><span class="ss">, "</span></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>      <span class="ss">f"P(3 or 18) = </span><span class="sc">{</span>p3_18<span class="sc">:.4f}</span><span class="ss">"</span>)</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>n <span class="op">=</span> <span class="dv">30</span></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>vals, p <span class="op">=</span> sum_distribution(n)</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>m, s <span class="op">=</span> n <span class="op">*</span> mu, np.sqrt(n <span class="op">*</span> var)</span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>exact <span class="op">=</span> p[vals <span class="op">&lt;=</span> <span class="dv">87</span>].<span class="bu">sum</span>()</span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>approx <span class="op">=</span> norm.cdf((<span class="fl">87.5</span> <span class="op">-</span> m) <span class="op">/</span> s)        <span class="co"># with continuity correction</span></span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"30 dice: mean </span><span class="sc">{</span>m<span class="sc">:.0f}</span><span class="ss">, std. dev. </span><span class="sc">{</span>s<span class="sc">:.2f}</span><span class="ss">; P(sum &lt;= 87): "</span></span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>      <span class="ss">f"exact </span><span class="sc">{</span>exact<span class="sc">:.4f}</span><span class="ss">, normal approximation </span><span class="sc">{</span>approx<span class="sc">:.4f}</span><span class="ss">"</span>)</span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a><span class="co"># The same by simulation: 20,000 series of rolls</span></span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(<span class="dv">7</span>)</span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>sample <span class="op">=</span> rng.integers(<span class="dv">1</span>, <span class="dv">7</span>, size<span class="op">=</span>(<span class="dv">20000</span>, n)).<span class="bu">sum</span>(axis<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"simulation: mean </span><span class="sc">{</span>sample<span class="sc">.</span>mean()<span class="sc">:.2f}</span><span class="ss">, std. dev. </span><span class="sc">{</span>sample<span class="sc">.</span>std()<span class="sc">:.2f}</span><span class="ss">"</span>)</span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a>fig, axs <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">4</span>, figsize<span class="op">=</span>(<span class="dv">9</span>, <span class="fl">2.4</span>))</span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> ax, k <span class="kw">in</span> <span class="bu">zip</span>(axs, [<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">5</span>, <span class="dv">30</span>]):</span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a>    e, q <span class="op">=</span> sum_distribution(k)</span>
+<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a>    ax.bar(e, q, color<span class="op">=</span><span class="st">"lightsteelblue"</span>)</span>
+<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a>    x <span class="op">=</span> np.linspace(e[<span class="dv">0</span>], e[<span class="op">-</span><span class="dv">1</span>], <span class="dv">200</span>)</span>
+<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a>    ax.plot(x, norm.pdf(x, k <span class="op">*</span> mu, np.sqrt(k <span class="op">*</span> var)), color<span class="op">=</span><span class="st">"C1"</span>)</span>
+<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a>    ax.set_title(<span class="ss">f"Number of dice: </span><span class="sc">{</span>k<span class="sc">}</span><span class="ss">"</span>)<span class="op">;</span> ax.set_yticks([])</span>
+<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()<span class="op">;</span> plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Output of the run: for three dice <span class="math inline">\(P(10 \text{ or } 11) = 0.250\)</span> and <span class="math inline">\(P(3 \text{ or } 18) = 0.0093\)</span>; for thirty dice the exact probability is 0.0305, the normal approximation 0.0307, and the simulation has a mean of 105.08 and a standard deviation of 9.37.</p>
+</div></div>
+</section>
+<section id="sec-kvantilis" class="level2" data-number="15.5">
+<h2 data-number="15.5" class="anchored" data-anchor-id="sec-kvantilis"><span class="header-section-number">15.5</span> Quantiles, loss thresholds and exceedance probability</h2>
+<p>The result of the simulation is a distribution, which we summarise with a few measures:</p>
+<ul>
+<li><strong>mean and standard deviation:</strong> the expected value and the spread;</li>
+<li><strong>quantiles:</strong> P5 and P95 are the values below which 5% and 95% of the samples lie; P95 is the “bad case that occurs once in twenty times”;</li>
+<li><strong>exceedance probability:</strong> the probability that the cost exceeds a threshold (budget).</li>
+</ul>
+<div id="tbl-mc" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-mc-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;15.1: Simulated distribution of the five-year cost in CASE02 (million HUF, 20,000 samples, correlated energy prices)
+</figcaption>
+<div aria-describedby="tbl-mc-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Candidate</th>
+<th style="text-align: right;">Mean</th>
+<th style="text-align: right;">Std. dev.</th>
+<th style="text-align: right;">P5</th>
+<th style="text-align: right;">P50</th>
+<th style="text-align: right;">P95</th>
+<th style="text-align: right;">P(cost &gt; HUF 13 M)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">A</td>
+<td style="text-align: right;">10.00</td>
+<td style="text-align: right;">0.88</td>
+<td style="text-align: right;">8.79</td>
+<td style="text-align: right;">9.87</td>
+<td style="text-align: right;">11.64</td>
+<td style="text-align: right;">0.3%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">B</td>
+<td style="text-align: right;">12.00</td>
+<td style="text-align: right;">0.63</td>
+<td style="text-align: right;">11.14</td>
+<td style="text-align: right;">11.91</td>
+<td style="text-align: right;">13.19</td>
+<td style="text-align: right;">7.6%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">C</td>
+<td style="text-align: right;">14.00</td>
+<td style="text-align: right;">0.51</td>
+<td style="text-align: right;">13.29</td>
+<td style="text-align: right;">13.94</td>
+<td style="text-align: right;">14.93</td>
+<td style="text-align: right;">99.7%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">D</td>
+<td style="text-align: right;">11.00</td>
+<td style="text-align: right;">0.97</td>
+<td style="text-align: right;">10.04</td>
+<td style="text-align: right;">10.75</td>
+<td style="text-align: right;">13.53</td>
+<td style="text-align: right;">7.7%</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>The table answers the question of the opening card (Figure <a href="#fig-hisztogram" class="quarto-xref"><span>15.5</span></a>). The mean of D is only one million forints higher than that of A, but its P95 value is almost two million higher: the battery replacement, with its 8% probability, gives the distribution a long right tail. If the organisation must not exceed a budget of HUF 13 million, D exceeds it with a probability of 7.7% and A with 0.3%. For a risk-averse decision maker this difference may matter more than the difference between the means. For D the median (P50) is lower than the mean: in most cases the cost of D is around 10.8 million, but the rare major repair pulls up the mean.</p>
+<div id="fig-hisztogram" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-hisztogram-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/f16-hisztogram.svg" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-hisztogram-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;15.5: Simulated distribution of the five-year cost of candidates A and D. The right tail of D’s distribution is the consequence of the rare battery replacement; the dashed line is the tolerance limit of HUF 13 million.
+</figcaption>
+</figure>
+</div>
+<div class="doboz doboz-demo"><div class="doboz-cim">Try it: simulated distribution</div><div class="doboz-tartalom">
+<p>First guess which candidate is more likely to exceed the budget of HUF 13 million. Then change the sample size, the width of the input distributions, the correlation and the repair risk. The app draws the distributions, calculates the quantiles and the exceedance probability, and in fixed sample table mode it gives the reference values of the book.</p>
+</div><iframe class="beagyazott-demo" src="../../practice/apps/h15-simulation.html#D38" title="Try it: simulated distribution" loading="lazy" style="width:100%;height:1020px;border:1px solid #d8dee6;border-radius:4px;background:#fff"></iframe><p class="demo-lab"><a href="../../practice/apps/h15-simulation.html#D38" target="_blank" rel="noopener">Open in a new tab</a></p></div>
+</section>
+<section id="sec-hat-szigma" class="level2" data-number="15.6">
+<h2 data-number="15.6" class="anchored" data-anchor-id="sec-hat-szigma"><span class="header-section-number">15.6</span> Process capability and Six Sigma</h2>
+<div class="nyitokartya" id="kartya-K29"><div class="nk-cim">How many defects per million bars?</div><div class="nk-tartalom">
+<p>Évi is the quality manager of a confectionery company in Veszprém, Hungary. The big supermarket chain wants chocolate bars of between 48 and 52 grams; the packaging machine delivers 50.3 grams on average with a standard deviation of 0.6 grams. According to the buyer, “they expect six sigma”. Évi is wondering what this means for their machine, and what the better first step would be: centring the machine or reducing the standard deviation.</p>
+<p><strong>The point:</strong> Process capability measures how many times the natural variation of the process fits into the tolerance specified by the customer. Six Sigma is a strict target for this: the tolerance limit should be six standard deviations from the mean.</p>
+<p><strong>Question:</strong> Which step reduces defects more: centring the machine, or reducing the standard deviation?</p>
+</div><div class="nk-lab"><span class="nk-statusz">Illustrative, fictional situation</span><a class="nk-gomb" href="../../practice/apps/h15-simulation.html#K29" target="_blank" rel="noopener">Try it</a></div></div>
+<p>In quality management the customer specifies <strong>tolerance limits</strong> for a characteristic of the product: a lower (LSL) and an upper (USL) limit. The process has its own natural variation, shaped by many small, independent effects; because of the central limit theorem we often describe it with a normal distribution. The two most common <strong>process capability indices</strong> are <span class="citation" data-cites="kane1986 montgomery2020">(<a href="../references.html#ref-kane1986" role="doc-biblioref">Kane 1986</a>; <a href="../references.html#ref-montgomery2020" role="doc-biblioref">Montgomery 2020</a>)</span>: <span id="eq-cpk"><span class="math display">\[
+C_p = \frac{\text{USL} - \text{LSL}}{6\sigma}, \qquad
+C_{pk} = \frac{\min(\text{USL} - \mu,\; \mu - \text{LSL})}{3\sigma} .
+\tag{15.2}\]</span></span> <span class="math inline">\(C_p\)</span> shows whether the <span class="math inline">\(\pm 3\sigma\)</span> band of the process would fit into the tolerance if it were centred; <span class="math inline">\(C_{pk}\)</span> also takes into account where the mean actually is. <span class="math inline">\(C_{pk} \ge 1.33\)</span> is the usual industrial requirement, and <span class="math inline">\(C_{pk} = 2\)</span> corresponds to Six Sigma.</p>
+<div class="doboz doboz-pelda"><div class="doboz-cim">Évi's packaging machine</div><div class="doboz-tartalom">
+<p>For the current machine <span class="math inline">\(C_p = 4/(6\cdot0.6) = 1.11\)</span>, but because the mean is closer to the upper limit, <span class="math inline">\(C_{pk} = \min(1.7,\, 2.3)/(3\cdot 0.6) = 0.94\)</span>. According to the normal distribution, about 2,370 of a million bars fall outside the tolerance, almost all of them above the upper limit. If the machine is centred (<span class="math inline">\(\mu = 50\)</span>), <span class="math inline">\(C_p = C_{pk} = 1.11\)</span>, and defects fall to about 860 ppm. If the standard deviation is also reduced to 0.4 grams, <span class="math inline">\(C_p = C_{pk} = 1.67\)</span>, and defects fall to about 0.6 ppm (Figure <a href="#fig-sigma" class="quarto-xref"><span>15.6</span></a>). Centring is cheap and quick, but the big improvement comes from reducing the standard deviation.</p>
+</div></div>
+<div id="fig-sigma" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-sigma-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/f16-sigma.svg" class="img-fluid figure-img" style="width:96.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-sigma-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;15.6: Process capability in the example of the packaging machine. The mean of the current machine has shifted towards the upper tolerance limit, and its standard deviation is large: the red tail is the defects. The distribution of the centred machine with the smaller standard deviation fits comfortably into the tolerance.
+</figcaption>
+</figure>
+</div>
+<p><strong>Six Sigma</strong> is a quality improvement programme that took shape at Motorola in the 1980s and was later made known worldwide by General Electric <span class="citation" data-cites="harry2000">(<a href="../references.html#ref-harry2000" role="doc-biblioref">Harry and Schroeder 2000</a>)</span>. The name expresses the goal: the tolerance limit should be six standard deviations from the mean of the process. For a centred process this would mean only two defects per billion items. The programme, however, reckons with the possibility that in the long run the mean of the process may drift by one and a half standard deviations; this assumption yields the well-known target of <strong>3.4 defects per million opportunities</strong> (DPMO). The shift of one and a half standard deviations is an empirical convention, not a constant of nature, and it is disputed in the literature <span class="citation" data-cites="montgomery2020">(<a href="../references.html#ref-montgomery2020" role="doc-biblioref">Montgomery 2020</a>)</span>; as a decision maker it is enough to know that the 3.4 ppm behind “six sigma” rests on an assumption.</p>
+<p>The methodological core of the programme is a five-step improvement cycle, <strong>DMAIC</strong> (Figure <a href="#fig-dmaic" class="quarto-xref"><span>15.7</span></a>): define the problem and the customer requirement, measure current performance reliably, analyse the sources of variation, improve, and finally control the improved state. The tool of the last step is the <strong>control chart</strong> introduced by Walter Shewhart, which plots the measured values of the process with control limits at <span class="math inline">\(\pm 3\sigma\)</span> <span class="citation" data-cites="shewhart1931">(<a href="../references.html#ref-shewhart1931" role="doc-biblioref">Shewhart 1931</a>)</span>. The chart separates variation due to <em>common</em> causes (many small causes that belong to the system) from variation due to <em>special</em> causes (identifiable, one-off): for the first, only changing the system helps; for the second, the cause has to be found. The same idea returns in the monitoring of models (Section <a href="17-data-causality.html#sec-monitorozas" class="quarto-xref"><span>17.7</span></a>).</p>
+<div id="fig-dmaic" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-dmaic-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/f16-dmaic.svg" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-dmaic-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;15.7: The DMAIC cycle, the improvement process of Six Sigma. Every step has a measurable output; after the control phase, the cycle starts again if there is a new defect or a new customer requirement.
+</figcaption>
+</figure>
+</div>
+<div class="doboz doboz-hiba"><div class="doboz-cim">Process capability is meaningful only for a stable process</div><div class="doboz-tartalom">
+<p><span class="math inline">\(C_p\)</span> and <span class="math inline">\(C_{pk}\)</span> assume that the process is statistically stable (there is no special cause on the control chart) and that the distribution of the characteristic is well approximated by a normal distribution. The index of a process that drifts, or that fluctuates between two shifts, is misleading: a fine number describes a stretch of the past, not the future. In a changing environment, reducing variation is not always a goal in itself either: as Chapter <a href="24-learning.html" class="quarto-xref"><span>24</span></a> explains, variety is the raw material of learning systems.</p>
+</div></div>
+<div class="doboz doboz-demo"><div class="doboz-cim">Try it: process capability and Six Sigma</div><div class="doboz-tartalom">
+<p>First guess how many defects there are per million bars with the current machine. Then move the mean and the standard deviation, switch on the long-term shift of one and a half standard deviations, and watch how <span class="math inline">\(C_p\)</span>, <span class="math inline">\(C_{pk}\)</span> and the defect rate change.</p>
+</div><iframe class="beagyazott-demo" src="../../practice/apps/h15-simulation.html#K29" title="Try it: process capability and Six Sigma" loading="lazy" style="width:100%;height:1150px;border:1px solid #d8dee6;border-radius:4px;background:#fff"></iframe><p class="demo-lab"><a href="../../practice/apps/h15-simulation.html#K29" target="_blank" rel="noopener">Open in a new tab</a></p></div>
+<div class="doboz doboz-pydemo"><div class="doboz-cim">Process capability indices and defect rate</div><div class="doboz-tartalom">
+<p>The defect rate is the two tails of the normal distribution: <code>norm.cdf</code> gives the probability below the lower limit, <code>norm.sf</code> (1 − distribution function) that above the upper limit.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy.stats <span class="im">import</span> norm</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> capability(lower, upper, mean, sd):</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Process capability indices and defects in ppm."""</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>    cp <span class="op">=</span> (upper <span class="op">-</span> lower) <span class="op">/</span> (<span class="dv">6</span> <span class="op">*</span> sd)</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>    cpk <span class="op">=</span> <span class="bu">min</span>(upper <span class="op">-</span> mean, mean <span class="op">-</span> lower) <span class="op">/</span> (<span class="dv">3</span> <span class="op">*</span> sd)</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>    defects <span class="op">=</span> norm.cdf(lower, mean, sd) <span class="op">+</span> norm.sf(upper, mean, sd)</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> cp, cpk, <span class="fl">1e6</span> <span class="op">*</span> defects</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="co"># Chocolate bar: the customer wants 48–52 g</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>lower, upper <span class="op">=</span> <span class="fl">48.0</span>, <span class="fl">52.0</span></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> name, mean, sd <span class="kw">in</span> [(<span class="st">"current machine"</span>, <span class="fl">50.3</span>, <span class="fl">0.6</span>),</span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>                       (<span class="st">"centred"</span>, <span class="fl">50.0</span>, <span class="fl">0.6</span>),</span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>                       (<span class="st">"smaller std. dev."</span>, <span class="fl">50.0</span>, <span class="fl">0.4</span>)]:</span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>    cp, cpk, ppm <span class="op">=</span> capability(lower, upper, mean, sd)</span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>name<span class="sc">:18s}</span><span class="ss"> Cp = </span><span class="sc">{</span>cp<span class="sc">:.2f}</span><span class="ss">  Cpk = </span><span class="sc">{</span>cpk<span class="sc">:.2f}</span><span class="ss">  "</span></span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>          <span class="ss">f"defects = </span><span class="sc">{</span>ppm<span class="sc">:7.1f}</span><span class="ss"> ppm"</span>)</span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a><span class="co"># Six Sigma: the tolerance limit is six standard deviations from the mean</span></span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"±6σ, centred:     </span><span class="sc">{</span><span class="fl">2e6</span> <span class="op">*</span> norm<span class="sc">.</span>sf(<span class="dv">6</span>)<span class="sc">:.4f}</span><span class="ss"> ppm"</span>)</span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"±6σ, 1.5σ shift:  </span><span class="sc">{</span><span class="fl">1e6</span> <span class="op">*</span> (norm.sf(<span class="fl">4.5</span>) <span class="op">+</span> norm.cdf(<span class="op">-</span><span class="fl">7.5</span>))<span class="sc">:.2f}</span><span class="ss"> ppm"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Output of the run: for the current machine <span class="math inline">\(C_p = 1.11\)</span>, <span class="math inline">\(C_{pk} = 0.94\)</span> and defects are 2,366.5 ppm; when centred, 858.1 ppm; with the smaller standard deviation, 0.6 ppm. At six sigma the figure is 0.002 ppm for a centred process and 3.4 ppm with a shift of one and a half standard deviations.</p>
+</div></div>
+</section>
+<section id="sec-mc-erzekenyseg" class="level2" data-number="15.7">
+<h2 data-number="15.7" class="anchored" data-anchor-id="sec-mc-erzekenyseg"><span class="header-section-number">15.7</span> Input and structural sensitivity</h2>
+<p>After the simulation it is worth looking at <em>which</em> input’s uncertainty accounts for the larger part of the uncertainty of the result. The simplest procedure is to fix the inputs one by one at their expected values and see by how much the standard deviation of the result decreases. For D in CASE02 the largest part of the standard deviation comes from the rare battery replacement; if we fixed this, the standard deviation would fall to roughly half. This suggests that a warranty or insurance agreement would do most to reduce the risk of D. The formal extensions of such analyses are the methods of global sensitivity analysis, which decompose the variance over the whole input space <span class="citation" data-cites="saltelli2008">(<a href="../references.html#ref-saltelli2008" role="doc-biblioref">Saltelli et al. 2008</a>)</span>.</p>
+<p><strong>Structural sensitivity</strong> concerns the construction of the model: what happens if we choose a different distribution or describe a mechanism differently? If, for example, the probability of battery replacement is not 8% but 15%, or the price of electricity is not lognormal but follows a much wider distribution, the conclusion may change. Structural uncertainty cannot be reduced with more samples; it has to be handled with scenarios and by debating the assumptions of the model (Chapter <a href="16-deep-uncertainty.html" class="quarto-xref"><span>16</span></a>).</p>
+</section>
+<section id="sec-bolyongas" class="level2" data-number="15.8">
+<h2 data-number="15.8" class="anchored" data-anchor-id="sec-bolyongas"><span class="header-section-number">15.8</span> Random walk: luck, prices and competition</h2>
+<div class="nyitokartya" id="kartya-K30"><div class="nk-cim">Skilled or lucky?</div><div class="nk-tartalom">
+<p>The investment committee of a company pension fund is looking for a new fund manager. One of the candidates proudly shows that their fund has beaten the market five years in a row, which in their view proves the excellence of their team. One committee member is quietly doing mental arithmetic: out of a thousand fund managers, how many would achieve the same by sheer luck?</p>
+<p><strong>The point:</strong> If many people try, chance also produces long winning streaks. Past results on their own are weak evidence of skill, especially if the winner is selected afterwards.</p>
+<p><strong>Question:</strong> Of a thousand fund managers with no special skill at all, how many would beat the market five years in a row?</p>
+</div><div class="nk-lab"><span class="nk-statusz">Illustrative, fictional situation</span><a class="nk-gomb" href="../../practice/apps/h15-simulation.html#K30" target="_blank" rel="noopener">Try it</a></div></div>
+<p>The <strong>random walk</strong> is the simplest dynamic probability model: at every step a quantity changes by an independent random shock, <span class="math inline">\(S_t = S_{t-1} + \varepsilon_t\)</span>. If the shocks have an expected value of zero and a standard deviation of <span class="math inline">\(\sigma\)</span>, then after <span class="math inline">\(t\)</span> steps the expected value is also zero, but the standard deviation is <span class="math inline">\(\sigma\sqrt t\)</span>: the walk does not return to a “normal” level but roams over an ever wider band <span class="citation" data-cites="feller1968">(<a href="../references.html#ref-feller1968" role="doc-biblioref">Feller 1968</a>)</span>. Among its surprising properties is that the walk may spend long periods on one side of zero, and that these stretches are easily interpreted as the sign of a hidden cause, a “trend”.</p>
+<p>In finance, the <strong>efficient market hypothesis</strong> holds that prices reflect all available information; future price changes therefore depend on new, unforeseeable information, and to a good approximation prices follow a random walk <span class="citation" data-cites="fama1970 malkiel2019">(<a href="../references.html#ref-fama1970" role="doc-biblioref">Fama 1970</a>; <a href="../references.html#ref-malkiel2019" role="doc-biblioref">Malkiel 2019</a>)</span>. The lesson of the card follows from this: if each of a thousand fund managers beats the market with a probability of 50% every year, on average <span class="math inline">\(1000/2^5 \approx 31\)</span> managers can expect five winning years in a row. In a ten-year simulation with a thousand managers, 28 won in each of the first five years, and 106 had a winning streak of at least five years somewhere (Figure <a href="#fig-bolyongas" class="quarto-xref"><span>15.8</span></a>), all of it by sheer luck.</p>
+<div id="fig-bolyongas" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-bolyongas-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/f16-bolyongas.svg" class="img-fluid figure-img" style="width:94.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-bolyongas-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;15.8: The excess of wins of a thousand fund managers without skill over ten years (60 randomly selected paths). The blue paths show five consecutive winning years; the turquoise dashed line is the <span class="math inline">\(\pm 2\sqrt t\)</span> band of the random walk.
+</figcaption>
+</figure>
+</div>
+<p>Performance is a mixture of skill and luck, and this has a less intuitive consequence. In 1941 Ted Williams finished the American baseball season with a batting average of .406, and nobody has managed to get above .400 since. This is not because players have become worse but precisely because everyone has become better: as skills became more and more uniform, the spread of performances decreased and outstanding results disappeared <span class="citation" data-cites="gould1996">(<a href="../references.html#ref-gould1996" role="doc-biblioref">Gould 1996</a>)</span>. The more uniformly trained the competitors, the greater the role of luck in the differences between them; this is <em>the paradox of skill</em> <span class="citation" data-cites="mauboussin2012">(<a href="../references.html#ref-mauboussin2012" role="doc-biblioref">Mauboussin 2012</a>)</span>. For the decision maker this means three practical rules. Success has to be related to the number of those who try: a list of the “top ten” from a large field will also fill up with lucky chances. The sign of skill is persistence over many independent trials, not one spectacular streak. Finally, after extreme results <strong>regression to the mean</strong> can be expected: an outstandingly good year is often followed by a weaker one if the outstanding result was partly luck. Section <a href="03-judgement.html#sec-kepesseg-szerencse" class="quarto-xref"><span>3.5</span></a> presented the same phenomenon from the perspective of personal decisions.</p>
+<div class="doboz doboz-demo"><div class="doboz-cim">Try it: luck and skill in competition</div><div class="doboz-tartalom">
+<p>First guess how many of a thousand fund managers will have five winning years in a row by sheer luck. Then give a small group some skill, and watch how long it takes for the skilled to really separate from the lucky.</p>
+</div><iframe class="beagyazott-demo" src="../../practice/apps/h15-simulation.html#K30" title="Try it: luck and skill in competition" loading="lazy" style="width:100%;height:1100px;border:1px solid #d8dee6;border-radius:4px;background:#fff"></iframe><p class="demo-lab"><a href="../../practice/apps/h15-simulation.html#K30" target="_blank" rel="noopener">Open in a new tab</a></p></div>
+<div class="doboz doboz-pydemo"><div class="doboz-cim">Winning streaks and the random walk</div><div class="doboz-tartalom">
+<p>The code simulates ten years of a thousand managers; every year a coin toss decides who beats the market. The cumulative excess of wins (<span class="math inline">\(+1\)</span> for a win, <span class="math inline">\(-1\)</span> for a loss) is a random walk.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(<span class="dv">2026</span>)</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>funds, years <span class="op">=</span> <span class="dv">1000</span>, <span class="dv">10</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Every fund manager beats the market with 50% probability every year,</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="co"># that is, nobody has any special skill</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>wins <span class="op">=</span> rng.random((funds, years)) <span class="op">&lt;</span> <span class="fl">0.5</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> longest_streak(row):</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>    length <span class="op">=</span> best <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> g <span class="kw">in</span> row:</span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>        length <span class="op">=</span> length <span class="op">+</span> <span class="dv">1</span> <span class="cf">if</span> g <span class="cf">else</span> <span class="dv">0</span></span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>        best <span class="op">=</span> <span class="bu">max</span>(best, length)</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> best</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>streak <span class="op">=</span> np.array([longest_streak(s) <span class="cf">for</span> s <span class="kw">in</span> wins])</span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"at least 5 consecutive winning years:"</span>,</span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>      (streak <span class="op">&gt;=</span> <span class="dv">5</span>).<span class="bu">sum</span>(), <span class="st">"fund managers out of"</span>, funds)</span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"winners in each of the first five years:"</span>,</span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a>      wins[:, :<span class="dv">5</span>].<span class="bu">all</span>(axis<span class="op">=</span><span class="dv">1</span>).<span class="bu">sum</span>(), <span class="st">"(expected: 1000/32 = 31.25)"</span>)</span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a><span class="co"># Random walk: cumulative excess of wins (+1 / -1 per year)</span></span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a>paths <span class="op">=</span> np.cumsum(np.where(wins, <span class="dv">1</span>, <span class="op">-</span><span class="dv">1</span>), axis<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"standard deviation of the excess after year 10:"</span>,</span>
+<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a>      paths[:, <span class="op">-</span><span class="dv">1</span>].std().<span class="bu">round</span>(<span class="dv">2</span>), <span class="st">"(theoretical: sqrt(10) = 3.16)"</span>)</span>
+<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a>plt.plot(<span class="bu">range</span>(<span class="dv">1</span>, years <span class="op">+</span> <span class="dv">1</span>), paths[:<span class="dv">40</span>].T, color<span class="op">=</span><span class="st">"gray"</span>, lw<span class="op">=</span><span class="fl">0.7</span>)</span>
+<span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a>t <span class="op">=</span> np.arange(<span class="dv">1</span>, years <span class="op">+</span> <span class="dv">1</span>)</span>
+<span id="cb3-29"><a href="#cb3-29" aria-hidden="true" tabindex="-1"></a>plt.plot(t, <span class="dv">2</span> <span class="op">*</span> np.sqrt(t), <span class="st">"C1--"</span>, t, <span class="op">-</span><span class="dv">2</span> <span class="op">*</span> np.sqrt(t), <span class="st">"C1--"</span>)</span>
+<span id="cb3-30"><a href="#cb3-30" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">"year"</span>)<span class="op">;</span> plt.ylabel(<span class="st">"cumulative excess of wins"</span>)</span>
+<span id="cb3-31"><a href="#cb3-31" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Output of the run: 106 managers had a winning streak of at least five years, 28 won in each of the first five years (expected value 31.25), and the standard deviation of the excess after the tenth year is 3.23 (theoretical value <span class="math inline">\(\sqrt{10} \approx 3.16\)</span>).</p>
+</div></div>
+</section>
+<section id="sec-mc-mcda" class="level2" data-number="15.9">
+<h2 data-number="15.9" class="anchored" data-anchor-id="sec-mc-mcda"><span class="header-section-number">15.9</span> Linking the simulation to the evaluation</h2>
+<p>The result of the simulation can be built directly into the multi-criteria evaluation. According to Section <a href="08-value-functions.html#sec-erzekenyseg-additiv" class="quarto-xref"><span>8.4</span></a>, in the additive model D is ahead of A if the difference between the five-year costs of the two candidates is less than HUF 1.464 million (<span class="math inline">\(V_\text{D} - V_\text{A} = 3.5\,(c_\text{A} - c_\text{D}) + 5.125\)</span>, which is positive if <span class="math inline">\(c_\text{D} - c_\text{A} &lt; 1.464\)</span>). Based on the simulated costs, the probability of this is <strong>74.8%</strong>. With the baseline weights, then, D remains first in about three quarters of cases under cost uncertainty, and in one quarter A gets ahead.</p>
+<p>This result is similar to the rank acceptability of Section <a href="12-group-robustness.html#sec-rangelfogadottsag" class="quarto-xref"><span>12.5</span></a>, but it comes from a different source: there it is the uncertainty of the weights that makes the ranking variable, here the uncertainty of the consequences. The two analyses together give a fuller picture of the stability of the proposal. The CASE02 decision memo may therefore say: “With the baseline weights and the expected costs, D is first; it remains first with a probability of 75% under cost uncertainty and 83% under ±30% uncertainty in the weights. The main risk of D is battery replacement; covering this by warranty is a condition of the proposal.”</p>
+<div class="doboz doboz-kitekintes"><div class="doboz-cim">Transfer example: spare capacity under uncertain demand (CASE04)</div><div class="doboz-tartalom">
+<p>The daily demand on a customer service department is uncertain: 400 enquiries on average, but on some days as many as 550. The manager is considering how much capacity to maintain. A simulation samples daily demand from a fitted distribution and calculates the proportion of unserved enquiries and the waiting time for every capacity level. The result is not a single optimal capacity but a curve: how much extra cost ensures what level of service. The decision maker has to choose the acceptable compromise on this curve, as on the Pareto front in Section <a href="13-portfolio.html#sec-pareto-front" class="quarto-xref"><span>13.4</span></a>.</p>
+</div></div>
+<div class="doboz doboz-osszefoglalo"><div class="doboz-cim">Summary</div><div class="doboz-tartalom">
+<ul>
+<li>Ulam’s solitaire and Buffon’s needles show the same thing: what is hard to calculate can be estimated with many random trials.</li>
+<li>Monte Carlo simulation produces the full distribution of the consequences by sampling the uncertain inputs.</li>
+<li>We choose the distribution on the basis of data, the mechanism or expert judgement; a distribution that is too narrow gives a misleadingly precise result.</li>
+<li>Dependent inputs have to be modelled with a common factor, and the comparison of candidates with common random numbers.</li>
+<li>Monte Carlo error decreases at a rate of <span class="math inline">\(s/\sqrt N\)</span>; input uncertainty does not decrease with more samples. Checking one format against another requires a fixed sample table.</li>
+<li>We summarise the result with the mean, the standard deviation, quantiles and the exceedance probability; in CASE02 the mean of D is only slightly higher than that of A, but its P95 value and its probability of exceeding the budget are considerably higher.</li>
+<li>According to the central limit theorem, the sum of many independent small effects has a nearly normal distribution; with a dominant term, a common factor or heavy-tailed terms the approximation underestimates the extremes.</li>
+<li><span class="math inline">\(C_p\)</span> measures the relationship between the tolerance and the natural variation, <span class="math inline">\(C_{pk}\)</span> also the position of the mean; the 3.4 ppm target of Six Sigma rests on the assumption of a long-term shift of one and a half standard deviations. The DMAIC cycle and the control chart are the tools of improvement and of a stable state.</li>
+<li>The standard deviation of a random walk grows with the square root of the number of steps; among many who try, luck also produces long winning streaks, so performance has to be related to the size of the field and to many independent trials.</li>
+<li>The simulation can also be built into the evaluation: under cost uncertainty D remains first in the additive model with a probability of 74.8%.</li>
+</ul>
+</div></div>
+<div class="doboz doboz-onell"><div class="doboz-cim">Check yourself</div><div class="doboz-tartalom">
+<ol type="1">
+<li>What is the difference between input uncertainty and Monte Carlo error? Which one decreases with more samples?</li>
+<li>In a simulation with 2,500 samples the standard error of the mean is 0.04. How many samples are needed for a standard error of 0.01?</li>
+<li>Why is it important to simulate every candidate with the same samples?</li>
+<li>Why is the P95 value of D higher than that of A if their means hardly differ?</li>
+<li>An analyst treats the energy prices as independent because “it is simpler that way”. In what direction may this distort the comparison of the candidates?</li>
+<li>A process has a tolerance of 10 ± 0.3 mm, a mean of 10.1 mm and a standard deviation of 0.05 mm. What are <span class="math inline">\(C_p\)</span> and <span class="math inline">\(C_{pk}\)</span>, and at which limit are defects to be expected?</li>
+<li>A newsletter presents “the ten best investment funds”, which have beaten the market continuously for three years, out of five hundred funds. What would you ask before putting money into any of them?</li>
+</ol>
+<details class="megoldas"><summary>Solution</summary>
+<ol type="1">
+<li>Input uncertainty is a property of the world, which the simulation describes but does not reduce; Monte Carlo error is the imprecision of the estimate, which decreases with more samples.</li>
+<li>The standard error decreases at a rate of <span class="math inline">\(1/\sqrt N\)</span>; to reduce it to a quarter, 16 times as many samples are needed, that is, 40,000.</li>
+<li>Because in this way the candidates are compared in the same future (with the same mileage and energy market situation), and the difference between them is not mixed up with random variation between samples.</li>
+<li>Because for D the rare but expensive battery replacement (8%, HUF 3 million) gives the distribution a long right tail, which raises the mean a little and the upper quantile a lot.</li>
+<li>With independent prices the energy costs of the candidates move together less, so the difference between them varies more; the analyst overestimates the probability that the more expensive candidate will be cheaper (in CASE02, 18.6% instead of 16.4%).</li>
+<li><span class="math inline">\(C_p = 0.6/(6\cdot0.05) = 2.0\)</span>; <span class="math inline">\(C_{pk} = \min(10.3-10.1,\; 10.1-9.7)/(3\cdot0.05) = 0.2/0.15 = 1.33\)</span>. The upper limit is closer (four standard deviations), so that is where defects are to be expected; with centring, <span class="math inline">\(C_{pk}\)</span> would also be 2.</li>
+<li>With a 50% chance each year, on average <span class="math inline">\(500/8 \approx 62\)</span> of five hundred funds would manage three winning years in a row by sheer luck, so the existence of ten such funds proves nothing. I would ask whether they are also better over a longer term and in independent periods, what they cost, and whether the list consists of winners selected afterwards.</li>
+</ol>
+</details>
+</div></div>
+<div class="doboz doboz-forras"><div class="doboz-cim">Further reading</div><div class="doboz-tartalom">
+<ul>
+<li>Eckhardt, R. (1987); Metropolis, N. (1987) – the birth of the Monte Carlo method in Los Alamos <span class="citation" data-cites="eckhardt1987 metropolis1987">(<a href="../references.html#ref-eckhardt1987" role="doc-biblioref">Eckhardt 1987</a>; <a href="../references.html#ref-metropolis1987" role="doc-biblioref">Metropolis 1987</a>)</span>.</li>
+<li>Metropolis, N., Ulam, S. (1949): The Monte Carlo method <span class="citation" data-cites="metropolis1949">(<a href="../references.html#ref-metropolis1949" role="doc-biblioref">Metropolis and Ulam 1949</a>)</span>.</li>
+<li>Vose, D. (2008): <em>Risk Analysis: A Quantitative Guide</em> – choosing distributions, dependence, summarising results <span class="citation" data-cites="vose2008">(<a href="../references.html#ref-vose2008" role="doc-biblioref">Vose 2008</a>)</span>.</li>
+<li>Saltelli, A. et al.&nbsp;(2008): <em>Global Sensitivity Analysis: The Primer</em> – decomposing input uncertainty <span class="citation" data-cites="saltelli2008">(<a href="../references.html#ref-saltelli2008" role="doc-biblioref">Saltelli et al. 2008</a>)</span>.</li>
+<li>Feller, W. (1968): <em>An Introduction to Probability Theory and Its Applications</em> – the central limit theorem and the random walk <span class="citation" data-cites="feller1968">(<a href="../references.html#ref-feller1968" role="doc-biblioref">Feller 1968</a>)</span>.</li>
+<li>Montgomery, D. C. (2020): <em>Introduction to Statistical Quality Control</em> – process capability, control charts, Six Sigma <span class="citation" data-cites="montgomery2020">(<a href="../references.html#ref-montgomery2020" role="doc-biblioref">Montgomery 2020</a>)</span>.</li>
+<li>Mauboussin, M. J. (2012): <em>The Success Equation</em> – skill and luck <span class="citation" data-cites="mauboussin2012">(<a href="../references.html#ref-mauboussin2012" role="doc-biblioref">Mauboussin 2012</a>)</span>.</li>
+</ul>
+</div></div>
+<div class="doboz doboz-labor"><div class="doboz-cim">Exercise</div><div class="doboz-tartalom">
+<p>In Exercise 15 of <em>Deciding in Practice</em> you can use the simulation app (H15) to examine the cost distribution of CASE02 under different input assumptions; view K28 shows the central limit theorem with an animation, K29 process capability and Six Sigma, and K30 the relationship between luck and skill. Workbook E15 has a “fixed example” and a “new experiment” mode; notebook N15 checks on the fixed sample table that the three tools agree and also carries out a convergence test; it runs the Python demos of this chapter as well.</p>
+</div></div>
+
+
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-buffon1777" class="csl-entry" role="listitem">
+Buffon, Georges-Louis Leclerc de. 1777. <span>‘Essai d’arithmétique Morale’</span>. In <em>Histoire Naturelle, Générale Et Particulière, Supplément</em>, vol. 4. Imprimerie royale.
+</div>
+<div id="ref-eckhardt1987" class="csl-entry" role="listitem">
+Eckhardt, Roger. 1987. <span>‘Stan <span>Ulam</span>, <span class="nocase">John von Neumann</span>, and the <span>Monte Carlo</span> Method’</span>. <em>Los Alamos Science</em>, no. 15: 131–37.
+</div>
+<div id="ref-fama1970" class="csl-entry" role="listitem">
+Fama, Eugene F. 1970. <span>‘Efficient Capital Markets: A Review of Theory and Empirical Work’</span>. <em>The Journal of Finance</em> 25 (2): 383–417. <a href="https://doi.org/10.2307/2325486">https://doi.org/10.2307/2325486</a>.
+</div>
+<div id="ref-feller1968" class="csl-entry" role="listitem">
+Feller, William. 1968. <em>An Introduction to Probability Theory and Its Applications</em>. 3rd edn. Vol. 1. Wiley.
+</div>
+<div id="ref-gould1996" class="csl-entry" role="listitem">
+Gould, Stephen Jay. 1996. <em>Full House: The Spread of Excellence from <span>Plato</span> to <span>Darwin</span></em>. Harmony Books.
+</div>
+<div id="ref-harry2000" class="csl-entry" role="listitem">
+Harry, Mikel, and Richard Schroeder. 2000. <em>Six Sigma: The Breakthrough Management Strategy Revolutionizing the World’s Top Corporations</em>. Currency Doubleday.
+</div>
+<div id="ref-kane1986" class="csl-entry" role="listitem">
+Kane, Victor E. 1986. <span>‘Process Capability Indices’</span>. <em>Journal of Quality Technology</em> 18 (1): 41–52. <a href="https://doi.org/10.1080/00224065.1986.11978984">https://doi.org/10.1080/00224065.1986.11978984</a>.
+</div>
+<div id="ref-malkiel2019" class="csl-entry" role="listitem">
+Malkiel, Burton G. 2019. <em>A Random Walk down Wall Street: The Time-Tested Strategy for Successful Investing</em>. 12th edn. W. W. Norton.
+</div>
+<div id="ref-mauboussin2012" class="csl-entry" role="listitem">
+Mauboussin, Michael J. 2012. <em>The Success Equation: Untangling Skill and Luck in Business, Sports, and Investing</em>. Harvard Business Review Press.
+</div>
+<div id="ref-metropolis1987" class="csl-entry" role="listitem">
+Metropolis, Nicholas. 1987. <span>‘The Beginning of the <span>Monte Carlo</span> Method’</span>. <em>Los Alamos Science</em>, no. 15: 125–30.
+</div>
+<div id="ref-metropolis1949" class="csl-entry" role="listitem">
+Metropolis, Nicholas, and Stanislaw Ulam. 1949. <span>‘The Monte Carlo Method’</span>. <em>Journal of the American Statistical Association</em> 44 (247): 335–41. <a href="https://doi.org/10.1080/01621459.1949.10483310">https://doi.org/10.1080/01621459.1949.10483310</a>.
+</div>
+<div id="ref-montgomery2020" class="csl-entry" role="listitem">
+Montgomery, Douglas C. 2020. <em>Introduction to Statistical Quality Control</em>. 8th edn. Wiley.
+</div>
+<div id="ref-page2018" class="csl-entry" role="listitem">
+Page, Scott E. 2018. <em>The Model Thinker: What You Need to Know to Make Data Work for You</em>. Basic Books.
+</div>
+<div id="ref-saltelli2008" class="csl-entry" role="listitem">
+Saltelli, Andrea, Marco Ratto, Terry Andres, et al. 2008. <em>Global Sensitivity Analysis: The Primer</em>. Wiley. <a href="https://doi.org/10.1002/9780470725184">https://doi.org/10.1002/9780470725184</a>.
+</div>
+<div id="ref-shewhart1931" class="csl-entry" role="listitem">
+Shewhart, Walter A. 1931. <em>Economic Control of Quality of Manufactured Product</em>. Van Nostrand.
+</div>
+<div id="ref-vose2008" class="csl-entry" role="listitem">
+Vose, David. 2008. <em>Risk Analysis: A Quantitative Guide</em>. 3rd edn. Wiley.
+</div>
+</div>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/complexsystemsintelligence\.github\.io\/modellalapu-donteshozas\/en\/handbook\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../chapters/14-decision-trees.html" class="pagination-link" aria-label="Decision trees, probability and the value of information">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Decision trees, probability and the value of information</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../chapters/16-deep-uncertainty.html" class="pagination-link" aria-label="Deep uncertainty, rare events and robust decisions">
+        <span class="nav-page-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Deep uncertainty, rare events and robust decisions</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>© 2026 János Abonyi · University of Pannonia · CC BY-NC-SA 4.0</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/ComplexSystemsIntelligence/modellalapu-donteshozas/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></div>
+    <div class="nav-footer-right">
+<p><a href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/practice/">Deciding in Practice</a> · <a href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/practice/apps/cards.html" target="_blank" rel="noopener">Card browser</a></p>
+</div>
+  </div>
+</footer>
+
+
+
+
+<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

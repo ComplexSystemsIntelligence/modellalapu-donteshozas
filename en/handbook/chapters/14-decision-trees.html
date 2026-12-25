@@ -1,0 +1,1464 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-GB" xml:lang="en-GB"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="Open-access textbook on choosing and using models in a decision situation: from framing the problem, through multi-criteria evaluation and the modelling of uncertainty, dynamics and strategic interaction, to a decision proposal that can be checked and reviewed.">
+
+<title>14&nbsp; Decision trees, probability and the value of information – Model-Based Decision Making</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../chapters/15-monte-carlo.html" rel="next">
+<link href="../chapters/13-portfolio.html" rel="prev">
+<link href="../assets/logo/pe-favicon.png" rel="icon" type="image/png">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-18038207a4bfd50187eff2b2f0526436.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-8187b262a145b32fbb858808a975f018.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+<script data-goatcounter="https://complexsystemsintelligence.goatcounter.com/count" async="" src="//gc.zgo.at/count.js"></script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<meta property="og:title" content="14&nbsp; Decision trees, probability and the value of information – Model-Based Decision Making">
+<meta property="og:description" content="Open-access textbook on choosing and using models in a decision situation: from framing the problem, through multi-criteria evaluation and the modelling of uncertainty, dynamics and strategic interaction, to a decision proposal that can be checked and reviewed.">
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/handbook/abrak/gen/terkep-14.svg">
+<meta property="og:site_name" content="Model-Based Decision Making">
+<link rel="alternate" hreflang="hu" href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/kezikonyv/fejezetek/14-dontesi-fak.html"><link rel="alternate" hreflang="en" href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/handbook/chapters/14-decision-trees.html"><link rel="alternate" hreflang="x-default" href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/handbook/chapters/14-decision-trees.html"></head>
+
+<body class="nav-sidebar docked nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/">
+    <span class="navbar-title">Model-Based Decision Making</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link active" href="../index.html" aria-current="page"> 
+<span class="menu-text">Textbook</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/practice/"> 
+<span class="menu-text">Deciding in Practice</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/kezikonyv/fejezetek/14-dontesi-fak.html"> 
+<span class="menu-text">Magyar</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://complexsystemsintelligence.github.io/#textbooks"> 
+<span class="menu-text">All textbooks</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+    <a href="https://github.com/ComplexSystemsIntelligence/modellalapu-donteshozas/tree/main/en/text/kezikonyv/" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+    <div class="dropdown">
+      <a href="" title="Download" id="quarto-navigation-tool-dropdown-0" class="quarto-navigation-tool dropdown-toggle px-1" data-bs-toggle="dropdown" aria-expanded="false" role="link" aria-label="Download"><i class="bi bi-download"></i></a>
+      <ul class="dropdown-menu" aria-labelledby="quarto-navigation-tool-dropdown-0">
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="../model-based-decision-making.pdf">
+              <i class="bi bi-file-pdf pe-1"></i>
+            Download PDF
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="../model-based-decision-making.epub">
+              <i class="bi bi-journal pe-1"></i>
+            Download ePub
+            </a>
+          </li>
+      </ul>
+    </div>
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/14-decision-trees.html">Part IV – Uncertainty and information</a></li><li class="breadcrumb-item"><a href="../chapters/14-decision-trees.html"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Decision trees, probability and the value of information</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Section">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/" class="sidebar-logo-link">
+      <img src="../assets/logo/pe-cimer-nevjel-fekvo-kek.svg" alt="University of Pannonia" class="sidebar-logo light-content py-0 d-lg-inline d-none">
+      <img src="../assets/logo/pe-cimer-nevjel-fekvo-kek.svg" alt="University of Pannonia" class="sidebar-logo dark-content py-0 d-lg-inline d-none">
+      </a>
+      </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Part I – Understanding the decision situation</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/01-models.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Why and how do we think with models?</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/02-problem.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Framing the decision problem</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/03-judgement.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Human judgement, self-knowledge and decision biases</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/04-alternatives.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Generating options and creative problem solving</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Part II – Personal and strategic overview</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/05-priorities.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Personal goals, attention and priorities</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/06-strategy.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">The strategic picture and portfolio thinking</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Part III – Multi-criteria decision support</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/07-criteria.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Criteria, measurement scales and exclusion conditions</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/08-value-functions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Value functions, weights and additive evaluation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/09-ahp.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">AHP: pairwise comparison</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/10-topsis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">TOPSIS and closeness to the ideal solution</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/11-outranking.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Outranking: PROMETHEE and ELECTRE</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/12-group-robustness.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Group decisions, sensitivity and robustness</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/13-portfolio.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Resource allocation and multi-objective optimisation</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Part IV – Uncertainty and information</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/14-decision-trees.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Decision trees, probability and the value of information</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/15-monte-carlo.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Monte Carlo simulation and uncertain consequences</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/16-deep-uncertainty.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Deep uncertainty, rare events and robust decisions</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Part V – Data, time and complex systems</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/17-data-causality.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Data, forecasting, causality and model validation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/18-system-dynamics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">System dynamics: stocks, feedback, stability and chaos</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/19-state-transitions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">State transitions and sequential decisions</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/20-diffusion.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Tipping points, diffusion and path dependence</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/21-networks.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Networks, aggregation and emergent consequences</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">Part VI – Other actors, cooperation and learning</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/22-strategic-interaction.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Strategic interactions</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/23-cooperation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Cooperation, common resources and mechanism design</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/24-learning.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Learning, collective forecasting and many-model thinking</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/25-team.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Team, motivation, conflict and the leader’s decision</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-7-label">Part VII – AI support and integrated decision practice</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/26-ai-support.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">AI support in the decision process</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/27-integrated-decision.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">The integrated decision: from the question to a conditional recommendation</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" aria-controls="quarto-sidebar-section-8" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-8-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-8" aria-labelledby="quarto-sidebar-section-8-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/a-mathematics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Mathematical background</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/b-python.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">A short guide to Python</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/c-tools.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Digital tools: apps, workbooks and notebooks</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/d-cases.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">The cases and data of the book</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/e-model-library.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">E</span>&nbsp; <span class="chapter-title">Model library</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/f-glossary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">F</span>&nbsp; <span class="chapter-title">Glossary</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#sec-fa-elemei" id="toc-sec-fa-elemei" class="nav-link active" data-scroll-target="#sec-fa-elemei"><span class="header-section-number">14.1</span> Building a decision tree</a>
+  <ul class="collapse">
+  <li><a href="#sec-valoszinuseg" id="toc-sec-valoszinuseg" class="nav-link" data-scroll-target="#sec-valoszinuseg"><span class="header-section-number">14.1.1</span> Probability, conditional probability and expected value</a></li>
+  <li><a href="#sec-elojelek" id="toc-sec-elojelek" class="nav-link" data-scroll-target="#sec-elojelek"><span class="header-section-number">14.1.2</span> Costs and signs along the paths of the tree</a></li>
+  </ul></li>
+  <li><a href="#sec-visszagongyolites" id="toc-sec-visszagongyolites" class="nav-link" data-scroll-target="#sec-visszagongyolites"><span class="header-section-number">14.2</span> What can you do with a finished tree?</a>
+  <ul class="collapse">
+  <li><a href="#sec-rollback" id="toc-sec-rollback" class="nav-link" data-scroll-target="#sec-rollback"><span class="header-section-number">14.2.1</span> Rolling back</a></li>
+  <li><a href="#sec-dontesi-kuszob" id="toc-sec-dontesi-kuszob" class="nav-link" data-scroll-target="#sec-dontesi-kuszob"><span class="header-section-number">14.2.2</span> Conditional decision rule and threshold</a></li>
+  <li><a href="#sec-ki-mit-ertekel" id="toc-sec-ki-mit-ertekel" class="nav-link" data-scroll-target="#sec-ki-mit-ertekel"><span class="header-section-number">14.2.3</span> Who considers what important?</a></li>
+  <li><a href="#sec-fa-forgatokonyv" id="toc-sec-fa-forgatokonyv" class="nav-link" data-scroll-target="#sec-fa-forgatokonyv"><span class="header-section-number">14.2.4</span> Scenarios on the tree</a></li>
+  </ul></li>
+  <li><a href="#sec-hasznossag" id="toc-sec-hasznossag" class="nav-link" data-scroll-target="#sec-hasznossag"><span class="header-section-number">14.3</span> Risk attitude and expected utility</a></li>
+  <li><a href="#sec-prior-poszterior" id="toc-sec-prior-poszterior" class="nav-link" data-scroll-target="#sec-prior-poszterior"><span class="header-section-number">14.4</span> Bayesian updating: what does a new signal mean?</a>
+  <ul class="collapse">
+  <li><a href="#sec-alaprata" id="toc-sec-alaprata" class="nav-link" data-scroll-target="#sec-alaprata"><span class="header-section-number">14.4.1</span> Prior and posterior probability</a></li>
+  <li><a href="#sec-termeszetes-gyakorisag" id="toc-sec-termeszetes-gyakorisag" class="nav-link" data-scroll-target="#sec-termeszetes-gyakorisag"><span class="header-section-number">14.4.2</span> Natural frequencies and the Bayes table</a></li>
+  </ul></li>
+  <li><a href="#sec-informacio" id="toc-sec-informacio" class="nav-link" data-scroll-target="#sec-informacio"><span class="header-section-number">14.5</span> How much is information worth?</a>
+  <ul class="collapse">
+  <li><a href="#sec-mikor-adat" id="toc-sec-mikor-adat" class="nav-link" data-scroll-target="#sec-mikor-adat"><span class="header-section-number">14.5.1</span> When is it worth collecting more data?</a></li>
+  </ul></li>
+  <li><a href="#sec-kimenetel-ujra" id="toc-sec-kimenetel-ujra" class="nav-link" data-scroll-target="#sec-kimenetel-ujra"><span class="header-section-number">14.6</span> Outcome and decision quality</a></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/ComplexSystemsIntelligence/modellalapu-donteshozas/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/14-decision-trees.html">Part IV – Uncertainty and information</a></li><li class="breadcrumb-item"><a href="../chapters/14-decision-trees.html"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Decision trees, probability and the value of information</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-dontesi-fak" class="quarto-section-identifier"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Decision trees, probability and the value of information</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><img src="../abrak/gen/terkep-14.svg" class="img-fluid" style="width:96.0%"></p>
+<div class="nyitokartya nyitotortenet" id="kartya-F14"><div class="nk-felirat">Opening story</div><div class="nk-cim">5 June, four in the morning</div><div class="nk-tartalom">
+<p>In June 1944 General Dwight D. Eisenhower, Supreme Commander of the Allied forces, had to decide on the largest seaborne landing in history. The tide, the moon and the dawn light were right on only a few days: around 5, 6 and 7 June, and then not again for two weeks. The chosen day was 5 June. Early on 4 June, however, the chief meteorologist, the Scot James Stagg, forecast a storm, and Eisenhower postponed the departure by a day <span class="citation" data-cites="stagg1971">(<a href="../references.html#ref-stagg1971" role="doc-biblioref">Stagg 1971</a>)</span>.</p>
+<p>On the evening of 4 June, with rain pouring and the wind howling outside, Stagg arrived with fresh news: a short break in the storm could be expected for 6 June. At dawn on 5 June, at his headquarters near Portsmouth, Eisenhower briefly went through the options. If he goes now and Stagg is right, the landing will be difficult but possible. If Stagg is wrong, the troops will reach the shore scattered, in a storm. If he postpones, they have to wait two weeks, during which the secret of the huge army may leak out, and nobody knows what the weather will be like on 19 June. Eisenhower chose to go rather than to postpone <span class="citation" data-cites="ross2014">(<a href="../references.html#ref-ross2014" role="doc-biblioref">Ross 2014</a>)</span> (Figure <a href="#fig-dday" class="quarto-xref"><span>14.1</span></a>).</p>
+<p>On 6 June the weather did indeed become tolerable. And on 19 June, the next possible date, a storm of a kind not seen for decades broke over the Channel; it paralysed supplies to the beachhead for days and completely destroyed one of the artificial harbours.</p>
+<p>On the day of the decision Eisenhower also wrote a short message in case the landing failed, in which he took sole responsibility. The message stayed in his pocket <span class="citation" data-cites="eisenhower1944">(<a href="../references.html#ref-eisenhower1944" role="doc-biblioref">Eisenhower 1944</a>)</span>.</p>
+<p><strong>The point:</strong> Under uncertainty a decision is a tree in which choices and chance events alternate. A good decision depends on what you know at the moment of deciding, how likely the various outcomes are, and how much they are worth to you, not on what happens in the end.</p>
+<p><strong>Question:</strong> In which of your big decisions was there a piece of information that changed what you did, and how much would you have paid for it in advance?</p>
+</div><div class="nk-lab"><span class="nk-statusz">True story, with source</span><a class="nk-gomb" href="../../practice/apps/h14-decision-tree.html#K12" target="_blank" rel="noopener">Try it</a></div></div>
+<div class="doboz doboz-video"><div class="doboz-cim">Video: How to decide when you can’t be sure</div><div class="doboz-tartalom">
+<iframe class="video-keret" src="https://www.youtube-nocookie.com/embed/ycgT0WQxfbY?rel=0" title="Video: How to decide when you can’t be sure" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen=""></iframe>
+<p>The chapter in a few minutes. <a href="https://youtu.be/ycgT0WQxfbY" target="_blank" rel="noopener">Watch on YouTube</a></p>
+</div></div>
+<div id="fig-dday" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-dday-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/f14-dday.svg" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-dday-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;14.1: Dawn, 5 June 1944: the tree of the decision. The square is the decision, the circles are the chance events. The forecast arrived before the decision, so it goes on the left of the tree; the weather and the fate of the secret are settled after the decision.
+</figcaption>
+</figure>
+</div>
+<p>In the chapters so far we have treated the consequences of the candidates as known: we knew how much a vehicle costs and what its range is. In reality, consequences are often uncertain and depend on what happens after the decision: whether a shipment arrives on time, whether a pilot succeeds, whether the price of energy rises. Part Four of the book is about dealing with uncertainty. This chapter presents the basic tool, the <strong>decision tree</strong>: how to draw an uncertain decision, how to calculate which branch pays off better, how to take your aversion to risk into account, how to update your estimates in response to a new signal, and how much it is worth paying for a piece of information before you decide.</p>
+<div class="doboz doboz-cel"><div class="doboz-cim">Learning outcomes</div><div class="doboz-tartalom">
+<p>By the end of this chapter you will be able to</p>
+<ul>
+<li>arrange an uncertain decision in a decision tree, and distinguish decision nodes from chance nodes;</li>
+<li>calculate with conditional probabilities and expected value, and account for costs correctly along the paths of the tree;</li>
+<li>evaluate a tree backwards, formulate a conditional decision rule and calculate a decision threshold;</li>
+<li>explain risk attitude, and calculate with expected utility and the certainty equivalent;</li>
+<li>update a probability using natural frequencies and a Bayes table, and avoid base rate neglect;</li>
+<li>calculate the expected value of perfect (EVPI) and partial (EVSI) information, and justify when it is worth collecting more data;</li>
+<li>separate the quality of a decision from its outcome.</li>
+</ul>
+</div></div>
+<p>The chapter consists of four large parts. In the first you learn how to build and evaluate a decision tree on a simple shipping decision: nodes, probabilities, accounting for costs, rolling back and the decision threshold. The second part shows what to do about the fact that risk does not mean the same to everyone: utility and the certainty equivalent. The third part belongs to Bayesian updating: how a new signal should change your estimate. The fourth part connects the two and shows how much a piece of information is worth before you decide. The chapter closes with the difference between outcome and decision quality.</p>
+<section id="sec-fa-elemei" class="level2" data-number="14.1">
+<h2 data-number="14.1" class="anchored" data-anchor-id="sec-fa-elemei"><span class="header-section-number">14.1</span> Building a decision tree</h2>
+<div id="fig-dontesi-fa" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-dontesi-fa-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/f14-fa.svg" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-dontesi-fa-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;14.2: The three building blocks of a decision tree in a simple shipping decision. The terminal nodes show the net cost of the whole path; the expected cost of the chance node is 360, and at the decision node the branch with the lower expected cost wins.
+</figcaption>
+</figure>
+</div>
+<p>A decision tree shows decisions and uncertain events in chronological order, from left to right <span class="citation" data-cites="raiffa1968 clemen2014">(<a href="../references.html#ref-raiffa1968" role="doc-biblioref">Raiffa 1968</a>; <a href="../references.html#ref-clemen2014" role="doc-biblioref">Clemen and Reilly 2014</a>)</span>. It has three building blocks (Figure <a href="#fig-dontesi-fa" class="quarto-xref"><span>14.2</span></a>).</p>
+<ul>
+<li><strong>Decision node</strong> (square): here you choose; the branches are the possible alternatives.</li>
+<li><strong>Chance node</strong> (circle): here the environment “chooses”; the branches are the possible <strong>events</strong> or <strong>states</strong>, with their probabilities. The probabilities of the branches of a chance node add up to 1.</li>
+<li><strong>Terminal node</strong> (triangle): this shows the consequence of the whole path, for example the net cost or the net benefit.</li>
+</ul>
+<p>The order of the tree is not a matter of form. What lies to the left of a decision node you already know at the moment of deciding; what lies to the right you do not know yet. In Eisenhower’s tree Stagg’s forecast arrived before the decision, so it went on the left; how the weather actually turned out was settled after the decision, so it went on the right. If a piece of information arrives before the decision, the chance node is placed in front of the decision node, and this changes the value of the tree. The fourth part of the chapter makes use of exactly this.</p>
+<div class="doboz doboz-eset"><div class="doboz-cim">Shipping to the trade fair</div><div class="doboz-tartalom">
+<p>A machine manufacturer is taking its new demonstration machine to an international trade fair. Road transport costs HUF 200,000, but experience shows a probability of 0.4 that, because of border crossings and traffic jams, the machine will not get there in time for the opening; in that case a replacement has to be sent by air courier at the last moment for another HUF 400,000. Air transport costs HUF 400,000 from the outset and is certain to arrive on time. The figures are illustrative.</p>
+</div></div>
+<section id="sec-valoszinuseg" class="level3" data-number="14.1.1">
+<h3 data-number="14.1.1" class="anchored" data-anchor-id="sec-valoszinuseg"><span class="header-section-number">14.1.1</span> Probability, conditional probability and expected value</h3>
+<p>The probabilities in a decision tree can come from two kinds of source. They may be based on <strong>frequency</strong>: 40% of shipments were late when they were sent along this route at the time of the fair. And they may be <strong>subjective</strong>: an experienced expert puts the success of a pilot at 60%, or a meteorologist says that a break in the storm is “very likely”. In decision theory subjective probability is a fully legitimate concept, provided that it is consistent and that we record explicitly whose estimate it is and what it is based on <span class="citation" data-cites="raiffa1968">(<a href="../references.html#ref-raiffa1968" role="doc-biblioref">Raiffa 1968</a>)</span>. Probabilities obey the rules summarised in Appendix <a href="../appendices/a-mathematics.html" class="quarto-xref"><span>A</span></a>.</p>
+<p>The <strong>conditional probability</strong> <span class="math inline">\(P(B \mid A)\)</span> is the probability that <span class="math inline">\(B\)</span> occurs if we know that <span class="math inline">\(A\)</span> has occurred. The probabilities at a chance node of a decision tree are always conditional on the events of the path leading to it: the probability that full implementation succeeds after a pilot depends on how the pilot went.</p>
+<div class="doboz doboz-fogalom"><div class="doboz-cim">Expected value</div><div class="doboz-tartalom">
+<p>The <strong>expected value</strong> of a chance node is the average of the outcomes weighted by their probabilities: <span class="math inline">\(E[X] = \sum_k p_k\,x_k\)</span>. The expected value is a long-run average: if you made the same decision many times, independently, the average of the outcomes would tend towards it.</p>
+</div></div>
+</section>
+<section id="sec-elojelek" class="level3" data-number="14.1.2">
+<h3 data-number="14.1.2" class="anchored" data-anchor-id="sec-elojelek"><span class="header-section-number">14.1.2</span> Costs and signs along the paths of the tree</h3>
+<p>Most mistakes in decision trees are made not in the probabilities but in accounting for the consequences. Two rules help.</p>
+<p><strong>A uniform sign and objective.</strong> Decide whether you are minimising cost or maximising benefit, and stick to it. If the terminal nodes show net cost, you choose the minimum at a decision node; if they show net benefit, the maximum.</p>
+<p><strong>The net consequence of the whole path at the terminal node.</strong> At the terminal node write all the costs and benefits of the entire path, once. In the shipping example road transport costs HUF 200,000; if it is late, the replacement costs a further 400,000. At the terminal node for lateness the net cost is therefore <span class="math inline">\(200 + 400 = 600\)</span> (thousand HUF), not 400 and not 200. If you deducted the 200 on the branch and also included it at the terminal node, you would count it twice.</p>
+</section>
+</section>
+<section id="sec-visszagongyolites" class="level2" data-number="14.2">
+<h2 data-number="14.2" class="anchored" data-anchor-id="sec-visszagongyolites"><span class="header-section-number">14.2</span> What can you do with a finished tree?</h2>
+<div class="nyitokartya" id="kartya-K12"><div class="nk-cim">Do we have to think backwards?</div><div class="nk-tartalom">
+<p>A decision tree shows events from left to right: first the mode of transport, then the journey. Yet evaluation proceeds from right to left, from the terminal nodes to the decision.</p>
+<p><strong>The point:</strong> The value of a decision comes from the expected consequences of later events and decisions; the tree therefore has to be evaluated backwards from the terminal nodes.</p>
+<p><strong>Question:</strong> What is the expected cost of road transport if the probability of lateness is 0.4?</p>
+</div><div class="nk-lab"><span class="nk-statusz">Illustrative, fictional situation</span><a class="nk-gomb" href="../../practice/apps/h14-decision-tree.html#K12" target="_blank" rel="noopener">Try it</a></div></div>
+<p>You can do four things with a tree once it has been drawn. You can <strong>evaluate</strong> it: you calculate which branch pays off better. You can read a <strong>decision rule</strong> from it: you learn under which conditions each branch is the better one. You can examine its <strong>sensitivity</strong>: you see how uncertain an estimate can be before the decision is reversed. And you can <strong>discuss</strong> it with others: the tree is a common language that makes visible who thinks what about the probabilities and the consequences.</p>
+<section id="sec-rollback" class="level3" data-number="14.2.1">
+<h3 data-number="14.2.1" class="anchored" data-anchor-id="sec-rollback"><span class="header-section-number">14.2.1</span> Rolling back</h3>
+<p>You evaluate a decision tree by <strong>rolling it back</strong>: you proceed backwards from the terminal nodes. At a chance node you calculate the expected value; at a decision node you choose the best branch according to the objective and prune the others <span class="citation" data-cites="raiffa1968">(<a href="../references.html#ref-raiffa1968" role="doc-biblioref">Raiffa 1968</a>)</span>.</p>
+<p>In the shipping example (Figure <a href="#fig-dontesi-fa" class="quarto-xref"><span>14.2</span></a>) the expected cost of the chance node is <span class="math inline">\(0.6\cdot200 + 0.4\cdot600 = 360\)</span> thousand HUF. At the decision node, of road (360) and air transport (400), road has the lower expected cost. A risk-neutral decision maker should therefore choose road transport.</p>
+<p>With a multi-stage tree you proceed in the same way: at every decision node you choose the best branch available there, and its value goes into the node one level up. What you get at the end is not a single decision but a complete <strong>strategy</strong>: what you do now, and what you do later depending on what happens in the meantime.</p>
+</section>
+<section id="sec-dontesi-kuszob" class="level3" data-number="14.2.2">
+<h3 data-number="14.2.2" class="anchored" data-anchor-id="sec-dontesi-kuszob"><span class="header-section-number">14.2.2</span> Conditional decision rule and threshold</h3>
+<div id="fig-fa-kuszob" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-fa-kuszob-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/f14-kuszob.svg" class="img-fluid figure-img" style="width:82.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-fa-kuszob-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;14.3: Expected cost of road transport as a function of the probability of lateness. The decision threshold is <span class="math inline">\(p^{*} = 0.5\)</span>; below this, road transport is preferable.
+</figcaption>
+</figure>
+</div>
+<p>The most valuable result of a decision tree is not a single number but a <strong>conditional decision rule</strong>. The expected cost of road transport is <span class="math inline">\(200 + 400p\)</span>, where <span class="math inline">\(p\)</span> is the probability of lateness; this is less than 400 if <span class="math inline">\(p &lt; 0.5\)</span> (Figure <a href="#fig-fa-kuszob" class="quarto-xref"><span>14.3</span></a>). So the rule is: <em>if the probability of lateness is below 0.5, ship by road, otherwise by air</em>.</p>
+<p>The rule also shows what is worth estimating precisely. You do not need to know whether the probability of lateness is exactly 0.4 or 0.42, only whether it is below 0.5. If one member of the team puts it at 0.3 and another at 0.45, there is no need to settle the argument: both estimates lead to the same decision. But if someone says 0.6, it is worth sitting down and discussing what they base it on. In this way the tree also steers the conversation towards what matters.</p>
+</section>
+<section id="sec-ki-mit-ertekel" class="level3" data-number="14.2.3">
+<h3 data-number="14.2.3" class="anchored" data-anchor-id="sec-ki-mit-ertekel"><span class="header-section-number">14.2.3</span> Who considers what important?</h3>
+<p>The terminal nodes of a decision tree do not always show money, and not everyone values the same outcome in the same way. In the shipping example, lateness means an extra cost of HUF 400,000 to the finance manager. To the sales manager, however, a machine that misses the opening is a missed first impression on the most important customers, and the price of that may be much higher. If the sales manager fills in the values of the terminal nodes, air transport may easily win.</p>
+<p>In such cases the structure of the tree is shared, and only the values of the terminal nodes differ. It is worth calculating the tree with both valuations and checking whether the decision is reversed. If not, the argument is unnecessary. If so, the real question is not the probability but how much a good first impression is worth to the organisation, and that question should be asked openly, not by quietly adjusting the probabilities.</p>
+</section>
+<section id="sec-fa-forgatokonyv" class="level3" data-number="14.2.4">
+<h3 data-number="14.2.4" class="anchored" data-anchor-id="sec-fa-forgatokonyv"><span class="header-section-number">14.2.4</span> Scenarios on the tree</h3>
+<p>You can also read the branches of the tree as <strong>scenarios</strong>. Every path from the root to a terminal node is a story: “we send it by road, it is held up at the border, the replacement machine comes by air, but it still gets there in time for the opening”. If you tell the tree to your team in this way, it turns out which story nobody has thought through, for example that the replacement may also be late. Then a new branch goes on the tree. Scenarios are discussed in more detail in Chapter <a href="16-deep-uncertainty.html" class="quarto-xref"><span>16</span></a>; there we examine situations in which the probabilities can no longer be estimated reliably.</p>
+<div class="doboz doboz-demo"><div class="doboz-cim">Try it: rolling back a decision tree</div><div class="doboz-tartalom">
+<p>First guess which mode of transport you would choose with a 0.4 probability of lateness. Then change the probability, the costs and the risk attitude. The app rolls back the tree, displays the expected cost, the certainty equivalent and the decision threshold, and warns you if the probabilities of a chance node do not add up to 1.</p>
+</div><iframe class="beagyazott-demo" src="../../practice/apps/h14-decision-tree.html#K12" title="Try it: rolling back a decision tree" loading="lazy" style="width:100%;height:1000px;border:1px solid #d8dee6;border-radius:4px;background:#fff"></iframe><p class="demo-lab"><a href="../../practice/apps/h14-decision-tree.html#K12" target="_blank" rel="noopener">Open in a new tab</a></p></div>
+</section>
+</section>
+<section id="sec-hasznossag" class="level2" data-number="14.3">
+<h2 data-number="14.3" class="anchored" data-anchor-id="sec-hasznossag"><span class="header-section-number">14.3</span> Risk attitude and expected utility</h2>
+<div id="fig-hasznossag" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-hasznossag-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/f14-hasznossag.svg" class="img-fluid figure-img" style="width:86.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-hasznossag-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;14.4: Risk-neutral, risk-averse and risk-seeking attitudes to costs. For a risk-averse decision maker a high cost means a disproportionately large loss; the certainty equivalent of road transport is HUF 425,000, more than the HUF 400,000 of air transport.
+</figcaption>
+</figure>
+</div>
+<p>In 1738 the Swiss mathematician Daniel Bernoulli described a strange game that later came to be called the St Petersburg paradox <span class="citation" data-cites="bernoulli1954">(<a href="../references.html#ref-bernoulli1954" role="doc-biblioref">Bernoulli 1954</a>)</span>. A coin is tossed until it comes up heads. If the first toss is heads you receive 2 ducats, if the second 4, if the third 8, and so on, the prize doubling every time. How much would you pay to play? The expected prize is infinite: <span class="math inline">\(\tfrac12\cdot2 + \tfrac14\cdot4 + \tfrac18\cdot8 + \dots = 1 + 1 + 1 + \dots\)</span> And yet nobody would pay more than a few ducats. Bernoulli’s explanation was that the <em>value</em> of money does not grow in proportion to its amount: the first thousand ducats are worth much more than the thousand that come after a million. From this idea the concept of utility was born.</p>
+<p>Deciding by expected value is justified if the decision maker is <strong>risk-neutral</strong>: an uncertain outcome is worth as much to them as its expected value. Many people, however, are not like this. Instead of an option with an expected cost of HUF 360,000 but a 40% probability of costing HUF 600,000, they would rather pay 400,000 for certain, because HUF 600,000 would blow a tight trade-fair budget apart. They are <strong>risk-averse</strong>.</p>
+<p>Risk attitude is expressed by the <strong>utility function</strong>, which was given an axiomatic foundation by John von Neumann and Oskar Morgenstern <span class="citation" data-cites="vonneumann1944">(<a href="../references.html#ref-vonneumann1944" role="doc-biblioref">Neumann and Morgenstern 1944</a>)</span>. According to the principle of <strong>expected utility</strong>, the alternative to choose is the one for which the expected value of the utility of its outcomes is the highest. For a risk-averse decision maker the “harm” of costs grows faster than the cost itself (Figure <a href="#fig-hasznossag" class="quarto-xref"><span>14.4</span></a>). A frequently used form is the exponential utility function, whose single parameter, the <strong>risk tolerance</strong> <span class="math inline">\(R\)</span>, expresses how much the decision maker avoids risk: the smaller <span class="math inline">\(R\)</span>, the more risk-averse they are <span class="citation" data-cites="clemen2014">(<a href="../references.html#ref-clemen2014" role="doc-biblioref">Clemen and Reilly 2014</a>)</span>.</p>
+<div class="doboz doboz-fogalom"><div class="doboz-cim">Certainty equivalent</div><div class="doboz-tartalom">
+<p>The <strong>certainty equivalent</strong> of an uncertain option is the certain amount that the decision maker values equally with the uncertain option. For a risk-averse decision maker facing costs, the certainty equivalent is higher than the expected cost; the difference is the <strong>risk premium</strong>.</p>
+</div></div>
+<p>In the shipping example, with exponential utility written for costs and a risk tolerance of <span class="math inline">\(R = 300\)</span> thousand HUF, the certainty equivalent of road transport is</p>
+<p><span class="math display">\[
+\text{CE} = R\,\ln\!\left(0.6\,e^{200/R} + 0.4\,e^{600/R}\right) = 300\cdot\ln(4.124) \approx 425
+\]</span></p>
+<p>thousand HUF. This is more than the certain HUF 400,000 of air transport, so this decision maker chooses <strong>air transport</strong>. The risk premium is <span class="math inline">\(425 - 360 = 65\)</span> thousand HUF: this is how much they are willing to pay to avoid the uncertainty. The threshold value of the risk tolerance at which the two options are equivalent is <span class="math inline">\(R^{*} \approx 493\)</span> thousand HUF. With <span class="math inline">\(R = 300\)</span> the decision threshold also shifts: road transport is preferable only if the probability of lateness is below 0.34, not below 0.5.</p>
+<p>Eliciting the utility function is a practical matter: we show the decision maker simple lotteries (“would you rather pay X for certain, or 200 or 600 with a 50–50% chance?”) and estimate <span class="math inline">\(R\)</span> from the answers. Real decisions, however, may depart from the principle of expected utility; in Section <a href="03-judgement.html#sec-keretezes" class="quarto-xref"><span>3.2</span></a> we saw that when facing losses we are often risk-seeking <span class="citation" data-cites="kahneman1979">(<a href="../references.html#ref-kahneman1979" role="doc-biblioref">Kahneman and Tversky 1979</a>)</span>. In decision support, expected utility is a <em>normative</em> model: it describes how it is worth deciding consistently if we accept its axioms.</p>
+<div class="doboz doboz-hiba"><div class="doboz-cim">The expected cost is not an actual bill</div><div class="doboz-tartalom">
+<p>Nobody ever pays the expected cost of HUF 360,000: the company pays either 200,000 or 600,000. The expected value is a long-run average, which makes sense for repeated decisions. In a one-off, high-stakes decision the distribution of the outcomes, and especially the worst case, deserves separate attention. Eisenhower did not calculate an expected value either: he looked at which bad outcome would still be bearable. This is why, alongside the decision tree, we also have to examine the risk attitude or the distribution of the outcomes (Chapter <a href="15-monte-carlo.html" class="quarto-xref"><span>15</span></a>).</p>
+</div></div>
+</section>
+<section id="sec-prior-poszterior" class="level2" data-number="14.4">
+<h2 data-number="14.4" class="anchored" data-anchor-id="sec-prior-poszterior"><span class="header-section-number">14.4</span> Bayesian updating: what does a new signal mean?</h2>
+<div id="fig-orvosok" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-orvosok-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/f14-orvosok.svg" class="img-fluid figure-img" style="width:96.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-orvosok-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;14.5: Natural frequencies for a screening test, using the example of a thousand women. Of the 98 positive results only 9 indicate actual disease; after a positive result the chance is roughly 1 in 10.
+</figcaption>
+</figure>
+</div>
+<p>In 2007 the German psychologist Gerd Gigerenzer put the same question to 160 gynaecologists <span class="citation" data-cites="gigerenzer2007">(<a href="../references.html#ref-gigerenzer2007" role="doc-biblioref">Gigerenzer et al. 2007</a>)</span>. Of the women who take part in a screening test, 1% have the disease. If someone has the disease, the test is positive with a probability of 90%; if she is healthy, it gives a false positive result with a probability of 9%. A woman’s result is positive. What is the probability that she really has the disease? The doctors’ most frequent answer was 90%. The correct answer is roughly 10%.</p>
+<p>The fault lay not with the doctors but with the form of the numbers. Imagine a thousand women (Figure <a href="#fig-orvosok" class="quarto-xref"><span>14.5</span></a>). Ten of them have the disease, and the test is positive for nine of these. Of the 990 healthy women, 89 receive a false positive result. So there are 98 positive results altogether, and only 9 of them indicate actual disease. When Gigerenzer taught the doctors in a one-hour lecture how to translate probabilities into <strong>natural frequencies</strong> like these, 87% of the participants answered correctly.</p>
+<p>The lesson applies to business decisions too. A market survey with “80% reliability”, a credit-scoring model with “90% accuracy” or an experienced colleague’s “good feeling” are all signals whose value also depends on how common the thing they signal is.</p>
+<section id="sec-alaprata" class="level3" data-number="14.4.1">
+<h3 data-number="14.4.1" class="anchored" data-anchor-id="sec-alaprata"><span class="header-section-number">14.4.1</span> Prior and posterior probability</h3>
+<p>The <strong>prior probability</strong> is what you think about an event before the signal; the <strong>posterior probability</strong> is what you think once you know the signal. Bayes’ theorem connects the two:</p>
+<p><span id="eq-bayes"><span class="math display">\[
+P(H \mid E) = \frac{P(E \mid H)\,P(H)}{P(E)},
+\tag{14.1}\]</span></span></p>
+<p><span class="math display">\[
+P(E) = P(E \mid H)\,P(H) + P(E \mid \neg H)\,P(\neg H) ,
+\]</span></p>
+<p>where <span class="math inline">\(H\)</span> is the hypothesis (for example “the market is a success”) and <span class="math inline">\(E\)</span> the signal (for example “the survey is positive”). <span class="math inline">\(P(E \mid H)\)</span> is the <strong>hit probability</strong> of the signal (its reliability if the hypothesis is true), and <span class="math inline">\(P(E \mid \neg H)\)</span> is the probability of a <strong>false alarm</strong>.</p>
+<p>The common mistake is <strong>base rate neglect</strong>, one of the best-known biases in judgements of probability <span class="citation" data-cites="tversky1974">(<a href="../references.html#ref-tversky1974" role="doc-biblioref">Tversky and Kahneman 1974</a>)</span>. The probability after a positive signal depends on the hit probability <em>and</em> on the base rate (the prior). If what you are looking for is rare to begin with, many positive signals will be false alarms, as in the case of the screening test.</p>
+<div class="doboz doboz-eset7"><div class="doboz-cim">CASE07 – A survey before a new service</div><div class="doboz-tartalom">
+<p>A training and consultancy firm is considering the launch of a new corporate programme. According to the experts there is a 40% probability that the market will be a success. In a successful market the launch brings a net benefit of HUF 60 million over five years, in an unsuccessful one a loss of HUF 30 million; if the firm withdraws, the net result is 0. A market research company offers a survey for HUF 2 million. Past experience shows that in a successful market the survey gives a positive result with a probability of 80%, and in an unsuccessful one with a probability of 20%. The figures are illustrative.</p>
+</div></div>
+</section>
+<section id="sec-termeszetes-gyakorisag" class="level3" data-number="14.4.2">
+<h3 data-number="14.4.2" class="anchored" data-anchor-id="sec-termeszetes-gyakorisag"><span class="header-section-number">14.4.2</span> Natural frequencies and the Bayes table</h3>
+<div class="nyitokartya" id="kartya-K13"><div class="nk-cim">What does a positive survey mean?</div><div class="nk-tartalom">
+<p>The survey signals positive with a probability of 80% if the market is good and 20% if it is bad. The market is good with a probability of 40%. The survey came out positive. What is the probability of success now?</p>
+<p><strong>The point:</strong> The new signal calls for the earlier estimate to be updated, and for this we need the prior probability as well as the reliability of the signal.</p>
+<p><strong>Question:</strong> Guess in advance: is the probability of success after a positive survey 80%, 73% or 50%?</p>
+</div><div class="nk-lab"><span class="nk-statusz">Illustrative, fictional situation</span><a class="nk-gomb" href="../../practice/apps/h14-information.html#K13" target="_blank" rel="noopener">Try it</a></div></div>
+<div id="fig-gyakorisag" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-gyakorisag-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/f15-gyakorisag.svg" class="img-fluid figure-img" style="width:92.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-gyakorisag-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;14.6: Natural frequencies for the CASE07 survey. In 440 of a thousand similar situations the signal is positive, and in 320 of these the market is a success.
+</figcaption>
+</figure>
+</div>
+<p>Imagine 1,000 similar situations (Figure <a href="#fig-gyakorisag" class="quarto-xref"><span>14.6</span></a>). In 400 of them the market is a success, and the survey is positive in 320 of these; in 600 it is not, and the survey is positive in 120 of these. There are 440 positive surveys altogether, and 320 of them belong to a successful market. The probability of success after a positive survey is therefore <span class="math inline">\(320/440 = 0.727\)</span>, not 80%.</p>
+<p>The same calculation in a <strong>Bayes table</strong>:</p>
+<div id="tbl-bayes" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-bayes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;14.1: Bayes table for the positive survey
+</figcaption>
+<div aria-describedby="tbl-bayes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">State</th>
+<th style="text-align: right;">Prior</th>
+<th style="text-align: right;"><span class="math inline">\(P(\text{positive} \mid \cdot)\)</span></th>
+<th style="text-align: right;">Joint: prior × hit</th>
+<th style="text-align: right;">Posterior</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">successful market</td>
+<td style="text-align: right;">0.40</td>
+<td style="text-align: right;">0.80</td>
+<td style="text-align: right;">0.32</td>
+<td style="text-align: right;"><span class="math inline">\(0.32/0.44 = 0.727\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">unsuccessful market</td>
+<td style="text-align: right;">0.60</td>
+<td style="text-align: right;">0.20</td>
+<td style="text-align: right;">0.12</td>
+<td style="text-align: right;"><span class="math inline">\(0.12/0.44 = 0.273\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">total</td>
+<td style="text-align: right;">1.00</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"><span class="math inline">\(P(\text{positive}) = 0.44\)</span></td>
+<td style="text-align: right;">1.00</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>Similarly after a negative survey: <span class="math inline">\(P(\text{success} \mid \text{negative}) = 0.4\cdot0.2/0.56 = 0.08/0.56 = 0.143\)</span>.</p>
+<div class="doboz doboz-hiba"><div class="doboz-cim">Reliability is not the probability of success after a positive signal</div><div class="doboz-tartalom">
+<p><span class="math inline">\(P(\text{positive} \mid \text{success}) = 0.8\)</span> and <span class="math inline">\(P(\text{success} \mid \text{positive})\)</span> are two different quantities. The first is a property of the survey; the second is the probability needed for the decision, and it also depends on the base rate. In CASE07 the second is 0.727, not 0.8; if the prior were 10%, it would be only 0.31.</p>
+</div></div>
+</section>
+</section>
+<section id="sec-informacio" class="level2" data-number="14.5">
+<h2 data-number="14.5" class="anchored" data-anchor-id="sec-informacio"><span class="header-section-number">14.5</span> How much is information worth?</h2>
+<div id="fig-informacio-fak" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-informacio-fak-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/f15-fak.svg" class="img-fluid figure-img" style="width:74.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-informacio-fak-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;14.7: The decision tree of CASE07 without information and after the survey. After the survey the decision depends on the signal: launch if it is positive, withdraw if it is negative.
+</figcaption>
+</figure>
+</div>
+<p>For Eisenhower, Stagg’s forecast was the key to the decision. How much was this information worth? As much as the decision he could make with it was better than the one he could make without it. This is the basic idea of the <strong>value of information</strong> <span class="citation" data-cites="howard1966 raiffa1968">(<a href="../references.html#ref-howard1966" role="doc-biblioref">Howard 1966</a>; <a href="../references.html#ref-raiffa1968" role="doc-biblioref">Raiffa 1968</a>)</span>. Information costs money and time, and it is not always worth it. A decision tree shows how much to pay for it: we compare the expected value of the decision without information and with it (Figure <a href="#fig-informacio-fak" class="quarto-xref"><span>14.7</span></a>).</p>
+<p><strong>Without information.</strong> The expected value of launching is <span class="math inline">\(0.4\cdot60 + 0.6\cdot(-30) = 6\)</span> million HUF, that of withdrawing 0. The risk-neutral decision is to launch, with an expected value of <strong>6</strong>.</p>
+<p><strong>With perfect information.</strong> If a “clairvoyant” told you in advance whether the market will be a success, you would launch in a successful market (+60) and withdraw in an unsuccessful one (0). Since you do not yet know the clairvoyant’s answer, the expected value is <span class="math inline">\(0.4\cdot60 + 0.6\cdot0 = 24\)</span>.</p>
+<div class="doboz doboz-fogalom"><div class="doboz-cim">Expected value of perfect information (EVPI)</div><div class="doboz-tartalom">
+<p><span class="math display">\[
+\text{EVPI} = E[\text{value with perfect information}] - E[\text{value without information}] .
+\]</span> The EVPI is an upper bound: it is not worth paying more than this for any information, because no information can be better than perfect.</p>
+</div></div>
+<p>In CASE07 <span class="math inline">\(\text{EVPI} = 24 - 6 = 18\)</span> million HUF. The information gets its value from the fact that in the 60% of cases where the market is unsuccessful you can avoid the loss of HUF 30 million: <span class="math inline">\(0.6\cdot30 = 18\)</span>.</p>
+<p><strong>With partial information (with a survey).</strong> The survey is not perfect, so the decision has to be optimised again after the signal. After a positive signal the expected value of launching is <span class="math inline">\(0.727\cdot60 + 0.273\cdot(-30) = 35.5\)</span> million HUF, so you launch. After a negative signal it is <span class="math inline">\(0.143\cdot60 + 0.857\cdot(-30) = -17.1\)</span>, so you withdraw (0). With the survey the expected value is <span class="math inline">\(0.44\cdot35.5 + 0.56\cdot0 = 15.6\)</span>.</p>
+<div class="doboz doboz-fogalom"><div class="doboz-cim">Expected value of partial (sample) information (EVSI)</div><div class="doboz-tartalom">
+<p><span class="math display">\[
+\text{EVSI} = E[\text{value with the re-optimised decision}] - E[\text{value without information}] .
+\]</span> In a risk-neutral model that values outcomes in money, <span class="math inline">\(0 \le \text{EVSI} \le \text{EVPI}\)</span>. The fee for the signal is deducted separately: the <strong>net value of information</strong> is the EVSI minus the fee.</p>
+</div></div>
+<p>In CASE07 <span class="math inline">\(\text{EVSI} = 15.6 - 6 = 9.6\)</span> million HUF, the fee for the survey is 2 million, and the net value of information is <strong>HUF 7.6 million</strong>. The survey is worth ordering. The decision strategy: <em>order the survey; if it is positive, launch the programme, if it is negative, withdraw</em>.</p>
+<div class="doboz doboz-hiba"><div class="doboz-cim">The value of information cannot be calculated with an unchanged base decision</div><div class="doboz-tartalom">
+<p>The most common calculation error is to assume the same decision after the information as before it (we always launch) and to modify only the probabilities. The value of the information would then come out as zero, because the expected value does not change. Information is worth something because it <em>changes the decision</em> for certain signals. After the signal, therefore, every branch has to be optimised again.</p>
+</div></div>
+<div class="doboz doboz-demo"><div class="doboz-cim">Try it: value of information</div><div class="doboz-tartalom">
+<p>First guess the probability of success after a positive survey. Then change the prior, the hit and false-alarm probabilities, and the fee for the survey. The app calculates the posterior, the decisions made without and with information, the EVPI, the EVSI and the net value, and in the perfect signal view it shows that in this case EVSI = EVPI.</p>
+</div><iframe class="beagyazott-demo" src="../../practice/apps/h14-information.html#K13" title="Try it: value of information" loading="lazy" style="width:100%;height:1020px;border:1px solid #d8dee6;border-radius:4px;background:#fff"></iframe><p class="demo-lab"><a href="../../practice/apps/h14-information.html#K13" target="_blank" rel="noopener">Open in a new tab</a></p></div>
+<section id="sec-mikor-adat" class="level3" data-number="14.5.1">
+<h3 data-number="14.5.1" class="anchored" data-anchor-id="sec-mikor-adat"><span class="header-section-number">14.5.1</span> When is it worth collecting more data?</h3>
+<div id="fig-evpi" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-evpi-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/f15-evpi.svg" class="img-fluid figure-img" style="width:88.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-evpi-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;14.8: The value of perfect and partial information as a function of the prior probability of a successful market. Information is worth most where the decision is most uncertain; the dashed line is the fee for the survey.
+</figcaption>
+</figure>
+</div>
+<p>The value of information is not constant; it depends on the prior, on the consequences and on the quality of the signal (Figure <a href="#fig-evpi" class="quarto-xref"><span>14.8</span></a>). Three general lessons follow.</p>
+<p><strong>Information is worth most when the decision is most uncertain.</strong> In CASE07 the EVPI is highest at the prior <span class="math inline">\(p = 1/3\)</span> (HUF 20 million): this is where the expected values of launching and withdrawing are equal. If success is almost certain or almost impossible, the information would hardly change the decision, so it is worth hardly anything.</p>
+<p><strong>If the information would not change the decision, it is worth nothing.</strong> The EVSI of the survey is zero for <span class="math inline">\(p &lt; 0.11\)</span> and <span class="math inline">\(p &gt; 0.67\)</span>: with such a prior the decision would be the same whatever the result of the survey. So the first question to ask before a survey is not how accurate it is, but <em>whether its result would change what you are going to do</em>.</p>
+<p><strong>A weak signal is worth less.</strong> If the hit probability of the survey decreases, the EVSI decreases, and at some point it falls below the fee. For a perfect signal (100% hits, 0% false alarms) the EVSI equals the EVPI.</p>
+<div class="doboz doboz-kitekintes"><div class="doboz-cim">Transfer example: a special offer and a changing prior</div><div class="doboz-tartalom">
+<p>A buyer is deciding on a car fleet offer whose favourable price is valid for only a week. An expert could assess the reliability of the brand’s service network in two days. It is worth recalculating the decision tree for every possible prior, because the buyer is not sure of their own prior estimate either. If the value of the information exceeds the expert’s fee plus the expected cost of the two-day delay over the whole range of plausible priors, the assessment is worth carrying out; if it does so only in a narrow range, the decision is probably right even without the information.</p>
+</div></div>
+</section>
+</section>
+<section id="sec-kimenetel-ujra" class="level2" data-number="14.6">
+<h2 data-number="14.6" class="anchored" data-anchor-id="sec-kimenetel-ujra"><span class="header-section-number">14.6</span> Outcome and decision quality</h2>
+<p>Suppose that the company chooses road transport and the machine is late. Was it a bad decision? Not necessarily. If the probability of lateness really was 0.4, the decision was good for a risk-neutral decision maker, and the outcome was unlucky. The distinction introduced in Section <a href="01-models.html#sec-dontesi-naplo" class="quarto-xref"><span>1.5</span></a> gains a precise meaning here: the quality of a decision is determined by whether we chose the best alternative given the probabilities, consequences and preferences known at the moment of deciding <span class="citation" data-cites="howard1988">(<a href="../references.html#ref-howard1988" role="doc-biblioref">Howard 1988</a>)</span>.</p>
+<p>The message that Eisenhower wrote in case of failure is the finest example of this idea. He did not write that the forecast had been bad, or that the soldiers had not done their duty. He wrote that he had based the decision on the best information available, and that if there was any fault, it was his alone. People who think like this can also learn after the outcome: they can tell a bad estimate from bad luck.</p>
+<p>It is the decision tree and the decision journal together that make this <strong>learning</strong> possible. If lateness occurs more often than with a probability of 0.4, the probability estimate was wrong, and that is what has to be corrected. If the probability was right but the outcome of HUF 600,000 proved unacceptable, the risk attitude has to be reconsidered. From a single outcome, however, neither conclusion can be drawn; that takes the experience of several similar decisions.</p>
+<div class="doboz doboz-kitekintes"><div class="doboz-cim">Transfer example: implementation after a pilot (CASE07)</div><div class="doboz-tartalom">
+<p>The training firm can also decide on the new corporate programme in two steps: it first runs a small pilot, then decides on the full launch once it knows the result of the pilot. The decision tree contains two decision nodes and two chance nodes: pilot or immediate launch; success of the pilot; full launch or withdrawal; favourable or unfavourable market development. Rolling back gives a conditional strategy: “let us run a pilot, and if it succeeds, launch fully; if not, withdraw”. You can calculate the value of the pilot in the same way as that of the survey: with the EVSI, deducting the cost of the pilot and the delay.</p>
+</div></div>
+<div class="doboz doboz-osszefoglalo"><div class="doboz-cim">Summary</div><div class="doboz-tartalom">
+<ul>
+<li>A decision tree shows decisions and uncertain events in chronological order; what lies to the left of the decision you already know when deciding.</li>
+<li>The probabilities of the branches of a chance node add up to 1; the terminal nodes show the net consequence of the whole path, and costs have to be accounted for once, with a uniform sign.</li>
+<li>Rolling back proceeds backwards from the terminal nodes: expected value at a chance node, the best branch at a decision node. The result is a conditional strategy and a decision threshold.</li>
+<li>The tree is also a tool for conversation: it shows what is important to whom, and which estimate would change the decision.</li>
+<li>Risk attitude is expressed by the utility function; for a risk-averse decision maker the certainty equivalent is higher than the expected cost, and the decision may be reversed.</li>
+<li>Bayes’ theorem updates the prior to the posterior using the hit and false-alarm probabilities of the signal; natural frequencies help to avoid base rate neglect.</li>
+<li>The EVPI is the upper bound on the price of any information; the EVSI is the value calculated with re-optimisation after the signal. Information is worth most when the decision is most uncertain, and it is worth nothing if it would not change the decision.</li>
+<li>The quality of a decision has to be separated from its outcome.</li>
+</ul>
+</div></div>
+<div class="doboz doboz-onell"><div class="doboz-cim">Check yourself</div><div class="doboz-tartalom">
+<ol type="1">
+<li>What is the difference between a decision node and a chance node, and why does the order of the nodes matter?</li>
+<li>A chance node has three branches with probabilities 0.5, 0.3 and 0.25. What is the problem?</li>
+<li>In the shipping example the probability of lateness is 0.3 and the replacement costs HUF 500,000. Which mode of transport does a risk-neutral decision maker choose?</li>
+<li>What is the risk premium, and how large is it in the shipping example with <span class="math inline">\(R = 300\)</span>?</li>
+<li>Calculate the probability of success after a positive survey if the prior is 0.2, the hit probability 0.8 and the false-alarm probability 0.2.</li>
+<li>What is the EVPI in CASE07 if the prior of a successful market is 0.5?</li>
+<li>A colleague calculates the value of information by assuming a launch after every signal. What result do they get, and why is it wrong?</li>
+<li>The company shipped by road and the machine was late. According to a colleague this proves that the decision was bad. What would you answer?</li>
+</ol>
+<details class="megoldas"><summary>Solution</summary>
+<ol type="1">
+<li>At a decision node the decision maker chooses, at a chance node the environment does, according to probabilities. The order expresses what the decision maker knows at the moment of deciding: what lies to the left of the decision node is already known.</li>
+<li>The sum of the probabilities is <span class="math inline">\(1.05 \ne 1\)</span>; the node is faulty, and the probabilities have to be corrected.</li>
+<li>The expected cost of road transport is <span class="math inline">\(0.7\cdot200 + 0.3\cdot(200 + 500) = 140 + 210 = 350\)</span>, less than 400, so road transport.</li>
+<li>The risk premium is the difference between the certainty equivalent and the expected value; here it is <span class="math inline">\(425 - 360 = 65\)</span> thousand HUF, which is how much the decision maker is willing to pay to avoid the uncertainty.</li>
+<li><span class="math inline">\(P(\text{positive}) = 0.2\cdot0.8 + 0.8\cdot0.2 = 0.32\)</span>; <span class="math inline">\(P(\text{success} \mid \text{positive}) = 0.16/0.32 = 0.5\)</span>.</li>
+<li>Without information the expected value of launching is <span class="math inline">\(0.5\cdot60 - 0.5\cdot30 = 15\)</span>; with perfect information it is <span class="math inline">\(0.5\cdot60 = 30\)</span>; <span class="math inline">\(\text{EVPI} = 15\)</span> million HUF.</li>
+<li>They get an information value of zero, because the expected value does not change if the decision does not change either. The error is that the value of information comes precisely from changing the decision for certain signals; the decision therefore has to be optimised again after the signal.</li>
+<li>A single unfavourable outcome does not prove that the decision was bad. If the 0.4 probability of lateness and the consequences were correct, road transport was the better decision for a risk-neutral decision maker, and the outcome was unlucky. What has to be examined is whether the probability estimate and the risk attitude were right.</li>
+</ol>
+</details>
+</div></div>
+<div class="doboz doboz-forras"><div class="doboz-cim">Further reading</div><div class="doboz-tartalom">
+<ul>
+<li>Stagg, J. M. (1971): <em>Forecast for Overlord</em>; Ross, J. (2014): <em>The Forecast for D-Day</em> – the weather decision behind the landing <span class="citation" data-cites="stagg1971 ross2014">(<a href="../references.html#ref-stagg1971" role="doc-biblioref">Stagg 1971</a>; <a href="../references.html#ref-ross2014" role="doc-biblioref">Ross 2014</a>)</span>.</li>
+<li>Raiffa, H. (1968): <em>Decision Analysis</em> – decision trees, rolling back and the value of information <span class="citation" data-cites="raiffa1968">(<a href="../references.html#ref-raiffa1968" role="doc-biblioref">Raiffa 1968</a>)</span>.</li>
+<li>Clemen, R. T., Reilly, T. (2014): <em>Making Hard Decisions with DecisionTools</em> – decision trees, utility and the value of information <span class="citation" data-cites="clemen2014">(<a href="../references.html#ref-clemen2014" role="doc-biblioref">Clemen and Reilly 2014</a>)</span>.</li>
+<li>Bernoulli, D. (1738/1954); von Neumann, J., Morgenstern, O. (1944) – the idea of utility and its axiomatic foundation <span class="citation" data-cites="bernoulli1954 vonneumann1944">(<a href="../references.html#ref-bernoulli1954" role="doc-biblioref">Bernoulli 1954</a>; <a href="../references.html#ref-vonneumann1944" role="doc-biblioref">Neumann and Morgenstern 1944</a>)</span>.</li>
+<li>Gigerenzer, G. et al.&nbsp;(2007) – natural frequencies and medical statistics <span class="citation" data-cites="gigerenzer2007">(<a href="../references.html#ref-gigerenzer2007" role="doc-biblioref">Gigerenzer et al. 2007</a>)</span>.</li>
+<li>Howard, R. A. (1966; 1988) – the value of information and decision quality <span class="citation" data-cites="howard1966 howard1988">(<a href="../references.html#ref-howard1966" role="doc-biblioref">Howard 1966</a>, <a href="../references.html#ref-howard1988" role="doc-biblioref">1988</a>)</span>.</li>
+</ul>
+</div></div>
+<div class="doboz doboz-labor"><div class="doboz-cim">Exercise</div><div class="doboz-tartalom">
+<p>In Exercise 14 of <em>Deciding in Practice</em> you can use the decision tree app (H14) to evaluate the shipping decision and a decision tree of your own, with risk-neutral and risk-averse attitudes; with the value-of-information app you can examine the value of the CASE07 survey and of perfect information under different priors. Workbook E14 and notebook N14 carry out the same calculations and check that the probabilities at the chance nodes add up to 1 and that <span class="math inline">\(0 \le \text{EVSI} \le \text{EVPI}\)</span>.</p>
+</div></div>
+
+
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-bernoulli1954" class="csl-entry" role="listitem">
+Bernoulli, Daniel. 1954. <span>‘Exposition of a New Theory on the Measurement of Risk’</span>. <em>Econometrica</em> 22 (1): 23–36. <a href="https://doi.org/10.2307/1909829">https://doi.org/10.2307/1909829</a>.
+</div>
+<div id="ref-clemen2014" class="csl-entry" role="listitem">
+Clemen, Robert T., and Terence Reilly. 2014. <em>Making Hard Decisions with DecisionTools</em>. 3rd edn. Cengage Learning.
+</div>
+<div id="ref-eisenhower1944" class="csl-entry" role="listitem">
+Eisenhower, Dwight D. 1944. <em><span>‘In Case of Failure’</span> – Handwritten Message, 5 June 1944</em>. Dwight D. Eisenhower Presidential Library, Abilene.
+</div>
+<div id="ref-gigerenzer2007" class="csl-entry" role="listitem">
+Gigerenzer, Gerd, Wolfgang Gaissmaier, Elke Kurz-Milcke, Lisa M. Schwartz, and Steven Woloshin. 2007. <span>‘Helping Doctors and Patients Make Sense of Health Statistics’</span>. <em>Psychological Science in the Public Interest</em> 8 (2): 53–96. <a href="https://doi.org/10.1111/j.1539-6053.2008.00033.x">https://doi.org/10.1111/j.1539-6053.2008.00033.x</a>.
+</div>
+<div id="ref-howard1966" class="csl-entry" role="listitem">
+Howard, Ronald A. 1966. <span>‘Information Value Theory’</span>. <em>IEEE Transactions on Systems Science and Cybernetics</em> 2 (1): 22–26. <a href="https://doi.org/10.1109/TSSC.1966.300074">https://doi.org/10.1109/TSSC.1966.300074</a>.
+</div>
+<div id="ref-howard1988" class="csl-entry" role="listitem">
+Howard, Ronald A. 1988. <span>‘Decision Analysis: Practice and Promise’</span>. <em>Management Science</em> 34 (6): 679–95. <a href="https://doi.org/10.1287/mnsc.34.6.679">https://doi.org/10.1287/mnsc.34.6.679</a>.
+</div>
+<div id="ref-kahneman1979" class="csl-entry" role="listitem">
+Kahneman, Daniel, and Amos Tversky. 1979. <span>‘Prospect Theory: An Analysis of Decision Under Risk’</span>. <em>Econometrica</em> 47 (2): 263–91. <a href="https://doi.org/10.2307/1914185">https://doi.org/10.2307/1914185</a>.
+</div>
+<div id="ref-vonneumann1944" class="csl-entry" role="listitem">
+Neumann, John von, and Oskar Morgenstern. 1944. <em>Theory of Games and Economic Behavior</em>. Princeton University Press.
+</div>
+<div id="ref-raiffa1968" class="csl-entry" role="listitem">
+Raiffa, Howard. 1968. <em>Decision Analysis: Introductory Lectures on Choices Under Uncertainty</em>. Addison-Wesley.
+</div>
+<div id="ref-ross2014" class="csl-entry" role="listitem">
+Ross, John. 2014. <em>The Forecast for <span>D-Day</span>: And the Weatherman Behind <span>Ike</span>’s Greatest Gamble</em>. Lyons Press.
+</div>
+<div id="ref-stagg1971" class="csl-entry" role="listitem">
+Stagg, James M. 1971. <em>Forecast for Overlord: June 6, 1944</em>. Ian Allan.
+</div>
+<div id="ref-tversky1974" class="csl-entry" role="listitem">
+Tversky, Amos, and Daniel Kahneman. 1974. <span>‘Judgment Under Uncertainty: Heuristics and Biases’</span>. <em>Science</em> 185 (4157): 1124–31. <a href="https://doi.org/10.1126/science.185.4157.1124">https://doi.org/10.1126/science.185.4157.1124</a>.
+</div>
+</div>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/complexsystemsintelligence\.github\.io\/modellalapu-donteshozas\/en\/handbook\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../chapters/13-portfolio.html" class="pagination-link" aria-label="Resource allocation and multi-objective optimisation">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Resource allocation and multi-objective optimisation</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../chapters/15-monte-carlo.html" class="pagination-link" aria-label="Monte Carlo simulation and uncertain consequences">
+        <span class="nav-page-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Monte Carlo simulation and uncertain consequences</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>© 2026 János Abonyi · University of Pannonia · CC BY-NC-SA 4.0</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/ComplexSystemsIntelligence/modellalapu-donteshozas/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></div>
+    <div class="nav-footer-right">
+<p><a href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/practice/">Deciding in Practice</a> · <a href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/practice/apps/cards.html" target="_blank" rel="noopener">Card browser</a></p>
+</div>
+  </div>
+</footer>
+
+
+
+
+<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

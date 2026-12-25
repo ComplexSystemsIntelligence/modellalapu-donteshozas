@@ -1,0 +1,1376 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-GB" xml:lang="en-GB"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="Open-access textbook on choosing and using models in a decision situation: from framing the problem, through multi-criteria evaluation and the modelling of uncertainty, dynamics and strategic interaction, to a decision proposal that can be checked and reviewed.">
+
+<title>17&nbsp; Data, forecasting, causality and model validation – Model-Based Decision Making</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../chapters/18-system-dynamics.html" rel="next">
+<link href="../chapters/16-deep-uncertainty.html" rel="prev">
+<link href="../assets/logo/pe-favicon.png" rel="icon" type="image/png">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-18038207a4bfd50187eff2b2f0526436.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-8187b262a145b32fbb858808a975f018.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+<script data-goatcounter="https://complexsystemsintelligence.goatcounter.com/count" async="" src="//gc.zgo.at/count.js"></script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<meta property="og:title" content="17&nbsp; Data, forecasting, causality and model validation – Model-Based Decision Making">
+<meta property="og:description" content="Open-access textbook on choosing and using models in a decision situation: from framing the problem, through multi-criteria evaluation and the modelling of uncertainty, dynamics and strategic interaction, to a decision proposal that can be checked and reviewed.">
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/handbook/abrak/gen/terkep-17.svg">
+<meta property="og:site_name" content="Model-Based Decision Making">
+<link rel="alternate" hreflang="hu" href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/kezikonyv/fejezetek/17-adatok-oksag.html"><link rel="alternate" hreflang="en" href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/handbook/chapters/17-data-causality.html"><link rel="alternate" hreflang="x-default" href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/handbook/chapters/17-data-causality.html"></head>
+
+<body class="nav-sidebar docked nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/">
+    <span class="navbar-title">Model-Based Decision Making</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link active" href="../index.html" aria-current="page"> 
+<span class="menu-text">Textbook</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/practice/"> 
+<span class="menu-text">Deciding in Practice</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/kezikonyv/fejezetek/17-adatok-oksag.html"> 
+<span class="menu-text">Magyar</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://complexsystemsintelligence.github.io/#textbooks"> 
+<span class="menu-text">All textbooks</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+    <a href="https://github.com/ComplexSystemsIntelligence/modellalapu-donteshozas/tree/main/en/text/kezikonyv/" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+    <div class="dropdown">
+      <a href="" title="Download" id="quarto-navigation-tool-dropdown-0" class="quarto-navigation-tool dropdown-toggle px-1" data-bs-toggle="dropdown" aria-expanded="false" role="link" aria-label="Download"><i class="bi bi-download"></i></a>
+      <ul class="dropdown-menu" aria-labelledby="quarto-navigation-tool-dropdown-0">
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="../model-based-decision-making.pdf">
+              <i class="bi bi-file-pdf pe-1"></i>
+            Download PDF
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="../model-based-decision-making.epub">
+              <i class="bi bi-journal pe-1"></i>
+            Download ePub
+            </a>
+          </li>
+      </ul>
+    </div>
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/17-data-causality.html">Part V – Data, time and complex systems</a></li><li class="breadcrumb-item"><a href="../chapters/17-data-causality.html"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Data, forecasting, causality and model validation</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Section">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/" class="sidebar-logo-link">
+      <img src="../assets/logo/pe-cimer-nevjel-fekvo-kek.svg" alt="University of Pannonia" class="sidebar-logo light-content py-0 d-lg-inline d-none">
+      <img src="../assets/logo/pe-cimer-nevjel-fekvo-kek.svg" alt="University of Pannonia" class="sidebar-logo dark-content py-0 d-lg-inline d-none">
+      </a>
+      </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Part I – Understanding the decision situation</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/01-models.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Why and how do we think with models?</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/02-problem.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Framing the decision problem</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/03-judgement.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Human judgement, self-knowledge and decision biases</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/04-alternatives.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Generating options and creative problem solving</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Part II – Personal and strategic overview</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/05-priorities.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Personal goals, attention and priorities</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/06-strategy.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">The strategic picture and portfolio thinking</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Part III – Multi-criteria decision support</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/07-criteria.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Criteria, measurement scales and exclusion conditions</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/08-value-functions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Value functions, weights and additive evaluation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/09-ahp.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">AHP: pairwise comparison</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/10-topsis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">TOPSIS and closeness to the ideal solution</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/11-outranking.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Outranking: PROMETHEE and ELECTRE</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/12-group-robustness.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Group decisions, sensitivity and robustness</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/13-portfolio.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Resource allocation and multi-objective optimisation</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Part IV – Uncertainty and information</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/14-decision-trees.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Decision trees, probability and the value of information</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/15-monte-carlo.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Monte Carlo simulation and uncertain consequences</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/16-deep-uncertainty.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Deep uncertainty, rare events and robust decisions</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Part V – Data, time and complex systems</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/17-data-causality.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Data, forecasting, causality and model validation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/18-system-dynamics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">System dynamics: stocks, feedback, stability and chaos</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/19-state-transitions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">State transitions and sequential decisions</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/20-diffusion.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Tipping points, diffusion and path dependence</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/21-networks.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Networks, aggregation and emergent consequences</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">Part VI – Other actors, cooperation and learning</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/22-strategic-interaction.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Strategic interactions</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/23-cooperation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Cooperation, common resources and mechanism design</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/24-learning.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Learning, collective forecasting and many-model thinking</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/25-team.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Team, motivation, conflict and the leader’s decision</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-7-label">Part VII – AI support and integrated decision practice</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/26-ai-support.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">AI support in the decision process</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/27-integrated-decision.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">The integrated decision: from the question to a conditional recommendation</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" aria-controls="quarto-sidebar-section-8" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-8-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-8" aria-labelledby="quarto-sidebar-section-8-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/a-mathematics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Mathematical background</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/b-python.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">A short guide to Python</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/c-tools.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Digital tools: apps, workbooks and notebooks</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/d-cases.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">The cases and data of the book</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/e-model-library.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">E</span>&nbsp; <span class="chapter-title">Model library</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/f-glossary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">F</span>&nbsp; <span class="chapter-title">Glossary</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#sec-oksag-letra" id="toc-sec-oksag-letra" class="nav-link active" data-scroll-target="#sec-oksag-letra"><span class="header-section-number">17.1</span> What do we see, and what causes it?</a></li>
+  <li><a href="#sec-adatminoseg" id="toc-sec-adatminoseg" class="nav-link" data-scroll-target="#sec-adatminoseg"><span class="header-section-number">17.2</span> Data quality, representativeness and measurement error</a></li>
+  <li><a href="#sec-regresszio" id="toc-sec-regresszio" class="nav-link" data-scroll-target="#sec-regresszio"><span class="header-section-number">17.3</span> Category models, linear regression and nonlinearity</a></li>
+  <li><a href="#sec-idorendi-felosztas" id="toc-sec-idorendi-felosztas" class="nav-link" data-scroll-target="#sec-idorendi-felosztas"><span class="header-section-number">17.4</span> Training and test data, splitting by time</a></li>
+  <li><a href="#sec-hibamertek" id="toc-sec-hibamertek" class="nav-link" data-scroll-target="#sec-hibamertek"><span class="header-section-number">17.5</span> Error measures and the uncertainty range</a></li>
+  <li><a href="#sec-oksag" id="toc-sec-oksag" class="nav-link" data-scroll-target="#sec-oksag"><span class="header-section-number">17.6</span> Correlation, causal diagrams and intervention</a>
+  <ul class="collapse">
+  <li><a href="#sec-fekete-doboz" id="toc-sec-fekete-doboz" class="nav-link" data-scroll-target="#sec-fekete-doboz"><span class="header-section-number">17.6.1</span> Black-box models</a></li>
+  </ul></li>
+  <li><a href="#sec-monitorozas" id="toc-sec-monitorozas" class="nav-link" data-scroll-target="#sec-monitorozas"><span class="header-section-number">17.7</span> Feedback, data drift and monitoring</a></li>
+  <li><a href="#sec-modszerterkep" id="toc-sec-modszerterkep" class="nav-link" data-scroll-target="#sec-modszerterkep"><span class="header-section-number">17.8</span> A map of methods: which tool for which question?</a></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/ComplexSystemsIntelligence/modellalapu-donteshozas/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/17-data-causality.html">Part V – Data, time and complex systems</a></li><li class="breadcrumb-item"><a href="../chapters/17-data-causality.html"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Data, forecasting, causality and model validation</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-adatok-oksag" class="quarto-section-identifier"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Data, forecasting, causality and model validation</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><img src="../abrak/gen/terkep-17.svg" class="img-fluid" style="width:96.0%"></p>
+<div class="nyitokartya nyitotortenet" id="kartya-F17"><div class="nk-felirat">Opening story</div><div class="nk-cim">A flu detector that also measured winter</div><div class="nk-tartalom">
+<p>In 2008 Google launched its <em>Flu Trends</em> service. The idea was simple and captivating: if many people are searching for words such as fever, cough or flu, many people are probably ill.&nbsp;From fifty million search terms the engineers selected the forty-five whose frequency moved most closely with the influenza data of the US public health agency. The model showed where the illness was spreading a week or two ahead of the official reports <span class="citation" data-cites="ginsberg2009">(<a href="../references.html#ref-ginsberg2009" role="doc-biblioref">Ginsberg et al. 2009</a>)</span>.</p>
+<p>A few years later the wonder had evaporated. The system missed the non-seasonal H1N1 epidemic of 2009 completely, and in February 2013 it indicated more than twice as many flu-related doctor visits as the agency measured. It turned out afterwards that some of the selected terms simply went together with winter, not with influenza: the model was “part flu detector, part winter detector”. Meanwhile the search engine had changed, and so had the habits of its users <span class="citation" data-cites="lazer2014">(<a href="../references.html#ref-lazer2014" role="doc-biblioref">Lazer et al. 2014</a>)</span>.</p>
+<p>The lesson is not that big data is useless. The lesson is that things occurring together does not tell you <em>why</em> they occur together, and if you do not know why, you do not know when they will stop doing so either.</p>
+<p><strong>The point:</strong> The accuracy of a data model in the past is no guarantee for the future. You need to know what the data measure, which question the model answers, and what holds the observed relationship together.</p>
+<p><strong>Question:</strong> Which of your indicators do you rely on without really knowing what drives it?</p>
+</div><div class="nk-lab"><span class="nk-statusz">True story, with source</span><a class="nk-gomb" href="../../practice/apps/h17-forecasting.html#K15" target="_blank" rel="noopener">Try it</a></div></div>
+<div class="doboz doboz-video"><div class="doboz-cim">Video: Good forecast, wrong cause</div><div class="doboz-tartalom">
+<iframe class="video-keret" src="https://www.youtube-nocookie.com/embed/YJBfe8mtKYg?rel=0" title="Video: Good forecast, wrong cause" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen=""></iframe>
+<p>The chapter in a few minutes. <a href="https://youtu.be/YJBfe8mtKYg" target="_blank" rel="noopener">Watch on YouTube</a></p>
+</div></div>
+<p>Part Five of the book examines how the system in which we intervene with a decision behaves. We often rely on data for this: we estimate the future from past demand, waiting times and costs, and draw conclusions about the effects of interventions. This chapter separates two questions that are often confused. <strong>Forecasting</strong> asks what will happen if everything goes on as before. The <strong>causal</strong> question asks what would happen if we <em>intervened</em>. A model can be excellent at the first and completely misleading at the second <span class="citation" data-cites="shmueli2010">(<a href="../references.html#ref-shmueli2010" role="doc-biblioref">Shmueli 2010</a>)</span>.</p>
+<p>This chapter is not a manual of data analysis. It is about how to <em>think</em> about data and models before you base a decision on them: what data can and cannot tell you, when a relationship means a cause, and how to check a forecasting model. The methods of data analysis, from regression through decision trees and neural networks to clustering, are covered in detail, with Python examples, in the open textbook <em>Data Science – A Tool for Efficiency</em> <span class="citation" data-cites="abonyi2026adat">(<a href="../references.html#ref-abonyi2026adat" role="doc-biblioref">Abonyi 2026</a>)</span>.</p>
+<div class="doboz doboz-cel"><div class="doboz-cim">Learning outcomes</div><div class="doboz-tartalom">
+<p>By the end of this chapter you will be able to</p>
+<ul>
+<li>assess the quality, representativeness and measurement error of data;</li>
+<li>separate the question of estimation from the question of intervention;</li>
+<li>choose a simple baseline model (mean model, seasonal naive) and measure a more complex model against it;</li>
+<li>compare the test errors of models using a time-ordered training–test split, without data leakage;</li>
+<li>recognise a common cause in a causal diagram, and explain why correlation does not justify a causal interpretation;</li>
+<li>describe the role of feedback, data drift and monitoring.</li>
+</ul>
+</div></div>
+<p>The chapter starts with the difference between causality and association: three types of question and two instructive stories. It then turns to data quality and to checking forecasting models, using CASE04. The fourth section deals with causal diagrams and black-box models, the fifth with keeping track of models in use. The chapter closes with a short map of methods, showing which technique to look for with which question.</p>
+<section id="sec-oksag-letra" class="level2" data-number="17.1">
+<h2 data-number="17.1" class="anchored" data-anchor-id="sec-oksag-letra"><span class="header-section-number">17.1</span> What do we see, and what causes it?</h2>
+<div id="fig-letra" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-letra-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/f17-letra.svg" class="img-fluid figure-img" style="width:96.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-letra-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;17.1: The ladder of causation. Three different questions, each requiring more knowledge of the system than the last: what goes together, what happens if I intervene, and what would have happened if I had decided otherwise.
+</figcaption>
+</figure>
+</div>
+<p>Questions about data fall into three levels (Figure <a href="#fig-letra" class="quarto-xref"><span>17.1</span></a>) <span class="citation" data-cites="pearl2018">(<a href="../references.html#ref-pearl2018" role="doc-biblioref">Pearl and Mackenzie 2018</a>)</span>. The first level is <strong>association</strong>: what do I see? How often do two things occur together? Data can answer this question on their own, and most forecasting models are built on it. The second level is <strong>intervention</strong>: what happens if I do it? Data answer this question only if we know how they came about. The third level is the <strong>counterfactual</strong> question: what would have happened if I had decided otherwise? This requires a model of how the system works. Management decisions are almost always about the second and third levels, whereas the available data are mostly about the first.</p>
+<p>Confusing the levels has led to famous mistakes. In the Second World War the American air force studied where it would be worth putting armour on its bombers. The aircraft that returned had the most bullet holes in the fuselage and the wings, so it seemed obvious to reinforce them there. Abraham Wald, a mathematician born in Hungary, in Kolozsvár (today Cluj-Napoca, Romania), pointed out that the data covered only the aircraft that <em>made it home</em>. The places to armour are those where the returning aircraft show <em>no</em> damage, such as the engines, because the aircraft hit there did not come back <span class="citation" data-cites="mangel1984">(<a href="../references.html#ref-mangel1984" role="doc-biblioref">Mangel and Samaniego 1984</a>)</span>. The data did not lie; they were simply not about what the question was about.</p>
+<p>Another example comes from medicine. For decades many observational studies showed that heart disease was less common among women receiving hormone replacement therapy during the menopause. The obvious conclusion was that hormone replacement protects the heart. But when the results of a large randomised trial were published in 2002, it turned out that the treatment did not reduce the risk of cardiovascular events but increased it <span class="citation" data-cites="rossouw2002">(<a href="../references.html#ref-rossouw2002" role="doc-biblioref">Writing Group for the Women’s Health Initiative Investigators 2002</a>)</span>. In the observational data, the women who chose hormone replacement had a healthier lifestyle to begin with: the common cause, not the treatment, explained the association. The same trap is present in every organisation where a measure is chosen by people who behave differently in the first place.</p>
+</section>
+<section id="sec-adatminoseg" class="level2" data-number="17.2">
+<h2 data-number="17.2" class="anchored" data-anchor-id="sec-adatminoseg"><span class="header-section-number">17.2</span> Data quality, representativeness and measurement error</h2>
+<p>A data model cannot be better than its data. Before fitting any model, we have to ask three questions. <strong>What exactly do the data measure?</strong> “Waiting time” may be the time from arrival to the start of service or to its end; “demand” may be the number of enquiries received or the number served, and the two differ if many people give up on overloaded days. <strong>Are the data representative of the decision situation?</strong> Customer service data collected during an epidemic do not necessarily describe demand today. <strong>How large is the measurement error, and is there a systematic bias?</strong> Times recorded by hand are rounded; missing days are not random if it was precisely on the busiest days that nobody had time to record anything.</p>
+<p>In Section <a href="07-criteria.html#sec-ertekelesi-tablazat" class="quarto-xref"><span>7.5</span></a> we treated missing data as a separate status; the same applies to data models. For every data set, the book states whether the data are measured, estimated, expert-based or synthetic, and when they were recorded.</p>
+</section>
+<section id="sec-regresszio" class="level2" data-number="17.3">
+<h2 data-number="17.3" class="anchored" data-anchor-id="sec-regresszio"><span class="header-section-number">17.3</span> Category models, linear regression and nonlinearity</h2>
+<p>The simplest forecasting models are <strong>category models</strong>: we divide the data into groups (for example by day of the week) and predict the group mean for every group. A category is good if the variation within the groups is small compared with the variation between them <span class="citation" data-cites="page2018">(<a href="../references.html#ref-page2018" role="doc-biblioref">Page 2018</a>)</span>. <strong>Linear regression</strong> describes the target variable (demand) as a linear combination of explanatory variables (day of the week, trend) and estimates the coefficients by the method of least squares <span class="citation" data-cites="hastie2009">(<a href="../references.html#ref-hastie2009" role="doc-biblioref">Hastie et al. 2009</a>)</span>. Regression also contains the category model: the days of the week are included as so-called dummy variables.</p>
+<p>Real relationships are often nonlinear: waiting time rises ever more steeply as utilisation grows (Chapter <a href="18-system-dynamics.html" class="quarto-xref"><span>18</span></a>). Nonlinearity can be handled with transformed variables or with more flexible models, but every additional degree of flexibility brings the risk of <strong>overfitting</strong>: the model also learns the noise in the training data and performs worse on new data. This is why models have to be checked on data that are independent of the training data.</p>
+</section>
+<section id="sec-idorendi-felosztas" class="level2" data-number="17.4">
+<h2 data-number="17.4" class="anchored" data-anchor-id="sec-idorendi-felosztas"><span class="header-section-number">17.4</span> Training and test data, splitting by time</h2>
+<div class="nyitokartya" id="kartya-K15"><div class="nk-cim">Is the model good, or does it just remember?</div><div class="nk-tartalom">
+<p>A forecasting model fits past data almost perfectly. Yet in its first real month it is often wrong, because the future data reserved for testing had also been used in the fitting.</p>
+<p><strong>The point:</strong> A forecasting model has to be checked on data that were not used for fitting; in a time series, these must be set apart in chronological order.</p>
+<p><strong>Question:</strong> Where would you draw the line between training and test data in a two-year time series?</p>
+</div><div class="nk-lab"><span class="nk-statusz">Illustrative, fictional situation</span><a class="nk-gomb" href="../../practice/apps/h17-forecasting.html#K15" target="_blank" rel="noopener">Try it</a></div></div>
+<p>The quality of a forecasting model is measured by its error on previously unseen data. To obtain this, we split the data into <strong>training</strong> and <strong>test data</strong>: we fit the model on the training data only, and use the test data for evaluation only. With time series the split must be <strong>time-ordered</strong>: the training data are the past, the test data the future. With a random split the model would also learn from future data, which is impossible in reality <span class="citation" data-cites="hyndman2021">(<a href="../references.html#ref-hyndman2021" role="doc-biblioref">Hyndman and Athanasopoulos 2021</a>)</span>.</p>
+<div class="doboz doboz-eset4"><div class="doboz-cim">CASE04 – Forecasting daily demand</div><div class="doboz-tartalom">
+<p>A customer service centre examines two years of daily enquiry data. Demand has a strong weekly pattern (highest on Mondays, low on Saturdays, closed on Sundays) and grows moderately, by about 10% a year. The first 18 months (469 opening days) are the training data, the last six months (157 days) the test data (Figure <a href="#fig-felosztas" class="quarto-xref"><span>17.2</span></a>). The data are synthetic.</p>
+</div></div>
+<div id="fig-felosztas" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-felosztas-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/f18-felosztas.svg" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-felosztas-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;17.2: Weekly average of the daily demand in CASE04 over two years, with the time-ordered training–test split. The models are fitted on the green section only and evaluated on the turquoise section.
+</figcaption>
+</figure>
+</div>
+<p>We compare three models. The <strong>mean model</strong> predicts the average of the training data for every day. The <strong>seasonal naive</strong> model predicts the value of the same day one week earlier. The <strong>regression</strong> uses the days of the week and a linear trend. The first two are <strong>baseline models</strong>: every more complex model has to beat them, otherwise there is no point in having it.</p>
+</section>
+<section id="sec-hibamertek" class="level2" data-number="17.5">
+<h2 data-number="17.5" class="anchored" data-anchor-id="sec-hibamertek"><span class="header-section-number">17.5</span> Error measures and the uncertainty range</h2>
+<p>We use two common error measures. The <strong>mean absolute error</strong> <span class="math inline">\(\text{MAE} = \frac1n\sum|y_i - \hat y_i|\)</span> is the average size of the errors in the original unit of measurement. The <strong>root mean squared error</strong> <span class="math inline">\(\text{RMSE} = \sqrt{\frac1n\sum(y_i - \hat y_i)^2}\)</span> penalises large errors more heavily.</p>
+<div id="tbl-elorejelzes" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-elorejelzes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;17.1: Test error of the CASE04 models (157 days)
+</figcaption>
+<div aria-describedby="tbl-elorejelzes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Model</th>
+<th style="text-align: right;">MAE (enquiries/day)</th>
+<th style="text-align: right;">RMSE</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">mean model</td>
+<td style="text-align: right;">124.0</td>
+<td style="text-align: right;">146.1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">seasonal naive</td>
+<td style="text-align: right;">27.3</td>
+<td style="text-align: right;">33.9</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">regression (days of the week + trend)</td>
+<td style="text-align: right;"><strong>23.5</strong></td>
+<td style="text-align: right;"><strong>28.2</strong></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">regression with data leakage (incorrect)</td>
+<td style="text-align: right;">22.0</td>
+<td style="text-align: right;">26.3</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>The mean model is very weak because it ignores the weekly pattern. The seasonal naive model is already good: it simply repeats last week’s value. The regression is somewhat better, because it averages out random fluctuation and also follows the trend. The difference from the seasonal naive model is about 14% (MAE), a noticeable but not dramatic improvement in a capacity plan.</p>
+<p>The last row of the table is a warning. If we fit the regression on <em>all</em> the data and only then evaluate it on the test set, the error looks smaller (22.0). This is <strong>data leakage</strong>: information from the test data has found its way into the model, so the test error paints too rosy a picture <span class="citation" data-cites="kaufman2012">(<a href="../references.html#ref-kaufman2012" role="doc-biblioref">Kaufman et al. 2012</a>)</span>. In reality future data are not available, so the future error will be closer to 23.5. Subtler forms of leakage are also common, for example when the parameters of normalisation are calculated from the full data set.</p>
+<p>A forecast is never a single number. An <strong>uncertainty range</strong> can also be estimated from the test residuals: if the errors are roughly normally distributed, twice the RMSE is approximately the half-width of the 95% range. In CASE04, a forecast of 450 enquiries for an average day therefore comes with a range of <span class="math inline">\(\pm 56\)</span>, and the capacity plan has to be ready for this too.</p>
+<div class="doboz doboz-demo"><div class="doboz-cim">Try it: forecast checker</div><div class="doboz-tartalom">
+<p>First guess which model will be best on the test. Then move the training–test boundary, switch models, and turn on fitting with leakage. The app shows the test errors and how leakage distorts the evaluation.</p>
+</div><iframe class="beagyazott-demo" src="../../practice/apps/h17-forecasting.html#K15" title="Try it: forecast checker" loading="lazy" style="width:100%;height:1000px;border:1px solid #d8dee6;border-radius:4px;background:#fff"></iframe><p class="demo-lab"><a href="../../practice/apps/h17-forecasting.html#K15" target="_blank" rel="noopener">Open in a new tab</a></p></div>
+</section>
+<section id="sec-oksag" class="level2" data-number="17.6">
+<h2 data-number="17.6" class="anchored" data-anchor-id="sec-oksag"><span class="header-section-number">17.6</span> Correlation, causal diagrams and intervention</h2>
+<p>The new head of the customer service centre goes through last year’s data and is surprised: more agents were working on the crowded days, yet waiting times were longer. Their first thought is that the extra people just get in each other’s way. Then they remember that the rota was drawn up on the basis of expected traffic. This is what happens in CASE04 too: managers schedule more agents on days that are expected to be busy. If we look at the relationship between staffing and waiting time in past data, we find a <em>positive</em> association: more agents go together with longer waits (slope <span class="math inline">\(+0.22\)</span> minutes per person, correlation 0.22). One could conclude from this that increasing staff numbers makes things worse. That is wrong.</p>
+<p>The <strong>causal diagram</strong> (Figure <a href="#fig-oksagi" class="quarto-xref"><span>17.3</span></a>) shows what is going on. Demand is a <strong>common cause</strong> (<em>confounder</em>): it increases staffing (the manager schedules more people) and waiting as well (more customers, a longer queue). The true effect of staffing on waiting is <em>negative</em>: at the same demand, each additional agent cuts the wait by 1.5 minutes. If we include demand in the regression, the coefficient of staffing becomes <span class="math inline">\(-1.43\)</span>, close to the true effect.</p>
+<div id="fig-oksagi" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-oksagi-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/f18-oksagi.svg" class="img-fluid figure-img" style="width:82.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-oksagi-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;17.3: Causal diagram of the relationship between staffing and waiting in CASE04. Demand is the common cause; the raw association is positive, the effect adjusted for demand is negative. Synthetic data.
+</figcaption>
+</figure>
+</div>
+<p>Causal modelling makes a precise distinction between <strong>observation</strong> (<span class="math inline">\(P(Y \mid X = x)\)</span>: what we see when staffing is <span class="math inline">\(x\)</span>) and <strong>intervention</strong> (<span class="math inline">\(P(Y \mid \text{do}(X = x))\)</span>: what happens if we <em>set</em> staffing to <span class="math inline">\(x\)</span>) <span class="citation" data-cites="pearl2009">(<a href="../references.html#ref-pearl2009" role="doc-biblioref">Pearl 2009</a>)</span>. The two agree only if there is no common cause, or if we take it into account. The causal diagram is a tool for deciding which variables have to be included in the adjustment and which must not be <span class="citation" data-cites="hernan2020">(<a href="../references.html#ref-hernan2020" role="doc-biblioref">Hernán and Robins 2020</a>)</span>.</p>
+<div class="doboz doboz-hiba"><div class="doboz-cim">A good predictor is not necessarily a good intervention model</div><div class="doboz-tartalom">
+<p>A coefficient and good test accuracy do not in themselves justify a causal interpretation. A model that predicts waiting superbly from staffing (because staffing signals demand) can be completely wrong about an intervention. A causal conclusion requires a claim about the causal structure, supported by data, an experiment or expert knowledge.</p>
+</div></div>
+<section id="sec-fekete-doboz" class="level3" data-number="17.6.1">
+<h3 data-number="17.6.1" class="anchored" data-anchor-id="sec-fekete-doboz"><span class="header-section-number">17.6.1</span> Black-box models</h3>
+<div class="nyitokartya" id="kartya-D41"><div class="nk-cim">What do you know about a model you cannot see into?</div><div class="nk-tartalom">
+<p>Two forecasting models are equally accurate on past data. One predicts from demand, the other from the number of staff on the rota. When management takes on two new colleagues for the quiet days, the two models give opposite forecasts.</p>
+<p><strong>The point:</strong> The accuracy of a model’s output does not reveal which relationships it relies on, nor, therefore, how it will behave after an intervention.</p>
+<p><strong>Question:</strong> What would you ask the maker of a model before basing an intervention on its predictions?</p>
+</div><div class="nk-lab"><span class="nk-statusz">Illustrative, fictional situation</span><a class="nk-gomb" href="../../practice/apps/h17-forecasting.html#D41" target="_blank" rel="noopener">Try it</a></div></div>
+<p>We may know the inputs and outputs of a system without understanding how it works inside. This is particularly common with data-driven models. Two cultures have long lived side by side in statistical modelling: one aims to describe the mechanism, the other to predict as accurately as possible <span class="citation" data-cites="breiman2001">(<a href="../references.html#ref-breiman2001" role="doc-biblioref">Breiman 2001</a>)</span>. Black-box models (complex neural networks, for example) are often more accurate, but they do not say which relationships they are built on, just as Google’s flu model did not say that part of what it measured was winter. For high-stakes decisions it is therefore better, where possible, to use a model that is interpretable from the start than to explain a black box afterwards <span class="citation" data-cites="rudin2019">(<a href="../references.html#ref-rudin2019" role="doc-biblioref">Rudin 2019</a>)</span>. Figure <a href="#fig-feketedoboz" class="quarto-xref"><span>17.4</span></a> shows why: two models are equally accurate on past data but lead to opposite conclusions about an intervention.</p>
+<div id="fig-feketedoboz" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-feketedoboz-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/f18-feketedoboz.svg" class="img-fluid figure-img" style="width:96.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-feketedoboz-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;17.4: The different internal assumptions of two models that are equally accurate on past data. After an intervention they give opposite forecasts.
+</figcaption>
+</figure>
+</div>
+<div class="doboz doboz-demo"><div class="doboz-cim">Try it: two black boxes</div><div class="doboz-tartalom">
+<p>Two models predict the same past data with nearly the same error. Reveal their internal assumptions, then apply an intervention (two new colleagues on the quiet days) and see what they predict.</p>
+</div><iframe class="beagyazott-demo" src="../../practice/apps/h17-forecasting.html#D41" title="Try it: two black boxes" loading="lazy" style="width:100%;height:860px;border:1px solid #d8dee6;border-radius:4px;background:#fff"></iframe><p class="demo-lab"><a href="../../practice/apps/h17-forecasting.html#D41" target="_blank" rel="noopener">Open in a new tab</a></p></div>
+</section>
+</section>
+<section id="sec-monitorozas" class="level2" data-number="17.7">
+<h2 data-number="17.7" class="anchored" data-anchor-id="sec-monitorozas"><span class="header-section-number">17.7</span> Feedback, data drift and monitoring</h2>
+<p>Once a forecasting model is in use, it continues to operate in a changing environment. Three phenomena need watching. <strong>Feedback:</strong> if we make decisions on the basis of the model’s forecast (scheduling more agents, for example), the decision changes the future data (waiting falls), and the model may learn its own effect. <strong>Data drift</strong> and <em>concept drift</em>: the structure of demand changes, for example because a new online service means that fewer people come in person, and the model is wrong more and more often <span class="citation" data-cites="gama2014">(<a href="../references.html#ref-gama2014" role="doc-biblioref">Gama et al. 2014</a>)</span>. <strong>Monitoring:</strong> the error of the model must be tracked continuously, and the size of error at which it has to be refitted or rethought must be fixed in advance. This is the data-model version of the review thresholds in Section <a href="16-deep-uncertainty.html#sec-adaptiv" class="quarto-xref"><span>16.7</span></a>.</p>
+<div class="doboz doboz-kitekintes"><div class="doboz-cim">Transfer example: cost and mileage (CASE02)</div><div class="doboz-tartalom">
+<p>In the data on the CASE02 organisation’s earlier vehicles, those with higher mileage had lower maintenance costs per kilometre. One could conclude that more driving reduces the unit cost of maintenance. The causal diagram, however, warns of a common cause: the more reliable vehicles were assigned to the long journeys, and these needed fewer repairs to begin with. The effect of an operational intervention (such as increasing mileage) cannot be estimated from the raw association.</p>
+</div></div>
+</section>
+<section id="sec-modszerterkep" class="level2" data-number="17.8">
+<h2 data-number="17.8" class="anchored" data-anchor-id="sec-modszerterkep"><span class="header-section-number">17.8</span> A map of methods: which tool for which question?</h2>
+<p>The toolkit of data analysis is vast, and a manager does not have to know all of it. What is worth knowing is which method to look for with which question, and what to ask the analyst. The table below lists the most common types of question and the names of the techniques that belong to them; a detailed treatment can be found in the textbook <em>Data Science – A Tool for Efficiency</em> <span class="citation" data-cites="abonyi2026adat">(<a href="../references.html#ref-abonyi2026adat" role="doc-biblioref">Abonyi 2026</a>)</span>.</p>
+<div id="tbl-modszerterkep" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-modszerterkep-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;17.2: Types of question, families of methods and the checking questions that go with them
+</figcaption>
+<div aria-describedby="tbl-modszerterkep-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Question</th>
+<th style="text-align: left;">Typical methods</th>
+<th style="text-align: left;">What to ask the analyst</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">What can we expect if everything goes on as it is?</td>
+<td style="text-align: left;">baseline models (mean, seasonal naive), exponential smoothing, ARIMA, regression, decision trees and tree ensembles, neural networks</td>
+<td style="text-align: left;">Which baseline model did it beat, and on what time-ordered test?</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Who resembles whom?</td>
+<td style="text-align: left;">clustering (k-means, hierarchical, fuzzy), dimensionality reduction (principal component analysis)</td>
+<td style="text-align: left;">Which distance measure, how many groups, and what makes the grouping stable?</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">What deviates from the usual?</td>
+<td style="text-align: left;">anomaly detection, control charts</td>
+<td style="text-align: left;">What is the rate of false alarms?</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">What happens if I intervene?</td>
+<td style="text-align: left;">randomised experiment, A/B test, causal diagram and adjustment, matching</td>
+<td style="text-align: left;">What is the common cause, and how did we rule it out?</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">What would have happened if we had not intervened?</td>
+<td style="text-align: left;">natural experiment, difference-in-differences, regression discontinuity, instrumental variable</td>
+<td style="text-align: left;">What is the control group, and why does it resemble the treated group?</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>The third column of the table is the most important. A good analysis does not only deliver a result; it also tells you what it measured itself against, what it ruled out, and when it would cease to be valid.</p>
+<div class="doboz doboz-osszefoglalo"><div class="doboz-cim">Summary</div><div class="doboz-tartalom">
+<ul>
+<li>Questions about data have three levels: association, intervention and the counterfactual question; management decisions are mostly about the second and third.</li>
+<li>The stories of Wald’s bombers and of hormone replacement show that the selection of data and a common cause can paint a picture quite different from the true effect.</li>
+<li>Before building a data model, clarify what the data measure, whether they are representative, and how large the measurement error is.</li>
+<li>The forecasting question and the causal question are different; a good predictor is not necessarily a good intervention model.</li>
+<li>Every more complex model must be measured against baseline models (mean, seasonal naive); in CASE04 the regression, with an MAE of 23.5, is somewhat better than the seasonal naive model with 27.3.</li>
+<li>Time series need a time-ordered training–test split; data leakage shows an error that is too optimistic.</li>
+<li>A common cause can even turn a correlation in the direction opposite to the causal effect; the causal diagram shows what has to be adjusted for.</li>
+<li>The accuracy of black-box models does not reveal how they behave after an intervention; when the stakes are high, an interpretable model has the advantage.</li>
+<li>A model in use has to be monitored because of feedback and data drift.</li>
+</ul>
+</div></div>
+<div class="doboz doboz-onell"><div class="doboz-cim">Check yourself</div><div class="doboz-tartalom">
+<ol type="1">
+<li>What is the difference between the probability of observation and of intervention, <span class="math inline">\(P(Y \mid X = x)\)</span> and <span class="math inline">\(P(Y \mid \text{do}(X = x))\)</span>?</li>
+<li>Why must a time series not be split randomly into training and test data?</li>
+<li>Calculate the MAE and the RMSE if the three test errors are 10, −20 and 30.</li>
+<li>In CASE04, why is the raw association between staffing and waiting positive if the true effect of staffing is negative?</li>
+<li>An analyst calculates the mean and standard deviation for normalisation from the full data set, then splits it into training and test data in time order. What is the problem?</li>
+</ol>
+<details class="megoldas"><summary>Solution</summary>
+<ol type="1">
+<li>The first describes what we observe in the cases where <span class="math inline">\(X = x\)</span> held; the second describes what would happen if we set <span class="math inline">\(X\)</span> to <span class="math inline">\(x\)</span> by intervening. If there is a common cause, the two differ.</li>
+<li>Because the model would then also learn from future data, which is impossible in real forecasting; the test error would be too optimistic.</li>
+<li><span class="math inline">\(\text{MAE} = (10 + 20 + 30)/3 = 20\)</span>; <span class="math inline">\(\text{RMSE} = \sqrt{(100 + 400 + 900)/3} = \sqrt{466.7} \approx 21.6\)</span>.</li>
+<li>Because demand is a common cause: on busy days there are more agents and the queue is longer too. The raw association reflects demand, not the effect of staffing.</li>
+<li>Data leakage: information from the test data gets into the model through the normalisation parameters. The parameters must be calculated from the training data only, and the test data transformed with those same parameters.</li>
+</ol>
+</details>
+</div></div>
+<div class="doboz doboz-forras"><div class="doboz-cim">Further reading</div><div class="doboz-tartalom">
+<ul>
+<li>Lazer, D. et al.&nbsp;(2014): The parable of Google Flu – the traps of big data <span class="citation" data-cites="lazer2014">(<a href="../references.html#ref-lazer2014" role="doc-biblioref">Lazer et al. 2014</a>)</span>.</li>
+<li>Pearl, J., Mackenzie, D. (2018): <em>The Book of Why</em> – the ladder of causation <span class="citation" data-cites="pearl2018">(<a href="../references.html#ref-pearl2018" role="doc-biblioref">Pearl and Mackenzie 2018</a>)</span>.</li>
+<li>Abonyi, J. (2026): <em>Data Science – A Tool for Efficiency</em> – a detailed, practical treatment of the methods of data analysis <span class="citation" data-cites="abonyi2026adat">(<a href="../references.html#ref-abonyi2026adat" role="doc-biblioref">Abonyi 2026</a>)</span>.</li>
+<li>Shmueli, G. (2010): To explain or to predict? – the difference between explanatory and predictive modelling <span class="citation" data-cites="shmueli2010">(<a href="../references.html#ref-shmueli2010" role="doc-biblioref">Shmueli 2010</a>)</span>.</li>
+<li>Hyndman, R. J., Athanasopoulos, G. (2021): <em>Forecasting: Principles and Practice</em> – baseline models, time-ordered validation <span class="citation" data-cites="hyndman2021">(<a href="../references.html#ref-hyndman2021" role="doc-biblioref">Hyndman and Athanasopoulos 2021</a>)</span>.</li>
+<li>Pearl, J. (2009): <em>Causality</em>; Hernán, M. A., Robins, J. M. (2020): <em>Causal Inference: What If</em> <span class="citation" data-cites="pearl2009 hernan2020">(<a href="../references.html#ref-pearl2009" role="doc-biblioref">Pearl 2009</a>; <a href="../references.html#ref-hernan2020" role="doc-biblioref">Hernán and Robins 2020</a>)</span>.</li>
+<li>Kaufman, S. et al.&nbsp;(2012) – the forms of data leakage <span class="citation" data-cites="kaufman2012">(<a href="../references.html#ref-kaufman2012" role="doc-biblioref">Kaufman et al. 2012</a>)</span>.</li>
+<li>Rudin, C. (2019) – interpretable models for high-stakes decisions <span class="citation" data-cites="rudin2019">(<a href="../references.html#ref-rudin2019" role="doc-biblioref">Rudin 2019</a>)</span>.</li>
+</ul>
+</div></div>
+<div class="doboz doboz-labor"><div class="doboz-cim">Exercise</div><div class="doboz-tartalom">
+<p>In Exercise 17 of the volume <em>Deciding in Practice</em> you can use the forecast checker (H17) to compare the CASE04 models with a time-ordered split, and try out the effect of data leakage and of a common cause. Notebook N17 carries out the full analysis: data sheet, baseline models, regression, test error and a causal example; the preprocessing of the test set uses the parameters of the training data only.</p>
+</div></div>
+
+
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-abonyi2026adat" class="csl-entry" role="listitem">
+Abonyi, János. 2026. <em>Adatbányászat – a Hatékonyság Eszköze. Elmélet És Gyakorlat Pythonban [Data Mining: A Tool for Efficiency. Theory and Practice in Python]</em>. 2.0.0. Pannon Egyetem. <a href="https://doi.org/10.5281/zenodo.24413676">https://doi.org/10.5281/zenodo.24413676</a>.
+</div>
+<div id="ref-breiman2001" class="csl-entry" role="listitem">
+Breiman, Leo. 2001. <span>‘Statistical Modeling: The Two Cultures’</span>. <em>Statistical Science</em> 16 (3): 199–231. <a href="https://doi.org/10.1214/ss/1009213726">https://doi.org/10.1214/ss/1009213726</a>.
+</div>
+<div id="ref-gama2014" class="csl-entry" role="listitem">
+Gama, João, Indrė Žliobaitė, Albert Bifet, Mykola Pechenizkiy, and Abdelhamid Bouchachia. 2014. <span>‘A Survey on Concept Drift Adaptation’</span>. <em>ACM Computing Surveys</em> 46 (4): 44:1–37. <a href="https://doi.org/10.1145/2523813">https://doi.org/10.1145/2523813</a>.
+</div>
+<div id="ref-ginsberg2009" class="csl-entry" role="listitem">
+Ginsberg, Jeremy, Matthew H. Mohebbi, Rajan S. Patel, Lynnette Brammer, Mark S. Smolinski, and Larry Brilliant. 2009. <span>‘Detecting Influenza Epidemics Using Search Engine Query Data’</span>. <em>Nature</em> 457: 1012–14. <a href="https://doi.org/10.1038/nature07634">https://doi.org/10.1038/nature07634</a>.
+</div>
+<div id="ref-hastie2009" class="csl-entry" role="listitem">
+Hastie, Trevor, Robert Tibshirani, and Jerome Friedman. 2009. <em>The Elements of Statistical Learning: Data Mining, Inference, and Prediction</em>. 2nd edn. Springer. <a href="https://doi.org/10.1007/978-0-387-84858-7">https://doi.org/10.1007/978-0-387-84858-7</a>.
+</div>
+<div id="ref-hernan2020" class="csl-entry" role="listitem">
+Hernán, Miguel A., and James M. Robins. 2020. <em>Causal Inference: What If</em>. Chapman &amp; Hall/CRC.
+</div>
+<div id="ref-hyndman2021" class="csl-entry" role="listitem">
+Hyndman, Rob J., and George Athanasopoulos. 2021. <em>Forecasting: Principles and Practice</em>. 3rd edn. OTexts. <a href="https://otexts.com/fpp3/">https://otexts.com/fpp3/</a>.
+</div>
+<div id="ref-kaufman2012" class="csl-entry" role="listitem">
+Kaufman, Shachar, Saharon Rosset, Claudia Perlich, and Ori Stitelman. 2012. <span>‘Leakage in Data Mining: Formulation, Detection, and Avoidance’</span>. <em>ACM Transactions on Knowledge Discovery from Data</em> 6 (4): 15:1–21. <a href="https://doi.org/10.1145/2382577.2382579">https://doi.org/10.1145/2382577.2382579</a>.
+</div>
+<div id="ref-lazer2014" class="csl-entry" role="listitem">
+Lazer, David, Ryan Kennedy, Gary King, and Alessandro Vespignani. 2014. <span>‘The Parable of <span>Google Flu</span>: Traps in Big Data Analysis’</span>. <em>Science</em> 343 (6176): 1203–5. <a href="https://doi.org/10.1126/science.1248506">https://doi.org/10.1126/science.1248506</a>.
+</div>
+<div id="ref-mangel1984" class="csl-entry" role="listitem">
+Mangel, Marc, and Francisco J. Samaniego. 1984. <span>‘<span>Abraham Wald</span>’s Work on Aircraft Survivability’</span>. <em>Journal of the American Statistical Association</em> 79 (386): 259–67. <a href="https://doi.org/10.1080/01621459.1984.10478038">https://doi.org/10.1080/01621459.1984.10478038</a>.
+</div>
+<div id="ref-page2018" class="csl-entry" role="listitem">
+Page, Scott E. 2018. <em>The Model Thinker: What You Need to Know to Make Data Work for You</em>. Basic Books.
+</div>
+<div id="ref-pearl2009" class="csl-entry" role="listitem">
+Pearl, Judea. 2009. <em>Causality: Models, Reasoning, and Inference</em>. 2nd edn. Cambridge University Press.
+</div>
+<div id="ref-pearl2018" class="csl-entry" role="listitem">
+Pearl, Judea, and Dana Mackenzie. 2018. <em>The Book of Why: The New Science of Cause and Effect</em>. Basic Books.
+</div>
+<div id="ref-rudin2019" class="csl-entry" role="listitem">
+Rudin, Cynthia. 2019. <span>‘Stop Explaining Black Box Machine Learning Models for High Stakes Decisions and Use Interpretable Models Instead’</span>. <em>Nature Machine Intelligence</em> 1 (5): 206–15. <a href="https://doi.org/10.1038/s42256-019-0048-x">https://doi.org/10.1038/s42256-019-0048-x</a>.
+</div>
+<div id="ref-shmueli2010" class="csl-entry" role="listitem">
+Shmueli, Galit. 2010. <span>‘To Explain or to Predict?’</span> <em>Statistical Science</em> 25 (3): 289–310. <a href="https://doi.org/10.1214/10-STS330">https://doi.org/10.1214/10-STS330</a>.
+</div>
+<div id="ref-rossouw2002" class="csl-entry" role="listitem">
+Writing Group for the Women’s Health Initiative Investigators. 2002. <span>‘Risks and Benefits of Estrogen Plus Progestin in Healthy Postmenopausal Women: Principal Results from the <span class="nocase">Women’s Health Initiative</span> Randomized Controlled Trial’</span>. <em>JAMA</em> 288 (3): 321–33. <a href="https://doi.org/10.1001/jama.288.3.321">https://doi.org/10.1001/jama.288.3.321</a>.
+</div>
+</div>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/complexsystemsintelligence\.github\.io\/modellalapu-donteshozas\/en\/handbook\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../chapters/16-deep-uncertainty.html" class="pagination-link" aria-label="Deep uncertainty, rare events and robust decisions">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Deep uncertainty, rare events and robust decisions</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../chapters/18-system-dynamics.html" class="pagination-link" aria-label="System dynamics: stocks, feedback, stability and chaos">
+        <span class="nav-page-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">System dynamics: stocks, feedback, stability and chaos</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>© 2026 János Abonyi · University of Pannonia · CC BY-NC-SA 4.0</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/ComplexSystemsIntelligence/modellalapu-donteshozas/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></div>
+    <div class="nav-footer-right">
+<p><a href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/practice/">Deciding in Practice</a> · <a href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/practice/apps/cards.html" target="_blank" rel="noopener">Card browser</a></p>
+</div>
+  </div>
+</footer>
+
+
+
+
+<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

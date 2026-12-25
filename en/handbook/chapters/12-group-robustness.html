@@ -1,0 +1,1590 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-GB" xml:lang="en-GB"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="Open-access textbook on choosing and using models in a decision situation: from framing the problem, through multi-criteria evaluation and the modelling of uncertainty, dynamics and strategic interaction, to a decision proposal that can be checked and reviewed.">
+
+<title>12&nbsp; Group decisions, sensitivity and robustness – Model-Based Decision Making</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../chapters/13-portfolio.html" rel="next">
+<link href="../chapters/11-outranking.html" rel="prev">
+<link href="../assets/logo/pe-favicon.png" rel="icon" type="image/png">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-18038207a4bfd50187eff2b2f0526436.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-8187b262a145b32fbb858808a975f018.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+<script data-goatcounter="https://complexsystemsintelligence.goatcounter.com/count" async="" src="//gc.zgo.at/count.js"></script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<meta property="og:title" content="12&nbsp; Group decisions, sensitivity and robustness – Model-Based Decision Making">
+<meta property="og:description" content="Open-access textbook on choosing and using models in a decision situation: from framing the problem, through multi-criteria evaluation and the modelling of uncertainty, dynamics and strategic interaction, to a decision proposal that can be checked and reviewed.">
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/handbook/abrak/gen/terkep-12.svg">
+<meta property="og:site_name" content="Model-Based Decision Making">
+<link rel="alternate" hreflang="hu" href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/kezikonyv/fejezetek/12-csoport-robusztussag.html"><link rel="alternate" hreflang="en" href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/handbook/chapters/12-group-robustness.html"><link rel="alternate" hreflang="x-default" href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/handbook/chapters/12-group-robustness.html"></head>
+
+<body class="nav-sidebar docked nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/">
+    <span class="navbar-title">Model-Based Decision Making</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link active" href="../index.html" aria-current="page"> 
+<span class="menu-text">Textbook</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/practice/"> 
+<span class="menu-text">Deciding in Practice</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/kezikonyv/fejezetek/12-csoport-robusztussag.html"> 
+<span class="menu-text">Magyar</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://complexsystemsintelligence.github.io/#textbooks"> 
+<span class="menu-text">All textbooks</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+    <a href="https://github.com/ComplexSystemsIntelligence/modellalapu-donteshozas/tree/main/en/text/kezikonyv/" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+    <div class="dropdown">
+      <a href="" title="Download" id="quarto-navigation-tool-dropdown-0" class="quarto-navigation-tool dropdown-toggle px-1" data-bs-toggle="dropdown" aria-expanded="false" role="link" aria-label="Download"><i class="bi bi-download"></i></a>
+      <ul class="dropdown-menu" aria-labelledby="quarto-navigation-tool-dropdown-0">
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="../model-based-decision-making.pdf">
+              <i class="bi bi-file-pdf pe-1"></i>
+            Download PDF
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="../model-based-decision-making.epub">
+              <i class="bi bi-journal pe-1"></i>
+            Download ePub
+            </a>
+          </li>
+      </ul>
+    </div>
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/07-criteria.html">Part III – Multi-criteria decision support</a></li><li class="breadcrumb-item"><a href="../chapters/12-group-robustness.html"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Group decisions, sensitivity and robustness</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Section">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/" class="sidebar-logo-link">
+      <img src="../assets/logo/pe-cimer-nevjel-fekvo-kek.svg" alt="University of Pannonia" class="sidebar-logo light-content py-0 d-lg-inline d-none">
+      <img src="../assets/logo/pe-cimer-nevjel-fekvo-kek.svg" alt="University of Pannonia" class="sidebar-logo dark-content py-0 d-lg-inline d-none">
+      </a>
+      </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Part I – Understanding the decision situation</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/01-models.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Why and how do we think with models?</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/02-problem.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Framing the decision problem</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/03-judgement.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Human judgement, self-knowledge and decision biases</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/04-alternatives.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Generating options and creative problem solving</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Part II – Personal and strategic overview</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/05-priorities.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Personal goals, attention and priorities</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/06-strategy.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">The strategic picture and portfolio thinking</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Part III – Multi-criteria decision support</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/07-criteria.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Criteria, measurement scales and exclusion conditions</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/08-value-functions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Value functions, weights and additive evaluation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/09-ahp.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">AHP: pairwise comparison</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/10-topsis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">TOPSIS and closeness to the ideal solution</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/11-outranking.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Outranking: PROMETHEE and ELECTRE</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/12-group-robustness.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Group decisions, sensitivity and robustness</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/13-portfolio.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Resource allocation and multi-objective optimisation</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Part IV – Uncertainty and information</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/14-decision-trees.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Decision trees, probability and the value of information</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/15-monte-carlo.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Monte Carlo simulation and uncertain consequences</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/16-deep-uncertainty.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Deep uncertainty, rare events and robust decisions</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Part V – Data, time and complex systems</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/17-data-causality.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Data, forecasting, causality and model validation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/18-system-dynamics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">System dynamics: stocks, feedback, stability and chaos</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/19-state-transitions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">State transitions and sequential decisions</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/20-diffusion.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Tipping points, diffusion and path dependence</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/21-networks.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Networks, aggregation and emergent consequences</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">Part VI – Other actors, cooperation and learning</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/22-strategic-interaction.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Strategic interactions</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/23-cooperation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Cooperation, common resources and mechanism design</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/24-learning.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Learning, collective forecasting and many-model thinking</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/25-team.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Team, motivation, conflict and the leader’s decision</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-7-label">Part VII – AI support and integrated decision practice</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/26-ai-support.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">AI support in the decision process</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/27-integrated-decision.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">The integrated decision: from the question to a conditional recommendation</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" aria-controls="quarto-sidebar-section-8" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-8-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-8" aria-labelledby="quarto-sidebar-section-8-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/a-mathematics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Mathematical background</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/b-python.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">A short guide to Python</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/c-tools.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Digital tools: apps, workbooks and notebooks</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/d-cases.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">The cases and data of the book</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/e-model-library.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">E</span>&nbsp; <span class="chapter-title">Model library</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/f-glossary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">F</span>&nbsp; <span class="chapter-title">Glossary</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#sec-profilok" id="toc-sec-profilok" class="nav-link active" data-scroll-target="#sec-profilok"><span class="header-section-number">12.1</span> Individual preference profiles and joint discussion</a></li>
+  <li><a href="#sec-szavazas" id="toc-sec-szavazas" class="nav-link" data-scroll-target="#sec-szavazas"><span class="header-section-number">12.2</span> Voting, Borda and the Condorcet cycle</a></li>
+  <li><a href="#sec-aggregalas" id="toc-sec-aggregalas" class="nav-link" data-scroll-target="#sec-aggregalas"><span class="header-section-number">12.3</span> Aggregating judgements and aggregating priorities</a></li>
+  <li><a href="#sec-sulytartomanyok" id="toc-sec-sulytartomanyok" class="nav-link" data-scroll-target="#sec-sulytartomanyok"><span class="header-section-number">12.4</span> Weight ranges, rank changes and scenarios</a></li>
+  <li><a href="#sec-rangelfogadottsag" id="toc-sec-rangelfogadottsag" class="nav-link" data-scroll-target="#sec-rangelfogadottsag"><span class="header-section-number">12.5</span> Rank acceptability by sampling</a></li>
+  <li><a href="#sec-srd" id="toc-sec-srd" class="nav-link" data-scroll-target="#sec-srd"><span class="header-section-number">12.6</span> Comparing rankings: rank correlation and the sum of ranking differences</a></li>
+  <li><a href="#sec-ellentetek" id="toc-sec-ellentetek" class="nav-link" data-scroll-target="#sec-ellentetek"><span class="header-section-number">12.7</span> Documenting disagreements and minority concerns</a></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/ComplexSystemsIntelligence/modellalapu-donteshozas/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/07-criteria.html">Part III – Multi-criteria decision support</a></li><li class="breadcrumb-item"><a href="../chapters/12-group-robustness.html"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Group decisions, sensitivity and robustness</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-csoport" class="quarto-section-identifier"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Group decisions, sensitivity and robustness</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><img src="../abrak/gen/terkep-12.svg" class="img-fluid" style="width:96.0%"></p>
+<div class="nyitokartya nyitotortenet" id="kartya-F12"><div class="nk-felirat">Opening story</div><div class="nk-cim">The third competitor</div><div class="nk-tartalom">
+<p>On 21 February 2002, in the women’s figure skating final at the Salt Lake City Winter Olympics, three of the four favourites had already finished their free skate. Michelle Kwan was at the top of the scoreboard, with Sarah Hughes behind her. The last to take the ice was Irina Slutskaya of Russia. Under the scoring rules, her free skate would decide who won gold: if she placed ahead of Kwan, Hughes would be champion; if behind, Kwan would <span class="citation" data-cites="time2002">(<a href="../references.html#ref-time2002" role="doc-biblioref">TIME 2002</a>)</span>.</p>
+<p>Slutskaya skated well, and in the free skate she placed ahead of Kwan. In the final result Hughes came first, Slutskaya second and Kwan third (Figure <a href="#fig-korcsolya" class="quarto-xref"><span>12.1</span></a>). Nothing had changed between Kwan and Hughes after both had finished their programmes. Yet their order was reversed, because of a third competitor.</p>
+<p>At that time the scoring was based on pairwise comparison of the judges’ rankings, and aggregation rules of this kind have an unpleasant property: the position of two candidates relative to each other may depend on who else is on the list. At the same Olympics a judging scandal also broke out in the pairs event, and within a few years the international federation had moved to an entirely new, points-based system.</p>
+<p><strong>The point:</strong> When we merge the judgements of several people into a single ranking, the aggregation rule itself influences the result. Every rule has hidden properties that you need to know in advance.</p>
+<p><strong>Question:</strong> How are the opinions of committee members combined in your organisation, and could the order of two candidates change because of a third?</p>
+</div><div class="nk-lab"><span class="nk-statusz">True story, with source</span><a class="nk-gomb" href="../../practice/apps/h12-stability.html#K09" target="_blank" rel="noopener">Try it</a></div></div>
+<div class="doboz doboz-video"><div class="doboz-cim">Video: Who wins when a group decides?</div><div class="doboz-tartalom">
+<iframe class="video-keret" src="https://www.youtube-nocookie.com/embed/04tBBWx9Ljc?rel=0" title="Video: Who wins when a group decides?" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen=""></iframe>
+<p>The chapter in a few minutes. <a href="https://youtu.be/04tBBWx9Ljc" target="_blank" rel="noopener">Watch on YouTube</a></p>
+</div></div>
+<div id="fig-korcsolya" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-korcsolya-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/f12-korcsolya.svg" class="img-fluid figure-img" style="width:94.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-korcsolya-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;12.1: Salt Lake City, 2002. Before the last competitor took the ice, Kwan was ahead of Hughes; at the end of the competition Hughes had won and Kwan was third. Nothing had changed between the two of them; a third competitor had simply come in between.
+</figcaption>
+</figure>
+</div>
+<p>In the chapters so far we have worked with a single weight profile belonging to a single decision maker. In reality, decisions are often made or influenced by several people with different values, and the weights are uncertain even for one person. Two questions arise. How can differing preferences be taken into account in a joint decision? And how stable is the proposal if the weights change within the acceptable range? This chapter looks for an answer to both. We travel from the paradoxes of voting rules through weight ranges to sampling-based rank acceptability.</p>
+<div class="doboz doboz-cel"><div class="doboz-cim">Learning outcomes</div><div class="doboz-tartalom">
+<p>By the end of this chapter you will be able to</p>
+<ul>
+<li>elicit and compare individual preference profiles in preparation for a joint discussion;</li>
+<li>calculate a Borda ranking, recognise a Condorcet cycle, and explain the limitations of voting rules;</li>
+<li>distinguish between aggregating judgements and aggregating priorities;</li>
+<li>use one-way sensitivity analysis and analysis of several weights at once to state where the recommendation remains stable;</li>
+<li>calculate rank acceptability by sampling and interpret it correctly;</li>
+<li>survey ranking procedures by family, compare two rankings using rank correlation and the sum of ranking differences (SRD), and interpret the difference relative to random rankings;</li>
+<li>document the remaining differences of opinion and minority concerns.</li>
+</ul>
+</div></div>
+<p>The chapter begins with individual profiles and joint discussion. It then presents voting rules, the Borda method and the Condorcet paradox. The third section summarises the ways of aggregating. The fourth and fifth sections deal with sensitivity and rank acceptability. The sixth section surveys the families of ranking procedures and shows how the distance between two rankings can be measured by rank correlation and by the sum of ranking differences (SRD). The last section is about documenting the disagreements that remain.</p>
+<section id="sec-profilok" class="level2" data-number="12.1">
+<h2 data-number="12.1" class="anchored" data-anchor-id="sec-profilok"><span class="header-section-number">12.1</span> Individual preference profiles and joint discussion</h2>
+<div id="fig-profilok" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-profilok-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/f12-profilok.svg" class="img-fluid figure-img" style="width:96.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-profilok-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;12.2: Additive value of the CASE02 candidates under the three stakeholder profiles and the baseline profile. A is first in two profiles and D in one; the worst value of D is higher than the worst value of any other candidate.
+</figcaption>
+</figure>
+</div>
+<p>Three stakeholders take part in the CASE02 decision: finance, the user side representing the service staff, and the sustainability officer. Each of them carries out the swing procedure (Section <a href="08-value-functions.html#sec-swing" class="quarto-xref"><span>8.2</span></a>) and provides their own weight profile.</p>
+<div class="doboz doboz-eset2"><div class="doboz-cim">CASE02 – Three stakeholder weight profiles</div><div class="doboz-tartalom">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Criterion</th>
+<th style="text-align: right;">Finance</th>
+<th style="text-align: right;">Users</th>
+<th style="text-align: right;">Sustainability</th>
+<th style="text-align: right;">Baseline</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">C1 cost</td>
+<td style="text-align: right;">0.50</td>
+<td style="text-align: right;">0.20</td>
+<td style="text-align: right;">0.20</td>
+<td style="text-align: right;">0.35</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">C2 emissions</td>
+<td style="text-align: right;">0.10</td>
+<td style="text-align: right;">0.05</td>
+<td style="text-align: right;">0.40</td>
+<td style="text-align: right;">0.15</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">C3 range</td>
+<td style="text-align: right;">0.10</td>
+<td style="text-align: right;">0.25</td>
+<td style="text-align: right;">0.10</td>
+<td style="text-align: right;">0.15</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">C4 downtime</td>
+<td style="text-align: right;">0.15</td>
+<td style="text-align: right;">0.20</td>
+<td style="text-align: right;">0.10</td>
+<td style="text-align: right;">0.15</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">C5 service points</td>
+<td style="text-align: right;">0.10</td>
+<td style="text-align: right;">0.10</td>
+<td style="text-align: right;">0.10</td>
+<td style="text-align: right;">0.10</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">C6 comfort</td>
+<td style="text-align: right;">0.05</td>
+<td style="text-align: right;">0.20</td>
+<td style="text-align: right;">0.10</td>
+<td style="text-align: right;">0.10</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Ranking</strong></td>
+<td style="text-align: right;">A &gt; D &gt; B &gt; C</td>
+<td style="text-align: right;">A &gt; D &gt; B &gt; C</td>
+<td style="text-align: right;">D &gt; C &gt; B &gt; A</td>
+<td style="text-align: right;">D &gt; A &gt; B &gt; C</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Value of the first-ranked</td>
+<td style="text-align: right;">A 74.25</td>
+<td style="text-align: right;">A 77.25</td>
+<td style="text-align: right;">D 71.75</td>
+<td style="text-align: right;">D 73.375</td>
+</tr>
+</tbody>
+</table>
+</div></div>
+<p>The result is surprising (Figure <a href="#fig-profilok" class="quarto-xref"><span>12.2</span></a>). Finance and the user side would both choose A, the sustainability officer D, and the baseline profile, which was the joint judgement of the finance director and the service manager, also D. So two of the three stakeholders prefer A. At the same time, D is among the top two in all three profiles, and its worst value (71.75) is higher than the worst value of A (57.5 in the sustainability profile).</p>
+<p>Comparing individual profiles is the best preparation for a joint discussion. Instead of immediately looking for a single common weight vector, it is worth understanding first <em>where</em> the profiles differ and what difference this makes to the ranking. Here the main difference lies in the weight of emissions (0.05–0.40). If the discussion makes it clear that emissions cannot be neglected because of the organisation’s sustainability commitments, the finance and user profiles may also move closer.</p>
+</section>
+<section id="sec-szavazas" class="level2" data-number="12.2">
+<h2 data-number="12.2" class="anchored" data-anchor-id="sec-szavazas"><span class="header-section-number">12.2</span> Voting, Borda and the Condorcet cycle</h2>
+<div class="nyitokartya" id="kartya-K09"><div class="nk-cim">Why does the will of the majority go round in circles?</div><div class="nk-tartalom">
+<p>Three colleagues vote on three plans, two at a time. X beats Y, Y beats Z, and Z beats X. All three votes were fair, yet the group has no consistent ranking.</p>
+<p><strong>The point:</strong> Pairwise majority decisions can go round in a circle even if the preferences of every participant are consistent.</p>
+<p><strong>Question:</strong> What rule would you suggest so that the group can still reach a decision?</p>
+</div><div class="nk-lab"><span class="nk-statusz">Illustrative, fictional situation</span><a class="nk-gomb" href="../../practice/apps/h12-stability.html#K09" target="_blank" rel="noopener">Try it</a></div></div>
+<div id="fig-condorcet" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-condorcet-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/f12-condorcet.svg" class="img-fluid figure-img" style="width:96.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-condorcet-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;12.3: The Condorcet cycle. Under pairwise majority voting, three consistent individual rankings produce a group preference that goes round in a circle.
+</figcaption>
+</figure>
+</div>
+<p>If we know only the rankings, we can also aggregate them with a voting rule. The <strong>Borda method</strong> awards points in every participant’s ranking: with <span class="math inline">\(n\)</span> candidates the first receives <span class="math inline">\(n-1\)</span> points, the second <span class="math inline">\(n-2\)</span> and the last 0, and the points are added up. From the three stakeholder rankings (A &gt; D &gt; B &gt; C twice, D &gt; C &gt; B &gt; A once) the Borda scores are: A <span class="math inline">\(3+3+0 = 6\)</span>, B <span class="math inline">\(1+1+1 = 3\)</span>, C <span class="math inline">\(0+0+2 = 2\)</span>, D <span class="math inline">\(2+2+3 = 7\)</span>. The Borda winner is D.</p>
+<p>The <strong>Condorcet method</strong> compares in pairs: the winner is the candidate that beats every other candidate in a pairwise majority vote. In CASE02, A beats B, C and D by two votes to one, so A is the <strong>Condorcet winner</strong>. The two rules thus give different winners: Borda gives D, Condorcet A. This is not a calculation error. Borda also takes into account <em>how badly</em> a candidate is placed in a ranking (A is last in the sustainability profile), whereas Condorcet considers only which of two candidates the majority prefers.</p>
+<p>The Condorcet method also has a famous limitation. If the preferences of three participants are X &gt; Y &gt; Z, Y &gt; Z &gt; X and Z &gt; X &gt; Y, the pairwise majority goes round in a circle (Figure <a href="#fig-condorcet" class="quarto-xref"><span>12.3</span></a>): there is no Condorcet winner, and the group’s preference is not transitive although everyone is individually consistent. This is the <strong>Condorcet paradox</strong>.</p>
+<p>In 1951 the American economist Kenneth Arrow proved that with three or more candidates there is no voting rule that satisfies a few reasonable requirements simultaneously for every possible set of individual rankings <span class="citation" data-cites="arrow1951 gaertner2009">(<a href="../references.html#ref-arrow1951" role="doc-biblioref">Arrow 1951</a>; <a href="../references.html#ref-gaertner2009" role="doc-biblioref">Gaertner 2009</a>)</span>. These requirements include the Pareto principle (if everyone considers X better than Y, so does the group), the absence of a dictator, and the <strong>independence of irrelevant alternatives</strong>: the order of X and Y should not depend on where a third candidate stands. It was this last one that was violated in Salt Lake City (Figure <a href="#fig-korcsolya" class="quarto-xref"><span>12.1</span></a>). According to Arrow’s theorem, one of the requirements always has to be given up. The lesson for decision support is not that group decisions are hopeless. It is that the choice of rule is itself a value judgement, and that instead of rankings it is worth talking about the values and trade-offs behind them.</p>
+<div class="doboz doboz-demo"><div class="doboz-cim">Try it: voting rules</div><div class="doboz-tartalom">
+<p>First guess whether Borda and Condorcet give the same winner for the three profiles of CASE02. Then change the individual rankings and look for the arrangement in which the pairwise majority goes round in a circle.</p>
+</div><iframe class="beagyazott-demo" src="../../practice/apps/h12-stability.html#K09" title="Try it: voting rules" loading="lazy" style="width:100%;height:980px;border:1px solid #d8dee6;border-radius:4px;background:#fff"></iframe><p class="demo-lab"><a href="../../practice/apps/h12-stability.html#K09" target="_blank" rel="noopener">Open in a new tab</a></p></div>
+</section>
+<section id="sec-aggregalas" class="level2" data-number="12.3">
+<h2 data-number="12.3" class="anchored" data-anchor-id="sec-aggregalas"><span class="header-section-number">12.3</span> Aggregating judgements and aggregating priorities</h2>
+<p>If we want to merge the profiles into a single common weight vector, there are three options. <strong>Averaging the weights</strong> is the simplest, but it hides the fact that the participants may differ widely. With the AHP we saw that aggregating the <strong>judgements</strong> and aggregating the <strong>priorities</strong> are both possible, using the geometric or the arithmetic mean (Section <a href="09-ahp.html#sec-ahp-csoport" class="quarto-xref"><span>9.7</span></a>). The third, often more informative option is not to merge the profiles at all, but to evaluate every candidate under every profile and apply the decision rule to the results: for example, choosing the one whose worst value across the profiles is the highest (<em>maximin</em>). In CASE02 this is D (its worst value is 71.75). This rule anticipates the robust approach to decisions in Chapter <a href="16-deep-uncertainty.html" class="quarto-xref"><span>16</span></a>.</p>
+</section>
+<section id="sec-sulytartomanyok" class="level2" data-number="12.4">
+<h2 data-number="12.4" class="anchored" data-anchor-id="sec-sulytartomanyok"><span class="header-section-number">12.4</span> Weight ranges, rank changes and scenarios</h2>
+<div class="nyitokartya" id="kartya-K10"><div class="nk-cim">How much does a weight have to change?</div><div class="nk-tartalom">
+<p>D wins with the baseline weights, but nobody would claim that the weight of cost is exactly 0.35. It may be 0.30, or even 0.40.</p>
+<p><strong>The point:</strong> A proposal is stable if the winner does not change within the acceptable range of the weights either.</p>
+<p><strong>Question:</strong> Within what range could the weight of cost move in this decision, in your opinion?</p>
+</div><div class="nk-lab"><span class="nk-statusz">Illustrative, fictional situation</span><a class="nk-gomb" href="../../practice/apps/h12-stability.html#K10" target="_blank" rel="noopener">Try it</a></div></div>
+<p>In Section <a href="08-value-functions.html#sec-erzekenyseg-additiv" class="quarto-xref"><span>8.4</span></a> we changed the weights one at a time, renormalising the others proportionally. In CASE02, D keeps first place as long as the weight of cost stays below 0.4409, the weight of emissions above 0.1140, the weight of range below 0.1853 and the weight of downtime above 0.047. These <strong>rank-change thresholds</strong> are the first, simple measures of stability. If the range of weights that the decision maker finds acceptable is far from every threshold, the proposal is stable; if a threshold falls within the range, the proposal depends on that one preference, and it has to be clarified.</p>
+<p>One-at-a-time analysis, however, does not show what happens when <em>several</em> weights change simultaneously. There are two tools for this. <strong>Scenarios</strong> examine a few meaningfully formulated weight profiles (for example the three stakeholder profiles). <strong>Sampling</strong> draws weight vectors at random from the whole range of the weights and looks at how often a candidate ends up in a given position.</p>
+<div class="doboz doboz-fogalom"><div class="doboz-cim">Rank acceptability</div><div class="doboz-tartalom">
+<p>The <strong>rank acceptability index</strong> <span class="math inline">\(b_i^r\)</span> is the frequency with which candidate <span class="math inline">\(i\)</span> takes rank <span class="math inline">\(r\)</span> when the weights are sampled from a distribution specified in advance. It is the basic idea of stochastic multicriteria acceptability analysis (SMAA) <span class="citation" data-cites="lahdelma1998">(<a href="../references.html#ref-lahdelma1998" role="doc-biblioref">Lahdelma et al. 1998</a>)</span>.</p>
+</div></div>
+<div class="doboz doboz-demo"><div class="doboz-cim">Try it: weight range and rank acceptability</div><div class="doboz-tartalom">
+<p>Set how far the weights may deviate from the baseline and start the sampling. The app shows how often each candidate comes first, second, third and fourth, together with the results of the individual stakeholder profiles.</p>
+</div><iframe class="beagyazott-demo" src="../../practice/apps/h12-stability.html#K10" title="Try it: weight range and rank acceptability" loading="lazy" style="width:100%;height:1000px;border:1px solid #d8dee6;border-radius:4px;background:#fff"></iframe><p class="demo-lab"><a href="../../practice/apps/h12-stability.html#K10" target="_blank" rel="noopener">Open in a new tab</a></p></div>
+</section>
+<section id="sec-rangelfogadottsag" class="level2" data-number="12.5">
+<h2 data-number="12.5" class="anchored" data-anchor-id="sec-rangelfogadottsag"><span class="header-section-number">12.5</span> Rank acceptability by sampling</h2>
+<p>For CASE02 we ran two samplings, each with 20,000 weight vectors. In the first, every weight was drawn uniformly from a range of ±30% around its baseline value and the weights were then renormalised. The result (Figure <a href="#fig-rangelfogadottsag" class="quarto-xref"><span>12.4</span></a>): D is first in 83% of cases and second in 17%; A is first in 17% and second in 80%; B is third in 96%; C is always last. In the second sampling the weights were drawn uniformly from the full space of possible weight vectors (this models the case where we know nothing about the preferences). D then comes first with a probability of 57.5%, A with 22.7%, C with 12.7% and B with 7.2%.</p>
+<div id="fig-rangelfogadottsag" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-rangelfogadottsag-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/f12-rangelfogadottsag.svg" class="img-fluid figure-img" style="width:96.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-rangelfogadottsag-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;12.4: Rank acceptability in CASE02 under uniform perturbation of the baseline weights by ±30%, with a sample of 20,000. D is first in 83% of cases; C is always last.
+</figcaption>
+</figure>
+</div>
+<p>Taken together, the two results show that the proposal is fairly stable near the baseline, but not unconditional: a deliberate change in the weights, in particular lowering the weight of emissions and raising that of range, can bring A to the front. Uniform sampling of the full weight space is a warning too: if we knew nothing about the preferences, even C could win. Eliciting preferences is therefore not a formality: it is what narrows down the possible results.</p>
+<div class="doboz doboz-hiba"><div class="doboz-cim">Rank acceptability is not the probability of being right</div><div class="doboz-tartalom">
+<p>A first-rank acceptability of 83% does not mean that D is the “right” choice with a probability of 83%. It means that under the <em>chosen</em> weight distribution (±30% around the baseline, uniform), D receives the highest value for 83% of the weight vectors. A different distribution would give a different number. The distribution assumed for the weights is a <em>modelling decision</em>, which has to be documented and justified just like the baseline weights. Similarly, agreement between different methods (the identical ranking given by the additive model and PROMETHEE II) is not independent evidence: they are built on the same data and weights, so they may share the same errors.</p>
+</div></div>
+</section>
+<section id="sec-srd" class="level2" data-number="12.6">
+<h2 data-number="12.6" class="anchored" data-anchor-id="sec-srd"><span class="header-section-number">12.6</span> Comparing rankings: rank correlation and the sum of ranking differences</h2>
+<div class="nyitokartya" id="kartya-K25"><div class="nk-cim">Who on the committee thinks differently?</div><div class="nk-tartalom">
+<p>Zsófi, the secretary of a foundation, is compiling the scores given by five reviewers to ten applications. In the evening, poring over the table, she notices that one reviewer’s ranking is almost a mirror image of the others’, while another’s looks as if it had been made by rolling dice. Tomorrow morning she has to summarise for the board of trustees what she sees.</p>
+<p><strong>The point:</strong> The difference between two rankings can be measured with a single number. Whether a difference deserves attention can be decided by comparing it with the distribution of random rankings.</p>
+<p><strong>Question:</strong> How large a difference would you still attribute to chance, and when would you ask the reviewer about their criteria?</p>
+</div><div class="nk-lab"><span class="nk-statusz">Illustrative, fictional situation</span><a class="nk-gomb" href="../../practice/apps/h12-stability.html#K25" target="_blank" rel="noopener">Try it</a></div></div>
+<p>The book has presented several ranking procedures so far. Before comparing two rankings, it is worth reviewing the principles on which they are built (Table <a href="#tbl-rangsorcsaladok" class="quarto-xref"><span>12.1</span></a>). The families are not equally sensitive to scales and to compensation, so they may give different rankings on the same data; this is not an error but a consequence of the choice of model.</p>
+<div id="tbl-rangsorcsaladok" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-rangsorcsaladok-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;12.1: The main families of ranking procedures
+</figcaption>
+<div aria-describedby="tbl-rangsorcsaladok-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Family</th>
+<th style="text-align: left;">Principle</th>
+<th style="text-align: left;">Examples in the book</th>
+<th style="text-align: left;">Sensitive to what?</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">scoring, compensatory</td>
+<td style="text-align: left;">a single aggregate value</td>
+<td style="text-align: left;">weighted sum (Ch. 8), AHP (Ch. 9)</td>
+<td style="text-align: left;">the weights and the value functions</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">distance-based</td>
+<td style="text-align: left;">distance from an ideal point</td>
+<td style="text-align: left;">TOPSIS (Ch. 10)</td>
+<td style="text-align: left;">the normalisation and the set of alternatives</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">based on pairwise comparison</td>
+<td style="text-align: left;">pairwise superiority or majority</td>
+<td style="text-align: left;">PROMETHEE, ELECTRE (Ch. 11), Condorcet (Ch. 12)</td>
+<td style="text-align: left;">the thresholds; cycles may also arise</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">positional</td>
+<td style="text-align: left;">points awarded for positions</td>
+<td style="text-align: left;">Borda (Ch. 12)</td>
+<td style="text-align: left;">the presence of the other candidates</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">probabilistic</td>
+<td style="text-align: left;">frequency of ranks under a weight distribution</td>
+<td style="text-align: left;">rank acceptability (Ch. 12)</td>
+<td style="text-align: left;">the chosen weight distribution</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>If several methods or several reviewers give different rankings, two questions arise: how similar are two rankings to each other, and which is closest to an accepted <strong>reference</strong>? The first question is answered by the classical <strong>rank correlation coefficients</strong>. For <span class="math inline">\(n\)</span> items, if <span class="math inline">\(d_i\)</span> is the difference between the two ranks of item <span class="math inline">\(i\)</span>, Spearman’s coefficient is <span class="math inline">\(\rho = 1 - 6\sum d_i^2 / \big(n(n^2-1)\big)\)</span> <span class="citation" data-cites="spearman1904">(<a href="../references.html#ref-spearman1904" role="doc-biblioref">Spearman 1904</a>)</span>, while Kendall’s <span class="math inline">\(\tau\)</span> is the difference between the numbers of concordant and discordant pairs of items, divided by the total number of pairs <span class="citation" data-cites="kendall1938">(<a href="../references.html#ref-kendall1938" role="doc-biblioref">Kendall 1938</a>)</span>. Both equal <span class="math inline">\(+1\)</span> for identical and <span class="math inline">\(-1\)</span> for reversed orders.</p>
+<p>For the second question, the <strong>sum of ranking differences</strong> (SRD) method of Károly Héberger gives an answer that is simple and easy to validate <span class="citation" data-cites="heberger2010">(<a href="../references.html#ref-heberger2010" role="doc-biblioref">Héberger 2010</a>)</span>. The rows of the data matrix are the objects (applications, candidates), and its columns are the solutions (reviewers, methods, models). We designate a reference column: this may be an accepted standard or a consensus formed from the data, for example the row-wise mean or median.</p>
+<div class="doboz doboz-fogalom"><div class="doboz-cim">Sum of ranking differences (SRD)</div><div class="doboz-tartalom">
+<p>Rank the objects both by solution <span class="math inline">\(j\)</span> and by the reference (using the average rank for ties); let <span class="math inline">\(r_{ij}\)</span> and <span class="math inline">\(r_i^{\text{ref}}\)</span> be the two ranks of object <span class="math inline">\(i\)</span>. The distance of solution <span class="math inline">\(j\)</span> from the reference is <span class="math display">\[
+\mathrm{SRD}_j = \sum_{i=1}^{n} \bigl| r_{ij} - r_i^{\text{ref}} \bigr| .
+\]</span> For comparability we divide by the largest possible value: <span class="math inline">\(\mathrm{SRD}_{\max} = n^2/2\)</span> for even and <span class="math inline">\((n^2-1)/2\)</span> for odd <span class="math inline">\(n\)</span>. A smaller SRD means a solution closer to the reference.</p>
+</div></div>
+<p>An SRD value does not say much on its own: with ten objects, even a completely random ranking is on average about 33 rank points away from the reference. The method therefore prescribes two validation steps <span class="citation" data-cites="heberger2011 kollar2013">(<a href="../references.html#ref-heberger2011" role="doc-biblioref">Héberger and Kollár-Hunek 2011</a>; <a href="../references.html#ref-kollar2013" role="doc-biblioref">Kollár-Hunek and Héberger 2013</a>)</span>. <strong>Comparison of ranks with random numbers</strong> (CRRN) compares the reference with many random permutations and gives the random distribution of the SRD. If the SRD of a solution lies below the 5% quantile of the distribution, the solution is significantly closer to the reference than a random ranking; a value between 5% and 95% cannot be distinguished from chance, and one above 95% indicates a systematically opposite order. The second step, <strong>cross-validation</strong>, examines whether the difference between the SRDs of two solutions is real <span class="citation" data-cites="sziklai2021">(<a href="../references.html#ref-sziklai2021" role="doc-biblioref">Sziklai et al. 2021</a>)</span>.</p>
+<div class="doboz doboz-pelda"><div class="doboz-cim">Five reviewers, ten applications</div><div class="doboz-tartalom">
+<p>In the committee on the card, the reference is the mean score of the ten applications. For ten objects the 5% quantile of the SRD of random rankings is 21 rank points and the 95% quantile is 44 (<span class="math inline">\(\mathrm{SRD}_{\max} = 50\)</span>). The result (Figure <a href="#fig-srd" class="quarto-xref"><span>12.5</span></a>):</p>
+<div id="tbl-srd-biralok" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-srd-biralok-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;12.2: The reviewers’ sum of ranking differences from the consensus (CRRN with 20,000 random permutations)
+</figcaption>
+<div aria-describedby="tbl-srd-biralok-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Reviewer</th>
+<th style="text-align: right;">SRD</th>
+<th style="text-align: right;">normalised SRD</th>
+<th style="text-align: right;">random ranking at least this close</th>
+<th style="text-align: right;">Spearman <span class="math inline">\(\rho\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">B3</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">4%</td>
+<td style="text-align: right;">&lt; 0.1%</td>
+<td style="text-align: right;">+0.99</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">B1</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">16%</td>
+<td style="text-align: right;">&lt; 0.1%</td>
+<td style="text-align: right;">+0.92</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">B2</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">20%</td>
+<td style="text-align: right;">0.1%</td>
+<td style="text-align: right;">+0.92</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">B5</td>
+<td style="text-align: right;">27</td>
+<td style="text-align: right;">54%</td>
+<td style="text-align: right;">23%</td>
+<td style="text-align: right;">+0.25</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">B4</td>
+<td style="text-align: right;">48</td>
+<td style="text-align: right;">96%</td>
+<td style="text-align: right;">99%</td>
+<td style="text-align: right;">−0.86</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>B1, B2 and B3 are significantly close to the consensus. B5’s ranking cannot be distinguished from chance: 23% of rankings put together at random are at least as close to the consensus. B4’s ranking is systematically opposite. This does not prove that B4 is wrong: they may have assessed an aspect (risk, for example) that the others ignored. The right conclusion for Zsófi’s memo is therefore not that B4’s scores should be dropped, but that B4 should be asked about their criteria, and that the scoring guidelines B5 worked from also need clarifying.</p>
+</div></div>
+<div id="fig-srd" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-srd-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/f12-srd.svg" class="img-fluid figure-img" style="width:96.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-srd-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;12.5: The normalised SRD of the reviewers relative to the distribution of random rankings. The green band is the range below the 5% quantile, the red band the range above the 95% quantile. B1–B3 are significantly close to the consensus, B5 cannot be distinguished from chance, and B4 is systematically opposite.
+</figcaption>
+</figure>
+</div>
+<p>SRD is used today in many fields, from chemometrics to the evaluation of grant applications and sports competitions <span class="citation" data-cites="sziklai2020">(<a href="../references.html#ref-sziklai2020" role="doc-biblioref">Sziklai and Héberger 2020</a>)</span>. The Complex Systems Monitoring Research Group of the University of Pannonia has developed the method further as a tool for multi-criteria decision support. SRD-based parallel coordinates order the axes of high-dimensional data by their closeness to the reference, so that variables that rank similarly end up next to each other; we demonstrated this on greenhouse gas emission data <span class="citation" data-cites="ipkovich2021">(<a href="../references.html#ref-ipkovich2021" role="doc-biblioref">Ipkovich et al. 2021</a>)</span>. In another study, SRD supports the PROMETHEE–GAIA procedure when there are many partly overlapping criteria: recognising redundant criteria makes the ranking more transparent <span class="citation" data-cites="abonyi2022srd">(<a href="../references.html#ref-abonyi2022srd" role="doc-biblioref">Abonyi et al. 2022</a>)</span>. The generalisation based on utility functions (uSRD) first converts the indicators into utility values, and in this way reveals the hidden relationships of forty emission and economic indicators and the ranking of countries <span class="citation" data-cites="ipkovich2024">(<a href="../references.html#ref-ipkovich2024" role="doc-biblioref">Ipkovich et al. 2024</a>)</span>.</p>
+<div class="doboz doboz-hiba"><div class="doboz-cim">The choice of reference is itself a modelling decision</div><div class="doboz-tartalom">
+<p>If the reference is the mean of all solutions, extreme solutions also have a say in the consensus: a large group whose members agree with each other but are mistaken can pull the reference towards itself. It is therefore worth justifying the reference and varying it: the median, a leave-one-out mean (without the solution under examination) or, if there is one, an external standard. If the conclusion is reversed when the reference is replaced, the result is not robust. With a small number of objects (a few candidates) the random distribution is coarse and the test has little sensitivity; SRD is therefore meant for comparing many objects and many solutions.</p>
+</div></div>
+<div class="doboz doboz-demo"><div class="doboz-cim">Try it: comparing reviewers and methods with SRD</div><div class="doboz-tartalom">
+<p>First guess which reviewer is furthest from the consensus. Then change how the reference is formed (mean, median, leave-one-out mean, maximum), edit the scores, and watch how the reviewers move relative to the distribution of random rankings.</p>
+</div><iframe class="beagyazott-demo" src="../../practice/apps/h12-stability.html#K25" title="Try it: comparing reviewers and methods with SRD" loading="lazy" style="width:100%;height:1250px;border:1px solid #d8dee6;border-radius:4px;background:#fff"></iframe><p class="demo-lab"><a href="../../practice/apps/h12-stability.html#K25" target="_blank" rel="noopener">Open in a new tab</a></p></div>
+<div class="doboz doboz-pydemo"><div class="doboz-cim">Sum of ranking differences and CRRN validation</div><div class="doboz-tartalom">
+<p>The ranks are calculated by <code>scipy.stats.rankdata</code> (with average ranks for ties); because of the negative sign, the highest score receives rank 1. The validation approximates the SRD distribution of random rankings with 20,000 random permutations.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy.stats <span class="im">import</span> rankdata, spearmanr</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Scores of five reviewers (B1–B5) for ten applications (P1–P10), from 1 to 10</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>scores <span class="op">=</span> np.array([[<span class="dv">9</span>, <span class="dv">8</span>, <span class="dv">9</span>, <span class="dv">4</span>, <span class="dv">6</span>], [<span class="dv">8</span>, <span class="dv">9</span>, <span class="dv">7</span>, <span class="dv">5</span>, <span class="dv">4</span>], [<span class="dv">8</span>, <span class="dv">7</span>, <span class="dv">8</span>, <span class="dv">3</span>, <span class="dv">7</span>],</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>                   [<span class="dv">7</span>, <span class="dv">7</span>, <span class="dv">6</span>, <span class="dv">6</span>, <span class="dv">5</span>], [<span class="dv">6</span>, <span class="dv">7</span>, <span class="dv">7</span>, <span class="dv">5</span>, <span class="dv">8</span>], [<span class="dv">6</span>, <span class="dv">5</span>, <span class="dv">6</span>, <span class="dv">7</span>, <span class="dv">7</span>],</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>                   [<span class="dv">5</span>, <span class="dv">5</span>, <span class="dv">4</span>, <span class="dv">6</span>, <span class="dv">6</span>], [<span class="dv">4</span>, <span class="dv">5</span>, <span class="dv">5</span>, <span class="dv">8</span>, <span class="dv">5</span>], [<span class="dv">4</span>, <span class="dv">3</span>, <span class="dv">3</span>, <span class="dv">7</span>, <span class="dv">7</span>],</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>                   [<span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">2</span>, <span class="dv">9</span>, <span class="dv">4</span>]], dtype<span class="op">=</span><span class="bu">float</span>)</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>n, m <span class="op">=</span> scores.shape</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>ref <span class="op">=</span> scores.mean(axis<span class="op">=</span><span class="dv">1</span>)        <span class="co"># reference: the mean of the scores</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> rank(x):</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""The largest value receives rank 1;</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="co">    tied items receive the average rank."""</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> rankdata(<span class="op">-</span>x)</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> srd(column, ref):</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> np.<span class="bu">abs</span>(rank(column) <span class="op">-</span> rank(ref)).<span class="bu">sum</span>()</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>srd_max <span class="op">=</span> n <span class="op">*</span> n <span class="op">//</span> <span class="dv">2</span> <span class="cf">if</span> n <span class="op">%</span> <span class="dv">2</span> <span class="op">==</span> <span class="dv">0</span> <span class="cf">else</span> (n <span class="op">*</span> n <span class="op">-</span> <span class="dv">1</span>) <span class="op">//</span> <span class="dv">2</span></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a><span class="co"># Validation: SRD distribution of random rankings (CRRN)</span></span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(<span class="dv">2026</span>)</span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>r_ref <span class="op">=</span> rank(ref)</span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>random_srd <span class="op">=</span> np.array([np.<span class="bu">abs</span>(rng.permutation(n) <span class="op">+</span> <span class="dv">1</span> <span class="op">-</span> r_ref).<span class="bu">sum</span>()</span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>                       <span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">20000</span>)])</span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>q5, q95 <span class="op">=</span> np.percentile(random_srd, [<span class="dv">5</span>, <span class="dv">95</span>])</span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Random rankings: 5% quantile </span><span class="sc">{</span>q5<span class="sc">:.0f}</span><span class="ss">, "</span></span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>      <span class="ss">f"95% quantile </span><span class="sc">{</span>q95<span class="sc">:.0f}</span><span class="ss">, SRD_max = </span><span class="sc">{</span>srd_max<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> j <span class="kw">in</span> <span class="bu">range</span>(m):</span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a>    d <span class="op">=</span> srd(scores[:, j], ref)</span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a>    p <span class="op">=</span> (random_srd <span class="op">&lt;=</span> d).mean()</span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a>    rho <span class="op">=</span> spearmanr(scores[:, j], ref)[<span class="dv">0</span>]</span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"B</span><span class="sc">{</span>j<span class="op">+</span><span class="dv">1</span><span class="sc">}</span><span class="ss">: SRD = </span><span class="sc">{</span>d<span class="sc">:4.1f}</span><span class="ss"> (</span><span class="sc">{</span><span class="dv">100</span> <span class="op">*</span> d <span class="op">/</span> srd_max<span class="sc">:3.0f}</span><span class="ss">%), "</span></span>
+<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a>          <span class="ss">f"p = </span><span class="sc">{</span>p<span class="sc">:.3f}</span><span class="ss">, Spearman rho = </span><span class="sc">{</span>rho<span class="sc">:+.2f}</span><span class="ss">"</span>)</span>
+<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">6</span>, <span class="dv">3</span>))</span>
+<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a>ax.hist(<span class="dv">100</span> <span class="op">*</span> random_srd <span class="op">/</span> srd_max, bins<span class="op">=</span><span class="dv">30</span>, color<span class="op">=</span><span class="st">"lightsteelblue"</span>)</span>
+<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> x <span class="kw">in</span> (q5, q95):</span>
+<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a>    ax.axvline(<span class="dv">100</span> <span class="op">*</span> x <span class="op">/</span> srd_max, ls<span class="op">=</span><span class="st">"--"</span>, color<span class="op">=</span><span class="st">"gray"</span>)</span>
+<span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> j <span class="kw">in</span> <span class="bu">range</span>(m):</span>
+<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a>    x <span class="op">=</span> <span class="dv">100</span> <span class="op">*</span> srd(scores[:, j], ref) <span class="op">/</span> srd_max</span>
+<span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a>    ax.axvline(x, color<span class="op">=</span><span class="st">"C1"</span> <span class="cf">if</span> x <span class="op">&gt;</span> <span class="dv">100</span> <span class="op">*</span> q95 <span class="op">/</span> srd_max <span class="cf">else</span> <span class="st">"C0"</span>)</span>
+<span id="cb1-46"><a href="#cb1-46" aria-hidden="true" tabindex="-1"></a>    ax.text(x <span class="op">+</span> <span class="dv">1</span>, ax.get_ylim()[<span class="dv">1</span>] <span class="op">*</span> <span class="fl">0.9</span>, <span class="ss">f"B</span><span class="sc">{</span>j <span class="op">+</span> <span class="dv">1</span><span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb1-47"><a href="#cb1-47" aria-hidden="true" tabindex="-1"></a>ax.set_xlabel(<span class="st">"SRD (%)"</span>)<span class="op">;</span> ax.set_yticks([])</span>
+<span id="cb1-48"><a href="#cb1-48" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Output of the run: the 5% and 95% quantiles of random rankings are 21 and 44; the SRD of B3 is 2 (4%), of B1 8 (16%), of B2 10 (20%), of B5 27 (54%, <span class="math inline">\(p \approx 0.23\)</span>) and of B4 48 (96%).</p>
+</div></div>
+</section>
+<section id="sec-ellentetek" class="level2" data-number="12.7">
+<h2 data-number="12.7" class="anchored" data-anchor-id="sec-ellentetek"><span class="header-section-number">12.7</span> Documenting disagreements and minority concerns</h2>
+<p>At the end of a group decision, everyone rarely agrees. A good decision memo therefore records not only the majority proposal but also the <strong>remaining differences of opinion</strong>: who reached a different result, because of which criterion and under which assumption. In CASE02, for example, the memo might read: “The finance and user profiles prefer A, mainly because of its lower cost and longer range. The reason for the proposal (D) is its stability across the profiles: D is among the top two in all three profiles, and its worst value is the highest. If the organisation’s sustainability commitments change, the decision has to be reviewed.”</p>
+<p>Documenting minority concerns has three benefits. It makes visible that the decision is not unanimous and so needs special attention during implementation. It preserves arguments that may become important when circumstances change. Finally, it shows respect for the participants, which is a condition of later cooperation (Chapter <a href="25-team.html" class="quarto-xref"><span>25</span></a>).</p>
+<div class="doboz doboz-kitekintes"><div class="doboz-cim">Transfer example: ranking and fundable package (CASE03)</div><div class="doboz-tartalom">
+<p>Two stakeholders rank the eight projects of CASE03 with different weights. The first four projects in the finance manager’s ranking would cost 16 units together; the budget is 12. If we simply funded the projects in order, a less valuable but cheap project might get in at the end of the budget instead of a better but more expensive one. The order of the projects and the package that can actually be funded may therefore differ; comparing packages is the task of Chapter <a href="13-portfolio.html" class="quarto-xref"><span>13</span></a>.</p>
+</div></div>
+<div class="doboz doboz-osszefoglalo"><div class="doboz-cim">Summary</div><div class="doboz-tartalom">
+<ul>
+<li>The figure skating final in Salt Lake City showed that an aggregation rule can reverse the order of two candidates because of a third.</li>
+<li>Comparing individual weight profiles shows where the participants differ and with what consequences; this is the best preparation for a joint discussion.</li>
+<li>The Borda and Condorcet methods may give different winners; the pairwise majority can go round in a circle (Condorcet paradox), and according to Arrow’s theorem no voting rule satisfies every requirement.</li>
+<li>The profiles can be merged by averaging the weights, the judgements or the priorities, or by applying a decision rule (for example maximin) after evaluating profile by profile.</li>
+<li>Rank-change thresholds are the measures of one-way stability; scenarios and sampling examine simultaneous changes in several weights.</li>
+<li>Rank acceptability shows the frequency of ranks under the chosen weight distribution; it is not the probability of being right, and the weight distribution is a modelling decision.</li>
+<li>The ranking procedures (scoring, distance-based, based on pairwise comparison, positional, probabilistic) are sensitive to different assumptions. The similarity of two rankings can be measured by rank correlation, and their distance from a reference by the sum of ranking differences (SRD); the SRD has to be compared with the distribution of random rankings (CRRN), and the choice of reference has to be justified.</li>
+<li>The remaining differences of opinion and minority concerns have to be documented in the decision memo.</li>
+</ul>
+</div></div>
+<div class="doboz doboz-onell"><div class="doboz-cim">Check yourself</div><div class="doboz-tartalom">
+<ol type="1">
+<li>Calculate the Borda scores of four candidates if the ranking of two participants is D &gt; A &gt; C &gt; B and that of one participant is A &gt; B &gt; D &gt; C.</li>
+<li>What is the Condorcet paradox, and what does it mean for group decisions?</li>
+<li>Why do the Borda and Condorcet methods give different winners for the three profiles of CASE02?</li>
+<li>According to an analyst, D’s first-rank acceptability of 83% means that D is the right decision with a probability of 83%. What would you object?</li>
+<li>Which candidate would the maximin rule choose on the basis of the three stakeholder profiles, and why?</li>
+<li>The ranks of four objects are 1, 2, 3, 4 according to the reference and 2, 1, 4, 3 according to a solution. What are the SRD and the normalised SRD? Why is it not worth testing significance with so few objects?</li>
+</ol>
+<details class="megoldas"><summary>Solution</summary>
+<ol type="1">
+<li>With four candidates the first receives 3 points, the second 2, the third 1 and the fourth 0. D: <span class="math inline">\(3+3+1 = 7\)</span>; A: <span class="math inline">\(2+2+3 = 7\)</span>; C: <span class="math inline">\(1+1+0 = 2\)</span>; B: <span class="math inline">\(0+0+2 = 2\)</span>. D and A are tied.</li>
+<li>Even if every participant has an individually consistent ranking, pairwise majority voting may give a circular, non-transitive group preference. The majority principle is therefore not enough for a group decision; the choice of rule is itself a value judgement.</li>
+<li>The Condorcet method looks only at the pairwise majority: A is ahead of D in two profiles, so it wins 2:1. Borda also takes into account that A is last in the sustainability profile while D is among the top two in all three profiles, so D collects more points.</li>
+<li>Rank acceptability is a frequency under the chosen weight distribution, not the probability of being right; a different weight distribution would give a different number. The weight distribution is a modelling decision that has to be justified.</li>
+<li>D: the worst values across the profiles are A 57.5, B 65.75, C 56.75 and D 71.75, and D’s is the highest of these.</li>
+<li><span class="math inline">\(\mathrm{SRD} = 1+1+1+1 = 4\)</span>, <span class="math inline">\(\mathrm{SRD}_{\max} = 4^2/2 = 8\)</span>, and the normalised value is 50%. Four objects have only 24 permutations, so the random distribution is very coarse and the test can detect almost nothing; SRD is meant for comparing many objects.</li>
+</ol>
+</details>
+</div></div>
+<div class="doboz doboz-forras"><div class="doboz-cim">Further reading</div><div class="doboz-tartalom">
+<ul>
+<li>Arrow, K. J. (1951): <em>Social Choice and Individual Values</em>; Gaertner, W. (2009): <em>A Primer in Social Choice Theory</em> – voting rules and the impossibility theorem <span class="citation" data-cites="arrow1951 gaertner2009">(<a href="../references.html#ref-arrow1951" role="doc-biblioref">Arrow 1951</a>; <a href="../references.html#ref-gaertner2009" role="doc-biblioref">Gaertner 2009</a>)</span>.</li>
+<li>Lahdelma, R., Hokkanen, J., Salminen, P. (1998): SMAA – acceptability analysis by sampling <span class="citation" data-cites="lahdelma1998">(<a href="../references.html#ref-lahdelma1998" role="doc-biblioref">Lahdelma et al. 1998</a>)</span>.</li>
+<li>Belton, V., Stewart, T. J. (2002), Chapters 6 and 8 – sensitivity analysis and group decision support <span class="citation" data-cites="belton2002">(<a href="../references.html#ref-belton2002" role="doc-biblioref">Belton and Stewart 2002</a>)</span>.</li>
+<li>Saltelli, A. et al.&nbsp;(2008): <em>Global Sensitivity Analysis: The Primer</em> <span class="citation" data-cites="saltelli2008">(<a href="../references.html#ref-saltelli2008" role="doc-biblioref">Saltelli et al. 2008</a>)</span>.</li>
+<li>Héberger, K. (2010): Sum of ranking differences compares methods or models fairly; Héberger, K., Kollár-Hunek, K. (2011) – SRD and CRRN validation <span class="citation" data-cites="heberger2010 heberger2011">(<a href="../references.html#ref-heberger2010" role="doc-biblioref">Héberger 2010</a>; <a href="../references.html#ref-heberger2011" role="doc-biblioref">Héberger and Kollár-Hunek 2011</a>)</span>.</li>
+<li>Ipkovich, Á., Héberger, K., Abonyi, J. (2021); Abonyi, J. et al.&nbsp;(2022); Ipkovich, Á. et al.&nbsp;(2024) – further developments of SRD in multi-criteria decision support <span class="citation" data-cites="ipkovich2021 abonyi2022srd ipkovich2024">(<a href="../references.html#ref-ipkovich2021" role="doc-biblioref">Ipkovich et al. 2021</a>, <a href="../references.html#ref-ipkovich2024" role="doc-biblioref">2024</a>; <a href="../references.html#ref-abonyi2022srd" role="doc-biblioref">Abonyi et al. 2022</a>)</span>.</li>
+</ul>
+</div></div>
+<div class="doboz doboz-labor"><div class="doboz-cim">Exercise</div><div class="doboz-tartalom">
+<p>In Exercise 12 of <em>Deciding in Practice</em> you can use the stability app (H12) to compare the three stakeholder profiles, try out the Borda and Condorcet rules, and calculate rank acceptability by sampling; in view K25 you can compare the rankings of reviewers or methods with SRD. Workbook E12 works through the profiles and the rank-change thresholds, and notebook N12 carries out the sampling analysis with a fixed random seed; both print the sampling and renormalisation rules. The notebook also runs the SRD demo of this chapter.</p>
+</div></div>
+
+
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-abonyi2022srd" class="csl-entry" role="listitem">
+Abonyi, János, Tímea Czvetkó, Zsolt Tibor Kosztyán, and Károly Héberger. 2022. <span>‘Factor Analysis, Sparse <span>PCA</span>, and Sum of Ranking Differences-Based Improvements of the <span>Promethee-GAIA</span> Multicriteria Decision Support Technique’</span>. <em>PLOS ONE</em> 17 (2): e0264277. <a href="https://doi.org/10.1371/journal.pone.0264277">https://doi.org/10.1371/journal.pone.0264277</a>.
+</div>
+<div id="ref-arrow1951" class="csl-entry" role="listitem">
+Arrow, Kenneth J. 1951. <em>Social Choice and Individual Values</em>. Wiley.
+</div>
+<div id="ref-belton2002" class="csl-entry" role="listitem">
+Belton, Valerie, and Theodor J. Stewart. 2002. <em>Multiple Criteria Decision Analysis: An Integrated Approach</em>. Kluwer Academic Publishers. <a href="https://doi.org/10.1007/978-1-4615-1495-4">https://doi.org/10.1007/978-1-4615-1495-4</a>.
+</div>
+<div id="ref-gaertner2009" class="csl-entry" role="listitem">
+Gaertner, Wulf. 2009. <em>A Primer in Social Choice Theory</em>. Revised. Oxford University Press.
+</div>
+<div id="ref-heberger2010" class="csl-entry" role="listitem">
+Héberger, Károly. 2010. <span>‘Sum of Ranking Differences Compares Methods or Models Fairly’</span>. <em>TrAC Trends in Analytical Chemistry</em> 29 (1): 101–9. <a href="https://doi.org/10.1016/j.trac.2009.09.009">https://doi.org/10.1016/j.trac.2009.09.009</a>.
+</div>
+<div id="ref-heberger2011" class="csl-entry" role="listitem">
+Héberger, Károly, and Klára Kollár-Hunek. 2011. <span>‘Sum of Ranking Differences for Method Discrimination and Its Validation: Comparison of Ranks with Random Numbers’</span>. <em>Journal of Chemometrics</em> 25 (4): 151–58. <a href="https://doi.org/10.1002/cem.1320">https://doi.org/10.1002/cem.1320</a>.
+</div>
+<div id="ref-ipkovich2021" class="csl-entry" role="listitem">
+Ipkovich, Ádám, Károly Héberger, and János Abonyi. 2021. <span>‘Comprehensible Visualization of Multidimensional Data: Sum of Ranking Differences-Based Parallel Coordinates’</span>. <em>Mathematics</em> 9 (24): 3203. <a href="https://doi.org/10.3390/math9243203">https://doi.org/10.3390/math9243203</a>.
+</div>
+<div id="ref-ipkovich2024" class="csl-entry" role="listitem">
+Ipkovich, Ádám, Károly Héberger, Viktor Sebestyén, and János Abonyi. 2024. <span>‘Utility Function-Based Generalization of Sum of Ranking Differences – Country-Wise Analysis of Greenhouse Gas Emissions’</span>. <em>Ecological Indicators</em> 160: 111734. <a href="https://doi.org/10.1016/j.ecolind.2024.111734">https://doi.org/10.1016/j.ecolind.2024.111734</a>.
+</div>
+<div id="ref-kendall1938" class="csl-entry" role="listitem">
+Kendall, Maurice G. 1938. <span>‘A New Measure of Rank Correlation’</span>. <em>Biometrika</em> 30 (1–2): 81–93. <a href="https://doi.org/10.1093/biomet/30.1-2.81">https://doi.org/10.1093/biomet/30.1-2.81</a>.
+</div>
+<div id="ref-kollar2013" class="csl-entry" role="listitem">
+Kollár-Hunek, Klára, and Károly Héberger. 2013. <span>‘Method and Model Comparison by Sum of Ranking Differences in Cases of Repeated Observations (Ties)’</span>. <em>Chemometrics and Intelligent Laboratory Systems</em> 127: 139–46. <a href="https://doi.org/10.1016/j.chemolab.2013.06.007">https://doi.org/10.1016/j.chemolab.2013.06.007</a>.
+</div>
+<div id="ref-lahdelma1998" class="csl-entry" role="listitem">
+Lahdelma, Risto, Joonas Hokkanen, and Pekka Salminen. 1998. <span>‘SMAA – Stochastic Multiobjective Acceptability Analysis’</span>. <em>European Journal of Operational Research</em> 106 (1): 137–43. <a href="https://doi.org/10.1016/S0377-2217(97)00163-X">https://doi.org/10.1016/S0377-2217(97)00163-X</a>.
+</div>
+<div id="ref-saltelli2008" class="csl-entry" role="listitem">
+Saltelli, Andrea, Marco Ratto, Terry Andres, et al. 2008. <em>Global Sensitivity Analysis: The Primer</em>. Wiley. <a href="https://doi.org/10.1002/9780470725184">https://doi.org/10.1002/9780470725184</a>.
+</div>
+<div id="ref-spearman1904" class="csl-entry" role="listitem">
+Spearman, Charles. 1904. <span>‘The Proof and Measurement of Association Between Two Things’</span>. <em>The American Journal of Psychology</em> 15 (1): 72–101. <a href="https://doi.org/10.2307/1412159">https://doi.org/10.2307/1412159</a>.
+</div>
+<div id="ref-sziklai2021" class="csl-entry" role="listitem">
+Sziklai, Balázs R., Máté Baranyi, and Károly Héberger. 2021. <em>Testing Rankings with Cross-Validation</em>. arXiv:2105.11939. <a href="https://doi.org/10.48550/arXiv.2105.11939">https://doi.org/10.48550/arXiv.2105.11939</a>.
+</div>
+<div id="ref-sziklai2020" class="csl-entry" role="listitem">
+Sziklai, Balázs R., and Károly Héberger. 2020. <span>‘Apportionment and Districting by Sum of Ranking Differences’</span>. <em>PLOS ONE</em> 15 (3): e0229209. <a href="https://doi.org/10.1371/journal.pone.0229209">https://doi.org/10.1371/journal.pone.0229209</a>.
+</div>
+<div id="ref-time2002" class="csl-entry" role="listitem">
+TIME. 2002. <span>‘Russian in the Middle’</span>. <em>TIME</em>, February. <a href="https://content.time.com/time/olympics2002/article/0,8599,212885,00.html">https://content.time.com/time/olympics2002/article/0,8599,212885,00.html</a>.
+</div>
+</div>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/complexsystemsintelligence\.github\.io\/modellalapu-donteshozas\/en\/handbook\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../chapters/11-outranking.html" class="pagination-link" aria-label="Outranking: PROMETHEE and ELECTRE">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Outranking: PROMETHEE and ELECTRE</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../chapters/13-portfolio.html" class="pagination-link" aria-label="Resource allocation and multi-objective optimisation">
+        <span class="nav-page-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Resource allocation and multi-objective optimisation</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>© 2026 János Abonyi · University of Pannonia · CC BY-NC-SA 4.0</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/ComplexSystemsIntelligence/modellalapu-donteshozas/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></div>
+    <div class="nav-footer-right">
+<p><a href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/practice/">Deciding in Practice</a> · <a href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/practice/apps/cards.html" target="_blank" rel="noopener">Card browser</a></p>
+</div>
+  </div>
+</footer>
+
+
+
+
+<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

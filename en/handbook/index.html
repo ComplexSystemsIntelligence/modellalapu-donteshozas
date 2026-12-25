@@ -1,0 +1,1245 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-GB" xml:lang="en-GB"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="János Abonyi">
+<meta name="dcterms.date" content="2026-01-01">
+<meta name="description" content="Open-access textbook on choosing and using models in a decision situation: from framing the problem, through multi-criteria evaluation and the modelling of uncertainty, dynamics and strategic interaction, to a decision proposal that can be checked and reviewed.">
+
+<title>Model-Based Decision Making</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./chapters/01-models.html" rel="next">
+<link href="./assets/logo/pe-favicon.png" rel="icon" type="image/png">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-18038207a4bfd50187eff2b2f0526436.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-8187b262a145b32fbb858808a975f018.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+<script data-goatcounter="https://complexsystemsintelligence.goatcounter.com/count" async="" src="//gc.zgo.at/count.js"></script>
+
+
+<meta property="og:title" content="Model-Based Decision Making">
+<meta property="og:description" content="Open-access textbook on choosing and using models in a decision situation: from framing the problem, through multi-criteria evaluation and the modelling of uncertainty, dynamics and strategic interaction, to a decision proposal that can be checked and reviewed.">
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/handbook/abrak/gen/borito.png">
+<meta property="og:site_name" content="Model-Based Decision Making">
+<meta property="og:image:alt" content="Cover of the Model-Based Decision Making textbook">
+<meta property="og:image:height" content="1871">
+<meta property="og:image:width" content="1323">
+<link rel="alternate" hreflang="hu" href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/kezikonyv/"><link rel="alternate" hreflang="en" href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/handbook/"><link rel="alternate" hreflang="x-default" href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/handbook/"></head>
+
+<body class="nav-sidebar docked nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/">
+    <span class="navbar-title">Model-Based Decision Making</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link active" href="./index.html" aria-current="page"> 
+<span class="menu-text">Textbook</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/practice/"> 
+<span class="menu-text">Deciding in Practice</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/kezikonyv/"> 
+<span class="menu-text">Magyar</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://complexsystemsintelligence.github.io/#textbooks"> 
+<span class="menu-text">All textbooks</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+    <a href="https://github.com/ComplexSystemsIntelligence/modellalapu-donteshozas/tree/main/en/text/kezikonyv/" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+    <div class="dropdown">
+      <a href="" title="Download" id="quarto-navigation-tool-dropdown-0" class="quarto-navigation-tool dropdown-toggle px-1" data-bs-toggle="dropdown" aria-expanded="false" role="link" aria-label="Download"><i class="bi bi-download"></i></a>
+      <ul class="dropdown-menu" aria-labelledby="quarto-navigation-tool-dropdown-0">
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="./model-based-decision-making.pdf">
+              <i class="bi bi-file-pdf pe-1"></i>
+            Download PDF
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="./model-based-decision-making.epub">
+              <i class="bi bi-journal pe-1"></i>
+            Download ePub
+            </a>
+          </li>
+      </ul>
+    </div>
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./index.html">Preface</a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Section">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/" class="sidebar-logo-link">
+      <img src="./assets/logo/pe-cimer-nevjel-fekvo-kek.svg" alt="University of Pannonia" class="sidebar-logo light-content py-0 d-lg-inline d-none">
+      <img src="./assets/logo/pe-cimer-nevjel-fekvo-kek.svg" alt="University of Pannonia" class="sidebar-logo dark-content py-0 d-lg-inline d-none">
+      </a>
+      </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Part I – Understanding the decision situation</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/01-models.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Why and how do we think with models?</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/02-problem.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Framing the decision problem</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/03-judgement.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Human judgement, self-knowledge and decision biases</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/04-alternatives.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Generating options and creative problem solving</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Part II – Personal and strategic overview</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/05-priorities.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Personal goals, attention and priorities</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/06-strategy.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">The strategic picture and portfolio thinking</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Part III – Multi-criteria decision support</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/07-criteria.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Criteria, measurement scales and exclusion conditions</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/08-value-functions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Value functions, weights and additive evaluation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/09-ahp.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">AHP: pairwise comparison</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/10-topsis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">TOPSIS and closeness to the ideal solution</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/11-outranking.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Outranking: PROMETHEE and ELECTRE</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/12-group-robustness.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Group decisions, sensitivity and robustness</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/13-portfolio.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Resource allocation and multi-objective optimisation</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Part IV – Uncertainty and information</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/14-decision-trees.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Decision trees, probability and the value of information</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/15-monte-carlo.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Monte Carlo simulation and uncertain consequences</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/16-deep-uncertainty.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Deep uncertainty, rare events and robust decisions</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Part V – Data, time and complex systems</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/17-data-causality.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Data, forecasting, causality and model validation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/18-system-dynamics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">System dynamics: stocks, feedback, stability and chaos</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/19-state-transitions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">State transitions and sequential decisions</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/20-diffusion.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Tipping points, diffusion and path dependence</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/21-networks.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Networks, aggregation and emergent consequences</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">Part VI – Other actors, cooperation and learning</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/22-strategic-interaction.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Strategic interactions</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/23-cooperation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Cooperation, common resources and mechanism design</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/24-learning.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Learning, collective forecasting and many-model thinking</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/25-team.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Team, motivation, conflict and the leader’s decision</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-7-label">Part VII – AI support and integrated decision practice</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/26-ai-support.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">AI support in the decision process</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/27-integrated-decision.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">The integrated decision: from the question to a conditional recommendation</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" aria-controls="quarto-sidebar-section-8" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-8-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-8" aria-labelledby="quarto-sidebar-section-8-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendices/a-mathematics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Mathematical background</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendices/b-python.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">A short guide to Python</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendices/c-tools.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Digital tools: apps, workbooks and notebooks</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendices/d-cases.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">The cases and data of the book</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendices/e-model-library.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">E</span>&nbsp; <span class="chapter-title">Model library</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendices/f-glossary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">F</span>&nbsp; <span class="chapter-title">Glossary</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#preface" id="toc-preface" class="nav-link active" data-scroll-target="#preface">Preface</a>
+  <ul class="collapse">
+  <li><a href="#four-letters-four-different-difficulties" id="toc-four-letters-four-different-difficulties" class="nav-link" data-scroll-target="#four-letters-four-different-difficulties">Four letters, four different difficulties</a></li>
+  <li><a href="#why-do-we-need-models" id="toc-why-do-we-need-models" class="nav-link" data-scroll-target="#why-do-we-need-models">Why do we need models?</a></li>
+  <li><a href="#who-is-this-book-for" id="toc-who-is-this-book-for" class="nav-link" data-scroll-target="#who-is-this-book-for">Who is this book for?</a></li>
+  <li><a href="#how-to-read-it" id="toc-how-to-read-it" class="nav-link" data-scroll-target="#how-to-read-it">How to read it</a></li>
+  <li><a href="#suggested-reading-paths" id="toc-suggested-reading-paths" class="nav-link" data-scroll-target="#suggested-reading-paths">Suggested reading paths</a></li>
+  <li><a href="#the-cases-in-the-book" id="toc-the-cases-in-the-book" class="nav-link" data-scroll-target="#the-cases-in-the-book">The cases in the book</a></li>
+  <li><a href="#the-volume-deciding-in-practice" id="toc-the-volume-deciding-in-practice" class="nav-link" data-scroll-target="#the-volume-deciding-in-practice">The volume Deciding in Practice</a></li>
+  <li><a href="#acknowledgements" id="toc-acknowledgements" class="nav-link" data-scroll-target="#acknowledgements">Acknowledgements</a></li>
+  <li><a href="#licence-and-citation" id="toc-licence-and-citation" class="nav-link" data-scroll-target="#licence-and-citation">Licence and citation</a></li>
+  </ul></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/ComplexSystemsIntelligence/modellalapu-donteshozas/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Model-Based Decision Making</h1>
+<p class="subtitle lead">Thinking tools, multi-criteria methods and interactive exercises</p>
+</div>
+
+<div>
+  <div class="description">
+    Open-access textbook on choosing and using models in a decision situation: from framing the problem, through multi-criteria evaluation and the modelling of uncertainty, dynamics and strategic interaction, to a decision proposal that can be checked and reviewed.
+  </div>
+</div>
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>János Abonyi </p>
+          </div>
+  </div>
+    
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">2026</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+
+<section id="preface" class="level1 unnumbered">
+<h1 class="unnumbered">Preface</h1><p><img src="abrak/gen/borito.png" title="Model-Based Decision Making" class="quarto-cover-image nolightbox img-fluid" alt="Cover of the Model-Based Decision Making textbook"></p>
+<p>If you have made any serious decision in recent years, for a company, a team, your family or your own career, you know the feeling: the plan is barely finished, and the world it was made for has already changed. A pandemic rearranges the way we work within weeks. A new technology spreads in months rather than years. A distant war turns up in your energy bill. And a service built on artificial intelligence rewrites, from one day to the next, a market that only last year you knew like the back of your hand.</p>
+<p>Think about what makes an important decision truly difficult. It is rarely a shortage of data. Far more often, it is that you want several things at once and they conflict: it should be cheap, fast, of good quality and sustainable. It is that you do not know what will happen, and most of the outcomes are not in your hands. It is that others are deciding too: your competitors, colleagues and customers respond to your moves, and you respond to theirs. It is that consequences arrive late and by roundabout routes, and act back on the situation you started from. And it is that your own mind can deceive you: you cling to the first number you heard, you notice what you would like to see, and afterwards you always know better what the right choice would have been. On top of all this, you have to justify your decision to the people it affects.</p>
+<div class="doboz doboz-video"><div class="doboz-cim">Video: How do you know you decided well?</div><div class="doboz-tartalom">
+<iframe class="video-keret" src="https://www.youtube-nocookie.com/embed/kniKGDZ-OqM?rel=0" title="Video: How do you know you decided well?" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen=""></iframe>
+<p>The opening video of the series. <a href="https://youtu.be/kniKGDZ-OqM" target="_blank" rel="noopener">Watch on YouTube</a> · <a href="https://www.youtube.com/playlist?list=PLc4vc7q86pgw" target="_blank" rel="noopener">The whole series</a></p>
+</div></div>
+<section id="four-letters-four-different-difficulties" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="four-letters-four-different-difficulties">Four letters, four different difficulties</h2>
+<p>Management theory describes this world with a four-letter acronym: <strong>VUCA</strong>. The term was born at the U.S. Army War College in the late 1980s, when the relatively predictable stand-off of the Cold War gave way to a world that was much harder to read <span class="citation" data-cites="stiehm2002">(<a href="references.html#ref-stiehm2002" role="doc-biblioref">Stiehm 2002</a>)</span>. The four letters stand for volatility, uncertainty, complexity and ambiguity.</p>
+<p>The label is convenient, and for that very reason dangerous: if everything is unpredictable, why plan at all? Yet the four letters cover four quite different situations, and each calls for a different response. Two simple questions are enough to tell them apart: <em>how much do you know about the situation</em>, and <em>how well can you foresee the consequences of your actions</em> (Figure <a href="#fig-vuca" class="quarto-xref"><span>1</span></a>) <span class="citation" data-cites="bennett2014 bennett2014hbr">(<a href="references.html#ref-bennett2014" role="doc-biblioref">Bennett and Lemoine 2014a</a>, <a href="references.html#ref-bennett2014hbr" role="doc-biblioref">2014b</a>)</span>. If you know a lot and the consequences are foreseeable, but everything is changing fast, you are dealing with volatility: you need slack and flexibility. If you understand the causes but do not know whether an event will occur, that is uncertainty: here new information is worth the most. If the information is there, but so many elements interact that you cannot see through them, that is complexity: you need to bring structure into the chaos. And if even cause and effect are unclear, and there is no precedent to go by, that is ambiguity: here you learn fastest from small, cheap experiments.</p>
+<div id="fig-vuca" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-vuca-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="abrak/gen/f00-vuca.svg" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-vuca-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: The four VUCA situations along two questions. The classification and the matching responses follow the analysis of Bennett and Lemoine; the examples are illustrative.
+</figcaption>
+</figure>
+</div>
+<p>The four letters also have a more encouraging counterpart, which good leadership can create: volatility can be answered with <strong>vision</strong>, uncertainty with <strong>understanding</strong>, complexity with <strong>clarity</strong> and ambiguity with <strong>agility</strong> <span class="citation" data-cites="johansen2009">(<a href="references.html#ref-johansen2009" role="doc-biblioref">Johansen 2009</a>)</span>. This book argues that the change from one to the other takes models.</p>
+</section>
+<section id="why-do-we-need-models" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="why-do-we-need-models">Why do we need models?</h2>
+<p>You make most of your decisions not by calculation but by experience, intuition and other people’s advice, and often that is just as it should be. There are situations, however, in which the stakes are high, the options are varied, the consequences are uncertain, and you also have to justify the decision to others. In such cases it helps to make your thinking explicit with <strong>models</strong>. A model is not a faithful copy of reality but a deliberate simplification of it for the sake of a particular question. A hiking map does not show every tree either, and still it gets you to the summit.</p>
+<p>In a decision, models can describe three different things, and each of the three protects you from a different trap (Figure <a href="#fig-modellek" class="quarto-xref"><span>2</span></a>):</p>
+<ul>
+<li><strong>Models of the world</strong> show what is happening around you and why: how a new service spreads, how a queue grows as capacity approaches its limit, what happens in a network when a node fails. Without them you easily plan for a single future and miss the effects that arrive late or by a roundabout route.</li>
+<li><strong>Models of the decision situation</strong> make visible what exactly you are deciding: who the decision maker is, what options you have, what you want to achieve, what depends on chance and what on the other actors, and where you have to accept trade-offs. Without them it is easy to give a good answer to the wrong question, or to choose between two options when there is a third.</li>
+<li><strong>Models of your thinking</strong> are about how you yourself think: the frame in which you see the situation, the mental shortcuts you use, and where these lead you astray. Without them you become overconfident and judge by the outcome whether you decided well, even though a good decision can also have a bad outcome.</li>
+</ul>
+<div id="fig-modellek" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-modellek-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="abrak/gen/f00-modellek.svg" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-modellek-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2: The three roles of models in a decision. Each answers a different question and protects against a different trap; together they give a decision that is well founded, can be justified and can be reviewed later.
+</figcaption>
+</figure>
+</div>
+<p>See how this works in an everyday management situation. Your team has been overloaded for months, deadlines are slipping, and someone suggests hiring two new people. The <strong>model of the world</strong>, in this case a simple queueing model, shows that waiting time does not grow evenly but ever more steeply as you approach full utilisation: your team may be running at 95% today, and from there even a few per cent of extra capacity can bring a dramatic improvement (Chapter <a href="chapters/19-state-transitions.html" class="quarto-xref"><span>19&nbsp; State transitions and sequential decisions</span></a>). The <strong>model of the decision situation</strong> widens the choice: besides hiring there is outsourcing, automating a task, rearranging priorities or postponing a project, and all of them should be compared on the same criteria: cost, deadline, team workload and quality (Chapters <a href="chapters/04-alternatives.html" class="quarto-xref"><span>4&nbsp; Generating options and creative problem solving</span></a> and <a href="chapters/07-criteria.html" class="quarto-xref"><span>7&nbsp; Criteria, measurement scales and exclusion conditions</span></a>). The <strong>model of your thinking</strong>, in turn, warns you that you can easily anchor on last year’s headcount, or keep a tool that has not worked out simply because you have already paid a lot for it (Chapter <a href="chapters/03-judgement.html" class="quarto-xref"><span>3&nbsp; Human judgement, self-knowledge and decision biases</span></a>). The three models together do not decide for you, but they show clearly what the decision is about and what it depends on.</p>
+<p>This book is about how to choose and use models in a decision situation. It starts with simple thinking frameworks (priority grids, objectives trees, models of self-knowledge), continues with multi-criteria evaluation and ranking (the Pareto front, the weighted value model, AHP, TOPSIS, PROMETHEE, ELECTRE, the comparison of rankings) and the allocation of resources (linear programming, assignment), and moves on to handling uncertainty (decision trees, Bayesian updating, the value of information, Monte Carlo simulation, scenarios, robust decisions). It then turns to models of dynamic and social systems (system dynamics, stability and chaos, Markov chains, queues, diffusion, networks, game theory, cooperation, learning). Even so, the book is not a catalogue of methods. It asks the same things of every model: what decision question does it answer, what assumptions does it rest on, and when does it mislead?</p>
+</section>
+<section id="who-is-this-book-for" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="who-is-this-book-for">Who is this book for?</h2>
+<p>It is for managers who make high-stakes decisions and would like to make them more consciously and transparently. It is for university students taking an introductory or advanced course in decision support. And it is for anyone who would simply like to decide better at work or in their own life. Secondary-school mathematics is enough to understand it. The more formal parts (formulas, derivations, Python programs) form a separate layer, and you can safely skip them: the argument can be followed without them. If you do get stuck, Appendix <a href="appendices/a-mathematics.html" class="quarto-xref"><span>Appendix A — Mathematical background</span></a> summarises the mathematical concepts you need, and Appendix <a href="appendices/b-python.html" class="quarto-xref"><span>Appendix B — A short guide to Python</span></a> covers enough basic programming to read and modify the Python programs.</p>
+</section>
+<section id="how-to-read-it" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="how-to-read-it">How to read it</h2>
+<p>The book offers three layers of reading that build on one another (Section <a href="chapters/01-models.html#sec-konyv-hasznalata" class="quarto-xref"><span>Using the book and the digital tools</span></a>):</p>
+<ul>
+<li>the <strong>understanding</strong> layer consists of the opening stories, the opening cards, the plain-language explanations, the figures and the experiments that run in the browser; you can get an overview of a topic in 5–8 minutes;</li>
+<li>the <strong>application</strong> layer gives you worked calculations, Excel workbooks and decision memos;</li>
+<li>the <strong>analysis</strong> layer offers formulas, derivations, Python notebooks and comparisons of the methods.</li>
+</ul>
+<p>Every chapter opens with a <strong>true story</strong>, a well-known business, political or scientific decision that already contains the lesson of the chapter. Within the chapter, every topic begins with an <strong>opening card</strong>: a short situation, an insight (“the key point”) and a question you can ask yourself. Every method is first presented by a <strong>figure</strong> that you can take in at a glance; then we explain the key idea in words, and the calculations come only at the end. The cards have an interactive view in which you first guess, then change things and observe what happens. You can leaf through all the cards of the book in one place in the <a href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/practice/apps/cards.html" target="_blank" rel="noopener">card browser</a>, which also lets you practise recall.</p>
+<p>Each chapter begins with learning outcomes and a short roadmap, and ends with a summary of the methods, self-check questions with solutions and further reading. The boxes have the following meanings:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Box</th>
+<th style="text-align: left;">Role</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Opening card</td>
+<td style="text-align: left;">a real or illustrative situation, the key point and a question, with an interactive view</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Key concept</td>
+<td style="text-align: left;">a precise definition</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Running case</td>
+<td style="text-align: left;">one step in one of the seven cases that run through the book</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Worked example</td>
+<td style="text-align: left;">a worked calculation that can be followed by hand</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Common pitfall</td>
+<td style="text-align: left;">a typical error or misunderstanding</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Try it</td>
+<td style="text-align: left;">an embedded interactive experiment</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Looking further</td>
+<td style="text-align: left;">an example that carries the idea over to another field</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Python demo</td>
+<td style="text-align: left;">a short program you can copy, which reproduces the numbers in the text</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Sample prompt</td>
+<td style="text-align: left;">a task description for use with an AI tool</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="suggested-reading-paths" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="suggested-reading-paths">Suggested reading paths</h2>
+<p>Read in order, the chapters build on one another, but there are shorter paths for different purposes:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Goal</th>
+<th style="text-align: left;">Suggested chapters</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">A quick overview of model-based thinking</td>
+<td style="text-align: left;"><a href="chapters/01-models.html" class="quarto-xref"><span>1&nbsp; Why and how do we think with models?</span></a>, <a href="chapters/02-problem.html" class="quarto-xref"><span>2&nbsp; Framing the decision problem</span></a>, <a href="chapters/03-judgement.html" class="quarto-xref"><span>3&nbsp; Human judgement, self-knowledge and decision biases</span></a>, <a href="chapters/07-criteria.html" class="quarto-xref"><span>7&nbsp; Criteria, measurement scales and exclusion conditions</span></a>, <a href="chapters/08-value-functions.html" class="quarto-xref"><span>8&nbsp; Value functions, weights and additive evaluation</span></a>, <a href="chapters/14-decision-trees.html" class="quarto-xref"><span>14&nbsp; Decision trees, probability and the value of information</span></a>, <a href="chapters/27-integrated-decision.html" class="quarto-xref"><span>27&nbsp; The integrated decision: from the question to a conditional recommendation</span></a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">A course in multi-criteria decision support</td>
+<td style="text-align: left;"><a href="chapters/02-problem.html" class="quarto-xref"><span>2&nbsp; Framing the decision problem</span></a>, <a href="chapters/04-alternatives.html" class="quarto-xref"><span>4&nbsp; Generating options and creative problem solving</span></a>, <a href="chapters/07-criteria.html" class="quarto-xref"><span>7&nbsp; Criteria, measurement scales and exclusion conditions</span></a>–<a href="chapters/13-portfolio.html" class="quarto-xref"><span>13&nbsp; Resource allocation and multi-objective optimisation</span></a>, <a href="chapters/27-integrated-decision.html" class="quarto-xref"><span>27&nbsp; The integrated decision: from the question to a conditional recommendation</span></a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Decisions under uncertainty</td>
+<td style="text-align: left;"><a href="chapters/01-models.html" class="quarto-xref"><span>1&nbsp; Why and how do we think with models?</span></a>, <a href="chapters/14-decision-trees.html" class="quarto-xref"><span>14&nbsp; Decision trees, probability and the value of information</span></a>–<a href="chapters/16-deep-uncertainty.html" class="quarto-xref"><span>16&nbsp; Deep uncertainty, rare events and robust decisions</span></a>, <a href="chapters/17-data-causality.html" class="quarto-xref"><span>17&nbsp; Data, forecasting, causality and model validation</span></a>, <a href="chapters/26-ai-support.html" class="quarto-xref"><span>26&nbsp; AI support in the decision process</span></a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Systems, networks and social decisions</td>
+<td style="text-align: left;"><a href="chapters/18-system-dynamics.html" class="quarto-xref"><span>18&nbsp; System dynamics: stocks, feedback, stability and chaos</span></a>–<a href="chapters/25-team.html" class="quarto-xref"><span>25&nbsp; Team, motivation, conflict and the leader’s decision</span></a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Resources, capacity and processes</td>
+<td style="text-align: left;"><a href="chapters/07-criteria.html" class="quarto-xref"><span>7&nbsp; Criteria, measurement scales and exclusion conditions</span></a>, <a href="chapters/13-portfolio.html" class="quarto-xref"><span>13&nbsp; Resource allocation and multi-objective optimisation</span></a>, <a href="chapters/15-monte-carlo.html" class="quarto-xref"><span>15&nbsp; Monte Carlo simulation and uncertain consequences</span></a>, <a href="chapters/18-system-dynamics.html" class="quarto-xref"><span>18&nbsp; System dynamics: stocks, feedback, stability and chaos</span></a>, <a href="chapters/19-state-transitions.html" class="quarto-xref"><span>19&nbsp; State transitions and sequential decisions</span></a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Personal and managerial decisions</td>
+<td style="text-align: left;"><a href="chapters/03-judgement.html" class="quarto-xref"><span>3&nbsp; Human judgement, self-knowledge and decision biases</span></a>, <a href="chapters/05-priorities.html" class="quarto-xref"><span>5&nbsp; Personal goals, attention and priorities</span></a>, <a href="chapters/06-strategy.html" class="quarto-xref"><span>6&nbsp; The strategic picture and portfolio thinking</span></a>, <a href="chapters/25-team.html" class="quarto-xref"><span>25&nbsp; Team, motivation, conflict and the leader’s decision</span></a>, <a href="chapters/26-ai-support.html" class="quarto-xref"><span>26&nbsp; AI support in the decision process</span></a></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="the-cases-in-the-book" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="the-cases-in-the-book">The cases in the book</h2>
+<p>Besides the opening stories, seven running cases connect the chapters. We examine the same situation with several methods, so you can see directly how the methods differ and which assumption is responsible for the difference. The one you will meet most often is <strong>CASE02</strong>, the fleet decision of a service company that has to choose the vehicle its service technicians will use for five years. We use it to present must constraints, value functions, weighting, AHP, TOPSIS, the outranking methods, group and robust evaluation, cost simulation, scenarios and the Markov model of maintenance, and, in Chapter <a href="chapters/27-integrated-decision.html" class="quarto-xref"><span>27&nbsp; The integrated decision: from the question to a conditional recommendation</span></a>, the complete decision process. The other cases are: a consulting firm buying laptops (CASE01), a development project portfolio and a competition for grants (CASE03), the capacity and forecasting of a customer service centre (CASE04), the week and the development of a young project manager (CASE05), the shared reservoir of an industrial park (CASE06) and the launch of a new professional training service (CASE07). The data of the cases are synthetic and were created for teaching; Appendix <a href="appendices/d-cases.html" class="quarto-xref"><span>Appendix D — The cases and data of the book</span></a> lists the full data and the programs that produce the calculations.</p>
+</section>
+<section id="the-volume-deciding-in-practice" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="the-volume-deciding-in-practice">The volume Deciding in Practice</h2>
+<p>The companion to the textbook is the practice volume <a href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/practice/"><em>Deciding in Practice</em></a>. It has an exercise for every chapter, with a browser app and, where the topic calls for it, an Excel workbook and a Google Colab notebook. Every task starts from a decision situation and ends with what the result shows and what you can do with it. The exercises also contain sample prompts, points to check and self-check questions; the last one takes you through a decision project of your own (Appendix <a href="appendices/c-tools.html" class="quarto-xref"><span>Appendix C — Digital tools: apps, workbooks and notebooks</span></a>).</p>
+</section>
+<section id="acknowledgements" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="acknowledgements">Acknowledgements</h2>
+<p>Decision models have always been my favourite subject. It all began with Scott E. Page’s course <em>Model Thinking</em> <span class="citation" data-cites="page_modelthinking">(<a href="references.html#ref-page_modelthinking" role="doc-biblioref">Page, n.d.</a>)</span>: I loved it, and I felt that the University of Pannonia needed a course like it. The topic then captivated me so much that I kept developing it, and this book has become much larger and broader than the original course. It also takes in a good deal from the toolkits of systems engineering, modelling and decision support that my research group and I have used and developed over the years. I hope that readers will therefore get to know not only the basic mechanisms of decision situations, which they can also learn from Scott Page’s excellent book <span class="citation" data-cites="page2018">(<a href="references.html#ref-page2018" role="doc-biblioref">Page 2018</a>)</span>, but also the tools and methods with which decision problems can actually be solved.</p>
+<p>The style of the book was also inspired by <em>The Decision Book</em>, a small volume by Mikael Krogerus and Roman Tschäppeler <span class="citation" data-cites="krogerus2011">(<a href="references.html#ref-krogerus2011" role="doc-biblioref">Krogerus and Tschäppeler 2011</a>)</span>: by the way a single well-drawn figure makes a model of thinking clear at a glance. That is why every method in this book begins with a figure.</p>
+<p>I thank András Darányi for carrying the course on and developing it further. I trust that this book will give new momentum to the teaching of decision models at the University of Pannonia, and that it will be useful beyond it, across the whole country: not only for those in formal education but for everyone who would like to improve in this field by their own efforts and become a more conscious and more successful decision maker.</p>
+<p>The text, figures, cases and calculations of the book are new work; the original sources of the models and the related research literature are given by the citations in the chapters. Tools based on artificial intelligence also helped in preparing drafts of the text, the source code of the figures, the calculations and the apps. Every number is produced by programs published in the repository, which anyone can rerun; I am responsible for the correctness of the text, the calculations and the references. I welcome error reports and suggestions in the book’s <a href="https://github.com/ComplexSystemsIntelligence/modellalapu-donteshozas/issues" target="_blank" rel="noopener">GitHub repository</a>.</p>
+</section>
+<section id="licence-and-citation" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="licence-and-citation">Licence and citation</h2>
+<p>The text and figures of the book may be used under the <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.en" target="_blank" rel="noopener">Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International</a> (CC BY-NC-SA 4.0) licence, and the program code (apps, scripts, notebooks) under the MIT licence. Suggested citation:</p>
+<blockquote class="blockquote">
+<p>János Abonyi (2026): <em>Model-Based Decision Making. Thinking tools, multi-criteria methods and interactive exercises.</em> 2nd edition. University of Pannonia, Veszprém. <a href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/" class="uri">https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/</a></p>
+</blockquote>
+<p>Veszprém, December 2026</p>
+<p>János Abonyi</p>
+
+
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-bennett2014" class="csl-entry" role="listitem">
+Bennett, Nathan, and G. James Lemoine. 2014a. <span>‘What a Difference a Word Makes: Understanding Threats to Performance in a <span>VUCA</span> World’</span>. <em>Business Horizons</em> 57 (3): 311–17. <a href="https://doi.org/10.1016/j.bushor.2014.01.001">https://doi.org/10.1016/j.bushor.2014.01.001</a>.
+</div>
+<div id="ref-bennett2014hbr" class="csl-entry" role="listitem">
+Bennett, Nathan, and G. James Lemoine. 2014b. <span>‘What <span>VUCA</span> Really Means for You’</span>. <em>Harvard Business Review</em> 92 (1/2): 27.
+</div>
+<div id="ref-johansen2009" class="csl-entry" role="listitem">
+Johansen, Bob. 2009. <em>Leaders Make the Future: Ten New Leadership Skills for an Uncertain World</em>. Berrett-Koehler.
+</div>
+<div id="ref-krogerus2011" class="csl-entry" role="listitem">
+Krogerus, Mikael, and Roman Tschäppeler. 2011. <em>The Decision Book: Fifty Models for Strategic Thinking</em>. Translated by Jenny Piening. Profile Books.
+</div>
+<div id="ref-page2018" class="csl-entry" role="listitem">
+Page, Scott E. 2018. <em>The Model Thinker: What You Need to Know to Make Data Work for You</em>. Basic Books.
+</div>
+<div id="ref-page_modelthinking" class="csl-entry" role="listitem">
+Page, Scott E. n.d. <em>Model Thinking</em>. Michigan Online, University of Michigan, online kurzus. <a href="https://online.umich.edu/courses/model-thinking/">https://online.umich.edu/courses/model-thinking/</a>.
+</div>
+<div id="ref-stiehm2002" class="csl-entry" role="listitem">
+Stiehm, Judith Hicks. 2002. <em>The u.s. Army War College: Military Education in a Democracy</em>. Temple University Press.
+</div>
+</div>
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/complexsystemsintelligence\.github\.io\/modellalapu-donteshozas\/en\/handbook\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./chapters/01-models.html" class="pagination-link" aria-label="Why and how do we think with models?">
+        <span class="nav-page-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Why and how do we think with models?</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>© 2026 János Abonyi · University of Pannonia · CC BY-NC-SA 4.0</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/ComplexSystemsIntelligence/modellalapu-donteshozas/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></div>
+    <div class="nav-footer-right">
+<p><a href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/practice/">Deciding in Practice</a> · <a href="https://complexsystemsintelligence.github.io/modellalapu-donteshozas/en/practice/apps/cards.html" target="_blank" rel="noopener">Card browser</a></p>
+</div>
+  </div>
+</footer>
+
+
+
+
+<script src="site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>
